@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T14:01:14.385Z",
-  "updated": "2026-11-27",
+  "generatedAt": "2026-11-29T14:01:18.959Z",
+  "updated": "2026-11-29",
   "foco": [
     {
       "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents.",
@@ -19,6 +19,38 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-11-29",
+      "kind": "nota",
+      "es": "Hispanic-owned businesses: 2026 digital report",
+      "en": "Hispanic-owned businesses: 2026 digital report (note in Spanish)",
+      "url": "https://omona.tech/blog/hispanic-owned-business-digital-report-2026",
+      "ref": "nota:hispanic-owned-business-digital-report-2026"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "nota",
+      "es": "Negocios hispanos en EE. UU.: informe 2026",
+      "en": "Negocios hispanos en EE. UU.: informe 2026 (note in Spanish)",
+      "url": "https://omona.tech/blog/informe-negocios-hispanos-estados-unidos-2026",
+      "ref": "nota:informe-negocios-hispanos-estados-unidos-2026"
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "nota",
+      "es": "\"AI-to-human handoff: warm transfer + guardrails\"",
+      "en": "\"AI-to-human handoff: warm transfer + guardrails\" (note in Spanish)",
+      "url": "https://omona.tech/blog/ai-to-human-handoff-sales-guardrails",
+      "ref": "nota:ai-to-human-handoff-sales-guardrails"
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "nota",
+      "es": "\"Traspaso de IA a humano sin inventar precios\"",
+      "en": "\"Traspaso de IA a humano sin inventar precios\" (note in Spanish)",
+      "url": "https://omona.tech/blog/traspaso-ia-a-vendedor-humano-candados-precios",
+      "ref": "nota:traspaso-ia-a-vendedor-humano-candados-precios"
+    },
     {
       "date": "2026-11-27",
       "kind": "pr",
