@@ -146,6 +146,7 @@ const AREAS_HERO: AreaHero[] = [
       { href: '/blog/procesos-comerciales-ia-whatsapp-arquitectura', label: 'Arquitectura comercial con IA' },
       { href: '/blog/agentes-en-jerarquia-gerentes-subagentes', label: 'Agentes en jerarquía' },
       { href: '/verificador-embudo-bilingue', label: 'Mide tu sitio gratis' },
+      { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026: 534 negocios hispanos' },
     ],
   },
   {
@@ -170,6 +171,7 @@ const AREAS_HERO: AreaHero[] = [
       { href: '/blog/plan-wisp-irs-ftc-safeguards-preparadores-impuestos', label: 'Plan WISP del IRS' },
       { href: '/blog/fraude-ach-wire-facturas-falsas-contratistas', label: 'Fraude ACH y wire' },
       { href: '/blog/seguridad-agentes-ia-aws-bedrock-mcp', label: 'Agentes seguros en AWS' },
+      { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026: 534 negocios hispanos' },
     ],
   },
 ];

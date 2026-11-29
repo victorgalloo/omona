@@ -15,6 +15,7 @@
  *   imageAlt: …
  *   lang: es | en       (opcional, default es; en = nota en inglés en-US)
  *   alternate: <slug>   (opcional, la misma nota en el otro idioma → hreflang recíproco)
+ *   dataset: /datos/x.csv (opcional, estudio con datos agregados → nodo Dataset en JSON-LD)
  *   ---
  *
  * Reglas (skill omona-tech): capa de experiencia completa, nunca «merged» si
@@ -37,6 +38,8 @@ export interface Nota {
   lang: 'es' | 'en';
   /** Slug de la misma nota en el otro idioma (frontmatter `alternate`). */
   alternate: string | null;
+  /** CSV público de agregados (frontmatter `dataset`): la nota es un estudio citable → nodo Dataset en JSON-LD. */
+  dataset: string | null;
   /** Markdown sin frontmatter ni el H1. */
   body: string;
   h1: string;
@@ -81,6 +84,7 @@ function parse(file: string): Nota {
     imageAlt: meta.imageAlt || '',
     lang: meta.lang === 'en' ? 'en' : 'es',
     alternate: meta.alternate || null,
+    dataset: meta.dataset || null,
     body,
     h1,
     palabras: body.split(/\s+/).filter(Boolean).length,

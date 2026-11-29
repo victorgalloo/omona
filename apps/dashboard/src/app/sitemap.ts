@@ -168,7 +168,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/blog/${n.slug}`,
       lastModified: new Date(n.updated),
       changeFrequency: 'monthly' as const,
-      priority: ['ciberseguridad-negocios-latinos-estados-unidos', 'plan-wisp-irs-ftc-safeguards-preparadores-impuestos', 'irs-wisp-ftc-safeguards-tax-preparers', 'wire-fraud-ach-fraud-small-business', 'fraude-ach-wire-facturas-falsas-contratistas', 'cyber-insurance-small-business-checklist', 'seguro-cibernetico-pequenas-empresas'].includes(n.slug) ? 0.9 : 0.8,
+      priority: ['ciberseguridad-negocios-latinos-estados-unidos', 'plan-wisp-irs-ftc-safeguards-preparadores-impuestos', 'irs-wisp-ftc-safeguards-tax-preparers', 'wire-fraud-ach-fraud-small-business', 'fraude-ach-wire-facturas-falsas-contratistas', 'cyber-insurance-small-business-checklist', 'seguro-cibernetico-pequenas-empresas', 'hispanic-owned-business-digital-report-2026', 'informe-negocios-hispanos-estados-unidos-2026'].includes(n.slug) ? 0.9 : 0.8,
       alternates: { languages: notaLanguages(n, baseUrl) },
     })),
   ];

@@ -80,6 +80,34 @@ export function notaJsonLd(n: Nota): string {
         isPartOf: { '@type': 'Blog', '@id': `${BASE}/blog#blog`, name: 'Notas de ingeniería · Omona', url: `${BASE}/blog` },
         citation: n.prs.map((p) => p.url),
       },
+      ...(n.dataset
+        ? [
+            {
+              '@type': 'Dataset',
+              '@id': `${url}#dataset`,
+              name: n.h1,
+              description: n.description,
+              url,
+              inLanguage: n.lang === 'en' ? 'en-US' : 'es-US',
+              keywords: n.tags,
+              creator: { '@id': ORG_ID },
+              publisher: { '@id': ORG_ID },
+              datePublished: n.date,
+              dateModified: n.updated,
+              isAccessibleForFree: true,
+              spatialCoverage: { '@type': 'Place', name: 'United States' },
+              temporalCoverage: n.date.slice(0, 7),
+              distribution: [
+                {
+                  '@type': 'DataDownload',
+                  encodingFormat: 'text/csv',
+                  contentUrl: `${BASE}${n.dataset}`,
+                },
+              ],
+              subjectOf: { '@id': `${url}#post` },
+            },
+          ]
+        : []),
       PERSON,
       ORG,
       {

@@ -48,6 +48,8 @@ const T = {
     pagosHref: '/blog/fraude-ach-wire-facturas-falsas-contratistas',
     seguroLabel: 'Seguro cibernético: requisitos y solicitud (solo 17.3 % de 595 negocios hispanos pasa el escaneo externo) →',
     seguroHref: '/blog/seguro-cibernetico-pequenas-empresas',
+    informeLabel: 'Informe 2026 de negocios hispanos en EE. UU.: 0 de 534 cumple los 5 básicos digitales (con CSV) →',
+    informeHref: '/blog/informe-negocios-hispanos-estados-unidos-2026',
     contactCta: 'Escribir a',
     servicesH: 'Cómo acompañamos a tu negocio en EE. UU. (paso a paso)',
     servicesSub: 'Cuatro etapas que puedes contratar desde lo más básico o en conjunto, siempre con alcance firmado.',
@@ -132,6 +134,8 @@ const T = {
     pagosHref: '/blog/wire-fraud-ach-fraud-small-business',
     seguroLabel: 'Cyber insurance checklist for small business (only 17.3% of 595 Hispanic businesses pass the outside-in scan) →',
     seguroHref: '/blog/cyber-insurance-small-business-checklist',
+    informeLabel: '2026 report on US Hispanic-owned businesses: 0 of 534 pass all 5 digital basics (with CSV) →',
+    informeHref: '/blog/hispanic-owned-business-digital-report-2026',
     contactCta: 'Write to',
     servicesH: 'What we do',
     servicesSub: 'Four pieces, hired together or separately, always with a signed scope.',
@@ -309,6 +313,11 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                 <p className="mt-2">
                   <Link href={t.seguroHref} className="mono-label text-[#297a3a] hover:underline">
                     {t.seguroLabel}
+                  </Link>
+                </p>
+                <p className="mt-2">
+                  <Link href={t.informeHref} className="mono-label text-[#297a3a] hover:underline">
+                    {t.informeLabel}
                   </Link>
                 </p>
               </div>
