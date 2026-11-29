@@ -56,6 +56,9 @@ export async function POST(req: Request) {
   if (tipo === 'solicitud') {
     if (!CORREO.test(correo)) return no('correo', 422);
     if (b.privacidad !== true) return no('privacidad', 422);
+    // Productos de seguridad: solo con autorización del dueño del dominio (la casilla del formulario manda 'sí').
+    if ('autorizacion' in campos && campos.autorizacion !== 'sí') return no('autorizacion', 422);
+    if (b.producto === 'p-002' && campos.autorizacion !== 'sí') return no('autorizacion', 422);
     if (campos.dominio) {
       const d = campos.dominio.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
       if (!DOMINIO.test(d)) return no('dominio', 422);

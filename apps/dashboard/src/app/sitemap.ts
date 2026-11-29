@@ -146,6 +146,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/kit-anti-desvio-pagos', '/en/wire-fraud-protection-kit'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/kit-anti-desvio-pagos`,
+          'es-MX': `${baseUrl}/kit-anti-desvio-pagos`,
+          'en-US': `${baseUrl}/en/wire-fraud-protection-kit`,
+          en: `${baseUrl}/en/wire-fraud-protection-kit`,
+          'x-default': `${baseUrl}/kit-anti-desvio-pagos`,
+        },
+      },
+    })),
     ...['/kit-visibilidad-ia', '/en/ai-visibility-fix-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

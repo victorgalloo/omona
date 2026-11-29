@@ -73,6 +73,8 @@ For a 5–50 person business, a reasonable "risk-based process" fits on one page
 6. **Lock the mailbox.** MFA for everyone, no automatic external forwarding, DMARC moving from `p=none` to `p=quarantine` and then `p=reject`.
 7. **Rehearse the bad day.** Your bank's fraud line, your insurer's claims number and ic3.gov, on the same sheet. Cyber insurance applications commonly ask about these same controls.
 
+Want this done for your own domain? The [Wire Fraud Protection Kit](/en/wire-fraud-protection-kit) (USD 199, one time) brings the exact SPF, DKIM and DMARC records for your email provider, the dated plan to `p=reject` and this callback protocol in Spanish and English, ready to sign.
+
 ## 6. If you use AI or WhatsApp with customers and suppliers
 
 A bilingual assistant that answers suppliers on WhatsApp or email **must never accept or confirm a change of bank details**: that request always goes to a person with the callback rule. Keep the assistant's permissions read-only, do not let it store account numbers, and log every handoff. More in our [bilingual commercial AI page](/en/commercial-ai) and [defensive security services](/en/security).

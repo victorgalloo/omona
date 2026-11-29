@@ -390,6 +390,12 @@ function Productos() {
 
       <Franja id="defensa" name="producto" rotulo={rotuloProducto('defensa')} linea={producto('defensa').linea}>
         <FilasHoy a={AREAS_HERO[1]} />
+        <ul className="mt-4 grid gap-1.5">
+          <Vin>
+            <Link href="/kit-anti-desvio-pagos" className={ligaCls}>Kit anti-desvío de pagos</Link>: tus registros SPF, DKIM y DMARC y
+            el protocolo de llamada antes de pagar, USD 199 una vez.
+          </Vin>
+        </ul>
         <VerMasInterno titulo="Las 3 capas">
           <FranjasHero filas={DEFENSA_HERO} />
         </VerMasInterno>

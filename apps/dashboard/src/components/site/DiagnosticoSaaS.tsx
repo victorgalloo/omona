@@ -285,6 +285,18 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
                   {lang === 'en' ? 'Full guide' : 'Guía completa'}
                 </a>
               </p>
+              {res.pagos.suplantable && (
+                <p className="mt-2">
+                  <a
+                    href={`${lang === 'en' ? '/en/wire-fraud-protection-kit' : '/kit-anti-desvio-pagos'}?dominio=${encodeURIComponent(res.dominio)}${
+                      res.pagos.proveedor === 'google' || res.pagos.proveedor === 'microsoft365' ? `&proveedor=${res.pagos.proveedor}` : ''
+                    }#pedir`}
+                    className="font-medium text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian"
+                  >
+                    {lang === 'en' ? 'Wire Fraud Protection Kit: your exact records + the callback protocol, USD 199 →' : 'Kit anti-desvío de pagos: tus registros exactos + el protocolo de llamada, USD 199 →'}
+                  </a>
+                </p>
+              )}
             </div>
           )}
 

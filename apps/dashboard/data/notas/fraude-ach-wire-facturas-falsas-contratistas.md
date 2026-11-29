@@ -75,6 +75,8 @@ Para un negocio de 5 a 50 personas, un «proceso basado en riesgo» razonable ca
 6. **Cierra el buzón.** MFA para todos, sin reenvío automático externo, y DMARC de `p=none` a `p=quarantine` y luego a `p=reject`.
 7. **Ensaya el mal día.** La línea de fraude de tu banco, el número de siniestros de tu aseguradora e ic3.gov en la misma hoja. Los cuestionarios de *cyber insurance* suelen preguntar por estos mismos controles.
 
+¿Lo quieres hecho para tu dominio? El [Kit anti-desvío de pagos](/kit-anti-desvio-pagos) (USD 199 una vez) trae los registros SPF, DKIM y DMARC exactos para tu proveedor de correo, el plan con fechas hasta `p=reject` y este protocolo de llamada en español e inglés, listo para firmar.
+
 ## 6. Si usas IA o WhatsApp con clientes y proveedores
 
 Un asistente bilingüe que atiende proveedores por WhatsApp o correo **nunca debe aceptar ni confirmar un cambio de datos bancarios**: esa solicitud siempre pasa a una persona con la regla de llamada. Deja sus permisos en solo lectura, no le permitas guardar números de cuenta y registra cada traspaso a humano. Más en nuestra página de [procesos comerciales con IA bilingüe](/comercial-ia) y en los [servicios de seguridad defensiva](/seguridad).

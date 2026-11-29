@@ -31,6 +31,7 @@ const TXT = {
       correo: 'Revisa tu correo.',
       dominio: 'Revisa el dominio (ejemplo: tunegocio.com).',
       privacidad: 'Marca la casilla del aviso de privacidad.',
+      autorizacion: 'Solo atendemos al dueño o administrador del dominio: marca la casilla.',
       tope: 'Demasiados envíos seguidos. Intenta en unos minutos o escribe a victor@omona.tech.',
       otro: 'No se pudo enviar. Escribe a victor@omona.tech.',
     } as Record<string, string>,
@@ -53,6 +54,7 @@ const TXT = {
       correo: 'Check your email address.',
       dominio: 'Check the domain (example: yourbusiness.com).',
       privacidad: 'Tick the privacy notice box.',
+      autorizacion: 'We only work with the owner or administrator of the domain: tick the box.',
       tope: 'Too many submissions in a row. Try again in a few minutes or email victor@omona.tech.',
       otro: 'Could not send. Email victor@omona.tech.',
     } as Record<string, string>,
@@ -83,9 +85,17 @@ export function FormularioInteres({
   const [estado, setEstado] = useState<'listo' | 'enviando' | 'ok'>('listo');
   const [error, setError] = useState<string | null>(null);
 
+  // Prellenado desde la URL (?dominio=…&proveedor=…): lo mandan los verificadores. Una opción solo si existe.
   useEffect(() => {
-    const d = new URLSearchParams(window.location.search).get('dominio');
-    if (d && campos.some((c) => c.name === 'dominio')) setVals((v) => ({ ...v, dominio: d.slice(0, 120) }));
+    const q = new URLSearchParams(window.location.search);
+    const pre: Record<string, string> = {};
+    for (const c of campos) {
+      const v = q.get(c.name);
+      if (!v) continue;
+      if (c.tipo === 'texto') pre[c.name] = v.slice(0, 120);
+      else if (c.opciones.some((o) => o.v === v)) pre[c.name] = v;
+    }
+    if (Object.keys(pre).length) setVals((x) => ({ ...x, ...pre }));
   }, [campos]);
 
   const poner = (k: string, v: string) => setVals((x) => ({ ...x, [k]: v }));
@@ -96,7 +106,13 @@ export function FormularioInteres({
     const f = new FormData(e.currentTarget);
     const datos: Record<string, string> = {};
     for (const c of campos) datos[c.name] = String(f.get(c.name) || '').trim();
-    if (casilla) datos[casilla.name] = f.get(casilla.name) ? 'sí' : 'no';
+    if (casilla) {
+      if (!f.get(casilla.name)) {
+        setError(t.error[casilla.name] || t.error.autorizacion);
+        return;
+      }
+      datos[casilla.name] = 'sí';
+    }
     setEstado('enviando');
     try {
       const r = await fetch('/api/interes', {
