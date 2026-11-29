@@ -56,6 +56,8 @@ const T = {
     stagesGuideLead: 'Candado de precios y reglas de traspaso, con código que puedes correr y medición de 558 sitios:',
     stagesGuideCta: 'Traspaso de IA a humano sin inventar precios →',
     stagesGuideHref: '/blog/traspaso-ia-a-vendedor-humano-candados-precios',
+    giroLead: 'Por giro:',
+    giros: [{ href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe con IA para contratistas →' }],
     stages: [
       {
         k: '01',
@@ -130,6 +132,8 @@ const T = {
     stagesGuideLead: 'Price guard and handoff rules, with runnable code and data on 558 sites:',
     stagesGuideCta: 'AI-to-human handoff without invented prices →',
     stagesGuideHref: '/blog/ai-to-human-handoff-sales-guardrails',
+    giroLead: 'By industry:',
+    giros: [{ href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors →' }],
     stages: [
       {
         k: '01',
@@ -307,6 +311,14 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
               <Link href={t.stagesGuideHref} className="font-medium text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian">
                 {t.stagesGuideCta}
               </Link>
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.5] text-charcoal">
+              {t.giroLead}{' '}
+              {t.giros.map((g) => (
+                <Link key={g.href} href={g.href} className="font-medium text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian">
+                  {g.label}
+                </Link>
+              ))}
             </p>
           </Wrap>
         </section>

@@ -56,6 +56,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/comercial-ia/contratistas', '/en/commercial-ai/contractors'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/comercial-ia/contratistas`,
+          'es-MX': `${baseUrl}/comercial-ia/contratistas`,
+          'en-US': `${baseUrl}/en/commercial-ai/contractors`,
+          en: `${baseUrl}/en/commercial-ai/contractors`,
+          'x-default': `${baseUrl}/comercial-ia/contratistas`,
+        },
+      },
+    })),
     ...['/verificador-embudo-bilingue', '/en/speed-to-lead-checker'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

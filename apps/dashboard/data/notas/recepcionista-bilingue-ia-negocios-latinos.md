@@ -88,4 +88,4 @@ El modelo (por ejemplo, Claude en Amazon Bedrock) solo redacta la frase; el cód
 
 **¿Necesito WhatsApp o SMS?** Usa el canal que ya usan tus clientes. En nuestra muestra, el 2.5 % de las portadas enlaza a SMS y el 2.2 % a WhatsApp; una portada con solo teléfono (35.4 %) pierde a todo prospecto que prefiere escribir.
 
-Más sobre el área de [procesos comerciales + IA de Omona](/comercial-ia). Versión en inglés: [Bilingual answering service with AI](/blog/bilingual-answering-service-ai-small-business).
+Más sobre el área de [procesos comerciales + IA de Omona](/comercial-ia); para plomería, HVAC, electricidad y techos, mira la [recepcionista bilingüe con IA para contratistas](/comercial-ia/contratistas). Versión en inglés: [Bilingual answering service with AI](/blog/bilingual-answering-service-ai-small-business).

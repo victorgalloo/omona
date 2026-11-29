@@ -86,4 +86,4 @@ The model (for example Claude on Amazon Bedrock) only writes the sentence; code 
 
 **Do I need WhatsApp or SMS?** Use the channel your customers already use. In our sample, 2.5% of homepages link to SMS and 2.2% to WhatsApp; a phone-only homepage (35.4%) loses every lead that prefers to text.
 
-More on the commercial side of [Omona's Commercial AI practice](/en/commercial-ai). Spanish version: [Recepcionista bilingüe con IA](/blog/recepcionista-bilingue-ia-negocios-latinos).
+More on the commercial side of [Omona's Commercial AI practice](/en/commercial-ai); for plumbing, HVAC, electrical and roofing, see the [bilingual answering service for contractors](/en/commercial-ai/contractors). Spanish version: [Recepcionista bilingüe con IA](/blog/recepcionista-bilingue-ia-negocios-latinos).
