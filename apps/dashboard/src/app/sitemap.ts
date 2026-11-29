@@ -116,6 +116,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/verificador-registro-spf', '/en/spf-record-checker'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/verificador-registro-spf`,
+          'es-MX': `${baseUrl}/verificador-registro-spf`,
+          'en-US': `${baseUrl}/en/spf-record-checker`,
+          en: `${baseUrl}/en/spf-record-checker`,
+          'x-default': `${baseUrl}/verificador-registro-spf`,
+        },
+      },
+    })),
     ...['/verificador-visibilidad-ia', '/en/ai-visibility-checker'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

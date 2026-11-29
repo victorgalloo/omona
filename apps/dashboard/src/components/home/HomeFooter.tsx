@@ -35,6 +35,8 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/security', label: 'Security (EN)' },
       { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },
       { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC Checker (EN)' },
+      { href: '/verificador-registro-spf', label: 'Verificador de registro SPF' },
+      { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
       { href: '/verificador-cabeceras-seguridad', label: 'Verificador de cabeceras de seguridad' },
       { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
       { href: '/verificador-visibilidad-ia', label: 'Verificador de visibilidad en IA' },

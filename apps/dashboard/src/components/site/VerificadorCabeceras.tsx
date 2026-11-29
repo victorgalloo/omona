@@ -59,6 +59,7 @@ const T = {
     links: [
       { href: '/seguridad', label: 'Área 02 · Ciberseguridad defensiva' },
       { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },
+      { href: '/verificador-registro-spf', label: 'Verificador de registro SPF' },
       { href: '/blog/seguro-cibernetico-pequenas-empresas', label: 'Seguro cibernético: requisitos (595 negocios)' },
       { href: '/blog/cabeceras-seguridad-web-pymes-mexico', label: 'Estudio de cabeceras en 304 sitios .mx' },
       { href: '/comercial-ia', label: 'Área 01 · Procesos comerciales + IA' },
@@ -102,6 +103,7 @@ const T = {
     links: [
       { href: '/en/security', label: 'Area 02 · Defensive Cybersecurity' },
       { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC checker' },
+      { href: '/en/spf-record-checker', label: 'SPF record checker' },
       { href: '/blog/cyber-insurance-small-business-checklist', label: 'Cyber insurance checklist (595 businesses)' },
       { href: '/blog/wire-fraud-ach-fraud-small-business', label: 'Wire fraud & ACH fraud playbook' },
       { href: '/en/commercial-ai', label: 'Area 01 · Bilingual Commercial AI' },
