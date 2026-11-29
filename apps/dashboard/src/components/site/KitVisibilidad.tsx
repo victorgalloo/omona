@@ -72,7 +72,7 @@ const T = {
   es: {
     path: ES_PATH,
     nombre: 'Kit de visibilidad en IA bilingüe',
-    title: 'Kit de visibilidad en IA bilingüe · USD 149 | Omona',
+    title: 'Aparecer en ChatGPT: kit bilingüe, USD 149 | Omona',
     desc: 'Archivos listos para subir, en español e inglés, para que Google y los asistentes de IA lean bien quién eres, qué haces y dónde. USD 149 una vez.',
     eyebrow: 'Posicionamiento en Google e IA · Kit por correo',
     para: 'Para negocios hispanos en EE. UU. con sitio web (clínicas, despachos de abogados, preparadores de impuestos, agencias de seguros, contratistas) que quieren corregir lo que salió mal en el verificador sin contratar una agencia.',
@@ -146,7 +146,7 @@ const T = {
   en: {
     path: EN_PATH,
     nombre: 'Bilingual AI Visibility Fix Kit',
-    title: 'Bilingual AI Visibility Fix Kit · USD 149 | Omona',
+    title: 'Bilingual AI Search Optimization Kit · USD 149 | Omona',
     desc: 'Ready-to-upload files in Spanish and English so Google and AI assistants read who you are, what you do and where. USD 149, one time.',
     eyebrow: 'Visibility on Google and AI · Kit by email',
     para: 'For Hispanic-owned US businesses with a website (clinics, law firms, tax preparers, insurance agencies, contractors) that want to fix what the checker flagged without hiring an agency.',
