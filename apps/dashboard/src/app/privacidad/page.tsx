@@ -29,6 +29,7 @@ export default function PrivacidadPage() {
               <li><strong className="text-foreground">Datos de WhatsApp:</strong> número de teléfono, mensajes enviados y recibidos a través de la plataforma, nombre de contacto.</li>
               <li><strong className="text-foreground">Datos de leads:</strong> información de contacto, empresa, puntuación de lead, notas y campos personalizados que ingreses.</li>
               <li><strong className="text-foreground">Datos de uso:</strong> interacciones con el dashboard, configuraciones del agente IA, registros de actividad.</li>
+              <li id="solicitudes"><strong className="text-foreground">Solicitudes desde el sitio:</strong> cuando pides un producto o servicio en omona.tech (por ejemplo, un kit), guardamos el correo, el dominio y los datos que escribes en el formulario, el país de la conexión y una huella cifrada de tu dirección IP (para limitar abusos). Solo se usan para contestarte y darte lo que pediste; no te inscribimos en listas de correo. Se guardan en Cloudflare y el aviso nos llega por Resend. Se conservan hasta dos años; pide que se borren antes escribiendo a <span className="text-obsidian font-mono">victor@omona.tech</span>.</li>
               <li><strong className="text-foreground">Datos del dispositivo:</strong> tipo de navegador, sistema operativo, dirección IP y tokens de notificaciones push.</li>
             </ul>
           </section>
@@ -62,6 +63,7 @@ export default function PrivacidadPage() {
               <li><strong className="text-foreground">Proveedores de IA:</strong> para procesar mensajes y generar respuestas (Azure AI, Groq).</li>
               <li><strong className="text-foreground">Supabase:</strong> para almacenamiento de datos y autenticación.</li>
               <li><strong className="text-foreground">Resend:</strong> para envío de correos electrónicos de notificación.</li>
+              <li><strong className="text-foreground">Cloudflare:</strong> para guardar las solicitudes que llegan desde el sitio.</li>
               <li><strong className="text-foreground">Analítica web (Google Analytics, PostHog):</strong> para medir de forma agregada las visitas al sitio público (páginas vistas, país, dispositivo y origen de la visita). Sin señales publicitarias ni personalización de anuncios; el panel de la plataforma no se mide con Google Analytics.</li>
               <li><strong className="text-foreground">Apple Push Notification Service (APNs):</strong> para notificaciones push en dispositivos iOS.</li>
               <li><strong className="text-foreground">Autoridades legales:</strong> cuando sea requerido por ley.</li>

@@ -52,10 +52,10 @@ const COPY = {
     noPasa: 'NO PASA',
     pts: 'pts',
     base: (p: number, n: number) => `${p} % de ${n} negocios hispanos medidos lo cumple`,
-    ctaTitle: '¿Quieres que tu negocio aparezca cuando alguien pregunta en Google o en un asistente de IA?',
-    ctaSub: 'Posicionamiento SEO + GEO es un producto con agente. Escríbenos con tu resultado.',
-    ctaBook: 'Escribir a victor@omona.tech →',
-    ctaMore: 'Ver el producto',
+    ctaTitle: '¿Quieres corregir lo que salió mal sin contratar una agencia?',
+    ctaSub: 'Kit de visibilidad en IA bilingüe: los archivos y textos corregidos de tu sitio, en español e inglés, listos para subir. USD 149 una vez.',
+    ctaBook: 'Pedir mi kit →',
+    ctaMore: 'Escribir a victor@omona.tech',
     err: 'Error de red al revisar el sitio.',
   },
   en: {
@@ -91,10 +91,10 @@ const COPY = {
     noPasa: 'FAIL',
     pts: 'pts',
     base: (p: number, n: number) => `${p}% of ${n} Hispanic-owned businesses measured pass this`,
-    ctaTitle: 'Want your business to show up when people ask Google or an AI assistant?',
-    ctaSub: 'SEO + GEO visibility is a product run with an agent. Email us your result.',
-    ctaBook: 'Email victor@omona.tech →',
-    ctaMore: 'See the product (Spanish)',
+    ctaTitle: 'Want to fix what failed without hiring an agency?',
+    ctaSub: 'Bilingual AI Visibility Fix Kit: the corrected files and copy for your website, in Spanish and English, ready to upload. USD 149, one time.',
+    ctaBook: 'Get my kit →',
+    ctaMore: 'Email victor@omona.tech',
     err: 'Network error while checking the website.',
   },
 };
@@ -347,10 +347,10 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
               <p className="mt-1 text-[14.5px] leading-[1.5] text-charcoal">{t.ctaSub}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5">
-              <a href={mailto} className="btn-fill">
+              <a href={`${en ? '/en/ai-visibility-fix-kit' : '/kit-visibilidad-ia'}?dominio=${encodeURIComponent(res.dominio)}#pedir`} className="btn-fill">
                 {t.ctaBook}
               </a>
-              <a href="/#posicionamiento" className="btn-ghost">
+              <a href={mailto} className="btn-ghost">
                 {t.ctaMore}
               </a>
             </div>

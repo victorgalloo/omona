@@ -116,6 +116,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/kit-visibilidad-ia', '/en/ai-visibility-fix-kit'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/kit-visibilidad-ia`,
+          'es-MX': `${baseUrl}/kit-visibilidad-ia`,
+          'en-US': `${baseUrl}/en/ai-visibility-fix-kit`,
+          en: `${baseUrl}/en/ai-visibility-fix-kit`,
+          'x-default': `${baseUrl}/kit-visibilidad-ia`,
+        },
+      },
+    })),
     ...['/seguridad', '/en/security'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

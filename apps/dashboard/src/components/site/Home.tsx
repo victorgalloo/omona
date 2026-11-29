@@ -334,6 +334,10 @@ function Productos() {
         <ul className="grid gap-1.5">
           <Vin>Un producto con agente: que tu negocio aparezca cuando alguien pregunta.</Vin>
           <Vin>SEO es Google. GEO son los asistentes de IA: ChatGPT, Claude y Gemini.</Vin>
+          <Vin>
+            <Link href="/kit-visibilidad-ia" className={ligaCls}>Kit de visibilidad en IA bilingüe</Link>: los archivos corregidos de tu
+            sitio en español e inglés, USD 149 una vez.
+          </Vin>
           <li>
             <details className={GRUPO[1]}>
               <summary className={`${sumCls} text-pretty text-[15px] leading-[1.5] text-charcoal`}>
