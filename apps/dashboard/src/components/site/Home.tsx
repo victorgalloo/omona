@@ -344,7 +344,7 @@ function Productos() {
           </Vin>
           <Vin>
             <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con
-            las reglas de Google y expediente de apelación en español e inglés, USD 99 una vez.
+            las reglas de Google y expediente de apelación en español e inglés, USD 49 una vez.
           </Vin>
           <Vin>
             <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business Hub,

@@ -19,10 +19,14 @@ import { FUENTES } from '@/lib/perfilSuspendido';
 type Lang = 'es' | 'en';
 const ES_PATH = '/perfil-google-suspendido';
 const EN_PATH = '/en/suspended-google-business-profile';
-const PRECIO = 99;
-// Precios publicados de quien ya lo hace (revisados por Investigación, 28-nov-2026).
+const PRECIO = 49;
+// Precios publicados de quien ya lo hace (revisados por Investigación, 28 y 30-nov-2026: pmf/investigacion/p-003.md §3).
 const GREEN_THUMB = 'https://www.greenthumblocal.com/gmb-reinstatement';
 const WHITESPARK = 'https://whitespark.ca/gbp-reinstatement-service';
+const GBP_FIXERS = 'https://gbpfixers.com/es/';
+const OC_SOLUTIONS = 'https://ocsolutions.tech/es/services/google-rescue-watch';
+// Dueño que abrió la apelación sin subir archivos y la perdió (foro oficial de Google, en español).
+const HILO_ARCHIVOS = 'https://support.google.com/business/thread/377417864';
 
 const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
 const h2Cls = 'text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian';
@@ -66,12 +70,22 @@ const T = {
   es: {
     path: ES_PATH,
     nombre: 'Expediente de apelación del Perfil de Google suspendido',
-    title: 'Perfil de Google suspendido: cómo apelar | Omona',
-    desc: 'Diagnóstico gratis con las reglas de Google: causa probable, qué corregir y qué no hacer. Expediente de apelación en español e inglés, USD 99 una vez.',
+    title: 'Google My Business suspendido: cómo apelar | Omona',
+    desc: 'Diagnóstico gratis con las reglas de Google: causa probable, qué corregir y qué no hacer. Expediente de apelación en español e inglés, USD 49 una vez.',
     pregunta: '¿Google suspendió tu Perfil de Negocio?',
     resultado:
       'Sabes la causa probable de la suspensión según las reglas publicadas de Google, qué corregir antes de apelar y recibes tu expediente de apelación en español e inglés listo para enviar.',
     para: 'Para dueños hispanos de negocios a domicilio en EE. UU.: plomería, HVAC, roofing, grúas, cerrajería, limpieza.',
+    archivos: (
+      <>
+        <span className="font-medium text-obsidian">Ten todos tus archivos listos antes de abrir la herramienta de apelaciones.</span> Si entras y
+        sales sin subirlos, Google puede dar tu única apelación por enviada (
+        <a href={HILO_ARCHIVOS} className={ligaCls} rel="noopener">
+          caso en el foro de Google
+        </a>
+        ).
+      </>
+    ),
     precioLbl: 'una vez',
     diag: 'Hacer el diagnóstico gratis',
     pedirLiga: 'Pedir mi expediente →',
@@ -84,6 +98,8 @@ const T = {
       ['Lista de evidencias para tu causa', 'Qué documento subir (licencia, registro estatal, recibos, seguro) y qué fotos ayudan (vehículo rotulado, letrero), todo con el mismo nombre y dirección del perfil.'],
       ['Revisión de nombre, categoría y zona', 'Cada dato de tu perfil contra la regla de Google que le aplica, y cómo dejarlo.'],
       ['Lo que NO debes hacer mientras esperas', 'Perfil nuevo, segunda apelación, documentos que no coinciden: lo que suele empeorar el caso.'],
+      ['Guion para la verificación por video', 'Si Google te pide verificar con video, qué grabar segundo a segundo según atiendas a domicilio o en local, con los requisitos de su página.'],
+      ['Si tu apelación ya fue negada', 'Qué sigue: la revisión adicional con evidencia nueva y, si tu cuenta está restringida, primero la cuenta.'],
       ['Tu diagnóstico por escrito', 'La causa probable y las demás que revisar, cada una con la página oficial de Google.'],
     ],
     porqueH: 'Por qué',
@@ -97,7 +113,15 @@ const T = {
         <a href={WHITESPARK} className={ligaCls} rel="noopener">
           Whitespark
         </a>
-        ). Los servicios con precio publicado que revisamos están solo en inglés. La apelación se manda una sola vez (
+        ). En español también lo venden hecho por ti, desde USD 319 (
+        <a href={GBP_FIXERS} className={ligaCls} rel="noopener">
+          GBP Fixers
+        </a>
+        ) hasta USD 897 (
+        <a href={OC_SOLUTIONS} className={ligaCls} rel="noopener">
+          OC Solutions
+        </a>
+        ). La apelación se manda una sola vez (
         <a href={`${FUENTES.apelar}?hl=es`} className={ligaCls} rel="noopener">
           Google
         </a>
@@ -110,27 +134,60 @@ const T = {
     carta: CARTA_ES,
     comoH: 'Cómo se entrega',
     como: [
-      ['1', 'Haces el diagnóstico y lo pides', 'Tus respuestas viajan con la solicitud; no tienes que volver a contar el caso.'],
-      ['2', 'Te escribimos con el pago', 'Recibes un correo de victor@omona.tech con la forma de pago.'],
-      ['3', 'Recibes tu expediente', 'Por correo, en 2 días hábiles después del pago: una carpeta .zip con la carta ES/EN y las listas.'],
+      ['1', 'Ten tus archivos listos antes de abrir la herramienta', 'Si entras a la herramienta de apelaciones y sales sin subirlos, Google puede dar tu única apelación por enviada. Escanéalos en una carpeta antes de empezar.'],
+      ['2', 'Haces el diagnóstico y lo pides', 'Tus respuestas viajan con la solicitud; no tienes que volver a contar el caso.'],
+      ['3', 'Te escribimos con el pago', 'Recibes un correo de victor@omona.tech con la forma de pago.'],
+      ['4', 'Recibes tu expediente', 'Por correo, en 2 días hábiles después del pago: una carpeta .zip con la carta ES/EN, las listas y el guion de video.'],
     ],
     noH: 'Qué no hace',
     no: [
       'Google decide la reinstalación. No hay garantía ni pago contra resultado: pagas el expediente, no el resultado.',
+      <>
+        La revisión de Google puede tardar semanas, y aun si vuelve el perfil no siempre vuelven todas las reseñas (
+        <a href={GREEN_THUMB} className={ligaCls} rel="noopener">
+          Green Thumb Local
+        </a>
+        ).
+      </>,
       'No entra a tu cuenta de Google ni apela por ti: tú corriges el perfil y mandas la apelación desde la herramienta de Google.',
       'No es asesoría legal. Si la suspensión viene de una restricción de tu cuenta, primero se apela la cuenta.',
+    ],
+    faqH: 'Preguntas frecuentes',
+    faq: [
+      [
+        '¿Google My Business suspendido y Perfil de Google suspendido son lo mismo?',
+        'Sí. Google le cambió el nombre: hoy es Perfil de Negocio (antes Google My Business o Google Mi Negocio), y en el foro en español también le dicen Perfil de Empresa o ficha de Google. Es el mismo perfil y se apela igual, desde la herramienta de apelaciones de Google.',
+      ],
+      [
+        '¿Por qué suspendieron mi Perfil de Negocio?',
+        'La herramienta de apelaciones de Google muestra la razón y liga a la política, pero casi nunca dice qué dato exacto choca. Las causas que revisa el diagnóstico de esta página salen de las pautas de Google: dirección visible cuando vas a domicilio, palabras de más en el nombre, oficina virtual o buzón, zona de servicio de más de unas 2 horas, teléfono que no es tuyo o un perfil duplicado.',
+      ],
+      [
+        '¿Google cobra por reinstalar el perfil?',
+        'No. Apelar es gratis y el diagnóstico de esta página también. Lo que se paga aquí es el expediente: la carta en español e inglés, la lista de evidencias para tu causa y el guion de video. Si alguien te llama «de Google» para cobrarte la reinstalación, no es Google.',
+      ],
     ],
     otro: { href: EN_PATH, label: 'English version' },
   },
   en: {
     path: EN_PATH,
-    nombre: 'Suspended Google Business Profile Appeal Kit',
+    nombre: 'Suspended Google Business Profile? Reinstatement Appeal Kit',
     title: 'Google Business Profile Suspended? Appeal Kit | Omona',
-    desc: 'Free diagnosis against Google’s rules: probable cause, what to fix and what not to do. Bilingual appeal kit, USD 99 one time.',
-    pregunta: 'Did Google suspend your Business Profile?',
+    desc: 'Free diagnosis against Google’s rules: probable cause, what to fix and what not to do. Bilingual appeal kit, USD 49 one time.',
+    pregunta: 'Bilingual appeal kit · English and Spanish',
     resultado:
       'You learn the probable cause of the suspension under Google’s published rules and what to fix before appealing, and you get your appeal kit in English and Spanish, ready to send.',
     para: 'For Hispanic-owned US service-area businesses: plumbing, HVAC, roofing, towing, locksmiths, cleaning.',
+    archivos: (
+      <>
+        <span className="font-medium text-obsidian">Have every file ready before you open Google’s appeal tool.</span> If you open it and leave
+        without uploading, Google can count it as your one appeal (
+        <a href={HILO_ARCHIVOS} className={ligaCls} rel="noopener">
+          case on Google’s forum
+        </a>
+        ).
+      </>
+    ),
     precioLbl: 'one time',
     diag: 'Run the free diagnosis',
     pedirLiga: 'Request my appeal kit →',
@@ -143,6 +200,8 @@ const T = {
       ['Evidence list for your cause', 'Which document to upload (license, state registration, bills, insurance) and which photos help (branded vehicle, signage), all with the same name and address as the profile.'],
       ['Name, category and service area review', 'Each detail on your profile against the Google rule that applies, and how to set it.'],
       ['What NOT to do while you wait', 'A new profile, a second appeal, documents that don’t match: what tends to make the case worse.'],
+      ['Video verification script', 'If Google asks you to verify with a video, what to record second by second for a service-area or storefront business, with the requirements on its page.'],
+      ['If your appeal was already denied', 'What comes next: the additional review with new evidence and, if your account is restricted, the account first.'],
       ['Your diagnosis in writing', 'The probable cause and the others to check, each with its official Google page.'],
     ],
     porqueH: 'Why',
@@ -156,7 +215,15 @@ const T = {
         <a href={WHITESPARK} className={ligaCls} rel="noopener">
           Whitespark
         </a>
-        ). The priced services we reviewed are English only. An appeal can only be submitted once (
+        ). It is also sold done-for-you in Spanish, from USD 319 (
+        <a href={GBP_FIXERS} className={ligaCls} rel="noopener">
+          GBP Fixers
+        </a>
+        ) to USD 897 (
+        <a href={OC_SOLUTIONS} className={ligaCls} rel="noopener">
+          OC Solutions
+        </a>
+        ). An appeal can only be submitted once (
         <a href={`${FUENTES.apelar}?hl=en`} className={ligaCls} rel="noopener">
           Google
         </a>
@@ -169,15 +236,38 @@ const T = {
     carta: CARTA_EN,
     comoH: 'How it is delivered',
     como: [
-      ['1', 'Run the diagnosis and request it', 'Your answers travel with the request; you don’t have to tell the story again.'],
-      ['2', 'We email you to pay', 'You get an email from victor@omona.tech with the payment method.'],
-      ['3', 'You get your appeal kit', 'By email, 2 business days after payment: a .zip folder with the EN/ES letter and the lists.'],
+      ['1', 'Have every file ready before you open the tool', 'If you open Google’s appeal tool and leave without uploading, Google can count it as your one appeal. Scan them into one folder before you start.'],
+      ['2', 'Run the diagnosis and request it', 'Your answers travel with the request; you don’t have to tell the story again.'],
+      ['3', 'We email you to pay', 'You get an email from victor@omona.tech with the payment method.'],
+      ['4', 'You get your appeal kit', 'By email, 2 business days after payment: a .zip folder with the EN/ES letter, the lists and the video script.'],
     ],
     noH: 'What it does not do',
     no: [
       'Google decides on reinstatement. There is no guarantee and no pay-on-result: you pay for the kit, not the outcome.',
+      <>
+        Google’s review can take weeks, and even when the profile comes back not every review always returns (
+        <a href={GREEN_THUMB} className={ligaCls} rel="noopener">
+          Green Thumb Local
+        </a>
+        ).
+      </>,
       'It does not log in to your Google account or appeal for you: you fix the profile and send the appeal from Google’s tool.',
       'It is not legal advice. If the suspension comes from an account restriction, the account is appealed first.',
+    ],
+    faqH: 'Frequently asked questions',
+    faq: [
+      [
+        'Google My Business suspended?',
+        'Same profile, same appeal. Google My Business (GMB) is the old name of Google Business Profile (GBP). A suspended GMB listing is appealed from Google’s appeals tool like any Business Profile, and this diagnosis and kit apply the same way.',
+      ],
+      [
+        'Why was my Google Business Profile suspended?',
+        'Google’s appeals tool shows the reason and links to the policy, but rarely says which exact detail clashes. The causes this diagnosis checks come from Google’s guidelines: a visible address when you travel to customers, extra words in the name, a virtual office or mailbox, a service area beyond about 2 hours, a phone number that isn’t yours, or a duplicate profile.',
+      ],
+      [
+        'Does Google charge to reinstate a suspended profile?',
+        'No. Appealing is free, and so is the diagnosis on this page. What you pay for here is the kit: the letter in English and Spanish, the evidence list for your cause and the video script. If someone calls you “from Google” to charge for reinstatement, it is not Google.',
+      ],
     ],
     otro: { href: ES_PATH, label: 'Versión en español' },
   },
@@ -231,6 +321,12 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
         isPartOf: { '@id': `${BASE}/#website` },
         publisher: { '@id': ORG_ID },
       },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: en ? 'en-US' : 'es-US',
+        mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
     ],
   };
 
@@ -247,6 +343,9 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             </h1>
             <p className="mt-4 max-w-[64ch] text-pretty text-[15.5px] leading-[1.5] text-obsidian sm:text-[16px]">{t.resultado}</p>
             <p className="mt-2 max-w-[64ch] text-pretty text-[14px] leading-[1.5] text-charcoal">{t.para}</p>
+            <p className="mt-3 max-w-[64ch] border-l border-obsidian pl-3 text-pretty text-[13.5px] leading-[1.5] text-charcoal" data-aviso="archivos">
+              {t.archivos}
+            </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-obsidian py-4">
               <p className="tabular-nums">
                 <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] text-obsidian">USD {PRECIO}</span>
@@ -327,8 +426,8 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             <div>
               <h2 className={h2Cls}>{t.noH}</h2>
               <ul className="mt-6 divide-y divide-hair border-y border-hair">
-                {t.no.map((x) => (
-                  <li key={x} className="py-3.5 text-[14.5px] leading-[1.5] text-charcoal">
+                {t.no.map((x, i) => (
+                  <li key={i} className="py-3.5 text-[14.5px] leading-[1.5] text-charcoal">
                     <span aria-hidden className="mr-2 font-mono text-ash">
                       –
                     </span>
@@ -339,6 +438,17 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
+            <h2 id="faq" className={`${h2Cls} mt-12`}>
+              {t.faqH}
+            </h2>
+            <div className="mt-6 divide-y divide-hair border-y border-hair">
+              {t.faq.map(([q, a]) => (
+                <div key={q} className="py-4">
+                  <h3 className="text-[16px] font-medium leading-[1.35] text-obsidian">{q}</h3>
+                  <p className="mt-1.5 max-w-[72ch] text-[14.5px] leading-[1.55] text-charcoal">{a}</p>
+                </div>
+              ))}
+            </div>
             <p className="mt-8 text-[13px] text-stone">
               <Link href={t.otro.href} className={ligaCls}>
                 {t.otro.label} →

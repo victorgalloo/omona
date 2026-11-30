@@ -9,6 +9,7 @@ import {
   PREGUNTAS,
   YA_RECHAZADA,
   diagnosticar,
+  situaciones,
   type Lang,
   type Regla,
   type Respuestas,
@@ -31,12 +32,16 @@ const TXT = {
     regla: 'Lo que dice Google',
     corregir: 'Qué corregir antes de apelar',
     fuente: 'Página oficial de Google',
+    foro: 'Foro oficial de Google',
+    caso: 'Caso en el foro de Google',
+    situacion: 'Antes de todo',
+    opinion: 'Lo que dice un Product Expert del foro (opinión, no regla de Google)',
     evidencia: 'Evidencia para tu apelación',
     tienes: 'la tienes',
     falta: 'te falta',
     noHacer: 'Qué no hacer mientras esperas',
     aviso: 'Este diagnóstico lee tus respuestas contra las pautas publicadas de Google. Google decide la reinstalación; esto no la asegura.',
-    pedirH: 'Pedir mi expediente — USD 99',
+    pedirH: 'Pedir mi expediente — USD 49',
     pedirSub:
       'Con tus respuestas armamos tu carta de apelación en español e inglés, la lista de evidencias para tu causa y la revisión de nombre, categoría y zona. Sin pago en esta página: te escribimos con la forma de pago.',
     conDiag: 'Tus respuestas del diagnóstico viajan con tu solicitud.',
@@ -69,12 +74,16 @@ const TXT = {
     regla: 'What Google says',
     corregir: 'What to fix before you appeal',
     fuente: 'Official Google page',
+    foro: 'Google’s official forum',
+    caso: 'Case on Google’s forum',
+    situacion: 'First things first',
+    opinion: 'What a forum Product Expert says (opinion, not a Google rule)',
     evidencia: 'Evidence for your appeal',
     tienes: 'you have it',
     falta: 'missing',
     noHacer: 'What not to do while you wait',
     aviso: 'This diagnosis reads your answers against Google’s published guidelines. Google decides on reinstatement; this does not assure it.',
-    pedirH: 'Request my appeal kit — USD 99',
+    pedirH: 'Request my appeal kit — USD 49',
     pedirSub:
       'With your answers we build your appeal letter in English and Spanish, the evidence list for your cause and the review of name, category and service area. No payment on this page: we email you the payment method.',
     conDiag: 'Your diagnosis answers travel with your request.',
@@ -110,9 +119,19 @@ const INICIAL: Respuestas = Object.fromEntries(PREGUNTAS.map((p) => [p.id, p.opc
 function Cita({ r, lang }: { r: Regla; lang: Lang }) {
   const t = TXT[lang];
   return (
-    <a href={`${FUENTES[r.fuente]}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
-      {t.fuente}: {lang === 'es' ? r.seccion_es : r.seccion_en} ↗
-    </a>
+    <>
+      <a href={`${FUENTES[r.fuente]}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+        {r.opinion ? t.foro : t.fuente}: {lang === 'es' ? r.seccion_es : r.seccion_en} ↗
+      </a>
+      {r.foro && (
+        <>
+          {' · '}
+          <a href={`${FUENTES[r.foro]}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+            {t.caso} ↗
+          </a>
+        </>
+      )}
+    </>
   );
 }
 
@@ -122,6 +141,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
   const [resp, setResp] = useState<Respuestas>(INICIAL);
   const [docs, setDocs] = useState<string[]>([]);
   const [causas, setCausas] = useState<Regla[] | null>(null);
+  const [sits, setSits] = useState<Regla[]>([]);
   const usoEnviado = useRef(false);
   const resultado = useRef<HTMLDivElement>(null);
 
@@ -133,6 +153,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
     e.preventDefault();
     const r = { ...resp, docs: docs.join(',') };
     setCausas(diagnosticar(r));
+    setSits(situaciones(r));
     if (!usoEnviado.current && !new URLSearchParams(window.location.search).has('prueba')) {
       usoEnviado.current = true;
       fetch('/api/interes', {
@@ -144,10 +165,12 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
   }
 
   const extra: Record<string, string> | undefined = causas
-    ? { ...resp, docs: docs.join(',') || 'ninguno', causas: causas.map((c) => c.id).join(',') }
+    ? // Tope del Worker: 20 campos. 14 respuestas + docs + causas + 3 del formulario + idioma_pagina = 20 (las
+      // situaciones se sacan de salio/mudanza/casa_recibos; no viajan aparte).
+      { ...resp, docs: docs.join(',') || 'ninguno', causas: causas.map((c) => c.id).join(',') }
     : undefined;
   const principal = causas?.[0];
-  const necesarias = principal ? Array.from(new Set(causas!.flatMap((c) => c.evidencia))) : [];
+  const necesarias = principal ? Array.from(new Set([...sits, ...causas!].flatMap((c) => c.evidencia))) : [];
 
   return (
     <>
@@ -202,6 +225,24 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
 
       {principal && (
         <div ref={resultado} tabIndex={-1} aria-live="polite" className="mt-8 outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30">
+          {sits.length > 0 && (
+            <div className="mb-6">
+              <p className="mono-label text-graphite">{t.situacion}</p>
+              <ul className="mt-2 divide-y divide-hair border-y border-obsidian">
+                {sits.map((s) => (
+                  <li key={s.id} className="py-4 text-[14.5px] leading-[1.55]" data-situacion={s.id}>
+                    <p className="text-[17px] font-semibold leading-[1.3] text-obsidian">{es ? s.causa_es : s.causa_en}</p>
+                    {s.opinion && <p className="mono-label mt-1 text-stone">{t.opinion}</p>}
+                    <p className="mt-1 text-charcoal">{es ? s.regla_es : s.regla_en}</p>
+                    <p className="mt-1 text-obsidian">{es ? s.corregir_es : s.corregir_en}</p>
+                    <p className="mt-1">
+                      <Cita r={s} lang={lang} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="border-y border-obsidian py-5">
             <p className="mono-label text-graphite">{t.probable}</p>
             <p className="mt-2 text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-obsidian" data-causa={principal.id}>
@@ -209,7 +250,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
             </p>
             <dl className="mt-4 grid gap-3 text-[14.5px] leading-[1.55]">
               <div>
-                <dt className="font-medium text-obsidian">{t.regla}</dt>
+                <dt className="font-medium text-obsidian">{principal.opinion ? t.opinion : t.regla}</dt>
                 <dd className="text-charcoal">{es ? principal.regla_es : principal.regla_en}</dd>
                 <dd className="mt-1">
                   <Cita r={principal} lang={lang} />
@@ -266,7 +307,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
                     </a>
                   </li>
                 ))}
-                {resp.apelaciones !== '0' && (
+                {(resp.apelaciones !== '0' || resp.salio === 'si') && (
                   <li className="py-2.5 text-[14px] leading-[1.5] text-charcoal">
                     <span aria-hidden className="mr-2 font-mono text-ash">
                       –

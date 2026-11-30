@@ -1,12 +1,17 @@
 {
-  "_nota": "Producto p-003. Reglas fijas del diagnóstico de Perfil de Google suspendido (0 tokens). Las lee el sitio (components/site/DiagnosticoPerfilSuspendido.tsx vía lib/perfilSuspendido.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-003/generar.py). Cada regla cita la página oficial de Google de donde sale; si Google cambia la página, cambia la regla aquí y las dos partes se enteran. «si» = lista de alternativas: basta que una coincida; dentro de una alternativa deben coincidir todas sus condiciones. Condición: {campo: [valores]} o {campo: {\"ninguno\": [valores]}} para campos de varias opciones separadas por coma. Revisado contra las páginas de Google el 29-nov-2026.",
+  "_nota": "Producto p-003. Reglas fijas del diagnóstico de Perfil de Google suspendido (0 tokens). Las lee el sitio (components/site/DiagnosticoPerfilSuspendido.tsx vía lib/perfilSuspendido.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-003/generar.py). Cada regla cita la página oficial de Google de donde sale; si Google cambia la página, cambia la regla aquí y las dos partes se enteran. «si» = lista de alternativas: basta que una coincida; dentro de una alternativa deben coincidir todas sus condiciones. Condición: {campo: [valores]} o {campo: {\"ninguno\": [valores]}} para campos de varias opciones separadas por coma. Revisado contra las páginas de Google el 29-nov-2026; preguntas salio/mudanza/casa_recibos, «situaciones», video y ya_negada agregados el 30-nov-2026. «situaciones» = avisos sobre el momento del caso (no son causa de suspensión): se muestran antes de la causa probable. «opinion: true» = sale del foro oficial de Google (Product Expert voluntario), no de una regla publicada: se rotula así.",
   "fuentes": {
     "pautas": "https://support.google.com/business/answer/3038177",
     "apelar": "https://support.google.com/business/answer/4569145",
     "prohibido": "https://support.google.com/business/answer/7400114",
     "herramienta": "https://support.google.com/business/?p=manage_appeals",
     "revision_adicional": "https://support.google.com/business/contact/local_appeals",
-    "restricciones": "https://myaccount.google.com/restrictions"
+    "restricciones": "https://myaccount.google.com/restrictions",
+    "video": "https://support.google.com/business/answer/14271705",
+    "hilo_sin_archivos": "https://support.google.com/business/thread/377417864",
+    "hilo_mudanza": "https://support.google.com/business/thread/412995803",
+    "hilo_casa": "https://support.google.com/business/thread/410593448",
+    "hilo_gratis": "https://support.google.com/business/thread/171774675"
   },
   "preguntas": [
     {
@@ -245,6 +250,40 @@
       ]
     },
     {
+      "id": "mudanza",
+      "es": "¿Te mudaste y tu perfil tiene la dirección oculta?",
+      "en": "Did you move, and does your profile have a hidden address?",
+      "opciones": [
+        [
+          "no",
+          "No",
+          "No"
+        ],
+        [
+          "si",
+          "Sí: me mudé y la dirección está oculta",
+          "Yes: I moved and the address is hidden"
+        ]
+      ]
+    },
+    {
+      "id": "casa_recibos",
+      "es": "¿Trabajas desde tu casa y no tienes recibos a nombre del negocio?",
+      "en": "Do you work from home with no bills in the business name?",
+      "opciones": [
+        [
+          "no",
+          "No (o no aplica)",
+          "No (or not my case)"
+        ],
+        [
+          "si",
+          "Sí: los recibos están a mi nombre, no del negocio",
+          "Yes: the bills are in my name, not the business"
+        ]
+      ]
+    },
+    {
       "id": "apelaciones",
       "es": "¿Ya apelaste?",
       "en": "Have you appealed already?",
@@ -263,6 +302,23 @@
           "varias",
           "Sí, varias veces",
           "Yes, several times"
+        ]
+      ]
+    },
+    {
+      "id": "salio",
+      "es": "¿Abriste la apelación y saliste sin subir archivos?",
+      "en": "Did you open the appeal and leave without uploading files?",
+      "opciones": [
+        [
+          "no",
+          "No",
+          "No"
+        ],
+        [
+          "si",
+          "Sí: entré a la herramienta y salí sin subirlos",
+          "Yes: I opened the tool and left without uploading"
         ]
       ]
     }
@@ -284,8 +340,8 @@
       ],
       [
         "fiscal",
-        "Certificado fiscal (EIN, sales tax)",
-        "Tax certificate (EIN, sales tax)"
+        "Aviso del IRS con tu EIN o certificado de sales tax",
+        "IRS EIN notice or sales tax certificate"
       ],
       [
         "recibo",
@@ -306,6 +362,16 @@
         "seguro",
         "Póliza de seguro del negocio",
         "Business insurance policy"
+      ],
+      [
+        "bond",
+        "Bond (fianza) de contratista",
+        "Contractor bond"
+      ],
+      [
+        "banco",
+        "Carta del banco a nombre del negocio",
+        "Bank letter in the business name"
       ]
     ]
   },
@@ -722,6 +788,11 @@
   },
   "no_hacer": [
     {
+      "fuente": "hilo_sin_archivos",
+      "es": "No abras la herramienta de apelaciones sin tener todos tus archivos listos: si entras y sales sin subirlos, Google puede dar tu única apelación por enviada.",
+      "en": "Do not open Google's appeal tool until every file is ready: if you open it and leave without uploading, Google can count it as your one appeal."
+    },
+    {
       "fuente": "apelar",
       "es": "No crees un perfil nuevo para el mismo negocio: Google lo dice en la página de apelación.",
       "en": "Do not create a new Business Profile for the same business: Google says so on its appeal page."
@@ -740,11 +811,189 @@
       "fuente": "pautas",
       "es": "No le agregues palabras al nombre, ni categorías de relleno, mientras esperas.",
       "en": "Do not add words to the name, or filler categories, while you wait."
+    },
+    {
+      "fuente": "hilo_gratis",
+      "es": "No pagues a quien te llame «de Google» para reinstalarte: Google no cobra por apelar.",
+      "en": "Do not pay anyone who calls you \"from Google\" to reinstate you: Google does not charge to appeal."
     }
   ],
   "ya_rechazada": {
     "fuente": "revision_adicional",
     "es": "Si ya te rechazaron la apelación, Google solo ofrece una revisión adicional, con evidencia que no mandaste la primera vez.",
     "en": "If your appeal was already denied, Google only offers an additional review, with evidence you did not send the first time."
+  },
+  "situaciones": [
+    {
+      "id": "apelacion_gastada",
+      "si": [
+        {
+          "salio": [
+            "si"
+          ]
+        }
+      ],
+      "fuente": "apelar",
+      "foro": "hilo_sin_archivos",
+      "seccion_es": "Las apelaciones solo se pueden enviar una vez",
+      "seccion_en": "Appeals can only be submitted once",
+      "causa_es": "Google pudo dar tu apelación por enviada.",
+      "causa_en": "Google may have counted your appeal as sent.",
+      "regla_es": "Google dice que la apelación se manda una sola vez y que las pruebas se suben dentro de ella. En el foro de Google, un negocio de jardinería abrió la herramienta, salió sin subir sus documentos y la apelación quedó contada como completa y negada.",
+      "regla_en": "Google says an appeal can only be submitted once and evidence is uploaded inside it. On Google's forum, a landscaping business opened the tool, left without uploading its documents, and the appeal was counted as complete and denied.",
+      "corregir_es": "No abras otra apelación: ya no hay. Pide la revisión adicional de Google con todos tus archivos escaneados en una carpeta desde antes de entrar.",
+      "corregir_en": "Do not open another appeal: there is none left. Request Google's additional review, with every file scanned into one folder before you start.",
+      "evidencia": []
+    },
+    {
+      "id": "mudanza_oculta",
+      "si": [
+        {
+          "mudanza": [
+            "si"
+          ]
+        }
+      ],
+      "fuente": "hilo_mudanza",
+      "opinion": true,
+      "seccion_es": "Foro oficial de Google, hilo de un negocio de HVAC que se mudó",
+      "seccion_en": "Google's official forum, thread of an HVAC business that moved",
+      "causa_es": "Te mudaste y tu perfil tiene la dirección oculta.",
+      "causa_en": "You moved and your profile has a hidden address.",
+      "regla_es": "Opinión de un Product Expert (voluntario del foro de Google, no es regla publicada): un perfil con dirección oculta queda anclado a la dirección original y, si te mudas, lo único que queda es crear y verificar un perfil nuevo en la dirección nueva.",
+      "regla_en": "Opinion of a Product Expert (a volunteer on Google's forum, not a published rule): a profile with a hidden address is permanently anchored to the original address, and if you move, the only option is to create and verify a new profile at the new address.",
+      "corregir_es": "Tómalo como opinión, no como regla: pregúntalo con tu caso en el foro oficial antes de decidir. Mientras tu apelación siga abierta no abras un perfil nuevo (eso sí lo dice Google).",
+      "corregir_en": "Treat it as an opinion, not a rule: ask with your case on the official forum before deciding. While your appeal is open, do not open a new profile (that one Google does say).",
+      "evidencia": []
+    },
+    {
+      "id": "casa_sin_recibos",
+      "si": [
+        {
+          "casa_recibos": [
+            "si"
+          ]
+        }
+      ],
+      "fuente": "hilo_casa",
+      "opinion": true,
+      "seccion_es": "Foro oficial de Google, hilo de un plomero que trabaja desde su casa",
+      "seccion_en": "Google's official forum, thread of a plumber working from home",
+      "causa_es": "Trabajas desde tu casa y no tienes recibos a nombre del negocio.",
+      "causa_en": "You work from home with no bills in the business name.",
+      "regla_es": "Google enumera registro, licencia, certificados fiscales y recibos de servicios. Para un plomero que trabaja desde su casa, un Product Expert (voluntario del foro de Google, no es regla publicada) pide adjuntar al menos 2 documentos.",
+      "regla_en": "Google lists registration, a license, tax certificates and utility bills. For a plumber working from home, a Product Expert (a volunteer on Google's forum, not a published rule) asks to attach at least 2 documents.",
+      "corregir_es": "Junta al menos 2 de esta lista alterna, todos con el mismo nombre del perfil: licencia estatal de tu oficio, bond de contratista, póliza de seguro del negocio, carta del banco y el aviso del IRS con tu EIN.",
+      "corregir_en": "Gather at least 2 from this alternate list, all with the same name as the profile: your state trade license, contractor bond, business insurance policy, a bank letter and the IRS notice with your EIN.",
+      "evidencia": [
+        "licencia",
+        "bond",
+        "seguro",
+        "banco",
+        "fiscal"
+      ]
+    }
+  ],
+  "video": {
+    "fuente": "video",
+    "requisitos_es": [
+      "Grabación en vivo, continua, sin cortes ni edición, de al menos 30 segundos.",
+      "Se graba y se sube desde el celular, dentro de tu Perfil de Negocio (Obtener verificación → Video del negocio).",
+      "Sin números de cuenta bancaria, fiscales ni de identificación, sin datos privados y sin caras de otras personas.",
+      "El nombre que se vea en el video debe ser el mismo del perfil."
+    ],
+    "requisitos_en": [
+      "Recorded live, one continuous take with no breaks or edits, at least 30 seconds long.",
+      "Recorded and uploaded from your phone, inside your Business Profile (Get verified → Business video).",
+      "No bank account, tax or ID numbers, no private info and no other people's faces.",
+      "The name shown in the video must match the profile."
+    ],
+    "domicilio_es": [
+      [
+        "0–10 s",
+        "Dónde operas",
+        "Letreros de la calle o puntos de referencia junto a tu dirección. Si trabajas desde casa, los de tu vecindario. Evita terrenos vacíos o lugares sin señas."
+      ],
+      [
+        "10–25 s",
+        "Que el negocio existe",
+        "Tus herramientas y equipo de trabajo, tarjetas de presentación o ropa con el nombre del negocio."
+      ],
+      [
+        "25–40 s",
+        "Que tú lo administras",
+        "Abre con tu llave la camioneta rotulada, o haz un servicio, o muestra un permiso, factura o recibo con el mismo nombre del perfil (tapando números de cuenta)."
+      ]
+    ],
+    "domicilio_en": [
+      [
+        "0–10 s",
+        "Where you operate",
+        "Street signs or landmarks next to your address. If you work from home, the ones in your neighborhood. Avoid empty land or places without markers."
+      ],
+      [
+        "10–25 s",
+        "That the business exists",
+        "Your tools and work equipment, business cards or apparel with the business name."
+      ],
+      [
+        "25–40 s",
+        "That you manage it",
+        "Unlock your branded van with your key, perform a service, or show a permit, invoice or utility bill with the same name as the profile (cover account numbers)."
+      ]
+    ],
+    "local_es": [
+      [
+        "0–10 s",
+        "La ubicación",
+        "Letreros de calle, número del edificio y negocios vecinos."
+      ],
+      [
+        "10–25 s",
+        "Que el negocio existe",
+        "El letrero fijo con el nombre del negocio, igual al del perfil, y la entrada o el mostrador."
+      ],
+      [
+        "25–40 s",
+        "Que tú lo administras",
+        "Algo a lo que solo entra el personal: abre la caja, la bodega o la cocina, o usa tu punto de venta."
+      ]
+    ],
+    "local_en": [
+      [
+        "0–10 s",
+        "The location",
+        "Street signs, building number and nearby businesses."
+      ],
+      [
+        "10–25 s",
+        "That the business exists",
+        "The permanent sign with the business name, matching the profile, and the entrance or counter."
+      ],
+      [
+        "25–40 s",
+        "That you manage it",
+        "Something only staff can access: open the register, storage room or kitchen, or use your point-of-sale system."
+      ]
+    ]
+  },
+  "ya_negada": {
+    "es": [
+      "La apelación se manda una sola vez: no abras otra.",
+      "Si tu cuenta de Google está restringida, primero apela la cuenta en myaccount.google.com/restrictions; mientras siga restringida, el perfil no se puede revisar.",
+      "Con la cuenta libre, pide la revisión adicional de Google y sube solo evidencia que no mandaste la primera vez, con el mismo nombre y dirección del perfil.",
+      "Antes de pedirla, corrige en el perfil lo que dice tu diagnóstico: si el perfil sigue igual, la revisión ve lo mismo."
+    ],
+    "en": [
+      "An appeal can only be submitted once: do not open another.",
+      "If your Google Account is restricted, appeal the account first at myaccount.google.com/restrictions; while it stays restricted, the profile cannot be reviewed.",
+      "With the account clear, request Google's additional review and upload only evidence you did not send the first time, with the same name and address as the profile.",
+      "Before requesting it, fix on the profile what your diagnosis says: if the profile is unchanged, the review sees the same thing."
+    ],
+    "fuentes": [
+      "apelar",
+      "restricciones",
+      "revision_adicional"
+    ]
   }
 }
