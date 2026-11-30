@@ -161,6 +161,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-ficha-google', '/en/google-my-business-management'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/agente-ficha-google`,
+          'es-MX': `${baseUrl}/agente-ficha-google`,
+          'en-US': `${baseUrl}/en/google-my-business-management`,
+          en: `${baseUrl}/en/google-my-business-management`,
+          'x-default': `${baseUrl}/agente-ficha-google`,
+        },
+      },
+    })),
     ...['/perfil-google-suspendido', '/en/suspended-google-business-profile'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

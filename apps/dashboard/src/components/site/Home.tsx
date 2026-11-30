@@ -197,6 +197,7 @@ const DEFENSA_HERO: { n: string; paso: string; dato: string }[] = [
 const TRAMOS: { href: string; label: string; que: string }[] = [
   { href: '/verificador-visibilidad-ia', label: 'Posicionamiento', que: 'que te encuentren en Google y en ChatGPT, Claude y Gemini' },
   { href: '/comercial-ia', label: 'Primera respuesta', que: 'en menos de 60 segundos, en el idioma de tu cliente' },
+  { href: '/agente-ficha-google', label: 'Ficha de Google', que: 'un agente publica cada semana y contesta cada reseña en su idioma' },
   { href: '/generador-saludo-buzon-de-voz', label: 'Buzón y llamada perdida', que: 'saludo bilingüe y SMS de vuelta cuando no contestas' },
   { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Seguimiento y traspaso', que: 'a tu vendedor con resumen y sin precios inventados' },
   { href: '/comercial-ia/contratistas', label: 'Por giro', que: 'contratistas: plomería, HVAC, electricidad, techos' },

@@ -1,0 +1,54 @@
+[
+  {
+    "estado": "listo",
+    "es": "Cortar el pasto un poco más alto en temporada de calor ayuda a que aguante mejor.\n\nEn Jardines Morales hacemos corte de pasto, poda de árboles y sistemas de riego.\n\nAtendemos en San Antonio, TX. Hablamos español e inglés. Escríbenos por WhatsApp desde este perfil.\n\n— Jardines Morales, San Antonio, TX",
+    "en": "Mowing a little higher in hot weather helps the lawn hold up better.\n\nAt Jardines Morales we do lawn mowing, tree trimming and sprinkler systems.\n\nWe serve San Antonio, TX. We speak English and Spanish. Message us on WhatsApp from this profile.\n\n— Jardines Morales, San Antonio, TX",
+    "resumen": "Cortar el pasto un poco más alto en temporada de calor ayuda a que aguante mejor",
+    "tipo": "publicacion",
+    "fecha": "2026-12-01",
+    "id": "2026-12-01-publicacion-001"
+  },
+  {
+    "estado": "listo",
+    "es": "Gracias a cada cliente que nos deja su reseña: la leemos todas y la contestamos.\n\nEn Jardines Morales hacemos corte de pasto, poda de árboles y sistemas de riego.\n\nAtendemos en San Antonio, TX. Hablamos español e inglés. Escríbenos por WhatsApp desde este perfil.\n\n— Jardines Morales, San Antonio, TX",
+    "en": "Thank you to every customer who leaves a review: we read and reply to every one.\n\nAt Jardines Morales we do lawn mowing, tree trimming and sprinkler systems.\n\nWe serve San Antonio, TX. We speak English and Spanish. Message us on WhatsApp from this profile.\n\n— Jardines Morales, San Antonio, TX",
+    "resumen": "Gracias a cada cliente que nos deja su reseña: la leemos todas y la contestamos.",
+    "tipo": "publicacion",
+    "fecha": "2026-12-01",
+    "id": "2026-12-01-publicacion-002"
+  },
+  {
+    "estrellas": 5,
+    "idioma": "es",
+    "resena": "Llegaron puntuales y fueron muy amables. El jardín quedó excelente.",
+    "respuesta": "Muchas gracias por tu reseña. Nos alegra que llegáramos a tiempo: sabemos que tu tiempo cuenta. Le pasamos tus palabras al equipo que te atendió. Te esperamos de nuevo. — Jardines Morales",
+    "estado": "listo",
+    "resumen": "5★ es: Llegaron puntuales y fueron muy amables. El jardín quedó exc",
+    "tipo": "resena",
+    "fecha": "2026-12-01",
+    "id": "2026-12-01-resena-003"
+  },
+  {
+    "estrellas": 4,
+    "idioma": "en",
+    "resena": "Great job on the lawn and a friendly crew. They came a day later than planned.",
+    "respuesta": "Thank you for your review and for trusting us. We will pass your words on to the team that helped you. We are glad the result turned out the way you expected. We understand how frustrating waiting is, and we want to look into what happened with the timing. Hope to see you again. — Jardines Morales",
+    "estado": "listo",
+    "resumen": "4★ en: Great job on the lawn and a friendly crew. They came a day l",
+    "tipo": "resena",
+    "fecha": "2026-12-01",
+    "id": "2026-12-01-resena-004"
+  },
+  {
+    "estrellas": 2,
+    "idioma": "es",
+    "resena": "Los esperé toda la mañana y nadie me avisó que no iban a llegar.",
+    "respuesta": "Lamentamos que tu experiencia no fuera la que esperabas. Entendemos lo molesto que es esperar y queremos revisar qué pasó con el horario. Por favor contáctanos al número o al WhatsApp de este perfil y lo vemos contigo. — Jardines Morales",
+    "estado": "espera_dueño",
+    "resumen": "2★ es: Los esperé toda la mañana y nadie me avisó que no iban a lle",
+    "whatsapp_dueno": "Hola, Jardines Morales. Llegó una reseña de 2 estrellas en Google:\n«Los esperé toda la mañana y nadie me avisó que no iban a llegar.»\n\nRespuesta propuesta (español):\n«Lamentamos que tu experiencia no fuera la que esperabas. Entendemos lo molesto que es esperar y queremos revisar qué pasó con el horario. Por favor contáctanos al número o al WhatsApp de este perfil y lo vemos contigo. — Jardines Morales»\n\nContesta SÍ para publicarla tal cual, o mándame tu cambio. No se publica nada sin tu visto bueno.",
+    "tipo": "resena",
+    "fecha": "2026-12-01",
+    "id": "2026-12-01-resena-005"
+  }
+]

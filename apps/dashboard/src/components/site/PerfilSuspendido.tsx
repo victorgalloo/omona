@@ -167,6 +167,15 @@ const T = {
         'No. Apelar es gratis y el diagnóstico de esta página también. Lo que se paga aquí es el expediente: la carta en español e inglés, la lista de evidencias para tu causa y el guion de video. Si alguien te llama «de Google» para cobrarte la reinstalación, no es Google.',
       ],
     ],
+    siguiente: (
+      <>
+        <span className="font-medium text-obsidian">Siguiente paso, cuando vuelva tu perfil:</span> que no se quede abandonado. El{' '}
+        <Link href="/agente-ficha-google" className={ligaCls}>
+          Agente de ficha de Google
+        </Link>{' '}
+        publica cada semana y contesta cada reseña en su idioma; lo delicado te lo pregunta antes por WhatsApp.
+      </>
+    ),
     otro: { href: EN_PATH, label: 'English version' },
   },
   en: {
@@ -269,6 +278,15 @@ const T = {
         'No. Appealing is free, and so is the diagnosis on this page. What you pay for here is the kit: the letter in English and Spanish, the evidence list for your cause and the video script. If someone calls you “from Google” to charge for reinstatement, it is not Google.',
       ],
     ],
+    siguiente: (
+      <>
+        <span className="font-medium text-obsidian">Next step, once your profile is back:</span> keep it from going stale. The{' '}
+        <Link href="/en/google-my-business-management" className={ligaCls}>
+          Google My Business Management Agent
+        </Link>{' '}
+        posts every week and replies to every review in its language, and asks you on WhatsApp before anything sensitive.
+      </>
+    ),
     otro: { href: ES_PATH, label: 'Versión en español' },
   },
 };
@@ -449,6 +467,9 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
+            <p className="mt-10 max-w-[72ch] border-y border-hair py-4 text-pretty text-[15px] leading-[1.55] text-charcoal" data-siguiente="p-006">
+              {t.siguiente}
+            </p>
             <p className="mt-8 text-[13px] text-stone">
               <Link href={t.otro.href} className={ligaCls}>
                 {t.otro.label} →

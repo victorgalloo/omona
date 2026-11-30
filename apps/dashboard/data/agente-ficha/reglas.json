@@ -1,0 +1,139 @@
+{
+  "_nota": "Producto p-006 · diagnóstico de la ficha de Google (0 tokens). Lo lee IGUAL la página (src/lib/agenteFicha.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-006/agente.py, comando alta). Cada pregunta vale 10 puntos (total 100); la opción da sus puntos y, si no da los 10, su acción entra a la primera semana del agente. Cada regla cita su página oficial de ayuda de Google (revisadas el 30-nov-2026).",
+  "fuentes": {
+    "verificar": "https://support.google.com/business/answer/7107242",
+    "categoria": "https://support.google.com/business/answer/7249669",
+    "festivos": "https://support.google.com/business/answer/6303076",
+    "editar": "https://support.google.com/business/answer/3039617",
+    "servicios": "https://support.google.com/business/answer/9455399",
+    "fotos": "https://support.google.com/business/answer/6103862",
+    "publicaciones": "https://support.google.com/business/answer/7342169",
+    "resenas": "https://support.google.com/business/answer/3474050",
+    "pedir_resenas": "https://support.google.com/business/answer/3474122",
+    "chat": "https://support.google.com/business/answer/15013580",
+    "administradores": "https://support.google.com/business/answer/3403100",
+    "terceros": "https://support.google.com/business/answer/7353941",
+    "terceros_consejos": "https://support.google.com/business/answer/7163406",
+    "pautas": "https://support.google.com/business/answer/3038177"
+  },
+  "preguntas": [
+    {
+      "id": "verificada",
+      "es": "¿Tu ficha de Google está verificada?",
+      "en": "Is your Google Business Profile verified?",
+      "opciones": [["si", "Sí, está verificada", "Yes, it is verified", 10], ["nose", "No sé", "I don't know", 3], ["no", "No, o no tengo acceso", "No, or I have no access", 0]],
+      "fuente": "verificar",
+      "seccion_es": "Verifica tu negocio en Google",
+      "seccion_en": "Verify your business on Google",
+      "accion_es": "Antes que nada: confirmar que la ficha esté verificada y que tú seas el propietario. Sin eso nadie puede editarla ni contestar reseñas; te pasamos los pasos de Google y la verificas tú.",
+      "accion_en": "First things first: confirm the profile is verified and you are its owner. Without that nobody can edit it or reply to reviews; we send you Google's steps and you verify it."
+    },
+    {
+      "id": "categoria",
+      "es": "Tu categoría principal es…",
+      "en": "Your primary category is…",
+      "opciones": [["especifica", "Específica (p. ej. «Plomero», «Taller mecánico»)", "Specific (e.g. “Plumber”, “Auto repair shop”)", 10], ["general", "General (p. ej. «Contratista», «Servicios»)", "General (e.g. “Contractor”, “Service”)", 4], ["nose", "No sé cuál tengo", "I don't know which one", 2]],
+      "fuente": "categoria",
+      "seccion_es": "Administra la categoría de tu negocio",
+      "seccion_en": "Manage your business category",
+      "accion_es": "Proponerte la categoría principal más específica para lo que haces y las secundarias que sí apliquen. No se cambia sin tu sí por escrito.",
+      "accion_en": "Propose the most specific primary category for what you do, plus the secondary ones that really apply. Nothing changes without your written yes."
+    },
+    {
+      "id": "horario",
+      "es": "Tu horario en Google…",
+      "en": "Your hours on Google…",
+      "opciones": [["festivos", "Está al día, con horario de días festivos", "Are up to date, with holiday hours", 10], ["normal", "Tiene el horario normal, sin festivos", "Show regular hours, no holiday hours", 6], ["viejo", "Está desactualizado o no tiene horario", "Are outdated or missing", 0]],
+      "fuente": "festivos",
+      "seccion_es": "Cómo configurar horarios especiales",
+      "seccion_en": "How to set Special hours",
+      "accion_es": "Dejar tu horario como lo trabajas hoy y cargar el de los próximos días festivos, para que nadie llegue o llame con la puerta cerrada.",
+      "accion_en": "Set your hours as you work today and load the upcoming holiday hours, so nobody shows up or calls while you are closed."
+    },
+    {
+      "id": "servicios_ficha",
+      "es": "¿Tus servicios están capturados en la ficha?",
+      "en": "Are your services listed on the profile?",
+      "opciones": [["todos", "Sí, todos", "Yes, all of them", 10], ["algunos", "Algunos", "Some", 5], ["ninguno", "Ninguno", "None", 0]],
+      "fuente": "servicios",
+      "seccion_es": "Administra tus servicios en tu Perfil de Negocio",
+      "seccion_en": "Manage your services on your Business Profile",
+      "accion_es": "Capturar cada servicio que ofreces, con su descripción en español e inglés (sin teléfonos ni precios en el nombre, como pide Google).",
+      "accion_en": "List every service you offer, with its description in English and Spanish (no phone numbers or prices in the name, as Google asks)."
+    },
+    {
+      "id": "descripcion",
+      "es": "La descripción del negocio…",
+      "en": "The business description…",
+      "opciones": [["dos", "Está en español e inglés", "Is in English and Spanish", 10], ["una", "Está en un solo idioma", "Is in one language only", 7], ["no", "No tiene descripción", "Is missing", 0]],
+      "fuente": "editar",
+      "seccion_es": "Edita tu Perfil de Negocio (descripción)",
+      "seccion_en": "Edit your Business Profile (description)",
+      "accion_es": "Escribir tu descripción en español e inglés dentro de los 750 caracteres que permite Google, sin ligas ni promociones; la apruebas antes de subirla.",
+      "accion_en": "Write your description in English and Spanish within Google's 750-character limit, with no links or promotions; you approve it before it goes up."
+    },
+    {
+      "id": "fotos",
+      "es": "Fotos subidas en los últimos 90 días",
+      "en": "Photos added in the last 90 days",
+      "opciones": [["tres", "3 o más", "3 or more", 10], ["pocas", "1 o 2", "1 or 2", 5], ["ninguna", "Ninguna o no sé", "None or I don't know", 0]],
+      "fuente": "fotos",
+      "seccion_es": "Administra las fotos y los videos de tu Perfil de Negocio",
+      "seccion_en": "Manage your Business Profile photos & videos",
+      "accion_es": "Pedirte por WhatsApp fotos reales de tu trabajo y subirlas con nombre y descripción, en el formato que pide Google (JPG o PNG, de 10 KB a 5 MB).",
+      "accion_en": "Ask you on WhatsApp for real photos of your work and upload them with a name and description, in Google's format (JPG or PNG, 10 KB to 5 MB)."
+    },
+    {
+      "id": "publicacion",
+      "es": "Última publicación en la ficha",
+      "en": "Last post on the profile",
+      "opciones": [["reciente", "En los últimos 30 días", "In the last 30 days", 10], ["vieja", "Hace más de 30 días", "More than 30 days ago", 4], ["nunca", "Nunca he publicado", "I have never posted", 0]],
+      "fuente": "publicaciones",
+      "seccion_es": "Crea y administra publicaciones en tu Perfil de Negocio",
+      "seccion_en": "Create & manage posts on your Business Profile",
+      "accion_es": "Arrancar la publicación semanal en español e inglés con tus fotos, sin teléfono en el texto (Google puede rechazar la publicación si lo trae).",
+      "accion_en": "Start the weekly post in English and Spanish with your photos, with no phone number in the text (Google may reject a post that has one)."
+    },
+    {
+      "id": "sin_contestar",
+      "es": "Reseñas sin contestar",
+      "en": "Unanswered reviews",
+      "opciones": [["ninguna", "Ninguna: contesto todas", "None: I reply to all of them", 10], ["algunas", "Algunas", "Some", 5], ["mayoria", "La mayoría o todas", "Most or all of them", 0], ["sin_resenas", "Todavía no tengo reseñas", "I have no reviews yet", 5]],
+      "fuente": "resenas",
+      "seccion_es": "Administra las reseñas de clientes",
+      "seccion_en": "Manage customer reviews",
+      "accion_es": "Contestar las reseñas pendientes, cada una en el idioma en que se escribió; las de 3 estrellas o menos te llegan antes por WhatsApp para tu visto bueno.",
+      "accion_en": "Reply to the pending reviews, each in the language it was written in; the ones with 3 stars or fewer reach you on WhatsApp first for your approval.",
+      "accion_sin_es": "Darte tu liga para pedir reseñas a clientes reales, sin ofrecer nada a cambio: Google lo trata como contenido falso.",
+      "accion_sin_en": "Give you your link to ask real customers for reviews, offering nothing in return: Google treats incentives as fake content.",
+      "fuente_sin": "pedir_resenas"
+    },
+    {
+      "id": "tarda",
+      "es": "¿Cuánto tardas en contestar una reseña?",
+      "en": "How long do you take to reply to a review?",
+      "opciones": [["dia", "El mismo día o al siguiente", "Same day or the next one", 10], ["semana", "En la semana", "Within the week", 6], ["nunca", "Más de una semana, o no contesto", "Over a week, or I don't reply", 0]],
+      "fuente": "resenas",
+      "seccion_es": "Administra las reseñas de clientes",
+      "seccion_en": "Manage customer reviews",
+      "accion_es": "Dejar la respuesta lista en máximo 1 día hábil desde que llega la reseña, escrita para esa reseña y no con plantilla.",
+      "accion_en": "Have each reply ready within 1 business day of the review, written for that review and not from a template."
+    },
+    {
+      "id": "liga",
+      "es": "La ficha liga a…",
+      "en": "The profile links to…",
+      "opciones": [["ambos", "Mi sitio web y mi WhatsApp o mensajes", "My website and my WhatsApp or texting", 10], ["uno", "Solo uno de los dos", "Only one of the two", 6], ["ninguno", "Ninguno", "Neither", 0]],
+      "fuente": "editar",
+      "seccion_es": "Edita tu Perfil de Negocio (sitio web y chat)",
+      "seccion_en": "Edit your Business Profile (website and chat)",
+      "accion_es": "Poner la liga a tu sitio y, si quieres, la opción de WhatsApp o mensajes que Google permite en perfiles verificados, para que te escriban desde la ficha.",
+      "accion_en": "Add your website link and, if you want, the WhatsApp or texting option Google allows on verified profiles, so customers can message you from the profile."
+    }
+  ],
+  "bandas": [
+    {"min": 80, "id": "al_dia", "es": "Al día", "en": "Up to date", "lectura_es": "Tu ficha está cuidada. El agente la mantiene así: publicación semanal y respuesta a cada reseña.", "lectura_en": "Your profile is in good shape. The agent keeps it that way: a weekly post and a reply to every review."},
+    {"min": 40, "id": "a_medias", "es": "A medias", "en": "Half done", "lectura_es": "La ficha existe pero le faltan piezas que un cliente nota: lo de abajo es lo que haría el agente la primera semana.", "lectura_en": "The profile exists but is missing pieces a customer notices: below is what the agent would do in week one."},
+    {"min": 0, "id": "abandonada", "es": "Abandonada", "en": "Abandoned", "lectura_es": "Quien te encuentra en Google ve una ficha sin cuidar. Lo de abajo es lo que haría el agente la primera semana, en este orden.", "lectura_en": "Whoever finds you on Google sees a neglected profile. Below is what the agent would do in week one, in this order."}
+  ]
+}

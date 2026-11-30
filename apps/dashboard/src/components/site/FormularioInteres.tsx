@@ -79,7 +79,7 @@ export function FormularioInteres({
   campos: Campo[];
   boton: string;
   /** Casilla extra obligatoria (p. ej. «soy dueño o administrador del dominio»). */
-  casilla?: { name: string; label: string };
+  casilla?: { name: string; label: string; error?: string };
   /** Datos que la página ya tiene (p. ej. respuestas de un diagnóstico): viajan con la solicitud. */
   extra?: Record<string, string>;
 }) {
@@ -111,7 +111,7 @@ export function FormularioInteres({
     for (const c of campos) datos[c.name] = String(f.get(c.name) || '').trim();
     if (casilla) {
       if (!f.get(casilla.name)) {
-        setError(t.error[casilla.name] || t.error.autorizacion);
+        setError(casilla.error || t.error[casilla.name] || t.error.autorizacion);
         return;
       }
       datos[casilla.name] = 'sí';

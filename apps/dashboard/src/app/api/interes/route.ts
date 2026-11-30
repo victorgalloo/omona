@@ -58,7 +58,8 @@ export async function POST(req: Request) {
     if (b.privacidad !== true) return no('privacidad', 422);
     // Productos de seguridad: solo con autorización del dueño del dominio (la casilla del formulario manda 'sí').
     if ('autorizacion' in campos && campos.autorizacion !== 'sí') return no('autorizacion', 422);
-    if (b.producto === 'p-002' && campos.autorizacion !== 'sí') return no('autorizacion', 422);
+    // p-002 (dominio) y p-006 (administrar la ficha de Google del negocio): siempre con la casilla del dueño.
+    if ((b.producto === 'p-002' || b.producto === 'p-006') && campos.autorizacion !== 'sí') return no('autorizacion', 422);
     if (campos.dominio) {
       const d = campos.dominio.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
       if (!DOMINIO.test(d)) return no('dominio', 422);
