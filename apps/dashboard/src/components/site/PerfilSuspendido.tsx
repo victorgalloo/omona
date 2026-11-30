@@ -174,7 +174,7 @@ const T = {
     nombre: 'Suspended Google Business Profile? Reinstatement Appeal Kit',
     title: 'Google Business Profile Suspended? Appeal Kit | Omona',
     desc: 'Free diagnosis against Google’s rules: probable cause, what to fix and what not to do. Bilingual appeal kit, USD 49 one time.',
-    pregunta: 'Bilingual appeal kit · English and Spanish',
+    pregunta: 'Suspended Google Business Profile Appeal Kit · English and Spanish',
     resultado:
       'You learn the probable cause of the suspension under Google’s published rules and what to fix before appealing, and you get your appeal kit in English and Spanish, ready to send.',
     para: 'For Hispanic-owned US service-area businesses: plumbing, HVAC, roofing, towing, locksmiths, cleaning.',
