@@ -147,6 +147,7 @@ const AREAS_HERO: AreaHero[] = [
       { href: '/blog/procesos-comerciales-ia-whatsapp-arquitectura', label: 'Arquitectura comercial con IA' },
       { href: '/blog/agentes-en-jerarquia-gerentes-subagentes', label: 'Agentes en jerarquía' },
       { href: '/verificador-embudo-bilingue', label: 'Mide tu sitio gratis' },
+      { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón bilingüe' },
       { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026: 534 negocios hispanos' },
     ],
   },
@@ -367,6 +368,7 @@ function Productos() {
                   Verificadores gratuitos que contestan una pregunta real:{' '}
                   <Link href="/verificador-visibilidad-ia" className={ligaCls}>visibilidad en Google y asistentes de IA</Link>,{' '}
                   <Link href="/verificador-embudo-bilingue" className={ligaCls}>respuesta rápida</Link>,{' '}
+                  <Link href="/generador-saludo-buzon-de-voz" className={ligaCls}>saludo de buzón bilingüe</Link>,{' '}
                   <Link href="/verificador-dmarc-spf" className={ligaCls}>SPF/DMARC</Link>,{' '}
                   <Link href="/verificador-registro-spf" className={ligaCls}>registro SPF</Link> y{' '}
                   <Link href="/verificador-cabeceras-seguridad" className={ligaCls}>cabeceras de seguridad</Link>.

@@ -31,6 +31,8 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/commercial-ai/contractors', label: 'Contractor Answering Service (EN)' },
       { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-Lead Checker (EN)' },
+      { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón' },
+      { href: '/en/voicemail-greeting-generator', label: 'Voicemail Greeting Generator (EN)' },
       { href: '/seguridad', label: 'Ciberseguridad e IA' },
       { href: '/en/security', label: 'Security (EN)' },
       { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },

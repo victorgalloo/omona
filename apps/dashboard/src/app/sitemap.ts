@@ -86,6 +86,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/generador-saludo-buzon-de-voz', '/en/voicemail-greeting-generator'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/generador-saludo-buzon-de-voz`,
+          'es-MX': `${baseUrl}/generador-saludo-buzon-de-voz`,
+          'en-US': `${baseUrl}/en/voicemail-greeting-generator`,
+          en: `${baseUrl}/en/voicemail-greeting-generator`,
+          'x-default': `${baseUrl}/en/voicemail-greeting-generator`,
+        },
+      },
+    })),
     ...['/verificador-dmarc-spf', '/en/dmarc-spf-checker'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
