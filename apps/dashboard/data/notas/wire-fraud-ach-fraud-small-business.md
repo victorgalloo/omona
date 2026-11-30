@@ -70,7 +70,7 @@ For a 5–50 person business, a reasonable "risk-based process" fits on one page
 3. **Hold the first payment.** 24 hours on any first payment to a new account; small test credits are not verification.
 4. **Bank tools.** Positive Pay for checks, ACH Positive Pay or ACH debit blocks on the operating account, and alerts on every outgoing wire.
 5. **Verify the payee's tax ID.** If you file Forms 1099, the IRS TIN Matching program checks the name and TIN on a W-9 before you pay a new subcontractor.
-6. **Lock the mailbox.** MFA for everyone, no automatic external forwarding, DMARC moving from `p=none` to `p=quarantine` and then `p=reject`.
+6. **Lock the mailbox.** MFA for everyone, no automatic external forwarding, DMARC moving from `p=none` to `p=quarantine` and then `p=reject`. DMARC does not cover look-alike domains: see [how to stop email spoofing and look-alikes](/blog/how-to-stop-email-spoofing-lookalike-domains).
 7. **Rehearse the bad day.** Your bank's fraud line, your insurer's claims number and ic3.gov, on the same sheet. Cyber insurance applications commonly ask about these same controls.
 
 Want this done for your own domain? The [Wire Fraud Protection Kit](/en/wire-fraud-protection-kit) (USD 199, one time) brings the exact SPF, DKIM and DMARC records for your email provider, the dated plan to `p=reject` and this callback protocol in Spanish and English, ready to sign.

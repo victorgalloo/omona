@@ -72,7 +72,12 @@ const T = {
         <Link href="/blog/fraude-ach-wire-facturas-falsas-contratistas" className={ligaCls}>
           medición propia, 26-nov-2026
         </Link>
-        ). Los registros cierran tu dominio exacto; el protocolo frena el cambio de cuenta aunque el correo se vea legítimo.
+        ). Los registros cierran tu dominio exacto; el protocolo frena el cambio de cuenta aunque el correo se vea legítimo o
+        llegue de un{' '}
+        <Link href="/blog/suplantacion-correo-dominios-parecidos" className={ligaCls}>
+          dominio parecido al tuyo
+        </Link>
+        .
       </>
     ),
     muestraH: 'Muestra: el protocolo completo',
@@ -121,7 +126,7 @@ const T = {
   en: {
     path: EN_PATH,
     nombre: 'Wire Fraud Protection Kit',
-    title: 'Wire Fraud Protection Kit for Small Business | Omona',
+    title: 'Wire Fraud Protection Kit: Stop ACH Fraud | Omona',
     desc: 'SPF, DKIM and DMARC records for your email provider plus a bilingual protocol to verify bank account changes before paying. USD 199, one time.',
     eyebrow: 'Defensive cybersecurity · Wire & ACH fraud',
     para: 'For Hispanic-owned US businesses (contractors, logistics, real estate, professional firms) that send or receive invoice payments by wire or ACH on Google Workspace or Microsoft 365, and whose domain has no enforced DMARC.',
@@ -151,7 +156,12 @@ const T = {
         <Link href="/blog/wire-fraud-ach-fraud-small-business" className={ligaCls}>
           own measurement, Nov 26, 2026
         </Link>
-        ). The records lock your exact domain; the protocol stops the account change even when the email looks legitimate.
+        ). The records lock your exact domain; the protocol stops the account change even when the email looks legitimate or
+        comes from a{' '}
+        <Link href="/blog/how-to-stop-email-spoofing-lookalike-domains" className={ligaCls}>
+          look-alike domain
+        </Link>
+        .
       </>
     ),
     muestraH: 'Sample: the full protocol',

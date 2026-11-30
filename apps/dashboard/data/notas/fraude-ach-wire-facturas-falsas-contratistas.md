@@ -72,7 +72,7 @@ Para un negocio de 5 a 50 personas, un «proceso basado en riesgo» razonable ca
 3. **Retén el primer pago.** 24 horas para cualquier primer pago a una cuenta nueva; los microdepósitos de prueba no son verificación.
 4. **Herramientas del banco.** Positive Pay para cheques, ACH Positive Pay o bloqueo de débitos ACH en la cuenta operativa, y alertas en cada *wire* saliente.
 5. **Verifica el TIN del subcontratista.** Si presentas formularios 1099, el programa *TIN Matching* del IRS comprueba el nombre y el TIN del W-9 antes de pagarle a un subcontratista nuevo.
-6. **Cierra el buzón.** MFA para todos, sin reenvío automático externo, y DMARC de `p=none` a `p=quarantine` y luego a `p=reject`.
+6. **Cierra el buzón.** MFA para todos, sin reenvío automático externo, y DMARC de `p=none` a `p=quarantine` y luego a `p=reject`. DMARC no cubre los dominios parecidos al tuyo: [cómo evitar la suplantación de correo y los dominios parecidos](/blog/suplantacion-correo-dominios-parecidos).
 7. **Ensaya el mal día.** La línea de fraude de tu banco, el número de siniestros de tu aseguradora e ic3.gov en la misma hoja. Los cuestionarios de *cyber insurance* suelen preguntar por estos mismos controles.
 
 ¿Lo quieres hecho para tu dominio? El [Kit anti-desvío de pagos](/kit-anti-desvio-pagos) (USD 199 una vez) trae los registros SPF, DKIM y DMARC exactos para tu proveedor de correo, el plan con fechas hasta `p=reject` y este protocolo de llamada en español e inglés, listo para firmar.
