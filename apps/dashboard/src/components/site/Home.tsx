@@ -345,6 +345,10 @@ function Productos() {
             <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con
             las reglas de Google y expediente de apelación en español e inglés, USD 99 una vez.
           </Vin>
+          <Vin>
+            <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business Hub,
+            Bing y Yelp, con el dato de 596 negocios hispanos.
+          </Vin>
           <li>
             <details className={GRUPO[1]}>
               <summary className={`${sumCls} text-pretty text-[15px] leading-[1.5] text-charcoal`}>

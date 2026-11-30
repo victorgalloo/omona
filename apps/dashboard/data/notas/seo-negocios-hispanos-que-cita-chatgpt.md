@@ -91,4 +91,6 @@ Dejamos preguntas de este tema en seguimiento semanal en ChatGPT, Gemini y Googl
 
 **¿Necesito mi sitio en español y en inglés?** Si atiendes en los dos idiomas, sí. Las 6 páginas citadas para la pregunta de Estados Unidos declaran su versión en el otro idioma.
 
+Siguiente paso para un negocio local: [cómo aparecer en ChatGPT con tu negocio](/blog/como-aparecer-en-chatgpt-negocio) (Business Hub, Bing, Yelp).
+
 Más sobre [posicionamiento SEO + GEO en Omona](/#posicionamiento) y sobre cómo trabajamos en la [base de conocimiento](/conocimiento). Contacto: [victor@omona.tech](mailto:victor@omona.tech). Versión en inglés: [SEO for Hispanic businesses: what ChatGPT cites](/blog/seo-hispanic-businesses-what-chatgpt-cites).

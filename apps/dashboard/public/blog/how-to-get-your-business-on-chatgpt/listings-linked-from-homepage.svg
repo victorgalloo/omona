@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="Bar chart of 596 Hispanic-owned US business homepages: 62.2% link to Facebook, 45.1% have a clickable phone, 16.3% link to Google Maps, 15.9% declare name, address and phone in structured data, 2.3% link to Yelp, 2.3% have sameAs to a listing, 0.2% link to Bing, 0% link to Apple Maps.">
+<rect width="920" height="440" fill="#fafafa"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#111111">
+<text x="32" y="36" font-size="11" fill="#666666" letter-spacing="0.06em">WHAT 596 HISPANIC-OWNED US BUSINESS HOMEPAGES LINK TO · NOV 30, 2026</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#e5e5e5" stroke-width="1"/>
+<text x="32" y="86" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to Facebook</text>
+<rect x="440" y="72" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="72" width="236.5" height="18" rx="3" fill="#7d7d7d"/>
+<text x="832" y="86" font-size="12">62.2%</text>
+<text x="32" y="126" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Clickable phone (tel:)</text>
+<rect x="440" y="112" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="112" width="171.5" height="18" rx="3" fill="#7d7d7d"/>
+<text x="832" y="126" font-size="12">45.1%</text>
+<text x="32" y="166" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to Google Maps</text>
+<rect x="440" y="152" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="152" width="61.8" height="18" rx="3" fill="#7d7d7d"/>
+<text x="832" y="166" font-size="12">16.3%</text>
+<text x="32" y="206" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Name + address + phone in structured data</text>
+<rect x="440" y="192" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="192" width="60.6" height="18" rx="3" fill="#7d7d7d"/>
+<text x="832" y="206" font-size="12">15.9%</text>
+<text x="32" y="246" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to Yelp</text>
+<rect x="440" y="232" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="232" width="8.9" height="18" rx="3" fill="#297a3a"/>
+<text x="832" y="246" font-size="12">2.3%</text>
+<text x="32" y="286" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">sameAs pointing to a listing</text>
+<rect x="440" y="272" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="272" width="8.9" height="18" rx="3" fill="#297a3a"/>
+<text x="832" y="286" font-size="12">2.3%</text>
+<text x="32" y="326" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to Bing</text>
+<rect x="440" y="312" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="440" y="312" width="1.5" height="18" rx="3" fill="#297a3a"/>
+<text x="832" y="326" font-size="12">0.2%</text>
+<text x="32" y="366" font-size="12" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to Apple Maps</text>
+<rect x="440" y="352" width="380" height="18" rx="3" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="832" y="366" font-size="12">0%</text>
+<text x="32" y="410" font-size="11" fill="#666666">Green = what ChatGPT reads (BrightLocal). Passive read, 1 GET per homepage, floor. omona.tech</text>
+</g></svg>

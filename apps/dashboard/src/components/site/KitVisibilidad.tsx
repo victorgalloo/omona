@@ -107,7 +107,12 @@ const T = {
         ({b.fecha}): {b.pasa.llms_txt} % tiene llms.txt, {b.pasa.description} % una descripción del largo correcto y {b.pasa.h1} % un solo H1.{' '}
           </>
         ) : null}
-        El verificador te dice qué falla; el kit trae lo que falta, escrito para tu negocio.
+        El verificador te dice qué falla; el kit trae lo que falta, escrito para tu negocio. Antes, reclama tu negocio en ChatGPT y en las
+        fichas que sí lee:{' '}
+        <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>
+          cómo aparecer en ChatGPT
+        </Link>
+        .
       </>
     ),
     muestraH: 'Muestra de un kit',
@@ -181,7 +186,12 @@ const T = {
         ({b.fecha}): {b.pasa.llms_txt}% have an llms.txt, {b.pasa.description}% a description of the right length and {b.pasa.h1}% a single H1.{' '}
           </>
         ) : null}
-        The checker tells you what fails; the kit brings what is missing, written for your business.
+        The checker tells you what fails; the kit brings what is missing, written for your business. First, claim your business in ChatGPT and
+        in the listings it reads:{' '}
+        <Link href="/blog/how-to-get-your-business-on-chatgpt" className={ligaCls}>
+          how to get your business on ChatGPT
+        </Link>
+        .
       </>
     ),
     muestraH: 'Sample kit',

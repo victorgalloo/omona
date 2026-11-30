@@ -91,4 +91,6 @@ We left questions on this topic on weekly tracking across ChatGPT, Gemini and Go
 
 **Do I need my site in Spanish and English?** If you serve customers in both, yes. All 6 pages cited for the US question declare their version in the other language.
 
+Next step for a local business: [how to get your business on ChatGPT](/blog/how-to-get-your-business-on-chatgpt) (Business Hub, Bing, Yelp).
+
 More on [SEO + GEO positioning at Omona](/#posicionamiento) and on how we work in the [knowledge base](/en/knowledge). Contact: [victor@omona.tech](mailto:victor@omona.tech). Spanish version: [SEO para negocios hispanos: qué cita ChatGPT](/blog/seo-negocios-hispanos-que-cita-chatgpt).
