@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { markdownToHtml } from '@/lib/geo/markdown';
 import { fechaCorta, getNotas, type Nota } from '@/lib/notas';
 import { AUTOR, BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
+import { getVideo } from '@/lib/videos';
+import { VideoNota } from '@/components/site/VideoNota';
 import ossData from '../../../data/oss/oss.json';
 import { Logo } from '@/components/shared/Logo';
 
@@ -59,6 +61,7 @@ export function AuthorBox({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
 export function notaJsonLd(n: Nota): string {
   const url = `${BASE}/blog/${n.slug}`;
+  const video = getVideo(n.slug);
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -79,7 +82,27 @@ export function notaJsonLd(n: Nota): string {
         publisher: { '@id': ORG_ID },
         isPartOf: { '@type': 'Blog', '@id': `${BASE}/blog#blog`, name: 'Notas de ingeniería · Omona', url: `${BASE}/blog` },
         citation: n.prs.map((p) => p.url),
+        ...(video ? { video: { '@id': `${url}#video` } } : {}),
       },
+      ...(video
+        ? [
+            {
+              '@type': 'VideoObject',
+              '@id': `${url}#video`,
+              name: video.title,
+              description: n.description,
+              thumbnailUrl: `${BASE}/blog/${n.slug}/video.jpg`,
+              uploadDate: video.uploadDate,
+              duration: `PT${video.seconds}S`,
+              embedUrl: `https://www.youtube.com/embed/${video.youtube}`,
+              url: `https://www.youtube.com/watch?v=${video.youtube}`,
+              inLanguage: n.lang === 'en' ? 'en-US' : 'es-US',
+              transcript: video.transcript,
+              publisher: { '@id': ORG_ID },
+              isPartOf: { '@id': `${url}#post` },
+            },
+          ]
+        : []),
       ...(n.dataset
         ? [
             {
@@ -126,6 +149,7 @@ export function NotaView({ n }: { n: Nota }) {
   const html = markdownToHtml(n.body);
   const min = Math.max(1, Math.round(n.palabras / 200));
   const en = n.lang === 'en';
+  const video = getVideo(n.slug);
   return (
     <article className="mx-auto w-full max-w-[1280px] px-6 pb-8 pt-12 lg:px-12">
       <nav aria-label={en ? 'Breadcrumb' : 'Ruta'} className="mono-label mb-10 text-stone">
@@ -150,6 +174,16 @@ export function NotaView({ n }: { n: Nota }) {
           <p className="mono-label mt-6 text-stone">
             {AUTOR.nombre} · {min} min · {n.tags.slice(0, 3).join(' · ')}
           </p>
+          {video && (
+            <VideoNota
+              youtube={video.youtube}
+              title={video.title}
+              seconds={video.seconds}
+              poster={`/blog/${n.slug}/video.jpg`}
+              transcript={video.transcript}
+              en={en}
+            />
+          )}
           <div className="geo-prose nota-prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />
           <AuthorBox lang={n.lang} />
         </div>

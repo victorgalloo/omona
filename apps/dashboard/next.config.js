@@ -51,7 +51,8 @@ const CSP = [
   "connect-src 'self' https: wss:",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
-  "frame-src 'self'",
+  // Reproductor del video de cada nota (components/site/VideoNota.tsx): solo se carga al pulsar.
+  "frame-src 'self' https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
