@@ -1,0 +1,7 @@
+{
+ "youtube": "WWHP78pVeCc",
+ "title": "Cómo evitar la suplantación de correo en 3 pasos",
+ "seconds": 84,
+ "uploadDate": "2026-11-30T12:28:52-06:00",
+ "transcript": "DMARC no frena los dominios parecidos. Solo cuida tu dominio exacto. Así te cubres, en 3 pasos. Comprar todos los parecidos no alcanza: en promedio, cada dominio tiene 43 a un paso. Generamos 25,499 variantes. Otra terminación, o una letra cambiada. En 596 negocios hispanos de Estados Unidos, casi 68 % ya tiene un parecido registrado. 37 %, uno a una letra que recibe correo. Y más de la mitad no recibe reportes de DMARC. Paso 1. Cierra tu dominio exacto. Activa SPF y DKIM, publica DMARC con reportes, y en unas semanas pásalo a rechazar. Paso 2. Para los parecidos, usa los ajustes de tu correo. En Google Workspace, mándalos a spam: el aviso de fábrica no basta. En Microsoft 365, enciende la etiqueta Externo. Paso 3. Toda cuenta bancaria nueva se confirma por teléfono, a un número que ya tenías. Aprueban dos personas, y el primer pago espera 24 horas. Hoy, revisa si tu dominio ya rechaza los correos falsos, con nuestro verificador gratis. La guía completa, con los pasos para Google y Microsoft, está en omona.tech."
+}
