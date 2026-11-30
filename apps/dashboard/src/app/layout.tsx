@@ -6,6 +6,7 @@ import { PHProvider } from '@/components/providers/PostHogProvider';
 import { PostHogPageView } from '@/components/providers/PostHogPageView';
 import { GoogleAnalytics } from '@/components/providers/GoogleAnalytics';
 import { LanguageProvider } from '@/contexts/LanguageContext';
+import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
 import './globals.css';
 
 // Geist Sans (texto) y Geist Mono (rótulos, metadatos, código), paquete npm
@@ -85,6 +86,7 @@ export default function RootLayout({
         <PHProvider>
           <PostHogPageView />
           {children}
+          <BotonWhatsApp />
           <Toaster
             richColors
             position="top-right"
