@@ -11,7 +11,7 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { HERO_DESC, HERO_EYEBROW, HERO_FRASES, producto, rotuloProducto } from '@/lib/portada';
+import { HERO_DATO, HERO_DESC, HERO_FRASES, HERO_TENSION, producto, rotuloProducto } from '@/lib/portada';
 import { Logo } from '@/components/shared/Logo';
 import { AUTOR } from '@/lib/entidad';
 import { fechaCorta, getNotas } from '@/lib/notas';
@@ -21,6 +21,7 @@ import ossData from '../../../data/oss/oss.json';
 import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
+import { DiagnosticoEmbudo } from './DiagnosticoEmbudo';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
 type Pr = {
@@ -192,7 +193,14 @@ const DEFENSA_HERO: { n: string; paso: string; dato: string }[] = [
   { n: '03', paso: 'Accesos y agentes', dato: 'IAM · MFA · MCP' },
 ];
 
-const GIROS_HERO = ['Contratistas', 'Impuestos y contabilidad', 'Clínicas', 'Logística', 'B2B'];
+/** Tramos del proceso comercial con página o herramienta viva (eje, 30-nov-2026). */
+const TRAMOS: { href: string; label: string; que: string }[] = [
+  { href: '/verificador-visibilidad-ia', label: 'Posicionamiento', que: 'que te encuentren en Google y en ChatGPT, Claude y Gemini' },
+  { href: '/comercial-ia', label: 'Primera respuesta', que: 'en menos de 60 segundos, en el idioma de tu cliente' },
+  { href: '/generador-saludo-buzon-de-voz', label: 'Buzón y llamada perdida', que: 'saludo bilingüe y SMS de vuelta cuando no contestas' },
+  { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Seguimiento y traspaso', que: 'a tu vendedor con resumen y sin precios inventados' },
+  { href: '/comercial-ia/contratistas', label: 'Por giro', que: 'contratistas: plomería, HVAC, electricidad, techos' },
+];
 
 const ligaCls = 'text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian';
 const fondoCls = 'text-[15px] font-medium tracking-[-0.02em] text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
@@ -328,6 +336,26 @@ function FondoArea({ a }: { a: AreaHero }) {
 function Productos() {
   return (
     <div className="divide-y divide-hair border-y border-hair lg:border-t-0 lg:[&>details:first-child>summary]:pt-0">
+      <Franja id="agentes" name="producto" rotulo={rotuloProducto('agentes')} linea={producto('agentes').linea}>
+        <FilasHoy a={AREAS_HERO[0]} />
+        {/* Hito 6 (30-nov-2026): solo los tramos del proceso que ya tienen página o herramienta viva. Recordatorios de cita, prospección y contenido entran cuando se publiquen. */}
+        <p className="mono-label mt-6 text-stone">Los tramos que ya operan</p>
+        <ul className="mt-2 grid gap-1.5">
+          {TRAMOS.map((t) => (
+            <Vin key={t.href}>
+              <Link href={t.href} className={ligaCls}>
+                {t.label}
+              </Link>
+              : {t.que}
+            </Vin>
+          ))}
+        </ul>
+        <VerMasInterno titulo="Los 5 pasos">
+          <FranjasHero filas={FLUJO_HERO} />
+        </VerMasInterno>
+        <FondoArea a={AREAS_HERO[0]} />
+      </Franja>
+
       <Franja
         id="posicionamiento"
         name="producto"
@@ -390,14 +418,6 @@ function Productos() {
         </p>
       </Franja>
 
-      <Franja id="agentes" name="producto" rotulo={rotuloProducto('agentes')} linea={producto('agentes').linea}>
-        <FilasHoy a={AREAS_HERO[0]} />
-        <VerMasInterno titulo="Los 5 pasos">
-          <FranjasHero filas={FLUJO_HERO} />
-        </VerMasInterno>
-        <FondoArea a={AREAS_HERO[0]} />
-      </Franja>
-
       <Franja id="defensa" name="producto" rotulo={rotuloProducto('defensa')} linea={producto('defensa').linea}>
         <FilasHoy a={AREAS_HERO[1]} />
         <ul className="mt-4 grid gap-1.5">
@@ -410,22 +430,33 @@ function Productos() {
           <FranjasHero filas={DEFENSA_HERO} />
         </VerMasInterno>
         <FondoArea a={AREAS_HERO[1]} />
+        {/* Hito 6: el diagnóstico de dominio vive aquí, con su ancla #diagnostico (id de su <section>); Chrome abre el <details> al llegar por /#diagnostico. */}
+        <div className="mt-8">
+          <DiagnosticoSaaS lang="es" />
+        </div>
       </Franja>
     </div>
   );
 }
 
-// Orden en móvil: eyebrow + h1 + descripción → productos → botones + giros.
-// En escritorio los productos van a la derecha, tras el divisor de 1 px.
+// Orden del pitch (Hito 6, 30-nov-2026): tensión → dato propio → h1 (el
+// resultado) → zoom out → un botón. En móvil los productos van después del botón; en
+// escritorio, a la derecha tras el divisor de 1 px. El texto vive en lib/portada.ts.
 export function Hero() {
   return (
     <header className="pb-12 pt-8 sm:pb-20 sm:pt-14">
       <Wrap>
         <div className="grid gap-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-0">
           <div className="lg:col-start-1 lg:row-start-1 lg:pr-10">
-            <Eyebrow>{HERO_EYEBROW}</Eyebrow>
-            {/* Una frase por renglón en todos los anchos: una por producto, mismo peso. El texto vive en lib/portada.ts (lo comparte la imagen que sale al compartir el dominio). */}
-            <h1 className="text-heading-lg text-obsidian max-sm:text-[length:clamp(27px,8.3vw,31px)] lg:text-[52px]">
+            <p className="max-w-[44ch] text-pretty text-[16px] font-medium leading-[1.4] tracking-[-0.015em] text-obsidian sm:text-[18px]">{HERO_TENSION}</p>
+            <p className="mt-2 max-w-[52ch] text-pretty text-[14.5px] leading-[1.5] text-charcoal">
+              {HERO_DATO.texto}{' '}
+              <Link href={HERO_DATO.fuente.href} className="mono-label whitespace-nowrap text-stone underline decoration-hair underline-offset-2 hover:text-obsidian">
+                {HERO_DATO.fuente.label} →
+              </Link>
+            </p>
+            {/* Una frase por renglón en todos los anchos: una por producto, mismo peso. Lo comparte la imagen que sale al compartir el dominio. */}
+            <h1 className="mt-6 text-heading-lg text-obsidian max-sm:text-[length:clamp(27px,8.3vw,31px)] lg:text-[52px]">
               {HERO_FRASES.map((f, i) => (
                 <Fragment key={f}>
                   {i > 0 ? ' ' : null}
@@ -433,29 +464,25 @@ export function Hero() {
                 </Fragment>
               ))}
             </h1>
-            <p id="hero-description" className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.5] tracking-[-0.005em] text-charcoal sm:text-[18px] sm:tracking-normal">
+            <p id="hero-description" className="mt-5 max-w-[48ch] text-pretty text-[15.5px] leading-[1.5] tracking-[-0.005em] text-charcoal sm:text-[17px] sm:tracking-normal">
               {HERO_DESC}
             </p>
           </div>
 
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-hair lg:pl-10">
+          <div className="max-lg:order-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-hair lg:pl-10">
             <Productos />
           </div>
 
-          <div className="lg:col-start-1 lg:row-start-2 lg:pr-10">
+          {/* En móvil el botón va antes de los productos: el único paso queda arriba del pliegue (390×844). */}
+          <div className="max-lg:order-2 lg:col-start-1 lg:row-start-2 lg:pr-10">
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
-              <Link href="/comercial-ia" className="btn-fill w-full sm:w-auto">
-                Ver agentes bilingües →
-              </Link>
-              <a href="#diagnostico" className="btn-ghost w-full sm:w-auto">
-                Evaluar mi dominio gratis →
+              <a href="#verificador" className="btn-fill w-full sm:w-auto">
+                Mide tu negocio gratis →
               </a>
+              <Link href="/comercial-ia" className="btn-ghost w-full sm:w-auto">
+                Ver cómo funciona
+              </Link>
             </div>
-            <ul className="mono-label mt-6 flex flex-wrap gap-x-5 gap-y-1.5 text-stone">
-              {GIROS_HERO.map((g) => (
-                <li key={g} className="whitespace-nowrap">{g}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </Wrap>
@@ -463,12 +490,12 @@ export function Hero() {
   );
 }
 
-/** El diagnóstico gratuito, justo después del héroe (ancla #diagnostico desde la barra). */
+/** Lo que se ve y se usa después del héroe: el verificador del proceso comercial (ancla #verificador). */
 export function Diagnostico() {
   return (
     <section className="pb-14 sm:pb-20">
       <Wrap>
-        <DiagnosticoSaaS lang="es" />
+        <DiagnosticoEmbudo lang="es" compacto />
       </Wrap>
     </section>
   );
@@ -912,8 +939,8 @@ export function Quien({ compacto = false }: { compacto?: boolean } = {}) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <a href="#diagnostico" className="btn-ghost">
-              Evaluar dominio
+            <a href="#verificador" className="btn-ghost">
+              Medir mi negocio
             </a>
             <a
               href="mailto:victor@omona.tech?subject=Agendar%20revisi%C3%B3n%20de%20arquitectura%20y%20agentes%20IA%20%E2%80%94%20Omona"

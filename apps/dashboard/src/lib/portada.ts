@@ -13,7 +13,26 @@ export const HERO_EYEBROW = 'Negocios latinos en EE. UU. · ES + EN';
 /** Una frase por producto, con el mismo peso; cada una va en su renglón. */
 export const HERO_FRASES = ['Te encuentran.', 'Les contestas primero.', 'Cobras seguro.'] as const;
 
-export const HERO_DESC = 'Tres sistemas con agentes de IA para negocios latinos en Estados Unidos, en español e inglés.';
+/**
+ * Orden del pitch en la portada (skill pitch-omona, Victor 30-nov-2026: «es el
+ * santo grial… así nos debemos de vender»): tensión del cliente → dato propio →
+ * h1 (el resultado) → zoom out (HERO_DESC) → verlo (el verificador de embudo).
+ * El eyebrow ya no se pinta en la página: solo queda en la imagen al compartir.
+ */
+export const HERO_TENSION = 'Tu próximo cliente te busca hoy. Si no te encuentra o nadie le contesta, le compra a otro.';
+
+/**
+ * Cifra propia: `comercial/medicion_embudo_us_hispanos.json` (26-nov-2026),
+ * canal_texto_inmediato = 67 de 593 (11.3 %) → 88.7 % sin forma de escribir al instante.
+ */
+export const HERO_DATO = {
+  texto: 'De 593 negocios hispanos en EE. UU. que medimos, 9 de cada 10 no dan forma de escribirles al instante desde su sitio.',
+  fuente: { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Medición propia, nov. 2026' },
+};
+
+/** Zoom out: qué es Omona en una línea (el eje: procesos comerciales operados por agentes) + la cifra de Victor. */
+export const HERO_DESC =
+  'Hoy eso lo operan agentes de IA, día y noche, en español e inglés: te posicionan, contestan y dan seguimiento. Más de 30 agentes en operación diaria.';
 
 /** `promesa` repite la frase del h1; `nombre` es el producto; `linea` es el titular de su franja. */
 export const PRODUCTOS = [

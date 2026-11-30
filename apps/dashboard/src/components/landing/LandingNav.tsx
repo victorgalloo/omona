@@ -21,7 +21,7 @@ const LINKS = {
   es: [
     { href: '/comercial-ia', label: 'Comercial + IA' },
     { href: '/seguridad', label: 'Seguridad IA' },
-    { href: '/#diagnostico', label: 'Diagnóstico' },
+    { href: '/#verificador', label: 'Diagnóstico' },
     { href: '/open-source', label: 'Open source' },
     { href: '/blog', label: 'Notas' },
     { href: '/now', label: 'Ahora' },
@@ -30,7 +30,7 @@ const LINKS = {
   en: [
     { href: '/en/commercial-ai', label: 'Commercial + AI' },
     { href: '/en/security', label: 'AI Security' },
-    { href: '/en/security#diagnostico', label: 'Diagnostic' },
+    { href: '/en/speed-to-lead-checker', label: 'Diagnostic' },
     { href: '/en/open-source', label: 'Open source' },
     { href: '/blog', label: 'Notes' },
     { href: '/now', label: 'Now' },
@@ -71,8 +71,8 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
           <a href={AGENDA_MAILTO} className="btn-ghost !h-8 rounded-full text-[13px]">
             {lang === 'en' ? 'Book review' : 'Agendar llamada'}
           </a>
-          <Link href={lang === 'en' ? '/en/security#diagnostico' : '/#diagnostico'} className="btn-fill !h-8 rounded-full text-[13px]">
-            {lang === 'en' ? 'Analyze domain →' : 'Evaluar dominio →'}
+          <Link href={lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador'} className="btn-fill !h-8 rounded-full text-[13px]">
+            {lang === 'en' ? 'Check your site →' : 'Mide tu negocio →'}
           </Link>
         </div>
 
@@ -105,11 +105,11 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
           </ul>
           <div className="mt-4 flex flex-col gap-2">
             <Link
-              href={lang === 'en' ? '/en/security#diagnostico' : '/#diagnostico'}
+              href={lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador'}
               onClick={() => setOpen(false)}
               className="btn-fill w-full"
             >
-              {lang === 'en' ? 'Analyze domain →' : 'Evaluar dominio →'}
+              {lang === 'en' ? 'Check your site →' : 'Mide tu negocio →'}
             </Link>
             <a href={AGENDA_MAILTO} className="btn-ghost w-full">
               {lang === 'en' ? 'Book review' : 'Agendar llamada'}

@@ -67,7 +67,13 @@ const COPY = {
   },
 };
 
-export function DiagnosticoEmbudo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+/** Línea corta para la portada (`compacto`): el límite de palabras visibles de `/` no deja usar `sub` entero. */
+const SUB_COMPACTO = {
+  es: 'Escribe tu dominio. En 2 segundos ves si un cliente puede escribirte al instante, llamarte con un toque, apartar cita y leerte en los dos idiomas, contra 593 negocios hispanos.',
+  en: 'Enter your domain. In 2 seconds see whether a customer can text you instantly, call with one tap, book a visit and read you in both languages, against 593 Hispanic businesses.',
+};
+
+export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'es' | 'en'; compacto?: boolean }) {
   const t = COPY[lang];
   const en = lang === 'en';
   const [dominio, setDominio] = useState('');
@@ -131,7 +137,7 @@ export function DiagnosticoEmbudo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           <h2 id="verificador-heading" className="text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-obsidian sm:text-[26px]">
             {t.title}
           </h2>
-          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.5] text-charcoal">{t.sub}</p>
+          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.5] text-charcoal">{compacto ? SUB_COMPACTO[lang] : t.sub}</p>
         </div>
         <div className="mono-label flex items-center gap-2 text-stone">
           <span>{en ? 'Try example:' : 'Probar ejemplo:'}</span>

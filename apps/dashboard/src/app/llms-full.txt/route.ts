@@ -46,7 +46,8 @@ export async function GET() {
   L.push(`- One line: ${TERCERA.posicion}`);
   L.push(`- Job: ${TERCERA.superleads}`);
   L.push(`- Public title at SuperLeads (Spanish, literal): «${CARGO_SL}».`);
-  L.push(`- Omona: ${TERCERA.lab} Victor founded Omona; it has no product, pricing or clients.`);
+  L.push('- Omona: AI agents that run the commercial process of Hispanic-owned US businesses, in Spanish and English (getting found on Google and in AI assistants, first response in under 60 seconds, follow-up and human handoff with deterministic guardrails); defensive cybersecurity is the backup line. Victor founded Omona and runs more than 30 AI agents in daily operation on commercial processes. Products and prices are listed on their own pages; no clients are published.');
+  L.push(`- Lab: ${TERCERA.lab}`);
   L.push(`- Background: finance before sales and AI (BanBajío, Globant, GBM, then SuperLeads). Started in tech at Globant (joined via Walmeric, the lead-management firm Globant acquired), where he was trained on Google Ads, Meta Ads and LinkedIn Ads. AMIB Figura III; EBC; Harvard CS50. Details: ${REDES.web}`);
   L.push(`- Knows about: ${KNOWS_ABOUT.join(', ')}.`);
 

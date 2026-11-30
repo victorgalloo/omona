@@ -73,10 +73,12 @@ const jsonLdGraph = {
  * geo chatgpt, claude, gemini». Lo aprendido («Poco texto, pero potente»): arriba
  * solo la idea; el detalle existe pero no estorba, detrás de «ver más».
  * Orden:
- *   1. héroe         h1 de tres frases + tres productos con el mismo peso, una
- *                    línea cada uno (<details name="producto">): posicionamiento
- *                    SEO + GEO, agentes comerciales bilingües, ciberseguridad
- *   2. diagnóstico   evaluación gratuita de dominio (#diagnostico)
+ *   1. héroe         en el orden del pitch (Hito 6, 30-nov-2026): tensión →
+ *                    dato propio (593 portadas) → h1 de tres frases → zoom out
+ *                    → un botón; a la derecha los tres productos plegados, con
+ *                    agentes primero (el eje). El diagnóstico de dominio
+ *                    (#diagnostico) vive dentro del «ver más» de #defensa.
+ *   2. verificador   embudo / speed-to-lead del proceso comercial (#verificador)
  *   3. marcas        contribuyo a / construyo sobre (logos nominativos con evidencia)
  *   4. lo demás      cómo pienso, open source, notas, ahora y quién: una línea
  *                    cada uno, todo el contenido plegado en el HTML del servidor

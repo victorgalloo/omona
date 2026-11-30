@@ -64,7 +64,7 @@ export const ORG = {
   url: BASE,
   logo: `${BASE}/logo-mark.png`,
   description:
-    'Bilingual (Spanish + English) commercial AI agents, defensive SMB & AI/cloud cybersecurity for Hispanic-owned businesses in the United States, and open-source engineering: WhatsApp/CRM funnels with deterministic guardrails, BEC/wire fraud & FTC Safeguards posture diagnostics, and AWS Bedrock reviews.',
+    'AI agents that run the commercial process of Hispanic-owned businesses in the United States, in Spanish and English: getting found on Google and AI assistants, first response in under 60 seconds, follow-up and human handoff with deterministic guardrails. Also defensive cybersecurity (BEC/wire fraud, FTC Safeguards) and open-source engineering.',
   founder: PERSON_REF,
   areaServed: [
     { '@type': 'Country', name: 'United States', identifier: 'US' },
@@ -76,7 +76,7 @@ export const ORG = {
 };
 
 export const ORG_DESC_ES =
-  'Agentes comerciales de IA bilingües (español + inglés) y ciberseguridad defensiva para dueños de negocios latinos en Estados Unidos (fraude ACH/BEC, FTC Safeguards Rule, cyber insurance y AWS Bedrock), operada como persona moral formalmente establecida en México, más contribuciones verificables a código abierto.';
+  'Agentes de IA que operan el proceso comercial de negocios latinos en Estados Unidos, en español e inglés: posicionamiento en Google y asistentes de IA, primera respuesta en menos de 60 segundos, seguimiento y traspaso a humano con candados en código. Además, ciberseguridad defensiva (fraude ACH/BEC, FTC Safeguards Rule), operada como persona moral formalmente establecida en México, y contribuciones verificables a código abierto.';
 
 export const AUTOR = {
   nombre: 'Victor Gallo',
