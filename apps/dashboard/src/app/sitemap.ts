@@ -146,6 +146,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/perfil-google-suspendido', '/en/suspended-google-business-profile'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/perfil-google-suspendido`,
+          'es-MX': `${baseUrl}/perfil-google-suspendido`,
+          'en-US': `${baseUrl}/en/suspended-google-business-profile`,
+          en: `${baseUrl}/en/suspended-google-business-profile`,
+          'x-default': `${baseUrl}/perfil-google-suspendido`,
+        },
+      },
+    })),
     ...['/kit-anti-desvio-pagos', '/en/wire-fraud-protection-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

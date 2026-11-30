@@ -71,6 +71,7 @@ export function FormularioInteres({
   campos,
   boton,
   casilla,
+  extra,
 }: {
   lang: Lang;
   producto: string;
@@ -79,6 +80,8 @@ export function FormularioInteres({
   boton: string;
   /** Casilla extra obligatoria (p. ej. «soy dueño o administrador del dominio»). */
   casilla?: { name: string; label: string };
+  /** Datos que la página ya tiene (p. ej. respuestas de un diagnóstico): viajan con la solicitud. */
+  extra?: Record<string, string>;
 }) {
   const t = TXT[lang];
   const [vals, setVals] = useState<Record<string, string>>({});
@@ -104,7 +107,7 @@ export function FormularioInteres({
     e.preventDefault();
     setError(null);
     const f = new FormData(e.currentTarget);
-    const datos: Record<string, string> = {};
+    const datos: Record<string, string> = { ...(extra || {}) };
     for (const c of campos) datos[c.name] = String(f.get(c.name) || '').trim();
     if (casilla) {
       if (!f.get(casilla.name)) {

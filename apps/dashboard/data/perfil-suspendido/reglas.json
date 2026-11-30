@@ -1,0 +1,750 @@
+{
+  "_nota": "Producto p-003. Reglas fijas del diagnóstico de Perfil de Google suspendido (0 tokens). Las lee el sitio (components/site/DiagnosticoPerfilSuspendido.tsx vía lib/perfilSuspendido.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-003/generar.py). Cada regla cita la página oficial de Google de donde sale; si Google cambia la página, cambia la regla aquí y las dos partes se enteran. «si» = lista de alternativas: basta que una coincida; dentro de una alternativa deben coincidir todas sus condiciones. Condición: {campo: [valores]} o {campo: {\"ninguno\": [valores]}} para campos de varias opciones separadas por coma. Revisado contra las páginas de Google el 29-nov-2026.",
+  "fuentes": {
+    "pautas": "https://support.google.com/business/answer/3038177",
+    "apelar": "https://support.google.com/business/answer/4569145",
+    "prohibido": "https://support.google.com/business/answer/7400114",
+    "herramienta": "https://support.google.com/business/?p=manage_appeals",
+    "revision_adicional": "https://support.google.com/business/contact/local_appeals",
+    "restricciones": "https://myaccount.google.com/restrictions"
+  },
+  "preguntas": [
+    {
+      "id": "aviso",
+      "es": "¿Qué te dice Google?",
+      "en": "What does Google tell you?",
+      "opciones": [
+        [
+          "perfil",
+          "Mi perfil está suspendido",
+          "My profile is suspended"
+        ],
+        [
+          "cuenta",
+          "Mi cuenta está restringida: no puedo administrar ningún perfil",
+          "My account is restricted: I can't manage any profile"
+        ],
+        [
+          "nose",
+          "No sé / no lo recuerdo",
+          "Not sure / I don't remember"
+        ]
+      ]
+    },
+    {
+      "id": "atiende",
+      "es": "¿Dónde atiendes a tus clientes?",
+      "en": "Where do you serve your customers?",
+      "opciones": [
+        [
+          "domicilio",
+          "Voy a su casa u obra (no tengo local donde me visiten)",
+          "I go to their home or job site (no place where they visit me)"
+        ],
+        [
+          "local",
+          "En mi local: los clientes vienen",
+          "At my place: customers come to me"
+        ],
+        [
+          "ambos",
+          "Las dos cosas",
+          "Both"
+        ]
+      ]
+    },
+    {
+      "id": "direccion",
+      "es": "¿Tu perfil muestra la dirección al público?",
+      "en": "Does your profile show the address to the public?",
+      "opciones": [
+        [
+          "visible",
+          "Sí, se ve la dirección",
+          "Yes, the address shows"
+        ],
+        [
+          "oculta",
+          "No, está oculta (solo zona de servicio)",
+          "No, it's hidden (service area only)"
+        ],
+        [
+          "nose",
+          "No sé",
+          "Not sure"
+        ]
+      ]
+    },
+    {
+      "id": "lugar",
+      "es": "¿Qué dirección registraste?",
+      "en": "What address did you register?",
+      "opciones": [
+        [
+          "casa",
+          "Mi casa",
+          "My home"
+        ],
+        [
+          "local_letrero",
+          "Un local con letrero fijo y personal en horario",
+          "A location with permanent signage, staffed during hours"
+        ],
+        [
+          "local_sin_letrero",
+          "Un local sin letrero fijo o sin personal en horario",
+          "A location without permanent signage or not staffed"
+        ],
+        [
+          "virtual",
+          "Oficina virtual o coworking",
+          "Virtual office or co-working space"
+        ],
+        [
+          "buzon",
+          "Apartado postal, UPS Store o buzón rentado",
+          "P.O. box, UPS Store or rented mailbox"
+        ]
+      ]
+    },
+    {
+      "id": "nombre",
+      "es": "¿El nombre del perfil es idéntico al de tu letrero y tu licencia?",
+      "en": "Is the profile name identical to your signage and license?",
+      "opciones": [
+        [
+          "igual",
+          "Sí, idéntico",
+          "Yes, identical"
+        ],
+        [
+          "palabras",
+          "Le agregué ciudad, servicio, «24 h» o teléfono",
+          "I added a city, service, \"24/7\" or a phone number"
+        ],
+        [
+          "legal",
+          "Le agregué LLC, Inc. o símbolos que no salen en mi letrero",
+          "I added LLC, Inc. or symbols that are not on my signage"
+        ]
+      ]
+    },
+    {
+      "id": "cambio",
+      "es": "¿Qué cambiaste en el perfil poco antes de la suspensión?",
+      "en": "What did you change on the profile shortly before the suspension?",
+      "opciones": [
+        [
+          "nada",
+          "Nada",
+          "Nothing"
+        ],
+        [
+          "nombre",
+          "El nombre",
+          "The name"
+        ],
+        [
+          "direccion",
+          "La dirección",
+          "The address"
+        ],
+        [
+          "categoria",
+          "La categoría principal",
+          "The primary category"
+        ],
+        [
+          "telefono",
+          "El teléfono o el sitio web",
+          "The phone number or website"
+        ],
+        [
+          "duenos",
+          "Agregué administradores o cambió el propietario",
+          "I added managers or the owner changed"
+        ]
+      ]
+    },
+    {
+      "id": "categoria",
+      "es": "¿Cuántas categorías tienes?",
+      "en": "How many categories do you have?",
+      "opciones": [
+        [
+          "una",
+          "Una o pocas, que dicen lo que el negocio ES",
+          "One or a few, saying what the business IS"
+        ],
+        [
+          "varias",
+          "Varias, una por cada servicio o palabra que quiero aparecer",
+          "Several, one per service or keyword I want to rank for"
+        ]
+      ]
+    },
+    {
+      "id": "zona",
+      "es": "¿Qué tan grande es tu zona de servicio?",
+      "en": "How large is your service area?",
+      "opciones": [
+        [
+          "menos2h",
+          "Hasta unas 2 horas de manejo desde mi base",
+          "Up to about 2 hours of driving from my base"
+        ],
+        [
+          "mas2h",
+          "Más de 2 horas de manejo",
+          "More than 2 hours of driving"
+        ],
+        [
+          "sinzona",
+          "No tengo zona de servicio",
+          "I have no service area"
+        ]
+      ]
+    },
+    {
+      "id": "perfiles",
+      "es": "¿Hay más de un perfil para el mismo negocio en el mismo lugar?",
+      "en": "Is there more than one profile for the same business at the same location?",
+      "opciones": [
+        [
+          "uno",
+          "No, solo uno",
+          "No, just one"
+        ],
+        [
+          "varios",
+          "Sí, hay otro (o hice uno nuevo)",
+          "Yes, there is another (or I made a new one)"
+        ],
+        [
+          "nose",
+          "No sé",
+          "Not sure"
+        ]
+      ]
+    },
+    {
+      "id": "telefono",
+      "es": "¿El teléfono del perfil es del negocio?",
+      "en": "Is the profile phone number the business's own?",
+      "opciones": [
+        [
+          "directo",
+          "Sí, contesta el negocio",
+          "Yes, the business answers"
+        ],
+        [
+          "tercero",
+          "Es de un call center, un número de reenvío o de otra empresa",
+          "It's a call center, a forwarding number or another company's"
+        ]
+      ]
+    },
+    {
+      "id": "apelaciones",
+      "es": "¿Ya apelaste?",
+      "en": "Have you appealed already?",
+      "opciones": [
+        [
+          "0",
+          "Todavía no",
+          "Not yet"
+        ],
+        [
+          "1",
+          "Sí, una vez y me la rechazaron",
+          "Yes, once, and it was denied"
+        ],
+        [
+          "varias",
+          "Sí, varias veces",
+          "Yes, several times"
+        ]
+      ]
+    }
+  ],
+  "documentos": {
+    "id": "docs",
+    "es": "¿Qué documentos tienes con el MISMO nombre y dirección del perfil?",
+    "en": "Which documents do you have with the SAME name and address as the profile?",
+    "opciones": [
+      [
+        "licencia",
+        "Licencia del negocio u oficio",
+        "Business or trade license"
+      ],
+      [
+        "registro",
+        "Registro estatal (Secretary of State) o DBA",
+        "State registration (Secretary of State) or DBA"
+      ],
+      [
+        "fiscal",
+        "Certificado fiscal (EIN, sales tax)",
+        "Tax certificate (EIN, sales tax)"
+      ],
+      [
+        "recibo",
+        "Recibo de luz, teléfono, agua o internet",
+        "Electricity, phone, water or internet bill"
+      ],
+      [
+        "letrero",
+        "Foto del letrero fijo",
+        "Photo of the permanent signage"
+      ],
+      [
+        "vehiculo",
+        "Foto del vehículo rotulado",
+        "Photo of the branded vehicle"
+      ],
+      [
+        "seguro",
+        "Póliza de seguro del negocio",
+        "Business insurance policy"
+      ]
+    ]
+  },
+  "reglas": [
+    {
+      "id": "cuenta_restringida",
+      "si": [
+        {
+          "aviso": [
+            "cuenta"
+          ]
+        }
+      ],
+      "fuente": "apelar",
+      "seccion_es": "Apelar cuando la cuenta está restringida",
+      "seccion_en": "Submit an appeal when your account is restricted",
+      "causa_es": "La restricción es de tu cuenta de Google, no solo del perfil.",
+      "causa_en": "The restriction is on your Google Account, not only on the profile.",
+      "regla_es": "Google dice que, cuando restringe una cuenta, suspende los perfiles que administra y no deja crear ni reclamar otros.",
+      "regla_en": "Google says that when an account is restricted, the Business Profiles it manages are suspended and you can't create or claim other profiles.",
+      "corregir_es": "Apela primero la cuenta en myaccount.google.com/restrictions. Solo cuando la levanten, apela el perfil en la herramienta de apelaciones.",
+      "corregir_en": "Appeal the account first at myaccount.google.com/restrictions. Only once it is lifted, appeal the profile in the appeals tool.",
+      "evidencia": [
+        "registro",
+        "licencia",
+        "recibo"
+      ],
+      "hecho_es": "La restricción de mi cuenta de Google ya fue levantada en myaccount.google.com/restrictions; ahora apelo el perfil.",
+      "hecho_en": "The restriction on my Google Account has been lifted at myaccount.google.com/restrictions; I am now appealing the profile."
+    },
+    {
+      "id": "buzon_o_virtual",
+      "si": [
+        {
+          "lugar": [
+            "virtual",
+            "buzon"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Dirección",
+      "seccion_en": "Address",
+      "causa_es": "Registraste una oficina virtual, un coworking o un buzón.",
+      "causa_en": "You registered a virtual office, a co-working space or a mailbox.",
+      "regla_es": "Google no acepta apartados postales ni buzones; una oficina virtual no es elegible, y un coworking solo si tiene letrero, recibe clientes y hay personal tuyo en horario.",
+      "regla_en": "Google does not accept P.O. boxes or remote mailboxes; a virtual office isn't eligible, and a co-working office only if it has clear signage, receives customers and is staffed by your team during business hours.",
+      "corregir_es": "Cambia a la dirección real desde donde trabajas. Si es tu casa y vas a domicilio, ocúltala y deja solo la zona de servicio.",
+      "corregir_en": "Switch to the real address you work from. If it's your home and you travel to customers, hide it and keep only the service area.",
+      "evidencia": [
+        "licencia",
+        "recibo",
+        "vehiculo"
+      ],
+      "hecho_es": "Quité la dirección de oficina virtual o buzón y registré la dirección real desde donde trabajamos.",
+      "hecho_en": "I removed the virtual office or mailbox address and registered the real address we work from."
+    },
+    {
+      "id": "direccion_visible_a_domicilio",
+      "si": [
+        {
+          "atiende": [
+            "domicilio"
+          ],
+          "direccion": [
+            "visible"
+          ]
+        },
+        {
+          "lugar": [
+            "casa"
+          ],
+          "direccion": [
+            "visible"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Negocios con zona de servicio",
+      "seccion_en": "Service-area businesses",
+      "causa_es": "Atiendes a domicilio y tu perfil muestra la dirección.",
+      "causa_en": "You travel to customers and your profile shows the address.",
+      "regla_es": "Google pide que un negocio con zona de servicio oculte su dirección; su ejemplo es justo un plomero que trabaja desde su casa: debe borrar la dirección del perfil.",
+      "regla_en": "Google says a service-area business should hide its address; its own example is a plumber running the business from a residential address, who should clear the address from the profile.",
+      "corregir_es": "Antes de apelar, oculta la dirección y deja la zona de servicio. La dirección sigue registrada para verificar; solo deja de verse.",
+      "corregir_en": "Before appealing, hide the address and keep the service area. The address stays on file for verification; it just stops showing.",
+      "evidencia": [
+        "licencia",
+        "recibo",
+        "vehiculo"
+      ],
+      "hecho_es": "Oculté la dirección: el perfil ahora muestra solo nuestra zona de servicio, porque vamos al domicilio de nuestros clientes.",
+      "hecho_en": "I hid the address: the profile now shows only our service area, because we travel to our customers' homes and job sites."
+    },
+    {
+      "id": "local_sin_letrero",
+      "si": [
+        {
+          "lugar": [
+            "local_sin_letrero"
+          ],
+          "direccion": [
+            "visible"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Dirección",
+      "seccion_en": "Address",
+      "causa_es": "Muestras un local sin letrero fijo o sin personal en horario.",
+      "causa_en": "You show a location without permanent signage or staff during hours.",
+      "regla_es": "Google pide letrero fijo con el nombre del negocio en la dirección que se muestra, y que el local tenga personal y reciba clientes en el horario publicado.",
+      "regla_en": "Google says businesses showing their address should maintain permanent fixed signage, and the location should be staffed and able to receive customers during its stated hours.",
+      "corregir_es": "Pon letrero fijo y atiende en horario, o, si en realidad vas a domicilio, oculta la dirección y deja la zona de servicio.",
+      "corregir_en": "Put up permanent signage and staff the location during hours, or, if you really travel to customers, hide the address and keep the service area.",
+      "evidencia": [
+        "letrero",
+        "licencia",
+        "recibo"
+      ],
+      "hecho_es": "El local ahora tiene letrero fijo con el nombre del negocio y personal en el horario publicado.",
+      "hecho_en": "The location now has permanent signage with the business name and is staffed during the posted hours."
+    },
+    {
+      "id": "nombre_con_palabras",
+      "si": [
+        {
+          "nombre": [
+            "palabras"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Nombre",
+      "seccion_en": "Name",
+      "causa_es": "El nombre del perfil lleva palabras que no son tu nombre real.",
+      "causa_en": "The profile name has words that are not your real-world name.",
+      "regla_es": "Google dice que agregar información innecesaria al nombre (servicio, ciudad, horario, teléfono, lemas) no está permitido y puede suspender el perfil.",
+      "regla_en": "Google says including unnecessary information in your business name (services, location, hours, phone numbers, taglines) isn't permitted and could result in the suspension of your Business Profile.",
+      "corregir_es": "Deja el nombre exactamente como sale en tu letrero, licencia y facturas. El servicio va en la categoría; la ciudad, en la dirección o zona.",
+      "corregir_en": "Set the name exactly as it appears on your signage, license and invoices. The service goes in the category; the city, in the address or service area.",
+      "evidencia": [
+        "licencia",
+        "registro",
+        "letrero"
+      ],
+      "hecho_es": "Dejé el nombre del perfil exactamente como aparece en nuestro letrero, licencia y facturas, sin palabras agregadas.",
+      "hecho_en": "I set the profile name exactly as it appears on our signage, license and invoices, with no added words."
+    },
+    {
+      "id": "nombre_legal_sin_prueba",
+      "si": [
+        {
+          "nombre": [
+            "legal"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Nombre (caracteres especiales y términos legales)",
+      "seccion_en": "Name (special characters and legal terms)",
+      "causa_es": "El nombre lleva LLC, Inc. o símbolos que no salen en tu letrero.",
+      "causa_en": "The name carries LLC, Inc. or symbols that are not on your signage.",
+      "regla_es": "Google solo acepta términos legales (LLC, Inc.) o caracteres especiales en el nombre si hay prueba del mundo real (letrero, tarjetas, facturas) que los muestre siempre.",
+      "regla_en": "Google only accepts legal terms (LLC, Inc.) or special characters in the name with real-world proof (signage, business cards, invoices) that consistently shows them.",
+      "corregir_es": "Quita el término legal o el símbolo del nombre, o junta letrero, tarjetas y facturas que lo muestren igual.",
+      "corregir_en": "Remove the legal term or symbol from the name, or gather signage, business cards and invoices that show it the same way.",
+      "evidencia": [
+        "registro",
+        "letrero"
+      ],
+      "hecho_es": "Quité del nombre el término legal o el símbolo que no aparece en nuestro letrero.",
+      "hecho_en": "I removed from the name the legal term or symbol that does not appear on our signage."
+    },
+    {
+      "id": "cambio_de_nombre",
+      "si": [
+        {
+          "cambio": [
+            "nombre"
+          ],
+          "nombre": [
+            "igual"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Cambio de marca (rebranding)",
+      "seccion_en": "Rebranding",
+      "causa_es": "Cambiaste el nombre y Google puede contarlo como negocio nuevo.",
+      "causa_en": "You changed the name and Google may count it as a new business.",
+      "regla_es": "Google solo acepta cambiar el nombre en el mismo perfil si el cambio es menor (mismos nombres propios, mismos servicios y misma categoría); si no, lo considera un negocio nuevo.",
+      "regla_en": "Google only allows a name change on the same profile if it is minor (proper nouns, services and category unchanged); otherwise it considers it a new business.",
+      "corregir_es": "Junta documentos con el nombre nuevo (registro, licencia, recibo). Si el cambio no fue menor, el camino que da Google es cerrar el perfil viejo y crear uno con el nombre nuevo.",
+      "corregir_en": "Gather documents with the new name (registration, license, utility bill). If the change was not minor, Google's path is to mark the old profile closed and create one with the new name.",
+      "evidencia": [
+        "registro",
+        "licencia",
+        "recibo",
+        "letrero"
+      ],
+      "hecho_es": "El nombre nuevo del perfil coincide con el registro, la licencia y los recibos que adjunto.",
+      "hecho_en": "The new profile name matches the registration, license and bills I am attaching."
+    },
+    {
+      "id": "perfil_duplicado",
+      "si": [
+        {
+          "perfiles": [
+            "varios"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Dirección (un perfil por ubicación)",
+      "seccion_en": "Address (one profile per location)",
+      "causa_es": "Hay más de un perfil para el mismo negocio en el mismo lugar.",
+      "causa_en": "There is more than one profile for the same business at the same location.",
+      "regla_es": "Google pide un solo perfil por negocio y por ubicación, en una o varias cuentas, y en su página de apelación dice: no crees un perfil nuevo para el mismo negocio.",
+      "regla_en": "Google asks for one profile per business and per location, in one or several accounts, and its appeal page says: do not create a new Business Profile for the same business.",
+      "corregir_es": "Quédate con un solo perfil (el más antiguo, con tus reseñas) y apela ese. No abras otro mientras esperas.",
+      "corregir_en": "Keep a single profile (the oldest one, with your reviews) and appeal that one. Do not open another while you wait.",
+      "evidencia": [
+        "registro",
+        "licencia",
+        "recibo"
+      ],
+      "hecho_es": "Dejé un solo perfil para este negocio y esta ubicación; este es el que apelo.",
+      "hecho_en": "I kept a single profile for this business and location; this is the one I am appealing."
+    },
+    {
+      "id": "categorias_como_palabras",
+      "si": [
+        {
+          "categoria": [
+            "varias"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Categorías",
+      "seccion_en": "Categories",
+      "causa_es": "Usas categorías como palabras clave.",
+      "causa_en": "You use categories as keywords.",
+      "regla_es": "Google pide el menor número de categorías que describa lo que el negocio ES y prohíbe usarlas solo como palabras clave.",
+      "regla_en": "Google asks for as few categories as possible to describe what the business IS and says not to use categories solely as keywords.",
+      "corregir_es": "Deja la categoría principal que completa «este negocio ES un…» y quita las que solo describen servicios.",
+      "corregir_en": "Keep the primary category that completes \"this business IS a…\" and remove the ones that only describe services.",
+      "evidencia": [
+        "licencia",
+        "registro"
+      ],
+      "hecho_es": "Dejé solo la categoría que describe lo que el negocio es y quité las que solo describían servicios.",
+      "hecho_en": "I kept only the category that describes what the business is and removed the ones that only described services."
+    },
+    {
+      "id": "zona_demasiado_grande",
+      "si": [
+        {
+          "zona": [
+            "mas2h"
+          ],
+          "atiende": [
+            "domicilio",
+            "ambos"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Negocios con zona de servicio",
+      "seccion_en": "Service-area businesses",
+      "causa_es": "Tu zona de servicio pasa de unas 2 horas de manejo.",
+      "causa_en": "Your service area goes beyond about 2 hours of driving.",
+      "regla_es": "Google dice que la zona de servicio no debería pasar de unas 2 horas de manejo desde donde está el negocio.",
+      "regla_en": "Google says the service area shouldn't extend farther than about 2 hours of driving time from where the business is based.",
+      "corregir_es": "Recorta la zona a las ciudades o códigos postales que de verdad atiendes desde tu base.",
+      "corregir_en": "Trim the area to the cities or ZIP codes you really serve from your base.",
+      "evidencia": [
+        "licencia",
+        "vehiculo"
+      ],
+      "hecho_es": "Recorté la zona de servicio a las ciudades que atendemos a menos de unas 2 horas de manejo de nuestra base.",
+      "hecho_en": "I trimmed the service area to the cities we serve within about 2 hours of driving from our base."
+    },
+    {
+      "id": "telefono_de_tercero",
+      "si": [
+        {
+          "telefono": [
+            "tercero"
+          ]
+        }
+      ],
+      "fuente": "pautas",
+      "seccion_es": "Sitio web y teléfono",
+      "seccion_en": "Website & phone",
+      "causa_es": "El teléfono no es del negocio.",
+      "causa_en": "The phone number is not the business's own.",
+      "regla_es": "Google pide un teléfono bajo control directo del negocio y prohíbe números que desvíen a otro negocio o a una página que no sea la tuya.",
+      "regla_en": "Google says the phone number must be under the direct control of the business and does not allow numbers or URLs that redirect users to anything other than the actual business.",
+      "corregir_es": "Pon el número que contesta tu negocio (de preferencia local) y que sale en tu recibo de teléfono.",
+      "corregir_en": "Use the number your business answers (preferably local) and that appears on your phone bill.",
+      "evidencia": [
+        "recibo",
+        "licencia"
+      ],
+      "hecho_es": "Puse el teléfono que contesta directamente el negocio, el mismo que aparece en nuestro recibo telefónico.",
+      "hecho_en": "I set the phone number the business answers directly, the same one on our phone bill."
+    },
+    {
+      "id": "cambio_reciente",
+      "si": [
+        {
+          "cambio": [
+            "direccion",
+            "categoria",
+            "telefono"
+          ]
+        }
+      ],
+      "fuente": "apelar",
+      "seccion_es": "Antes de enviar una apelación",
+      "seccion_en": "Before you submit an appeal",
+      "causa_es": "Cambiaste un dato clave poco antes de la suspensión.",
+      "causa_en": "You changed a key detail shortly before the suspension.",
+      "regla_es": "Google pide que los documentos que subas tengan el mismo nombre y dirección del perfil que apelas: el dato que acabas de cambiar es el primero que tu evidencia debe confirmar.",
+      "regla_en": "Google asks that every document you submit shows the same business name and address as the profile you appeal: the detail you just changed is the first one your evidence must confirm.",
+      "corregir_es": "Revisa que el dato nuevo cumpla las pautas y junta un documento que lo muestre igual. Si el dato viejo era el correcto, regrésalo antes de apelar.",
+      "corregir_en": "Check that the new detail follows the guidelines and gather a document that shows it the same way. If the old one was correct, put it back before appealing.",
+      "evidencia": [
+        "recibo",
+        "licencia",
+        "registro"
+      ],
+      "hecho_es": "Revisé el último dato que cambié y adjunto un documento que lo muestra igual que en el perfil.",
+      "hecho_en": "I reviewed the last detail I changed and I am attaching a document that shows it exactly as on the profile."
+    },
+    {
+      "id": "cambio_de_administradores",
+      "si": [
+        {
+          "cambio": [
+            "duenos"
+          ]
+        }
+      ],
+      "fuente": "apelar",
+      "seccion_es": "Qué pasa cuando se retira un perfil",
+      "seccion_en": "What happens when a profile is removed?",
+      "causa_es": "Entró un administrador o propietario nuevo.",
+      "causa_en": "A new manager or owner was added.",
+      "regla_es": "Google dice que si retira la cuenta del propietario retira todas sus ubicaciones, y que si retira la de un administrador, lo suspende en lo que administra.",
+      "regla_en": "Google says that if it removes the owner's Google Account it removes all the locations owned by that user, and if it removes a manager's account, that manager is suspended on what they manage.",
+      "corregir_es": "Quita a los administradores que no conoces y apela desde la cuenta del propietario real del negocio.",
+      "corregir_en": "Remove managers you don't know and appeal from the account of the business's real owner.",
+      "evidencia": [
+        "registro",
+        "licencia"
+      ],
+      "hecho_es": "Quité a los administradores que no reconozco; apelo desde la cuenta del propietario del negocio.",
+      "hecho_en": "I removed managers I don't recognize; I am appealing from the business owner's account."
+    },
+    {
+      "id": "sin_documentos",
+      "si": [
+        {
+          "docs": {
+            "ninguno": [
+              "licencia",
+              "registro",
+              "fiscal",
+              "recibo"
+            ]
+          }
+        }
+      ],
+      "fuente": "apelar",
+      "seccion_es": "Antes de enviar una apelación (evidencia)",
+      "seccion_en": "Before you submit an appeal (evidence)",
+      "causa_es": "No tienes con qué probar que el negocio existe con ese nombre y esa dirección.",
+      "causa_en": "You have nothing that proves the business exists with that name and address.",
+      "regla_es": "La evidencia que Google enumera para apelar es registro oficial del negocio, licencia, certificados fiscales y recibos de luz, teléfono, agua o internet, con el mismo nombre y dirección del perfil.",
+      "regla_en": "The evidence Google lists for an appeal is official business registration, a business license, tax certificates and electricity, phone, water or internet bills, with the same name and address as the profile.",
+      "corregir_es": "Antes de apelar, consigue al menos uno: registro estatal o DBA, licencia de tu oficio o ciudad, o un recibo a nombre del negocio. Fotos de letrero o vehículo ayudan, pero no los sustituyen.",
+      "corregir_en": "Before appealing, get at least one: state registration or DBA, your trade or city license, or a bill in the business's name. Photos of signage or a vehicle help but do not replace them.",
+      "evidencia": [
+        "registro",
+        "licencia",
+        "recibo",
+        "fiscal"
+      ],
+      "hecho_es": "Conseguí documentos oficiales con el mismo nombre y dirección del perfil, que adjunto.",
+      "hecho_en": "I obtained official documents with the same name and address as the profile, which I am attaching."
+    }
+  ],
+  "sin_regla": {
+    "id": "sin_regla",
+    "fuente": "apelar",
+    "seccion_es": "Enviar una apelación",
+    "seccion_en": "Submit an appeal",
+    "causa_es": "Tus respuestas no chocan con ninguna de las reglas que revisamos.",
+    "causa_en": "Your answers don't clash with any of the rules we check.",
+    "regla_es": "La herramienta de apelaciones de Google muestra la razón de la decisión y liga a la política que se incumplió. Puede ser algo que aquí no preguntamos, como contenido prohibido o reseñas.",
+    "regla_en": "Google's appeals tool shows the reason for the decision and links to the violated policy. It may be something we don't ask here, such as prohibited content or reviews.",
+    "corregir_es": "Abre la herramienta de apelaciones, lee la razón y la política ligada, y corrige eso antes de enviar.",
+    "corregir_en": "Open the appeals tool, read the reason and the linked policy, and fix that before submitting.",
+    "evidencia": [
+      "registro",
+      "licencia",
+      "recibo"
+    ],
+    "hecho_es": "Leí la razón que muestra la herramienta de apelaciones y corregí: [ESCRIBE AQUÍ QUÉ CORREGISTE].",
+    "hecho_en": "I read the reason shown in the appeals tool and fixed: [WRITE HERE WHAT YOU FIXED]."
+  },
+  "no_hacer": [
+    {
+      "fuente": "apelar",
+      "es": "No crees un perfil nuevo para el mismo negocio: Google lo dice en la página de apelación.",
+      "en": "Do not create a new Business Profile for the same business: Google says so on its appeal page."
+    },
+    {
+      "fuente": "apelar",
+      "es": "No apeles antes de corregir: la apelación se manda una sola vez.",
+      "en": "Do not appeal before fixing: an appeal can only be submitted once."
+    },
+    {
+      "fuente": "apelar",
+      "es": "No subas documentos con otro nombre u otra dirección que los del perfil.",
+      "en": "Do not upload documents with a different name or address than the profile's."
+    },
+    {
+      "fuente": "pautas",
+      "es": "No le agregues palabras al nombre, ni categorías de relleno, mientras esperas.",
+      "en": "Do not add words to the name, or filler categories, while you wait."
+    }
+  ],
+  "ya_rechazada": {
+    "fuente": "revision_adicional",
+    "es": "Si ya te rechazaron la apelación, Google solo ofrece una revisión adicional, con evidencia que no mandaste la primera vez.",
+    "en": "If your appeal was already denied, Google only offers an additional review, with evidence you did not send the first time."
+  }
+}

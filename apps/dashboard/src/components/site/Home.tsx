@@ -341,6 +341,10 @@ function Productos() {
             <Link href="/kit-visibilidad-ia" className={ligaCls}>Kit de visibilidad en IA bilingüe</Link>: los archivos corregidos de tu
             sitio en español e inglés, USD 149 una vez.
           </Vin>
+          <Vin>
+            <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con
+            las reglas de Google y expediente de apelación en español e inglés, USD 99 una vez.
+          </Vin>
           <li>
             <details className={GRUPO[1]}>
               <summary className={`${sumCls} text-pretty text-[15px] leading-[1.5] text-charcoal`}>
