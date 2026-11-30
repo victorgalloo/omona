@@ -145,7 +145,7 @@ export function PlanSettings() {
           ) : (
             <div className="space-y-2">
               <a
-                href="https://wa.me/5214773920529?text=Hola%2C%20quiero%20actualizar%20mi%20plan%20de%20Omona%20a%20Pro"
+                href="https://wa.me/524779083304?text=Hola%2C%20quiero%20actualizar%20mi%20plan%20de%20Omona%20a%20Pro"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full rounded-xl bg-accent-green px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"

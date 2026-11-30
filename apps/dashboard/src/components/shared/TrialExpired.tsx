@@ -51,7 +51,7 @@ export function TrialExpired() {
 
         {/* CTA */}
         <a
-          href="https://wa.me/5214773920529?text=Hola%2C%20quiero%20continuar%20usando%20Omona"
+          href="https://wa.me/524779083304?text=Hola%2C%20quiero%20continuar%20usando%20Omona"
           target="_blank"
           rel="noopener noreferrer"
           className="mb-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-green px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"

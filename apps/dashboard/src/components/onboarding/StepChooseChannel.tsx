@@ -9,7 +9,7 @@ export type Canal = 'baileys' | 'cloud_api';
 
 /** El mismo patrón de contacto que ya usan PlanSettings, TrialExpired y Sidebar. */
 const WA_TECNICO =
-  'https://wa.me/5214773920529?text=' +
+  'https://wa.me/524779083304?text=' +
   encodeURIComponent('Hola, necesito ayuda para conectar la API oficial de WhatsApp en Omona');
 
 /** Precio exacto por país y categoría: sólo Meta es fuente confiable, y cambia. */

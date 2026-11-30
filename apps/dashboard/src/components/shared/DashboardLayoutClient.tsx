@@ -77,7 +77,7 @@ function TrialTopBanner() {
       </div>
       <div className="flex items-center gap-2 shrink-0">
         <a
-          href="https://wa.me/5214773920529?text=Hola%2C%20quiero%20actualizar%20mi%20plan%20de%20Omona"
+          href="https://wa.me/524779083304?text=Hola%2C%20quiero%20actualizar%20mi%20plan%20de%20Omona"
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
