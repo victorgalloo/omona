@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T14:01:18.959Z",
-  "updated": "2026-11-29",
+  "generatedAt": "2026-11-30T14:01:18.490Z",
+  "updated": "2026-11-30",
   "foco": [
     {
       "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents.",
@@ -19,6 +19,22 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-11-30",
+      "kind": "nota",
+      "es": "Cómo aparecer en ChatGPT con tu negocio",
+      "en": "Cómo aparecer en ChatGPT con tu negocio (note in Spanish)",
+      "url": "https://omona.tech/blog/como-aparecer-en-chatgpt-negocio",
+      "ref": "nota:como-aparecer-en-chatgpt-negocio"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "nota",
+      "es": "How to Get Your Business on ChatGPT (2026)",
+      "en": "How to Get Your Business on ChatGPT (2026) (note in Spanish)",
+      "url": "https://omona.tech/blog/how-to-get-your-business-on-chatgpt",
+      "ref": "nota:how-to-get-your-business-on-chatgpt"
+    },
     {
       "date": "2026-11-29",
       "kind": "nota",
