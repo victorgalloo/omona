@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 418" width="920" height="418" role="img" aria-label="Dominios parecidos y DMARC en 596 dominios de miembros de cámaras hispanas de EE. UU.">
-<rect width="920" height="418" fill="#fafafa"/>
+<rect width="920" height="418" fill="#ffffff"/>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#111111">
 <text x="32" y="36" font-size="11" fill="#666666" letter-spacing="0.06em">DOMINIOS PARECIDOS Y DMARC · 596 DOMINIOS DE MIEMBROS DE CÁMARAS HISPANAS EN EE. UU. · 30-NOV-2026</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d2d2d7" stroke-width="1"/>
 <text x="32" y="97" font-size="13" font-family="system-ui, -apple-system, sans-serif">Alguna variante parecida registrada</text>
 <rect x="360" y="80" width="400" height="24" rx="3" fill="#f0f0f0"/>
 <rect x="360" y="80" width="270" height="24" rx="3" fill="#111111"/>
 <text x="640" y="97" font-size="12">403 · 67.6%</text>
 <text x="32" y="145" font-size="13" font-family="system-ui, -apple-system, sans-serif">Typo de 1 letra, otro dueño, recibe correo</text>
 <rect x="360" y="128" width="400" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="128" width="147" height="24" rx="3" fill="#297a3a"/>
+<rect x="360" y="128" width="147" height="24" rx="3" fill="#0053FD"/>
 <text x="517" y="145" font-size="12">219 · 36.7%</text>
 <text x="32" y="193" font-size="13" font-family="system-ui, -apple-system, sans-serif">Parecido estacionado o en venta</text>
 <rect x="360" y="176" width="400" height="24" rx="3" fill="#f0f0f0"/>
@@ -17,16 +17,16 @@
 <text x="480" y="193" font-size="12">164 · 27.5%</text>
 <text x="32" y="241" font-size="13" font-family="system-ui, -apple-system, sans-serif">Registró un parecido por su cuenta</text>
 <rect x="360" y="224" width="400" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="224" width="72" height="24" rx="3" fill="#8f8f8f"/>
+<rect x="360" y="224" width="72" height="24" rx="3" fill="#6e6e73"/>
 <text x="442" y="241" font-size="12">108 · 18.1%</text>
 <text x="32" y="289" font-size="13" font-family="system-ui, -apple-system, sans-serif">Su dominio aplica DMARC</text>
 <rect x="360" y="272" width="400" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="272" width="146" height="24" rx="3" fill="#8f8f8f"/>
+<rect x="360" y="272" width="146" height="24" rx="3" fill="#6e6e73"/>
 <text x="516" y="289" font-size="12">217 · 36.4%</text>
 <text x="32" y="337" font-size="13" font-family="system-ui, -apple-system, sans-serif">Recibe reportes DMARC (rua)</text>
 <rect x="360" y="320" width="400" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="320" width="189" height="24" rx="3" fill="#8f8f8f"/>
+<rect x="360" y="320" width="189" height="24" rx="3" fill="#6e6e73"/>
 <text x="559" y="337" font-size="12">282 · 47.3%</text>
-<line x1="32" y1="378" x2="888" y2="378" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="32" y1="378" x2="888" y2="378" stroke="#d2d2d7" stroke-width="1"/>
 <text x="32" y="406" font-size="11" fill="#666666">25,499 variantes probadas solo por DNS público (terminación, letra de menos/doble/volteada, rn/m, l/1, o/0). Fuente: omona.tech</text>
 </g></svg>
