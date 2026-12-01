@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { Hero, Diagnostico, Marcas, LoDemas } from '@/components/site/Home';
+import { TiraMarcas, Hero, Diagnostico, LoDemas } from '@/components/site/Home';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -91,9 +91,9 @@ export default function LandingPage() {
       <JsonLd data={jsonLdGraph} />
       <LandingNav />
       <main>
+        <TiraMarcas />
         <Hero />
         <Diagnostico />
-        <Marcas />
         <LoDemas />
       </main>
       <HomeFooter />

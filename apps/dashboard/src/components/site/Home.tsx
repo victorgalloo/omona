@@ -551,11 +551,60 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
   );
 }
 
-export function Marcas({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
-  const en = lang === 'en';
+/**
+ * Tira de logos de la portada, hasta arriba (Victor, 30-nov-2026: «Los logos sí
+ * muéstralos, dan autoridad, y es más, esos en el header»). Una fila delgada:
+ * rótulo + un <li> por marca con SOLO su logo o su nombre (`data-marcas` lo lee
+ * claridad.py como «[logos] …»). Mismas marcas, archivos y ligas que `Marcas`;
+ * la cuadrícula con cifras y el aviso vive en el «ver más» de «Código abierto».
+ * En pantallas angostas la fila se desliza de lado en vez de crecer hacia abajo.
+ */
+export function TiraMarcas() {
+  const marcas = [...CONTRIBUYO, ...CONSTRUYO_SOBRE];
   return (
-    <section aria-labelledby="marcas" className="pb-2">
+    <section aria-label="Trabajamos con" className="border-b border-hair">
       <Wrap>
+        <div className="flex items-center gap-x-6 py-3">
+          <p className="shrink-0 whitespace-nowrap text-base text-graphite">Trabajamos con</p>
+          <ul
+            data-marcas
+            className="flex min-w-0 items-center gap-x-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {marcas.map((m) => (
+              <li key={m.id} className="shrink-0">
+                <a
+                  href={m.href}
+                  className="flex h-8 items-center gap-2 whitespace-nowrap text-base font-semibold tracking-[-0.02em] text-graphite transition-colors hover:text-obsidian"
+                >
+                  {m.logo ? (
+                    <img
+                      src={m.logo}
+                      alt={m.rotulo ? '' : m.nombre}
+                      aria-hidden={m.rotulo ? 'true' : undefined}
+                      width={m.ancho}
+                      height={m.alto}
+                      style={{ height: Math.min(m.alto, 22) }}
+                      className="w-auto"
+                      decoding="async"
+                    />
+                  ) : null}
+                  {m.rotulo || !m.logo ? <span>{m.rotulo || m.nombre}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+export function Marcas({ lang = 'es', compacto = false }: { lang?: 'es' | 'en'; compacto?: boolean } = {}) {
+  const en = lang === 'en';
+  const Caja = compacto ? Fragment : Wrap;
+  return (
+    <section aria-labelledby="marcas" className={compacto ? 'mb-8' : 'pb-2'}>
+      <Caja>
         <h2 id="marcas" className="sr-only">
           {en ? 'Projects I contribute to and build on' : 'Proyectos a los que contribuyo y sobre los que construyo'}
         </h2>
@@ -578,7 +627,7 @@ export function Marcas({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
           </div>
         </div>
         <p className="mt-3 text-base text-graphite">{AVISO_LOGOS[lang]}</p>
-      </Wrap>
+      </Caja>
     </section>
   );
 }
@@ -1031,6 +1080,7 @@ export function LoDemas() {
           </Franja>
 
           <Franja ancho id="open-source" rotulo="Código abierto" linea="Uso programas que cualquiera puede revisar y mejorar, y ayudo a arreglarlos.">
+            <Marcas compacto />
             <Actividad compacto />
             <Proyectos compacto />
             <Fondo href="/open-source">Todo en open source</Fondo>

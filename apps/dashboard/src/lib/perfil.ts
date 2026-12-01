@@ -169,7 +169,7 @@ export const CONSTRUYO_SOBRE: Marca[] = [
 ];
 
 export const AVISO_LOGOS = {
-  es: 'Los logos son de sus dueños y aparecen solo para decir sobre qué construyo; no implica patrocinio ni respaldo.',
+  es: 'Estas marcas no nos pagan ni nos respaldan. Son de sus dueños y aquí solo mostramos con qué construimos.',
   en: 'Logos belong to their owners and appear only to show what I build on; no sponsorship or endorsement implied.',
 };
 
