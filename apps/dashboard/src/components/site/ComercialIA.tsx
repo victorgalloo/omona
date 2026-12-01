@@ -19,7 +19,7 @@ import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
-import { CARGO_SL, NOMBRE_LEGAL, REDES } from '@/lib/perfil';
+import { NOMBRE_LEGAL, REDES } from '@/lib/perfil';
 import { CORREO_SEGURIDAD, PERSONA_MORAL_EN, PERSONA_MORAL_ES } from './Seguridad';
 
 type Lang = 'es' | 'en';
@@ -33,159 +33,165 @@ const T = {
   es: {
     path: '/comercial-ia',
     other: { href: '/en/commercial-ai', label: 'English (US)' },
-    eyebrow: 'Área 01 · Agentes Comerciales Bilingües (ES + EN) · EE. UU.',
-    h1: 'Primero el proceso comercial; después los agentes bilingües de IA que lo ejecutan.',
-    sub: 'Diseñamos y operamos embudos comerciales con agentes de IA bilingües (español + inglés) en WhatsApp, web y CRM para dueños de negocios latinos en Estados Unidos (contratistas, firmas de impuestos y contabilidad, logística, clínicas y empresas B2B): respuesta en menos de 60 segundos, calificación sin inventar precios, traspaso limpio a tu equipo y ciberseguridad integrada.',
-    ctaPrimary: 'Agendar diagnóstico comercial →',
-    ctaSecondary: 'Guía: recepcionista bilingüe con IA →',
+    eyebrow: 'Negocios latinos en Estados Unidos · español e inglés',
+    h1: 'Tu WhatsApp bilingüe le contesta a cada cliente en menos de un minuto, antes de que se vaya con otro.',
+    sub: 'Te armamos y te manejamos un sistema que le contesta a tus clientes por WhatsApp, por tu página o por mensaje de texto. Les pregunta una cosa a la vez, confirma citas y le pasa el cliente listo a tu vendedor. Nunca inventa un precio: si no está en tu lista, se lo pasa a una persona.',
+    ctaPrimary: 'Escríbenos: revisamos cómo vendes y te damos precio →',
+    ctaSecondary: 'Guía: contestar en español e inglés al momento →',
     ctaSecondaryHref: '/blog/recepcionista-bilingue-ia-negocios-latinos',
     ctaMail: AGENDA_COMERCIAL_ES,
-    dataEyebrow: 'Medición propia en EE. UU. · 593 sitios de miembros de cámaras hispanas (nov 2026)',
-    dataSub: 'Lectura pasiva de portadas públicas de miembros de las cámaras hispanas de Fort Worth (TX) y New Jersey, sin enviar formularios:',
+    ctaArch: 'Cómo está hecho por dentro →',
+    dataEyebrow: 'Revisamos las páginas de 593 negocios de cámaras de comercio hispanas · nov. 2026',
+    dataSub: 'Leímos la página de inicio de cada negocio de las cámaras hispanas de Fort Worth, Texas, y New Jersey, sin llenar formularios. Casi 9 de cada 10 no le dan al cliente cómo escribir y recibir respuesta al momento.',
     metrics: [
-      ['11 %', 'ofrece un canal de texto inmediato: chat, SMS o WhatsApp (67 de 593)'],
-      ['35 %', 'tiene el teléfono como único canal rápido (210 de 593)'],
-      ['26 %', 'ofrece los dos idiomas, español e inglés (151 de 593)'],
-      ['3.5 %', 'es bilingüe y además responde por texto al instante (21 de 593)'],
+      ['11 %', 'te deja escribirle al momento: chat, mensaje de texto o WhatsApp (67 de 593)'],
+      ['35 %', 'solo tiene el teléfono para que lo encuentres rápido (210 de 593)'],
+      ['26 %', 'tiene su página en español y en inglés (151 de 593)'],
+      ['3.5 %', 'tiene su página en los dos idiomas y además te deja escribir al momento (21 de 593)'],
     ] as [string, string][],
-    toolLead: '¿Cómo sale tu sitio en estos mismos 7 controles?',
-    toolCta: 'Mídelo gratis en 2 segundos →',
+    toolLead: '¿Tu página pasa estas mismas 7 revisiones? Revisarla no cuesta nada.',
+    toolCta: 'Revisa tu página gratis en 2 segundos →',
     toolHref: '/verificador-embudo-bilingue',
-    stagesH: 'Qué construimos en un sistema comercial con IA',
-    stagesSub: 'Cuatro capas donde el criterio comercial y los candados en código mandan sobre el modelo.',
-    stagesGuideLead: 'Candado de precios y reglas de traspaso, con código que puedes correr y medición de 558 sitios:',
-    stagesGuideCta: 'Traspaso de IA a humano sin inventar precios →',
+    stagesH: 'Qué hace el sistema por ti, paso a paso',
+    stagesSub: 'El trabajo lo hacen agentes: programas que trabajan solos. Primero ponemos las reglas de cómo vendes. Luego los programas las siguen y no se las pueden saltar.',
+    stagesGuideLead: '¿Quieres ver cómo frenamos los precios inventados? Lo explicamos con 558 páginas que revisamos:',
+    stagesGuideCta: 'Cuándo el programa le pasa el cliente a una persona →',
     stagesGuideHref: '/blog/traspaso-ia-a-vendedor-humano-candados-precios',
-    giroLead: 'Por giro:',
+    giroLead: 'Para tu tipo de negocio:',
     giros: [
-      { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe con IA para contratistas →' },
-      { href: '/comercial-ia/seguros-e-impuestos', label: 'Recepcionista bilingüe para agencias de seguros e impuestos →' },
+      { href: '/comercial-ia/contratistas', label: 'Contratistas: tu WhatsApp bilingüe →' },
+      { href: '/comercial-ia/seguros-e-impuestos', label: 'Agencias de seguros y oficinas de impuestos →' },
     ],
     stages: [
       {
         k: '01',
-        h: 'Diseño del embudo, etapas y atribución en CRM',
-        p: 'Antes de escribir un prompt definimos qué convierte a un contacto en prospecto calificado, qué información se pide en cada etapa, una sola pregunta por mensaje y cómo se registra el origen real en el CRM.',
+        h: 'Primero entendemos cómo vendes',
+        p: 'Antes de prender nada, vemos qué necesitas saber de cada cliente y qué preguntas se le hacen, en qué orden. El sistema hace una pregunta a la vez. También anota en tu lista de clientes de dónde llegó cada uno.',
       },
       {
         k: '02',
-        h: 'Velocidad en WhatsApp con candados deterministas (0 precios inventados)',
-        p: 'Atención en menos de 60 segundos separando en código los hechos verificados de lo que requiere cotización humana. Si un precio, descuento o condición no está en la ficha autorizada, el sistema bloquea la invención y escala a un asesor.',
+        h: 'Contesta en menos de un minuto y nunca inventa precios',
+        p: 'Le contesta a tu cliente por WhatsApp en menos de 60 segundos. Solo da los precios que están en tu lista. Si le piden un precio, un descuento o una condición que no está ahí, se lo pasa a una persona de tu equipo.',
       },
       {
         k: '03',
-        h: 'Traspaso a vendedor humano (handoff) y seguimiento disciplinado',
-        p: 'La IA filtra, responde dudas frecuentes, confirma citas y reactiva cuentas frías sin quemar tu número. Cuando el cliente pide a una persona o está listo para cerrar, el vendedor recibe un resumen ejecutivo sin hacer repetir al prospecto.',
+        h: 'Te pasa al cliente listo para cerrar',
+        p: 'Contesta las dudas de siempre, confirma citas y le vuelve a escribir a quien dejó de contestar, sin que te bloqueen el número. Cuando el cliente pide hablar con alguien o ya quiere comprar, tu vendedor recibe un resumen. Así nadie le hace repetir todo.',
       },
       {
         k: '04',
-        h: 'Operación en jerarquía de agentes + ciberseguridad integrada',
-        p: 'Orquestador, gerentes de área, agentes y subagentes sobre AWS Bedrock con métricas de cumplimiento y resultado, acompañados de nuestra revisión defensiva (SPF/DMARC contra cotizaciones falsas, IAM de mínimo privilegio y defensa contra prompt injection).',
+        h: 'Un equipo de programas que se revisa, y tu correo cuidado',
+        p: 'Varios programas se reparten el trabajo y uno los supervisa. Medimos si siguen las reglas y qué resultado dan. También revisamos tu correo para que sea más difícil que alguien mande cotizaciones falsas a tu nombre.',
       },
     ],
     contrastYesH: 'Lo que SÍ hacemos',
     contrastYes: [
-      'Auditoría y rediseño de proceso comercial de punta a punta (captura → calificación → cita → seguimiento → cierre).',
-      'Agentes conversacionales en WhatsApp y CRM con candados deterministas en código y pruebas antes de producción.',
-      'Confirmación de reuniones, preparación de llamadas para vendedores y reactivación controlada de cartera.',
-      'Blindaje defensivo del canal comercial: dominio, correo empresarial, accesos IAM, bóveda de secretos y guardrails de IA.',
+      'Revisamos cómo vendes hoy, desde que el cliente te escribe hasta que te paga.',
+      'Armamos programas que contestan tu WhatsApp con reglas fijas, y los probamos antes de prenderlos.',
+      'Confirmamos citas, le preparamos la llamada a tu vendedor y le volvemos a escribir a clientes que se enfriaron.',
+      'Cuidamos tu dirección web, tu correo, quién entra a qué y dónde guardas tus contraseñas. Así es más difícil que alguien se haga pasar por ti.',
     ],
     contrastNoH: 'Lo que NO hacemos',
     contrastNo: [
-      'Chatbots sueltos sin etapas de venta ni conexión real con el equipo comercial.',
-      'Dejar precios, descuentos o compromisos contractuales a la improvisación de un modelo generativo.',
-      'Envíos masivos no solicitados (spam) que bloquean líneas de WhatsApp y dañan la marca.',
-      'Proyectos en el sector educativo (colegios o universidades): ese sector lo atiende exclusivamente SuperLeads.',
+      'Un chat suelto que contesta, pero no sabe vender ni le pasa el cliente a nadie.',
+      'Dejar que un programa improvise precios, descuentos o compromisos.',
+      'Mandar mensajes masivos que nadie pidió. Eso hace que te bloqueen el WhatsApp.',
+      'Prometerte un número de ventas o el primer lugar en Google.',
     ],
-    bridgeH: 'Por qué unimos Procesos Comerciales + IA con Ciberseguridad',
-    bridgeP:
-      'En cuanto conectas un agente de IA a tu WhatsApp comercial, a tu CRM y a tu correo empresarial, abres dos frentes a la vez: ingresos y riesgo operativo. Un sistema bien hecho aumenta la velocidad y conversión comercial sin exponer bases de clientes, llaves de nube ni permitir suplantación de facturas.',
-    whoH: 'Dirección comercial y de ingeniería',
-    whoSub: 'Experiencia real operando ventas consultivas y sistemas de agentes en producción.',
+    area2Eyebrow: 'También cuidamos tu correo',
+    bridgeH: 'Por qué cuidamos tu correo mientras te contestamos el WhatsApp',
+    bridgeP: 'Cuando un programa entra a tu WhatsApp, a tu lista de clientes y a tu correo, te ayuda a vender más rápido. Pero también es una puerta más que hay que cuidar. Por eso lo armamos para que los datos de tus clientes no queden a la vista, y para que sea más difícil mandar facturas falsas a tu nombre.',
+    bridgeBtnSecurity: 'Ve cómo cuidamos tu negocio →',
+    bridgeBtnCheck: 'Revisa gratis si pueden usar tu correo →',
+    whoH: 'Quién está detrás',
+    whoSub: 'Alguien que ha vendido de verdad y que maneja estos programas todos los días.',
     creds: [
-      ['Procesos comerciales + IA', `En SuperLeads es «${CARGO_SL}» (Account Executive; más de 100 instituciones educativas trabajan con SuperLeads; no es fundador de SuperLeads): vende sistemas comerciales y construye los agentes de IA en jerarquía que apoyan el seguimiento diario.`],
-      ['Trayectoria comercial y tech', 'Banca empresarial PyME en BanBajío, tecnología para ventas en Globant (incorporado vía Walmeric, capacitado uno a uno en Google Ads, Meta Ads y LinkedIn Ads) y asesoría financiera en GBM.'],
-      ['Formación e ingeniería', 'Contaduría y Finanzas (EBC), AMIB Figura III, CS50 de Harvard, repositorios abiertos de orquestación multiagente en AWS Bedrock (bedrock-agent-hierarchy) y contribuciones a Hermes Agent y Strands Agents.'],
-      ['Entidad y alcance en Omona', `Omona atiende de forma remota y bilingüe a negocios hispanos en Estados Unidos y empresas en México; es operada por ${PERSONA_MORAL_ES} (León, Guanajuato) bajo la dirección de ${NOMBRE_LEGAL}, enfocada exclusivamente fuera del sector educativo.`],
+      ['Ventas y programas', 'Víctor vende sistemas de ventas y arma los programas que dan seguimiento a los clientes todos los días. Hoy tiene más de 30 agentes en operación diaria.'],
+      ['Dónde ha trabajado', 'Atendió a pequeñas y medianas empresas en el banco BanBajío. Hizo tecnología para ventas en Globant. Y dio asesoría financiera en una casa de bolsa mexicana.'],
+      ['Estudios y código', 'Estudió Contaduría y Finanzas. Se certificó en México como asesor de inversiones. Tomó el curso de programación CS50 de Harvard. Publica código abierto, que cualquiera puede revisar, y aporta a Hermes Agent y Strands Agents.'],
+      ['Quién opera Omona', `Omona atiende a distancia, en español e inglés, a negocios latinos en Estados Unidos y a empresas en México. La opera ${PERSONA_MORAL_ES}, desde León, Guanajuato, bajo la dirección de ${NOMBRE_LEGAL}.`],
     ] as [string, string][],
   },
   en: {
     path: '/en/commercial-ai',
     other: { href: '/comercial-ia', label: 'Español (EE. UU.)' },
-    eyebrow: 'Area 01 · Bilingual Commercial AI (EN + ES) · United States',
-    h1: 'Commercial process first; the bilingual AI agents that execute it second.',
-    sub: 'We design and operate bilingual (English + Spanish) AI commercial funnels across WhatsApp, SMS, web, and CRM for Hispanic-owned and bilingual businesses in the United States: sub-minute response in whichever language your customer uses, deterministic guardrails with zero hallucinated pricing, clean human handoff, and defensive security built in.',
-    ctaPrimary: 'Book commercial review →',
-    ctaSecondary: 'Guide: bilingual answering service →',
+    eyebrow: 'For Hispanic-owned businesses in the US · English and Spanish',
+    h1: 'Every customer who texts you gets a bilingual reply in under a minute, before they go hire someone else.',
+    sub: 'We set up and run a system that answers your customers on WhatsApp, by text, or on your website. It asks one question at a time, confirms appointments, and hands the customer to your salesperson with a short summary. It never makes up a price. If it\'s not on your price list, a person on your team takes over.',
+    ctaPrimary: 'Email us for a sales review and a price →',
+    ctaSecondary: 'Guide: answer in English and Spanish, right away →',
     ctaSecondaryHref: '/blog/bilingual-answering-service-ai-small-business',
     ctaMail: AGENDA_COMERCIAL_EN,
-    dataEyebrow: 'Original US benchmark · 593 Hispanic chamber member sites (Nov 2026)',
-    dataSub: 'Passive homepage review of member websites of the Fort Worth (TX) and New Jersey Hispanic chambers, no forms submitted:',
+    ctaArch: 'How it works under the hood →',
+    dataEyebrow: 'We checked the websites of 593 Hispanic chamber businesses · Nov 2026',
+    dataSub: 'We read the homepage of each Hispanic chamber member in Fort Worth, Texas, and New Jersey, without filling out forms. Almost 9 in 10 give customers no way to text and get an answer right away.',
     metrics: [
-      ['11%', 'offer an instant text channel: chat, SMS or WhatsApp (67 of 593)'],
-      ['35%', 'rely on the phone as their only fast channel (210 of 593)'],
-      ['26%', 'offer both languages, Spanish and English (151 of 593)'],
-      ['3.5%', 'are bilingual and also answer by text instantly (21 of 593)'],
+      ['11%', 'let you text them right away: chat, text, or WhatsApp (67 of 593)'],
+      ['35%', 'only have the phone as a fast way to reach them (210 of 593)'],
+      ['26%', 'have their website in both English and Spanish (151 of 593)'],
+      ['3.5%', 'have a bilingual website and also let you text right away (21 of 593)'],
     ] as [string, string][],
-    toolLead: 'How does your website score on these same 7 checks?',
-    toolCta: 'Run the free speed-to-lead check →',
+    toolLead: 'Does your website pass these same 7 checks? Finding out is free.',
+    toolCta: 'Check your website free in 2 seconds →',
     toolHref: '/en/speed-to-lead-checker',
-    stagesH: 'What we build in an AI commercial system',
-    stagesSub: 'Four layers where commercial discipline and deterministic code govern the language model.',
-    stagesGuideLead: 'Price guard and handoff rules, with runnable code and data on 558 sites:',
-    stagesGuideCta: 'AI-to-human handoff without invented prices →',
+    stagesH: 'What the system does for you, step by step',
+    stagesSub: 'The work is done by AI agents: programs that work on their own. First we write down the rules of how you sell. Then the programs follow them, and they can\'t skip them.',
+    stagesGuideLead: 'Want to see how we stop made-up prices? We walk through it with 558 websites we checked:',
+    stagesGuideCta: 'When the program hands the customer to a person →',
     stagesGuideHref: '/blog/ai-to-human-handoff-sales-guardrails',
-    giroLead: 'By industry:',
+    giroLead: 'For your kind of business:',
     giros: [
-      { href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors →' },
-      { href: '/en/commercial-ai/insurance-agencies', label: 'Answering service for insurance agents and tax offices →' },
+      { href: '/en/commercial-ai/contractors', label: 'Contractors: a bilingual answer line →' },
+      { href: '/en/commercial-ai/insurance-agencies', label: 'Insurance agents and tax offices →' },
     ],
     stages: [
       {
         k: '01',
-        h: 'Funnel stage design, qualification rules, and CRM attribution',
-        p: 'Before writing a single prompt, we define what turns an inquiry into a qualified opportunity, enforce one clear question per turn, and log source attribution cleanly into your CRM.',
+        h: 'First, we learn how you sell',
+        p: 'Before we turn anything on, we figure out what you need to know about each customer and what to ask, in what order. The system asks one question at a time. It also notes in your customer list where each one came from.',
       },
       {
         k: '02',
-        h: 'Sub-minute WhatsApp speed with code guardrails (0 invented prices)',
-        p: 'Fast response backed by deterministic validation in code: verified catalog facts are separated from custom quotes. If a price, discount, or term is not in the authorized source, code blocks fabrication and routes to a rep.',
+        h: 'Answers in under a minute and never makes up prices',
+        p: 'It answers your customer on WhatsApp in under 60 seconds. It only gives prices that are on your list. If someone asks for a price, a discount, or a term that isn\'t there, it hands them to a person on your team.',
       },
       {
         k: '03',
-        h: 'Context-rich human handoff and disciplined follow-up',
-        p: 'AI handles first response, qualification, meeting reminders, and controlled reactivation without burning your WhatsApp line. When a buyer asks for a person or is ready to close, your rep gets an executive brief with full context.',
+        h: 'Passes the customer to you, ready to close',
+        p: 'It answers the usual questions, confirms appointments, and follows up with people who went quiet, without getting your number blocked. When a customer asks for a person or is ready to buy, your salesperson gets a short summary. Nobody has to repeat themselves.',
       },
       {
         k: '04',
-        h: 'Manager → agent → subagent hierarchy + integrated cybersecurity',
-        p: 'Multi-agent operations on AWS Bedrock with compliance and outcome evaluations, paired with our defensive security practice (SPF/DMARC against fake invoices, least-privilege IAM, and prompt-injection guardrails).',
+        h: 'A team of programs that gets checked, plus help guarding your email',
+        p: 'Several programs split the work, and one keeps an eye on the rest. We track whether they follow the rules and what results they bring. We also check your email so it\'s harder for someone to send fake quotes in your name.',
       },
     ],
-    contrastYesH: 'What we DO',
+    contrastYesH: 'What we do',
     contrastYes: [
-      'End-to-end commercial workflow design (capture → qualification → booking → follow-up → close).',
-      'Conversational agents on WhatsApp and CRM with deterministic code guardrails and pre-production evals.',
-      'Automated meeting confirmations, pre-call sales briefs, and structured pipeline reactivation.',
-      'Defensive hardening of commercial channels: domain/email spoofing protection, IAM, secrets vaults, and AI guardrails.',
+      'We look at how you sell today, from the first message to the day you get paid.',
+      'We build programs that answer your WhatsApp with fixed rules, and we test them before they go live.',
+      'We confirm appointments, prep your salesperson before each call, and follow up with customers who went quiet.',
+      'We look after your web address, your email, who can get into what, and where your passwords live. That makes it harder for someone to pretend to be you.',
     ],
-    contrastNoH: 'What we DO NOT do',
+    contrastNoH: 'What we don\'t do',
     contrastNo: [
-      'Standalone chatbots without sales stages, metrics, or CRM integration.',
-      'Leaving pricing, discounts, or legal commitments to raw LLM improvisation.',
-      'Unsolicited bulk messaging (spam) that gets WhatsApp numbers banned.',
-      'Projects in the educational sector (schools or universities): that market is served exclusively by SuperLeads.',
+      'A chat box that answers but can\'t sell or hand the customer to anyone.',
+      'Let a program make up prices, discounts, or promises.',
+      'Blast messages nobody asked for. That gets your WhatsApp blocked.',
+      'Promise you a number of sales or the top spot on Google.',
     ],
-    bridgeH: 'Why Commercial Processes + AI and Cybersecurity belong together',
-    bridgeP:
-      'The moment you connect an AI agent to your sales WhatsApp, CRM, and corporate email, you open both a revenue lever and an operational attack surface. Pairing commercial engineering with defensive security lets your team sell faster without leaking customer data or exposing cloud credentials.',
-    whoH: 'Commercial & Engineering Lead',
-    whoSub: 'Hands-on experience running consultative sales and production multi-agent stacks.',
+    area2Eyebrow: 'We also help guard your email',
+    bridgeH: 'Why we look after your email while we answer your WhatsApp',
+    bridgeP: 'When a program plugs into your WhatsApp, your customer list, and your email, it helps you sell faster. But it\'s also one more door to lock. So we set it up to keep your customers\' info from getting out, and to make fake invoices in your name harder to send.',
+    bridgeBtnSecurity: 'See how we protect your business →',
+    bridgeBtnCheck: 'Check for free if someone can use your email →',
+    whoH: 'Who\'s behind this',
+    whoSub: 'Someone who has really sold, and who runs these programs every day.',
     creds: [
-      ['Commercial processes + AI', `At SuperLeads he is an Account Executive (public title: “${CARGO_SL}”; 100+ educational institutions work with SuperLeads; not a founder of SuperLeads), selling admissions systems and building the multi-agent hierarchy supporting daily commercial follow-up.`],
-      ['Sales & tech background', 'SME banking at BanBajío, sales technology at Globant (joined via Walmeric; trained one-on-one in Google Ads, Meta Ads, and LinkedIn Ads), and financial advisory at GBM.'],
-      ['Education & open source', 'B.S. in Accounting & Finance (EBC), AMIB Figura III, Harvard CS50, author of open-source Bedrock orchestration templates (bedrock-agent-hierarchy), and contributor to Hermes Agent and Strands Agents.'],
-      ['Entity & scope at Omona', `Omona serves Hispanic-owned and bilingual businesses in the United States and cross-border B2B teams in Mexico remotely; it is operated by ${PERSONA_MORAL_EN} (León, Guanajuato, Mexico) led by ${NOMBRE_LEGAL}, strictly outside the education sector.`],
+      ['Sales and programs', 'Víctor sells sales systems and builds the programs that follow up with customers every day. Today he has more than 30 agents in daily operation.'],
+      ['Where he\'s worked', 'Small-business banking at BanBajío, a Mexican bank. Sales tech at Globant. Financial advice at a Mexican brokerage firm.'],
+      ['Training and code', 'He studied accounting and finance. He earned a Mexican certification to advise on investments. He took Harvard\'s CS50 coding course. He shares open source code anyone can read, and he contributes to Hermes Agent and Strands Agents.'],
+      ['Who runs Omona', `Omona works remotely, in English and Spanish, with Hispanic-owned businesses in the US and companies in Mexico. It's run by ${PERSONA_MORAL_EN} in León, Guanajuato, led by ${NOMBRE_LEGAL}.`],
     ] as [string, string][],
   },
 } as const;
@@ -270,7 +276,7 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
                 {t.ctaSecondary}
               </Link>
               <Link href="/blog/procesos-comerciales-ia-whatsapp-arquitectura" className="btn-ghost">
-                {en ? 'Architecture & .mx benchmark →' : 'Arquitectura y estudio base →'}
+                {t.ctaArch}
               </Link>
             </div>
 
@@ -366,7 +372,7 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
           <Wrap>
             <div className="grid gap-6 border-b border-hair pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div className="max-w-[62ch]">
-                <Eyebrow>{en ? 'Area 02 · Connected Practice' : 'Área 02 · Práctica conectada'}</Eyebrow>
+                <Eyebrow>{t.area2Eyebrow}</Eyebrow>
                 <h2 id="puente-seguridad" className="text-heading text-obsidian">
                   {t.bridgeH}
                 </h2>
@@ -374,10 +380,10 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link href={en ? '/en/security' : '/seguridad'} className="btn-ghost">
-                  {en ? 'Explore AI & Cloud Security →' : 'Ver Ciberseguridad defensiva →'}
+                  {t.bridgeBtnSecurity}
                 </Link>
                 <Link href={en ? '/en/security#diagnostico' : '/#diagnostico'} className="btn-fill">
-                  {en ? 'Run free domain check →' : 'Diagnosticar dominio gratis →'}
+                  {t.bridgeBtnCheck}
                 </Link>
               </div>
             </div>
