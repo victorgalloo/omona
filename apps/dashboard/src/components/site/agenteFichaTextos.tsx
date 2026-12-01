@@ -60,6 +60,7 @@ export const T = {
     muestraH: 'Muestra: lo que deja listo el agente',
     muestraSub:
       'Negocio ficticio: Jardines Morales, jardinería en San Antonio, TX. Es la salida del agente tal cual, sin retoques: dos publicaciones y tres respuestas a reseñas.',
+    guiaResenas: { href: '/blog/como-responder-resenas-de-google', label: 'Más ejemplos y cómo contestar cada reseña: guía con 8 respuestas' },
     pubCap: (n: number) => `Publicación de la semana ${n}`,
     resCap: (n: number, idioma: string) => `Reseña de ${n} ${n === 1 ? 'estrella' : 'estrellas'} · ${idioma === 'es' ? 'español' : 'inglés'}`,
     respuesta: 'Respuesta',
@@ -173,6 +174,7 @@ export const T = {
     muestraH: 'Sample: what the agent leaves ready',
     muestraSub:
       'Fictitious business: Jardines Morales, landscaping in San Antonio, TX. This is the agent’s output as is, unedited: two posts and three review replies.',
+    guiaResenas: { href: '/blog/how-to-respond-to-google-reviews', label: 'More examples and how to reply to every review: guide with 8 replies' },
     pubCap: (n: number) => `Post for week ${n}`,
     resCap: (n: number, idioma: string) => `${n}-star review · ${idioma === 'es' ? 'Spanish' : 'English'}`,
     respuesta: 'Reply',

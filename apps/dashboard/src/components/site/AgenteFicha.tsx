@@ -6,7 +6,7 @@ import { DiagnosticoAgenteFicha } from '@/components/site/DiagnosticoAgenteFicha
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { MUESTRA, type Pieza } from '@/lib/agenteFicha';
-import { EN_PATH, ES_PATH, T, type Lang } from '@/components/site/agenteFichaTextos';
+import { EN_PATH, ES_PATH, T, ligaCls, type Lang } from '@/components/site/agenteFichaTextos';
 
 /**
  * Producto p-006 «Agente de ficha de Google» (gerencia de producto, carril a1: agentes que operan el proceso comercial).
@@ -199,6 +199,11 @@ export function AgenteFichaPage({ lang }: { lang: Lang }) {
                     ))}
                   </div>
                 </div>
+                <p className="mt-4 text-base">
+                  <Link href={t.guiaResenas.href} className={ligaCls}>
+                    {t.guiaResenas.label}
+                  </Link>
+                </p>
               </div>
 
               <div className="grid gap-10 pt-14 lg:grid-cols-2">
