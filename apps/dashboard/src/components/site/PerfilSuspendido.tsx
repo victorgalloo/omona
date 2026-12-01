@@ -27,6 +27,37 @@ const GBP_FIXERS = 'https://gbpfixers.com/es/';
 const OC_SOLUTIONS = 'https://ocsolutions.tech/es/services/google-rescue-watch';
 // Dueño que abrió la apelación sin subir archivos y la perdió (foro oficial de Google, en español).
 const HILO_ARCHIVOS = 'https://support.google.com/business/thread/377417864';
+// Dato del paso 3 del pitch: Google, 16-abr-2026, «removed over 13 million fake Business Profiles» en 2025.
+// 13,000,000 / 365 = 35,616 al día en promedio (por eso «más de 35,000»).
+const GOOGLE_2025 = 'https://blog.google/products-and-platforms/products/maps/new-ways-were-protecting-businesses-on-maps/';
+
+// Muestra del héroe (paso 5 del pitch, antes del precio): SALIDA REAL de ~/.hermes/omona/pmf/entrega/p-003/generar.py
+// sobre ~/.hermes/omona/pmf/entrega/p-003/muestra_heroe.json (plomero ficticio que trabaja desde su casa, dirección
+// oculta, palabras de más en el nombre, sin recibos a nombre del negocio). Renglones de carta-apelacion-{es,en}.md y de
+// la lista alterna de evidencias.md; las etiquetas EN de los documentos son las de data/perfil-suspendido/reglas.json.
+// Si cambias generar.py o reglas.json, vuelve a correrlo y copia los renglones; no los escribas a mano.
+const HEROE_CARTA = {
+  es: [
+    'Soy el propietario de Plomería Rivera, un negocio de plomería con base en Houston, TX. Nuestro Perfil de Negocio fue suspendido y les pido que lo revisen para reinstalarlo.',
+    '- Dejé el nombre del perfil exactamente como aparece en nuestro letrero, licencia y facturas, sin palabras agregadas.',
+    'Adjunto esta evidencia; cada documento muestra el mismo nombre y dirección del perfil:',
+  ],
+  en: [
+    'I am the owner of Plomería Rivera, a plumbing business based in Houston, TX. Our Business Profile was suspended and I am asking you to review it for reinstatement.',
+    '- I set the profile name exactly as it appears on our signage, license and invoices, with no added words.',
+    'Attached evidence, each showing the same business name and address as the profile:',
+  ],
+};
+const HEROE_EVIDENCIAS = {
+  es: [
+    ['✓', 'Licencia del negocio u oficio', 'la tienes'],
+    ['×', 'Bond (fianza) de contratista', 'consíguelo'],
+  ],
+  en: [
+    ['✓', 'Business or trade license', 'you have it'],
+    ['×', 'Contractor bond', 'get it'],
+  ],
+};
 
 const ligaCls = 'text-azul underline underline-offset-4 transition-colors hover:text-azul-fuerte';
 const h2Cls = 'text-titular-chico font-semibold text-obsidian';
@@ -73,6 +104,17 @@ const T = {
     title: 'Google My Business suspendido: cómo apelar | Omona',
     desc: 'Diagnóstico gratis con las reglas de Google: causa probable, qué corregir y qué no hacer. Expediente de apelación en español e inglés, USD 49 una vez.',
     pregunta: '¿Google suspendió tu Perfil de Negocio?',
+    dato: (
+      <>
+        En 2025 Google quitó de Maps más de 13 millones de Perfiles de Negocio falsos, más de 35,000 negocios al día (
+        <a href={GOOGLE_2025} className={ligaCls} rel="noopener">
+          Google
+        </a>
+        ). Si el tuyo es real, tu apelación tiene que probarlo con documentos.
+      </>
+    ),
+    muestraHeroCap: 'Muestra real · expediente de un plomero ficticio que trabaja desde su casa',
+    evidHeroCap: 'Lista de evidencias · tienes 3 de 5',
     resultado:
       'Sabes la causa probable de la suspensión según las reglas publicadas de Google, qué corregir antes de apelar y recibes tu expediente de apelación en español e inglés listo para enviar.',
     para: 'Para dueños hispanos de negocios a domicilio en EE. UU.: plomería, HVAC, roofing, grúas, cerrajería, limpieza.',
@@ -172,8 +214,9 @@ const T = {
         <span className="font-medium text-obsidian">Siguiente paso, cuando vuelva tu perfil:</span> que no se quede abandonado. El{' '}
         <Link href="/agente-ficha-google" className={ligaCls}>
           Agente de ficha de Google
-        </Link>{' '}
-        publica cada semana y contesta cada reseña en su idioma; lo delicado te lo pregunta antes por WhatsApp.
+        </Link>
+        , un programa que trabaja solo, publica cada semana y contesta cada reseña en su idioma; lo delicado te lo pregunta antes
+        por WhatsApp.
       </>
     ),
     otro: { href: EN_PATH, label: 'English version' },
@@ -184,6 +227,17 @@ const T = {
     title: 'Google Business Profile Suspended? Appeal Kit | Omona',
     desc: 'Free diagnosis against Google’s rules: probable cause, what to fix and what not to do. Bilingual appeal kit, USD 49 one time.',
     pregunta: 'Suspended Google Business Profile Appeal Kit · English and Spanish',
+    dato: (
+      <>
+        In 2025 Google removed more than 13 million fake Business Profiles from Maps, over 35,000 businesses a day (
+        <a href={GOOGLE_2025} className={ligaCls} rel="noopener">
+          Google
+        </a>
+        ). If yours is real, your appeal has to prove it with documents.
+      </>
+    ),
+    muestraHeroCap: 'Real sample · appeal kit for a fictitious plumber who works from home',
+    evidHeroCap: 'Evidence list · you have 3 of 5',
     resultado:
       'You learn the probable cause of the suspension under Google’s published rules and what to fix before appealing, and you get your appeal kit in English and Spanish, ready to send.',
     para: 'For Hispanic-owned US service-area businesses: plumbing, HVAC, roofing, towing, locksmiths, cleaning.',
@@ -353,28 +407,63 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
       <JsonLd data={graph} />
       <LandingNav lang={en ? 'en' : undefined} />
       <main>
-        <section className="pt-8 pb-8 sm:pt-20 sm:pb-12">
-          <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <p className="text-body font-semibold text-obsidian sm:text-sub">{t.pregunta}</p>
-            <h1 className="mt-2 max-w-[24ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
-              {t.nombre}
-            </h1>
-            <p className="mt-4 max-w-[64ch] text-pretty text-sub leading-[1.38] text-obsidian">{t.resultado}</p>
-            <p className="mt-2 max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal">{t.para}</p>
-            <p className="mt-3 max-w-[64ch] border-l-2 border-obsidian pl-3 text-pretty text-body leading-[1.5] text-charcoal" data-aviso="archivos">
-              {t.archivos}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
-              <p className="tabular-nums">
-                <span className="text-titular-chico font-semibold leading-none text-obsidian">USD {PRECIO}</span>
-                <span className="mono-label ml-2 text-grafito">{t.precioLbl}</span>
+        <section className="pt-8 pb-8 sm:pt-16 sm:pb-12">
+          {/* Orden del pitch en el HTML: tensión → h1 → dato → resultado → para quién + aviso → muestra real → precio.
+              En móvil (order) el resultado baja después del precio para que para quién, el aviso de archivos, el precio y
+              el botón queden arriba del pliegue de 390×844. Molde: héroe de AgenteFicha.tsx. */}
+          <div className="mx-auto grid w-full max-w-[1080px] gap-x-12 gap-y-3 px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:px-12">
+            <div className="max-lg:order-1 lg:col-start-1 lg:row-start-1">
+              <p className="text-body font-semibold text-obsidian sm:text-sub">{t.pregunta}</p>
+              <h1 className="mt-2 max-w-[24ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
+                {t.nombre}
+              </h1>
+              <p className="mt-3 max-w-[64ch] text-pretty text-body leading-[1.5] text-obsidian" data-dato="google-2025">
+                {t.dato}
               </p>
-              <a href="#diagnostico" className="btn-fill">
-                {t.diag}
-              </a>
-              <a href="#pedir" className="liga text-base">
-                {t.pedirLiga}
-              </a>
+            </div>
+            <p className="max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal max-lg:order-4 lg:col-start-1 lg:row-start-2">
+              {t.resultado}
+            </p>
+            <div className="max-lg:order-2 lg:col-start-1 lg:row-start-3">
+              <p className="max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal">{t.para}</p>
+              <p className="mt-3 max-w-[64ch] border-l-2 border-obsidian pl-3 text-pretty text-body leading-[1.5] text-charcoal" data-aviso="archivos">
+                {t.archivos}
+              </p>
+            </div>
+            <figure className="min-w-0 self-start border-y border-hair max-lg:order-5 max-lg:mt-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-1" data-muestra="heroe">
+              <figcaption className="mono-label border-b border-hair py-2 text-graphite">{t.muestraHeroCap}</figcaption>
+              <blockquote className="space-y-2 pt-3 text-body leading-[1.5] text-obsidian [overflow-wrap:anywhere]">
+                {HEROE_CARTA[lang].map((l) => (
+                  <p key={l}>{l}</p>
+                ))}
+              </blockquote>
+              <p className="mono-label mt-4 border-t border-hair pt-2 text-graphite">{t.evidHeroCap}</p>
+              <ul className="pb-3">
+                {HEROE_EVIDENCIAS[lang].map(([m, d, e]) => (
+                  <li key={d} className="grid grid-cols-[1.5rem_minmax(0,1fr)] py-1 text-body leading-[1.5] text-obsidian">
+                    <span aria-hidden className="tabular-nums">
+                      {m}
+                    </span>
+                    <span>
+                      {d} <span className="text-charcoal">· {e}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </figure>
+            <div className="max-lg:order-3 lg:col-start-1 lg:row-start-4 lg:mt-3">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-hair py-3 sm:py-4">
+                <p className="tabular-nums">
+                  <span className="text-titular-chico font-semibold leading-none text-obsidian">USD {PRECIO}</span>
+                  <span className="mono-label ml-2 text-grafito">{t.precioLbl}</span>
+                </p>
+                <a href="#diagnostico" className="btn-fill">
+                  {t.diag}
+                </a>
+                <a href="#pedir" className="liga text-base">
+                  {t.pedirLiga}
+                </a>
+              </div>
             </div>
           </div>
         </section>
