@@ -19,20 +19,20 @@ export const HERO_FRASES = ['Te encuentran.', 'Les contestas primero.', 'Cobras 
  * h1 (el resultado) → zoom out (HERO_DESC) → verlo (el verificador de embudo).
  * El eyebrow ya no se pinta en la página: solo queda en la imagen al compartir.
  */
-export const HERO_TENSION = 'Tu próximo cliente te busca hoy. Si no te encuentra o nadie le contesta, le compra a otro.';
+export const HERO_TENSION = 'Si tu cliente no te encuentra o nadie le contesta, le compra a otro.';
 
 /**
  * Cifra propia: `comercial/medicion_embudo_us_hispanos.json` (26-nov-2026),
  * canal_texto_inmediato = 67 de 593 (11.3 %) → 88.7 % sin forma de escribir al instante.
  */
 export const HERO_DATO = {
-  texto: 'De 593 negocios hispanos en EE. UU. que medimos, 9 de cada 10 no dan forma de escribirles al instante desde su sitio.',
-  fuente: { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Medición propia, nov. 2026' },
+  texto: 'De 593 negocios hispanos en EE. UU., 9 de cada 10 no tienen en su página principal cómo escribirles al momento.',
+  fuente: { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Cómo lo medimos, nov. 2026' },
 };
 
 /** Zoom out: qué es Omona en una línea (el eje: procesos comerciales operados por agentes) + la cifra de Victor. */
 export const HERO_DESC =
-  'Hoy eso lo operan agentes de IA, día y noche, en español e inglés: te posicionan, contestan y dan seguimiento. Más de 30 agentes en operación diaria.';
+  'Lo hacen agentes: programas de inteligencia artificial que contestan a tus clientes día y noche, en español e inglés. Te ayudan a salir en Google y a que ChatGPT te mencione. Más de 30 agentes en operación diaria.';
 
 /** `promesa` repite la frase del h1; `nombre` es el producto; `linea` es el titular de su franja. */
 export const PRODUCTOS = [
@@ -46,13 +46,13 @@ export const PRODUCTOS = [
     id: 'agentes',
     promesa: 'Les contestas primero',
     nombre: 'Agentes bilingües',
-    linea: 'Contesta primero, en el idioma de tu cliente.',
+    linea: 'Tu cliente recibe respuesta en el primer minuto, en español o inglés.',
   },
   {
     id: 'defensa',
     promesa: 'Cobras seguro',
     nombre: 'Ciberseguridad defensiva',
-    linea: 'Frena la factura falsa antes de que se pague.',
+    linea: 'Frena a quien se hace pasar por ti o tu proveedor antes de que pagues una factura falsa.',
   },
 ] as const;
 

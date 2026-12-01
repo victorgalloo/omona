@@ -69,7 +69,7 @@ const COPY = {
 
 /** Línea corta para la portada (`compacto`): el límite de palabras visibles de `/` no deja usar `sub` entero. */
 const SUB_COMPACTO = {
-  es: 'Escribe tu dominio. En 2 segundos ves si un cliente puede escribirte al instante, llamarte con un toque, apartar cita y leerte en los dos idiomas, contra 593 negocios hispanos.',
+  es: 'Escribe tu sitio, como tunegocio.com. En 2 segundos ves si un cliente puede escribirte al momento, llamarte, apartar cita y leerte en dos idiomas.',
   en: 'Enter your domain. In 2 seconds see whether a customer can text you instantly, call with one tap, book a visit and read you in both languages, against 593 Hispanic businesses.',
 };
 

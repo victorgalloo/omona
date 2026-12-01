@@ -1014,10 +1014,10 @@ export function LoDemas() {
     <section aria-labelledby="lo-demas" className="pb-2 pt-[var(--section-gap)]">
       <Wrap>
         <p id="lo-demas" className="titulo-seccion">
-          Lo demás, en una línea
+          Para saber más
         </p>
         <div className="divide-y divide-hair border-b border-hair">
-          <Franja ancho id="como-pienso" rotulo="Cómo pienso" linea="Poco texto, pero potente. Si te interesa, «ver más» y sale todo.">
+          <Franja ancho id="como-pienso" rotulo="Cómo trabajo" linea="Poco texto, pero potente.">
             <ul className="grid gap-1.5">
               {ideas.map((t) => (
                 <Vin key={t.slug}>
@@ -1030,23 +1030,23 @@ export function LoDemas() {
             <Fondo href="/conocimiento">Base de conocimiento completa</Fondo>
           </Franja>
 
-          <Franja ancho id="open-source" rotulo="Open source" linea="Cuando algo se rompe, mando el arreglo al proyecto original.">
+          <Franja ancho id="open-source" rotulo="Código abierto" linea="Uso programas que cualquiera puede revisar y mejorar, y ayudo a arreglarlos.">
             <Actividad compacto />
             <Proyectos compacto />
             <Fondo href="/open-source">Todo en open source</Fondo>
           </Franja>
 
-          <Franja ancho id="notas" rotulo="Notas" linea={`Guías con medición propia: ${nNotas} publicadas.`}>
+          <Franja ancho id="notas" rotulo="Notas" linea={`${nNotas} guías con números que medimos nosotros.`}>
             <Notas compacto />
             <Fondo href="/blog">Todas las notas</Fondo>
           </Franja>
 
-          <Franja ancho id="ahora" rotulo="Ahora" linea="Lo que estoy haciendo hoy, actualizado solo cada día.">
+          <Franja ancho id="ahora" rotulo="En qué ando" linea="Lo que hago hoy, actualizado a diario.">
             <Ahora compacto />
             <Fondo href="/now">Toda la bitácora</Fondo>
           </Franja>
 
-          <Franja ancho id="quien" rotulo="Quién" linea="Dirección técnica: Víctor Alejandro Jiménez Gallo.">
+          <Franja ancho id="quien" rotulo="Quién está detrás" linea="La parte técnica la dirige Víctor Alejandro Jiménez Gallo.">
             <Quien compacto />
             <Fondo href="/about">Perfil completo (EN)</Fondo>
           </Franja>
