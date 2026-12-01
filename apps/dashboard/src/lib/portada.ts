@@ -32,7 +32,7 @@ export const HERO_DATO = {
 
 /** Zoom out: qué es Omona en una línea (el eje: procesos comerciales operados por agentes) + la cifra de Victor. */
 export const HERO_DESC =
-  'Lo hacen agentes: programas de inteligencia artificial que contestan a tus clientes día y noche, en español e inglés. Te ayudan a salir en Google y a que ChatGPT te mencione. Más de 30 agentes en operación diaria.';
+  'Lo hacen agentes: programas que trabajan con inteligencia artificial y contestan a tus clientes día y noche, en español e inglés. Te ayudan a salir en Google y a que ChatGPT te mencione. Más de 30 agentes en operación diaria.';
 
 /** `promesa` repite la frase del h1; `nombre` es el producto; `linea` es el titular de su franja. */
 export const PRODUCTOS = [
@@ -52,7 +52,7 @@ export const PRODUCTOS = [
     id: 'defensa',
     promesa: 'Cobras seguro',
     nombre: 'Ciberseguridad defensiva',
-    linea: 'Frena a quien se hace pasar por ti o tu proveedor antes de que pagues una factura falsa.',
+    linea: 'Frena el correo falso que se hace pasar por ti o tu proveedor para desviar un pago.',
   },
 ] as const;
 
