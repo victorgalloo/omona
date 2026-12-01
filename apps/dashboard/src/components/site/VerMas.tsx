@@ -14,11 +14,12 @@ const GIRO = ['group-open/n0:rotate-90', 'group-open/n1:rotate-90', 'group-open/
 export const BV = 4;
 
 /** Clases del <summary>: sin marcador nativo; el foco visible sale de globals.css. */
-export const sumCls = 'group/sum cursor-pointer list-none rounded-[2px] [&::-webkit-details-marker]:hidden';
+export const sumCls = 'group/sum cursor-pointer list-none rounded-[12px] [&::-webkit-details-marker]:hidden';
 
+/** «Ver más» es una liga azul 600 de 16 px; «Ver menos» igual. */
 export function VerMas({ nivel, mas = 'Ver más', menos = 'Ver menos' }: { nivel: number; mas?: string; menos?: string }) {
   return (
-    <span className="mono-label ml-3 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap align-baseline text-stone group-hover/sum:text-obsidian">
+    <span className="ml-3 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap align-baseline text-base font-semibold text-azul group-hover/sum:text-azul-fuerte">
       <span aria-hidden className={`inline-block transition-transform motion-reduce:transition-none ${GIRO[nivel]}`}>
         ›
       </span>

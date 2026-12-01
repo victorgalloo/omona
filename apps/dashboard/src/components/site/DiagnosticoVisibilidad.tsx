@@ -48,8 +48,8 @@ const COPY = {
     bloqueado: 'Bloqueado',
     grupo: { propio: 'grupo propio', '*': 'grupo *', ninguno: 'sin grupo' },
     controlesH: 'Los 10 controles',
-    pasa: 'PASA',
-    noPasa: 'NO PASA',
+    pasa: 'Pasa',
+    noPasa: 'No pasa',
     pts: 'pts',
     base: (p: number, n: number) => `${p} % de ${n} negocios hispanos medidos lo cumple`,
     ctaTitle: '¿Quieres corregir lo que salió mal sin contratar una agencia?',
@@ -87,8 +87,8 @@ const COPY = {
     bloqueado: 'Blocked',
     grupo: { propio: 'own group', '*': '* group', ninguno: 'no group' },
     controlesH: 'The 10 checks',
-    pasa: 'PASS',
-    noPasa: 'FAIL',
+    pasa: 'Pass',
+    noPasa: 'Fail',
     pts: 'pts',
     base: (p: number, n: number) => `${p}% of ${n} Hispanic-owned businesses measured pass this`,
     ctaTitle: 'Want to fix what failed without hiring an agency?',
@@ -180,15 +180,15 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
   const pasan = res ? res.controles.filter((c) => c.pasa).length : 0;
 
   return (
-    <section id="verificador" aria-labelledby="verificador-heading" className="border-t border-obsidian pt-6">
+    <section id="verificador" aria-labelledby="verificador-heading">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <h2 id="verificador-heading" className="text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-obsidian sm:text-[26px]">
+          <h2 id="verificador-heading" className="text-heading text-obsidian">
             {t.title}
           </h2>
-          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.5] text-charcoal">{t.sub}</p>
+          <p className="mt-2 max-w-[68ch] text-body text-charcoal">{t.sub}</p>
         </div>
-        <div className="mono-label flex items-center gap-2 text-stone">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-stone lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap">
           <span>{en ? 'Try example:' : 'Probar ejemplo:'}</span>
           <button
             type="button"
@@ -196,7 +196,7 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
               setDominio('omona.tech');
               void correr('omona.tech');
             }}
-            className="underline decoration-hair underline-offset-4 transition-colors hover:text-obsidian hover:decoration-obsidian"
+            className="liga min-h-[44px] underline underline-offset-4"
           >
             omona.tech
           </button>
@@ -210,9 +210,9 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
         }}
         className="mt-6"
       >
-        <div className="flex flex-col border-y border-obsidian bg-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-obsidian sm:flex-row sm:items-stretch">
-          <div className="flex flex-1 items-center px-4 py-3">
-            <span className="select-none font-mono text-[14px] text-graphite">https://</span>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="campo flex min-w-0 flex-1 items-center px-5">
+            <span className="select-none font-mono text-body text-graphite">https://</span>
             <input
               type="text"
               required
@@ -222,93 +222,93 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
               aria-label={t.placeholder}
               autoCapitalize="none"
               spellCheck={false}
-              className="w-full bg-transparent pl-1 font-mono text-[15px] text-obsidian placeholder:text-graphite focus:outline-none"
+              className="min-h-[45px] w-full min-w-0 bg-transparent pl-1 font-mono text-body text-obsidian placeholder:text-graphite focus:outline-none"
             />
           </div>
-          <button
-            type="submit"
-            disabled={cargando}
-            className="h-12 shrink-0 bg-obsidian px-6 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:h-auto"
-          >
+          <button type="submit" disabled={cargando} className="btn-fill min-h-[48px] shrink-0">
             {cargando ? t.btnRunning : t.btnRun}
           </button>
         </div>
       </form>
 
       <div aria-live="polite">
-        {error && <p className="mt-4 border-l-2 border-obsidian pl-3 font-mono text-[13px] text-obsidian">× {error}</p>}
+        {error && (
+          <p className="mt-4 text-base">
+            <span className="pildora pildora-rojo">× {error}</span>
+          </p>
+        )}
       </div>
 
       {res && (
-        <div className="mt-8 border-t border-hair pt-6 tabular-nums">
-          {/* 1. Puntaje */}
-          <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5">
-            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <p className="text-[36px] font-medium leading-none tracking-[-0.04em] text-obsidian">
-                {res.puntaje}
-                <span className="text-[18px] text-stone">/100</span>
+        <div className="mt-8 tabular-nums">
+          {/* 1. Puntaje: el resultado principal, en bloque azul */}
+          <div className="bloque-azul flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <p className="text-display font-semibold leading-none">
+              {res.puntaje}
+              <span className="text-sub">/100</span>
+            </p>
+            <div className="min-w-0">
+              <p className="break-all text-sub font-semibold">{res.dominio}</p>
+              <p className="mt-0.5 text-base">
+                {pasan} {t.de} {res.controles.length} {t.controlesPasan} · {res.fecha}
               </p>
-              <div>
-                <p className="font-mono text-[14px] font-medium text-obsidian">{res.dominio}</p>
-                <p className="mono-label mt-0.5 text-stone">
-                  {pasan} {t.de} {res.controles.length} {t.controlesPasan} · {res.fecha}
-                </p>
-              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={descargarMd} className="btn-ghost !h-8 text-[13px]">
-                {t.downloadBtn}
-              </button>
-              <button type="button" onClick={copiarMd} className="btn-ghost !h-8 text-[13px]">
-                {copiado ? t.copiedBtn : t.copyBtn}
-              </button>
-            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={descargarMd} className="btn-ghost">
+              {t.downloadBtn}
+            </button>
+            <button type="button" onClick={copiarMd} className="btn-ghost">
+              {copiado ? t.copiedBtn : t.copyBtn}
+            </button>
           </div>
 
           {/* 2. Así te ves en Google */}
-          <div className="border-t border-hair pt-6">
-            <h3 className="mono-label text-graphite">{t.googleH}</h3>
-            <div className="mt-3 max-w-[640px] border-y border-hair bg-white px-4 py-4">
-              <p className="truncate font-mono text-[12.5px] text-stone">{migas(res.vista.url)}</p>
-              <p className="mt-1 text-[19px] leading-[1.3] tracking-[-0.015em] text-obsidian">
-                {res.vista.title ? cortar(res.vista.title, 60) : <span className="text-smoke">{t.sinTitulo}</span>}
+          <div className="mt-8">
+            <h3 className="titulo-seccion">{t.googleH}</h3>
+            <div className="ring-card mt-4 max-w-[640px] px-5 py-4">
+              <p className="truncate text-base text-stone">{migas(res.vista.url)}</p>
+              <p className="mt-1 text-sub text-azul">
+                {res.vista.title ? cortar(res.vista.title, 60) : <span className="text-stone">{t.sinTitulo}</span>}
               </p>
-              <p className="mt-1 text-[14px] leading-[1.5] text-charcoal">
-                {res.vista.description ? cortar(res.vista.description, 155) : <span className="text-smoke">{t.sinDesc}</span>}
+              <p className="mt-1 text-base text-charcoal">
+                {res.vista.description ? cortar(res.vista.description, 155) : <span className="text-stone">{t.sinDesc}</span>}
               </p>
             </div>
-            <dl className="mono-label mt-3 grid gap-x-6 gap-y-1 text-stone sm:grid-cols-[max-content_minmax(0,1fr)]">
-              <dt className="text-graphite">{t.tituloLbl}</dt>
+            <dl className="mt-3 grid gap-x-6 gap-y-1 text-base text-stone sm:grid-cols-[max-content_minmax(0,1fr)]">
+              <dt className="font-semibold text-obsidian">{t.tituloLbl}</dt>
               <dd>{medida(res.vista.title, 15, 60)}</dd>
-              <dt className="text-graphite">{t.descLbl}</dt>
+              <dt className="font-semibold text-obsidian">{t.descLbl}</dt>
               <dd>{medida(res.vista.description, 70, 160)}</dd>
             </dl>
-            <p className="mt-2 text-[13px] leading-[1.5] text-stone">{t.googleNota}</p>
+            <p className="mt-2 text-base text-stone">{t.googleNota}</p>
           </div>
 
           {/* 3. Quién te puede leer */}
           <div className="mt-8">
-            <h3 className="mono-label text-graphite">{t.lectoresH}</h3>
-            <p className="mt-1 text-[13px] leading-[1.5] text-stone">{t.lectoresSub}</p>
-            <div className="mt-3 overflow-x-auto border-y border-hair">
-              <table className="w-full min-w-[480px] border-collapse text-left text-[14px]">
+            <h3 className="titulo-seccion">{t.lectoresH}</h3>
+            <p className="mt-2 text-base text-stone">{t.lectoresSub}</p>
+            <div className="mt-3 overflow-x-auto border-b border-hair">
+              <table className="w-full min-w-[480px] border-collapse text-left text-base">
                 <thead>
-                  <tr className="border-b border-hair text-graphite">
-                    <th className="py-2.5 pr-6 font-mono text-[12px] font-normal uppercase tracking-[0.06em]">{t.cols[0]}</th>
-                    <th className="py-2.5 pr-6 font-mono text-[12px] font-normal uppercase tracking-[0.06em]">{t.cols[1]}</th>
-                    <th className="py-2.5 text-right font-mono text-[12px] font-normal uppercase tracking-[0.06em]">{t.cols[2]}</th>
+                  <tr className="border-b border-hair text-obsidian">
+                    <th className="py-2.5 pr-6 text-base font-semibold">{t.cols[0]}</th>
+                    <th className="py-2.5 pr-6 text-base font-semibold">{t.cols[1]}</th>
+                    <th className="py-2.5 text-right text-base font-semibold">{t.cols[2]}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-hair">
                   {res.rastreadores.map((r) => (
                     <tr key={r.bot}>
                       <td className="py-2.5 pr-6 align-baseline">
-                        <span className="font-mono text-[13px] text-obsidian">{r.bot}</span>
-                        <span className="mono-label ml-2 text-smoke">{t.grupo[r.grupo ?? 'ninguno']}</span>
+                        <span className="font-mono text-base text-obsidian">{r.bot}</span>
+                        <span className="ml-2 text-base text-stone">{t.grupo[r.grupo ?? 'ninguno']}</span>
                       </td>
                       <td className="py-2.5 pr-6 align-baseline text-charcoal">{r.de}</td>
-                      <td className={`mono-label py-2.5 text-right align-baseline ${r.permitido ? 'text-[#297a3a]' : 'font-semibold text-obsidian'}`}>
-                        {r.permitido ? `✓ ${t.permitido}` : `× ${t.bloqueado}`}
+                      <td className="py-2.5 text-right align-baseline">
+                        <span className={`pildora ${r.permitido ? 'pildora-verde' : 'pildora-rojo font-semibold'}`}>
+                          {r.permitido ? `✓ ${t.permitido}` : `× ${t.bloqueado}`}
+                        </span>
                       </td>
                     </tr>
                   ))}
@@ -319,20 +319,20 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
 
           {/* 4. Los 10 controles */}
           <div className="mt-8">
-            <h3 className="mono-label text-graphite">{t.controlesH}</h3>
-            <ul className="mt-3 divide-y divide-hair border-y border-hair">
+            <h3 className="titulo-seccion">{t.controlesH}</h3>
+            <ul className="divide-y divide-hair border-b border-hair">
               {res.controles.map((c) => (
-                <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[11ch_minmax(0,1fr)_8ch] sm:items-baseline sm:gap-6">
-                  <span className={`mono-label inline-block w-fit text-[11.5px] ${c.pasa ? 'text-[#297a3a]' : 'font-semibold text-obsidian'}`}>
+                <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[12ch_minmax(0,1fr)_8ch] sm:items-baseline sm:gap-6">
+                  <span className={`pildora w-fit ${c.pasa ? 'pildora-verde' : 'pildora-rojo font-semibold'}`}>
                     {c.pasa ? `✓ ${t.pasa}` : `× ${t.noPasa}`}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[15px] font-medium leading-[1.35] text-obsidian">{nombre(c.id)}</p>
-                    <p className="mt-0.5 break-words font-mono text-[12.5px] text-charcoal">{c.hallazgo}</p>
-                    <p className="mt-1 text-[13.5px] leading-[1.45] text-stone">→ {c.arreglo}</p>
-                    {res.base && <p className="mono-label mt-1.5 text-smoke">{t.base(res.base.pasa[c.id], res.base.n)}</p>}
+                    <p className="text-body font-semibold text-obsidian">{nombre(c.id)}</p>
+                    <p className="mt-0.5 break-words text-base text-charcoal">{c.hallazgo}</p>
+                    <p className="mt-1 text-base text-stone">→ {c.arreglo}</p>
+                    {res.base && <p className="mt-1.5 text-base text-stone">{t.base(res.base.pasa[c.id], res.base.n)}</p>}
                   </div>
-                  <span className="mono-label text-stone sm:text-right">
+                  <span className="text-base text-stone sm:text-right">
                     {c.pasa ? c.peso : 0}/{c.peso} {t.pts}
                   </span>
                 </li>
@@ -340,11 +340,11 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
             </ul>
           </div>
 
-          {/* 6. CTA */}
-          <div className="mt-6 flex flex-col justify-between gap-6 border-b border-hair pb-6 lg:flex-row lg:items-center">
+          {/* 6. CTA: lo que le toca hacer al visitante, en bloque negro */}
+          <div className="bloque-negro mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-[62ch]">
-              <p className="text-[17px] font-medium tracking-[-0.02em] text-obsidian">{t.ctaTitle}</p>
-              <p className="mt-1 text-[14.5px] leading-[1.5] text-charcoal">{t.ctaSub}</p>
+              <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
+              <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5">
               <a href={`${en ? '/en/ai-visibility-fix-kit' : '/kit-visibilidad-ia'}?dominio=${encodeURIComponent(res.dominio)}#pedir`} className="btn-fill">

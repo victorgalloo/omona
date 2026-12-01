@@ -193,8 +193,8 @@ export function verificadorSpfMetadata(lang: Lang): Metadata {
   };
 }
 
-const th = 'py-3 pr-6 font-mono text-[12px] uppercase tracking-[0.06em]';
-const h2 = 'text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian';
+const th = 'py-3 pr-6 text-base font-semibold';
+const h2 = 'text-titular-chico font-semibold text-obsidian';
 const wrap = 'mx-auto w-full max-w-[1080px] px-6 lg:px-12';
 
 export function VerificadorSpfPage({ lang }: { lang: Lang }) {
@@ -233,7 +233,7 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
     ],
   };
 
-  const link = 'underline decoration-hair underline-offset-4 hover:decoration-obsidian';
+  const link = 'font-semibold text-azul underline underline-offset-[3px] transition-colors hover:text-azul-fuerte';
 
   return (
     <div lang={en ? 'en-US' : 'es-US'} className="md min-h-screen bg-paper text-obsidian">
@@ -243,8 +243,8 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
         <section className="pt-14 pb-8 sm:pt-20 sm:pb-10">
           <div className={wrap}>
             <p className="eyebrow eyebrow-muted">{t.eyebrow}</p>
-            <h1 className="mt-3 max-w-[26ch] text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-obsidian sm:text-[44px]">{t.h1}</h1>
-            <p className="mt-4 max-w-[68ch] text-pretty text-[16px] leading-[1.58] text-charcoal">{t.sub}</p>
+            <h1 className="mt-3 max-w-[26ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">{t.h1}</h1>
+            <p className="mt-4 max-w-[68ch] text-pretty text-sub leading-[1.38] text-charcoal">{t.sub}</p>
           </div>
         </section>
 
@@ -259,31 +259,31 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
             <h2 id="tabla-spf" className={h2}>
               {t.tableH}
             </h2>
-            <p className="mt-2 max-w-[72ch] text-[14px] leading-[1.5] text-stone">{t.tableSub}</p>
+            <p className="mt-2 max-w-[72ch] text-base leading-[1.5] text-stone">{t.tableSub}</p>
             <div className="mt-6 overflow-x-auto border-y border-hair">
-              <table className="w-full min-w-[620px] border-collapse text-left text-[14px] tabular-nums">
+              <table className="w-full min-w-[620px] border-collapse text-left text-base tabular-nums">
                 <thead>
                   <tr className="border-b border-hair text-graphite">
                     <th className={th}>{t.cols[0]}</th>
                     <th className={th}>{t.cols[1]}</th>
-                    <th className="py-3 text-right font-mono text-[12px] uppercase tracking-[0.06em]">{t.cols[2]}</th>
+                    <th className="py-3 text-right text-base font-semibold">{t.cols[2]}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-hair">
                   {t.rows.map(([ctrl, det, pct]) => (
                     <tr key={ctrl}>
-                      <td className="whitespace-nowrap py-3.5 pr-6 align-top font-medium text-obsidian">{ctrl}</td>
+                      <td className="py-3.5 pr-6 align-top font-medium text-obsidian">{ctrl}</td>
                       <td className="py-3.5 pr-6 align-top leading-[1.5] text-charcoal">{det}</td>
-                      <td className="py-3.5 text-right align-top font-mono text-obsidian">{pct}</td>
+                      <td className="whitespace-nowrap py-3.5 text-right align-top font-semibold tabular-nums text-azul">{pct}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <h3 className="mt-10 text-[17px] font-medium tracking-[-0.02em] text-obsidian">{t.hallazgosH}</h3>
+            <h3 className="mt-10 text-sub font-semibold text-obsidian">{t.hallazgosH}</h3>
             <ul className="mt-3 divide-y divide-hair border-y border-hair">
               {t.hallazgos.map((h) => (
-                <li key={h} className="py-3 text-[15px] leading-[1.55] text-charcoal">
+                <li key={h} className="py-3 text-base leading-[1.55] text-charcoal">
                   {h}
                 </li>
               ))}
@@ -296,9 +296,9 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
             <h2 id="sintaxis-spf" className={h2}>
               {t.sintaxisH}
             </h2>
-            <p className="mt-2 max-w-[72ch] text-[15px] leading-[1.55] text-charcoal">{t.sintaxisSub}</p>
+            <p className="mt-2 max-w-[72ch] text-base leading-[1.55] text-charcoal">{t.sintaxisSub}</p>
             <div className="mt-6 overflow-x-auto border-y border-hair">
-              <table className="w-full min-w-[720px] border-collapse text-left text-[14px]">
+              <table className="w-full min-w-[720px] border-collapse text-left text-base">
                 <thead>
                   <tr className="border-b border-hair text-graphite">
                     {t.sintaxisCols.map((c) => (
@@ -311,26 +311,26 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
                 <tbody className="divide-y divide-hair">
                   {t.sintaxis.map(([term, ej, que, cuesta]) => (
                     <tr key={term}>
-                      <td className="whitespace-nowrap py-3.5 pr-6 align-top font-mono text-[13px] text-obsidian">{term}</td>
-                      <td className="whitespace-nowrap py-3.5 pr-6 align-top font-mono text-[12.5px] text-charcoal">{ej}</td>
+                      <td className="whitespace-nowrap py-3.5 pr-6 align-top font-mono text-base text-obsidian">{term}</td>
+                      <td className="whitespace-nowrap py-3.5 pr-6 align-top font-mono text-base text-charcoal">{ej}</td>
                       <td className="py-3.5 pr-6 align-top leading-[1.5] text-charcoal">{que}</td>
-                      <td className="py-3.5 align-top font-mono text-[13px] text-stone">{cuesta}</td>
+                      <td className="py-3.5 align-top text-base tabular-nums text-stone">{cuesta}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <h3 className="mt-10 text-[17px] font-medium tracking-[-0.02em] text-obsidian">{t.ejemplosH}</h3>
+            <h3 className="mt-10 text-sub font-semibold text-obsidian">{t.ejemplosH}</h3>
             <dl className="mt-3 divide-y divide-hair border-y border-hair">
               {t.ejemplos.map(([k, v]) => (
                 <div key={k} className="grid gap-1 py-3 sm:grid-cols-[280px_minmax(0,1fr)] sm:gap-8">
-                  <dt className="text-[14.5px] font-medium text-obsidian">{k}</dt>
-                  <dd className="break-all font-mono text-[12.5px] leading-[1.6] text-charcoal">{v}</dd>
+                  <dt className="text-base font-medium text-obsidian">{k}</dt>
+                  <dd className="break-all font-mono text-base leading-[1.6] text-charcoal">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-[13px] leading-[1.5] text-stone">{t.ejemplosNota}</p>
+            <p className="mt-3 text-base leading-[1.5] text-stone">{t.ejemplosNota}</p>
           </div>
         </section>
 
@@ -342,12 +342,12 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
             <dl className="mt-6 divide-y divide-hair border-y border-hair">
               {t.faqs.map(([q, a]) => (
                 <div key={q} className="grid gap-2 py-5 sm:grid-cols-[280px_minmax(0,1fr)] sm:gap-8">
-                  <dt className="text-[15px] font-medium leading-[1.4] text-obsidian">{q}</dt>
-                  <dd className="text-pretty text-[15px] leading-[1.58] text-charcoal">{a}</dd>
+                  <dt className="text-base font-medium leading-[1.4] text-obsidian">{q}</dt>
+                  <dd className="text-pretty text-base leading-[1.58] text-charcoal">{a}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-[13px] leading-[1.5] text-stone">
+            <p className="mt-4 text-base leading-[1.5] text-stone">
               {t.fuentes}{' '}
               {FUENTES.map((f, i) => (
                 <span key={f.href}>
@@ -359,10 +359,10 @@ export function VerificadorSpfPage({ lang }: { lang: Lang }) {
               ))}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-stone">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-stone">
               <span className="mono-label text-graphite">{t.linksLabel}</span>
               {t.links.map((l) => (
-                <Link key={l.href} href={l.href} className="text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian">
+                <Link key={l.href} href={l.href} className="liga">
                   {l.label} →
                 </Link>
               ))}

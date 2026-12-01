@@ -177,7 +177,7 @@ export function VerificadorCabecerasPage({ lang }: { lang: Lang }) {
     ],
   };
 
-  const link = 'underline decoration-hair underline-offset-4 hover:decoration-obsidian';
+  const link = 'font-semibold text-azul underline underline-offset-[3px] transition-colors hover:text-azul-fuerte';
 
   return (
     <div lang={en ? 'en-US' : 'es-US'} className="md min-h-screen bg-paper text-obsidian">
@@ -187,10 +187,10 @@ export function VerificadorCabecerasPage({ lang }: { lang: Lang }) {
         <section className="pt-14 pb-8 sm:pt-20 sm:pb-10">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
             <p className="eyebrow eyebrow-muted">{t.eyebrow}</p>
-            <h1 className="mt-3 max-w-[26ch] text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-obsidian sm:text-[44px]">
+            <h1 className="mt-3 max-w-[26ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
               {t.h1}
             </h1>
-            <p className="mt-4 max-w-[68ch] text-pretty text-[16px] leading-[1.58] text-charcoal">{t.sub}</p>
+            <p className="mt-4 max-w-[68ch] text-pretty text-sub leading-[1.38] text-charcoal">{t.sub}</p>
           </div>
         </section>
 
@@ -202,33 +202,33 @@ export function VerificadorCabecerasPage({ lang }: { lang: Lang }) {
 
         <section className="py-12 sm:py-16" aria-labelledby="tabla-cabeceras">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <h2 id="tabla-cabeceras" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+            <h2 id="tabla-cabeceras" className="text-titular-chico font-semibold text-obsidian">
               {t.tableH}
             </h2>
-            <p className="mt-2 max-w-[72ch] text-[14px] leading-[1.5] text-stone">{t.tableSub}</p>
+            <p className="mt-2 max-w-[72ch] text-base leading-[1.5] text-stone">{t.tableSub}</p>
             <div className="mt-6 overflow-x-auto border-y border-hair">
-              <table className="w-full min-w-[620px] border-collapse text-left text-[14px] tabular-nums">
+              <table className="w-full min-w-[620px] border-collapse text-left text-base tabular-nums">
                 <thead>
                   <tr className="border-b border-hair text-graphite">
-                    <th className="py-3 pr-6 font-mono text-[12px] uppercase tracking-[0.06em]">{t.cols[0]}</th>
-                    <th className="py-3 pr-6 font-mono text-[12px] uppercase tracking-[0.06em]">{t.cols[1]}</th>
-                    <th className="py-3 pr-6 text-right font-mono text-[12px] uppercase tracking-[0.06em]">{t.cols[2]}</th>
-                    <th className="py-3 text-right font-mono text-[12px] uppercase tracking-[0.06em]">{t.cols[3]}</th>
+                    <th className="py-3 pr-6 text-base font-semibold">{t.cols[0]}</th>
+                    <th className="py-3 pr-6 text-base font-semibold">{t.cols[1]}</th>
+                    <th className="py-3 pr-6 text-right text-base font-semibold">{t.cols[2]}</th>
+                    <th className="py-3 text-right text-base font-semibold">{t.cols[3]}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-hair">
                   {t.rows.map(([ctrl, det, pts, pct]) => (
                     <tr key={ctrl}>
-                      <td className="whitespace-nowrap py-3.5 pr-6 align-top font-medium text-obsidian">{ctrl}</td>
+                      <td className="py-3.5 pr-6 align-top font-medium text-obsidian">{ctrl}</td>
                       <td className="py-3.5 pr-6 align-top leading-[1.5] text-charcoal">{det}</td>
-                      <td className="py-3.5 pr-6 text-right align-top font-mono text-stone">{pts}</td>
-                      <td className="py-3.5 text-right align-top font-mono text-obsidian">{pct}</td>
+                      <td className="whitespace-nowrap py-3.5 pr-6 text-right align-top tabular-nums text-stone">{pts}</td>
+                      <td className="whitespace-nowrap py-3.5 text-right align-top font-semibold tabular-nums text-azul">{pct}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-[14px] leading-[1.5] text-charcoal">
+            <p className="mt-4 text-base leading-[1.5] text-charcoal">
               <span className="mono-label mr-2 text-graphite">{t.letrasH}</span>
               {t.letras}
             </p>
@@ -237,27 +237,27 @@ export function VerificadorCabecerasPage({ lang }: { lang: Lang }) {
 
         <section className="py-8 sm:py-10" aria-labelledby="evaluador-csp">
           <div className="mx-auto w-full max-w-[1080px] border-t border-hair px-6 pt-8 lg:px-12">
-            <h2 id="evaluador-csp" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+            <h2 id="evaluador-csp" className="text-titular-chico font-semibold text-obsidian">
               {t.cspH}
             </h2>
-            <p className="mt-3 max-w-[72ch] text-pretty text-[15px] leading-[1.58] text-charcoal">{t.cspP}</p>
+            <p className="mt-3 max-w-[72ch] text-pretty text-base leading-[1.58] text-charcoal">{t.cspP}</p>
           </div>
         </section>
 
         <section className="py-10 sm:py-14" aria-labelledby="faq-cabeceras">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <h2 id="faq-cabeceras" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+            <h2 id="faq-cabeceras" className="text-titular-chico font-semibold text-obsidian">
               {t.faqH}
             </h2>
             <dl className="mt-6 divide-y divide-hair border-y border-hair">
               {t.faqs.map(([q, a]) => (
                 <div key={q} className="grid gap-2 py-5 sm:grid-cols-[280px_minmax(0,1fr)] sm:gap-8">
-                  <dt className="text-[15px] font-medium leading-[1.4] text-obsidian">{q}</dt>
-                  <dd className="text-pretty text-[15px] leading-[1.58] text-charcoal">{a}</dd>
+                  <dt className="text-base font-medium leading-[1.4] text-obsidian">{q}</dt>
+                  <dd className="text-pretty text-base leading-[1.58] text-charcoal">{a}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-[13px] leading-[1.5] text-stone">
+            <p className="mt-4 text-base leading-[1.5] text-stone">
               {t.fuentes}{' '}
               <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer" className={link}>
                 OWASP
@@ -268,13 +268,13 @@ export function VerificadorCabecerasPage({ lang }: { lang: Lang }) {
               </a>
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-stone">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-stone">
               <span className="mono-label text-graphite">{t.linksLabel}</span>
               {t.links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian"
+                  className="liga"
                 >
                   {l.label} →
                 </Link>

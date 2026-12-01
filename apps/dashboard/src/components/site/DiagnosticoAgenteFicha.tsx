@@ -61,7 +61,7 @@ const TXT = {
           { v: 'en', l: 'Solo inglés' },
         ],
       },
-      { name: 'whatsapp', label: 'WhatsApp del negocio', tipo: 'texto', placeholder: '+1 210 000 0000', mono: true },
+      { name: 'whatsapp', label: 'WhatsApp del negocio', tipo: 'texto', placeholder: '+1 210 000 0000' },
     ] as Campo[],
   },
   en: {
@@ -95,15 +95,14 @@ const TXT = {
           { v: 'es', l: 'Spanish only' },
         ],
       },
-      { name: 'whatsapp', label: 'Business WhatsApp', tipo: 'texto', placeholder: '+1 210 000 0000', mono: true },
+      { name: 'whatsapp', label: 'Business WhatsApp', tipo: 'texto', placeholder: '+1 210 000 0000' },
     ] as Campo[],
   },
 };
 
-const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
-const selCls =
-  'mt-1.5 h-11 w-full border border-hair bg-white px-3 text-[15px] text-obsidian focus:border-obsidian focus:outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30';
-const h2Cls = 'text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian';
+const ligaCls = 'text-azul underline underline-offset-4 transition-colors hover:text-azul-fuerte';
+const selCls = 'campo mt-1.5 w-full px-4 font-normal text-obsidian';
+const h2Cls = 'text-titular-chico font-semibold text-obsidian';
 
 const INICIAL: Respuestas = Object.fromEntries(PREGUNTAS_FICHA.map((p) => [p.id, p.opciones[0][0]]));
 
@@ -137,9 +136,9 @@ export function DiagnosticoAgenteFicha({ lang, ruta, children }: { lang: Lang; r
 
   return (
     <>
-      <form onSubmit={ver} className="grid gap-4 border-y border-obsidian bg-white px-4 py-5 sm:grid-cols-2 sm:px-5">
+      <form onSubmit={ver} className="ring-card grid gap-4 px-5 py-6 sm:grid-cols-2 sm:px-6">
         {PREGUNTAS_FICHA.map((p) => (
-          <label key={p.id} className="block text-[13.5px] font-medium text-obsidian">
+          <label key={p.id} className="block text-base font-semibold text-grafito">
             {es ? p.es : p.en}
             <select
               name={p.id}
@@ -166,25 +165,25 @@ export function DiagnosticoAgenteFicha({ lang, ruta, children }: { lang: Lang; r
       </form>
 
       {res && (
-        <div ref={resultado} tabIndex={-1} aria-live="polite" className="mt-8 outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30">
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 border-y border-obsidian py-5">
-            <p className="mono-label w-full text-graphite">{t.puntaje}</p>
+        <div ref={resultado} tabIndex={-1} aria-live="polite" className="mt-8 rounded-bloque">
+          <div className="bloque-azul flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            <p className="mono-label w-full">{t.puntaje}</p>
             <p className="tabular-nums" data-puntaje={res.total} data-banda={res.banda.id}>
-              <span className="text-[44px] font-semibold leading-none tracking-[-0.04em] text-obsidian">{res.total}</span>
-              <span className="ml-1 text-[18px] text-stone">/100</span>
+              <span className="text-titular font-semibold leading-none">{res.total}</span>
+              <span className="ml-1 text-sub">/100</span>
             </p>
-            <p className="text-[20px] font-semibold tracking-[-0.02em] text-obsidian">{es ? res.banda.es : res.banda.en}</p>
-            <p className="w-full max-w-[72ch] text-[14.5px] leading-[1.55] text-charcoal">{es ? res.banda.lectura_es : res.banda.lectura_en}</p>
+            <p className="text-sub font-semibold">{es ? res.banda.es : res.banda.en}</p>
+            <p className="w-full max-w-[72ch] text-body leading-[1.5]">{es ? res.banda.lectura_es : res.banda.lectura_en}</p>
           </div>
           <p className="mono-label mt-6 text-graphite">{t.semana}</p>
           {res.acciones.length ? (
             <ol className="mt-2 divide-y divide-hair border-y border-hair">
               {res.acciones.map((a, i) => (
-                <li key={a.id} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 py-3 text-[14.5px] leading-[1.5]" data-accion={a.id}>
+                <li key={a.id} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 py-3 text-base leading-[1.5]" data-accion={a.id}>
                   <span className="mono-label tabular-nums text-graphite">{String(i + 1).padStart(2, '0')}</span>
                   <span>
                     <span className="text-charcoal">{a.texto}</span>{' '}
-                    <a href={`${a.fuente}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+                    <a href={`${a.fuente}?hl=${lang}`} className={`${ligaCls} text-base`} rel="noopener" target="_blank">
                       Google: {a.seccion} ↗
                     </a>
                   </span>
@@ -192,12 +191,12 @@ export function DiagnosticoAgenteFicha({ lang, ruta, children }: { lang: Lang; r
               ))}
             </ol>
           ) : (
-            <p className="mt-2 border-y border-hair py-3 text-[14.5px] text-charcoal">{t.nada}</p>
+            <p className="mt-2 border-y border-hair py-3 text-body text-charcoal">{t.nada}</p>
           )}
-          <p className="mt-4 max-w-[72ch] text-[14px] leading-[1.5] text-charcoal">{t.escala}</p>
-          <p className="mt-2 text-[13px] leading-[1.5] text-stone">{t.aviso}</p>
+          <p className="mt-4 max-w-[72ch] text-body leading-[1.5] text-charcoal">{t.escala}</p>
+          <p className="mt-2 text-base leading-[1.5] text-stone">{t.aviso}</p>
           <p className="mt-4">
-            <a href="#pedir" className={`${ligaCls} text-[14.5px]`}>
+            <a href="#pedir" className="liga text-base">
               {t.pedirLiga}
             </a>
           </p>
@@ -210,8 +209,8 @@ export function DiagnosticoAgenteFicha({ lang, ruta, children }: { lang: Lang; r
         <h2 id="pedir-h" className={h2Cls}>
           {t.pedirH}
         </h2>
-        <p className="mt-2 max-w-[72ch] text-[14.5px] text-charcoal">{t.pedirSub}</p>
-        <p className="mt-1 mb-6 text-[13px] text-stone">{res ? t.conDiag : t.sinDiag}</p>
+        <p className="mt-2 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
+        <p className="mt-1 mb-6 text-base text-stone">{res ? t.conDiag : t.sinDiag}</p>
         <FormularioInteres
           lang={lang}
           producto={PRODUCTO}

@@ -109,17 +109,17 @@ export default function AboutPage() {
               <div className="order-2 lg:order-1">
                 <Eyebrow>About · León, Mexico</Eyebrow>
                 <h1 className="text-display text-obsidian">Victor Gallo</h1>
-                <p className="mt-4 text-balance text-[26px] leading-[1.2] tracking-[-0.04em] text-stone sm:max-w-[26ch] sm:text-[32px]">{POSICION.en}</p>
-                <p className="mt-6 max-w-[60ch] text-[18px] leading-[1.5] text-charcoal">
+                <p className="mt-4 text-balance text-titular-chico font-semibold text-stone sm:max-w-[26ch]">{POSICION.en}</p>
+                <p className="mt-6 max-w-[60ch] text-sub leading-[1.38] text-charcoal">
                   Full name: {NOMBRE_LEGAL}. {SUPERLEADS.en}
                 </p>
-                <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.5] text-stone">{LAB.en} There is no product here.</p>
+                <p className="mt-4 max-w-[60ch] text-base leading-[1.5] text-stone">{LAB.en} There is no product here.</p>
                 <p className="mono-label mt-6 flex flex-wrap gap-x-5 gap-y-2 text-stone">
-                  <a href="#evidence" className="text-obsidian underline decoration-hair underline-offset-2">Evidence</a>
-                  <a href="#contact" className="hover:text-obsidian">Contact</a>
-                  <Link href="/en/open-source" className="hover:text-obsidian">Open source</Link>
-                  <a href="/llms-full.txt" className="hover:text-obsidian">llms-full.txt</a>
-                  <a href={REDES.web} rel="author" className="hover:text-obsidian">victorgallo.com</a>
+                  <a href="#evidence" className="liga">Evidence</a>
+                  <a href="#contact" className="liga">Contact</a>
+                  <Link href="/en/open-source" className="liga">Open source</Link>
+                  <a href="/llms-full.txt" className="liga">llms-full.txt</a>
+                  <a href={REDES.web} rel="author" className="liga">victorgallo.com</a>
                 </p>
               </div>
               <figure className="order-1 w-full max-w-[168px] sm:max-w-[280px] lg:order-2 lg:ml-auto lg:max-w-[340px]">
@@ -139,13 +139,13 @@ export default function AboutPage() {
               <div>
                 <Eyebrow>Philosophy</Eyebrow>
                 <h2 id="why" className="text-heading text-obsidian">Why I do this</h2>
-                <p className="mt-3 max-w-[36ch] text-[15px] leading-[1.5] text-stone">Translated from my Spanish original on the home page.</p>
+                <p className="mt-3 max-w-[36ch] text-base leading-[1.5] text-stone">Translated from my Spanish original on the home page.</p>
               </div>
               <ol className="divide-y divide-hair border-y border-hair">
                 {FILOSOFIA.en.map((linea, i) => (
                   <li key={linea} className="grid grid-cols-[3ch_minmax(0,1fr)] gap-4 py-4">
                     <span className="mono-label pt-1 text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                    <p className="text-pretty text-[18px] leading-[1.45] tracking-[-0.02em] text-obsidian">{linea}</p>
+                    <p className="text-pretty text-body text-obsidian">{linea}</p>
                   </li>
                 ))}
               </ol>
@@ -159,17 +159,17 @@ export default function AboutPage() {
               <div>
                 <Eyebrow>Origin</Eyebrow>
                 <h2 id="origin" className="text-heading text-obsidian">Where I started</h2>
-                <p className="mt-3 max-w-[36ch] text-[15px] leading-[1.5] text-stone">
+                <p className="mt-3 max-w-[36ch] text-base leading-[1.5] text-stone">
                   Full story with the photo, in Spanish:{' '}
-                  <a href={ORIGEN.historia} rel="author" className="text-obsidian underline decoration-hair underline-offset-2">victorgallo.com/inicios</a>
+                  <a href={ORIGEN.historia} rel="author" className="liga underline underline-offset-4">victorgallo.com/inicios</a>
                   {' · '}
-                  <a href={ORIGEN.post} className="text-obsidian underline decoration-hair underline-offset-2">LinkedIn</a>
+                  <a href={ORIGEN.post} className="liga underline underline-offset-4">LinkedIn</a>
                 </p>
               </div>
               <div>
                 <div className="grid gap-3">
                   {ORIGEN.en.map((p) => (
-                    <p key={p} className="text-pretty text-[17px] leading-[1.5] tracking-[-0.01em] text-charcoal">{p}</p>
+                    <p key={p} className="text-pretty text-body leading-[1.5] text-charcoal">{p}</p>
                   ))}
                 </div>
                 <div className="ring-card mt-6 p-4">
@@ -207,15 +207,15 @@ export default function AboutPage() {
                                   {p.logo.insignia ? (
                                     img
                                   ) : (
-                                    <span className="flex h-[40px] w-[108px] items-center justify-center border border-[rgba(0,18,64,0.12)] bg-white">{img}</span>
+                                    <span className="flex h-[40px] w-[108px] items-center justify-center border border-hair bg-white">{img}</span>
                                   )}
                                 </span>
-                                <span aria-hidden="true" className="mt-0.5 block w-[120px] text-center text-[12px] text-stone group-hover:underline group-hover:underline-offset-2">{p.nombre}</span>
+                                <span aria-hidden="true" className="mt-0.5 block w-[120px] text-center text-base text-stone group-hover:underline group-hover:underline-offset-2">{p.nombre}</span>
                               </>
                             ) : (
                               <>
-                                <span className="text-[15px] font-semibold tracking-[-0.01em] group-hover:underline group-hover:underline-offset-2">{p.nombre}</span>
-                                <span className="text-[12px] text-stone">{p.sub}</span>
+                                <span className="text-base font-semibold tracking-[-0.01em] group-hover:underline group-hover:underline-offset-2">{p.nombre}</span>
+                                <span className="text-base text-stone">{p.sub}</span>
                               </>
                             )}
                           </a>
@@ -223,7 +223,7 @@ export default function AboutPage() {
                       );
                     })}
                   </ul>
-                  <p className="mt-3 text-[12px] leading-[1.5] text-stone">{AVISO_PROGRAMAS.en}</p>
+                  <p className="mt-3 text-base leading-[1.5] text-stone">{AVISO_PROGRAMAS.en}</p>
                 </div>
               </div>
             </div>
@@ -234,11 +234,11 @@ export default function AboutPage() {
           <Wrap>
             <Eyebrow muted>For program reviewers</Eyebrow>
             <h2 id="evidence" className="text-heading text-obsidian">Evidence</h2>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.5] text-stone">Every item links to something you can check. PR status is read from GitHub daily.</p>
+            <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">Every item links to something you can check. PR status is read from GitHub daily.</p>
             <ul className="ring-card mt-8 divide-y divide-hair">
               {EVIDENCIA.map((e) => (
                 <li key={e.href + e.en}>
-                  <a href={e.href} className="flex items-start justify-between gap-4 px-4 py-3 text-[15px] leading-[1.5] text-charcoal hover:bg-white hover:text-obsidian">
+                  <a href={e.href} className="flex items-start justify-between gap-4 px-4 py-3 text-base leading-[1.5] text-charcoal transition-colors hover:text-azul">
                     <span>{e.en}</span>
                     <span className="mono-label shrink-0 pt-0.5 text-stone">↗</span>
                   </a>
@@ -252,25 +252,25 @@ export default function AboutPage() {
           <Wrap>
             <Eyebrow muted>Programs and community</Eyebrow>
             <h2 className="text-heading text-obsidian">What has happened, with dates</h2>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.5] text-stone">Only verifiable facts. Anything not done yet is marked as planned.</p>
+            <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">Only verifiable facts. Anything not done yet is marked as planned.</p>
             <ol className="mt-8 grid gap-3">
               {TIMELINE.map((e) => (
                 <li key={e.what} className="ring-card grid gap-3 p-4 sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-start">
                   <p className="mono-label pt-0.5 text-charcoal">{e.date}</p>
-                  <p className="max-w-[78ch] text-pretty text-[15px] leading-[1.5] text-charcoal">
+                  <p className="max-w-[78ch] text-pretty text-base leading-[1.5] text-charcoal">
                     {e.what}{' '}
                     {e.href && (
-                      <a href={e.href} className="whitespace-nowrap text-obsidian underline decoration-hair underline-offset-2">
+                      <a href={e.href} className="liga underline underline-offset-4">
                         Link&nbsp;→
                       </a>
                     )}
                   </p>
                   <span
-                    className={`justify-self-start rounded-full px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.071em] ${
-                      e.status === 'done' ? 'bg-white text-charcoal shadow-[0_0_0_1px_#ebebeb]' : 'text-charcoal shadow-[0_0_0_1px_#ebebeb]'
+                    className={`justify-self-start pildora ${
+                      e.status === 'done' ? 'pildora-verde font-semibold' : ''
                     }`}
                   >
-                    {e.status === 'done' ? <span className="text-[#297a3a]">✓ </span> : null}
+                    {e.status === 'done' ? <span>✓ </span> : null}
                     {e.status}
                   </span>
                 </li>
@@ -286,15 +286,15 @@ export default function AboutPage() {
                 <Eyebrow muted>Now</Eyebrow>
                 <h2 id="now" className="text-heading text-obsidian">Latest, updated daily</h2>
               </div>
-              <Link href="/now" className="mono-label text-charcoal hover:text-obsidian">Full log (Spanish) →</Link>
+              <Link href="/now" className="liga">Full log (Spanish) →</Link>
             </div>
             <ul className="ring-card divide-y divide-hair">
               {now.items.slice(0, 6).map((it) => (
                 <li key={`${it.kind}${it.ref}`} className="grid grid-cols-[12ch_minmax(0,1fr)] gap-3 px-4 py-3">
                   <time dateTime={it.date} className="mono-label pt-0.5 text-graphite">{it.date}</time>
-                  <p className="min-w-0 text-[14.5px] leading-[1.5] text-charcoal">
+                  <p className="min-w-0 text-base leading-[1.5] text-charcoal">
                     <span className="mono-label mr-2 text-stone">{TIPO_EN[it.kind] ?? it.kind}</span>
-                    {it.url ? <a href={it.url} className="break-words hover:text-obsidian">{it.en}</a> : it.en}
+                    {it.url ? <a href={it.url} className="liga break-words">{it.en}</a> : it.en}
                   </p>
                 </li>
               ))}
@@ -311,7 +311,7 @@ export default function AboutPage() {
               {STACK.map(([k, v]) => (
                 <div key={k} className="ring-card p-4">
                   <dt className="mono-label text-graphite">{k}</dt>
-                  <dd className="mt-3 text-[15px] leading-[1.5] text-charcoal">{v}</dd>
+                  <dd className="mt-3 text-base leading-[1.5] text-charcoal">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -323,17 +323,17 @@ export default function AboutPage() {
             <div className="ring-card grid gap-6 p-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
               <div>
                 <p className="mono-label text-graphite">Contact</p>
-                <h2 id="contact" className="mt-3 text-[22px] leading-[1.25] tracking-[-0.03em] text-obsidian">
+                <h2 id="contact" className="mt-3 text-sub font-semibold text-obsidian">
                   Reviewing an application, or looking for a speaker on agents in production?
                 </h2>
-                <p className="mt-3 text-[15px] leading-[1.5] text-stone">I answer in English or Spanish.</p>
+                <p className="mt-3 text-base leading-[1.5] text-stone">I answer in English or Spanish.</p>
               </div>
               <ul className="divide-y divide-hair">
                 {CONTACT.map(([k, href, note]) => (
                   <li key={k}>
-                    <a href={href} rel="me" className="flex items-baseline justify-between gap-4 py-2.5 text-[15px] text-charcoal hover:text-obsidian">
-                      <span>{k}</span>
-                      <span className="mono-label text-right text-stone">{note || href.replace('https://', '')}</span>
+                    <a href={href} rel="me" className="flex items-baseline justify-between gap-4 py-2.5 text-base text-charcoal transition-colors hover:text-azul">
+                      <span className="shrink-0">{k}</span>
+                      <span className="mono-label min-w-0 text-right text-stone [overflow-wrap:anywhere]">{note || href.replace('https://', '')}</span>
                     </a>
                   </li>
                 ))}

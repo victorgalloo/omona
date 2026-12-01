@@ -64,13 +64,13 @@ export default function NowPage() {
           <Wrap>
             <Eyebrow>Ahora · Victor Gallo</Eyebrow>
             <h1 className="text-heading-lg max-w-[22ch] text-balance text-obsidian">Qué estoy haciendo ahora</h1>
-            <p className="mt-6 max-w-[60ch] text-[18px] leading-[1.5] text-charcoal">
+            <p className="mt-6 max-w-[60ch] text-sub leading-[1.38] text-charcoal">
               {POSICION.es} Esta página se arma sola cada día con lo que pasa en GitHub, en el blog y en mi agenda confirmada.
             </p>
             <p className="mono-label mt-5 flex flex-wrap gap-x-4 gap-y-1 text-stone">
               <span>última entrada · {fechaCorta(now.updated)}</span>
-              <a href="/now/rss.xml" className="hover:text-obsidian">RSS</a>
-              <Link href="/about" className="hover:text-obsidian">About (EN)</Link>
+              <a href="/now/rss.xml" className="liga">RSS</a>
+              <Link href="/about" className="liga">About (EN)</Link>
             </p>
           </Wrap>
         </header>
@@ -81,9 +81,9 @@ export default function NowPage() {
               <p id="foco" className="mono-label text-graphite">En foco</p>
               <ul className="mt-3 space-y-3">
                 {now.foco.map((f) => (
-                  <li key={f.es} className="flex gap-2.5 text-[16px] leading-[1.5] text-charcoal">
-                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#297a3a]" />
-                    {f.url ? <a href={f.url} className="hover:text-obsidian">{f.es}</a> : f.es}
+                  <li key={f.es} className="flex gap-2.5 text-body leading-[1.5] text-charcoal">
+                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-obsidian" />
+                    {f.url ? <a href={f.url} className="liga">{f.es}</a> : f.es}
                   </li>
                 ))}
               </ul>
@@ -103,8 +103,8 @@ export default function NowPage() {
                       <li key={`${it.kind}${it.ref}`} className="grid gap-1 px-4 py-3 sm:grid-cols-[12ch_9ch_minmax(0,1fr)] sm:gap-3">
                         <time dateTime={it.date} className="mono-label pt-0.5 text-graphite">{fechaCorta(it.date)}</time>
                         <span className="mono-label pt-0.5 text-stone">{TIPO[it.kind] ?? it.kind}</span>
-                        <p className="min-w-0 text-[15px] leading-[1.5] text-charcoal">
-                          {it.url ? <a href={it.url} className="break-words hover:text-obsidian">{it.es}</a> : it.es}
+                        <p className="min-w-0 text-base leading-[1.5] text-charcoal">
+                          {it.url ? <a href={it.url} className="liga break-words">{it.es}</a> : it.es}
                         </p>
                       </li>
                     ))}

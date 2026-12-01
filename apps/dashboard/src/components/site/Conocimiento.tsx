@@ -85,7 +85,7 @@ export function conocimientoMetadata(lang: LangK): Metadata {
 }
 
 // ── markdown en línea: [texto](url), **negritas**, `código` ─────────────────
-const linkCls = 'text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian';
+const linkCls = 'liga underline underline-offset-4';
 
 function enLinea(s: string): ReactNode[] {
   const out: ReactNode[] = [];
@@ -132,8 +132,8 @@ function Vinetas({ items, nivel, t }: { items: Vineta[]; nivel: number; t: (type
         v.hijos.length ? (
           <li key={i}>
             <details className={GRUPO[nivel]}>
-              <summary className={`${sumCls} text-pretty text-[15px] leading-[1.5] text-charcoal`}>
-                <span aria-hidden className="mr-2 font-mono text-ash">
+              <summary className={`${sumCls} text-pretty text-base leading-[1.5] text-charcoal`}>
+                <span aria-hidden className="mr-2 text-grafito">
                   –
                 </span>
                 {enLinea(v.texto)}
@@ -143,8 +143,8 @@ function Vinetas({ items, nivel, t }: { items: Vineta[]; nivel: number; t: (type
             </details>
           </li>
         ) : (
-          <li key={i} className="text-pretty text-[15px] leading-[1.5] text-charcoal">
-            <span aria-hidden className="mr-2 font-mono text-ash">
+          <li key={i} className="text-pretty text-base leading-[1.5] text-charcoal">
+            <span aria-hidden className="mr-2 text-grafito">
               –
             </span>
             {enLinea(v.texto)}
@@ -160,7 +160,7 @@ function Fila({ tema, t, langAttr }: { tema: Tema; t: (typeof T)[LangK]; langAtt
     <li id={tema.slug} lang={langAttr} className="grid scroll-mt-20 gap-1 py-3.5 md:grid-cols-[30ch_minmax(0,1fr)] md:gap-8">
       <p className="mono-label pt-[5px] text-graphite">{tema.title}</p>
       <details className={GRUPO[0]}>
-        <summary className={`${sumCls} text-balance text-[18px] leading-[1.35] tracking-[-0.02em] text-obsidian`}>
+        <summary className={`${sumCls} text-balance text-body font-semibold text-obsidian`}>
           {enLinea(tema.linea)}
           <VerMas nivel={0} mas={t.mas} menos={t.menos} />
         </summary>
@@ -214,7 +214,7 @@ export function ConocimientoPage({ lang }: { lang: LangK }) {
               </Link>
             </div>
             <h1 className="text-heading max-w-[30ch] text-balance text-obsidian">{t.h1}</h1>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.5] text-stone">{t.sub}</p>
+            <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">{t.sub}</p>
           </Wrap>
         </header>
 
@@ -236,7 +236,7 @@ export function ConocimientoPage({ lang }: { lang: LangK }) {
                   <span id="boveda" className="eyebrow eyebrow-muted !mb-0 inline">
                     {t.bovedaH}
                   </span>
-                  <span className="ml-3 text-[15px] text-stone">
+                  <span className="ml-3 text-base text-stone">
                     {t.bovedaSub(boveda.length)}
                     {boveda.some((b) => b.lang !== lang) ? t.bovedaLang : ''}
                   </span>

@@ -45,12 +45,12 @@ export function VideoNota({
           </a>
           <div className="min-w-0">
             <p className="mono-label text-graphite">{en ? `Video · ${seconds} s · subtitled` : `Video · ${seconds} s · con subtítulos`}</p>
-            <p className="mt-2 text-[15px] leading-snug text-obsidian">{en ? 'This guide in about a minute.' : 'Esta guía en poco más de un minuto.'}</p>
+            <p className="mt-2 text-body text-obsidian">{en ? 'This guide in about a minute.' : 'Esta guía en poco más de un minuto.'}</p>
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <button type="button" onClick={() => setAbierto(true)} className="border border-obsidian px-3 py-1.5 font-mono text-[12px] uppercase tracking-wide text-obsidian transition-colors hover:bg-obsidian hover:text-paper">
+              <button type="button" onClick={() => setAbierto(true)} className="btn-ghost">
                 {en ? '▶ Watch here' : '▶ Ver aquí'}
               </button>
-              <a href={liga} className="font-mono text-[12px] text-charcoal underline decoration-hair underline-offset-2 hover:text-obsidian">
+              <a href={liga} className="liga text-base">
                 {en ? 'Open on YouTube' : 'Abrir en YouTube'}
               </a>
             </p>
@@ -58,8 +58,8 @@ export function VideoNota({
         </div>
       )}
       <details className="mt-4">
-        <summary className="mono-label cursor-pointer text-stone hover:text-obsidian">{en ? 'Transcript' : 'Transcripción'}</summary>
-        <p className="mt-3 max-w-[68ch] text-[14px] leading-relaxed text-charcoal">{transcript}</p>
+        <summary className="mono-label cursor-pointer text-grafito transition-colors hover:text-obsidian">{en ? 'Transcript' : 'Transcripción'}</summary>
+        <p className="mt-3 max-w-[68ch] text-body leading-[1.5] text-charcoal">{transcript}</p>
       </details>
     </section>
   );

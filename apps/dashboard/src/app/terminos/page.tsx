@@ -18,16 +18,16 @@ export default function TerminosPage() {
       <main className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
         <p className="eyebrow">Legal · términos</p>
         <h1 className="text-heading-lg mb-4 text-obsidian">Términos de Uso</h1>
-        <p className="text-sm text-muted mb-12">Última actualización: 27 de marzo de 2026</p>
+        <p className="text-base text-muted mb-12">Última actualización: 27 de marzo de 2026</p>
 
-        <div className="space-y-10 text-muted-foreground text-[15px] leading-relaxed">
+        <div className="space-y-10 text-muted-foreground text-body leading-[1.6]">
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">1. Aceptación de los términos</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">1. Aceptación de los términos</h2>
             <p>Al acceder y utilizar Omona ("el Servicio"), operado por Anthana ("nosotros"), aceptas estar sujeto a estos Términos de Uso. Si no estás de acuerdo con alguna parte de estos términos, no debes utilizar el Servicio. El uso continuado del Servicio después de la publicación de cambios constituye la aceptación de dichos cambios.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">2. Descripción del servicio</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">2. Descripción del servicio</h2>
             <p>Omona es una plataforma de automatización de ventas por WhatsApp que utiliza inteligencia artificial. El Servicio incluye:</p>
             <ul className="list-disc list-inside space-y-2 ml-2 mt-3">
               <li>Conexión con WhatsApp para envío y recepción automática de mensajes.</li>
@@ -40,7 +40,7 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">3. Registro y cuenta</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">3. Registro y cuenta</h2>
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li>Debes proporcionar información veraz y actualizada al registrarte.</li>
               <li>Eres responsable de mantener la confidencialidad de tu contraseña.</li>
@@ -51,7 +51,7 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">4. Planes y pagos</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">4. Planes y pagos</h2>
             <p className="mb-3">Omona ofrece diferentes planes de suscripción:</p>
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li><strong className="text-foreground">Prueba gratuita:</strong> 14 días sin costo ni tarjeta de crédito requerida.</li>
@@ -62,7 +62,7 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">5. Uso aceptable</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">5. Uso aceptable</h2>
             <p className="mb-3">Al usar Omona, te comprometes a:</p>
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li>Cumplir con las políticas de uso de WhatsApp y sus términos de servicio.</li>
@@ -75,7 +75,7 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">6. Inteligencia artificial</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">6. Inteligencia artificial</h2>
             <p className="mb-3">El Servicio utiliza inteligencia artificial para automatizar respuestas. Debes tener en cuenta que:</p>
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li>Las respuestas generadas por IA pueden no ser siempre perfectas o apropiadas.</li>
@@ -87,12 +87,12 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">7. Propiedad intelectual</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">7. Propiedad intelectual</h2>
             <p>El Servicio, incluyendo su diseño, código, logotipos y contenido, es propiedad de Anthana. Tu suscripción te otorga una licencia limitada, no exclusiva y no transferible para usar el Servicio. El contenido que generes (configuraciones, datos de leads, conversaciones) sigue siendo de tu propiedad.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">8. Aplicación móvil (iOS)</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">8. Aplicación móvil (iOS)</h2>
             <p className="mb-3">Al descargar y usar la aplicación móvil de Omona desde la App Store de Apple, aceptas adicionalmente que:</p>
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li>La licencia de uso se limita a un dispositivo iOS de tu propiedad o control.</li>
@@ -106,17 +106,17 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">9. Disponibilidad del servicio</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">9. Disponibilidad del servicio</h2>
             <p>Nos esforzamos por mantener el Servicio disponible 24/7, pero no garantizamos una disponibilidad ininterrumpida. Pueden ocurrir interrupciones por mantenimiento, actualizaciones o circunstancias fuera de nuestro control. La conexión con WhatsApp depende de la disponibilidad de WhatsApp y puede verse afectada por cambios en su plataforma.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">10. Limitación de responsabilidad</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">10. Limitación de responsabilidad</h2>
             <p>En la máxima medida permitida por la ley, Anthana no será responsable por daños indirectos, incidentales, especiales o consecuentes derivados del uso del Servicio, incluyendo pero no limitado a: pérdida de ventas, pérdida de datos, interrupciones de servicio, o respuestas inadecuadas generadas por la inteligencia artificial.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">11. Cancelación</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">11. Cancelación</h2>
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li>Puedes cancelar tu suscripción en cualquier momento desde la configuración de tu cuenta.</li>
               <li>Al cancelar, mantendrás acceso hasta el final del período de facturación actual.</li>
@@ -126,14 +126,14 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">12. Ley aplicable</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">12. Ley aplicable</h2>
             <p>Estos términos se rigen por las leyes de México. Cualquier disputa será resuelta en los tribunales competentes de la Ciudad de Cancún, Quintana Roo, México.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">13. Contacto</h2>
+            <h2 className="text-sub font-semibold text-foreground mb-3">13. Contacto</h2>
             <p>Para preguntas sobre estos términos, contáctanos en:</p>
-            <p className="mt-2 font-mono text-obsidian">hello@omona.tech</p>
+            <p className="mt-2 font-semibold text-obsidian">hello@omona.tech</p>
           </section>
         </div>
       </main>

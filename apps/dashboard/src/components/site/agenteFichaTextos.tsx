@@ -15,7 +15,7 @@ export const BL_CONSUMIDOR = 'https://www.brightlocal.com/research/local-consume
 export const BL_DUENOS = 'https://www.brightlocal.com/research/smb-report-enough-reviews/';
 export const MEDICION = '/blog/como-aparecer-en-chatgpt-negocio';
 
-export const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
+export const ligaCls = 'font-semibold text-azul underline underline-offset-[3px] transition-colors hover:text-azul-fuerte';
 const L = (href: string, t: ReactNode) => (
   <a href={href} className={ligaCls} rel="noopener">
     {t}

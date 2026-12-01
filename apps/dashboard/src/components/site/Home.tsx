@@ -87,18 +87,18 @@ function Cmd({ children }: { children: React.ReactNode }) {
 
 /** Estado en la salida del CLI: verde solo si GitHub dice merged. */
 function Estado({ state }: { state: string }) {
-  return <span className={`w-[7ch] shrink-0 uppercase ${state === 'merged' ? 'ok' : 'text-obsidian'}`}>{state}</span>;
+  return <span className={`w-[7ch] shrink-0 ${state === 'merged' ? 'ok' : 'text-obsidian'}`}>{state}</span>;
 }
 
 export function Seccion({ id, eyebrow, h, sub, more }: { id: string; eyebrow?: string; h: string; sub?: string; more?: { href: string; label: string } }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b-2 border-obsidian pb-4">
       <div className="max-w-[44rem]">
         <h2 id={id} className="text-heading text-obsidian">{h}</h2>
-        {sub && <p className="mt-2.5 text-[15px] leading-[1.5] text-stone">{sub}</p>}
+        {sub && <p className="mt-2.5 text-body text-stone">{sub}</p>}
       </div>
       {more && (
-        <Link href={more.href} className="mono-label shrink-0 text-charcoal hover:text-obsidian">
+        <Link href={more.href} className="liga shrink-0 text-base">
           {more.label} →
         </Link>
       )}
@@ -203,17 +203,19 @@ const TRAMOS: { href: string; label: string; que: string }[] = [
   { href: '/comercial-ia/contratistas', label: 'Por giro', que: 'contratistas: plomería, HVAC, electricidad, techos' },
 ];
 
-const ligaCls = 'text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian';
-const fondoCls = 'text-[15px] font-medium tracking-[-0.02em] text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
+/** Liga dentro de una frase: azul 600 subrayada. */
+const ligaCls = 'liga underline decoration-1 underline-offset-[3px]';
+/** Liga de cierre de bloque: azul 600 con flecha, sin subrayado. */
+const fondoCls = 'liga text-body';
 
 function FranjasHero({ filas }: { filas: { n: string; paso: string; dato: string }[] }) {
   return (
     <ol className="mt-3 divide-y divide-hair border-y border-hair">
       {filas.map((x) => (
-        <li key={x.n} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1 py-[11px] sm:grid-cols-[1.75rem_minmax(0,1fr)_auto]">
+        <li key={x.n} className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1 py-3 sm:grid-cols-[2rem_minmax(0,1fr)_auto]">
           <span className="mono-label tabular-nums text-graphite">{x.n}</span>
-          <span className="text-[14.5px] font-medium tracking-[-0.02em] text-obsidian">{x.paso}</span>
-          <span className="mono-label col-start-2 tabular-nums text-charcoal sm:col-start-3 sm:text-right">{x.dato}</span>
+          <span className="text-body font-medium text-obsidian">{x.paso}</span>
+          <span className="col-start-2 text-base tabular-nums text-charcoal sm:col-start-3 sm:text-right">{x.dato}</span>
         </li>
       ))}
     </ol>
@@ -223,8 +225,8 @@ function FranjasHero({ filas }: { filas: { n: string; paso: string; dato: string
 /** Viñeta corta con guion, como en /conocimiento. */
 function Vin({ children }: { children: React.ReactNode }) {
   return (
-    <li className="text-pretty text-[15px] leading-[1.5] text-charcoal">
-      <span aria-hidden className="mr-2 font-mono text-ash">
+    <li className="text-pretty text-body text-charcoal">
+      <span aria-hidden className="mr-2 text-graphite">
         –
       </span>
       {children}
@@ -233,7 +235,7 @@ function Vin({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Una franja plegable: rótulo mono + línea en <h2> + «› Ver más». La usan los
+ * Una franja plegable: rótulo + línea en <h2> + «› Ver más» (liga azul). La usan los
  * tres productos del héroe (con `name`, acordeón exclusivo) y «Lo demás».
  */
 export function Franja({
@@ -255,19 +257,19 @@ export function Franja({
   return (
     <details id={id} name={name} className={`${GRUPO[0]} scroll-mt-20`}>
       {/* El <h2> lleva solo la línea (titular limpio para buscadores y lectores de pantalla); «Ver más» va de hermano. */}
-      <summary className={`${sumCls} block py-4 ${ancho ? 'md:grid md:grid-cols-[16ch_minmax(0,1fr)_auto] md:items-baseline md:gap-x-8' : 'lg:py-9'}`}>
+      <summary className={`${sumCls} block py-4 ${ancho ? 'md:grid md:grid-cols-[16ch_minmax(0,1fr)_auto] md:items-baseline md:gap-x-8' : 'lg:py-6'}`}>
         <span className={`mono-label block text-stone ${ancho ? 'mb-1.5 md:mb-0' : 'mb-2'}`}>{rotulo}</span>
         <h2
-          className={`inline text-obsidian ${
+          className={`text-obsidian ${
             ancho
-              ? 'text-[18px] leading-[1.35] tracking-[-0.02em]'
-              : 'text-[19px] font-medium leading-[1.3] tracking-[-0.025em] sm:text-[21px]'
+              ? 'inline text-body font-semibold'
+              : 'block text-balance text-sub font-semibold lg:text-[28px] lg:leading-[1.15] lg:tracking-[-0.6px]'
           }`}
         >
           {linea}
         </h2>
-        {/* En móvil «Ver más» va en su renglón (misma forma en todas las franjas); desde md, en línea o en su columna. */}
-        <span className="max-md:-ml-3 max-md:mt-1.5 max-md:block">
+        {/* «Ver más» va en su renglón en los productos y en móvil; en «Lo demás», desde md, en su columna. */}
+        <span className={ancho ? 'max-md:-ml-3 max-md:mt-1.5 max-md:block' : '-ml-3 mt-1.5 block'}>
           <VerMas nivel={0} />
         </span>
       </summary>
@@ -280,7 +282,7 @@ export function Franja({
 function VerMasInterno({ titulo, children }: { titulo: React.ReactNode; children: React.ReactNode }) {
   return (
     <details className={`${GRUPO[1]} mt-5`}>
-      <summary className={`${sumCls} text-[15px] font-medium leading-[1.5] tracking-[-0.015em] text-obsidian`}>
+      <summary className={`${sumCls} text-body font-medium text-obsidian`}>
         {titulo}
         <VerMas nivel={1} />
       </summary>
@@ -292,16 +294,16 @@ function VerMasInterno({ titulo, children }: { titulo: React.ReactNode; children
 function FilasHoy({ a }: { a: AreaHero }) {
   return (
     <>
-      <p className="max-w-[52ch] text-pretty text-[15px] leading-[1.5] text-stone">{a.porque}</p>
-      <div className="mono-label mt-5 hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-end gap-x-6 border-b border-hair pb-2 text-stone sm:grid">
+      <p className="max-w-[52ch] text-pretty text-body text-stone">{a.porque}</p>
+      <div className="mono-label mt-5 hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-end gap-x-6 border-b-2 border-obsidian pb-2 text-obsidian sm:grid">
         <span>Hoy</span>
         <span>Con Omona</span>
       </div>
       <dl className="mt-4 divide-y divide-hair border-y border-hair sm:mt-0 sm:border-t-0">
         {a.filas.map((f) => (
           <div key={f.hoy} className="grid content-start gap-y-1.5 py-3.5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] sm:gap-x-6">
-            <dt className="text-pretty text-[14px] leading-[1.45] text-stone">{f.hoy}</dt>
-            <dd className="flex gap-2 text-[15px] font-medium leading-[1.4] tracking-[-0.015em] text-obsidian">
+            <dt className="text-pretty text-base text-stone">{f.hoy}</dt>
+            <dd className="flex gap-2 text-body font-medium text-obsidian">
               <span aria-hidden className="text-stone sm:hidden">→</span>
               <span className="text-pretty">{f.con}</span>
             </dd>
@@ -320,11 +322,11 @@ function FondoArea({ a }: { a: AreaHero }) {
           {a.mas.label} →
         </Link>
       </p>
-      <ul className="mono-label mt-4 flex flex-col gap-y-2 text-charcoal sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-1.5">
-        <li className="text-stone">Guías</li>
+      <ul className="mt-4 flex flex-col gap-y-2 text-base sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-1.5">
+        <li className="mono-label text-stone">Guías</li>
         {a.guias.map((g) => (
           <li key={g.href}>
-            <Link href={g.href} className="hover:text-obsidian">
+            <Link href={g.href} className="liga">
               {g.label} →
             </Link>
           </li>
@@ -381,8 +383,8 @@ function Productos() {
           </Vin>
           <li>
             <details className={GRUPO[1]}>
-              <summary className={`${sumCls} text-pretty text-[15px] leading-[1.5] text-charcoal`}>
-                <span aria-hidden className="mr-2 font-mono text-ash">
+              <summary className={`${sumCls} text-pretty text-body text-charcoal`}>
+                <span aria-hidden className="mr-2 text-graphite">
                   –
                 </span>
                 La muestra del método es este mismo sitio.
@@ -445,19 +447,29 @@ function Productos() {
 // escritorio, a la derecha tras el divisor de 1 px. El texto vive en lib/portada.ts.
 export function Hero() {
   return (
-    <header className="pb-12 pt-8 sm:pb-20 sm:pt-14">
+    <header className="pb-10 pt-6 sm:pb-14 sm:pt-12">
       <Wrap>
-        <div className="grid gap-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-0">
+        <div className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-0">
           <div className="lg:col-start-1 lg:row-start-1 lg:pr-10">
-            <p className="max-w-[44ch] text-pretty text-[16px] font-medium leading-[1.4] tracking-[-0.015em] text-obsidian sm:text-[18px]">{HERO_TENSION}</p>
-            <p className="mt-2 max-w-[52ch] text-pretty text-[14.5px] leading-[1.5] text-charcoal">
-              {HERO_DATO.texto}{' '}
-              <Link href={HERO_DATO.fuente.href} className="mono-label whitespace-nowrap text-stone underline decoration-hair underline-offset-2 hover:text-obsidian">
+            <p className="max-w-[44ch] text-balance text-body font-semibold text-obsidian sm:text-sub">{HERO_TENSION}</p>
+            {/* El dato propio va en bloque azul: es la cifra de la portada. */}
+            <p className="bloque-azul mt-4 max-w-[52ch] text-pretty text-body !rounded-[20px] !px-5 !py-4">
+              {/* Las cifras del dato van en 600; el texto sale tal cual de lib/portada.ts. */}
+              {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
+                i % 2 ? (
+                  <strong key={i} className="font-semibold">
+                    {s}
+                  </strong>
+                ) : (
+                  s
+                ),
+              )}{' '}
+              <Link href={HERO_DATO.fuente.href} className="whitespace-nowrap font-semibold">
                 {HERO_DATO.fuente.label} →
               </Link>
             </p>
             {/* Una frase por renglón en todos los anchos: una por producto, mismo peso. Lo comparte la imagen que sale al compartir el dominio. */}
-            <h1 className="mt-6 text-heading-lg text-obsidian max-sm:text-[length:clamp(27px,8.3vw,31px)] lg:text-[52px]">
+            <h1 className="mt-6 text-heading-lg font-semibold text-obsidian max-sm:text-[length:clamp(30px,8.6vw,34px)] max-sm:tracking-[-0.03em] lg:text-[52px]">
               {HERO_FRASES.map((f, i) => (
                 <Fragment key={f}>
                   {i > 0 ? ' ' : null}
@@ -465,7 +477,7 @@ export function Hero() {
                 </Fragment>
               ))}
             </h1>
-            <p id="hero-description" className="mt-5 max-w-[48ch] text-pretty text-[15.5px] leading-[1.5] tracking-[-0.005em] text-charcoal sm:text-[17px] sm:tracking-normal">
+            <p id="hero-description" className="mt-4 max-w-[48ch] text-pretty text-body text-charcoal">
               {HERO_DESC}
             </p>
           </div>
@@ -494,9 +506,11 @@ export function Hero() {
 /** Lo que se ve y se usa después del héroe: el verificador del proceso comercial (ancla #verificador). */
 export function Diagnostico() {
   return (
-    <section className="pb-14 sm:pb-20">
+    <section className="pb-[var(--section-gap)]">
       <Wrap>
-        <DiagnosticoEmbudo lang="es" compacto />
+        <div className="bloque-negro">
+          <DiagnosticoEmbudo lang="es" compacto />
+        </div>
       </Wrap>
     </section>
   );
@@ -510,7 +524,7 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
   return (
     <a
       href={m.href}
-      className="group flex min-h-[112px] flex-col justify-between gap-4 p-4 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian/40 focus-visible:ring-inset sm:p-5"
+      className="group flex min-h-[112px] flex-col justify-between gap-4 p-4 transition-colors hover:bg-[#f5f5f7] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-azul/30 sm:p-5"
       aria-label={`${m.nombre} (${m.dueno}): ${txt}`}
     >
       <span className="flex h-10 items-center gap-2.5 transition-[filter] group-hover:brightness-[0.25]">
@@ -519,15 +533,18 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
         ) : null}
         {(m.rotulo || !m.logo) && (
           <span
-            className={`whitespace-nowrap tracking-[-0.03em] text-[#7d7d7d] ${m.logo ? 'text-[17px] font-medium' : 'text-[19px] font-semibold'}`}
+            className={`whitespace-nowrap tracking-[-0.03em] text-graphite ${m.logo ? 'text-[17px] font-medium' : 'text-[19px] font-semibold'}`}
           >
             {m.rotulo || m.nombre}
           </span>
         )}
       </span>
-      <span className="mono-label flex flex-col gap-0.5 text-stone">
+      <span className="flex flex-col gap-0.5 text-base">
         <span className="text-graphite">{m.dueno}</span>
-        <span>{txt} →</span>
+        <span className="font-semibold text-azul">
+          {txt.split(' ').slice(0, -1).join(' ')}{' '}
+          <span className="whitespace-nowrap">{txt.split(' ').slice(-1)[0]} →</span>
+        </span>
       </span>
     </a>
   );
@@ -536,22 +553,22 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
 export function Marcas({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
   const en = lang === 'en';
   return (
-    <section aria-labelledby="marcas" className="pb-6">
+    <section aria-labelledby="marcas" className="pb-2">
       <Wrap>
         <h2 id="marcas" className="sr-only">
           {en ? 'Projects I contribute to and build on' : 'Proyectos a los que contribuyo y sobre los que construyo'}
         </h2>
-        <div className="grid border-y border-hair lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="border-b border-hair lg:border-b-0 lg:border-r lg:border-r-hair">
-            <p className="mono-label border-b border-hair py-2.5 pr-4 text-graphite sm:pr-5">{en ? 'Contributing to' : 'Contribuyo a'}</p>
-            <div className="grid grid-cols-1 divide-y divide-hair sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <div className="grid border-b border-hair lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-8">
+          <div className="flex flex-col border-b border-hair lg:border-b-0">
+            <p className="titulo-seccion">{en ? 'Contributing to' : 'Contribuyo a'}</p>
+            <div className="grid flex-1 grid-cols-1 divide-y divide-hair sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               {CONTRIBUYO.map((m) => (
                 <Celda key={m.id} m={m} lang={lang} />
               ))}
             </div>
           </div>
           <div>
-            <p className="mono-label border-b border-hair px-4 py-2.5 text-graphite sm:px-5">{en ? 'Building on' : 'Construyo sobre'}</p>
+            <p className="titulo-seccion max-lg:mt-8">{en ? 'Building on' : 'Construyo sobre'}</p>
             <div className="grid grid-cols-1 divide-y divide-hair sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {CONSTRUYO_SOBRE.map((m) => (
                 <Celda key={m.id} m={m} lang={lang} />
@@ -559,7 +576,7 @@ export function Marcas({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
             </div>
           </div>
         </div>
-        <p className="mt-3 text-[12px] leading-[1.5] text-graphite">{AVISO_LOGOS[lang]}</p>
+        <p className="mt-3 text-base text-graphite">{AVISO_LOGOS[lang]}</p>
       </Wrap>
     </section>
   );
@@ -570,21 +587,21 @@ export function Marcas({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
 
 export function PorQue() {
   return (
-    <section className="py-16 sm:py-28" aria-labelledby="por-que">
+    <section className="py-[var(--section-gap)]" aria-labelledby="por-que">
       <Wrap>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <div>
-            <Eyebrow>Filosofía</Eyebrow>
+            <Eyebrow muted>Filosofía</Eyebrow>
             <h2 id="por-que" className="text-heading text-obsidian">
               Por qué hago esto
             </h2>
-            <p className="mt-3 max-w-[36ch] text-[15px] leading-[1.5] text-stone">En primera persona, y en corto.</p>
+            <p className="mt-3 max-w-[36ch] text-body text-stone">En primera persona, y en corto.</p>
           </div>
-          <ol className="divide-y divide-hair border-y border-hair">
+          <ol className="divide-y divide-hair border-t-2 border-obsidian">
             {FILOSOFIA.es.map((linea, i) => (
               <li key={linea} className="grid grid-cols-[3ch_minmax(0,1fr)] gap-4 py-4">
-                <span className="mono-label pt-1 text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                <p className="text-pretty text-[18px] leading-[1.45] tracking-[-0.02em] text-obsidian">{linea}</p>
+                <span className="mono-label pt-1 text-azul">{String(i + 1).padStart(2, '0')}</span>
+                <p className="text-pretty text-sub text-obsidian">{linea}</p>
               </li>
             ))}
           </ol>
@@ -597,10 +614,10 @@ export function PorQue() {
 /** Línea de contexto de una sección cuando va dentro de un «ver más» (variante compacta). */
 function SubCompacto({ children, more }: { children: React.ReactNode; more?: { href: string; label: string } }) {
   return (
-    <p className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[14px] leading-[1.5] text-stone">
+    <p className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-body text-stone">
       <span className="max-w-[70ch]">{children}</span>
       {more && (
-        <a href={more.href} className="mono-label shrink-0 text-charcoal hover:text-obsidian">
+        <a href={more.href} className="liga shrink-0 text-base">
           {more.label} →
         </a>
       )}
@@ -620,10 +637,10 @@ export function Ahora({ limite = 6, compacto = false }: { limite?: number; compa
             <p className="mono-label text-graphite">En foco</p>
             <ul className="mt-3 space-y-3">
               {now.foco.map((f) => (
-                <li key={f.es} className="flex gap-2.5 text-[15px] leading-[1.5] text-charcoal">
-                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#297a3a]" />
+                <li key={f.es} className="flex gap-2.5 text-body text-charcoal">
+                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-obsidian" />
                   {f.url ? (
-                    <a href={f.url} className="hover:text-obsidian">
+                    <a href={f.url} className="hover:text-azul">
                       {f.es}
                     </a>
                   ) : (
@@ -638,9 +655,9 @@ export function Ahora({ limite = 6, compacto = false }: { limite?: number; compa
               <li key={`${it.kind}${it.ref}`} className="grid grid-cols-[12ch_minmax(0,1fr)] gap-x-3 gap-y-1 py-3 sm:grid-cols-[12ch_8ch_minmax(0,1fr)]">
                 <span className="mono-label pt-0.5 text-graphite">{fechaCorta(it.date)}</span>
                 <span className="mono-label pt-0.5 text-stone">{TIPO[it.kind] ?? it.kind}</span>
-                <p className="col-span-2 min-w-0 text-[15px] leading-[1.5] text-charcoal sm:col-span-1">
+                <p className="col-span-2 min-w-0 text-body text-charcoal sm:col-span-1">
                   {it.url ? (
-                    <a href={it.url} className="break-words hover:text-obsidian">
+                    <a href={it.url} className="break-words hover:text-azul">
                       {it.es}
                     </a>
                   ) : (
@@ -660,7 +677,7 @@ export function Ahora({ limite = 6, compacto = false }: { limite?: number; compa
       </>
     );
   return (
-    <section className="py-8 sm:py-16" aria-labelledby="ahora">
+    <section className="py-[var(--section-gap)]" aria-labelledby="ahora">
       <Wrap>
         <Seccion id="ahora" eyebrow="Ahora" h="Qué estoy haciendo" sub={sub} more={{ href: '/now', label: 'Toda la bitácora' }} />
         {cuerpo}
@@ -676,8 +693,8 @@ export function Actividad({ compacto = false }: { compacto?: boolean } = {}) {
   const sub = 'Pull requests a proyectos de terceros y los reportes que los originaron. El estado es el que dice GitHub.';
   const cuerpo = (
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="cli min-w-0 text-[12.5px]">
-            <p className="mono-label mb-3 text-graphite">actividad · datos de GitHub</p>
+          <div className="cli min-w-0">
+            <p className="mono-label mb-3 font-sans text-graphite">actividad · datos de GitHub</p>
             <Cmd>gh search prs --author {oss.author}</Cmd>
             <ul className="mt-2 space-y-0.5">
               {oss.prs.map((p) => (
@@ -726,11 +743,11 @@ export function Actividad({ compacto = false }: { compacto?: boolean } = {}) {
               ).map(([v, k]) => (
                 <div key={k}>
                   <dt className="mono-label text-graphite">{k}</dt>
-                  <dd className="mt-2 text-[28px] leading-none tracking-[-0.04em] text-obsidian">{v}</dd>
+                  <dd className="mt-2 text-titular-chico font-semibold leading-none text-azul">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="text-[13px] leading-[1.54] text-stone">
+            <p className="text-base text-stone">
               El estado de cada PR es el que reporta GitHub; la lista se regenera a diario. Actualizado el{' '}
               {fecha(oss.generatedAt)}.
             </p>
@@ -746,7 +763,7 @@ export function Actividad({ compacto = false }: { compacto?: boolean } = {}) {
       </>
     );
   return (
-    <section className="pt-8 sm:pt-16" aria-labelledby="actividad">
+    <section className="pt-[var(--section-gap)]" aria-labelledby="actividad">
       <Wrap>
         <Seccion id="actividad" eyebrow="Open source" h="Lo que estoy aportando" sub={sub} more={{ href: '/open-source', label: 'Todo en open source' }} />
         {cuerpo}
@@ -758,7 +775,7 @@ export function Actividad({ compacto = false }: { compacto?: boolean } = {}) {
 
 export function Aportes() {
   return (
-    <section className="py-16 sm:py-32" aria-labelledby="aportes">
+    <section className="py-[var(--section-gap)]" aria-labelledby="aportes">
       <Wrap>
         <Seccion
           id="aportes"
@@ -775,21 +792,21 @@ export function Aportes() {
               <li key={p.key} className="grid gap-2 p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-6">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
-                    <a href={p.url} className="font-mono text-[12.5px] text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian">
+                    <a href={p.url} className="liga break-all text-base">
                       {p.repo}#{p.number}
                     </a>
                     <StateBadge state={p.state} />
                   </div>
-                  <p className="mt-2 text-[16px] leading-[1.4] tracking-[-0.02em] text-obsidian">{p.es}</p>
-                  <p className="mt-1 break-words font-mono text-[12px] leading-[1.54] text-stone md:truncate">{p.title}</p>
+                  <p className="mt-2 text-body text-obsidian">{p.es}</p>
+                  <p className="mt-1 break-words text-base text-stone md:truncate">{p.title}</p>
                 </div>
-                <p className="mono-label flex flex-wrap gap-x-4 gap-y-1 text-stone md:flex-col md:items-end md:gap-1 md:pt-0.5 md:text-right">
+                <p className="flex flex-wrap gap-x-4 gap-y-1 text-base text-stone md:flex-col md:items-end md:gap-1 md:pt-0.5 md:text-right">
                   <span>{fecha(p.createdAt)}</span>
                   <span>
                     {p.area ? `${p.area} · ` : ''}+{p.additions} −{p.deletions}
                   </span>
                   {nota && (
-                    <Link href={`/blog/${nota}`} className="text-obsidian hover:underline">
+                    <Link href={`/blog/${nota}`} className="liga">
                       Nota →
                     </Link>
                   )}
@@ -806,18 +823,18 @@ export function Aportes() {
             return (
               <li key={i.key} className="ring-card flex flex-col p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <a href={i.url} className="font-mono text-[12.5px] text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian">
+                  <a href={i.url} className="liga break-all text-base">
                     {i.repo}#{i.number}
                   </a>
                   <StateBadge state={i.state} />
                 </div>
-                <p className="mt-3 text-[15px] leading-[1.5] text-charcoal">{i.es}</p>
-                <p className="mono-label mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-stone">
+                <p className="mt-3 text-body text-charcoal">{i.es}</p>
+                <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-base text-stone">
                   <span>{fecha(i.createdAt)}</span>
                   {i.fixedBy && (
                     <span>
                       arreglo:{' '}
-                      <a href={i.fixedBy.url} className="text-obsidian underline decoration-hair underline-offset-2">
+                      <a href={i.fixedBy.url} className="liga">
                         PR #{i.fixedBy.pr.split('#')[1]}
                       </a>{' '}
                       de <span className="normal-case">@{i.fixedBy.author}</span>
@@ -825,7 +842,7 @@ export function Aportes() {
                     </span>
                   )}
                   {nota && (
-                    <Link href={`/blog/${nota}`} className="text-obsidian hover:underline">
+                    <Link href={`/blog/${nota}`} className="liga">
                       Nota →
                     </Link>
                   )}
@@ -850,11 +867,11 @@ export function Proyectos({ compacto = false }: { compacto?: boolean } = {}) {
         <ul className="divide-y divide-hair border-y border-hair">
           {ps.map((p) => (
             <li key={p.repo} className="grid gap-2 py-5 md:grid-cols-[28ch_minmax(0,1fr)_auto] md:items-baseline md:gap-8">
-              <a href={p.url} className="font-mono text-[13px] text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian">
+              <a href={p.url} className="liga break-all text-base">
                 {p.repo}
               </a>
-              <p className="text-[15px] leading-[1.5] text-charcoal">{p.es}</p>
-              <p className="mono-label flex flex-wrap gap-x-4 text-graphite">
+              <p className="text-body text-charcoal">{p.es}</p>
+              <p className="flex flex-wrap gap-x-4 text-base text-graphite">
                 {p.language && <span>{p.language}</span>}
                 {p.license && <span>{p.license}</span>}
                 <span>actualizado {fecha(p.pushedAt)}</span>
@@ -872,7 +889,7 @@ export function Proyectos({ compacto = false }: { compacto?: boolean } = {}) {
       </>
     );
   return (
-    <section className="py-8 sm:py-16" aria-labelledby="proyectos">
+    <section className="py-[var(--section-gap)]" aria-labelledby="proyectos">
       <Wrap>
         <Seccion id="proyectos" h="Repositorios públicos" sub={sub} more={more} />
         {cuerpo}
@@ -893,10 +910,10 @@ export function Notas({ compacto = false }: { compacto?: boolean } = {}) {
             <Link key={n.slug} href={`/blog/${n.slug}`} className="group grid gap-2 py-5 md:grid-cols-[14ch_minmax(0,1fr)_18ch] md:items-baseline md:gap-8">
               <p className="mono-label text-graphite">{fechaCorta(n.date)}</p>
               <div>
-                <h3 className="text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-obsidian group-hover:underline">{n.title}</h3>
-                <p className="mt-1.5 text-[14.5px] leading-[1.5] text-charcoal">{n.description}</p>
+                <h3 className="text-body font-semibold text-obsidian group-hover:text-azul">{n.title}</h3>
+                <p className="mt-1.5 text-base text-charcoal">{n.description}</p>
               </div>
-              <p className="mono-label text-stone md:text-right">
+              <p className="text-base text-stone md:text-right">
                 {n.prs.length ? n.prs.map((p) => `#${p.number}`).join(' · ') : n.tags.slice(0, 2).join(' · ')}
               </p>
             </Link>
@@ -911,7 +928,7 @@ export function Notas({ compacto = false }: { compacto?: boolean } = {}) {
       </>
     );
   return (
-    <section className="py-12 sm:py-24" aria-labelledby="notas">
+    <section className="py-[var(--section-gap)]" aria-labelledby="notas">
       <Wrap>
         <Seccion id="notas" h="Notas de ingeniería" sub={sub} more={{ href: '/blog', label: 'Todas las notas' }} />
         {cuerpo}
@@ -927,16 +944,16 @@ export function Quien({ compacto = false }: { compacto?: boolean } = {}) {
         <div className={`grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center ${compacto ? 'border-t border-hair pt-6' : 'border-y border-hair py-8'}`}>
           <div>
             <p className="mono-label text-graphite">Respaldo legal y dirección técnica</p>
-            <p id={compacto ? undefined : 'quien'} className="mt-2 max-w-[64ch] text-[16px] leading-[1.5] text-obsidian">
+            <p id={compacto ? undefined : 'quien'} className="mt-2 max-w-[64ch] text-body text-obsidian">
               Omona atiende de forma remota y bilingüe a negocios hispanos en Estados Unidos y empresas en México; se representa y opera como persona moral formalmente establecida en México (León, Guanajuato), bajo la dirección técnica de {NOMBRE_LEGAL}.
             </p>
-            <p className="mono-label mt-3 flex flex-wrap gap-x-4 gap-y-1 text-stone">
-              <Link href="/seguridad" className="hover:text-obsidian">Alcance y aviso legal</Link>
-              <Link href="/en/security" className="hover:text-obsidian">Security (EN-US)</Link>
-              <Link href="/about" className="hover:text-obsidian">About (EN)</Link>
-              <a href={REDES.github} rel="me" className="hover:text-obsidian">GitHub</a>
-              <a href={REDES.linkedin} rel="me" className="hover:text-obsidian">LinkedIn</a>
-              <a href={AUTOR.url} rel="author" className="hover:text-obsidian">victorgallo.com</a>
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-base">
+              <Link href="/seguridad" className="liga">Alcance y aviso legal</Link>
+              <Link href="/en/security" className="liga">Security (EN-US)</Link>
+              <Link href="/about" className="liga">About (EN)</Link>
+              <a href={REDES.github} rel="me" className="liga">GitHub</a>
+              <a href={REDES.linkedin} rel="me" className="liga">LinkedIn</a>
+              <a href={AUTOR.url} rel="author" className="liga">victorgallo.com</a>
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -954,7 +971,7 @@ export function Quien({ compacto = false }: { compacto?: boolean } = {}) {
   );
   if (compacto) return cuerpo;
   return (
-    <section className="py-8 sm:py-16" aria-labelledby="quien">
+    <section className="py-[var(--section-gap)]" aria-labelledby="quien">
       <Wrap>{cuerpo}</Wrap>
     </section>
   );
@@ -993,17 +1010,17 @@ export function LoDemas() {
   const nNotas = getNotas().length;
   const ideas = ideasBoveda();
   return (
-    <section aria-labelledby="lo-demas" className="pb-2 pt-14 sm:pb-4 sm:pt-20">
+    <section aria-labelledby="lo-demas" className="pb-2 pt-[var(--section-gap)]">
       <Wrap>
-        <p id="lo-demas" className="eyebrow eyebrow-muted mb-4">
+        <p id="lo-demas" className="titulo-seccion">
           Lo demás, en una línea
         </p>
-        <div className="divide-y divide-hair border-y border-hair">
+        <div className="divide-y divide-hair border-b border-hair">
           <Franja ancho id="como-pienso" rotulo="Cómo pienso" linea="Poco texto, pero potente. Si te interesa, «ver más» y sale todo.">
             <ul className="grid gap-1.5">
               {ideas.map((t) => (
                 <Vin key={t.slug}>
-                  <Link href={`/conocimiento#${t.slug}`} className="hover:text-obsidian">
+                  <Link href={`/conocimiento#${t.slug}`} className="hover:text-azul">
                     {t.linea}
                   </Link>
                 </Vin>

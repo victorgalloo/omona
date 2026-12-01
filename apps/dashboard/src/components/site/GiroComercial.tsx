@@ -12,7 +12,7 @@ import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import type { GiroLang, GiroTexto } from '@/lib/giros';
 
 const liga =
-  'font-medium text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian';
+  'liga underline underline-offset-4';
 
 export function metadataGiro(par: Record<GiroLang, GiroTexto>, lang: GiroLang): Metadata {
   const t = par[lang];
@@ -111,7 +111,7 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
               </Link>
             </div>
             <h1 className="max-w-[24ch] text-heading-lg text-balance text-obsidian">{t.h1}</h1>
-            <p className="mt-6 max-w-[64ch] text-[19px] leading-[1.5] text-charcoal">{t.sub}</p>
+            <p className="mt-6 max-w-[64ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={t.ctaTool.href} className="btn-fill">
                 {t.ctaTool.label}
@@ -123,16 +123,16 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
 
             <div className="mt-14 border-t border-hair pt-6">
               <p className="mono-label text-graphite">{t.dataEyebrow}</p>
-              <p className="mt-1.5 max-w-[72ch] text-[14px] leading-[1.5] text-stone">{t.dataSub}</p>
+              <p className="mt-1.5 max-w-[72ch] text-base leading-[1.5] text-stone">{t.dataSub}</p>
               <dl className="mt-5 grid border-b border-hair tabular-nums sm:grid-cols-2 lg:grid-cols-3">
                 {t.metrics.map(([val, label]) => (
                   <div key={val + label} className="border-t border-hair py-5 sm:pr-6">
-                    <dt className="text-[28px] font-medium leading-none tracking-[-0.04em] text-obsidian">{val}</dt>
-                    <dd className="mt-2 text-[13.5px] leading-[1.45] text-charcoal">{label}</dd>
+                    <dt className="text-titular-chico font-semibold leading-none text-azul">{val}</dt>
+                    <dd className="mt-2 text-base leading-[1.45] text-charcoal">{label}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 max-w-[80ch] text-[12.5px] leading-[1.5] text-stone">{t.dataNota}</p>
+              <p className="mt-3 max-w-[80ch] text-base leading-[1.5] text-stone">{t.dataNota}</p>
             </div>
           </Wrap>
         </header>
@@ -143,12 +143,12 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
             <h2 id="giro-porque" className="text-heading text-obsidian">
               {t.porqueH}
             </h2>
-            <div className="mt-5 max-w-[68ch] space-y-4 text-[16px] leading-[1.6] text-charcoal">
+            <div className="mt-5 max-w-[68ch] space-y-4 text-body leading-[1.6] text-charcoal">
               {t.porque.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
-            <p className="mt-4 text-[13px] text-stone">
+            <p className="mt-4 text-base text-stone">
               <a href={t.porqueFuente.href} rel="noopener noreferrer" className={liga}>
                 {t.porqueFuente.label}
               </a>
@@ -162,13 +162,13 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
             <h2 id="giro-oficios" className="text-heading text-obsidian">
               {t.oficiosH}
             </h2>
-            <p className="mt-2.5 max-w-[64ch] text-[15px] leading-[1.5] text-stone">{t.oficiosSub}</p>
+            <p className="mt-2.5 max-w-[64ch] text-base leading-[1.5] text-stone">{t.oficiosSub}</p>
             <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[640px] border-y border-hair text-left text-[14.5px] leading-[1.5]">
+              <table className="w-full min-w-[640px] border-y border-hair text-left text-base leading-[1.5]">
                 <thead>
                   <tr className="border-b border-hair">
                     {t.oficiosCols.map((c) => (
-                      <th key={c} scope="col" className="mono-label py-3 pr-6 font-normal text-graphite">
+                      <th key={c} scope="col" className="mono-label py-3 pr-6 text-graphite">
                         {c}
                       </th>
                     ))}
@@ -196,13 +196,13 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
             <h2 id="giro-guion" className="text-heading text-obsidian">
               {t.guionH}
             </h2>
-            <p className="mt-2.5 max-w-[64ch] text-[15px] leading-[1.5] text-stone">{t.guionSub}</p>
+            <p className="mt-2.5 max-w-[64ch] text-base leading-[1.5] text-stone">{t.guionSub}</p>
             <ol className="mt-6 divide-y divide-hair border-y border-hair">
               {t.guion.map((g, i) => (
                 <li key={g.rotulo} className="grid gap-2 py-4 md:grid-cols-[4ch_14rem_minmax(0,1fr)] md:gap-6">
-                  <span className="mono-label pt-0.5 text-[#297a3a]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="mono-label pt-0.5 text-grafito">{String(i + 1).padStart(2, '0')}</span>
                   <span className="mono-label pt-0.5 text-graphite">{g.rotulo}</span>
-                  <p className="whitespace-pre-line font-mono text-[13.5px] leading-[1.6] text-obsidian">{g.texto}</p>
+                  <p className="whitespace-pre-line text-body leading-[1.5] text-obsidian">{g.texto}</p>
                 </li>
               ))}
             </ol>
@@ -218,16 +218,16 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
             <ol className="mt-6 divide-y divide-hair border-y border-hair">
               {t.etapas.map((s) => (
                 <li key={s.k} className="grid gap-3 py-5 md:grid-cols-[5ch_minmax(0,20rem)_minmax(0,1fr)] md:gap-8">
-                  <span className="mono-label pt-1 text-[#297a3a]">{s.k}</span>
-                  <h3 className="text-[17px] font-medium leading-[1.35] tracking-[-0.02em] text-obsidian">{s.h}</h3>
-                  <p className="text-[15px] leading-[1.55] text-charcoal">{s.p}</p>
+                  <span className="mono-label pt-1 text-grafito">{s.k}</span>
+                  <h3 className="text-body font-semibold text-obsidian">{s.h}</h3>
+                  <p className="text-base leading-[1.55] text-charcoal">{s.p}</p>
                 </li>
               ))}
             </ol>
-            <h3 className="mt-10 text-[19px] font-medium tracking-[-0.02em] text-obsidian">{t.candadosH}</h3>
+            <h3 className="mt-10 text-sub font-semibold text-obsidian">{t.candadosH}</h3>
             <ul className="mt-4 space-y-3">
               {t.candados.map((c) => (
-                <li key={c} className="flex gap-3 text-[15px] leading-[1.5] text-charcoal">
+                <li key={c} className="flex gap-3 text-base leading-[1.5] text-charcoal">
                   <span aria-hidden className="mono-label pt-0.5 text-stone">—</span>
                   <span>{c}</span>
                 </li>
@@ -241,11 +241,11 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
           <Wrap>
             <div className="border-y border-hair py-8">
               <Eyebrow>{en ? 'Area 02 · Connected practice' : 'Área 02 · Práctica conectada'}</Eyebrow>
-              <h2 id="giro-puente" className="max-w-[40ch] text-[22px] font-medium leading-[1.3] tracking-[-0.02em] text-obsidian">
+              <h2 id="giro-puente" className="max-w-[40ch] text-sub font-semibold text-obsidian">
                 {t.puenteH}
               </h2>
-              <p className="mt-3 max-w-[68ch] text-[15.5px] leading-[1.55] text-charcoal">{t.puenteP}</p>
-              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+              <p className="mt-3 max-w-[68ch] text-base leading-[1.55] text-charcoal">{t.puenteP}</p>
+              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base">
                 {t.puenteLigas.map((l) => (
                   <Link key={l.href} href={l.href} className={liga}>
                     {l.label}
@@ -265,8 +265,8 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
             <dl className="mt-6 divide-y divide-hair border-y border-hair">
               {t.faq.map((f) => (
                 <div key={f.q} className="grid gap-2 py-5 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:gap-8">
-                  <dt className="text-[16px] font-medium leading-[1.4] text-obsidian">{f.q}</dt>
-                  <dd className="text-[15px] leading-[1.6] text-charcoal">{f.a}</dd>
+                  <dt className="text-body font-semibold leading-[1.4] text-obsidian">{f.q}</dt>
+                  <dd className="text-base leading-[1.6] text-charcoal">{f.a}</dd>
                 </div>
               ))}
             </dl>
@@ -281,7 +281,7 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
             </h2>
             <ul className="mt-3 divide-y divide-hair border-y border-hair">
               {t.guias.map((g) => (
-                <li key={g.href} className="py-3 text-[15px]">
+                <li key={g.href} className="py-3 text-base">
                   <Link href={g.href} className={liga}>
                     {g.label} →
                   </Link>

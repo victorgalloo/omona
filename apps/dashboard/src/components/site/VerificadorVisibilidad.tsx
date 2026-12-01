@@ -19,7 +19,7 @@ type Lang = 'es' | 'en';
 const ES_PATH = '/verificador-visibilidad-ia';
 const EN_PATH = '/en/ai-visibility-checker';
 
-const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
+const ligaCls = 'font-semibold text-azul underline underline-offset-[3px] transition-colors hover:text-azul-fuerte';
 
 const T = {
   es: {
@@ -199,10 +199,10 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
         <section className="pt-14 pb-8 sm:pt-20 sm:pb-10">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
             <p className="eyebrow eyebrow-muted">{t.eyebrow}</p>
-            <h1 className="mt-3 max-w-[26ch] text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-obsidian sm:text-[44px]">
+            <h1 className="mt-3 max-w-[26ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
               {t.h1}
             </h1>
-            <p className="mt-4 max-w-[68ch] text-pretty text-[16px] leading-[1.58] text-charcoal">{t.sub}</p>
+            <p className="mt-4 max-w-[68ch] text-pretty text-sub leading-[1.38] text-charcoal">{t.sub}</p>
           </div>
         </section>
 
@@ -214,11 +214,11 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
 
         <section className="py-12 sm:py-16" aria-labelledby="lista-visibilidad">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <h2 id="lista-visibilidad" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+            <h2 id="lista-visibilidad" className="text-titular-chico font-semibold text-obsidian">
               {t.listaH}
             </h2>
             {b ? (
-              <p className="mt-3 max-w-[72ch] text-pretty text-[15px] leading-[1.58] text-charcoal">
+              <p className="mt-3 max-w-[72ch] text-pretty text-base leading-[1.58] text-charcoal">
                 {en
                   ? `We measured ${b.n} websites of Hispanic-owned businesses in the United States with these same 10 checks (${b.fecha}). ${b.pasa.ia_robots}% let AI crawlers in. The gap is in the basics: ${b.pasa.description}% have a description of the right length, ${b.pasa.h1}% have a single H1 and ${b.pasa.llms_txt}% have an llms.txt.`
                   : `Medimos ${b.n} sitios de negocios hispanos en Estados Unidos con estos mismos 10 controles (${b.fecha}). El ${b.pasa.ia_robots} % deja pasar a los rastreadores de IA. Lo que falla es lo básico: ${b.pasa.description} % tiene una descripción del largo correcto, ${b.pasa.h1} % tiene un solo H1 y ${b.pasa.llms_txt} % tiene llms.txt.`}
@@ -228,8 +228,8 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
               {CONTROLES_VISIBILIDAD.map((c, i) => (
                 <li key={c.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-3.5 sm:grid-cols-[2rem_18ch_minmax(0,1fr)_6ch]">
                   <span className="mono-label tabular-nums text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[15px] font-medium text-obsidian">{c.nombre[lang]}</span>
-                  <span className="col-start-2 col-end-4 text-[14px] leading-[1.5] text-charcoal sm:col-start-3 sm:col-end-4">
+                  <span className="text-base font-medium text-obsidian">{c.nombre[lang]}</span>
+                  <span className="col-start-2 col-end-4 text-base leading-[1.5] text-charcoal sm:col-start-3 sm:col-end-4">
                     {c.pasa[lang]}
                     {b ? (
                       <span className="tabular-nums text-stone">
@@ -249,28 +249,28 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
 
         <section className="py-10 sm:py-14" aria-labelledby="faq-visibilidad">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <h2 id="faq-visibilidad" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+            <h2 id="faq-visibilidad" className="text-titular-chico font-semibold text-obsidian">
               {t.faqH}
             </h2>
             <div className="mt-6 divide-y divide-hair border-y border-hair">
               {t.faqs.map((f) => (
                 <details key={f.q} className={GRUPO[0]}>
-                  <summary className={`${sumCls} block py-4 text-[15px] font-medium leading-[1.4] text-obsidian`}>
+                  <summary className={`${sumCls} block py-4 text-base font-medium leading-[1.4] text-obsidian`}>
                     {f.q}
                     <VerMas nivel={0} mas={t.mas} menos={t.menos} />
                   </summary>
-                  <p className="max-w-[68ch] pb-5 text-pretty text-[15px] leading-[1.58] text-charcoal">{f.a}</p>
+                  <p className="max-w-[68ch] pb-5 text-pretty text-base leading-[1.58] text-charcoal">{f.a}</p>
                 </details>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-stone">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-stone">
               <span className="mono-label text-graphite">{t.linksLabel}</span>
               {t.links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian"
+                  className="liga"
                 >
                   {l.label} →
                 </Link>

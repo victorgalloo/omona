@@ -103,9 +103,8 @@ const TXT = {
 };
 
 const inCls =
-  'mt-1.5 h-11 w-full border border-hair bg-white px-3 text-[15px] text-obsidian focus:border-obsidian focus:outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30';
-const ligaBtn =
-  'text-[13px] text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30';
+  'campo mt-1.5 w-full px-4 font-normal text-obsidian';
+const ligaBtn = 'liga text-base';
 
 function BotonCopiar({ texto, lang }: { texto: string; lang: 'es' | 'en' }) {
   const t = TXT[lang];
@@ -133,13 +132,13 @@ function ContadorSms({ texto, lang }: { texto: string; lang: 'es' | 'en' }) {
   const t = TXT[lang];
   const c = codificacionSms(texto);
   return (
-    <p className="mt-2 font-mono text-[12px] tabular-nums text-graphite">
+    <p className="mt-2 text-base tabular-nums text-graphite">
       {c.caracteres} {t.caracteres} · {c.codificacion} · {t.segmentos(c.segmentos)}
       {c.codificacion === 'UCS-2' && (
-        <span className="block font-sans text-[13px] text-charcoal">
+        <span className="block text-base text-charcoal">
           {t.culpables}{' '}
           {c.culpables.map((x) => (
-            <code key={x} className="mr-1.5 border border-hair bg-white px-1 font-mono text-obsidian">
+            <code key={x} className="mr-1.5 inline-block rounded-full border border-hair bg-white px-2 font-sans text-obsidian">
               {x}
             </code>
           ))}
@@ -160,7 +159,7 @@ function BloqueSms({ titulo, texto, lang }: { titulo: string; texto: string; lan
         <p className="mono-label text-graphite">{titulo}</p>
         <BotonCopiar texto={texto} lang={lang} />
       </div>
-      <p className="mt-2 whitespace-pre-line text-[15px] leading-[1.55] text-obsidian">{texto}</p>
+      <p className="mt-2 whitespace-pre-line text-body leading-[1.5] text-obsidian">{texto}</p>
       <ContadorSms texto={texto} lang={lang} />
       {c.codificacion === 'UCS-2' && barato !== texto && (
         <div className="mt-3">
@@ -170,10 +169,10 @@ function BloqueSms({ titulo, texto, lang }: { titulo: string; texto: string; lan
           {ver && (
             <div className="mt-3 border-l border-hair pl-4">
               <div className="flex items-baseline justify-between gap-4">
-                <p className="text-[13px] text-stone">{t.sinAcentosH}</p>
+                <p className="text-base text-stone">{t.sinAcentosH}</p>
                 <BotonCopiar texto={barato} lang={lang} />
               </div>
-              <p className="mt-1.5 whitespace-pre-line text-[15px] leading-[1.55] text-obsidian">{barato}</p>
+              <p className="mt-1.5 whitespace-pre-line text-body leading-[1.5] text-obsidian">{barato}</p>
               <ContadorSms texto={barato} lang={lang} />
             </div>
           )}
@@ -261,8 +260,8 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
 
   return (
     <div>
-      <form onSubmit={(e) => e.preventDefault()} className="grid gap-4 border-y border-obsidian bg-white px-4 py-5 sm:grid-cols-2 sm:px-5">
-        <label className="block text-[13.5px] font-medium text-obsidian sm:col-span-2">
+      <form onSubmit={(e) => e.preventDefault()} className="ring-card grid gap-4 px-5 py-6 sm:grid-cols-2 sm:px-6">
+        <label className="block text-base font-semibold text-grafito sm:col-span-2">
           {t.negocio}
           <input
             type="text"
@@ -274,7 +273,7 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
             className={inCls}
           />
         </label>
-        <label className="block text-[13.5px] font-medium text-obsidian">
+        <label className="block text-base font-semibold text-grafito">
           {t.giro}
           <select value={giro} onChange={(e) => setGiro(e.target.value as Giro)} className={inCls}>
             {GIROS.map((g) => (
@@ -284,7 +283,7 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
             ))}
           </select>
         </label>
-        <label className="block text-[13.5px] font-medium text-obsidian">
+        <label className="block text-base font-semibold text-grafito">
           {t.momento}
           <select value={momento} onChange={(e) => setMomento(e.target.value as Momento)} className={inCls}>
             {MOMENTOS.map((m) => (
@@ -294,7 +293,7 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
             ))}
           </select>
         </label>
-        <label className="block text-[13.5px] font-medium text-obsidian">
+        <label className="block text-base font-semibold text-grafito">
           {t.orden}
           <select value={orden} onChange={(e) => setOrden(e.target.value as Orden)} className={inCls}>
             {ORDENES.map((o) => (
@@ -304,7 +303,7 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
             ))}
           </select>
         </label>
-        <label className="block text-[13.5px] font-medium text-obsidian">
+        <label className="block text-base font-semibold text-grafito">
           {t.promesa}
           <select value={promesa} onChange={(e) => setPromesa(e.target.value as Promesa)} className={inCls} aria-describedby="promesa-ayuda">
             {PROMESAS.map((p) => (
@@ -313,19 +312,19 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
               </option>
             ))}
           </select>
-          <span id="promesa-ayuda" className="mt-1 block text-[12.5px] font-normal text-stone">
+          <span id="promesa-ayuda" className="mt-1 block text-base font-normal text-stone">
             {t.promesaAyuda}
           </span>
         </label>
-        <label className="block text-[13.5px] font-medium text-obsidian">
+        <label className="block text-base font-semibold text-grafito">
           {t.horario}
           <input type="text" maxLength={60} value={horario} onChange={(e) => setHorario(e.target.value)} placeholder={t.horarioPh} className={inCls} />
         </label>
-        <label className="block text-[13.5px] font-medium text-obsidian">
+        <label className="block text-base font-semibold text-grafito">
           {t.web}
           <input type="text" maxLength={60} value={web} onChange={(e) => setWeb(e.target.value)} placeholder={t.webPh} className={inCls} />
         </label>
-        <label className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-charcoal sm:col-span-2">
+        <label className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal sm:col-span-2">
           <input
             type="checkbox"
             checked={textoDeVuelta}
@@ -338,7 +337,7 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
 
       <div aria-live="polite" className="mt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-obsidian">{t.saludoH}</h2>
+          <h2 className="text-sub font-semibold text-obsidian">{t.saludoH}</h2>
           <div className="flex items-center gap-3">
             <BotonCopiar texto={todoTxt()} lang={lang} />
             <button type="button" onClick={descargar} className="btn-fill">
@@ -353,36 +352,36 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
                 <p className="mono-label text-graphite">{t.lang[p.l]}</p>
                 <BotonCopiar texto={p.txt} lang={lang} />
               </div>
-              <p lang={p.l === 'es' ? 'es-US' : 'en-US'} className="mt-2 text-[15.5px] leading-[1.6] text-obsidian">
+              <p lang={p.l === 'es' ? 'es-US' : 'en-US'} className="mt-2 text-body leading-[1.5] text-obsidian">
                 {p.txt}
               </p>
-              <p className="mt-2 font-mono text-[12px] tabular-nums text-graphite">
+              <p className="mt-2 text-base tabular-nums text-graphite">
                 {contarPalabras(p.txt)} {t.palabras} · ~{segundosEstimados(p.txt)} {t.seg}
               </p>
             </div>
           ))}
           <div className="py-3">
-            <p className="font-mono text-[12px] tabular-nums text-obsidian">
+            <p className="text-base font-semibold tabular-nums text-obsidian">
               {t.total}: {contarPalabras(completo)} {t.palabras} · ~{segTotal} {t.seg}{' '}
-              <span className="font-sans text-stone">({t.estimado})</span>
+              <span className="font-normal text-stone">({t.estimado})</span>
             </p>
-            {segTotal > 30 && <p className="mt-1.5 text-[14px] font-medium text-obsidian">{t.largo}</p>}
+            {segTotal > 30 && <p className="mt-1.5 text-base font-medium text-obsidian">{t.largo}</p>}
           </div>
         </div>
 
         {sms && (
           <>
-            <h2 className="mt-10 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-obsidian">{t.smsH}</h2>
-            {smsLista.length > 1 && <p className="mt-1 text-[13.5px] text-stone">{t.separados}</p>}
+            <h2 className="mt-10 text-sub font-semibold text-obsidian">{t.smsH}</h2>
+            {smsLista.length > 1 && <p className="mt-1 text-base text-stone">{t.separados}</p>}
             <div className="mt-4 divide-y divide-hair border-y border-hair">
               {smsLista.map((s) => (
                 <BloqueSms key={s.titulo} titulo={s.titulo} texto={s.texto} lang={lang} />
               ))}
             </div>
-            <p className="mt-2 text-[13px] text-stone">{t.stopNota}</p>
+            <p className="mt-2 text-base text-stone">{t.stopNota}</p>
           </>
         )}
-        <p className="mt-4 text-[13px] text-stone">{t.privado}</p>
+        <p className="mt-4 text-base text-stone">{t.privado}</p>
       </div>
     </div>
   );

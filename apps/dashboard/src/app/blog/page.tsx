@@ -70,12 +70,12 @@ export default function BlogPage() {
           <Wrap>
             <Eyebrow>Blog · notas de ingeniería</Eyebrow>
             <h1 className="text-heading-lg max-w-[22ch] text-balance text-obsidian">Lo que aprendí arreglando agentes en producción.</h1>
-            <p className="mt-6 max-w-[60ch] text-[18px] leading-[1.5] text-charcoal">
+            <p className="mt-6 max-w-[60ch] text-sub leading-[1.38] text-charcoal">
               Cada nota sale de un PR o un reporte real: qué falló, cómo se midió y qué se mandó upstream.
             </p>
             <p className="mono-label mt-5 flex flex-wrap gap-x-4 text-stone">
-              <a href="/blog/rss.xml" className="hover:text-obsidian">RSS</a>
-              <Link href="/open-source" className="hover:text-obsidian">Open source →</Link>
+              <a href="/blog/rss.xml" className="liga">RSS</a>
+              <Link href="/open-source" className="liga">Open source →</Link>
             </p>
           </Wrap>
         </header>
@@ -86,12 +86,12 @@ export default function BlogPage() {
                 <li key={n.slug}>
                   <Link
                     href={`/blog/${n.slug}`}
-                    className="ring-card grid gap-3 p-4 transition-shadow hover:shadow-card-hover sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-start"
+                    className="ring-card group grid gap-3 p-4 transition-colors hover:border-obsidian sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-start"
                   >
                     <p className="mono-label pt-1 text-graphite">{fechaCorta(n.date)}</p>
                     <div className="min-w-0">
-                      <h2 className="text-[20px] leading-[1.25] tracking-[-0.03em] text-obsidian">{n.title}</h2>
-                      <p className="mt-2 max-w-[72ch] text-[14px] leading-[1.5] text-charcoal">{n.description}</p>
+                      <h2 className="text-sub font-semibold text-obsidian group-hover:text-azul">{n.title}</h2>
+                      <p className="mt-2 max-w-[72ch] text-base leading-[1.5] text-charcoal">{n.description}</p>
                     </div>
                     <p className="mono-label pt-1 text-stone">
                       {n.prs.length ? n.prs.map((p) => `#${p.number}`).join(' · ') : n.tags.slice(0, 2).join(' · ')}

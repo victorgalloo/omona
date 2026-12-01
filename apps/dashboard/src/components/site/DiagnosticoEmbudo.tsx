@@ -41,7 +41,7 @@ const COPY = {
     ctaSub: 'Diseñamos el proceso y los agentes bilingües de IA que lo ejecutan en WhatsApp, SMS, web y CRM: solo cotizan precios de tu lista y pasan a tu vendedor con un resumen del caso.',
     ctaBook: 'Agendar revisión comercial →',
     ctaMore: 'Ver cómo funciona',
-    badge: { ok: 'OK', aviso: 'AVISO', brecha: 'BRECHA' },
+    badge: { ok: 'OK', aviso: 'Aviso', brecha: 'Brecha' },
     err: 'Error de red al revisar el sitio.',
   },
   en: {
@@ -62,7 +62,7 @@ const COPY = {
     ctaSub: 'We design the process and the bilingual AI agents that run it on WhatsApp, SMS, web and CRM: they only quote prices from your approved list and hand off to your rep with a case summary.',
     ctaBook: 'Book a commercial review →',
     ctaMore: 'See how it works',
-    badge: { ok: 'PASS', aviso: 'WARN', brecha: 'GAP' },
+    badge: { ok: 'Pass', aviso: 'Warn', brecha: 'Gap' },
     err: 'Network error while checking the website.',
   },
 };
@@ -131,15 +131,15 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
   )}`;
 
   return (
-    <section id="verificador" aria-labelledby="verificador-heading" className="border-t border-obsidian pt-6">
+    <section id="verificador" aria-labelledby="verificador-heading">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <h2 id="verificador-heading" className="text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-obsidian sm:text-[26px]">
+          <h2 id="verificador-heading" className="text-balance text-heading text-obsidian">
             {t.title}
           </h2>
-          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.5] text-charcoal">{compacto ? SUB_COMPACTO[lang] : t.sub}</p>
+          <p className="mt-2 max-w-[68ch] text-body text-charcoal">{compacto ? SUB_COMPACTO[lang] : t.sub}</p>
         </div>
-        <div className="mono-label flex items-center gap-2 text-stone">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-stone lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap">
           <span>{en ? 'Try example:' : 'Probar ejemplo:'}</span>
           {['omona.tech', 'ushcc.com'].map((ej) => (
             <button
@@ -150,7 +150,7 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
                 setAutorizado(true);
                 void correr(ej, true);
               }}
-              className="underline decoration-hair underline-offset-4 transition-colors hover:text-obsidian hover:decoration-obsidian"
+              className="liga min-h-[44px] underline underline-offset-4"
             >
               {ej}
             </button>
@@ -165,9 +165,9 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
         }}
         className="mt-6"
       >
-        <div className="flex flex-col border-y border-obsidian bg-white sm:flex-row sm:items-stretch">
-          <div className="flex flex-1 items-center px-4 py-3">
-            <span className="select-none font-mono text-[14px] text-graphite">https://</span>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="campo flex min-w-0 flex-1 items-center px-5">
+            <span className="select-none font-mono text-body text-graphite">https://</span>
             <input
               type="text"
               required
@@ -177,58 +177,59 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
               aria-label={t.placeholder}
               autoCapitalize="none"
               spellCheck={false}
-              className="w-full bg-transparent pl-1 font-mono text-[15px] text-obsidian placeholder:text-graphite focus:outline-none"
+              className="min-h-[45px] w-full min-w-0 bg-transparent pl-1 font-mono text-body text-obsidian placeholder:text-graphite focus:outline-none"
             />
           </div>
-          <button
-            type="submit"
-            disabled={cargando}
-            className="h-12 shrink-0 bg-obsidian px-6 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:h-auto"
-          >
+          <button type="submit" disabled={cargando} className="btn-fill min-h-[48px] shrink-0">
             {cargando ? t.btnRunning : t.btnRun}
           </button>
         </div>
-        <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.45] text-stone">
-          <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-obsidian" />
+        <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-base text-stone">
+          <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-azul" />
           <span>{t.authLabel}</span>
         </label>
       </form>
 
       <div aria-live="polite">
-        {error && <p className="mt-4 border-l-2 border-obsidian pl-3 font-mono text-[13px] text-obsidian">× {error}</p>}
+        {error && (
+          <p className="mt-4 text-base">
+            <span className="pildora pildora-rojo">× {error}</span>
+          </p>
+        )}
       </div>
 
       {res && (
-        <div className="mt-8 border-t border-hair pt-6 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5">
+        <div className="mt-8 tabular-nums">
+          {/* El resultado principal va en bloque azul: sobre azul, solo blanco. */}
+          <div className="bloque-azul flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <p className="text-[36px] font-medium leading-none tracking-[-0.04em] text-obsidian">
+              <p className="text-display font-semibold leading-none">
                 {res.puntaje}
-                <span className="text-[18px] text-stone">/100</span>
+                <span className="text-sub">/100</span>
               </p>
-              <div>
-                <p className="font-mono text-[14px] font-medium text-obsidian">{res.dominio}</p>
-                <p className="mono-label mt-0.5 text-stone">
+              <div className="min-w-0">
+                <p className="break-all text-sub font-semibold">{res.dominio}</p>
+                <p className="mt-0.5 text-base">
                   {res.conteos.ok} {t.okLabel} · {res.conteos.aviso} {t.warnLabel} · {res.conteos.brecha} {t.failLabel} · {res.fecha}
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={descargarMd} className="btn-ghost !h-8 text-[13px]">
-                {t.downloadBtn}
-              </button>
-              <button type="button" onClick={copiarMd} className="btn-ghost !h-8 text-[13px]">
-                {copiado ? t.copiedBtn : t.copyBtn}
-              </button>
-            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={descargarMd} className="btn-ghost">
+              {t.downloadBtn}
+            </button>
+            <button type="button" onClick={copiarMd} className="btn-ghost">
+              {copiado ? t.copiedBtn : t.copyBtn}
+            </button>
           </div>
 
-          <ul className="divide-y divide-hair border-y border-hair">
+          <ul className="mt-6 divide-y divide-hair border-y border-hair">
             {res.controles.map((c) => (
-              <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[10ch_16ch_minmax(0,1fr)_14ch] sm:items-baseline sm:gap-6">
+              <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[12ch_16ch_minmax(0,1fr)_14ch] sm:items-baseline sm:gap-6">
                 <span
-                  className={`mono-label inline-block w-fit text-[11.5px] ${
-                    c.estado === 'ok' ? 'text-[#297a3a]' : c.estado === 'aviso' ? 'text-charcoal' : 'font-semibold text-obsidian'
+                  className={`pildora w-fit ${
+                    c.estado === 'ok' ? 'pildora-verde' : c.estado === 'aviso' ? 'pildora-ambar' : 'pildora-rojo font-semibold'
                   }`}
                 >
                   {c.estado === 'ok' ? '✓ ' : c.estado === 'aviso' ? '! ' : '× '}
@@ -236,21 +237,21 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
                 </span>
                 <span className="mono-label text-graphite">{c.categoria}</span>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-medium leading-[1.35] text-obsidian">{c.control}</p>
-                  <p className="mt-0.5 font-mono text-[12.5px] text-charcoal">{c.detalle}</p>
-                  {c.estado !== 'ok' && <p className="mt-1 text-[13.5px] leading-[1.45] text-stone">→ {c.recomendacion}</p>}
+                  <p className="text-body font-semibold text-obsidian">{c.control}</p>
+                  <p className="mt-0.5 break-words text-base text-charcoal">{c.detalle}</p>
+                  {c.estado !== 'ok' && <p className="mt-1 text-base text-stone">→ {c.recomendacion}</p>}
                 </div>
-                <span className="mono-label text-stone sm:text-right">
+                <span className="text-base text-stone sm:text-right">
                   {c.base}% {t.baseLabel}
                 </span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-col justify-between gap-6 border-b border-hair pb-6 lg:flex-row lg:items-center">
+          <div className={`mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center ${compacto ? 'border-b border-hair pb-6' : 'bloque-negro'}`}>
             <div className="max-w-[62ch]">
-              <p className="text-[17px] font-medium tracking-[-0.02em] text-obsidian">{t.ctaTitle}</p>
-              <p className="mt-1 text-[14.5px] leading-[1.5] text-charcoal">{t.ctaSub}</p>
+              <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
+              <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5">
               <a href={mailto} className="btn-fill">

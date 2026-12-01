@@ -255,7 +255,7 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
               </Link>
             </div>
             <h1 className="max-w-[26ch] text-heading-lg text-balance text-obsidian">{t.h1}</h1>
-            <p className="mt-6 max-w-[64ch] text-[19px] leading-[1.5] text-charcoal">{t.sub}</p>
+            <p className="mt-6 max-w-[64ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={t.ctaMail} className="btn-fill">
                 {t.ctaPrimary}
@@ -271,18 +271,18 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
             {/* Franja de datos propios (0 cards: divisores de 1 px) */}
             <div className="mt-14 border-t border-hair pt-6">
               <p className="mono-label text-graphite">{t.dataEyebrow}</p>
-              <p className="mt-1.5 text-[14px] leading-[1.5] text-stone">{t.dataSub}</p>
+              <p className="mt-1.5 text-base leading-[1.5] text-stone">{t.dataSub}</p>
               <dl className="mt-5 grid divide-y divide-hair border-y border-hair tabular-nums sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
                 {t.metrics.map(([val, label], idx) => (
                   <div key={val + label} className={`py-5 ${idx > 0 ? 'lg:pl-6' : ''} ${idx < 3 ? 'lg:pr-6' : ''}`}>
-                    <dt className="text-[28px] font-medium leading-none tracking-[-0.04em] text-obsidian">{val}</dt>
-                    <dd className="mt-2 text-[13.5px] leading-[1.45] text-charcoal">{label}</dd>
+                    <dt className="text-titular-chico font-semibold leading-none text-azul">{val}</dt>
+                    <dd className="mt-2 text-base leading-[1.45] text-charcoal">{label}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-[14px] leading-[1.5] text-charcoal">
+              <p className="mt-4 text-base leading-[1.5] text-charcoal">
                 {t.toolLead}{' '}
-                <Link href={t.toolHref} className="font-medium text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian">
+                <Link href={t.toolHref} className="liga underline underline-offset-4">
                   {t.toolCta}
                 </Link>
               </p>
@@ -296,26 +296,26 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
             <h2 id="etapas-comercial" className="text-heading text-obsidian">
               {t.stagesH}
             </h2>
-            <p className="mt-2.5 max-w-[58ch] text-[15px] leading-[1.5] text-stone">{t.stagesSub}</p>
+            <p className="mt-2.5 max-w-[58ch] text-base leading-[1.5] text-stone">{t.stagesSub}</p>
             <ol className="mt-8 divide-y divide-hair border-y border-hair">
               {t.stages.map((sItem) => (
                 <li key={sItem.k} className="grid gap-3 py-6 md:grid-cols-[5ch_minmax(0,22rem)_minmax(0,1fr)] md:gap-8">
-                  <span className="mono-label pt-1 text-[#297a3a]">{sItem.k}</span>
-                  <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em] text-obsidian">{sItem.h}</h3>
-                  <p className="text-[15px] leading-[1.55] text-charcoal">{sItem.p}</p>
+                  <span className="mono-label pt-1 text-grafito">{sItem.k}</span>
+                  <h3 className="text-sub font-semibold text-obsidian">{sItem.h}</h3>
+                  <p className="text-base leading-[1.55] text-charcoal">{sItem.p}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-[14px] leading-[1.5] text-charcoal">
+            <p className="mt-6 text-base leading-[1.5] text-charcoal">
               {t.stagesGuideLead}{' '}
-              <Link href={t.stagesGuideHref} className="font-medium text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian">
+              <Link href={t.stagesGuideHref} className="liga underline underline-offset-4">
                 {t.stagesGuideCta}
               </Link>
             </p>
-            <p className="mt-2 text-[14px] leading-[1.5] text-charcoal">
+            <p className="mt-2 text-base leading-[1.5] text-charcoal">
               {t.giroLead}{' '}
               {t.giros.map((g) => (
-                <Link key={g.href} href={g.href} className="font-medium text-obsidian underline decoration-hair underline-offset-4 transition-colors hover:decoration-obsidian">
+                <Link key={g.href} href={g.href} className="liga underline underline-offset-4">
                   {g.label}
                 </Link>
               ))}
@@ -328,23 +328,23 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
           <Wrap>
             <div className="grid gap-10 border-y border-hair py-10 lg:grid-cols-2 lg:divide-x lg:divide-hair lg:gap-0">
               <div className="lg:pr-10">
-                <h2 id="alcance-comercial" className="text-[20px] font-medium tracking-[-0.02em] text-obsidian">
+                <h2 id="alcance-comercial" className="text-sub font-semibold text-obsidian">
                   {t.contrastYesH}
                 </h2>
                 <ul className="mt-5 space-y-3">
                   {t.contrastYes.map((line) => (
-                    <li key={line} className="flex gap-3 text-[15px] leading-[1.5] text-charcoal">
-                      <span aria-hidden className="mono-label pt-0.5 text-[#297a3a]">✓</span>
+                    <li key={line} className="flex gap-3 text-base leading-[1.5] text-charcoal">
+                      <span aria-hidden className="mono-label pt-0.5 text-terminal-green">✓</span>
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="border-t border-hair pt-8 lg:border-t-0 lg:pl-10 lg:pt-0">
-                <h2 className="text-[20px] font-medium tracking-[-0.02em] text-obsidian">{t.contrastNoH}</h2>
+                <h2 className="text-sub font-semibold text-obsidian">{t.contrastNoH}</h2>
                 <ul className="mt-5 space-y-3">
                   {t.contrastNo.map((line) => (
-                    <li key={line} className="flex gap-3 text-[15px] leading-[1.5] text-charcoal">
+                    <li key={line} className="flex gap-3 text-base leading-[1.5] text-charcoal">
                       <span aria-hidden className="mono-label pt-0.5 text-stone">—</span>
                       <span>{line}</span>
                     </li>
@@ -364,7 +364,7 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
                 <h2 id="puente-seguridad" className="text-heading text-obsidian">
                   {t.bridgeH}
                 </h2>
-                <p className="mt-3 text-[15.5px] leading-[1.55] text-charcoal">{t.bridgeP}</p>
+                <p className="mt-3 text-base leading-[1.55] text-charcoal">{t.bridgeP}</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link href={en ? '/en/security' : '/seguridad'} className="btn-ghost">
@@ -384,17 +384,17 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
             <h2 id="responsable-comercial" className="text-heading text-obsidian">
               {t.whoH}
             </h2>
-            <p className="mt-2 text-[15px] leading-[1.5] text-stone">{t.whoSub}</p>
+            <p className="mt-2 text-base leading-[1.5] text-stone">{t.whoSub}</p>
             <dl className="mt-8 divide-y divide-hair border-y border-hair">
               {t.creds.map(([k, v]) => (
                 <div key={k} className="grid gap-2 py-4 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8">
                   <dt className="mono-label pt-1 text-graphite">{k}</dt>
-                  <dd className="text-[15px] leading-[1.55] text-charcoal">{v}</dd>
+                  <dd className="text-base leading-[1.55] text-charcoal">{v}</dd>
                 </div>
               ))}
             </dl>
             <p className="mono-label mt-6 flex flex-wrap gap-x-5 gap-y-2 text-stone">
-              <a href={`mailto:${CORREO_SEGURIDAD}`} className="text-obsidian hover:underline">
+              <a href={`mailto:${CORREO_SEGURIDAD}`} className="liga">
                 {CORREO_SEGURIDAD}
               </a>
               <a href={REDES.linkedin} rel="me" className="hover:text-obsidian">

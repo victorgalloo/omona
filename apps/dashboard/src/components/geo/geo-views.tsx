@@ -60,11 +60,11 @@ function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
         {items.map((it, i) => (
           <li key={i}>
             {it.href ? (
-              <Link href={it.href} className="hover:text-obsidian transition-colors">{it.label}</Link>
+              <Link href={it.href} className="transition-colors hover:text-azul">{it.label}</Link>
             ) : (
               <span aria-current="page" className="text-charcoal">{it.label}</span>
             )}
-            {i < items.length - 1 && <span className="mx-2 text-ash">/</span>}
+            {i < items.length - 1 && <span aria-hidden className="mx-2 text-grafito">/</span>}
           </li>
         ))}
       </ol>
@@ -84,7 +84,7 @@ export function BlogIndex({ kind }: { kind: GeoKind }) {
         <Crumbs items={[{ label: "Inicio", href: "/" }, { label: crumb }]} />
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="text-heading-lg text-obsidian">{h1}</h1>
-        <p className="mt-5 mb-14 max-w-2xl text-charcoal">{desc}</p>
+        <p className="mt-5 mb-14 max-w-2xl text-sub leading-[1.38] text-charcoal">{desc}</p>
         {kind === "articulo" && <NotasIndex />}
         {kind === "articulo" && (
           <div className="mb-8">
@@ -97,12 +97,12 @@ export function BlogIndex({ kind }: { kind: GeoKind }) {
             <Link
               key={a.slug}
               href={geoUrl(a)}
-              className="ring-card group flex flex-col p-4 transition-shadow hover:shadow-card-hover"
+              className="ring-card group flex flex-col p-4 transition-colors hover:border-obsidian"
             >
-              <h3 className="text-[16px] leading-[1.3] tracking-[-0.02em] text-obsidian">
+              <h3 className="text-body font-semibold text-obsidian group-hover:text-azul">
                 {a.title}
               </h3>
-              <p className="mt-2 text-[14px] leading-[1.5] text-charcoal">{a.meta.slice(0, 140)}…</p>
+              <p className="mt-2 text-base leading-[1.47] text-charcoal">{a.meta.slice(0, 140)}…</p>
               {a.updated && (
                 <p className="mono-label mt-auto pt-4 text-graphite">actualizado {a.updated.toLowerCase()}</p>
               )}
@@ -145,7 +145,7 @@ function ArticleView({ a }: { a: GeoArticle }) {
               <ul className="grid gap-3">
                 {a.claims.map((c, i) => (
                   <li key={i}
-                      className="ring-card px-4 py-3 text-sm text-charcoal"
+                      className="ring-card px-4 py-3 text-base text-charcoal"
                       dangerouslySetInnerHTML={{
                         __html: markdownToHtml(c).replace(/^<p>|<\/p>$/g, ""),
                       }} />
@@ -169,7 +169,7 @@ function ArticleView({ a }: { a: GeoArticle }) {
           <h2 className="mb-3 max-w-[24ch] text-heading text-obsidian">
             Si vendes por WhatsApp, esto se te puede construir.
           </h2>
-          <p className="mb-6 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+          <p className="mb-6 max-w-[60ch] text-body text-muted-foreground">
             Cuéntame cómo vendes hoy y qué se te está cayendo. Te contesto con qué haría yo y
             cuánto tardaría. Si no te lo puedo resolver, te lo digo de una vez.
           </p>
@@ -193,7 +193,7 @@ function ArticleView({ a }: { a: GeoArticle }) {
 
         <div className="mt-12">
           <Link href={indiceHref}
-                className="mono-label text-charcoal hover:text-obsidian transition-colors">
+                className="liga">
             ← Volver a {indice.crumb.toLowerCase()}
           </Link>
         </div>

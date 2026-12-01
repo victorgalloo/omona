@@ -117,9 +117,7 @@ function Badge({ state, lang }: { state: string; lang: Lang }) {
   const merged = state === 'merged';
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.071em] ${
-        merged ? 'bg-[#297a3a] text-white' : 'bg-white text-charcoal shadow-[0_0_0_1px_#ebebeb]'
-      }`}
+      className={`pildora shrink-0 ${merged ? 'pildora-verde' : ''}`}
     >
       {merged ? '✓ ' : ''}
       {T[lang].state[state] ?? state}
@@ -131,7 +129,7 @@ function SectionHead({ h, sub }: { h: string; sub: string }) {
   return (
     <div className="mb-6">
       <h2 className="text-heading text-obsidian">{h}</h2>
-      <p className="mt-2 text-[15px] leading-[1.5] text-stone">{sub}</p>
+      <p className="mt-2 text-base leading-[1.5] text-stone">{sub}</p>
     </div>
   );
 }
@@ -181,19 +179,19 @@ export function OssPage({ lang }: { lang: Lang }) {
           <Wrap>
             <div className="flex items-baseline justify-between gap-6">
               <Eyebrow>{t.eyebrow}</Eyebrow>
-              <Link href={t.other.href} hrefLang={lang === 'es' ? 'en' : 'es-MX'} className="mono-label text-charcoal hover:text-obsidian">
+              <Link href={t.other.href} hrefLang={lang === 'es' ? 'en' : 'es-MX'} className="liga text-base">
                 {t.other.label} →
               </Link>
             </div>
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
               <div>
-                <h1 className="text-heading-lg max-w-[20ch] text-balance text-obsidian">{t.h1}</h1>
-                <p className="mt-6 max-w-[56ch] text-[18px] leading-[1.5] text-charcoal">{t.sub}</p>
-                <p className="mt-4 max-w-[56ch] text-pretty text-[15px] leading-[1.5] text-stone">
+                <h1 className="max-w-[20ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">{t.h1}</h1>
+                <p className="mt-6 max-w-[56ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
+                <p className="mt-4 max-w-[56ch] text-pretty text-base leading-[1.5] text-stone">
                   {t.auto} {s.merged === 0 ? t.noneMerged : ''}
                 </p>
               </div>
-              <div className="cli text-[12.5px]">
+              <div className="cli text-base">
                 <p className="flex items-center gap-2">
                   <Logo size={11} className="shrink-0 text-black" />
                   <span>node scripts/oss-refresh.mjs</span>
@@ -211,7 +209,7 @@ export function OssPage({ lang }: { lang: Lang }) {
               {tiles.map(([v, k]) => (
                 <div key={k} className="ring-card p-4">
                   <dt className="mono-label text-graphite">{k}</dt>
-                  <dd className="mt-3 text-[28px] leading-none tracking-[-0.04em] text-obsidian">{v}</dd>
+                  <dd className="mt-3 break-words text-titular-chico font-semibold leading-none tabular-nums text-azul">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -223,15 +221,15 @@ export function OssPage({ lang }: { lang: Lang }) {
             <SectionHead h={t.prsH} sub={t.prsSub} />
             <ul id="prs" className="grid gap-3">
               {oss.prs.map((p) => (
-                <li key={p.key} className="ring-card p-4">
+                <li key={p.key} className="ring-card min-w-0 p-4 [overflow-wrap:anywhere]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <a href={p.url} className="font-mono text-[12.5px] text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian">
+                    <a href={p.url} className="liga min-w-0 break-words text-base">
                       {p.repo}#{p.number}
                     </a>
                     <Badge state={p.state} lang={lang} />
                   </div>
-                  <p className="mt-3 text-[17px] leading-[1.35] tracking-[-0.02em] text-obsidian">{lang === 'es' ? p.es : p.en}</p>
-                  <p className="mt-1 font-mono text-[12px] leading-[1.54] text-stone">{p.title}</p>
+                  <p className="mt-3 text-body font-semibold text-obsidian">{lang === 'es' ? p.es : p.en}</p>
+                  <p className="mt-1 text-base leading-[1.47] text-stone">{p.title}</p>
                   <p className="mono-label mt-4 flex flex-wrap gap-x-4 gap-y-1 text-stone">
                     <span>{fecha(p.createdAt, t.locale)}</span>
                     {p.area && <span>{p.area}</span>}
@@ -247,7 +245,7 @@ export function OssPage({ lang }: { lang: Lang }) {
                       </span>
                     )}
                     {p.post && (
-                      <Link href={`/blog/${p.post}`} className="text-obsidian hover:underline">
+                      <Link href={`/blog/${p.post}`} className="liga">
                         {t.read} →
                       </Link>
                     )}
@@ -265,18 +263,18 @@ export function OssPage({ lang }: { lang: Lang }) {
                 <SectionHead h={t.issuesH} sub={t.issuesSub} />
                 <ul className="grid gap-3">
                   {oss.issues.map((i) => (
-                    <li key={i.key} className="ring-card p-4">
+                    <li key={i.key} className="ring-card min-w-0 p-4 [overflow-wrap:anywhere]">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <a href={i.url} className="font-mono text-[12.5px] text-obsidian underline decoration-hair underline-offset-2">
+                        <a href={i.url} className="liga min-w-0 break-words text-base">
                           {i.repo.split('/')[1]}#{i.number}
                         </a>
                         <Badge state={i.state} lang={lang} />
                       </div>
-                      <p className="mt-3 text-[15px] leading-[1.5] text-charcoal">{lang === 'es' ? i.es : i.en}</p>
+                      <p className="mt-3 text-base leading-[1.5] text-charcoal">{lang === 'es' ? i.es : i.en}</p>
                       {i.fixedBy && (
                         <p className="mono-label mt-4 flex flex-wrap items-center gap-2 text-graphite">
                           <span>{t.fixedBy}:</span>
-                          <a href={i.fixedBy.url} className="text-obsidian underline decoration-hair underline-offset-2">
+                          <a href={i.fixedBy.url} className="liga">
                             #{i.fixedBy.pr.split('#')[1]}
                           </a>
                           <span>
@@ -294,10 +292,10 @@ export function OssPage({ lang }: { lang: Lang }) {
                 <ul className="grid gap-3">
                   {(oss.projects ?? []).map((p) => (
                     <li key={p.repo} className="ring-card p-4">
-                      <a href={p.url} className="font-mono text-[12.5px] text-obsidian underline decoration-hair underline-offset-2">
+                      <a href={p.url} className="liga break-words text-base">
                         {p.repo}
                       </a>
-                      <p className="mt-3 text-[15px] leading-[1.5] text-charcoal">{lang === 'es' ? p.es : p.en}</p>
+                      <p className="mt-3 text-base leading-[1.5] text-charcoal">{lang === 'es' ? p.es : p.en}</p>
                       <p className="mono-label mt-4 flex flex-wrap gap-x-4 text-graphite">
                         {p.language && <span>{p.language}</span>}
                         {p.license && <span>{p.license}</span>}
@@ -318,9 +316,9 @@ export function OssPage({ lang }: { lang: Lang }) {
             <SectionHead h={t.notesH} sub={t.notesSub} />
             <div className="grid gap-3 md:grid-cols-3">
               {notas.map((n) => (
-                <Link key={n.slug} href={`/blog/${n.slug}`} className="ring-card flex flex-col p-4 hover:text-obsidian">
+                <Link key={n.slug} href={`/blog/${n.slug}`} className="ring-card flex flex-col p-4 transition-colors hover:border-obsidian">
                   <p className="mono-label text-graphite">{fecha(n.date, t.locale)}</p>
-                  <h3 className="mt-6 text-[18px] leading-[1.25] tracking-[-0.03em] text-obsidian">{n.title}</h3>
+                  <h3 className="mt-6 text-sub font-semibold text-obsidian">{n.title}</h3>
                   <p className="mono-label mt-auto pt-6 text-stone">{n.prs.length ? n.prs.map((p) => `#${p.number}`).join(' · ') : n.tags.slice(0, 2).join(' · ')}</p>
                 </Link>
               ))}

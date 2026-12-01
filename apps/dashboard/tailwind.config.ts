@@ -56,23 +56,29 @@ const config: Config = {
           muted: 'var(--band-muted)',
           accent: 'var(--band-accent)',
         },
-        // Los puntos de ventana ya no llevan color: el único cromático del
-        // sistema es el verde de confirmación.
+        // El verde ya no es acento: solo estado (✓, merged).
         terminal: {
-          red: '#EBEBEB',
-          yellow: '#EBEBEB',
-          green: '#297A3A',
+          red: '#d2d2d7',
+          yellow: '#d2d2d7',
+          green: '#1a7f37',
         },
-        // Escala del sistema claro (DESIGN_SYSTEM.md §2).
-        paper: '#FAFAFA',
-        hair: '#EBEBEB',
-        ash: '#C9C9C9',
-        smoke: '#A8A8A8',
-        graphite: '#8F8F8F',
-        slate: '#7D7D7D',
-        stone: '#666666',
-        charcoal: '#4D4D4D',
-        obsidian: '#171717',
+        // Sistema «Contraste fuerte» (DESIGN_SYSTEM.md §2). Los nombres
+        // viejos quedan como alias para que nada cambie de clase.
+        azul: '#0053FD',
+        'azul-fuerte': '#0041c8',
+        tinta: '#111111',
+        hierro: '#3a3a3c',
+        grafito: '#6e6e73',
+        linea: '#d2d2d7',
+        paper: '#ffffff',
+        hair: '#d2d2d7',
+        ash: '#aeaeb2',
+        smoke: '#6e6e73',
+        graphite: '#6e6e73',
+        slate: '#6e6e73',
+        stone: '#6e6e73',
+        charcoal: '#3a3a3c',
+        obsidian: '#111111',
         info: {
           DEFAULT: 'var(--info)',
           muted: 'var(--info-muted)',
@@ -113,51 +119,69 @@ const config: Config = {
         'border-strong': 'var(--border-strong)',
         ring: 'var(--info)',
       },
-      // r6 en todo lo rectangular; nunca más. `rounded-full` queda para
-      // pills del nav y avatares.
+      // Bloques 28, tarjetas 20, campos 24 (rounded-campo), piezas chicas 12;
+      // botones y etiquetas en píldora con `rounded-full`.
       borderRadius: {
-        DEFAULT: '6px',
-        sm: '4px',
-        md: '6px',
-        lg: '6px',
-        xl: '6px',
-        '2xl': '6px',
-        '3xl': '6px',
-        nav: '2px',
+        DEFAULT: '12px',
+        sm: '12px',
+        md: '12px',
+        lg: '20px',
+        xl: '20px',
+        '2xl': '28px',
+        '3xl': '28px',
+        nav: '12px',
+        campo: '24px',
+        bloque: '28px',
       },
+      // Una sola familia: la del sistema, con Inter de respaldo. Geist Mono
+      // queda solo para código real.
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'JetBrains Mono', 'SF Mono', 'Menlo', 'monospace'],
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Text"',
+          '"SF Pro Display"',
+          'var(--font-inter)',
+          '"Helvetica Neue"',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: ['var(--font-geist-mono)', 'SF Mono', 'Menlo', 'monospace'],
+      },
+      // Solo 400 y 600: `font-medium` ya es 600.
+      fontWeight: {
+        medium: '600',
       },
       fontSize: {
-        label: ['13px', { lineHeight: '1.4' }],
-        body: ['17px', { lineHeight: '1.6' }],
-        // Display fluido con interlineado cerrado (Gumroad usa 96px/96px).
-        // Sin cajas ni bordes, es el tamaño del titular lo que separa
-        // una sección de la siguiente.
-        'display-sm': ['clamp(2.125rem, 5vw, 3.5rem)', { lineHeight: '1', letterSpacing: '-0.06em' }],
-        'display': ['clamp(2.5rem, 6.4vw, 4rem)', { lineHeight: '1', letterSpacing: '-0.06em' }],
-        'display-lg': ['clamp(2.5rem, 6.4vw, 4rem)', { lineHeight: '1', letterSpacing: '-0.06em' }],
-        // Para el titular del héroe, que tiene diez palabras: al tope de
-        // `display` rompía en seis líneas y no cabía en una pantalla.
-        'display-hero': ['clamp(2.5rem, 6.4vw, 4rem)', { lineHeight: '1', letterSpacing: '-0.06em' }],
+        // Nada que se lea baja de 16 px. `text-base` es el rótulo / meta.
+        base: ['16px', { lineHeight: '1.35', letterSpacing: '-0.2px' }],
+        label: ['16px', { lineHeight: '1.35', letterSpacing: '-0.2px' }],
+        body: ['17px', { lineHeight: '1.47', letterSpacing: '-0.374px' }],
+        sub: ['21px', { lineHeight: '1.25', letterSpacing: '-0.3px' }],
+        'titular-chico': ['30px', { lineHeight: '1.15', letterSpacing: '-0.7px' }],
+        titular: ['clamp(40px, 3.4vw, 52px)', { lineHeight: '1.06', letterSpacing: '-0.03em' }],
+        'display-sm': ['clamp(36px, 5vw, 56px)', { lineHeight: '1.05', letterSpacing: '-1.6px' }],
+        'display': ['clamp(40px, 6.4vw, 64px)', { lineHeight: '1', letterSpacing: '-1.9px' }],
+        'display-lg': ['clamp(40px, 6.4vw, 64px)', { lineHeight: '1', letterSpacing: '-1.9px' }],
+        'display-hero': ['clamp(40px, 6.4vw, 64px)', { lineHeight: '1', letterSpacing: '-1.9px' }],
       },
-      // Sin drop-shadows: toda «sombra» es un anillo de 1px. Se pisan también
-      // las de Tailwind (sm…2xl) porque el dashboard las usa en línea.
+      // Sin sombras. Solo queda el anillo de foco.
       boxShadow: {
-        DEFAULT: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        sm: '0 0 0 1px #ebebeb',
-        md: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        lg: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        xl: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        '2xl': '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        subtle: '0 0 0 1px #ebebeb',
-        card: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        'card-hover': '0 0 0 1px rgba(0,0,0,.16), 0 0 0 2px #fafafa',
-        elevated: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        'focus-green': '0 0 0 2px rgba(23,23,23,.18)',
-        ring: '0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fafafa',
-        ghost: '0 0 0 1px #ebebeb',
+        DEFAULT: 'none',
+        sm: 'none',
+        md: 'none',
+        lg: 'none',
+        xl: 'none',
+        '2xl': 'none',
+        inner: 'none',
+        subtle: 'none',
+        card: 'none',
+        'card-hover': 'none',
+        elevated: 'none',
+        ring: 'none',
+        ghost: 'none',
+        'focus-green': '0 0 0 3px rgba(0,83,253,.32)',
+        foco: '0 0 0 3px rgba(0,83,253,.32)',
       },
       keyframes: {
         blink: {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 
@@ -9,9 +10,9 @@ import { Logo } from '../shared/Logo';
  * La barra (DESIGN_SYSTEM.md §7). La usan la portada, el blog, /open-source,
  * /about y las páginas legales: lo que se arregle aquí se arregla en todas.
  *
- * 64px, pegada arriba, papel #fafafa con desenfoque de 20px y SIN borde
- * inferior. Marca a la izquierda (el glyph negro + `omona`), tres links de
- * 14px, y a la derecha una sola pill llena: GitHub.
+ * 64px, pegada arriba, blanca al 85 % con desenfoque de 20px y línea fina
+ * abajo. Marca a la izquierda (el glyph negro + `omona`), enlaces de 16 px en
+ * tinta (el activo en píldora negra) y a la derecha un ghost y un botón azul.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor, no un
  * producto. Sin Demo, sin Aplicar, sin «Cómo trabajo». v2: + Ahora (/now).
@@ -44,22 +45,28 @@ const AGENDA_MAILTO =
 /** `lang="en"` solo cambia a dónde apunta Open source (páginas /about y /en/open-source). */
 export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() || '/';
   const links = LINKS[lang];
+  const activo = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 bg-[#fafafa]/80 backdrop-blur-[20px]">
-      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between px-6 lg:px-12">
-        <div className="flex items-center gap-8">
-          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>
+    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 border-b border-hair bg-white/85 backdrop-blur-[20px]">
+      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-6 lg:px-12">
+        <div className="flex min-w-0 items-center gap-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[12px]" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>
             <Logo size={20} className="shrink-0 text-black" />
-            <span className="text-[17px] font-medium tracking-[-0.04em] text-obsidian">omona</span>
+            <span className="text-[17px] font-semibold tracking-[-0.03em] text-obsidian">omona</span>
           </Link>
-          <div className="hidden items-center gap-1 md:flex">
+          {/* Siete enlaces de 16 px y dos botones de 44 px caben juntos desde xl; abajo, menú. */}
+          <div className="hidden items-center gap-0.5 xl:flex">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="rounded-nav px-2.5 py-1.5 text-[14px] text-charcoal transition-colors hover:text-obsidian"
+                aria-current={activo(l.href) ? 'page' : undefined}
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-base transition-colors ${
+                  activo(l.href) ? 'bg-black font-semibold text-white' : 'text-obsidian hover:bg-[#f5f5f7]'
+                }`}
               >
                 {l.label}
               </Link>
@@ -67,11 +74,11 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
           </div>
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <a href={AGENDA_MAILTO} className="btn-ghost !h-8 rounded-full text-[13px]">
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <a href={AGENDA_MAILTO} className="btn-ghost whitespace-nowrap">
             {lang === 'en' ? 'Book review' : 'Agendar llamada'}
           </a>
-          <Link href={lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador'} className="btn-fill !h-8 rounded-full text-[13px]">
+          <Link href={lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador'} className="btn-fill whitespace-nowrap">
             {lang === 'en' ? 'Check your site →' : 'Mide tu negocio →'}
           </Link>
         </div>
@@ -79,7 +86,7 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-obsidian md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-obsidian hover:bg-[#f5f5f7] xl:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={lang === 'en' ? (open ? 'Close menu' : 'Open menu') : open ? 'Cerrar menú' : 'Abrir menú'}
@@ -89,14 +96,15 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
       </div>
 
       {open && (
-        <div id="menu-movil" className="border-t border-hair bg-[#fafafa] px-6 pb-6 pt-2 md:hidden">
-          <ul className="flex flex-col">
+        <div id="menu-movil" className="border-b border-hair bg-white px-6 pb-6 pt-2 xl:hidden">
+          <ul className="flex flex-col divide-y divide-hair">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-[16px] text-charcoal hover:text-obsidian"
+                  aria-current={activo(l.href) ? 'page' : undefined}
+                  className={`block py-3 text-body ${activo(l.href) ? 'font-semibold text-obsidian' : 'text-obsidian hover:text-azul'}`}
                 >
                   {l.label}
                 </Link>

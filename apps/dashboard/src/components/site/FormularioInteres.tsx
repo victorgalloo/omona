@@ -19,7 +19,7 @@ const TXT = {
     privacidad: (
       <>
         Acepto el{' '}
-        <a href="/privacidad#solicitudes" className="text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian">
+        <a href="/privacidad#solicitudes" className="text-azul underline underline-offset-4 hover:text-azul-fuerte">
           aviso de privacidad
         </a>
         : usan mis datos solo para contestarme.
@@ -42,7 +42,7 @@ const TXT = {
     privacidad: (
       <>
         I accept the{' '}
-        <a href="/privacidad#solicitudes" className="text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian">
+        <a href="/privacidad#solicitudes" className="text-azul underline underline-offset-4 hover:text-azul-fuerte">
           privacy notice (Spanish)
         </a>
         : my data is used only to reply to me.
@@ -62,7 +62,7 @@ const TXT = {
 };
 
 const inputCls =
-  'mt-1.5 h-11 w-full border border-hair bg-white px-3 text-[15px] text-obsidian placeholder:text-graphite focus:border-obsidian focus:outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30';
+  'campo mt-1.5 w-full px-4 font-normal text-obsidian placeholder:text-graphite';
 
 export function FormularioInteres({
   lang,
@@ -146,16 +146,16 @@ export function FormularioInteres({
 
   if (estado === 'ok') {
     return (
-      <p role="status" className="border-y border-obsidian bg-white px-4 py-5 text-[15px] leading-[1.55] text-obsidian">
+      <p role="status" className="ring-card px-5 py-6 text-body leading-[1.5] text-obsidian sm:px-6">
         ✓ {t.listo}
       </p>
     );
   }
 
   return (
-    <form onSubmit={enviar} className="grid gap-4 border-y border-obsidian bg-white px-4 py-5 sm:grid-cols-2 sm:px-5" noValidate>
+    <form onSubmit={enviar} className="ring-card grid gap-4 px-5 py-6 sm:grid-cols-2 sm:px-6" noValidate>
       {campos.map((c) => (
-        <label key={c.name} className="block text-[13.5px] font-medium text-obsidian">
+        <label key={c.name} className="block text-base font-semibold text-grafito">
           {c.label}
           {c.tipo === 'texto' ? (
             <input
@@ -184,23 +184,23 @@ export function FormularioInteres({
           )}
         </label>
       ))}
-      <label className="block text-[13.5px] font-medium text-obsidian">
+      <label className="block text-base font-semibold text-grafito">
         {t.correo}
         <input name="correo" type="email" required autoComplete="email" maxLength={254} className={inputCls} />
       </label>
-      <label className="block text-[13.5px] font-medium text-obsidian sm:col-span-2">
+      <label className="block text-base font-semibold text-grafito sm:col-span-2">
         {t.mensaje}
-        <textarea name="mensaje" rows={3} maxLength={2000} className={`${inputCls} h-auto py-2`} />
+        <textarea name="mensaje" rows={3} maxLength={2000} className={`${inputCls} py-3`} />
       </label>
       {/* Trampa para bots: invisible para personas. */}
       <input name="sitio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {casilla && (
-        <label className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-charcoal sm:col-span-2">
+        <label className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal sm:col-span-2">
           <input type="checkbox" name={casilla.name} required className="mt-1 h-4 w-4 accent-obsidian" />
           <span>{casilla.label}</span>
         </label>
       )}
-      <label className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-charcoal sm:col-span-2">
+      <label className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal sm:col-span-2">
         <input type="checkbox" name="privacidad" required className="mt-1 h-4 w-4 accent-obsidian" />
         <span>{t.privacidad}</span>
       </label>
@@ -208,7 +208,7 @@ export function FormularioInteres({
         <button type="submit" disabled={estado === 'enviando'} className="btn-fill disabled:opacity-50">
           {estado === 'enviando' ? t.enviando : boton}
         </button>
-        {error && <p className="mt-3 border-l-2 border-obsidian pl-3 font-mono text-[13px] text-obsidian">× {error}</p>}
+        {error && <p className="mt-3 border-l-2 border-obsidian pl-3 text-base text-obsidian">× {error}</p>}
       </div>
     </form>
   );

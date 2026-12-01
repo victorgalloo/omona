@@ -110,9 +110,8 @@ const TXT = {
   },
 };
 
-const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
-const selCls =
-  'mt-1.5 h-11 w-full border border-hair bg-white px-3 text-[15px] text-obsidian focus:border-obsidian focus:outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30';
+const ligaCls = 'font-semibold text-azul underline underline-offset-[3px] transition-colors hover:text-azul-fuerte';
+const selCls = 'campo mt-1.5 w-full px-4 text-body font-normal text-obsidian';
 
 const INICIAL: Respuestas = Object.fromEntries(PREGUNTAS.map((p) => [p.id, p.opciones[0][0]]));
 
@@ -120,13 +119,13 @@ function Cita({ r, lang }: { r: Regla; lang: Lang }) {
   const t = TXT[lang];
   return (
     <>
-      <a href={`${FUENTES[r.fuente]}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+      <a href={`${FUENTES[r.fuente]}?hl=${lang}`} className={`${ligaCls} text-base`} rel="noopener" target="_blank">
         {r.opinion ? t.foro : t.fuente}: {lang === 'es' ? r.seccion_es : r.seccion_en} ↗
       </a>
       {r.foro && (
         <>
           {' · '}
-          <a href={`${FUENTES[r.foro]}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+          <a href={`${FUENTES[r.foro]}?hl=${lang}`} className={`${ligaCls} text-base`} rel="noopener" target="_blank">
             {t.caso} ↗
           </a>
         </>
@@ -176,7 +175,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
     <>
       <form onSubmit={ver} className="grid gap-4 border-y border-obsidian bg-white px-4 py-5 sm:grid-cols-2 sm:px-5">
         {PREGUNTAS.map((p) => (
-          <label key={p.id} className="block text-[13.5px] font-medium text-obsidian">
+          <label key={p.id} className="block text-base font-medium text-obsidian">
             {es ? p.es : p.en}
             <select
               name={p.id}
@@ -196,12 +195,12 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
           </label>
         ))}
         <fieldset className="sm:col-span-2">
-          <legend className="text-[13.5px] font-medium text-obsidian">
+          <legend className="text-base font-medium text-obsidian">
             {es ? DOCUMENTOS.es : DOCUMENTOS.en} <span className="font-normal text-stone">{t.docs}</span>
           </legend>
           <div className="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2">
             {DOCUMENTOS.opciones.map(([v, les, len]) => (
-              <label key={v} className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-charcoal">
+              <label key={v} className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal">
                 <input
                   type="checkbox"
                   checked={docs.includes(v)}
@@ -209,7 +208,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
                     setDocs((d) => (e.target.checked ? [...d, v] : d.filter((x) => x !== v)));
                     setCausas(null);
                   }}
-                  className="mt-1 h-4 w-4 accent-obsidian"
+                  className="mt-1 h-4 w-4 accent-azul"
                 />
                 <span>{es ? les : len}</span>
               </label>
@@ -224,14 +223,14 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
       </form>
 
       {principal && (
-        <div ref={resultado} tabIndex={-1} aria-live="polite" className="mt-8 outline-none focus-visible:ring-2 focus-visible:ring-obsidian/30">
+        <div ref={resultado} tabIndex={-1} aria-live="polite" className="mt-8">
           {sits.length > 0 && (
             <div className="mb-6">
               <p className="mono-label text-graphite">{t.situacion}</p>
               <ul className="mt-2 divide-y divide-hair border-y border-obsidian">
                 {sits.map((s) => (
-                  <li key={s.id} className="py-4 text-[14.5px] leading-[1.55]" data-situacion={s.id}>
-                    <p className="text-[17px] font-semibold leading-[1.3] text-obsidian">{es ? s.causa_es : s.causa_en}</p>
+                  <li key={s.id} className="py-4 text-base leading-[1.55]" data-situacion={s.id}>
+                    <p className="text-body font-semibold text-obsidian">{es ? s.causa_es : s.causa_en}</p>
                     {s.opinion && <p className="mono-label mt-1 text-stone">{t.opinion}</p>}
                     <p className="mt-1 text-charcoal">{es ? s.regla_es : s.regla_en}</p>
                     <p className="mt-1 text-obsidian">{es ? s.corregir_es : s.corregir_en}</p>
@@ -243,22 +242,23 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
               </ul>
             </div>
           )}
-          <div className="border-y border-obsidian py-5">
-            <p className="mono-label text-graphite">{t.probable}</p>
-            <p className="mt-2 text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-obsidian" data-causa={principal.id}>
+          {/* La causa probable es el resultado principal: va en bloque azul. */}
+          <div className="bloque-azul">
+            <p className="mono-label">{t.probable}</p>
+            <p className="mt-2 text-sub font-semibold" data-causa={principal.id}>
               {es ? principal.causa_es : principal.causa_en}
             </p>
-            <dl className="mt-4 grid gap-3 text-[14.5px] leading-[1.55]">
+            <dl className="mt-4 grid gap-3 text-base leading-[1.55]">
               <div>
-                <dt className="font-medium text-obsidian">{principal.opinion ? t.opinion : t.regla}</dt>
-                <dd className="text-charcoal">{es ? principal.regla_es : principal.regla_en}</dd>
+                <dt className="font-semibold">{principal.opinion ? t.opinion : t.regla}</dt>
+                <dd>{es ? principal.regla_es : principal.regla_en}</dd>
                 <dd className="mt-1">
                   <Cita r={principal} lang={lang} />
                 </dd>
               </div>
               <div>
-                <dt className="font-medium text-obsidian">{t.corregir}</dt>
-                <dd className="text-charcoal">{es ? principal.corregir_es : principal.corregir_en}</dd>
+                <dt className="font-semibold">{t.corregir}</dt>
+                <dd>{es ? principal.corregir_es : principal.corregir_en}</dd>
               </div>
             </dl>
           </div>
@@ -268,7 +268,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
               <p className="mono-label text-graphite">{t.tambien}</p>
               <ul className="mt-2 divide-y divide-hair border-y border-hair">
                 {causas!.slice(1).map((c) => (
-                  <li key={c.id} className="py-3 text-[14px] leading-[1.5] text-charcoal" data-causa={c.id}>
+                  <li key={c.id} className="py-3 text-base leading-[1.5] text-charcoal" data-causa={c.id}>
                     <span className="font-medium text-obsidian">{es ? c.causa_es : c.causa_en}</span> {es ? c.corregir_es : c.corregir_en}{' '}
                     <Cita r={c} lang={lang} />
                   </li>
@@ -285,9 +285,9 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
                   const o = DOCUMENTOS.opciones.find((x) => x[0] === v);
                   const la = docs.includes(v);
                   return (
-                    <li key={v} className="flex justify-between gap-4 py-2.5 text-[14px] text-charcoal">
+                    <li key={v} className="flex justify-between gap-4 py-2.5 text-base text-charcoal">
                       <span>{o ? (es ? o[1] : o[2]) : v}</span>
-                      <span className={`mono-label shrink-0 ${la ? 'text-obsidian' : 'text-stone'}`}>{la ? `✓ ${t.tienes}` : `× ${t.falta}`}</span>
+                      <span className={`mono-label shrink-0 ${la ? 'text-terminal-green' : 'text-stone'}`}>{la ? `✓ ${t.tienes}` : `× ${t.falta}`}</span>
                     </li>
                   );
                 })}
@@ -297,23 +297,23 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
               <p className="mono-label text-graphite">{t.noHacer}</p>
               <ul className="mt-2 divide-y divide-hair border-y border-hair">
                 {NO_HACER.map((n) => (
-                  <li key={n.es} className="py-2.5 text-[14px] leading-[1.5] text-charcoal">
-                    <span aria-hidden className="mr-2 font-mono text-ash">
+                  <li key={n.es} className="py-2.5 text-base leading-[1.5] text-charcoal">
+                    <span aria-hidden className="mr-2 text-graphite">
                       –
                     </span>
                     {es ? n.es : n.en}{' '}
-                    <a href={`${FUENTES[n.fuente]}?hl=${lang}`} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+                    <a href={`${FUENTES[n.fuente]}?hl=${lang}`} className={`${ligaCls} text-base`} rel="noopener" target="_blank">
                       ↗
                     </a>
                   </li>
                 ))}
                 {(resp.apelaciones !== '0' || resp.salio === 'si') && (
-                  <li className="py-2.5 text-[14px] leading-[1.5] text-charcoal">
-                    <span aria-hidden className="mr-2 font-mono text-ash">
+                  <li className="py-2.5 text-base leading-[1.5] text-charcoal">
+                    <span aria-hidden className="mr-2 text-graphite">
                       –
                     </span>
                     {es ? YA_RECHAZADA.es : YA_RECHAZADA.en}{' '}
-                    <a href={FUENTES[YA_RECHAZADA.fuente]} className={`${ligaCls} text-[13px]`} rel="noopener" target="_blank">
+                    <a href={FUENTES[YA_RECHAZADA.fuente]} className={`${ligaCls} text-base`} rel="noopener" target="_blank">
                       ↗
                     </a>
                   </li>
@@ -321,16 +321,16 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
               </ul>
             </div>
           </div>
-          <p className="mt-4 text-[13px] leading-[1.5] text-stone">{t.aviso}</p>
+          <p className="mt-4 text-base leading-[1.5] text-stone">{t.aviso}</p>
         </div>
       )}
 
       <section id="pedir" className="scroll-mt-20 pt-12" aria-labelledby="pedir-h">
-        <h2 id="pedir-h" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+        <h2 id="pedir-h" className="text-titular-chico font-semibold text-obsidian">
           {t.pedirH}
         </h2>
-        <p className="mt-2 max-w-[72ch] text-[14.5px] text-charcoal">{t.pedirSub}</p>
-        <p className="mt-1 mb-6 text-[13px] text-stone">{causas ? t.conDiag : t.sinDiag}</p>
+        <p className="mt-2 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
+        <p className="mt-1 mb-6 text-base text-stone">{causas ? t.conDiag : t.sinDiag}</p>
         <FormularioInteres lang={lang} producto={PRODUCTO} ruta={ruta} campos={t.campos} boton={t.boton} extra={extra} />
       </section>
     </>

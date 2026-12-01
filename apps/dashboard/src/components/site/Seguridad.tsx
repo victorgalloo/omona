@@ -241,12 +241,12 @@ function Head({ id, h, sub }: { id?: string; h: string; sub?: string }) {
       <h2 id={id} className="text-heading text-obsidian">
         {h}
       </h2>
-      {sub && <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.5] text-stone">{sub}</p>}
+      {sub && <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">{sub}</p>}
     </div>
   );
 }
 
-const linkCls = 'text-obsidian underline decoration-hair underline-offset-2 hover:decoration-obsidian';
+const linkCls = 'liga underline underline-offset-4';
 
 export function SeguridadPage({ lang }: { lang: Lang }) {
   const t = T[lang];
@@ -285,8 +285,8 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
               <div>
                 <h1 className="text-heading-lg max-w-[20ch] text-balance text-obsidian">{t.h1}</h1>
-                <p className="mt-6 max-w-[58ch] text-[18px] leading-[1.5] text-charcoal">{t.sub}</p>
-                <p className="mt-4 max-w-[58ch] text-pretty text-[15px] leading-[1.5] text-stone">{t.status}</p>
+                <p className="mt-6 max-w-[58ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
+                <p className="mt-4 max-w-[58ch] text-pretty text-base leading-[1.5] text-stone">{t.status}</p>
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   <a href="#diagnostico" className="btn-fill">
                     {lang === 'es' ? 'Evaluar mi dominio ahora →' : 'Analyze my domain now →'}
@@ -296,32 +296,32 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                   </a>
                 </div>
                 <p className="mt-4">
-                  <Link href="/blog/ciberseguridad-negocios-latinos-estados-unidos" className="mono-label text-[#297a3a] hover:underline">
+                  <Link href="/blog/ciberseguridad-negocios-latinos-estados-unidos" className="liga">
                     {t.pillarLabel}
                   </Link>
                 </p>
                 <p className="mt-2">
-                  <Link href={t.wispHref} className="mono-label text-[#297a3a] hover:underline">
+                  <Link href={t.wispHref} className="liga">
                     {t.wispLabel}
                   </Link>
                 </p>
                 <p className="mt-2">
-                  <Link href={t.pagosHref} className="mono-label text-[#297a3a] hover:underline">
+                  <Link href={t.pagosHref} className="liga">
                     {t.pagosLabel}
                   </Link>
                 </p>
                 <p className="mt-2">
-                  <Link href={t.seguroHref} className="mono-label text-[#297a3a] hover:underline">
+                  <Link href={t.seguroHref} className="liga">
                     {t.seguroLabel}
                   </Link>
                 </p>
                 <p className="mt-2">
-                  <Link href={t.informeHref} className="mono-label text-[#297a3a] hover:underline">
+                  <Link href={t.informeHref} className="liga">
                     {t.informeLabel}
                   </Link>
                 </p>
               </div>
-              <div className="cli text-[12.5px]">
+              <div className="cli text-base">
                 <p>
                   <span className="dim">$</span> scope --signed --owner=client
                 </p>
@@ -350,17 +350,17 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
             <ul className="divide-y divide-hair border-y border-hair">
               {t.services.map((x) => (
                 <li key={x.k} className="grid gap-2 py-5 md:grid-cols-[28ch_minmax(0,1fr)] md:items-baseline md:gap-8">
-                  <h3 className="text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-obsidian">{x.h}</h3>
-                  <p className="text-[15px] leading-[1.5] text-charcoal">{x.p}</p>
+                  <h3 className="text-sub font-semibold text-obsidian">{x.h}</h3>
+                  <p className="text-base leading-[1.5] text-charcoal">{x.p}</p>
                 </li>
               ))}
             </ul>
             <div className="mt-8 border-b border-hair pb-6">
-              <h3 className="text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-obsidian">{t.notH}</h3>
+              <h3 className="text-sub font-semibold text-obsidian">{t.notH}</h3>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {t.not.map((x) => (
-                  <li key={x} className="flex gap-3 text-[15px] leading-[1.5] text-charcoal">
-                    <span aria-hidden className="font-mono text-stone">
+                  <li key={x} className="flex gap-3 text-base leading-[1.5] text-charcoal">
+                    <span aria-hidden className="text-stone">
                       ×
                     </span>
                     <span>{x}</span>
@@ -380,8 +380,8 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                   <li key={h} className="grid grid-cols-[3ch_minmax(0,1fr)] gap-4 py-4">
                     <span className="mono-label pt-1 text-graphite">{String(i + 1).padStart(2, '0')}</span>
                     <div>
-                      <p className="text-[17px] leading-[1.35] tracking-[-0.02em] text-obsidian">{h}</p>
-                      <p className="mt-1 text-pretty text-[15px] leading-[1.5] text-charcoal">{p}</p>
+                      <p className="text-body font-semibold text-obsidian">{h}</p>
+                      <p className="mt-1 text-pretty text-base leading-[1.5] text-charcoal">{p}</p>
                     </div>
                   </li>
                 ))}
@@ -396,13 +396,13 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
             <h2 id="responsable" className="text-heading text-obsidian">
               {NOMBRE_LEGAL}
             </h2>
-            <p className="mt-2 max-w-[60ch] text-[16px] leading-[1.5] text-charcoal">{t.whoRole}</p>
-            <p className="mt-1 max-w-[60ch] text-[15px] leading-[1.5] text-stone">{t.whoSub}</p>
+            <p className="mt-2 max-w-[60ch] text-body leading-[1.5] text-charcoal">{t.whoRole}</p>
+            <p className="mt-1 max-w-[60ch] text-base leading-[1.5] text-stone">{t.whoSub}</p>
             <dl className="mt-8 divide-y divide-hair border-y border-hair">
               {t.creds.map(([k, v]) => (
                 <div key={k} className="grid gap-1 py-3.5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
                   <dt className="mono-label pt-0.5 text-graphite">{k}</dt>
-                  <dd className="text-pretty text-[15px] leading-[1.5] text-charcoal">{v}</dd>
+                  <dd className="text-pretty text-base leading-[1.5] text-charcoal">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -427,21 +427,21 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
           <Wrap>
             <div className="grid gap-10 border-y border-hair py-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]">
               <div>
-                <h2 id="aviso" className="text-[22px] leading-[1.2] tracking-[-0.03em] text-obsidian">
+                <h2 id="aviso" className="text-sub font-semibold text-obsidian">
                   {t.discH}
                 </h2>
                 <ul className="mt-4 grid gap-2">
                   {t.disc.map((x) => (
-                    <li key={x} className="text-pretty text-[14px] leading-[1.55] text-charcoal">
+                    <li key={x} className="text-pretty text-base leading-[1.55] text-charcoal">
                       {x}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="self-start lg:border-l lg:border-hair lg:pl-8">
-                <h2 className="text-[22px] leading-[1.2] tracking-[-0.03em] text-obsidian">{t.contactH}</h2>
-                <p className="mt-2 text-[15px] leading-[1.5] text-stone">{t.contactP}</p>
-                <p className="mt-4 text-[15px] leading-[1.5] text-charcoal">
+                <h2 className="text-sub font-semibold text-obsidian">{t.contactH}</h2>
+                <p className="mt-2 text-base leading-[1.5] text-stone">{t.contactP}</p>
+                <p className="mt-4 text-base leading-[1.5] text-charcoal">
                   {NOMBRE_LEGAL}
                   <br />
                   <a href={`mailto:${CORREO_SEGURIDAD}`} className={linkCls}>

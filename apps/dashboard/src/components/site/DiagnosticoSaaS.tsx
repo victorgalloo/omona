@@ -51,7 +51,7 @@ const COPY = {
       'Este diagnóstico revisa tu fachada pública. Si quieres blindar Google Workspace / Microsoft 365 contra desvío de pagos ACH, documentar controles WISP o conectar agentes bilingües en WhatsApp y CRM sobre AWS sin filtrar datos:',
     ctaBook: 'Agendar llamada con Omona →',
     ctaScope: 'Ver etapas de ciberseguridad',
-    badge: { ok: 'OK', aviso: 'AVISO', brecha: 'RIESGO' },
+    badge: { ok: 'OK', aviso: 'Aviso', brecha: 'Riesgo' },
   },
   en: {
     eyebrow: 'Passive architecture diagnostic · 0 tokens · Live',
@@ -73,7 +73,7 @@ const COPY = {
       'Public posture only covers the perimeter. To audit IAM least privilege, secrets management, private repositories, and prompt-injection resilience under a signed scope:',
     ctaBook: 'Schedule an architecture review with Omona →',
     ctaScope: 'See defensive audit scope',
-    badge: { ok: 'PASS', aviso: 'WARN', brecha: 'GAP' },
+    badge: { ok: 'Pass', aviso: 'Warn', brecha: 'Gap' },
   },
 };
 
@@ -142,15 +142,15 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
       )}`;
 
   return (
-    <section id="diagnostico" aria-labelledby="diagnostico-heading" className="border-t border-obsidian pt-6">
+    <section id="diagnostico" aria-labelledby="diagnostico-heading" className="border-t-2 border-obsidian pt-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <h2 id="diagnostico-heading" className="text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-obsidian sm:text-[26px]">
+          <h2 id="diagnostico-heading" className="text-heading text-obsidian">
             {t.title}
           </h2>
-          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.5] text-charcoal">{t.sub}</p>
+          <p className="mt-2 max-w-[68ch] text-body text-charcoal">{t.sub}</p>
         </div>
-        <div className="mono-label flex items-center gap-2 text-stone">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-stone lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap">
           <span>{lang === 'en' ? 'Try example:' : 'Probar ejemplo:'}</span>
           {['omona.tech', 'ushcc.com'].map((ej) => (
             <button
@@ -173,7 +173,7 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
                   setCargando(false);
                 }
               }}
-              className="underline decoration-hair underline-offset-4 transition-colors hover:text-obsidian hover:decoration-obsidian"
+              className="liga min-h-[44px] underline underline-offset-4"
             >
               {ej}
             </button>
@@ -182,9 +182,9 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
       </div>
 
       <form onSubmit={ejecutar} className="mt-6">
-        <div className="flex flex-col border-y border-obsidian bg-white sm:flex-row sm:items-stretch">
-          <div className="flex flex-1 items-center px-4 py-3">
-            <span className="select-none font-mono text-[14px] text-graphite">https://</span>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="campo flex min-w-0 flex-1 items-center px-5">
+            <span className="select-none font-mono text-body text-graphite">https://</span>
             <input
               type="text"
               required
@@ -192,65 +192,63 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
               onChange={(e) => setDominio(e.target.value)}
               placeholder={t.placeholder}
               aria-label={t.placeholder}
-              className="w-full bg-transparent pl-1 font-mono text-[15px] text-obsidian placeholder:text-graphite focus:outline-none"
+              className="min-h-[45px] w-full min-w-0 bg-transparent pl-1 font-mono text-body text-obsidian placeholder:text-graphite focus:outline-none"
             />
           </div>
-          <button
-            type="submit"
-            disabled={cargando}
-            className="h-12 shrink-0 bg-obsidian px-6 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:h-auto"
-          >
+          <button type="submit" disabled={cargando} className="btn-fill min-h-[48px] shrink-0">
             {cargando ? t.btnRunning : t.btnRun}
           </button>
         </div>
-        <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.45] text-stone">
+        <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-base text-stone">
           <input
             type="checkbox"
             checked={autorizado}
             onChange={(e) => setAutorizado(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-obsidian"
+            className="mt-0.5 h-4 w-4 accent-azul"
           />
           <span>{t.authLabel}</span>
         </label>
       </form>
 
-      {error && <p className="mt-4 border-l-2 border-obsidian pl-3 font-mono text-[13px] text-obsidian">× {error}</p>}
+      {error && (
+        <p className="mt-4 text-base">
+          <span className="pildora pildora-rojo">× {error}</span>
+        </p>
+      )}
 
       {res && (
-        <div className="mt-8 border-t border-hair pt-6 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5">
-            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <p className="text-[36px] font-medium leading-none tracking-[-0.04em] text-obsidian">
-                {res.puntaje}
-                <span className="text-[18px] text-stone">/100</span>
+        <div className="mt-8 tabular-nums">
+          <div className="bloque-azul flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <p className="text-display font-semibold leading-none">
+              {res.puntaje}
+              <span className="text-sub">/100</span>
+            </p>
+            <div className="min-w-0">
+              <p className="break-all text-sub font-semibold">{res.dominio}</p>
+              <p className="mt-0.5 text-base">
+                {res.conteos.ok} {t.okLabel} · {res.conteos.aviso} {t.warnLabel} · {res.conteos.brecha} {t.failLabel} · {res.fecha}
               </p>
-              <div>
-                <p className="font-mono text-[14px] font-medium text-obsidian">{res.dominio}</p>
-                <p className="mono-label mt-0.5 text-stone">
-                  {res.conteos.ok} {t.okLabel} · {res.conteos.aviso} {t.warnLabel} · {res.conteos.brecha} {t.failLabel} · {res.fecha}
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={descargarMd} className="btn-ghost !h-8 text-[13px]">
-                {t.downloadBtn}
-              </button>
-              <button type="button" onClick={copiarMd} className="btn-ghost !h-8 text-[13px]">
-                {copiado ? t.copiedBtn : t.copyBtn}
-              </button>
             </div>
           </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={descargarMd} className="btn-ghost">
+              {t.downloadBtn}
+            </button>
+            <button type="button" onClick={copiarMd} className="btn-ghost">
+              {copiado ? t.copiedBtn : t.copyBtn}
+            </button>
+          </div>
 
-          <ul className="divide-y divide-hair border-y border-hair">
+          <ul className="mt-6 divide-y divide-hair border-y border-hair">
             {res.controles.map((c) => (
-              <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[10ch_18ch_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[12ch_18ch_minmax(0,1fr)] sm:items-baseline sm:gap-6">
                 <span
-                  className={`mono-label inline-block w-fit text-[11.5px] ${
+                  className={`pildora w-fit ${
                     c.estado === 'ok'
-                      ? 'text-[#297a3a]'
+                      ? 'pildora-verde'
                       : c.estado === 'aviso'
-                        ? 'text-charcoal'
-                        : 'font-semibold text-obsidian'
+                        ? 'pildora-ambar'
+                        : 'pildora-rojo font-semibold'
                   }`}
                 >
                   {c.estado === 'ok' ? '✓ ' : c.estado === 'aviso' ? '! ' : '× '}
@@ -258,18 +256,18 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
                 </span>
                 <span className="mono-label text-graphite">{c.categoria}</span>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-medium leading-[1.35] text-obsidian">{c.control}</p>
-                  <p className="mt-0.5 font-mono text-[12.5px] text-charcoal">{c.detalle}</p>
-                  {c.estado !== 'ok' && <p className="mt-1 text-[13.5px] leading-[1.45] text-stone">→ {c.recomendacion}</p>}
+                  <p className="text-body font-semibold text-obsidian">{c.control}</p>
+                  <p className="mt-0.5 break-words text-base text-charcoal">{c.detalle}</p>
+                  {c.estado !== 'ok' && <p className="mt-1 text-base text-stone">→ {c.recomendacion}</p>}
                 </div>
               </li>
             ))}
           </ul>
 
           {res.pagos && (
-            <div className="border-b border-hair py-4 text-[14px] leading-[1.5] text-charcoal">
+            <div className="border-b border-hair py-4 text-body text-charcoal">
               <p className="mono-label text-graphite">{lang === 'en' ? 'ACH / wire payment diversion' : 'Desvío de pagos ACH / wire'}</p>
-              <p className="mt-1 font-mono text-[12.5px]">
+              <p className="mt-1 text-base">
                 {lang === 'en' ? 'Mail' : 'Correo'}: {PROVEEDOR[res.pagos.proveedor] ?? '—'} · DKIM:{' '}
                 {res.pagos.dkimDefecto === null ? 'n/a' : res.pagos.dkimDefecto ? 'OK' : lang === 'en' ? 'not found' : 'no encontrado'} ·{' '}
                 {res.pagos.suplantable ? (lang === 'en' ? 'spoofable today' : 'suplantable hoy') : lang === 'en' ? 'DMARC enforced' : 'DMARC en bloqueo'}
@@ -280,7 +278,7 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
                   : 'El entregable .md trae una lista paso a paso: regla de devolución de llamada, doble aprobación, Positive Pay y reglas Nacha 2026.'}{' '}
                 <a
                   href={lang === 'en' ? '/blog/wire-fraud-ach-fraud-small-business' : '/blog/fraude-ach-wire-facturas-falsas-contratistas'}
-                  className="underline decoration-hair underline-offset-4 hover:decoration-obsidian"
+                  className="liga underline underline-offset-4"
                 >
                   {lang === 'en' ? 'Full guide' : 'Guía completa'}
                 </a>
@@ -291,7 +289,7 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
                     href={`${lang === 'en' ? '/en/wire-fraud-protection-kit' : '/kit-anti-desvio-pagos'}?dominio=${encodeURIComponent(res.dominio)}${
                       res.pagos.proveedor === 'google' || res.pagos.proveedor === 'microsoft365' ? `&proveedor=${res.pagos.proveedor}` : ''
                     }#pedir`}
-                    className="font-medium text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian"
+                    className="liga underline underline-offset-4"
                   >
                     {lang === 'en' ? 'Wire Fraud Protection Kit: your exact records + the callback protocol, USD 199 →' : 'Kit anti-desvío de pagos: tus registros exactos + el protocolo de llamada, USD 199 →'}
                   </a>
@@ -301,9 +299,9 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
           )}
 
           {res.seguro && (
-            <div className="border-b border-hair py-4 text-[14px] leading-[1.5] text-charcoal">
+            <div className="border-b border-hair py-4 text-body text-charcoal">
               <p className="mono-label text-graphite">{lang === 'en' ? 'Cyber insurance · outside-in scan' : 'Seguro cibernético · escaneo externo'}</p>
-              <p className="mt-1 font-mono text-[12.5px] tabular-nums">
+              <p className="mt-1 text-base tabular-nums">
                 {res.seguro.cumple}/{res.seguro.medibles} {lang === 'en' ? 'signals in order (595 Hispanic businesses: 17.3% pass all 6)' : 'señales en orden (595 negocios hispanos: 17.3 % cumple las 6)'}
               </p>
               <p className="mt-1">
@@ -312,7 +310,7 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
                   : 'El entregable .md agrega las preguntas de la solicitud que debes contestar con evidencia: MFA, EDR, respaldos fuera de línea, RDP y cobertura de ingeniería social.'}{' '}
                 <a
                   href={lang === 'en' ? '/blog/cyber-insurance-small-business-checklist' : '/blog/seguro-cibernetico-pequenas-empresas'}
-                  className="underline decoration-hair underline-offset-4 hover:decoration-obsidian"
+                  className="liga underline underline-offset-4"
                 >
                   {lang === 'en' ? 'Full guide' : 'Guía completa'}
                 </a>
@@ -320,10 +318,10 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
             </div>
           )}
 
-          <div className="mt-6 flex flex-col justify-between gap-6 border-b border-hair pb-6 lg:flex-row lg:items-center">
+          <div className="bloque-negro mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-[62ch]">
-              <p className="text-[17px] font-medium tracking-[-0.02em] text-obsidian">{t.ctaDeepTitle}</p>
-              <p className="mt-1 text-[14.5px] leading-[1.5] text-charcoal">{t.ctaDeepSub}</p>
+              <p className="text-sub font-semibold text-obsidian">{t.ctaDeepTitle}</p>
+              <p className="mt-1 text-body text-charcoal">{t.ctaDeepSub}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5">
               <a href={mailtoHref} className="btn-fill">

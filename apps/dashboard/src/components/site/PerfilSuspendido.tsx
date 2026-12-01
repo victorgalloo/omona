@@ -28,8 +28,8 @@ const OC_SOLUTIONS = 'https://ocsolutions.tech/es/services/google-rescue-watch';
 // Dueño que abrió la apelación sin subir archivos y la perdió (foro oficial de Google, en español).
 const HILO_ARCHIVOS = 'https://support.google.com/business/thread/377417864';
 
-const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
-const h2Cls = 'text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian';
+const ligaCls = 'text-azul underline underline-offset-4 transition-colors hover:text-azul-fuerte';
+const h2Cls = 'text-titular-chico font-semibold text-obsidian';
 
 // Salida real de generar.py para un negocio ficticio (dirección visible + nombre con palabras).
 const CARTA_EN = `Hello Google Business Profile team,
@@ -355,24 +355,24 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
       <main>
         <section className="pt-8 pb-8 sm:pt-20 sm:pb-12">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <p className="text-[17px] font-medium leading-[1.3] text-obsidian sm:text-[19px]">{t.pregunta}</p>
-            <h1 className="mt-2 max-w-[24ch] text-balance text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-obsidian sm:text-[44px]">
+            <p className="text-body font-semibold text-obsidian sm:text-sub">{t.pregunta}</p>
+            <h1 className="mt-2 max-w-[24ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
               {t.nombre}
             </h1>
-            <p className="mt-4 max-w-[64ch] text-pretty text-[15.5px] leading-[1.5] text-obsidian sm:text-[16px]">{t.resultado}</p>
-            <p className="mt-2 max-w-[64ch] text-pretty text-[14px] leading-[1.5] text-charcoal">{t.para}</p>
-            <p className="mt-3 max-w-[64ch] border-l border-obsidian pl-3 text-pretty text-[13.5px] leading-[1.5] text-charcoal" data-aviso="archivos">
+            <p className="mt-4 max-w-[64ch] text-pretty text-sub leading-[1.38] text-obsidian">{t.resultado}</p>
+            <p className="mt-2 max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal">{t.para}</p>
+            <p className="mt-3 max-w-[64ch] border-l-2 border-obsidian pl-3 text-pretty text-body leading-[1.5] text-charcoal" data-aviso="archivos">
               {t.archivos}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-obsidian py-4">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
               <p className="tabular-nums">
-                <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] text-obsidian">USD {PRECIO}</span>
-                <span className="mono-label ml-2 text-stone">{t.precioLbl}</span>
+                <span className="text-titular-chico font-semibold leading-none text-azul">USD {PRECIO}</span>
+                <span className="mono-label ml-2 text-grafito">{t.precioLbl}</span>
               </p>
               <a href="#diagnostico" className="btn-fill">
                 {t.diag}
               </a>
-              <a href="#pedir" className={`${ligaCls} text-[14px]`}>
+              <a href="#pedir" className="liga text-base">
                 {t.pedirLiga}
               </a>
             </div>
@@ -384,7 +384,7 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             <h2 id="diagnostico-h" className={h2Cls}>
               {t.diagH}
             </h2>
-            <p className="mt-2 mb-6 max-w-[72ch] text-[14.5px] text-charcoal">{t.diagSub}</p>
+            <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.diagSub}</p>
             <DiagnosticoPerfilSuspendido lang={lang} ruta={t.path} />
           </div>
         </section>
@@ -398,12 +398,12 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
               {t.incluye.map(([n, d], i) => (
                 <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-3.5 sm:grid-cols-[2rem_28ch_minmax(0,1fr)]">
                   <span className="mono-label tabular-nums text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[15px] font-medium text-obsidian">{n}</span>
-                  <span className="col-start-2 text-[14px] leading-[1.5] text-charcoal sm:col-start-3">{d}</span>
+                  <span className="text-base font-medium text-obsidian">{n}</span>
+                  <span className="col-start-2 text-base leading-[1.5] text-charcoal sm:col-start-3">{d}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 max-w-[72ch] text-pretty text-[15px] leading-[1.58] text-charcoal">
+            <p className="mt-6 max-w-[72ch] text-pretty text-body leading-[1.5] text-charcoal">
               <span className="font-medium text-obsidian">{t.porqueH}. </span>
               {t.porque}
             </p>
@@ -415,10 +415,10 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             <h2 id="muestra" className={h2Cls}>
               {t.muestraH}
             </h2>
-            <p className="mt-2 text-[14.5px] text-charcoal">{t.muestraSub}</p>
+            <p className="mt-2 text-base text-charcoal">{t.muestraSub}</p>
             <figure className="mt-6 min-w-0 border-y border-hair">
               <figcaption className="mono-label border-b border-hair py-2 text-graphite">{t.muestraCap}</figcaption>
-              <pre className="whitespace-pre-wrap py-3 font-mono text-[12.5px] leading-[1.6] text-obsidian">{t.carta}</pre>
+              <pre className="whitespace-pre-wrap py-3 font-sans text-body leading-[1.5] text-obsidian [overflow-wrap:anywhere]">{t.carta}</pre>
             </figure>
           </div>
         </section>
@@ -434,8 +434,8 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
                   <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 py-3.5">
                     <span className="mono-label tabular-nums text-graphite">{n}</span>
                     <span>
-                      <span className="block text-[15px] font-medium text-obsidian">{h}</span>
-                      <span className="block text-[14px] leading-[1.5] text-charcoal">{d}</span>
+                      <span className="block text-base font-medium text-obsidian">{h}</span>
+                      <span className="block text-base leading-[1.5] text-charcoal">{d}</span>
                     </span>
                   </li>
                 ))}
@@ -445,8 +445,8 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
               <h2 className={h2Cls}>{t.noH}</h2>
               <ul className="mt-6 divide-y divide-hair border-y border-hair">
                 {t.no.map((x, i) => (
-                  <li key={i} className="py-3.5 text-[14.5px] leading-[1.5] text-charcoal">
-                    <span aria-hidden className="mr-2 font-mono text-ash">
+                  <li key={i} className="py-3.5 text-base leading-[1.5] text-charcoal">
+                    <span aria-hidden className="mr-2 text-graphite">
                       –
                     </span>
                     {x}
@@ -462,16 +462,16 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             <div className="mt-6 divide-y divide-hair border-y border-hair">
               {t.faq.map(([q, a]) => (
                 <div key={q} className="py-4">
-                  <h3 className="text-[16px] font-medium leading-[1.35] text-obsidian">{q}</h3>
-                  <p className="mt-1.5 max-w-[72ch] text-[14.5px] leading-[1.55] text-charcoal">{a}</p>
+                  <h3 className="text-body font-semibold text-obsidian">{q}</h3>
+                  <p className="mt-1.5 max-w-[72ch] text-body leading-[1.5] text-charcoal">{a}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-10 max-w-[72ch] border-y border-hair py-4 text-pretty text-[15px] leading-[1.55] text-charcoal" data-siguiente="p-006">
+            <p className="mt-10 max-w-[72ch] border-y border-hair py-4 text-pretty text-body leading-[1.5] text-charcoal" data-siguiente="p-006">
               {t.siguiente}
             </p>
-            <p className="mt-8 text-[13px] text-stone">
-              <Link href={t.otro.href} className={ligaCls}>
+            <p className="mt-8 text-base text-stone">
+              <Link href={t.otro.href} className="liga">
                 {t.otro.label} →
               </Link>
             </p>

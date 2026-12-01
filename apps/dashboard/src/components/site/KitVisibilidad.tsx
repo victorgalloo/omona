@@ -20,8 +20,8 @@ const EN_PATH = '/en/ai-visibility-fix-kit';
 const PRODUCTO = 'p-001';
 const PRECIO = 149;
 
-const ligaCls = 'text-obsidian underline decoration-hair underline-offset-4 hover:decoration-obsidian';
-const h2Cls = 'text-[24px] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian';
+const ligaCls = 'text-azul underline underline-offset-4 transition-colors hover:text-azul-fuerte';
+const h2Cls = 'text-titular-chico font-semibold text-obsidian';
 const b = BASE_VISIBILIDAD;
 
 const MUESTRA_LLMS = `# Clínica Dental Sonrisa Norte
@@ -288,20 +288,20 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
         <section className="pt-10 pb-8 sm:pt-20 sm:pb-12">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
             <p className="eyebrow eyebrow-muted">{t.eyebrow}</p>
-            <h1 className="mt-3 max-w-[22ch] text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-obsidian sm:text-[44px]">
+            <h1 className="mt-3 max-w-[22ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
               {t.nombre}
             </h1>
-            <p className="mt-4 max-w-[64ch] text-pretty text-[16px] leading-[1.55] text-obsidian">{t.resultado}</p>
-            <p className="mt-3 max-w-[64ch] text-pretty text-[14.5px] leading-[1.5] text-charcoal">{t.para}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-obsidian py-4">
+            <p className="mt-4 max-w-[64ch] text-pretty text-sub leading-[1.38] text-obsidian">{t.resultado}</p>
+            <p className="mt-3 max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal">{t.para}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
               <p className="tabular-nums">
-                <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] text-obsidian">USD {PRECIO}</span>
-                <span className="mono-label ml-2 text-stone">{t.precioLbl}</span>
+                <span className="text-titular-chico font-semibold leading-none text-azul">USD {PRECIO}</span>
+                <span className="mono-label ml-2 text-grafito">{t.precioLbl}</span>
               </p>
               <a href="#pedir" className="btn-fill">
                 {t.pedir}
               </a>
-              <Link href={en ? '/en/ai-visibility-checker' : '/verificador-visibilidad-ia'} className={`${ligaCls} text-[14px]`}>
+              <Link href={en ? '/en/ai-visibility-checker' : '/verificador-visibilidad-ia'} className="liga text-base">
                 {t.gratis}
               </Link>
             </div>
@@ -317,12 +317,12 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
               {t.incluye.map(([n, d], i) => (
                 <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-3.5 sm:grid-cols-[2rem_24ch_minmax(0,1fr)]">
                   <span className="mono-label tabular-nums text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[15px] font-medium text-obsidian">{n}</span>
-                  <span className="col-start-2 text-[14px] leading-[1.5] text-charcoal sm:col-start-3">{d}</span>
+                  <span className="text-base font-medium text-obsidian">{n}</span>
+                  <span className="col-start-2 text-base leading-[1.5] text-charcoal sm:col-start-3">{d}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 max-w-[72ch] text-pretty text-[15px] leading-[1.58] text-charcoal">
+            <p className="mt-6 max-w-[72ch] text-pretty text-body leading-[1.5] text-charcoal">
               <span className="font-medium text-obsidian">{t.porqueH}. </span>
               {t.porque}
             </p>
@@ -334,7 +334,7 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
             <h2 id="muestra" className={h2Cls}>
               {t.muestraH}
             </h2>
-            <p className="mt-2 text-[14.5px] text-charcoal">{t.muestraSub}</p>
+            <p className="mt-2 text-base text-charcoal">{t.muestraSub}</p>
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               {[
                 ['llms.txt', MUESTRA_LLMS],
@@ -342,7 +342,7 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
               ].map(([n, c]) => (
                 <figure key={n} className="min-w-0 border-y border-hair">
                   <figcaption className="mono-label border-b border-hair py-2 text-graphite">{n}</figcaption>
-                  <pre className="overflow-x-auto py-3 font-mono text-[12px] leading-[1.55] text-obsidian">{c}</pre>
+                  <pre className="overflow-x-auto py-3 font-mono text-base leading-[1.55] text-obsidian">{c}</pre>
                 </figure>
               ))}
             </div>
@@ -360,8 +360,8 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
                   <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 py-3.5">
                     <span className="mono-label tabular-nums text-graphite">{n}</span>
                     <span>
-                      <span className="block text-[15px] font-medium text-obsidian">{h}</span>
-                      <span className="block text-[14px] leading-[1.5] text-charcoal">{d}</span>
+                      <span className="block text-base font-medium text-obsidian">{h}</span>
+                      <span className="block text-base leading-[1.5] text-charcoal">{d}</span>
                     </span>
                   </li>
                 ))}
@@ -371,8 +371,8 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
               <h2 className={h2Cls}>{t.noH}</h2>
               <ul className="mt-6 divide-y divide-hair border-y border-hair">
                 {t.no.map((x) => (
-                  <li key={x} className="py-3.5 text-[14.5px] leading-[1.5] text-charcoal">
-                    <span aria-hidden className="mr-2 font-mono text-ash">
+                  <li key={x} className="py-3.5 text-base leading-[1.5] text-charcoal">
+                    <span aria-hidden className="mr-2 text-graphite">
                       –
                     </span>
                     {x}
@@ -388,10 +388,10 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
             <h2 id="pedir-h" className={h2Cls}>
               {t.pedirH}
             </h2>
-            <p className="mt-2 mb-6 text-[14.5px] text-charcoal">{t.pedirSub}</p>
+            <p className="mt-2 mb-6 text-base text-charcoal">{t.pedirSub}</p>
             <FormularioInteres lang={lang} producto={PRODUCTO} ruta={t.path} campos={t.campos} boton={t.pedir} />
-            <p className="mt-8 text-[13px] text-stone">
-              <Link href={t.otro.href} className={ligaCls}>
+            <p className="mt-8 text-base text-stone">
+              <Link href={t.otro.href} className="liga">
                 {t.otro.label} →
               </Link>
             </p>

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 
 /**
- * El pie (DESIGN_SYSTEM.md §7). Componente de servidor: sin estado.
+ * El pie (DESIGN_SYSTEM.md §7). Componente de servidor: sin estado. Blanco,
+ * raya negra de 2 px arriba, texto de 16 px.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor Gallo, sin
  * producto. Aquí solo van el laboratorio (open source, blog, about) y los
@@ -66,56 +67,76 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
   },
 ];
 
+function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
+  const cls = 'text-base text-obsidian transition-colors hover:text-azul';
+  return l.ext ? (
+    <a href={l.href} target="_blank" rel="noopener noreferrer me" className={cls}>
+      {l.label}
+    </a>
+  ) : (
+    <Link href={l.href} className={cls}>
+      {l.label}
+    </Link>
+  );
+}
+
+// «Áreas» es la columna larga (19 ligas): va en su propia fila, repartida en
+// columnas de texto, para que las ligas no se partan en dos renglones.
+const CORTAS = COLUMNAS.filter((c) => c.titulo !== 'Áreas');
+const AREAS = COLUMNAS.find((c) => c.titulo === 'Áreas');
+
 export function HomeFooter() {
   return (
-    <footer className="mt-24 pb-12 pt-16">
+    <footer className="mt-[var(--section-gap)] bg-white pb-10">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_repeat(4,1fr)]">
-          <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2" aria-label="Omona — inicio">
-              <Logo size={18} className="text-black" />
-              <span className="text-[15px] font-medium tracking-[-0.04em] text-obsidian">omona</span>
-            </Link>
-            <p className="mt-4 max-w-[34ch] text-[13px] leading-[1.54] text-stone">
-              Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
-            </p>
+        <div className="border-t-2 border-obsidian pt-8">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-[1.6fr_repeat(3,1fr)]">
+            <div className="col-span-2 md:col-span-1">
+              <Link href="/" className="flex w-fit items-center gap-2 rounded-[12px]" aria-label="Omona — inicio">
+                <Logo size={18} className="text-black" />
+                <span className="text-body font-semibold tracking-[-0.03em] text-obsidian">omona</span>
+              </Link>
+              <p className="mt-3 max-w-[38ch] text-base text-stone">
+                Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
+              </p>
+            </div>
+            {CORTAS.map((c) => (
+              <div key={c.titulo}>
+                <p className="mb-3 text-base font-semibold text-obsidian">{c.titulo}</p>
+                <ul className="space-y-2">
+                  {c.links.map((l) => (
+                    <li key={l.href}>
+                      <Liga l={l} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          {COLUMNAS.map((c) => (
-            <div key={c.titulo}>
-              <p className="eyebrow eyebrow-muted mb-4">{c.titulo}</p>
-              <ul className="space-y-2.5">
-                {c.links.map((l) => (
-                  <li key={l.href}>
-                    {l.ext ? (
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer me"
-                        className="text-[14px] text-charcoal transition-colors hover:text-obsidian"
-                      >
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link href={l.href} className="text-[14px] text-charcoal transition-colors hover:text-obsidian">
-                        {l.label}
-                      </Link>
-                    )}
+
+          {AREAS && (
+            <div className="mt-8 border-t border-hair pt-6">
+              <p className="mb-3 text-base font-semibold text-obsidian">{AREAS.titulo}</p>
+              <ul className="gap-x-8 sm:columns-2 lg:columns-3">
+                {AREAS.links.map((l) => (
+                  <li key={l.href} className="mb-2 break-inside-avoid">
+                    <Liga l={l} />
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
+          )}
 
-        <div className="mt-12 flex flex-col gap-2 text-[12px] text-graphite sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono uppercase tracking-[0.071em]">© {new Date().getFullYear()} Omona · León, México</p>
-          <p className="sm:max-w-[60ch] sm:text-right">
-            Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}
-            <a href="https://victorgallo.com" className="underline decoration-hair underline-offset-2 hover:text-obsidian">
-              Victor Gallo
-            </a>
-            .
-          </p>
+          <div className="mt-8 flex flex-col gap-2 border-t border-hair pt-6 text-base text-graphite sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} Omona · León, México</p>
+            <p className="sm:text-right lg:whitespace-nowrap">
+              Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}
+              <a href="https://victorgallo.com" className="liga">
+                Victor Gallo
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </footer>

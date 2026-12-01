@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { GeistSans } from 'geist/font/sans';
+import { Inter } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Toaster } from 'sonner';
 import { PHProvider } from '@/components/providers/PostHogProvider';
@@ -9,9 +9,11 @@ import { LanguageProvider } from '@/contexts/LanguageContext';
 import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
 import './globals.css';
 
-// Geist Sans (texto) y Geist Mono (rótulos, metadatos, código), paquete npm
-// `geist` (OFL), self-hosted por next/font/local. Exponen --font-geist-sans y
-// --font-geist-mono; tailwind.config.ts y globals.css leen esas variables.
+// Letra del sistema (SF Pro en Mac/iPhone). Inter, self-hosted por next/font,
+// es el respaldo para Windows y Android (--font-inter). Geist Mono (paquete
+// `geist`, OFL) queda solo para código real (--font-geist-mono).
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://omona.tech';
 
 export const metadata: Metadata = {
@@ -78,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="es" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
         <ThemeScript />
         <GoogleAnalytics />
