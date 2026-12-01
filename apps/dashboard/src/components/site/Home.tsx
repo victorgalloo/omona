@@ -16,7 +16,7 @@ import { Logo } from '@/components/shared/Logo';
 import { AUTOR } from '@/lib/entidad';
 import { fechaCorta, getNotas } from '@/lib/notas';
 import { getTemas, type Tema } from '@/lib/conocimiento';
-import { AVISO_LOGOS, CONSTRUYO_SOBRE, CONTRIBUYO, FILOSOFIA, NOMBRE_LEGAL, REDES, type Marca } from '@/lib/perfil';
+import { AVISO_LOGOS, CONSTRUYO_SOBRE, CONTRIBUYO, FILOSOFIA, NOMBRE_LEGAL, REDES, TIRA_MARCAS, type Marca } from '@/lib/perfil';
 import ossData from '../../../data/oss/oss.json';
 import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
@@ -553,41 +553,53 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
 
 /**
  * Tira de logos de la portada, hasta arriba (Victor, 30-nov-2026: «Los logos sí
- * muéstralos, dan autoridad, y es más, esos en el header»). Una fila delgada:
- * rótulo + un <li> por marca con SOLO su logo o su nombre (`data-marcas` lo lee
- * claridad.py como «[logos] …»). Mismas marcas, archivos y ligas que `Marcas`;
- * la cuadrícula con cifras y el aviso vive en el «ver más» de «Código abierto».
- * Primero las que un dueño de negocio reconoce (Bedrock, Claude, NVIDIA). En el
- * celular nada se corta ni se desliza: rótulo arriba y las cinco en dos renglones
- * (≤ 96 px de alto a 390); desde `sm` rótulo y marcas comparten renglón.
+ * muéstralos, dan autoridad, y es más, esos en el header»; y después: «se ve raro
+ * y hay logos que no son oficiales»). Cada marca va con el arte oficial de su
+ * dueño, sin recolorear (`TIRA_MARCAS` en perfil.ts): nunca el nombre escrito con
+ * la letra del sitio en lugar del logo. `data-marcas` lo lee claridad.py como
+ * «[logos] …»: cada <li> lleva SOLO su logo (el nombre va en `alt`) o logo + nombre.
+ * La cuadrícula con cifras y el aviso vive en el «ver más» de «Código abierto».
  */
+/** Lugar de cada marca en la rejilla del celular: tres arriba (izquierda, centro, derecha) y dos abajo, cada una al centro de su mitad. */
+const LUGAR_TIRA = [
+  'col-span-2 justify-self-start',
+  'col-span-2 justify-self-center',
+  'col-span-2 justify-self-end',
+  'col-span-3 justify-self-center',
+  'col-span-3 justify-self-center',
+];
+
 export function TiraMarcas() {
-  const marcas = [...CONSTRUYO_SOBRE, ...CONTRIBUYO];
   return (
     <section aria-label="Trabajamos con" className="border-b border-hair">
       <Wrap>
-        <div className="flex flex-col py-1.5 sm:flex-row sm:items-center sm:gap-x-6 sm:py-3">
+        <div className="flex flex-col gap-y-2.5 py-2.5 lg:flex-row lg:items-center lg:justify-between lg:py-3">
           <p className="shrink-0 whitespace-nowrap text-base leading-6 text-graphite">Trabajamos con</p>
-          <ul data-marcas className="flex min-w-0 flex-wrap items-center gap-x-3 sm:gap-x-6">
-            {marcas.map((m) => (
-              <li key={m.id} className="shrink-0">
+          {/* La altura de cada logo va en em: en pantallas chicas la fila entera baja de tamaño sin deformar ninguno.
+              Celular: dos renglones (3 + 2). Tableta: un renglón. Escritorio: el <ul> se disuelve
+              (`contents`) y el rótulo y los cinco logos se reparten con el mismo espacio entre todos. */}
+          <ul
+            data-marcas
+            className="grid min-w-0 grid-cols-6 items-center gap-y-3 text-[13px] sm:flex sm:justify-between sm:text-[14px] md:text-[16px] lg:contents"
+          >
+            {TIRA_MARCAS.map((m, i) => (
+              <li key={m.id} className={`shrink-0 ${LUGAR_TIRA[i] ?? ''}`}>
                 <a
                   href={m.href}
-                  className="flex h-7 items-center gap-2 whitespace-nowrap sm:h-8 text-base font-semibold tracking-[-0.02em] text-graphite transition-colors hover:text-obsidian"
+                  className="flex items-center gap-2 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100"
                 >
-                  {m.logo ? (
-                    <img
-                      src={m.logo}
-                      alt={m.rotulo ? '' : m.nombre}
-                      aria-hidden={m.rotulo ? 'true' : undefined}
-                      width={m.ancho}
-                      height={m.alto}
-                      style={{ height: Math.min(m.alto, 22) }}
-                      className="w-auto"
-                      decoding="async"
-                    />
+                  <img
+                    src={m.src}
+                    alt={m.rotulo ? '' : m.nombre}
+                    aria-hidden={m.rotulo ? 'true' : undefined}
+                    width={m.ancho}
+                    height={m.alto}
+                    style={{ height: `${m.alto / 16}em`, width: 'auto' }}
+                    decoding="async"
+                  />
+                  {m.rotulo ? (
+                    <span className="text-[1em] font-semibold tracking-[-0.02em] text-obsidian">{m.rotulo}</span>
                   ) : null}
-                  {m.rotulo || !m.logo ? <span>{m.rotulo || m.nombre}</span> : null}
                 </a>
               </li>
             ))}

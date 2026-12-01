@@ -41,5 +41,24 @@ carries the program name.
 - AWS: SuperLeads' AWS Startups team. — pending
 - Anthropic: marketing@anthropic.com. — pending
 
+## Home header strip «Trabajamos con» (`TIRA_MARCAS` in `src/lib/perfil.ts`)
+
+Owner feedback (2026-11-30): «se ve raro y hay logos que no son oficiales». Until then the strip mixed a grey-recolored
+Claude logo, a recolored Nous Research mark standing in for Hermes Agent, a recolored Strands symbol, and «Amazon Bedrock»
+and «NVIDIA» typed in the site font. Since 2026-11-30 every brand shows its owner's artwork, **byte-identical, never
+recolored, cropped or redrawn**, light-background version. Never type a brand name in the site font in place of its logo.
+
+| Brand | File | Official source | sha256 |
+|---|---|---|---|
+| AWS | `public/logos/programas/powered-by-aws.png` | same file as above | (above) |
+| Claude | `public/logos/programas/claude-logo-slate.svg` | same file as above | (above) |
+| NVIDIA Inception | `public/logos/programas/nvidia-inception-program-badge-rgb-for-screen.svg` | same file as above (shown at 48 px tall on desktop, 39 px on phones; 30 px minimum) | (above) |
+| Hermes Agent | `public/logos/oficiales/hermes-agent-icon-master.svg` | `assets/icon-master.svg` in github.com/NousResearch/hermes-agent (MIT repo); the project has no light-background wordmark, so the name sits beside the icon | `6c4968c1a46f104559684826ed8061fad6052711ff0af9c6b36a6ce674536684` |
+| Strands Agents | `public/logos/oficiales/strands-agents-logo-header-light.svg` | `site/src/assets/logo-header-light.svg` in github.com/strands-agents/docs (Apache-2.0 repo) | `97e3ff43e65d68cbee4e0792b5542addc2b840a9da1459fbe6b6192709289128` |
+
+Open points the owner knows about (reported 2026-11-30): the NVIDIA Inception membership is in SuperLeads' name; AWS says
+«Powered by AWS» identifies content that uses AWS (Omona's agents run on Amazon Bedrock) but is not for implying affiliation;
+written permission from AWS and Anthropic is still pending (see above). **Revert:** delete the brand's entry in `TIRA_MARCAS`.
+
 Other logos on the site (home "I contribute to / I build on" strip) are documented in the omona-tech skill and
 `src/lib/perfil.ts` (`CONTRIBUYO`, `CONSTRUYO_SOBRE`).

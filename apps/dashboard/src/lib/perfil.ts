@@ -105,6 +105,69 @@ export type Marca = {
   en: string;
 };
 
+/**
+ * Tira «Trabajamos con» del encabezado de la portada. Victor, 30-nov-2026: «se ve raro y hay logos que no son
+ * oficiales». Cada marca va con el arte OFICIAL de su dueño, byte por byte (sin recolorear, recortar ni redibujar),
+ * en su versión para fondo claro; nunca el nombre escrito con la letra del sitio en lugar del logo. `alto` es la
+ * altura en px a la que se pinta en escritorio (en celular baja en proporción); `ancho` sale de la proporción del
+ * archivo. Fuentes y sha256: LOGOS-CREDITOS.md. Quitar una marca = borrar su renglón aquí.
+ */
+export type MarcaTira = {
+  id: string;
+  /** Nombre para lectores de pantalla y para `claridad.py` (renglón «[logos] …»). */
+  nombre: string;
+  src: string;
+  ancho: number;
+  alto: number;
+  /** Solo si el arte oficial es un símbolo sin nombre: el nombre va al lado. */
+  rotulo?: string;
+  href: string;
+};
+
+export const TIRA_MARCAS: MarcaTira[] = [
+  {
+    id: 'aws',
+    nombre: 'Amazon Web Services',
+    src: '/logos/programas/powered-by-aws.png',
+    ancho: 83,
+    alto: 30,
+    href: 'https://github.com/victorgalloo/superleads-ai-aws-nvidia',
+  },
+  {
+    id: 'claude',
+    nombre: 'Claude',
+    src: '/logos/programas/claude-logo-slate.svg',
+    ancho: 92,
+    alto: 20,
+    href: 'https://omona.tech/blog/bedrock-credenciales-hermes-agent',
+  },
+  {
+    id: 'nvidia',
+    nombre: 'NVIDIA Inception',
+    src: '/logos/programas/nvidia-inception-program-badge-rgb-for-screen.svg',
+    ancho: 111,
+    alto: 48,
+    href: 'https://github.com/victorgalloo/superleads-ai-aws-nvidia',
+  },
+  {
+    id: 'hermes',
+    nombre: 'Hermes Agent',
+    src: '/logos/oficiales/hermes-agent-icon-master.svg',
+    ancho: 28,
+    alto: 28,
+    rotulo: 'Hermes Agent',
+    href: 'https://github.com/NousResearch/hermes-agent/pulls?q=author%3Avictorgalloo',
+  },
+  {
+    id: 'strands',
+    nombre: 'Strands Agents',
+    src: '/logos/oficiales/strands-agents-logo-header-light.svg',
+    ancho: 109,
+    alto: 32,
+    href: 'https://github.com/pulls?q=author%3Avictorgalloo+org%3Astrands-agents',
+  },
+];
+
 export const CONTRIBUYO: Marca[] = [
   {
     id: 'hermes',
