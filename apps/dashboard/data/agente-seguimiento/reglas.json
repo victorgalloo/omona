@@ -1,0 +1,166 @@
+{
+  "_nota": "Producto p-007 «Agente de seguimiento por WhatsApp». Reglas y plantillas que leen IGUAL la herramienta gratis de la página (src/lib/seguimiento.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-007/agente.py). Cambia una plantilla aquí, nunca en el TSX ni en el .py. Marcadores: {nombre} (del cliente; si va vacío se quita con el espacio de antes), {que} (lo que pidió), {firma} (quien manda; si va vacía no se agrega la línea). Días = días después del último mensaje del negocio; ningún toque cae en domingo (se recorre al lunes) y se mandan entre 9:00 y 20:00.",
+  "horario": { "desde": 9, "hasta": 20, "sin_domingo": true },
+  "firma": { "es": "\n— {firma}", "en": "\n— {firma}" },
+  "que_vacio": { "es": "lo que me pediste", "en": "what you asked about" },
+  "prohibidas": [
+    "ya viste mi mensaje",
+    "viste mi mensaje",
+    "no me has contestado",
+    "sigo esperando",
+    "ultima oportunidad",
+    "solo por hoy",
+    "garantiz",
+    "did you see my message",
+    "did you get my message",
+    "just following up",
+    "just checking in",
+    "still waiting",
+    "last chance",
+    "today only",
+    "guarantee"
+  ],
+  "toques": [
+    { "n": 1, "dia": 1, "tipo": "toque", "es": "Toque 1", "en": "Touch 1" },
+    { "n": 2, "dia": 3, "tipo": "toque", "es": "Toque 2", "en": "Touch 2" },
+    { "n": 3, "dia": 7, "tipo": "toque", "es": "Toque 3", "en": "Touch 3" },
+    { "n": 4, "dia": 14, "tipo": "cierre", "es": "Cierre", "en": "Close" }
+  ],
+  "situaciones": [
+    {
+      "id": "precio",
+      "es": "Pidió precio y no contestó",
+      "en": "Asked for a price and went quiet",
+      "que_es": "Qué te pidió",
+      "que_en": "What they asked about",
+      "ejemplo_es": "la instalación del minisplit",
+      "ejemplo_en": "the mini-split install",
+      "mensajes": [
+        {
+          "es": "Hola {nombre}, te pasé el precio de {que}. Si te sirve, te digo qué incluye y qué no, para que compares con calma. ¿Te lo mando?",
+          "en": "Hi {nombre}, I sent you the price for {que}. If it helps, I can tell you exactly what it includes and what it doesn't, so you can compare. Want me to send that?"
+        },
+        {
+          "es": "Hola {nombre}, algo que no te dije de {que}: si me cuentas para cuándo lo necesitas, te digo si tengo fecha esa semana y si hay una opción más sencilla que baje el costo.",
+          "en": "Hi {nombre}, one thing I didn't mention about {que}: if you tell me when you need it, I'll let you know if I have that week open and whether a simpler option would bring the cost down."
+        },
+        {
+          "es": "Hola {nombre}, ¿lo de {que} sigue en pie? Contéstame con un número y lo acomodo: 1 = sí, esta semana · 2 = más adelante · 3 = ya lo resolví.",
+          "en": "Hi {nombre}, is {que} still on your list? Just reply with a number and I'll plan around it: 1 = yes, this week · 2 = later on · 3 = already taken care of."
+        },
+        {
+          "es": "Hola {nombre}, no te escribo más sobre {que} para no llenarte el chat. Si más adelante lo necesitas, me mandas un mensaje y lo vemos.",
+          "en": "Hi {nombre}, I won't keep writing about {que} so I don't clutter your chat. If you need it later on, send me a message and we'll pick it up."
+        }
+      ]
+    },
+    {
+      "id": "cotizacion",
+      "es": "Mandé cotización y no contestó",
+      "en": "I sent a quote and heard nothing back",
+      "que_es": "De qué es la cotización",
+      "que_en": "What the quote is for",
+      "ejemplo_es": "la remodelación del baño",
+      "ejemplo_en": "the bathroom remodel",
+      "mensajes": [
+        {
+          "es": "Hola {nombre}, ¿te llegó bien la cotización de {que}? Si algún concepto no se entiende, dime cuál y te lo explico en un mensaje.",
+          "en": "Hi {nombre}, did the quote for {que} come through okay? If any line item isn't clear, tell me which one and I'll explain it in one message."
+        },
+        {
+          "es": "Hola {nombre}, sobre la cotización de {que}: si el total se sale de lo que tenías pensado, dime hasta cuánto y te propongo qué se puede quitar o hacer por etapas.",
+          "en": "Hi {nombre}, about the quote for {que}: if the total is more than you had in mind, tell me your number and I'll suggest what can be dropped or done in phases."
+        },
+        {
+          "es": "Hola {nombre}, para no dejarte la cotización de {que} en el aire: ¿la seguimos, la ajustamos o la dejamos para después? Con una palabra me basta.",
+          "en": "Hi {nombre}, so the quote for {que} isn't left hanging: should we go ahead, adjust it, or leave it for later? One word is enough."
+        },
+        {
+          "es": "Hola {nombre}, cierro por ahora la cotización de {que}. Si la retomas, me escribes y la actualizamos con fechas nuevas.",
+          "en": "Hi {nombre}, I'm closing the quote for {que} for now. If you want to pick it back up, message me and we'll update it with new dates."
+        }
+      ]
+    },
+    {
+      "id": "lopienso",
+      "es": "Dijo «lo pienso»",
+      "en": "Said «let me think about it»",
+      "que_es": "Qué está pensando",
+      "que_en": "What they are thinking over",
+      "ejemplo_es": "el mantenimiento de los climas",
+      "ejemplo_en": "the AC maintenance plan",
+      "mensajes": [
+        {
+          "es": "Hola {nombre}, sin prisa con lo de {que}. Para que lo pienses con todo a la mano, ¿te mando fotos o datos de un trabajo parecido?",
+          "en": "Hi {nombre}, no rush on {que}. So you have everything in front of you while you decide, want me to send photos or details from a similar job?"
+        },
+        {
+          "es": "Hola {nombre}, muchas personas dudan con {que} por la fecha o por la forma de pago. Si es alguna de esas, dime y te digo qué opciones hay.",
+          "en": "Hi {nombre}, a lot of people hold off on {que} because of timing or how to pay. If it's one of those, tell me and I'll walk you through the options."
+        },
+        {
+          "es": "Hola {nombre}, ¿sigues pensando lo de {que} o ya lo decidiste? Cualquiera de las dos me sirve; solo quiero saber si te aparto un lugar.",
+          "en": "Hi {nombre}, are you still thinking over {que}, or have you decided? Either answer works for me; I just want to know whether to hold a spot for you."
+        },
+        {
+          "es": "Hola {nombre}, te dejo pensarlo con calma y no te escribo más sobre {que}. Cuando quieras retomarlo, aquí estoy.",
+          "en": "Hi {nombre}, I'll let you think it over and won't write again about {que}. Whenever you want to pick it up, I'm here."
+        }
+      ]
+    },
+    {
+      "id": "cita",
+      "es": "Cita sin confirmar",
+      "en": "Appointment not confirmed",
+      "que_es": "Para qué es la cita",
+      "que_en": "What the appointment is for",
+      "ejemplo_es": "la visita de revisión",
+      "ejemplo_en": "the estimate visit",
+      "mensajes": [
+        {
+          "es": "Hola {nombre}, te escribo para confirmar la cita de {que}. ¿Te sigue quedando bien el día y la hora? Contéstame sí o dime otra hora.",
+          "en": "Hi {nombre}, I'm writing to confirm the appointment for {que}. Do the day and time still work for you? Reply yes or tell me a better time."
+        },
+        {
+          "es": "Hola {nombre}, todavía no tengo confirmada tu cita de {que}. Si el horario ya no te queda, te propongo dos opciones nuevas esta semana.",
+          "en": "Hi {nombre}, your appointment for {que} isn't confirmed yet. If that time no longer works, I can offer you two new options this week."
+        },
+        {
+          "es": "Hola {nombre}, para no apartarte un horario que no vas a usar: ¿reprogramamos la cita de {que} o la dejamos para después?",
+          "en": "Hi {nombre}, so I don't hold a slot you won't use: should we reschedule the appointment for {que} or leave it for later?"
+        },
+        {
+          "es": "Hola {nombre}, libero por ahora el horario de {que}. Cuando quieras una nueva cita, escríbeme y te paso los horarios disponibles.",
+          "en": "Hi {nombre}, I'm releasing the slot for {que} for now. Whenever you want a new appointment, message me and I'll send you the open times."
+        }
+      ]
+    },
+    {
+      "id": "antiguo",
+      "es": "Cliente que no vuelve",
+      "en": "Past customer who hasn't come back",
+      "que_es": "Qué te compró la última vez",
+      "que_en": "What they bought last time",
+      "ejemplo_es": "la instalación del boiler",
+      "ejemplo_en": "the water heater install",
+      "mensajes": [
+        {
+          "es": "Hola {nombre}, ¿cómo te ha ido con {que}? Si algo falló o ya necesita mantenimiento, dime y lo revisamos.",
+          "en": "Hi {nombre}, how has {que} been working out? If anything failed or it's due for maintenance, tell me and we'll take a look."
+        },
+        {
+          "es": "Hola {nombre}, sobre {que}: ¿te sirve que te avise cuándo toca la próxima revisión? Dime el mes y te escribo esa semana.",
+          "en": "Hi {nombre}, about {que}: would it help if I reminded you when the next check-up is due? Tell me the month and I'll message you that week."
+        },
+        {
+          "es": "Hola {nombre}, si ahora necesitas algo distinto a {que}, también te puedo ayudar o recomendarte a alguien de confianza. ¿Qué tienes pendiente en casa o en tu negocio?",
+          "en": "Hi {nombre}, if you need something other than {que} now, I can help with that too or point you to someone I trust. What's on your to-do list at home or at work?"
+        },
+        {
+          "es": "Hola {nombre}, no te escribo más por ahora. Gracias por la confianza con {que}; cuando necesites algo, aquí estamos.",
+          "en": "Hi {nombre}, I won't write again for now. Thanks for trusting us with {que}; whenever you need something, we're here."
+        }
+      ]
+    }
+  ]
+}

@@ -161,6 +161,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-seguimiento-whatsapp', '/en/quote-follow-up-agent'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agente-seguimiento-whatsapp`,
+          'es-US': `${baseUrl}/agente-seguimiento-whatsapp`,
+          'en-US': `${baseUrl}/en/quote-follow-up-agent`,
+          en: `${baseUrl}/en/quote-follow-up-agent`,
+          'x-default': `${baseUrl}/agente-seguimiento-whatsapp`,
+        },
+      },
+    })),
     ...['/agente-ficha-google', '/en/google-my-business-management'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

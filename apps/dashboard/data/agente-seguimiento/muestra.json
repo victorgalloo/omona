@@ -1,0 +1,70 @@
+{
+ "negocio": "Climas Rivera",
+ "ciudad": "Monterrey, NL",
+ "dueno": "Ana",
+ "fecha": "2026-12-01",
+ "items": [
+  {
+   "id": "q001",
+   "nombre": "Jorge Treviño",
+   "idioma": "es",
+   "situacion": "cotizacion",
+   "situacion_es": "Mandé cotización y no contestó",
+   "situacion_en": "I sent a quote and heard nothing back",
+   "toque": 4,
+   "tipo": "cierre",
+   "etiqueta": "cierre amable",
+   "texto": "Hola Jorge, cierro por ahora la cotización de la instalación de 2 minisplits de 1.5 toneladas. Si la retomas, me escribes y la actualizamos con fechas nuevas.\n— Ana, Climas Rivera",
+   "liga": "https://wa.me/528155500103?text=Hola%20Jorge%2C%20cierro%20por%20ahora%20la%20cotizaci%C3%B3n%20de%20la%20instalaci%C3%B3n%20de%202%20minisplits%20de%201.5%20toneladas.%20Si%20la%20retomas%2C%20me%20escribes%20y%20la%20actualizamos%20con%20fechas%20nuevas.%0A%E2%80%94%20Ana%2C%20Climas%20Rivera"
+  },
+  {
+   "id": "q002",
+   "nombre": "Mike Thompson",
+   "idioma": "en",
+   "situacion": "lopienso",
+   "situacion_es": "Dijo «lo pienso»",
+   "situacion_en": "Said «let me think about it»",
+   "toque": 3,
+   "tipo": "toque",
+   "etiqueta": "3 de 3",
+   "texto": "Hi Mike, are you still thinking over the mini-split install for your office, or have you decided? Either answer works for me; I just want to know whether to hold a spot for you.\n— Ana, Climas Rivera",
+   "liga": "https://wa.me/528155500101?text=Hi%20Mike%2C%20are%20you%20still%20thinking%20over%20the%20mini-split%20install%20for%20your%20office%2C%20or%20have%20you%20decided%3F%20Either%20answer%20works%20for%20me%3B%20I%20just%20want%20to%20know%20whether%20to%20hold%20a%20spot%20for%20you.%0A%E2%80%94%20Ana%2C%20Climas%20Rivera"
+  },
+  {
+   "id": "q004",
+   "nombre": "Laura Garza",
+   "idioma": "es",
+   "situacion": "precio",
+   "situacion_es": "Pidió precio y no contestó",
+   "situacion_en": "Asked for a price and went quiet",
+   "toque": 1,
+   "tipo": "toque",
+   "etiqueta": "1 de 3",
+   "texto": "Hola Laura, te pasé el precio del minisplit inverter de 1 tonelada instalado. Si te sirve, te digo qué incluye y qué no, para que compares con calma. ¿Te lo mando?\n— Ana, Climas Rivera",
+   "liga": "https://wa.me/528155500104?text=Hola%20Laura%2C%20te%20pas%C3%A9%20el%20precio%20del%20minisplit%20inverter%20de%201%20tonelada%20instalado.%20Si%20te%20sirve%2C%20te%20digo%20qu%C3%A9%20incluye%20y%20qu%C3%A9%20no%2C%20para%20que%20compares%20con%20calma.%20%C2%BFTe%20lo%20mando%3F%0A%E2%80%94%20Ana%2C%20Climas%20Rivera"
+  },
+  {
+   "id": "q005",
+   "nombre": "Carmen Leal",
+   "idioma": "es",
+   "situacion": "cita",
+   "situacion_es": "Cita sin confirmar",
+   "situacion_en": "Appointment not confirmed",
+   "toque": 1,
+   "tipo": "toque",
+   "etiqueta": "1 de 3",
+   "texto": "Hola Carmen, te escribo para confirmar la cita de la revisión del jueves a las 10. ¿Te sigue quedando bien el día y la hora? Contéstame sí o dime otra hora.\n— Ana, Climas Rivera",
+   "liga": "https://wa.me/528155500105?text=Hola%20Carmen%2C%20te%20escribo%20para%20confirmar%20la%20cita%20de%20la%20revisi%C3%B3n%20del%20jueves%20a%20las%2010.%20%C2%BFTe%20sigue%20quedando%20bien%20el%20d%C3%ADa%20y%20la%20hora%3F%20Cont%C3%A9stame%20s%C3%AD%20o%20dime%20otra%20hora.%0A%E2%80%94%20Ana%2C%20Climas%20Rivera"
+  }
+ ],
+ "detenidos": [
+  {
+   "nombre": "Pedro Salinas",
+   "estado": "compro",
+   "texto": "Pedro Salinas (compró)"
+  }
+ ],
+ "encabezado": "Buenos días, Ana. Hoy te tocan 4 seguimientos. Toca cada liga, revisa el mensaje y envíalo desde tu WhatsApp antes de las 8 de la noche.",
+ "pie": "Si alguien contesta, compra o pide que no le escribas, respóndeme «contestó Jorge», «compró Jorge» o «no escribir Jorge» y ya no le toca.",
+ "whatsapp": "Buenos días, Ana. Hoy te tocan 4 seguimientos. Toca cada liga, revisa el mensaje y envíalo desde tu WhatsApp antes de las 8 de la noche.\n\n1. Jorge Treviño · mandé cotización y no contestó · cierre amable\nHola Jorge, cierro por ahora la cotización de la instalación de 2 minisplits de 1.5 toneladas. Si la retomas, me escribes y la actualizamos con fechas nuevas.\n— Ana, Climas Rivera\n▶ https://wa.me/528155500103?text=Hola%20Jorge%2C%20cierro%20por%20ahora%20la%20cotizaci%C3%B3n%20de%20la%20instalaci%C3%B3n%20de%202%20minisplits%20de%201.5%20toneladas.%20Si%20la%20retomas%2C%20me%20escribes%20y%20la%20actualizamos%20con%20fechas%20nuevas.%0A%E2%80%94%20Ana%2C%20Climas%20Rivera\n\n2. Mike Thompson · dijo «lo pienso» · 3 de 3\nHi Mike, are you still thinking over the mini-split install for your office, or have you decided? Either answer works for me; I just want to know whether to hold a spot for you.\n— Ana, Climas Rivera\n▶ https://wa.me/528155500101?text=Hi%20Mike%2C%20are%20you%20still%20thinking%20over%20the%20mini-split%20install%20for%20your%20office%2C%20or%20have%20you%20decided%3F%20Either%20answer%20works%20for%20me%3B%20I%20just%20want%20to%20know%20whether%20to%20hold%20a%20spot%20for%20you.%0A%E2%80%94%20Ana%2C%20Climas%20Rivera\n\n3. Laura Garza · pidió precio y no contestó · 1 de 3\nHola Laura, te pasé el precio del minisplit inverter de 1 tonelada instalado. Si te sirve, te digo qué incluye y qué no, para que compares con calma. ¿Te lo mando?\n— Ana, Climas Rivera\n▶ https://wa.me/528155500104?text=Hola%20Laura%2C%20te%20pas%C3%A9%20el%20precio%20del%20minisplit%20inverter%20de%201%20tonelada%20instalado.%20Si%20te%20sirve%2C%20te%20digo%20qu%C3%A9%20incluye%20y%20qu%C3%A9%20no%2C%20para%20que%20compares%20con%20calma.%20%C2%BFTe%20lo%20mando%3F%0A%E2%80%94%20Ana%2C%20Climas%20Rivera\n\n4. Carmen Leal · cita sin confirmar · 1 de 3\nHola Carmen, te escribo para confirmar la cita de la revisión del jueves a las 10. ¿Te sigue quedando bien el día y la hora? Contéstame sí o dime otra hora.\n— Ana, Climas Rivera\n▶ https://wa.me/528155500105?text=Hola%20Carmen%2C%20te%20escribo%20para%20confirmar%20la%20cita%20de%20la%20revisi%C3%B3n%20del%20jueves%20a%20las%2010.%20%C2%BFTe%20sigue%20quedando%20bien%20el%20d%C3%ADa%20y%20la%20hora%3F%20Cont%C3%A9stame%20s%C3%AD%20o%20dime%20otra%20hora.%0A%E2%80%94%20Ana%2C%20Climas%20Rivera\n\nYa no les escribo: Pedro Salinas (compró).\nSi alguien contesta, compra o pide que no le escribas, respóndeme «contestó Jorge», «compró Jorge» o «no escribir Jorge» y ya no le toca."
+}
