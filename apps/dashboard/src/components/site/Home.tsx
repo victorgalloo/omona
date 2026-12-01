@@ -1,5 +1,8 @@
 /**
- * La portada: el laboratorio open source de Victor Gallo (DESIGN_SYSTEM.md).
+ * La portada (DESIGN_SYSTEM.md). Desde el 1-dic-2026 (Hito 9) lleva la estructura de ClickFunnels: ver
+ * «Portada v8» abajo y ~/.hermes/omona/pitch/estructura-clickfunnels.md. Lo de abajo es historia.
+ *
+ * Antes: el laboratorio open source de Victor Gallo.
  *
  * 22-nov-2026: omona.tech dejó de presentar un producto. Victor: «ahorita
  * omona.tech literalmente nada más es los PR abiertos y yo, como mi GitHub
@@ -11,7 +14,11 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { HERO_DATO, HERO_DESC, HERO_FRASES, HERO_TENSION, producto, rotuloProducto, type ProductoId } from '@/lib/portada';
+import { AVISO, BOTON, HERO_DATO, HERO_DESC, HERO_FRASES, HERO_LIGA, HERO_TENSION, SECCIONES, producto } from '@/lib/portada';
+import { MUESTRA as MUESTRA_SEGUIMIENTO } from '@/lib/seguimiento';
+import { armarSaludo, armarTexto, type DatosBuzon } from '@/lib/buzon';
+import { armarMensaje, type DatosRecordatorio } from '@/lib/recordatorio';
+import MUESTRA_FICHA from '../../../data/agente-ficha/muestra.json';
 import { Logo } from '@/components/shared/Logo';
 import { AUTOR } from '@/lib/entidad';
 import { fechaCorta, getNotas } from '@/lib/notas';
@@ -198,16 +205,19 @@ const DEFENSA_HERO: { n: string; paso: string; dato: string }[] = [
   { n: '03', paso: 'Accesos y agentes', dato: 'IAM · MFA · MCP' },
 ];
 
-/** Tramos del proceso comercial con página o herramienta viva (eje, 30-nov-2026). */
-const TRAMOS: { href: string; label: string; que: string }[] = [
-  { href: '/verificador-visibilidad-ia', label: 'Posicionamiento', que: 'que te encuentren en Google y en ChatGPT, Claude y Gemini' },
-  { href: '/comercial-ia', label: 'Primera respuesta', que: 'en menos de 60 segundos, en el idioma de tu cliente' },
-  { href: '/agente-seguimiento-whatsapp', label: 'Seguimiento por WhatsApp', que: 'cada mañana, a quién le toca y su mensaje ya escrito, para que no te dejen en visto' },
-  { href: '/agente-ficha-google', label: 'Ficha de Google', que: 'un agente publica cada semana y contesta cada reseña en su idioma' },
-  { href: '/generador-saludo-buzon-de-voz', label: 'Buzón y llamada perdida', que: 'saludo bilingüe y SMS de vuelta cuando no contestas' },
-  { href: '/mensaje-confirmacion-cita', label: 'Recordatorios de cita', que: 'confirmación y recordatorio listos para mandar, para que sí lleguen' },
-  { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Seguimiento y traspaso', que: 'a tu vendedor con resumen y sin precios inventados' },
-  { href: '/comercial-ia/contratistas', label: 'Por giro', que: 'contratistas: plomería, HVAC, electricidad, techos' },
+/**
+ * Tramos del proceso comercial con página o herramienta viva (eje, 30-nov-2026). Desde el Hito 9 (1-dic-2026,
+ * estructura de ClickFunnels) cada tramo es una pestaña «Tu …» de la portada: tramo nuevo = una línea aquí y su
+ * muestra en `MuestraTramo`. `id` es el ancla (#posicionamiento, #agentes y #defensa siguen vivas).
+ */
+const TRAMOS: { id: string; tu: string; linea: string; href: string; pagina: string }[] = [
+  { id: 'agentes', tu: 'Tu primera respuesta', linea: producto('agentes').linea, href: '/comercial-ia', pagina: 'Ver cómo funciona' },
+  { id: 'posicionamiento', tu: 'Tu posicionamiento', linea: producto('posicionamiento').linea, href: '/verificador-visibilidad-ia', pagina: 'Revisa gratis si te encuentran' },
+  { id: 'seguimiento', tu: 'Tu seguimiento', linea: 'Cada mañana te dice a quién le toca escribir y te deja el mensaje listo, para que no te dejen en visto.', href: '/agente-seguimiento-whatsapp', pagina: 'Ver el agente de seguimiento' },
+  { id: 'ficha', tu: 'Tu ficha de Google', linea: 'Un agente publica cada semana en tu ficha de Google y contesta cada reseña en el idioma del cliente.', href: '/agente-ficha-google', pagina: 'Ver el agente de tu ficha' },
+  { id: 'buzon', tu: 'Tu llamada perdida', linea: 'Tu buzón saluda en los dos idiomas y le manda un texto a quien no alcanzaste a contestar.', href: '/generador-saludo-buzon-de-voz', pagina: 'Haz tu saludo gratis' },
+  { id: 'citas', tu: 'Tus citas', linea: 'La confirmación y el recordatorio quedan listos para mandar, para que tus clientes sí lleguen.', href: '/mensaje-confirmacion-cita', pagina: 'Haz tu recordatorio gratis' },
+  { id: 'defensa', tu: 'Tus pagos seguros', linea: producto('defensa').linea, href: '/seguridad', pagina: 'Ver qué cubrimos' },
 ];
 
 /** Liga dentro de una frase: azul 600 subrayada. */
@@ -321,156 +331,197 @@ function FondoArea({ a }: { a: AreaHero }) {
   );
 }
 
-/**
- * Tarjeta de producto: blanca sobre la banda de bruma, radio 28, sin borde ni
- * sombra. Promesa + nombre, la línea en <h2> y «Ver más ›» al pie. Es un
- * <details name="producto"> (acordeón exclusivo): en escritorio las tres van
- * en fila y la abierta baja a todo lo ancho.
- */
-function Producto({ id, children }: { id: ProductoId; children: React.ReactNode }) {
-  const p = producto(id);
+// ── Portada v8: la estructura de ClickFunnels (Hito 9, 1-dic-2026) ──
+// Victor: «básate en ClickFunnels de Russell Brunson… no del diseño, sino de la
+// estructura». Orden (pitch/estructura-clickfunnels.md): aviso → menú con un
+// botón → héroe con el campo → pestañas «Tu …» → prueba → para quién → método →
+// la idea → todo lo que ya funciona → cierre → pie. Un solo llamado (`BOTON`),
+// el mismo en toda la página; cada sección, 60 palabras visibles o menos con
+// todo cerrado. Diseño «Galería» sin cambio. Nada inventado: sin testimonios,
+// contadores ni logos de prensa.
+
+/** El llamado de la portada: siempre al campo del héroe y con el mismo texto. */
+function Boton({ className = '' }: { className?: string }) {
   return (
-    <details
-      id={id}
-      name="producto"
-      className={`${GRUPO[0]} tarjeta-blanca min-w-0 scroll-mt-20 lg:flex-1 lg:basis-[300px] lg:open:order-last lg:open:basis-full`}
-    >
-      {/* El <h2> lleva solo la línea (titular limpio para buscadores y lectores de pantalla); «Ver más» va de hermano. */}
-      {/* Cerrada, el resumen llena la tarjeta (las tres miden lo mismo) y «Ver más» queda al pie. */}
-      <summary className={`${sumCls} flex flex-col !rounded-[28px] p-7 lg:h-full lg:p-8 lg:group-open/n0:h-auto`}>
-        <span className="block text-body font-semibold text-obsidian">{p.promesa}</span>
-        <span className="mono-label mt-0.5 block text-stone">{p.nombre}</span>
-        <h2 className="mt-4 block text-balance text-[24px] font-semibold leading-[1.17] text-obsidian">{p.linea}</h2>
-        <span className="-ml-3 mt-auto block pt-5">
-          <VerMas nivel={0} />
-        </span>
-      </summary>
-      <div className="px-7 pb-8 lg:px-8">{children}</div>
-    </details>
+    <a href="#verificador" className={`btn-fill ${className}`}>
+      {BOTON}
+    </a>
   );
 }
 
-/**
- * Los tres productos, después del verificador, en una banda de bruma: el zoom
- * out (HERO_DESC) como titular de la banda, con su primera frase en tinta y el
- * resto en gris, y una tarjeta blanca por producto.
- */
-export function Productos() {
-  const [idea, ...resto] = HERO_DESC.split(/(?<=\.)\s+/);
+/** 0 · Barra de aviso: lo último que se lanzó, solo los 14 días que siguen a su fecha. */
+export function BarraAviso() {
+  const dias = (Date.now() - new Date(`${AVISO.fecha}T12:00:00-06:00`).getTime()) / 86_400_000;
+  if (dias > 14) return null;
   return (
-    <section className="banda-bruma py-[var(--section-gap)]">
+    <section data-seccion="aviso" aria-label="Lo más nuevo" className="banda-bruma">
       <Wrap>
-        <p id="hero-description" className="mx-auto max-w-[34em] text-pretty text-center text-[21px] font-semibold leading-[1.19] text-stone sm:text-[28px] sm:leading-[1.14]">
-          <span className="text-obsidian">{idea}</span> {resto.join(' ')}
+        <p className="py-2.5 text-center text-base text-charcoal">
+          {AVISO.texto}{' '}
+          <Link href={AVISO.liga.href} className="liga whitespace-nowrap">
+            {AVISO.liga.label} →
+          </Link>
         </p>
-        <div className="mt-10 flex flex-col gap-5 lg:flex-row lg:flex-wrap">
-      <Producto id="agentes">
-        <FilasHoy a={AREAS_HERO[0]} />
-        {/* Hito 6 (30-nov-2026): solo los tramos del proceso que ya tienen página o herramienta viva. Recordatorios de cita, prospección y contenido entran cuando se publiquen. */}
-        <p className="mono-label mt-6 text-stone">Los tramos que ya operan</p>
-        <ul className="mt-2 grid gap-1.5">
-          {TRAMOS.map((t) => (
-            <Vin key={t.href}>
-              <Link href={t.href} className={ligaCls}>
-                {t.label}
-              </Link>
-              : {t.que}
-            </Vin>
-          ))}
-        </ul>
-        <VerMasInterno titulo="Los 5 pasos">
-          <FranjasHero filas={FLUJO_HERO} />
-        </VerMasInterno>
-        <FondoArea a={AREAS_HERO[0]} />
-      </Producto>
-
-      <Producto id="posicionamiento">
-        {/* Candado (encargo 27-nov-2026): sin nombre, precio, plan, clientes, resultados, cifras ni plazos. */}
-        <ul className="grid gap-1.5">
-          <Vin>Un producto con agente: que tu negocio aparezca cuando alguien pregunta.</Vin>
-          <Vin>SEO es Google. GEO son los asistentes de IA: ChatGPT, Claude y Gemini.</Vin>
-          <Vin>
-            <Link href="/kit-visibilidad-ia" className={ligaCls}>Kit de visibilidad en IA bilingüe</Link>: los archivos corregidos de tu
-            sitio en español e inglés, USD 149 una vez.
-          </Vin>
-          <Vin>
-            <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con
-            las reglas de Google y expediente de apelación en español e inglés, USD 49 una vez.
-          </Vin>
-          <Vin>
-            <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business Hub,
-            Bing y Yelp, con el dato de 596 negocios hispanos.
-          </Vin>
-          <li>
-            <details className={GRUPO[1]}>
-              <summary className={`${sumCls} text-pretty text-body text-charcoal`}>
-                <span aria-hidden className="mr-2 text-graphite">
-                  –
-                </span>
-                La muestra del método es este mismo sitio.
-                <VerMas nivel={1} />
-              </summary>
-              <ul className="mt-2 grid gap-1.5 border-l border-hair pl-4">
-                <Vin>
-                  <a href="/llms.txt" className={ligaCls}>llms.txt</a> y <a href="/llms-full.txt" className={ligaCls}>llms-full.txt</a>: el sitio
-                  explicado para modelos de IA.
-                </Vin>
-                <Vin>
-                  Verificadores gratuitos que contestan una pregunta real:{' '}
-                  <Link href="/verificador-visibilidad-ia" className={ligaCls}>visibilidad en Google y asistentes de IA</Link>,{' '}
-                  <Link href="/verificador-embudo-bilingue" className={ligaCls}>respuesta rápida</Link>,{' '}
-                  <Link href="/generador-saludo-buzon-de-voz" className={ligaCls}>saludo de buzón bilingüe</Link>,{' '}
-                  <Link href="/verificador-dmarc-spf" className={ligaCls}>SPF/DMARC</Link>,{' '}
-                  <Link href="/verificador-registro-spf" className={ligaCls}>registro SPF</Link> y{' '}
-                  <Link href="/verificador-cabeceras-seguridad" className={ligaCls}>cabeceras de seguridad</Link>.
-                </Vin>
-                <Vin>
-                  <Link href="/blog" className={ligaCls}>Notas con medición propia</Link>.
-                </Vin>
-                <Vin>
-                  <Link href="/conocimiento" className={ligaCls}>Base de conocimiento</Link>: una línea por idea.
-                </Vin>
-              </ul>
-            </details>
-          </li>
-        </ul>
-        <p className="mt-6">
-          <a href="mailto:victor@omona.tech" className={fondoCls}>
-            Contacto: victor@omona.tech →
-          </a>
-        </p>
-      </Producto>
-
-      <Producto id="defensa">
-        <FilasHoy a={AREAS_HERO[1]} />
-        <ul className="mt-4 grid gap-1.5">
-          <Vin>
-            <Link href="/kit-anti-desvio-pagos" className={ligaCls}>Kit anti-desvío de pagos</Link>: tus registros SPF, DKIM y DMARC y
-            el protocolo de llamada antes de pagar, USD 199 una vez.
-          </Vin>
-        </ul>
-        <VerMasInterno titulo="Las 3 capas">
-          <FranjasHero filas={DEFENSA_HERO} />
-        </VerMasInterno>
-        <FondoArea a={AREAS_HERO[1]} />
-        {/* Hito 6: el diagnóstico de dominio vive aquí, con su ancla #diagnostico (id de su <section>); Chrome abre el <details> al llegar por /#diagnostico. */}
-        <div className="mt-8">
-          <DiagnosticoSaaS lang="es" />
-        </div>
-      </Producto>
-        </div>
       </Wrap>
     </section>
   );
 }
 
-// Orden del pitch: tensión → titular (el resultado) → dato propio → un botón →
-// verlo (el verificador, justo debajo y sin caja) → zoom out y productos (banda
-// de bruma). Todo centrado sobre blanco: el titular es lo único grande de la
-// pantalla. El texto vive en lib/portada.ts.
+/** Muestra real de lo que entrega un agente (salida de su muestra.json o de su herramienta), con un negocio de ejemplo. */
+function Muestra({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <figure className="escenario mt-5">
+      <figcaption className="mono-label text-stone">{titulo}</figcaption>
+      <div className="mt-3 grid gap-3">{children}</div>
+    </figure>
+  );
+}
+
+function Burbuja({ quien, children }: { quien: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-base font-semibold text-obsidian">{quien}</p>
+      <p className="mt-1 whitespace-pre-line text-pretty text-body text-charcoal [overflow-wrap:anywhere]">{children}</p>
+    </div>
+  );
+}
+
+const SEGUIMIENTO_EJEMPLO = MUESTRA_SEGUIMIENTO.items.find((x) => x.idioma === 'es' && x.tipo === 'toque') ?? MUESTRA_SEGUIMIENTO.items[0];
+const RESENA_EJEMPLO = (MUESTRA_FICHA as { tipo: string; idioma?: string; estrellas?: number; resena?: string; respuesta?: string }[]).find(
+  (x) => x.tipo === 'resena' && x.idioma === 'es' && (x.estrellas ?? 0) >= 4,
+);
+const BUZON_EJEMPLO: DatosBuzon = { negocio: 'Rivera Plumbing & HVAC', giro: 'plomeria', momento: 'ocupado', promesa: 'hora', orden: 'es', textoDeVuelta: true };
+const CITA_EJEMPLO: DatosRecordatorio = {
+  negocio: 'Clínica Dental Sonrisa',
+  giro: 'clinica',
+  momento: 'dia-antes',
+  canal: 'sms',
+  orden: 'es',
+  cliente: 'Ana',
+  hora: '10:00',
+  direccion: '100 Main St, Houston, TX',
+};
+
+/** Lo que va dentro de cada pestaña, después de su línea: una muestra real o el detalle que ya existía. */
+function MuestraTramo({ id }: { id: string }) {
+  switch (id) {
+    case 'agentes':
+      return (
+        <>
+          <FilasHoy a={AREAS_HERO[0]} />
+          <VerMasInterno titulo="Los 5 pasos">
+            <FranjasHero filas={FLUJO_HERO} />
+          </VerMasInterno>
+          <FondoArea a={AREAS_HERO[0]} />
+        </>
+      );
+    case 'posicionamiento':
+      return <Posicionamiento />;
+    case 'seguimiento':
+      return (
+        <Muestra titulo="Muestra: el mensaje que el agente dejó listo (negocio de ejemplo)">
+          <Burbuja quien={`Para ${SEGUIMIENTO_EJEMPLO.nombre} · ${SEGUIMIENTO_EJEMPLO.situacion_es}`}>{SEGUIMIENTO_EJEMPLO.texto}</Burbuja>
+        </Muestra>
+      );
+    case 'ficha':
+      return RESENA_EJEMPLO ? (
+        <Muestra titulo="Muestra: una reseña y la respuesta del agente (negocio de ejemplo)">
+          <Burbuja quien={`Reseña de ${RESENA_EJEMPLO.estrellas} estrellas`}>{RESENA_EJEMPLO.resena}</Burbuja>
+          <Burbuja quien="Respuesta">{RESENA_EJEMPLO.respuesta}</Burbuja>
+        </Muestra>
+      ) : null;
+    case 'buzon': {
+      const saludo = armarSaludo(BUZON_EJEMPLO).es ?? '';
+      const sms = armarTexto(BUZON_EJEMPLO).es ?? '';
+      return (
+        <Muestra titulo="Muestra: lo que arma la herramienta para un plomero">
+          <Burbuja quien="Saludo del buzón">{saludo}</Burbuja>
+          {sms ? <Burbuja quien="Texto de vuelta a quien llamó">{sms}</Burbuja> : null}
+        </Muestra>
+      );
+    }
+    case 'citas':
+      return (
+        <Muestra titulo="Muestra: recordatorio un día antes, por texto (clínica de ejemplo)">
+          <Burbuja quien="Para Ana">{armarMensaje(CITA_EJEMPLO).es ?? ''}</Burbuja>
+        </Muestra>
+      );
+    case 'defensa':
+      return <Defensa />;
+    default:
+      return null;
+  }
+}
+
+/** El detalle de posicionamiento que vivía en su tarjeta (candado del 27-nov-2026: sin nombre, plan, clientes ni resultados). */
+function Posicionamiento() {
+  return (
+    <>
+      <ul className="grid gap-1.5">
+        <Vin>SEO es Google. GEO son los asistentes de IA: ChatGPT, Claude y Gemini.</Vin>
+        <Vin>
+          <Link href="/kit-visibilidad-ia" className={ligaCls}>Kit de visibilidad en IA bilingüe</Link>: los archivos corregidos de tu
+          sitio en español e inglés, USD 149 una vez.
+        </Vin>
+        <Vin>
+          <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con
+          las reglas de Google y expediente de apelación en español e inglés, USD 49 una vez.
+        </Vin>
+        <Vin>
+          <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business Hub,
+          Bing y Yelp, con el dato de 596 negocios hispanos.
+        </Vin>
+      </ul>
+      <VerMasInterno titulo="La muestra del método es este mismo sitio.">
+        <ul className="mt-2 grid gap-1.5 border-l border-hair pl-4">
+          <Vin>
+            <a href="/llms.txt" className={ligaCls}>llms.txt</a> y <a href="/llms-full.txt" className={ligaCls}>llms-full.txt</a>: el sitio
+            explicado para modelos de IA.
+          </Vin>
+          <Vin>
+            <Link href="/blog" className={ligaCls}>Notas con medición propia</Link>.
+          </Vin>
+          <Vin>
+            <Link href="/conocimiento" className={ligaCls}>Base de conocimiento</Link>: una línea por idea.
+          </Vin>
+        </ul>
+      </VerMasInterno>
+      <p className="mt-6">
+        <a href="mailto:victor@omona.tech" className={fondoCls}>
+          Contacto: victor@omona.tech →
+        </a>
+      </p>
+    </>
+  );
+}
+
+/** Respaldo (ciberseguridad): el detalle que vivía en #defensa, con el diagnóstico de dominio y su ancla #diagnostico. */
+function Defensa() {
+  return (
+    <>
+      <FilasHoy a={AREAS_HERO[1]} />
+      <ul className="mt-4 grid gap-1.5">
+        <Vin>
+          <Link href="/kit-anti-desvio-pagos" className={ligaCls}>Kit anti-desvío de pagos</Link>: tus registros SPF, DKIM y DMARC y
+          el protocolo de llamada antes de pagar, USD 199 una vez.
+        </Vin>
+      </ul>
+      <VerMasInterno titulo="Las 3 capas">
+        <FranjasHero filas={DEFENSA_HERO} />
+      </VerMasInterno>
+      <FondoArea a={AREAS_HERO[1]} />
+      {/* Chrome abre los <details> que lo contienen al llegar por /#diagnostico. */}
+      <div className="mt-8">
+        <DiagnosticoSaaS lang="es" />
+      </div>
+    </>
+  );
+}
+
+/** 2 · Héroe: tensión → h1 de Victor (sin cambio) → la cifra con su fuente → el campo que corre el verificador ahí mismo → liga chica al método. */
 export function Hero() {
   return (
-    <header className="pb-12 pt-10 text-center sm:pb-16 sm:pt-16 lg:pt-24">
+    <header data-seccion="heroe" className="pb-12 pt-10 text-center sm:pb-16 sm:pt-16 lg:pt-24">
       <Wrap>
         <p className="mx-auto max-w-[36ch] text-balance text-[19px] font-semibold leading-[1.21] tracking-[0.012em] text-obsidian sm:text-[21px] sm:leading-[1.19] md:max-w-none">
           {HERO_TENSION}
@@ -495,38 +546,311 @@ export function Hero() {
             ) : (
               s
             ),
-          )}
-        </p>
-        <p className="mt-3 text-base text-stone">
-          <Link href={HERO_DATO.fuente.href} className="underline decoration-1 underline-offset-[3px] transition-colors hover:text-obsidian">
+          )}{' '}
+          <Link href={HERO_DATO.fuente.href} className="whitespace-nowrap text-base underline decoration-1 underline-offset-[3px] transition-colors hover:text-obsidian">
             {HERO_DATO.fuente.label}
           </Link>
         </p>
-        <div className="mt-7 flex flex-col items-center justify-center gap-x-7 gap-y-3 sm:mt-8 sm:flex-row">
-          <a href="#verificador" className="btn-fill w-full sm:w-auto">
-            Mide tu negocio gratis
-          </a>
-          <Link href="/comercial-ia" className="liga inline-flex min-h-[44px] items-center text-body">
-            Ver cómo funciona →
-          </Link>
+        {/* Se empieza desde el héroe: el campo del verificador del proceso comercial, con el mismo botón de toda la página (ancla #verificador). */}
+        <div className="mt-7 sm:mt-9">
+          <DiagnosticoEmbudo lang="es" campo id="verificador" boton={BOTON} />
         </div>
+        <p className="mt-3">
+          <a href={HERO_LIGA.href} className="liga inline-flex min-h-[44px] items-center text-base">
+            {HERO_LIGA.label} ↓
+          </a>
+        </p>
       </Wrap>
     </header>
   );
 }
 
-/** Lo que se ve y se usa después del héroe: el verificador del proceso comercial (ancla #verificador), centrado sobre blanco y sin tarjeta que lo encierre. */
-export function Diagnostico() {
+/** Abre/cierra de una pestaña: solo el galón, sin texto (cada palabra visible cuenta en el tope de la sección). */
+function Galon() {
   return (
-    <section className="pb-[var(--section-gap)] pt-4 sm:pt-8">
+    <span aria-hidden className="ml-2 inline-block text-azul transition-transform motion-reduce:transition-none group-open/n0:rotate-90">
+      ›
+    </span>
+  );
+}
+
+/**
+ * 3 · Pestañas «Tu …»: una por tramo vivo (`TRAMOS`). Cada una es un <details name="tu"> (acordeón exclusivo, sin
+ * JS, todo en el HTML del servidor): cerradas van en fila como pestañas y la abierta baja a todo lo ancho con su
+ * línea, una muestra real y el mismo botón. Arriba, el zoom out (`HERO_DESC`): qué es un agente, en llano.
+ */
+export function Pestanas() {
+  const [idea, ...resto] = HERO_DESC.split(/(?<=\.)\s+/);
+  return (
+    <section data-seccion="pestanas" aria-labelledby="hero-description" className="banda-bruma py-[var(--section-gap)]">
       <Wrap>
-        <div className="mx-auto max-w-[860px]">
-          <DiagnosticoEmbudo lang="es" compacto />
+        <h2 id="hero-description" className="mx-auto max-w-[34em] text-pretty text-center text-[21px] font-semibold leading-[1.19] text-stone sm:text-[28px] sm:leading-[1.14]">
+          <span className="text-obsidian">{idea}</span> {resto.join(' ')}
+        </h2>
+        {/* Cerradas: una fila de pestañas centrada (se parte en dos renglones si no cabe). La abierta baja a todo lo ancho. */}
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          {TRAMOS.map((t) => (
+            <details
+              key={t.id}
+              id={t.id}
+              name="tu"
+              className={`${GRUPO[0]} tarjeta-blanca w-full min-w-0 flex-none scroll-mt-20 open:order-last open:w-full sm:w-auto`}
+            >
+              <summary className={`${sumCls} flex items-center justify-between !rounded-[28px] px-6 py-4`}>
+                <h3 className="text-body font-semibold text-obsidian">{t.tu}</h3>
+                <Galon />
+              </summary>
+              <div className="px-6 pb-8 lg:px-8">
+                <p className="max-w-[40ch] text-balance text-[24px] font-semibold leading-[1.17] text-obsidian">{t.linea}</p>
+                <div className="mt-5">
+                  <MuestraTramo id={t.id} />
+                </div>
+                <div className="mt-7 flex flex-col items-start gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+                  <Boton />
+                  <Link href={t.href} className="liga inline-flex min-h-[44px] items-center text-body">
+                    {t.pagina} →
+                  </Link>
+                </div>
+              </div>
+            </details>
+          ))}
         </div>
       </Wrap>
     </section>
   );
 }
+
+/**
+ * Frases de clientes: hueco hecho y vacío. No se inventan (candado 2 de la estructura). Se llena el día que haya
+ * una frase real con permiso escrito de quien la dijo; hasta entonces no se pinta nada.
+ */
+const TESTIMONIOS: { frase: string; quien: string; permiso: string }[] = [];
+
+/** 4 · Prueba: solo lo comprobable (medición propia con liga, la cifra de Victor y el código a la vista). */
+export function Prueba() {
+  const filas: { cifra: string; texto: string; liga?: { href: string; label: string } }[] = [
+    { cifra: '593', texto: 'negocios hispanos en EE. UU. que medimos uno por uno, en noviembre de 2026.', liga: HERO_DATO.fuente },
+    { cifra: '30+', texto: 'agentes en operación diaria.' },
+    { cifra: 'GitHub', texto: 'lo que construimos queda a la vista de cualquiera.', liga: { href: '/open-source', label: 'Verlo' } },
+  ];
+  return (
+    <section data-seccion="prueba" aria-labelledby="prueba" className="py-[var(--section-gap)]">
+      <Wrap>
+        <h2 id="prueba" className="text-titular text-obsidian">
+          {SECCIONES.prueba}
+        </h2>
+        <dl className="mt-8 grid divide-y divide-hair border-y border-hair md:grid-cols-3 md:divide-x md:divide-y-0">
+          {filas.map((f) => (
+            <div key={f.cifra} className="py-6 md:px-6 md:first:pl-0">
+              <dt className="text-titular font-semibold tabular-nums text-obsidian">{f.cifra}</dt>
+              <dd className="mt-2 text-pretty text-body text-charcoal">
+                {f.texto}{' '}
+                {f.liga ? (
+                  <Link href={f.liga.href} className="liga whitespace-nowrap">
+                    {f.liga.label} →
+                  </Link>
+                ) : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {TESTIMONIOS.length > 0 && (
+          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            {TESTIMONIOS.map((x) => (
+              <li key={x.quien}>
+                <blockquote className="text-pretty text-sub text-obsidian">«{x.frase}»</blockquote>
+                <p className="mt-2 text-base text-stone">{x.quien}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Wrap>
+    </section>
+  );
+}
+
+/** 5 · Para quién: los giros que ya tienen página viva. */
+export function ParaQuien() {
+  const giros = [
+    { href: '/comercial-ia/contratistas', label: 'Contratistas', que: 'plomería, aire acondicionado, electricidad y techos' },
+    { href: '/comercial-ia/seguros-e-impuestos', label: 'Agencias de seguros y oficinas de impuestos', que: '' },
+  ];
+  return (
+    <section data-seccion="para-quien" aria-labelledby="para-quien" className="banda-bruma py-[var(--section-gap)]">
+      <Wrap>
+        <h2 id="para-quien" className="max-w-[24em] text-balance text-titular text-obsidian">
+          {SECCIONES.paraQuien}
+        </h2>
+        <ul className="mt-6 grid gap-2">
+          {giros.map((g) => (
+            <li key={g.href} className="text-body text-charcoal">
+              <Link href={g.href} className={ligaCls}>
+                {g.label}
+              </Link>
+              {g.que ? `: ${g.que}.` : '.'}
+            </li>
+          ))}
+        </ul>
+      </Wrap>
+    </section>
+  );
+}
+
+/** 6 · El método en etapas: solo etapas con algo vivo, cada una ligada a lo que la opera. */
+const ETAPAS: { etapa: string; que: string; href: string }[] = [
+  { etapa: 'Te encuentran', que: 'en Google, en ChatGPT y en tu ficha.', href: '/verificador-visibilidad-ia' },
+  { etapa: 'Te escriben', que: 'porque tienen cómo hacerlo al momento.', href: '/verificador-embudo-bilingue' },
+  { etapa: 'Les contestas', que: 'en menos de un minuto, en su idioma.', href: '/comercial-ia' },
+  { etapa: 'Les das seguimiento', que: 'a cotizaciones y citas, sin dejarlos en visto.', href: '/agente-seguimiento-whatsapp' },
+  { etapa: 'Regresan y te recomiendan', que: 'y cada reseña recibe respuesta.', href: '/agente-ficha-google' },
+];
+
+export function Metodo() {
+  return (
+    <section data-seccion="metodo" aria-labelledby="metodo-h" id="metodo" className="scroll-mt-20 py-[var(--section-gap)]">
+      <Wrap>
+        <h2 id="metodo-h" className="text-titular text-obsidian">
+          {SECCIONES.metodo}
+        </h2>
+        <ol className="mt-8 grid list-decimal gap-y-1 border-y border-hair py-4 pl-6 marker:font-semibold marker:text-graphite md:grid-cols-5 md:gap-x-8 md:pl-0 md:[list-style:none]">
+          {ETAPAS.map((e) => (
+            <li key={e.etapa} className="py-2 text-body text-charcoal md:py-3">
+              <Link href={e.href} className="font-semibold text-obsidian hover:text-azul">
+                {e.etapa}
+              </Link>{' '}
+              <span className="md:block">{e.que}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8">
+          <Boton />
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+/** 7 · La idea: la forma de pensar, de `FILOSOFIA` (líneas 1 y 2), sin frases de clientes. */
+export function LaIdea() {
+  return (
+    <section data-seccion="idea" aria-labelledby="idea" className="banda-bruma py-[var(--section-gap)]">
+      <Wrap>
+        <div className="mx-auto max-w-[44rem] text-center">
+          <h2 id="idea" className="text-balance text-titular text-obsidian">
+            {SECCIONES.idea.h}
+          </h2>
+          <p className="mt-4 text-pretty text-sub text-charcoal">{SECCIONES.idea.texto}</p>
+          <div className="mt-8">
+            <Boton />
+          </div>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+/** 8 · Todo lo que ya funciona: rejilla de lo vivo, una línea cada cosa, con su precio a la vista. */
+const GRATIS: { href: string; label: string }[] = [
+  { href: '/verificador-embudo-bilingue', label: '¿Te pueden escribir?' },
+  { href: '/verificador-visibilidad-ia', label: '¿Te encuentran?' },
+  { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón' },
+  { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita' },
+];
+const CON_PRECIO: { href: string; label: string; precio: string }[] = [
+  { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento', precio: 'USD 49 al mes' },
+  { href: '/agente-ficha-google', label: 'Agente de tu ficha', precio: 'USD 99 al mes' },
+  { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149' },
+  { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49' },
+];
+const PAGOS: { href: string; label: string }[] = [
+  { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
+  { href: '/verificador-registro-spf', label: 'Registro SPF, gratis' },
+  { href: '/verificador-cabeceras-seguridad', label: 'Cabeceras de seguridad, gratis' },
+  { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos, USD 199' },
+  { href: '/seguridad', label: 'Qué cubrimos' },
+];
+
+export function Todo() {
+  return (
+    <section data-seccion="todo" aria-labelledby="todo" className="py-[var(--section-gap)]">
+      <Wrap>
+        <h2 id="todo" className="scroll-mt-20 text-titular text-obsidian">
+          {SECCIONES.todo}
+        </h2>
+        <div className="mt-8 grid gap-8 border-t border-hair pt-6 md:grid-cols-2 md:gap-12">
+          <div>
+            <p className="mono-label text-stone">Gratis</p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {GRATIS.map((g) => (
+                <li key={g.href}>
+                  <Link href={g.href} className="liga text-body">
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="mono-label text-stone">Con precio</p>
+            <ul className="mt-3 grid gap-2">
+              {CON_PRECIO.map((g) => (
+                <li key={g.href} className="flex flex-wrap items-baseline justify-between gap-x-4 text-body">
+                  <Link href={g.href} className="liga">
+                    {g.label}
+                  </Link>
+                  <span className="tabular-nums text-charcoal">{g.precio}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-8 divide-y divide-hair border-y border-hair">
+          <details className={`${GRUPO[2]}`}>
+            <summary className={`${sumCls} py-4 text-body font-semibold text-obsidian`}>
+              Pagos seguros: que no te desvíen un pago con un correo falso
+              <VerMas nivel={2} />
+            </summary>
+            <ul className="grid gap-1.5 pb-6">
+              {PAGOS.map((g) => (
+                <Vin key={g.href}>
+                  <Link href={g.href} className={ligaCls}>
+                    {g.label}
+                  </Link>
+                </Vin>
+              ))}
+            </ul>
+          </details>
+          <details className={`${GRUPO[3]}`}>
+            <summary className={`${sumCls} py-4 text-body font-semibold text-obsidian`}>
+              Quién está detrás
+              <VerMas nivel={3} />
+            </summary>
+            <div className="pb-4">
+              <LoDemas interno />
+            </div>
+          </details>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+/** 9 · Cierre: el mismo campo y el mismo botón del héroe (ancla #empieza). */
+export function Cierre() {
+  return (
+    <section data-seccion="cierre" aria-labelledby="cierre" className="banda-bruma py-[var(--section-gap)] text-center">
+      <Wrap>
+        <h2 id="cierre" className="mx-auto max-w-[22em] text-balance text-titular text-obsidian">
+          {SECCIONES.cierre}
+        </h2>
+        <div className="mt-8">
+          <DiagnosticoEmbudo lang="es" campo id="empieza" boton={BOTON} />
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
 
 // ── 2. Logos: contribuyo a / construyo sobre ────────────────────
 // Uso nominativo: cada logo liga a la evidencia y el pie lo aclara.
@@ -1078,16 +1402,15 @@ function Fondo({ href, children }: { href: string; children: React.ReactNode }) 
   );
 }
 
-export function LoDemas() {
+/**
+ * «Para saber más»: cómo pienso, open source, notas, ahora y quién. Desde el Hito 9 (portada con la estructura de
+ * ClickFunnels) va `interno`, plegado dentro de «Todo lo que ya funciona», con sus anclas vivas.
+ */
+export function LoDemas({ interno = false }: { interno?: boolean } = {}) {
   const nNotas = getNotas().length;
   const ideas = ideasBoveda();
-  return (
-    <section aria-labelledby="lo-demas" className="pb-2 pt-[var(--section-gap)]">
-      <Wrap>
-        <p id="lo-demas" className="text-titular text-obsidian">
-          Para saber más
-        </p>
-        <div className="mt-8 divide-y divide-hair border-y border-hair">
+  const franjas = (
+        <div className={`divide-y divide-hair ${interno ? 'border-t' : 'mt-8 border-y'} border-hair`}>
           <Franja id="como-pienso" rotulo="Cómo trabajo" linea="Poco texto, pero potente.">
             <ul className="grid gap-1.5">
               {ideas.map((t) => (
@@ -1123,6 +1446,15 @@ export function LoDemas() {
             <Fondo href="/about">Perfil completo (EN)</Fondo>
           </Franja>
         </div>
+  );
+  if (interno) return franjas;
+  return (
+    <section aria-labelledby="lo-demas" className="pb-2 pt-[var(--section-gap)]">
+      <Wrap>
+        <p id="lo-demas" className="text-titular text-obsidian">
+          Para saber más
+        </p>
+        {franjas}
       </Wrap>
     </section>
   );

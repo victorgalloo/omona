@@ -56,6 +56,43 @@ export const PRODUCTOS = [
   },
 ] as const;
 
+/**
+ * Portada v8 = estructura de ClickFunnels (Victor, 1-dic-2026: «básate en ClickFunnels de Russell Brunson… no del
+ * diseño, sino de la estructura»). Especificación: ~/.hermes/omona/pitch/estructura-clickfunnels.md (Hito 9 de
+ * Darío). Un solo llamado con el mismo texto en toda la página; cada sección, 60 palabras visibles o menos con todo
+ * cerrado. Las palabras de estas secciones son de Julia (gerencia de copy): cámbialas aquí, no en Home.tsx.
+ */
+
+/** El único llamado de la portada: menú, héroe, pestañas, método, la idea y cierre llevan este mismo texto. */
+export const BOTON = 'Mide tu negocio gratis';
+
+/**
+ * Barra de aviso: lo último que se lanzó (producto o herramienta gratis). Se pinta solo los 14 días que siguen a
+ * `fecha`; el constructor de producto la cambia al lanzar algo nuevo.
+ */
+export const AVISO = {
+  fecha: '2026-12-01',
+  texto: 'Nuevo: el agente que le escribe a quien te dejó en visto.',
+  liga: { href: '/agente-seguimiento-whatsapp', label: 'Míralo' },
+};
+
+/** Liga chica bajo el campo del héroe: baja al método. */
+export const HERO_LIGA = { href: '#metodo', label: 'Cómo funciona' };
+
+export const SECCIONES = {
+  pestanas: 'Un agente para cada parte de tu venta.',
+  prueba: 'Lo que sí puedes comprobar',
+  paraQuien: 'Para negocios latinos en Estados Unidos que atienden en español e inglés.',
+  metodo: 'Así trabaja tu venta, de principio a fin.',
+  idea: {
+    h: 'Tu negocio entero es una venta que nunca se detiene.',
+    texto:
+      'Te encuentran, te escriben, les contestas, les das seguimiento y regresan. Trato a los agentes como empleados: una persona supervisa y el agente pone las horas.',
+  },
+  todo: 'Todo lo que ya funciona',
+  cierre: '¿Listo? Escribe tu sitio y velo en 2 segundos.',
+} as const;
+
 export type ProductoId = (typeof PRODUCTOS)[number]['id'];
 
 export function producto(id: ProductoId) {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { TiraMarcas, Hero, Diagnostico, Productos, LoDemas } from '@/components/site/Home';
+import { BarraAviso, TiraMarcas, Hero, Pestanas, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -89,13 +89,20 @@ export default function LandingPage() {
   return (
     <div className="md min-h-screen bg-paper text-obsidian">
       <JsonLd data={jsonLdGraph} />
-      <LandingNav />
+      {/* Hito 9 (1-dic-2026): estructura de ClickFunnels. Aviso → menú con un botón → logos → héroe con el campo →
+          pestañas «Tu …» → prueba → para quién → método → la idea → todo lo que ya funciona → cierre → pie. */}
+      <BarraAviso />
+      <LandingNav portada />
       <main>
         <TiraMarcas />
         <Hero />
-        <Diagnostico />
-        <Productos />
-        <LoDemas />
+        <Pestanas />
+        <Prueba />
+        <ParaQuien />
+        <Metodo />
+        <LaIdea />
+        <Todo />
+        <Cierre />
       </main>
       <HomeFooter />
     </div>

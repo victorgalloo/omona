@@ -40,14 +40,27 @@ const LINKS = {
   ],
 };
 
+/**
+ * Portada (Hito 9, 1-dic-2026, estructura de ClickFunnels): pocas ligas y UN solo botón, el mismo de toda la
+ * portada. Las demás páginas siguen con la barra completa.
+ */
+const LINKS_PORTADA = [
+  { href: '#metodo', label: 'Cómo funciona' },
+  { href: '#todo', label: 'Todo lo que ya funciona' },
+  { href: '/blog', label: 'Notas' },
+];
+const BOTON_PORTADA = 'Mide tu negocio gratis';
+
 const AGENDA_MAILTO =
   'mailto:victor@omona.tech?subject=Agendar%20revisi%C3%B3n%20de%20arquitectura%20y%20agentes%20IA%20%E2%80%94%20Omona';
 
 /** `lang="en"` solo cambia a dónde apunta Open source (páginas /about y /en/open-source). */
-export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
+export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en'; portada?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || '/';
-  const links = LINKS[lang];
+  const links = portada ? LINKS_PORTADA : LINKS[lang];
+  const botonHref = portada ? '#verificador' : lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador';
+  const botonTexto = portada ? BOTON_PORTADA : lang === 'en' ? 'Check your site →' : 'Mide tu negocio →';
   const activo = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
@@ -59,7 +72,7 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
             <span className="text-[19px] font-semibold leading-[1.21] tracking-[0.012em] text-obsidian">omona</span>
           </Link>
           {/* Siete enlaces de 16 px, una liga y una píldora de 36 px caben juntos desde xl; abajo, menú. */}
-          <div className="hidden items-center gap-1 xl:flex">
+          <div className={`hidden items-center gap-1 ${portada ? 'lg:flex' : 'xl:flex'}`}>
             {links.map((l) => (
               <Link
                 key={l.href}
@@ -75,19 +88,21 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
           </div>
         </div>
 
-        <div className="hidden shrink-0 items-center gap-5 xl:flex">
-          <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[10px] py-2 text-base text-obsidian/80 transition-colors hover:text-obsidian">
-            {lang === 'en' ? 'Book review' : 'Agendar llamada'}
-          </a>
-          <Link href={lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador'} className="btn-fill btn-chico whitespace-nowrap">
-            {lang === 'en' ? 'Check your site →' : 'Mide tu negocio →'}
+        <div className={`hidden shrink-0 items-center gap-5 ${portada ? 'lg:flex' : 'xl:flex'}`}>
+          {!portada && (
+            <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[10px] py-2 text-base text-obsidian/80 transition-colors hover:text-obsidian">
+              {lang === 'en' ? 'Book review' : 'Agendar llamada'}
+            </a>
+          )}
+          <Link href={botonHref} className="btn-fill btn-chico whitespace-nowrap">
+            {botonTexto}
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-obsidian hover:bg-bruma xl:hidden"
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-obsidian hover:bg-bruma ${portada ? 'lg:hidden' : 'xl:hidden'}`}
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={lang === 'en' ? (open ? 'Close menu' : 'Open menu') : open ? 'Cerrar menú' : 'Abrir menú'}
@@ -97,7 +112,7 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
       </div>
 
       {open && (
-        <div id="menu-movil" className="border-b border-control bg-escarcha px-6 pb-6 pt-2 xl:hidden">
+        <div id="menu-movil" className={`border-b border-control bg-escarcha px-6 pb-6 pt-2 ${portada ? 'lg:hidden' : 'xl:hidden'}`}>
           <ul className="flex flex-col divide-y divide-hair">
             {links.map((l) => (
               <li key={l.href}>
@@ -113,16 +128,14 @@ export function LandingNav({ lang = 'es' }: { lang?: 'es' | 'en' } = {}) {
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-2">
-            <Link
-              href={lang === 'en' ? '/en/speed-to-lead-checker' : '/#verificador'}
-              onClick={() => setOpen(false)}
-              className="btn-fill w-full"
-            >
-              {lang === 'en' ? 'Check your site →' : 'Mide tu negocio →'}
+            <Link href={botonHref} onClick={() => setOpen(false)} className="btn-fill w-full">
+              {botonTexto}
             </Link>
-            <a href={AGENDA_MAILTO} className="btn-ghost w-full">
-              {lang === 'en' ? 'Book review' : 'Agendar llamada'}
-            </a>
+            {!portada && (
+              <a href={AGENDA_MAILTO} className="btn-ghost w-full">
+                {lang === 'en' ? 'Book review' : 'Agendar llamada'}
+              </a>
+            )}
           </div>
         </div>
       )}

@@ -73,7 +73,30 @@ const SUB_COMPACTO = {
   en: 'Enter your domain. In 2 seconds see whether a customer can text you instantly, call with one tap, book a visit and read you in both languages, against 593 Hispanic businesses.',
 };
 
-export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'es' | 'en'; compacto?: boolean }) {
+/** Casilla corta para la variante `campo` (héroe y cierre de la portada: tope de 60 palabras visibles por sección). */
+const AUTH_CORTO = {
+  es: 'Es mi sitio o tengo permiso.',
+  en: 'It is my site or I have permission.',
+};
+
+/**
+ * `campo` (portada con la estructura de ClickFunnels, Hito 9, 1-dic-2026): solo el campo, el botón y la casilla,
+ * sin título ni ejemplos, para empezar desde el héroe y desde el cierre. `id` cambia el ancla (la portada lleva
+ * dos: `verificador` arriba y `empieza` al cierre) y `boton` el texto del botón (el mismo en toda la portada).
+ */
+export function DiagnosticoEmbudo({
+  lang = 'es',
+  compacto = false,
+  campo = false,
+  id = 'verificador',
+  boton,
+}: {
+  lang?: 'es' | 'en';
+  compacto?: boolean;
+  campo?: boolean;
+  id?: string;
+  boton?: string;
+}) {
   const t = COPY[lang];
   const en = lang === 'en';
   const [dominio, setDominio] = useState('');
@@ -131,11 +154,12 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
   )}`;
 
   return (
-    <section id="verificador" aria-labelledby="verificador-heading">
-      {/* En la portada (`compacto`) va centrado bajo el héroe, sin caja; en su página, a la izquierda. */}
+    <section id={id} aria-labelledby={campo ? undefined : `${id}-heading`} aria-label={campo ? t.title : undefined} className={campo ? 'scroll-mt-24' : undefined}>
+      {/* En la portada (`compacto`) va centrado bajo el héroe, sin caja; en su página, a la izquierda. `campo`: sin título. */}
+      {!campo && (
       <div className={compacto ? 'flex flex-col items-center gap-2 text-center' : 'flex flex-col justify-between gap-4 lg:flex-row lg:items-end'}>
         <div>
-          <h2 id="verificador-heading" className={`text-balance text-obsidian ${compacto ? 'mx-auto max-w-[18em] text-titular' : 'text-heading'}`}>
+          <h2 id={`${id}-heading`} className={`text-balance text-obsidian ${compacto ? 'mx-auto max-w-[18em] text-titular' : 'text-heading'}`}>
             {t.title}
           </h2>
           <p className={`text-body text-charcoal ${compacto ? 'mx-auto mt-4 max-w-[56ch]' : 'mt-2 max-w-[68ch]'}`}>{compacto ? SUB_COMPACTO[lang] : t.sub}</p>
@@ -158,13 +182,14 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
           ))}
         </div>
       </div>
+      )}
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void correr(dominio, autorizado);
         }}
-        className={compacto ? 'mx-auto mt-6 max-w-[680px]' : 'mt-6'}
+        className={campo ? 'mx-auto max-w-[680px]' : compacto ? 'mx-auto mt-6 max-w-[680px]' : 'mt-6'}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
@@ -182,12 +207,12 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
             />
           </div>
           <button type="submit" disabled={cargando} className="btn-fill btn-campo shrink-0">
-            {cargando ? t.btnRunning : t.btnRun}
+            {cargando ? t.btnRunning : boton ?? t.btnRun}
           </button>
         </div>
-        <label className={`mt-4 flex cursor-pointer items-start gap-2.5 text-base text-stone ${compacto ? 'text-left sm:justify-center' : ''}`}>
+        <label className={`flex cursor-pointer items-start gap-2.5 text-base text-stone ${campo ? 'mt-3 justify-center text-left' : 'mt-4'} ${compacto ? 'text-left sm:justify-center' : ''}`}>
           <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-azul" />
-          <span>{t.authLabel}</span>
+          <span>{campo ? AUTH_CORTO[lang] : t.authLabel}</span>
         </label>
       </form>
 
@@ -200,7 +225,7 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
       </div>
 
       {res && (
-        <div className="mt-8 tabular-nums">
+        <div className={`mt-8 tabular-nums ${campo ? 'text-left' : ''}`}>
           {/* El resultado principal va en la tarjeta de cifra: bruma, número en tinta. */}
           <div className="bloque-cifra flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -249,7 +274,7 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
             ))}
           </ul>
 
-          <div className={`mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center ${compacto ? 'border-b border-hair pb-6' : 'escenario'}`}>
+          <div className={`mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center ${compacto || campo ? 'border-b border-hair pb-6' : 'escenario'}`}>
             <div className="max-w-[62ch]">
               <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
               <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>
