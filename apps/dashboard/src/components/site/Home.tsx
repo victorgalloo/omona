@@ -557,24 +557,23 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
  * rótulo + un <li> por marca con SOLO su logo o su nombre (`data-marcas` lo lee
  * claridad.py como «[logos] …»). Mismas marcas, archivos y ligas que `Marcas`;
  * la cuadrícula con cifras y el aviso vive en el «ver más» de «Código abierto».
- * En pantallas angostas la fila se desliza de lado en vez de crecer hacia abajo.
+ * Primero las que un dueño de negocio reconoce (Bedrock, Claude, NVIDIA). En el
+ * celular nada se corta ni se desliza: rótulo arriba y las cinco en dos renglones
+ * (≤ 96 px de alto a 390); desde `sm` rótulo y marcas comparten renglón.
  */
 export function TiraMarcas() {
-  const marcas = [...CONTRIBUYO, ...CONSTRUYO_SOBRE];
+  const marcas = [...CONSTRUYO_SOBRE, ...CONTRIBUYO];
   return (
     <section aria-label="Trabajamos con" className="border-b border-hair">
       <Wrap>
-        <div className="flex items-center gap-x-6 py-3">
-          <p className="shrink-0 whitespace-nowrap text-base text-graphite">Trabajamos con</p>
-          <ul
-            data-marcas
-            className="flex min-w-0 items-center gap-x-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
+        <div className="flex flex-col py-1.5 sm:flex-row sm:items-center sm:gap-x-6 sm:py-3">
+          <p className="shrink-0 whitespace-nowrap text-base leading-6 text-graphite">Trabajamos con</p>
+          <ul data-marcas className="flex min-w-0 flex-wrap items-center gap-x-3 sm:gap-x-6">
             {marcas.map((m) => (
               <li key={m.id} className="shrink-0">
                 <a
                   href={m.href}
-                  className="flex h-8 items-center gap-2 whitespace-nowrap text-base font-semibold tracking-[-0.02em] text-graphite transition-colors hover:text-obsidian"
+                  className="flex h-7 items-center gap-2 whitespace-nowrap sm:h-8 text-base font-semibold tracking-[-0.02em] text-graphite transition-colors hover:text-obsidian"
                 >
                   {m.logo ? (
                     <img
