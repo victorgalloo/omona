@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" width="920" height="504" role="img" aria-label="5 digital basics · 534 us hispanic chamber member businesses · share that passes each">
 <rect width="920" height="504" fill="#ffffff"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#111111">
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d1d1f">
 <text x="32" y="36" font-size="10.5" fill="#666666" letter-spacing="0.04em">5 DIGITAL BASICS · 534 US HISPANIC CHAMBER MEMBER BUSINESSES · SHARE THAT PASSES EACH</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#d2d2d7" stroke-width="1"/>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d6d6d6" stroke-width="1"/>
 <text x="32" y="97" font-size="13" font-family="system-ui, -apple-system, sans-serif">AI search ready (score 80+)</text>
 <rect x="360" y="80" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="80" width="203" height="24" rx="3" fill="#6e6e73"/>
+<rect x="360" y="80" width="203" height="24" rx="3" fill="#707070"/>
 <text x="573" y="97" font-size="12">246 · 46.1%</text>
 <text x="32" y="143" font-size="13" font-family="system-ui, -apple-system, sans-serif">Email can&#x27;t be spoofed (SPF + DMARC enforced)</text>
 <rect x="360" y="126" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="126" width="149" height="24" rx="3" fill="#6e6e73"/>
+<rect x="360" y="126" width="149" height="24" rx="3" fill="#707070"/>
 <text x="519" y="143" font-size="12">181 · 33.9%</text>
 <text x="32" y="189" font-size="13" font-family="system-ui, -apple-system, sans-serif">Bilingual website (ES + EN)</text>
 <rect x="360" y="172" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="172" width="110" height="24" rx="3" fill="#6e6e73"/>
+<rect x="360" y="172" width="110" height="24" rx="3" fill="#707070"/>
 <text x="480" y="189" font-size="12">133 · 24.9%</text>
 <text x="32" y="235" font-size="13" font-family="system-ui, -apple-system, sans-serif">Security headers grade C or better</text>
 <rect x="360" y="218" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="218" width="109" height="24" rx="3" fill="#6e6e73"/>
+<rect x="360" y="218" width="109" height="24" rx="3" fill="#707070"/>
 <text x="479" y="235" font-size="12">132 · 24.7%</text>
 <text x="32" y="281" font-size="13" font-family="system-ui, -apple-system, sans-serif">Instant text channel (chat, SMS, WhatsApp)</text>
 <rect x="360" y="264" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="264" width="48" height="24" rx="3" fill="#6e6e73"/>
+<rect x="360" y="264" width="48" height="24" rx="3" fill="#707070"/>
 <text x="418" y="281" font-size="12">58 · 10.9%</text>
-<line x1="32" y1="318" x2="888" y2="318" stroke="#d2d2d7" stroke-width="1"/>
+<line x1="32" y1="318" x2="888" y2="318" stroke="#d6d6d6" stroke-width="1"/>
 <text x="32" y="353" font-size="13" font-family="system-ui, -apple-system, sans-serif">Pass all 5</text>
 <rect x="360" y="336" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="336" width="2" height="24" rx="3" fill="#0053FD"/>
+<rect x="360" y="336" width="2" height="24" rx="3" fill="#0066cc"/>
 <text x="372" y="353" font-size="12">0 · 0.0%</text>
 <text x="32" y="399" font-size="13" font-family="system-ui, -apple-system, sans-serif">Pass 4 of 5</text>
 <rect x="360" y="382" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="382" width="13" height="24" rx="3" fill="#0053FD"/>
+<rect x="360" y="382" width="13" height="24" rx="3" fill="#0066cc"/>
 <text x="383" y="399" font-size="12">16 · 3.0%</text>
 <text x="32" y="445" font-size="13" font-family="system-ui, -apple-system, sans-serif">Pass none</text>
 <rect x="360" y="428" width="440" height="24" rx="3" fill="#f0f0f0"/>
-<rect x="360" y="428" width="99" height="24" rx="3" fill="#111111"/>
+<rect x="360" y="428" width="99" height="24" rx="3" fill="#1d1d1f"/>
 <text x="469" y="445" font-size="12">120 · 22.5%</text>
 <text x="32" y="490" font-size="10" fill="#666666">Passive reads, 0 LLM tokens · FWHCC (TX) + SHCCNJ (NJ) members · Nov 26-28, 2026 · omona.tech</text>
 </g>

@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" role="img" aria-label="Of 597 Hispanic-owned US business homepages: 16.8% link to their Google Business Profile, 4.4% show reviews on the page, 2.8% give a direct link to leave a Google review and 2.3% link to Yelp.">
 <rect width="920" height="270" fill="#ffffff"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#111111">
-<text x="32" y="36" font-size="11" fill="#6e6e73" letter-spacing="0.06em">WHAT 597 HISPANIC-OWNED US BUSINESS HOMEPAGES DO WITH REVIEWS · NOV 30, 2026</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#d2d2d7" stroke-width="1"/>
-<text x="32" y="86" font-size="13" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to their Google Business Profile</text>
-<rect x="440" y="72" width="380" height="18" rx="3" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
-<rect x="440" y="72" width="63.8" height="18" rx="3" fill="#6e6e73"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d1d1f">
+<text x="32" y="36" font-size="11" fill="#707070" letter-spacing="0.06em">WHAT 597 HISPANIC-OWNED US BUSINESS HOMEPAGES DO WITH REVIEWS · NOV 30, 2026</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="86" font-size="13" fill="#1d1d1f" font-family="system-ui, -apple-system, sans-serif">Link to their Google Business Profile</text>
+<rect x="440" y="72" width="380" height="18" rx="3" fill="#ffffff" stroke="#d6d6d6" stroke-width="1"/>
+<rect x="440" y="72" width="63.8" height="18" rx="3" fill="#707070"/>
 <text x="832" y="86" font-size="13">16.8% (100)</text>
-<text x="32" y="126" font-size="13" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Show reviews on the page</text>
-<rect x="440" y="112" width="380" height="18" rx="3" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
-<rect x="440" y="112" width="16.7" height="18" rx="3" fill="#6e6e73"/>
+<text x="32" y="126" font-size="13" fill="#1d1d1f" font-family="system-ui, -apple-system, sans-serif">Show reviews on the page</text>
+<rect x="440" y="112" width="380" height="18" rx="3" fill="#ffffff" stroke="#d6d6d6" stroke-width="1"/>
+<rect x="440" y="112" width="16.7" height="18" rx="3" fill="#707070"/>
 <text x="832" y="126" font-size="13">4.4% (26)</text>
-<text x="32" y="166" font-size="13" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Direct link to leave a Google review</text>
-<rect x="440" y="152" width="380" height="18" rx="3" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
-<rect x="440" y="152" width="10.6" height="18" rx="3" fill="#0053FD"/>
+<text x="32" y="166" font-size="13" fill="#1d1d1f" font-family="system-ui, -apple-system, sans-serif">Direct link to leave a Google review</text>
+<rect x="440" y="152" width="380" height="18" rx="3" fill="#ffffff" stroke="#d6d6d6" stroke-width="1"/>
+<rect x="440" y="152" width="10.6" height="18" rx="3" fill="#0066cc"/>
 <text x="832" y="166" font-size="13">2.8% (17)</text>
-<text x="32" y="206" font-size="13" fill="#111111" font-family="system-ui, -apple-system, sans-serif">Link to their Yelp page</text>
-<rect x="440" y="192" width="380" height="18" rx="3" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
-<rect x="440" y="192" width="8.7" height="18" rx="3" fill="#6e6e73"/>
+<text x="32" y="206" font-size="13" fill="#1d1d1f" font-family="system-ui, -apple-system, sans-serif">Link to their Yelp page</text>
+<rect x="440" y="192" width="380" height="18" rx="3" fill="#ffffff" stroke="#d6d6d6" stroke-width="1"/>
+<rect x="440" y="192" width="8.7" height="18" rx="3" fill="#707070"/>
 <text x="832" y="206" font-size="13">2.3% (14)</text>
-<text x="32" y="252" font-size="11" fill="#6e6e73">One visit per homepage, Nov 30, 2026. Floor: what loads with JavaScript is not counted. omona.tech</text>
+<text x="32" y="252" font-size="11" fill="#707070">One visit per homepage, Nov 30, 2026. Floor: what loads with JavaScript is not counted. omona.tech</text>
 </g></svg>
