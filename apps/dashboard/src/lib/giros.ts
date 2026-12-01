@@ -53,6 +53,12 @@ export type GiroTexto = {
   guias: Liga[];
   servicio: string; // serviceType del JSON-LD
   audiencia: string;
+  /** Pitch, paso 1: primera línea visible = el problema del cliente (si falta, se pinta `eyebrow`). */
+  tension?: string;
+  /** Pitch, paso 3: una cifra propia con muestra y fecha bajo el h1, ligada a su fuente. */
+  dato?: { texto: string; fuente: Liga };
+  /** Rótulo de la franja de correo (si falta, el de siempre). */
+  puenteEyebrow?: string;
 };
 
 const MAIL_ES =
@@ -342,5 +348,325 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
     ],
     servicio: 'Bilingual AI answering service for contractors',
     audiencia: 'Hispanic-owned contractors and home service trades in the United States (plumbing, HVAC, electrical, roofing, remodeling)',
+  },
+};
+
+
+/*
+ * Finanzas y seguros (frente 2, segundo giro). Cifras de la categoría
+ * «finance-insurance» de las mismas cámaras (FWHCC TX + SHCCNJ NJ): 88 portadas
+ * activas (embudo, 26-nov-2026), 82 con texto (precios, 28-nov-2026) y 91 con
+ * correo (medicion_us_hispanos.json, 26-nov-2026). La categoría incluye bancos y
+ * cooperativas: se dice en la página. En esta página la IA se llama «recepcionista»
+ * o «programa», nunca «agente»: el cliente es agente de seguros.
+ */
+const MAIL_SEG_ES =
+  'mailto:victor@omona.tech?subject=Recepcionista%20biling%C3%BCe%20para%20seguros%20e%20impuestos%20%E2%80%94%20Omona';
+const MAIL_SEG_EN =
+  'mailto:victor@omona.tech?subject=Answering%20service%20for%20insurance%20and%20tax%20offices%20%E2%80%94%20Omona';
+
+export const SEGUROS: Record<GiroLang, GiroTexto> = {
+  es: {
+    path: '/comercial-ia/seguros-e-impuestos',
+    other: { href: '/en/commercial-ai/insurance-agencies', label: 'English (US)' },
+    title: 'Recepcionista bilingüe para agencias de seguros | Omona',
+    description:
+      'Contesta en español o inglés en menos de un minuto a quien pide una cotización de seguro o una cita de impuestos. Sin inventar precios; el caso pasa a ti.',
+    eyebrow: 'Por giro · Seguros, impuestos y contabilidad · EE. UU.',
+    tension: 'Si nadie contesta cuando te piden una cotización, el cliente le escribe a la siguiente agencia.',
+    h1: 'Recepcionista bilingüe para agencias de seguros y oficinas de impuestos.',
+    dato: {
+      texto:
+        'Revisamos las páginas de 88 negocios hispanos de finanzas y seguros en EE. UU. en noviembre de 2026. Solo el 6.8 % (6 de 88) contesta por mensaje al instante y en los dos idiomas.',
+      fuente: { href: '#datos', label: 'Cómo lo medimos ↓' },
+    },
+    sub: 'Tus clientes escriben antes de llamar y muchos cambian de idioma a media plática. Hoy un programa de IA contesta de día y de noche, pregunta una cosa a la vez y te pasa el caso con un resumen. La venta sigue siendo tuya: precios, pólizas y consejos los das tú.',
+    ctaTool: { href: '/verificador-embudo-bilingue', label: 'Mide tu página gratis →' },
+    ctaMail: { href: MAIL_SEG_ES, label: 'Escribir a Victor →' },
+    dataEyebrow: 'Medición propia · 88 páginas de finanzas y seguros · noviembre de 2026',
+    dataSub:
+      'Leímos la página principal de los negocios de finanzas y seguros de dos cámaras de comercio hispanas: Fort Worth (Texas) y Nueva Jersey. Hay agencias de seguros, contadores, preparadores de impuestos, bancos y cooperativas. No llenamos ningún formulario.',
+    metrics: [
+      ['13.6 %', 'contesta por mensaje al instante: chat, mensaje de texto o WhatsApp (12 de 88)'],
+      ['35.2 %', 'solo ofrece el teléfono para un contacto rápido (31 de 88)'],
+      ['25.0 %', 'no muestra ninguna forma de contacto en su página principal (22 de 88)'],
+      ['27.3 %', 'tiene su página en español y en inglés (24 de 88)'],
+      ['6.8 %', 'hace las dos cosas: contesta al instante y en los dos idiomas (6 de 88)'],
+      ['78.0 %', 'no publica ningún precio ni liga a precios (64 de 82 páginas con texto)'],
+    ],
+    dataNota:
+      'Algunos chats aparecen hasta que la página termina de cargar y esta lectura no los ve. Por eso las cifras de mensaje al instante pueden quedarse cortas. El detalle por negocio es privado; aquí solo hay totales.',
+    porqueH: 'Por qué la agencia pierde al cliente en el primer minuto',
+    porque: [
+      'Quien busca seguro de auto o alguien que le haga sus impuestos pregunta en varios lados a la vez. Si cae en el buzón, le escribe al siguiente. Tú estás con otro cliente y devuelves la llamada una hora después.',
+      'En la medición, 2 de cada 3 de estos negocios (65.9 %) no contestan al instante ni ofrecen los dos idiomas. Harvard Business Review revisó 2,241 empresas de EE. UU. y la primera respuesta tardaba 42 horas en promedio. Las que contestaban en menos de una hora tenían casi 7 veces más probabilidad de avanzar con el cliente.',
+    ],
+    porqueFuente: { href: HBR, label: 'Fuente: Harvard Business Review, marzo de 2011' },
+    oficiosH: 'Qué pregunta primero la recepcionista en cada tipo de oficina',
+    oficiosSub:
+      'Una sola pregunta por mensaje. La primera separa lo urgente de una cotización. Cuándo pasa el caso a una persona lo deciden reglas fijas, no la IA.',
+    oficiosCols: ['Tipo de oficina', 'Primera pregunta', 'Pasa a una persona en cuanto…'],
+    oficios: [
+      ['Seguro de auto', '¿Busca una póliza nueva o ya tiene una con nosotros?', 'hubo un choque (si hay heridos: primero el 911) o el cliente quiere cancelar'],
+      ['Seguro de casa o de negocio', '¿Qué quiere asegurar y en qué código postal?', 'quiere reportar un daño o su póliza vence hoy'],
+      ['Seguro de vida y de salud', '¿La cobertura es para usted o para su familia?', 'pregunta qué plan le conviene: eso lo contesta una persona con licencia'],
+      ['Preparación de impuestos', '¿Es su declaración personal o la de un negocio?', 'recibió una carta del IRS (la oficina de impuestos del gobierno) o tiene una fecha límite esta semana'],
+      ['Contabilidad y nómina', '¿Quiere que le llevemos las cuentas cada mes o es algo de una sola vez?', 'es un cliente actual con un problema de nómina o de pagos'],
+      ['Préstamos e hipotecas', '¿Es para comprar, para refinanciar o un préstamo para su negocio?', 'pide una tasa o una aprobación: eso lo da la persona autorizada'],
+    ],
+    guionH: 'Muestra: el mensaje que sale tras una llamada perdida, en los dos idiomas',
+    guionSub:
+      'Es un texto fijo, escrito por ti, que sale por mensaje de texto o WhatsApp cuando no alcanzas a contestar. El cliente elige idioma con una letra y la plática sigue en ese idioma.',
+    guion: [
+      {
+        rotulo: 'Primer mensaje (en los dos idiomas)',
+        texto:
+          'Hola, le escribe [Agencia]. Vimos su llamada y estamos con un cliente. ¿Seguimos en español (E) o en inglés (I)?\nHi, this is [Agency]. We saw your call and we are with a client. Reply E for Spanish or I for English.',
+      },
+      {
+        rotulo: 'Si contesta E',
+        texto: 'Gracias. ¿Nos busca por un seguro nuevo, por una póliza que ya tiene o por sus impuestos?',
+      },
+      {
+        rotulo: 'Si es un seguro nuevo',
+        texto:
+          '¿Qué quiere asegurar (auto, casa, negocio o vida) y en qué código postal? Con eso [Nombre] le prepara opciones. El precio se lo da [Nombre].',
+      },
+      {
+        rotulo: 'Lo que te llega a tu WhatsApp',
+        texto:
+          'Resumen: seguro de auto · nuevo · 2 carros · código postal 77036 · español · su póliza actual vence el día 15 · prefiere llamada después de las 6 pm. No se le dio ningún precio.',
+      },
+    ],
+    etapasH: 'Qué armamos para una agencia de seguros o una oficina de impuestos',
+    etapas: [
+      {
+        k: '01',
+        h: 'Contesta en todos lados',
+        p: 'Llamada perdida, mensaje de texto, WhatsApp, formulario y Google llegan a un solo lugar. Cada cliente recibe respuesta en menos de 60 segundos, de día o de noche.',
+      },
+      {
+        k: '02',
+        h: 'Pregunta una cosa a la vez',
+        p: 'Qué quiere asegurar o declarar, para quién, el código postal y cuándo vence lo que ya tiene. Lo que necesitas para cotizar, sin un formulario de 12 casillas.',
+      },
+      {
+        k: '03',
+        h: 'Solo dice los precios que tú apruebas',
+        p: 'Si un precio no está en tu lista, no lo dice. Esa regla está escrita en el programa, no se la dejamos a la IA. Agenda una llamada contigo y la cotización la das tú.',
+      },
+      {
+        k: '04',
+        h: 'Te pasa el caso con un resumen',
+        p: 'Un daño, una carta del IRS o un cliente molesto pasan directo a ti, con todo lo que ya contó. El resumen te llega por WhatsApp o mensaje de texto. Nadie le vuelve a preguntar lo mismo.',
+      },
+    ],
+    candadosH: 'Lo que la recepcionista nunca hace',
+    candados: [
+      'Dar un precio, una cobertura o una tasa que no esté en tu lista aprobada.',
+      'Recomendar una póliza o dar un consejo de impuestos: eso lo hace una persona con licencia.',
+      'Pedir por mensaje el número de Seguro Social, el número de impuestos, la tarjeta o la cuenta del banco.',
+      'Escribirle por mensaje a quien no dio permiso, o seguir escribiendo cuando el cliente pidió que no.',
+    ],
+    puenteEyebrow: 'También cuida tu correo',
+    puenteH: 'Si mandas pólizas y facturas por correo, alguien puede mandarlas a tu nombre',
+    puenteP:
+      'Revisamos también el correo de 91 de estos negocios. 41 (45.1 %) no tienen activo el candado que evita correos falsos con su nombre (DMARC). Así llega una factura o un cambio de cuenta «de tu parte» que tú nunca mandaste.',
+    puenteLigas: [
+      { href: '/blog/plan-wisp-irs-ftc-safeguards-preparadores-impuestos', label: 'Plan de seguridad para preparadores de impuestos →' },
+      { href: '/verificador-dmarc-spf', label: 'Revisa tu correo gratis →' },
+    ],
+    faqH: 'Preguntas frecuentes',
+    faq: [
+      {
+        q: '¿Qué es una recepcionista bilingüe con IA para una agencia de seguros?',
+        a: 'Es un programa que contesta tus llamadas perdidas, mensajes de texto, WhatsApp y formularios en español o en inglés en menos de un minuto. Hace las preguntas para cotizar y te pasa el caso con un resumen.',
+      },
+      {
+        q: '¿Puede cotizar o recomendar una póliza?',
+        a: 'No. Solo repite los precios que tú apruebes por escrito. En la medición, 78 % de estos negocios no publica ningún precio, así que por defecto agenda una llamada contigo. Recomendar una póliza le toca a una persona con licencia.',
+      },
+      {
+        q: '¿Sirve en temporada de impuestos?',
+        a: 'Es cuando más ayuda. Contesta a todos al mismo tiempo, separa la declaración personal de la de negocio, manda la lista de papeles y agenda la cita. Las cartas del IRS y las fechas límite pasan a una persona.',
+      },
+      {
+        q: '¿Pide datos personales por mensaje?',
+        a: 'No pide número de Seguro Social, número de impuestos, tarjetas ni cuentas por mensaje. Esos datos se piden en tu oficina o en el sistema seguro que ya usas.',
+      },
+      {
+        q: '¿Funciona por WhatsApp y por mensaje de texto en Estados Unidos?',
+        a: 'Sí. Para mensajes de texto, tu número se registra con las compañías de teléfono y solo se le escribe a quien dio permiso. En WhatsApp se usa la versión para negocios, con la aceptación del cliente.',
+      },
+      {
+        q: '¿Cuánto cuesta?',
+        a: 'Todavía no hay un precio publicado. Depende de cuántos canales y cuántos mensajes atiende tu oficina. Escríbele a Victor y te dice cuánto sería para la tuya.',
+      },
+      {
+        q: '¿Cómo sé cómo está hoy mi página?',
+        a: 'Con el verificador gratis: en 2 segundos revisa 7 cosas, como el mensaje al instante, el botón para llamar, las citas y los dos idiomas. Luego te compara con 593 negocios hispanos de EE. UU.',
+      },
+    ],
+    guiasH: 'Para seguir leyendo',
+    guias: [
+      { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Recepcionista bilingüe con IA (593 páginas)' },
+      { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Cómo pasar el cliente de la IA a una persona sin inventar precios' },
+      { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe para contratistas' },
+      { href: '/comercial-ia', label: 'Procesos comerciales + IA' },
+    ],
+    servicio: 'Recepcionista bilingüe con IA para agencias de seguros y oficinas de impuestos',
+    audiencia:
+      'Agencias de seguros, preparadores de impuestos, contadores y oficinas de préstamos hispanas en Estados Unidos',
+  },
+  en: {
+    path: '/en/commercial-ai/insurance-agencies',
+    other: { href: '/comercial-ia/seguros-e-impuestos', label: 'Español (EE. UU.)' },
+    title: 'AI Answering Service for Insurance Agents | Omona',
+    description:
+      'Answering service for insurance agents and tax offices: replies in English or Spanish in under a minute, never invents a quote, hands you the case.',
+    eyebrow: 'By industry · Insurance, tax & accounting · US',
+    tension: 'When nobody picks up, the person asking for a quote texts the next agency.',
+    h1: 'AI answering service for insurance agents and tax offices, in English and Spanish.',
+    dato: {
+      texto:
+        'We checked the websites of 88 Hispanic-owned finance and insurance businesses in the US in November 2026. Only 6.8% (6 of 88) reply by text right away and in both languages.',
+      fuente: { href: '#datos', label: 'How we measured ↓' },
+    },
+    sub: 'Your clients text before they call, and many switch languages mid-conversation. Today an AI receptionist answers day and night, asks one thing at a time and hands you the case with a summary. The sale stays yours: prices, policies and advice come from you.',
+    ctaTool: { href: '/en/speed-to-lead-checker', label: 'Check your website free →' },
+    ctaMail: { href: MAIL_SEG_EN, label: 'Email Victor →' },
+    dataEyebrow: 'Original data · 88 finance and insurance websites · November 2026',
+    dataSub:
+      'We read the homepage of every finance and insurance member of two Hispanic chambers of commerce: Fort Worth (Texas) and New Jersey. They include insurance agencies, accountants, tax preparers, banks and credit unions. No forms were submitted.',
+    metrics: [
+      ['13.6%', 'reply by text right away: chat, SMS or WhatsApp (12 of 88)'],
+      ['35.2%', 'offer only the phone as a fast way to reach them (31 of 88)'],
+      ['25.0%', 'show no way to contact them on the homepage (22 of 88)'],
+      ['27.3%', 'have their website in both Spanish and English (24 of 88)'],
+      ['6.8%', 'do both: reply right away and in both languages (6 of 88)'],
+      ['78.0%', 'publish no price and no link to prices (64 of 82 sites with text)'],
+    ],
+    dataNota:
+      'Some chat windows only appear after the page finishes loading, and this read cannot see them. So the instant-reply figures may run a little low. Per-business detail stays private; only totals are published.',
+    porqueH: 'Why an agency loses the client in the first minute',
+    porque: [
+      'Someone shopping for car insurance or a tax preparer asks several offices at once. If the call goes to voicemail, they text the next one. You are with another client and call back an hour later.',
+      'In our measurement, 2 in 3 of these businesses (65.9%) neither reply right away nor offer both languages. Harvard Business Review audited 2,241 US companies and the first reply took 42 hours on average. Firms that replied within an hour were nearly 7 times as likely to move forward with the customer.',
+    ],
+    porqueFuente: { href: HBR, label: 'Source: The Short Life of Online Sales Leads, Harvard Business Review, March 2011' },
+    oficiosH: 'What the receptionist asks first, by type of office',
+    oficiosSub:
+      'One question per message. The first one separates what is urgent from a quote. Fixed rules, not the AI, decide when a case goes to a person.',
+    oficiosCols: ['Type of office', 'First question', 'Hands off to a person as soon as…'],
+    oficios: [
+      ['Auto insurance', 'Are you looking for a new policy, or do you already have one with us?', 'there was a crash (if anyone is hurt: 911 first) or the client wants to cancel'],
+      ['Home or business insurance', 'What would you like to insure, and in which ZIP code?', 'they want to report damage or their policy expires today'],
+      ['Life and health insurance', 'Is the coverage for you or for your family?', 'they ask which plan is right for them: a licensed person answers that'],
+      ['Tax preparation', 'Is this a personal return or a business return?', 'they got a letter from the IRS or have a deadline this week'],
+      ['Accounting and payroll', 'Do you need monthly bookkeeping or a one-time job?', 'it is a current client with a payroll or payment problem'],
+      ['Loans and mortgages', 'Is it to buy, to refinance, or a business loan?', 'they ask for a rate or an approval: the authorized person gives that'],
+    ],
+    guionH: 'Sample: the text that goes out after a missed call, in both languages',
+    guionSub:
+      'A fixed message you write once, sent by SMS or WhatsApp when you cannot pick up. The client picks a language with one letter and the conversation continues in it.',
+    guion: [
+      {
+        rotulo: 'First message (both languages)',
+        texto:
+          'Hi, this is [Agency]. We saw your call and we are with a client. Reply E for Spanish or I for English.\nHola, le escribe [Agencia]. Vimos su llamada y estamos con un cliente. ¿Seguimos en español (E) o en inglés (I)?',
+      },
+      {
+        rotulo: 'If they reply I',
+        texto: 'Thanks. Are you reaching out about a new policy, a policy you already have, or your taxes?',
+      },
+      {
+        rotulo: 'If it is a new policy',
+        texto:
+          'What would you like to insure (car, home, business or life) and in which ZIP code? With that, [Name] will prepare options for you. [Name] will give you the price.',
+      },
+      {
+        rotulo: 'What lands on your WhatsApp or phone',
+        texto:
+          'Summary: auto insurance · new · 2 cars · ZIP 77036 · English · current policy expires on the 15th · prefers a call after 6 pm. No price was given.',
+      },
+    ],
+    etapasH: 'What we set up for an insurance agency or tax office',
+    etapas: [
+      {
+        k: '01',
+        h: 'Answers everywhere',
+        p: 'Missed calls, texts, WhatsApp, web forms and Google land in one place. Every client gets a reply in under 60 seconds, day or night.',
+      },
+      {
+        k: '02',
+        h: 'Asks one thing at a time',
+        p: 'What they want to insure or file, for whom, the ZIP code and when their current policy ends. What you need to quote, without a 12-field form.',
+      },
+      {
+        k: '03',
+        h: 'Only says prices you approve',
+        p: 'If a price is not on your list, it is never said. That rule is written into the program; it is not left to the AI. It books a call with you and you give the quote.',
+      },
+      {
+        k: '04',
+        h: 'Hands you the case with a summary',
+        p: 'A damage report, an IRS letter or an upset client goes straight to you, with everything they already said. The summary reaches you by WhatsApp or text. Nobody asks them twice.',
+      },
+    ],
+    candadosH: 'What the receptionist never does',
+    candados: [
+      'Give a price, coverage or rate that is not on your approved list.',
+      'Recommend a policy or give tax advice: a licensed person does that.',
+      'Ask by text for a Social Security number, a taxpayer number, a card or a bank account.',
+      'Text anyone who did not give permission, or keep texting after the client asked to stop.',
+    ],
+    puenteEyebrow: 'Protect your email too',
+    puenteH: 'If you send policies and invoices by email, someone can send them in your name',
+    puenteP:
+      'We also checked the email of 91 of these businesses. 41 (45.1%) have not turned on the lock that stops fake emails in their name (DMARC). That is how an invoice or a bank change “from you” arrives that you never sent.',
+    puenteLigas: [
+      { href: '/blog/irs-wisp-ftc-safeguards-tax-preparers', label: 'Security plan for tax preparers →' },
+      { href: '/en/dmarc-spf-checker', label: 'Check your email free →' },
+    ],
+    faqH: 'Frequently asked questions',
+    faq: [
+      {
+        q: 'What is an AI answering service for insurance agents?',
+        a: 'It is a program that answers your missed calls, texts, WhatsApp and web forms in English or Spanish in under a minute. It asks the questions you need to quote and hands you the case with a summary.',
+      },
+      {
+        q: 'Can it quote or recommend a policy?',
+        a: 'No. It only repeats prices you approve in writing. In our measurement 78% of these businesses publish no price, so by default it books a call with you. Recommending a policy is for a licensed person.',
+      },
+      {
+        q: 'Does it help during tax season?',
+        a: 'That is when it helps most. It answers everyone at the same time, separates personal from business returns, sends the document checklist and books the appointment. IRS letters and deadlines go to a person.',
+      },
+      {
+        q: 'Does it ask for personal data by text?',
+        a: 'It never asks for Social Security numbers, taxpayer numbers, cards or bank accounts by text. Those are collected at your office or in the secure system you already use.',
+      },
+      {
+        q: 'Does it work over WhatsApp and SMS in the United States?',
+        a: 'Yes. For SMS, your number is registered with the phone carriers and it only texts people who gave permission. On WhatsApp it uses the business version, with the client’s opt-in.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'There is no published price yet. It depends on how many channels and messages your office handles. Email Victor and he will tell you what it would be for yours.',
+      },
+      {
+        q: 'How do I see where my website stands today?',
+        a: 'Use the free checker: in 2 seconds it reviews 7 things, like instant text, click-to-call, booking and both languages. Then it compares you with 593 Hispanic-owned US businesses.',
+      },
+    ],
+    guiasH: 'Keep reading',
+    guias: [
+      { href: '/blog/bilingual-answering-service-ai-small-business', label: 'Bilingual answering service guide (593 sites)' },
+      { href: '/blog/ai-to-human-handoff-sales-guardrails', label: 'Passing a client from AI to a person without invented prices' },
+      { href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors' },
+      { href: '/en/commercial-ai', label: 'Bilingual commercial AI' },
+    ],
+    servicio: 'AI answering service for insurance agents and tax offices',
+    audiencia: 'Hispanic-owned insurance agencies, tax preparers, accounting firms and loan offices in the United States',
   },
 };

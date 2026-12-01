@@ -71,6 +71,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/comercial-ia/seguros-e-impuestos', '/en/commercial-ai/insurance-agencies'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/comercial-ia/seguros-e-impuestos`,
+          'es-MX': `${baseUrl}/comercial-ia/seguros-e-impuestos`,
+          'en-US': `${baseUrl}/en/commercial-ai/insurance-agencies`,
+          en: `${baseUrl}/en/commercial-ai/insurance-agencies`,
+          'x-default': `${baseUrl}/comercial-ia/seguros-e-impuestos`,
+        },
+      },
+    })),
     ...['/verificador-embudo-bilingue', '/en/speed-to-lead-checker'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

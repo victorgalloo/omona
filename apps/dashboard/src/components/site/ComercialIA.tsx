@@ -57,7 +57,10 @@ const T = {
     stagesGuideCta: 'Traspaso de IA a humano sin inventar precios →',
     stagesGuideHref: '/blog/traspaso-ia-a-vendedor-humano-candados-precios',
     giroLead: 'Por giro:',
-    giros: [{ href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe con IA para contratistas →' }],
+    giros: [
+      { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe con IA para contratistas →' },
+      { href: '/comercial-ia/seguros-e-impuestos', label: 'Recepcionista bilingüe para agencias de seguros e impuestos →' },
+    ],
     stages: [
       {
         k: '01',
@@ -133,7 +136,10 @@ const T = {
     stagesGuideCta: 'AI-to-human handoff without invented prices →',
     stagesGuideHref: '/blog/ai-to-human-handoff-sales-guardrails',
     giroLead: 'By industry:',
-    giros: [{ href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors →' }],
+    giros: [
+      { href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors →' },
+      { href: '/en/commercial-ai/insurance-agencies', label: 'Answering service for insurance agents and tax offices →' },
+    ],
     stages: [
       {
         k: '01',

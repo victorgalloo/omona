@@ -105,12 +105,28 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
         <header className="pb-12 pt-14 sm:pb-16 sm:pt-24">
           <Wrap>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <Eyebrow>{t.eyebrow}</Eyebrow>
+              {t.tension ? (
+                // Pitch, paso 1: la página abre con el problema del cliente, no con un rótulo.
+                <p className="mb-3 max-w-[48ch] text-balance text-[19px] font-semibold leading-[1.25] text-obsidian sm:text-[21px]">
+                  {t.tension}
+                </p>
+              ) : (
+                <Eyebrow>{t.eyebrow}</Eyebrow>
+              )}
               <Link href={t.other.href} hrefLang={en ? 'es-US' : 'en-US'} className="mono-label text-stone hover:text-obsidian">
                 {t.other.label} →
               </Link>
             </div>
             <h1 className="max-w-[24ch] text-heading-lg text-balance text-obsidian">{t.h1}</h1>
+            {t.dato ? (
+              // Pitch, paso 3: una sola cifra propia, con su muestra y fecha, junto al titular.
+              <p className="mt-5 max-w-[60ch] text-pretty text-body leading-[1.5] text-stone">
+                {t.dato.texto}{' '}
+                <a href={t.dato.fuente.href} className={liga}>
+                  {t.dato.fuente.label}
+                </a>
+              </p>
+            ) : null}
             <p className="mt-6 max-w-[64ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={t.ctaTool.href} className="btn-fill">
@@ -121,7 +137,7 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
               </a>
             </div>
 
-            <div className="mt-14 border-t border-hair pt-6">
+            <div id="datos" className="mt-14 scroll-mt-24 border-t border-hair pt-6">
               <p className="mono-label text-graphite">{t.dataEyebrow}</p>
               <p className="mt-1.5 max-w-[72ch] text-base leading-[1.5] text-stone">{t.dataSub}</p>
               <dl className="mt-5 grid border-b border-hair tabular-nums sm:grid-cols-2 lg:grid-cols-3">
@@ -240,7 +256,7 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
         <section className="py-10 sm:py-14" aria-labelledby="giro-puente">
           <Wrap>
             <div className="border-y border-hair py-8">
-              <Eyebrow>{en ? 'Area 02 · Connected practice' : 'Área 02 · Práctica conectada'}</Eyebrow>
+              <Eyebrow>{t.puenteEyebrow ?? (en ? 'Area 02 · Connected practice' : 'Área 02 · Práctica conectada')}</Eyebrow>
               <h2 id="giro-puente" className="max-w-[40ch] text-sub font-semibold text-obsidian">
                 {t.puenteH}
               </h2>

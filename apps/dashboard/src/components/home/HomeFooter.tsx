@@ -30,6 +30,8 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/commercial-ai', label: 'Commercial + AI (EN)' },
       { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe para contratistas' },
       { href: '/en/commercial-ai/contractors', label: 'Contractor Answering Service (EN)' },
+      { href: '/comercial-ia/seguros-e-impuestos', label: 'Recepcionista para seguros e impuestos' },
+      { href: '/en/commercial-ai/insurance-agencies', label: 'Insurance Agent Answering Service (EN)' },
       { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-Lead Checker (EN)' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón' },
