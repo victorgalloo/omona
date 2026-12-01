@@ -275,7 +275,7 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
               <dl className="mt-5 grid divide-y divide-hair border-y border-hair tabular-nums sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
                 {t.metrics.map(([val, label], idx) => (
                   <div key={val + label} className={`py-5 ${idx > 0 ? 'lg:pl-6' : ''} ${idx < 3 ? 'lg:pr-6' : ''}`}>
-                    <dt className="text-titular-chico font-semibold leading-none text-azul">{val}</dt>
+                    <dt className="text-titular-chico font-semibold leading-none text-obsidian">{val}</dt>
                     <dd className="mt-2 text-base leading-[1.45] text-charcoal">{label}</dd>
                   </div>
                 ))}

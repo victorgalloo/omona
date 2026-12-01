@@ -230,7 +230,7 @@ export function NotasIndex() {
       </div>
       <div className="mt-8 grid gap-3 md:grid-cols-3">
         {notas.map((n) => (
-          <Link key={n.slug} href={`/blog/${n.slug}`} className="ring-card group flex flex-col p-5 transition-colors hover:border-obsidian">
+          <Link key={n.slug} href={`/blog/${n.slug}`} className="ring-card group flex flex-col p-5">
             <p className="mono-label text-graphite">{fechaCorta(n.date)}</p>
             <h3 className="mt-4 text-sub font-semibold text-obsidian group-hover:text-azul">{n.title}</h3>
             <p className="mt-3 line-clamp-3 text-base text-charcoal">{n.description}</p>

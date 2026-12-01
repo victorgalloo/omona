@@ -132,14 +132,15 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
 
   return (
     <section id="verificador" aria-labelledby="verificador-heading">
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      {/* En la portada (`compacto`) va centrado bajo el héroe, sin caja; en su página, a la izquierda. */}
+      <div className={compacto ? 'flex flex-col items-center gap-2 text-center' : 'flex flex-col justify-between gap-4 lg:flex-row lg:items-end'}>
         <div>
-          <h2 id="verificador-heading" className="text-balance text-heading text-obsidian">
+          <h2 id="verificador-heading" className={`text-balance text-obsidian ${compacto ? 'mx-auto max-w-[18em] text-titular' : 'text-heading'}`}>
             {t.title}
           </h2>
-          <p className="mt-2 max-w-[68ch] text-body text-charcoal">{compacto ? SUB_COMPACTO[lang] : t.sub}</p>
+          <p className={`text-body text-charcoal ${compacto ? 'mx-auto mt-4 max-w-[56ch]' : 'mt-2 max-w-[68ch]'}`}>{compacto ? SUB_COMPACTO[lang] : t.sub}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-stone lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap">
+        <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-stone ${compacto ? 'justify-center' : 'lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap'}`}>
           <span>{en ? 'Try example:' : 'Probar ejemplo:'}</span>
           {['omona.tech', 'ushcc.com'].map((ej) => (
             <button
@@ -150,7 +151,7 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
                 setAutorizado(true);
                 void correr(ej, true);
               }}
-              className="liga min-h-[44px] underline underline-offset-4"
+              className="liga min-h-[44px]"
             >
               {ej}
             </button>
@@ -163,11 +164,11 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
           e.preventDefault();
           void correr(dominio, autorizado);
         }}
-        className="mt-6"
+        className={compacto ? 'mx-auto mt-6 max-w-[680px]' : 'mt-6'}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
-            <span className="select-none font-mono text-body text-graphite">https://</span>
+            <span className="select-none text-body text-graphite">https://</span>
             <input
               type="text"
               required
@@ -177,14 +178,14 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
               aria-label={t.placeholder}
               autoCapitalize="none"
               spellCheck={false}
-              className="min-h-[45px] w-full min-w-0 bg-transparent pl-1 font-mono text-body text-obsidian placeholder:text-graphite focus:outline-none"
+              className="min-h-[46px] w-full min-w-0 bg-transparent text-body text-obsidian placeholder:text-graphite focus:outline-none"
             />
           </div>
-          <button type="submit" disabled={cargando} className="btn-fill min-h-[48px] shrink-0">
+          <button type="submit" disabled={cargando} className="btn-fill btn-campo shrink-0">
             {cargando ? t.btnRunning : t.btnRun}
           </button>
         </div>
-        <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-base text-stone">
+        <label className={`mt-4 flex cursor-pointer items-start gap-2.5 text-base text-stone ${compacto ? 'text-left sm:justify-center' : ''}`}>
           <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-azul" />
           <span>{t.authLabel}</span>
         </label>
@@ -200,8 +201,8 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
 
       {res && (
         <div className="mt-8 tabular-nums">
-          {/* El resultado principal va en bloque azul: sobre azul, solo blanco. */}
-          <div className="bloque-azul flex flex-wrap items-end justify-between gap-4">
+          {/* El resultado principal va en la tarjeta de cifra: bruma, número en tinta. */}
+          <div className="bloque-cifra flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
               <p className="text-display font-semibold leading-none">
                 {res.puntaje}
@@ -248,7 +249,7 @@ export function DiagnosticoEmbudo({ lang = 'es', compacto = false }: { lang?: 'e
             ))}
           </ul>
 
-          <div className={`mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center ${compacto ? 'border-b border-hair pb-6' : 'bloque-negro'}`}>
+          <div className={`mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center ${compacto ? 'border-b border-hair pb-6' : 'escenario'}`}>
             <div className="max-w-[62ch]">
               <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
               <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>

@@ -295,7 +295,7 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
             <p className="mt-3 max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal">{t.para}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
               <p className="tabular-nums">
-                <span className="text-titular-chico font-semibold leading-none text-azul">USD {PRECIO}</span>
+                <span className="text-titular-chico font-semibold leading-none text-obsidian">USD {PRECIO}</span>
                 <span className="mono-label ml-2 text-grafito">{t.precioLbl}</span>
               </p>
               <a href="#pedir" className="btn-fill">

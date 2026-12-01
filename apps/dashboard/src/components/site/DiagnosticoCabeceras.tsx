@@ -148,7 +148,7 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                 setDominio(ej);
                 void correr(ej);
               }}
-              className="liga min-h-[44px] underline underline-offset-4"
+              className="liga min-h-[44px]"
             >
               {ej}
             </button>
@@ -165,7 +165,7 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
-            <span className="select-none font-mono text-body text-graphite">https://</span>
+            <span className="select-none text-body text-graphite">https://</span>
             <input
               type="text"
               required
@@ -175,10 +175,10 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               aria-label={t.placeholder}
               autoCapitalize="none"
               spellCheck={false}
-              className="min-h-[45px] w-full min-w-0 bg-transparent pl-1 font-mono text-body text-obsidian placeholder:text-graphite focus:outline-none"
+              className="min-h-[46px] w-full min-w-0 bg-transparent text-body text-obsidian placeholder:text-graphite focus:outline-none"
             />
           </div>
-          <button type="submit" disabled={cargando} className="btn-fill min-h-[48px] shrink-0">
+          <button type="submit" disabled={cargando} className="btn-fill btn-campo shrink-0">
             {cargando ? t.btnRunning : t.btnRun}
           </button>
         </div>
@@ -194,8 +194,8 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
       {res && (
         <div className="mt-8 tabular-nums">
-          {/* Letra y puntaje: el resultado principal, en bloque azul. */}
-          <div className="bloque-azul flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          {/* Letra y puntaje: el resultado principal, en la tarjeta de cifra. */}
+          <div className="bloque-cifra flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <p className="text-display font-semibold leading-none">{res.letra}</p>
             <p className="text-titular-chico font-semibold leading-none">
               {res.puntaje}
@@ -228,7 +228,7 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                   {c.estado === 'ok' ? '✓ ' : c.estado === 'aviso' ? '! ' : '× '}
                   {t.badge[c.estado]}
                 </span>
-                <span className="mono-label text-azul">
+                <span className="mono-label text-obsidian">
                   {c.puntos}/{c.max}
                 </span>
                 <div className="min-w-0">
@@ -256,7 +256,7 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             </details>
           )}
 
-          <div className="bloque-negro mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="escenario mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-[62ch]">
               <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
               <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>

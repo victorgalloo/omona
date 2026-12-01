@@ -58,27 +58,34 @@ const config: Config = {
         },
         // El verde ya no es acento: solo estado (✓, merged).
         terminal: {
-          red: '#d2d2d7',
-          yellow: '#d2d2d7',
+          red: '#d6d6d6',
+          yellow: '#d6d6d6',
           green: '#1a7f37',
         },
-        // Sistema «Contraste fuerte» (DESIGN_SYSTEM.md §2). Los nombres
-        // viejos quedan como alias para que nada cambie de clase.
-        azul: '#0053FD',
-        'azul-fuerte': '#0041c8',
-        tinta: '#111111',
-        hierro: '#3a3a3c',
-        grafito: '#6e6e73',
-        linea: '#d2d2d7',
+        // Sistema «Galería» (DESIGN_SYSTEM.md §2). Los nombres viejos quedan
+        // como alias para que nada cambie de clase. `azul` es el de las
+        // ligas; el botón lleno usa `azul-boton` (clase .btn-fill).
+        azul: '#0066cc',
+        'azul-fuerte': '#004f9e',
+        'azul-boton': '#0071e3',
+        tinta: '#1d1d1f',
+        hierro: '#1d1d1f',
+        grafito: '#707070',
+        acero: '#86868b',
+        linea: '#d6d6d6',
+        control: '#e6e6e8',
+        bruma: '#f5f5f7',
+        escarcha: '#fafafc',
+        naranja: '#b64400',
         paper: '#ffffff',
-        hair: '#d2d2d7',
-        ash: '#aeaeb2',
-        smoke: '#6e6e73',
-        graphite: '#6e6e73',
-        slate: '#6e6e73',
-        stone: '#6e6e73',
-        charcoal: '#3a3a3c',
-        obsidian: '#111111',
+        hair: '#d6d6d6',
+        ash: '#86868b',
+        smoke: '#707070',
+        graphite: '#707070',
+        slate: '#707070',
+        stone: '#707070',
+        charcoal: '#1d1d1f',
+        obsidian: '#1d1d1f',
         info: {
           DEFAULT: 'var(--info)',
           muted: 'var(--info-muted)',
@@ -119,8 +126,8 @@ const config: Config = {
         'border-strong': 'var(--border-strong)',
         ring: 'var(--info)',
       },
-      // Bloques 28, tarjetas 20, campos 24 (rounded-campo), piezas chicas 12;
-      // botones y etiquetas en píldora con `rounded-full`.
+      // Tarjetas y bloques 28, paneles chicos 20, campos 24 (rounded-campo),
+      // piezas chicas 12; botones y etiquetas en píldora con `rounded-full`.
       borderRadius: {
         DEFAULT: '12px',
         sm: '12px',
@@ -148,7 +155,7 @@ const config: Config = {
         ],
         mono: ['var(--font-geist-mono)', 'SF Mono', 'Menlo', 'monospace'],
       },
-      // Solo 400 y 600: `font-medium` ya es 600.
+      // Titulares en 600 y cuerpo en 400: `font-medium` vale 600.
       fontWeight: {
         medium: '600',
       },
@@ -157,13 +164,13 @@ const config: Config = {
         base: ['16px', { lineHeight: '1.35', letterSpacing: '-0.2px' }],
         label: ['16px', { lineHeight: '1.35', letterSpacing: '-0.2px' }],
         body: ['17px', { lineHeight: '1.47', letterSpacing: '-0.374px' }],
-        sub: ['21px', { lineHeight: '1.25', letterSpacing: '-0.3px' }],
-        'titular-chico': ['30px', { lineHeight: '1.15', letterSpacing: '-0.7px' }],
-        titular: ['clamp(40px, 3.4vw, 52px)', { lineHeight: '1.06', letterSpacing: '-0.03em' }],
-        'display-sm': ['clamp(36px, 5vw, 56px)', { lineHeight: '1.05', letterSpacing: '-1.6px' }],
-        'display': ['clamp(40px, 6.4vw, 64px)', { lineHeight: '1', letterSpacing: '-1.9px' }],
-        'display-lg': ['clamp(40px, 6.4vw, 64px)', { lineHeight: '1', letterSpacing: '-1.9px' }],
-        'display-hero': ['clamp(40px, 6.4vw, 64px)', { lineHeight: '1', letterSpacing: '-1.9px' }],
+        sub: ['21px', { lineHeight: '1.24', letterSpacing: '0.231px' }],
+        'titular-chico': ['28px', { lineHeight: '1.14', letterSpacing: '0.196px' }],
+        titular: ['clamp(32px, 3.4vw, 40px)', { lineHeight: '1.1', letterSpacing: '0' }],
+        'display-sm': ['clamp(34px, 4.6vw, 48px)', { lineHeight: '1.08', letterSpacing: '-0.003em' }],
+        'display': ['clamp(40px, 6.6vw, 80px)', { lineHeight: '1.05', letterSpacing: '-0.015em' }],
+        'display-lg': ['clamp(40px, 6.6vw, 80px)', { lineHeight: '1.05', letterSpacing: '-0.015em' }],
+        'display-hero': ['clamp(40px, 6.6vw, 80px)', { lineHeight: '1.05', letterSpacing: '-0.015em' }],
       },
       // Sin sombras. Solo queda el anillo de foco.
       boxShadow: {
@@ -180,8 +187,8 @@ const config: Config = {
         elevated: 'none',
         ring: 'none',
         ghost: 'none',
-        'focus-green': '0 0 0 3px rgba(0,83,253,.32)',
-        foco: '0 0 0 3px rgba(0,83,253,.32)',
+        'focus-green': '0 0 0 3px rgba(0,113,227,.32)',
+        foco: '0 0 0 3px rgba(0,113,227,.32)',
       },
       keyframes: {
         blink: {

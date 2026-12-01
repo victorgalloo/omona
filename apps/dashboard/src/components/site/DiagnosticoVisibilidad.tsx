@@ -196,7 +196,7 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
               setDominio('omona.tech');
               void correr('omona.tech');
             }}
-            className="liga min-h-[44px] underline underline-offset-4"
+            className="liga min-h-[44px]"
           >
             omona.tech
           </button>
@@ -212,7 +212,7 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
-            <span className="select-none font-mono text-body text-graphite">https://</span>
+            <span className="select-none text-body text-graphite">https://</span>
             <input
               type="text"
               required
@@ -222,10 +222,10 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
               aria-label={t.placeholder}
               autoCapitalize="none"
               spellCheck={false}
-              className="min-h-[45px] w-full min-w-0 bg-transparent pl-1 font-mono text-body text-obsidian placeholder:text-graphite focus:outline-none"
+              className="min-h-[46px] w-full min-w-0 bg-transparent text-body text-obsidian placeholder:text-graphite focus:outline-none"
             />
           </div>
-          <button type="submit" disabled={cargando} className="btn-fill min-h-[48px] shrink-0">
+          <button type="submit" disabled={cargando} className="btn-fill btn-campo shrink-0">
             {cargando ? t.btnRunning : t.btnRun}
           </button>
         </div>
@@ -241,8 +241,8 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
 
       {res && (
         <div className="mt-8 tabular-nums">
-          {/* 1. Puntaje: el resultado principal, en bloque azul */}
-          <div className="bloque-azul flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          {/* 1. Puntaje: el resultado principal, en la tarjeta de cifra */}
+          <div className="bloque-cifra flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <p className="text-display font-semibold leading-none">
               {res.puntaje}
               <span className="text-sub">/100</span>
@@ -268,7 +268,7 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
             <h3 className="titulo-seccion">{t.googleH}</h3>
             <div className="ring-card mt-4 max-w-[640px] px-5 py-4">
               <p className="truncate text-base text-stone">{migas(res.vista.url)}</p>
-              <p className="mt-1 text-sub text-azul">
+              <p className="mt-1 text-sub text-obsidian">
                 {res.vista.title ? cortar(res.vista.title, 60) : <span className="text-stone">{t.sinTitulo}</span>}
               </p>
               <p className="mt-1 text-base text-charcoal">
@@ -340,8 +340,8 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
             </ul>
           </div>
 
-          {/* 6. CTA: lo que le toca hacer al visitante, en bloque negro */}
-          <div className="bloque-negro mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          {/* 6. CTA: lo que le toca hacer al visitante, en la tarjeta de escenario */}
+          <div className="escenario mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-[62ch]">
               <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
               <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>

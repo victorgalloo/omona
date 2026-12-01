@@ -173,7 +173,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
 
   return (
     <>
-      <form onSubmit={ver} className="grid gap-4 border-y border-obsidian bg-white px-4 py-5 sm:grid-cols-2 sm:px-5">
+      <form onSubmit={ver} className="grid gap-4 border-y border-hair bg-white px-4 py-5 sm:grid-cols-2 sm:px-5">
         {PREGUNTAS.map((p) => (
           <label key={p.id} className="block text-base font-medium text-obsidian">
             {es ? p.es : p.en}
@@ -227,7 +227,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
           {sits.length > 0 && (
             <div className="mb-6">
               <p className="mono-label text-graphite">{t.situacion}</p>
-              <ul className="mt-2 divide-y divide-hair border-y border-obsidian">
+              <ul className="mt-2 divide-y divide-hair border-y border-hair">
                 {sits.map((s) => (
                   <li key={s.id} className="py-4 text-base leading-[1.55]" data-situacion={s.id}>
                     <p className="text-body font-semibold text-obsidian">{es ? s.causa_es : s.causa_en}</p>
@@ -242,8 +242,8 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
               </ul>
             </div>
           )}
-          {/* La causa probable es el resultado principal: va en bloque azul. */}
-          <div className="bloque-azul">
+          {/* La causa probable es el resultado principal: va en la tarjeta de cifra. */}
+          <div className="bloque-cifra">
             <p className="mono-label">{t.probable}</p>
             <p className="mt-2 text-sub font-semibold" data-causa={principal.id}>
               {es ? principal.causa_es : principal.causa_en}

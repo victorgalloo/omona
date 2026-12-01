@@ -127,7 +127,7 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
               <dl className="mt-5 grid border-b border-hair tabular-nums sm:grid-cols-2 lg:grid-cols-3">
                 {t.metrics.map(([val, label]) => (
                   <div key={val + label} className="border-t border-hair py-5 sm:pr-6">
-                    <dt className="text-titular-chico font-semibold leading-none text-azul">{val}</dt>
+                    <dt className="text-titular-chico font-semibold leading-none text-obsidian">{val}</dt>
                     <dd className="mt-2 text-base leading-[1.45] text-charcoal">{label}</dd>
                   </div>
                 ))}

@@ -139,7 +139,7 @@ export function AgenteFichaPage({ lang }: { lang: Lang }) {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
                 <p className="tabular-nums">
                   <span className="mono-label block text-graphite">{t.nombre}</span>
-                  <span className="text-titular-chico font-semibold leading-none text-azul">USD {PRECIO}</span>
+                  <span className="text-titular-chico font-semibold leading-none text-obsidian">USD {PRECIO}</span>
                   <span className="mono-label ml-2 text-grafito">{t.precio}</span>
                   {t.mx && <span className="mono-label mt-1 block text-charcoal">{t.mx}</span>}
                 </p>
@@ -209,7 +209,7 @@ export function AgenteFichaPage({ lang }: { lang: Lang }) {
               <div className="grid gap-10 pt-14 lg:grid-cols-2">
                 <div>
                   <h2 className={h2Cls}>{t.candadosH}</h2>
-                  <ul className="mt-6 divide-y divide-hair border-y border-obsidian">
+                  <ul className="mt-6 divide-y divide-hair border-y border-hair">
                     {t.candados.map((x) => (
                       <li key={x} className="py-3.5 text-body font-semibold text-obsidian">
                         {x}

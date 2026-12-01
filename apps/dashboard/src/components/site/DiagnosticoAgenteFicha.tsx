@@ -166,7 +166,7 @@ export function DiagnosticoAgenteFicha({ lang, ruta, children }: { lang: Lang; r
 
       {res && (
         <div ref={resultado} tabIndex={-1} aria-live="polite" className="mt-8 rounded-bloque">
-          <div className="bloque-azul flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          <div className="bloque-cifra flex flex-wrap items-baseline gap-x-5 gap-y-2">
             <p className="mono-label w-full">{t.puntaje}</p>
             <p className="tabular-nums" data-puntaje={res.total} data-banda={res.banda.id}>
               <span className="text-titular font-semibold leading-none">{res.total}</span>

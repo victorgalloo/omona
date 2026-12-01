@@ -199,7 +199,7 @@ export function VerificadorEmbudoPage({ lang }: { lang: Lang }) {
                     <tr key={ctrl}>
                       <td className="py-3.5 pr-6 align-top font-medium text-obsidian">{ctrl}</td>
                       <td className="py-3.5 pr-6 align-top leading-[1.5] text-charcoal">{det}</td>
-                      <td className="whitespace-nowrap py-3.5 text-right align-top font-semibold tabular-nums text-azul">{pct}</td>
+                      <td className="whitespace-nowrap py-3.5 text-right align-top font-semibold tabular-nums text-obsidian">{pct}</td>
                     </tr>
                   ))}
                 </tbody>

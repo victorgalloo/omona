@@ -366,7 +366,7 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
               <p className="tabular-nums">
-                <span className="text-titular-chico font-semibold leading-none text-azul">USD {PRECIO}</span>
+                <span className="text-titular-chico font-semibold leading-none text-obsidian">USD {PRECIO}</span>
                 <span className="mono-label ml-2 text-grafito">{t.precioLbl}</span>
               </p>
               <a href="#diagnostico" className="btn-fill">

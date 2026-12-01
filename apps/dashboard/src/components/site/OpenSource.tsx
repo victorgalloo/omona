@@ -209,7 +209,7 @@ export function OssPage({ lang }: { lang: Lang }) {
               {tiles.map(([v, k]) => (
                 <div key={k} className="ring-card p-4">
                   <dt className="mono-label text-graphite">{k}</dt>
-                  <dd className="mt-3 break-words text-titular-chico font-semibold leading-none tabular-nums text-azul">{v}</dd>
+                  <dd className="mt-3 break-words text-titular-chico font-semibold leading-none tabular-nums text-obsidian">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -316,7 +316,7 @@ export function OssPage({ lang }: { lang: Lang }) {
             <SectionHead h={t.notesH} sub={t.notesSub} />
             <div className="grid gap-3 md:grid-cols-3">
               {notas.map((n) => (
-                <Link key={n.slug} href={`/blog/${n.slug}`} className="ring-card flex flex-col p-4 transition-colors hover:border-obsidian">
+                <Link key={n.slug} href={`/blog/${n.slug}`} className="ring-card flex flex-col p-4">
                   <p className="mono-label text-graphite">{fecha(n.date, t.locale)}</p>
                   <h3 className="mt-6 text-sub font-semibold text-obsidian">{n.title}</h3>
                   <p className="mono-label mt-auto pt-6 text-stone">{n.prs.length ? n.prs.map((p) => `#${p.number}`).join(' · ') : n.tags.slice(0, 2).join(' · ')}</p>

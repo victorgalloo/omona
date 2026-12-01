@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 
 /**
- * El pie (DESIGN_SYSTEM.md §7). Componente de servidor: sin estado. Blanco,
- * raya negra de 2 px arriba, texto de 16 px.
+ * El pie (DESIGN_SYSTEM.md §5). Componente de servidor: sin estado. Banda de
+ * bruma a todo lo ancho, líneas finas entre sus tres pisos, texto de 16 px.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor Gallo, sin
  * producto. Aquí solo van el laboratorio (open source, blog, about) y los
@@ -68,7 +68,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
 ];
 
 function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
-  const cls = 'text-base text-obsidian transition-colors hover:text-azul';
+  const cls = 'text-base text-stone transition-colors hover:text-obsidian hover:underline hover:underline-offset-[3px]';
   return l.ext ? (
     <a href={l.href} target="_blank" rel="noopener noreferrer me" className={cls}>
       {l.label}
@@ -80,6 +80,21 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
   );
 }
 
+function Columna({ c }: { c: (typeof COLUMNAS)[number] }) {
+  return (
+    <div>
+      <p className="mb-3 text-base font-semibold text-obsidian">{c.titulo}</p>
+      <ul className="space-y-2">
+        {c.links.map((l) => (
+          <li key={l.href}>
+            <Liga l={l} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 // «Áreas» es la columna larga (19 ligas): va en su propia fila, repartida en
 // columnas de texto, para que las ligas no se partan en dos renglones.
 const CORTAS = COLUMNAS.filter((c) => c.titulo !== 'Áreas');
@@ -87,31 +102,26 @@ const AREAS = COLUMNAS.find((c) => c.titulo === 'Áreas');
 
 export function HomeFooter() {
   return (
-    <footer className="mt-[var(--section-gap)] bg-white pb-10">
+    <footer className="banda-bruma mt-[var(--section-gap)] pb-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
-        <div className="border-t-2 border-obsidian pt-8">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-[1.6fr_repeat(3,1fr)]">
-            <div className="col-span-2 md:col-span-1">
+        <div className="pt-12">
+          {/* Misma retícula de tres columnas que «Áreas», para que los dos pisos caigan en los mismos ejes. */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-3">
+            <div className="col-span-2 lg:col-span-1">
               <Link href="/" className="flex w-fit items-center gap-2 rounded-[12px]" aria-label="Omona — inicio">
-                <Logo size={18} className="text-black" />
+                <Logo size={18} className="text-obsidian" />
                 <span className="text-body font-semibold tracking-[-0.03em] text-obsidian">omona</span>
               </Link>
               <p className="mt-3 max-w-[38ch] text-base text-stone">
                 Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
               </p>
             </div>
-            {CORTAS.map((c) => (
-              <div key={c.titulo}>
-                <p className="mb-3 text-base font-semibold text-obsidian">{c.titulo}</p>
-                <ul className="space-y-2">
-                  {c.links.map((l) => (
-                    <li key={l.href}>
-                      <Liga l={l} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <Columna c={CORTAS[0]} />
+            <div className="flex flex-col gap-8">
+              {CORTAS.slice(1).map((c) => (
+                <Columna key={c.titulo} c={c} />
+              ))}
+            </div>
           </div>
 
           {AREAS && (

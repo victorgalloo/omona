@@ -86,7 +86,7 @@ export default function BlogPage() {
                 <li key={n.slug}>
                   <Link
                     href={`/blog/${n.slug}`}
-                    className="ring-card group grid gap-3 p-4 transition-colors hover:border-obsidian sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-start"
+                    className="ring-card group grid gap-3 p-4 sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-start"
                   >
                     <p className="mono-label pt-1 text-graphite">{fechaCorta(n.date)}</p>
                     <div className="min-w-0">

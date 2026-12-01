@@ -11,7 +11,7 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { HERO_DATO, HERO_DESC, HERO_FRASES, HERO_TENSION, producto, rotuloProducto } from '@/lib/portada';
+import { HERO_DATO, HERO_DESC, HERO_FRASES, HERO_TENSION, producto, rotuloProducto, type ProductoId } from '@/lib/portada';
 import { Logo } from '@/components/shared/Logo';
 import { AUTOR } from '@/lib/entidad';
 import { fechaCorta, getNotas } from '@/lib/notas';
@@ -92,9 +92,9 @@ function Estado({ state }: { state: string }) {
 
 export function Seccion({ id, eyebrow, h, sub, more }: { id: string; eyebrow?: string; h: string; sub?: string; more?: { href: string; label: string } }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b-2 border-obsidian pb-4">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="max-w-[44rem]">
-        <h2 id={id} className="text-heading text-obsidian">{h}</h2>
+        <h2 id={id} className="text-titular text-obsidian">{h}</h2>
         {sub && <p className="mt-2.5 text-body text-stone">{sub}</p>}
       </div>
       {more && (
@@ -106,7 +106,12 @@ export function Seccion({ id, eyebrow, h, sub, more }: { id: string; eyebrow?: s
   );
 }
 
-// ── 1. Héroe v6: tres productos, una línea cada uno, «ver más» ──
+// ── 1. Portada v7 (sistema «Galería», 30-nov-2026) ──
+// Héroe centrado en blanco (tensión, titular, dato, un botón) → el verificador
+// debajo, sin caja → banda de bruma con los tres productos en tarjetas blancas
+// → «Para saber más». Los textos no cambian: solo dónde y cómo se pintan.
+//
+// Héroe v6: tres productos, una línea cada uno, «ver más» ──
 // 27-nov-2026, Victor: «Replantea la landing de omona en base a lo aprendido en
 // mi base de conocimiento» («Poco texto, pero potente»: arriba solo la idea, el
 // detalle existe pero no estorba) «y el nuevo producto también de
@@ -236,45 +241,23 @@ function Vin({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Una franja plegable: rótulo + línea en <h2> + «› Ver más» (liga azul). La usan los
- * tres productos del héroe (con `name`, acordeón exclusivo) y «Lo demás».
+ * Una franja plegable de «Para saber más»: rótulo a la izquierda (desde md),
+ * la línea en <h2> y «Ver más ›» pegado a ella, no al otro lado de la página.
  */
-export function Franja({
-  id,
-  rotulo,
-  linea,
-  name,
-  ancho = false,
-  children,
-}: {
-  id: string;
-  rotulo: string;
-  linea: React.ReactNode;
-  name?: string;
-  /** En «Lo demás»: rótulo a la izquierda y línea a la derecha desde md. */
-  ancho?: boolean;
-  children: React.ReactNode;
-}) {
+export function Franja({ id, rotulo, linea, children }: { id: string; rotulo: string; linea: React.ReactNode; children: React.ReactNode }) {
   return (
-    <details id={id} name={name} className={`${GRUPO[0]} scroll-mt-20`}>
+    <details id={id} className={`${GRUPO[0]} scroll-mt-20`}>
       {/* El <h2> lleva solo la línea (titular limpio para buscadores y lectores de pantalla); «Ver más» va de hermano. */}
-      <summary className={`${sumCls} block py-4 ${ancho ? 'md:grid md:grid-cols-[16ch_minmax(0,1fr)_auto] md:items-baseline md:gap-x-8' : 'lg:py-6'}`}>
-        <span className={`mono-label block text-stone ${ancho ? 'mb-1.5 md:mb-0' : 'mb-2'}`}>{rotulo}</span>
-        <h2
-          className={`text-obsidian ${
-            ancho
-              ? 'inline text-body font-semibold'
-              : 'block text-balance text-sub font-semibold lg:text-[28px] lg:leading-[1.15] lg:tracking-[-0.6px]'
-          }`}
-        >
-          {linea}
-        </h2>
-        {/* «Ver más» va en su renglón en los productos y en móvil; en «Lo demás», desde md, en su columna. */}
-        <span className={ancho ? 'max-md:-ml-3 max-md:mt-1.5 max-md:block' : '-ml-3 mt-1.5 block'}>
-          <VerMas nivel={0} />
+      <summary className={`${sumCls} block py-5 md:grid md:grid-cols-[16ch_minmax(0,1fr)] md:items-baseline md:gap-x-8 md:py-6`}>
+        <span className="mono-label mb-1.5 block text-stone md:mb-0">{rotulo}</span>
+        <span className="block">
+          <h2 className="inline text-body font-semibold text-obsidian sm:text-sub">{linea}</h2>
+          <span className="max-md:-ml-3 max-md:mt-1.5 max-md:block">
+            <VerMas nivel={0} />
+          </span>
         </span>
       </summary>
-      <div className="pb-6 pt-1">{children}</div>
+      <div className="pb-8 pt-1">{children}</div>
     </details>
   );
 }
@@ -296,7 +279,7 @@ function FilasHoy({ a }: { a: AreaHero }) {
   return (
     <>
       <p className="max-w-[52ch] text-pretty text-body text-stone">{a.porque}</p>
-      <div className="mono-label mt-5 hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-end gap-x-6 border-b-2 border-obsidian pb-2 text-obsidian sm:grid">
+      <div className="mt-5 hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-end gap-x-6 border-b border-acero pb-2 text-base font-semibold text-obsidian sm:grid">
         <span>Hoy</span>
         <span>Con Omona</span>
       </div>
@@ -337,10 +320,50 @@ function FondoArea({ a }: { a: AreaHero }) {
   );
 }
 
-function Productos() {
+/**
+ * Tarjeta de producto: blanca sobre la banda de bruma, radio 28, sin borde ni
+ * sombra. Promesa + nombre, la línea en <h2> y «Ver más ›» al pie. Es un
+ * <details name="producto"> (acordeón exclusivo): en escritorio las tres van
+ * en fila y la abierta baja a todo lo ancho.
+ */
+function Producto({ id, children }: { id: ProductoId; children: React.ReactNode }) {
+  const p = producto(id);
   return (
-    <div className="divide-y divide-hair border-y border-hair lg:border-t-0 lg:[&>details:first-child>summary]:pt-0">
-      <Franja id="agentes" name="producto" rotulo={rotuloProducto('agentes')} linea={producto('agentes').linea}>
+    <details
+      id={id}
+      name="producto"
+      className={`${GRUPO[0]} tarjeta-blanca min-w-0 scroll-mt-20 lg:flex-1 lg:basis-[300px] lg:open:order-last lg:open:basis-full`}
+    >
+      {/* El <h2> lleva solo la línea (titular limpio para buscadores y lectores de pantalla); «Ver más» va de hermano. */}
+      {/* Cerrada, el resumen llena la tarjeta (las tres miden lo mismo) y «Ver más» queda al pie. */}
+      <summary className={`${sumCls} flex flex-col !rounded-[28px] p-7 lg:h-full lg:p-8 lg:group-open/n0:h-auto`}>
+        <span className="block text-body font-semibold text-obsidian">{p.promesa}</span>
+        <span className="mono-label mt-0.5 block text-stone">{p.nombre}</span>
+        <h2 className="mt-4 block text-balance text-[24px] font-semibold leading-[1.17] text-obsidian">{p.linea}</h2>
+        <span className="-ml-3 mt-auto block pt-5">
+          <VerMas nivel={0} />
+        </span>
+      </summary>
+      <div className="px-7 pb-8 lg:px-8">{children}</div>
+    </details>
+  );
+}
+
+/**
+ * Los tres productos, después del verificador, en una banda de bruma: el zoom
+ * out (HERO_DESC) como titular de la banda, con su primera frase en tinta y el
+ * resto en gris, y una tarjeta blanca por producto.
+ */
+export function Productos() {
+  const [idea, ...resto] = HERO_DESC.split(/(?<=\.)\s+/);
+  return (
+    <section className="banda-bruma py-[var(--section-gap)]">
+      <Wrap>
+        <p id="hero-description" className="mx-auto max-w-[34em] text-pretty text-center text-[21px] font-semibold leading-[1.19] text-stone sm:text-[28px] sm:leading-[1.14]">
+          <span className="text-obsidian">{idea}</span> {resto.join(' ')}
+        </p>
+        <div className="mt-10 flex flex-col gap-5 lg:flex-row lg:flex-wrap">
+      <Producto id="agentes">
         <FilasHoy a={AREAS_HERO[0]} />
         {/* Hito 6 (30-nov-2026): solo los tramos del proceso que ya tienen página o herramienta viva. Recordatorios de cita, prospección y contenido entran cuando se publiquen. */}
         <p className="mono-label mt-6 text-stone">Los tramos que ya operan</p>
@@ -358,14 +381,9 @@ function Productos() {
           <FranjasHero filas={FLUJO_HERO} />
         </VerMasInterno>
         <FondoArea a={AREAS_HERO[0]} />
-      </Franja>
+      </Producto>
 
-      <Franja
-        id="posicionamiento"
-        name="producto"
-        rotulo={rotuloProducto('posicionamiento')}
-        linea={producto('posicionamiento').linea}
-      >
+      <Producto id="posicionamiento">
         {/* Candado (encargo 27-nov-2026): sin nombre, precio, plan, clientes, resultados, cifras ni plazos. */}
         <ul className="grid gap-1.5">
           <Vin>Un producto con agente: que tu negocio aparezca cuando alguien pregunta.</Vin>
@@ -420,9 +438,9 @@ function Productos() {
             Contacto: victor@omona.tech →
           </a>
         </p>
-      </Franja>
+      </Producto>
 
-      <Franja id="defensa" name="producto" rotulo={rotuloProducto('defensa')} linea={producto('defensa').linea}>
+      <Producto id="defensa">
         <FilasHoy a={AREAS_HERO[1]} />
         <ul className="mt-4 grid gap-1.5">
           <Vin>
@@ -438,78 +456,70 @@ function Productos() {
         <div className="mt-8">
           <DiagnosticoSaaS lang="es" />
         </div>
-      </Franja>
-    </div>
+      </Producto>
+        </div>
+      </Wrap>
+    </section>
   );
 }
 
-// Orden del pitch (Hito 6, 30-nov-2026): tensión → dato propio → h1 (el
-// resultado) → zoom out → un botón. En móvil los productos van después del botón; en
-// escritorio, a la derecha tras el divisor de 1 px. El texto vive en lib/portada.ts.
+// Orden del pitch: tensión → titular (el resultado) → dato propio → un botón →
+// verlo (el verificador, justo debajo y sin caja) → zoom out y productos (banda
+// de bruma). Todo centrado sobre blanco: el titular es lo único grande de la
+// pantalla. El texto vive en lib/portada.ts.
 export function Hero() {
   return (
-    <header className="pb-10 pt-6 sm:pb-14 sm:pt-12">
+    <header className="pb-12 pt-10 text-center sm:pb-16 sm:pt-16 lg:pt-24">
       <Wrap>
-        <div className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-0">
-          <div className="lg:col-start-1 lg:row-start-1 lg:pr-10">
-            <p className="max-w-[44ch] text-balance text-body font-semibold text-obsidian sm:text-sub">{HERO_TENSION}</p>
-            {/* El dato propio va en bloque azul: es la cifra de la portada. */}
-            <p className="bloque-azul mt-4 max-w-[52ch] text-pretty text-body !rounded-[20px] !px-5 !py-4">
-              {/* Las cifras del dato van en 600; el texto sale tal cual de lib/portada.ts. */}
-              {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
-                i % 2 ? (
-                  <strong key={i} className="font-semibold">
-                    {s}
-                  </strong>
-                ) : (
-                  s
-                ),
-              )}{' '}
-              <Link href={HERO_DATO.fuente.href} className="whitespace-nowrap font-semibold">
-                {HERO_DATO.fuente.label} →
-              </Link>
-            </p>
-            {/* Una frase por renglón en todos los anchos: una por producto, mismo peso. Lo comparte la imagen que sale al compartir el dominio. */}
-            <h1 className="mt-6 text-heading-lg font-semibold text-obsidian max-sm:text-[length:clamp(30px,8.6vw,34px)] max-sm:tracking-[-0.03em] lg:text-[52px]">
-              {HERO_FRASES.map((f, i) => (
-                <Fragment key={f}>
-                  {i > 0 ? ' ' : null}
-                  <span className="block">{f}</span>
-                </Fragment>
-              ))}
-            </h1>
-            <p id="hero-description" className="mt-4 max-w-[48ch] text-pretty text-body text-charcoal">
-              {HERO_DESC}
-            </p>
-          </div>
-
-          <div className="max-lg:order-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-hair lg:pl-10">
-            <Productos />
-          </div>
-
-          {/* En móvil el botón va antes de los productos: el único paso queda arriba del pliegue (390×844). */}
-          <div className="max-lg:order-2 lg:col-start-1 lg:row-start-2 lg:pr-10">
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
-              <a href="#verificador" className="btn-fill w-full sm:w-auto">
-                Mide tu negocio gratis →
-              </a>
-              <Link href="/comercial-ia" className="btn-ghost w-full sm:w-auto">
-                Ver cómo funciona
-              </Link>
-            </div>
-          </div>
+        <p className="mx-auto max-w-[36ch] text-balance text-[19px] font-semibold leading-[1.21] tracking-[0.012em] text-obsidian sm:text-[21px] sm:leading-[1.19] md:max-w-none">
+          {HERO_TENSION}
+        </p>
+        {/* Una frase por renglón en todos los anchos: una por producto, mismo peso. Lo comparte la imagen que sale al compartir el dominio. */}
+        {/* Tamaños en utilidades (no la clase .text-display de globals.css, que le gana a las variantes por ancho). */}
+        <h1 className="mt-4 text-[length:clamp(28px,8.4vw,34px)] font-semibold text-obsidian sm:mt-5 sm:text-display-hero">
+          {HERO_FRASES.map((f, i) => (
+            <Fragment key={f}>
+              {i > 0 ? ' ' : null}
+              <span className="block">{f}</span>
+            </Fragment>
+          ))}
+        </h1>
+        {/* El dato propio va en texto llano bajo el titular: las cifras en tinta y 600, lo demás en gris. */}
+        <p className="mx-auto mt-5 max-w-[54ch] text-pretty text-body text-stone sm:mt-6 sm:text-sub sm:leading-[1.38]">
+          {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
+            i % 2 ? (
+              <strong key={i} className="font-semibold text-obsidian">
+                {s}
+              </strong>
+            ) : (
+              s
+            ),
+          )}
+        </p>
+        <p className="mt-3 text-base text-stone">
+          <Link href={HERO_DATO.fuente.href} className="underline decoration-1 underline-offset-[3px] transition-colors hover:text-obsidian">
+            {HERO_DATO.fuente.label}
+          </Link>
+        </p>
+        <div className="mt-7 flex flex-col items-center justify-center gap-x-7 gap-y-3 sm:mt-8 sm:flex-row">
+          <a href="#verificador" className="btn-fill w-full sm:w-auto">
+            Mide tu negocio gratis
+          </a>
+          <Link href="/comercial-ia" className="liga inline-flex min-h-[44px] items-center text-body">
+            Ver cómo funciona →
+          </Link>
         </div>
       </Wrap>
     </header>
   );
 }
 
-/** Lo que se ve y se usa después del héroe: el verificador del proceso comercial (ancla #verificador). */
+/** Lo que se ve y se usa después del héroe: el verificador del proceso comercial (ancla #verificador), centrado sobre blanco y sin tarjeta que lo encierre. */
 export function Diagnostico() {
   return (
-    <section className="pb-[var(--section-gap)]">
+    <section className="pb-[var(--section-gap)] pt-4 sm:pt-8">
       <Wrap>
-        <div className="bloque-negro">
+        <div className="mx-auto max-w-[860px]">
           <DiagnosticoEmbudo lang="es" compacto />
         </div>
       </Wrap>
@@ -571,7 +581,7 @@ const LUGAR_TIRA = [
 
 export function TiraMarcas() {
   return (
-    <section aria-label="Trabajamos con" className="border-b border-hair">
+    <section aria-label="Trabajamos con">
       <Wrap>
         <div className="flex flex-col gap-y-2.5 py-2.5 lg:flex-row lg:items-center lg:justify-between lg:py-3">
           <p className="shrink-0 whitespace-nowrap text-base leading-6 text-graphite">Trabajamos con</p>
@@ -658,10 +668,10 @@ export function PorQue() {
             </h2>
             <p className="mt-3 max-w-[36ch] text-body text-stone">En primera persona, y en corto.</p>
           </div>
-          <ol className="divide-y divide-hair border-t-2 border-obsidian">
+          <ol className="divide-y divide-hair border-t border-hair">
             {FILOSOFIA.es.map((linea, i) => (
               <li key={linea} className="grid grid-cols-[3ch_minmax(0,1fr)] gap-4 py-4">
-                <span className="mono-label pt-1 text-azul">{String(i + 1).padStart(2, '0')}</span>
+                <span className="mono-label pt-1 text-stone">{String(i + 1).padStart(2, '0')}</span>
                 <p className="text-pretty text-sub text-obsidian">{linea}</p>
               </li>
             ))}
@@ -804,7 +814,7 @@ export function Actividad({ compacto = false }: { compacto?: boolean } = {}) {
               ).map(([v, k]) => (
                 <div key={k}>
                   <dt className="mono-label text-graphite">{k}</dt>
-                  <dd className="mt-2 text-titular-chico font-semibold leading-none text-azul">{v}</dd>
+                  <dd className="mt-2 text-titular-chico font-semibold leading-none text-obsidian">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -1073,11 +1083,11 @@ export function LoDemas() {
   return (
     <section aria-labelledby="lo-demas" className="pb-2 pt-[var(--section-gap)]">
       <Wrap>
-        <p id="lo-demas" className="titulo-seccion">
+        <p id="lo-demas" className="text-titular text-obsidian">
           Para saber más
         </p>
-        <div className="divide-y divide-hair border-b border-hair">
-          <Franja ancho id="como-pienso" rotulo="Cómo trabajo" linea="Poco texto, pero potente.">
+        <div className="mt-8 divide-y divide-hair border-y border-hair">
+          <Franja id="como-pienso" rotulo="Cómo trabajo" linea="Poco texto, pero potente.">
             <ul className="grid gap-1.5">
               {ideas.map((t) => (
                 <Vin key={t.slug}>
@@ -1090,24 +1100,24 @@ export function LoDemas() {
             <Fondo href="/conocimiento">Base de conocimiento completa</Fondo>
           </Franja>
 
-          <Franja ancho id="open-source" rotulo="Código abierto" linea="Uso programas que cualquiera puede revisar y mejorar, y ayudo a arreglarlos.">
+          <Franja id="open-source" rotulo="Código abierto" linea="Uso programas que cualquiera puede revisar y mejorar, y ayudo a arreglarlos.">
             <Marcas compacto />
             <Actividad compacto />
             <Proyectos compacto />
             <Fondo href="/open-source">Todo en open source</Fondo>
           </Franja>
 
-          <Franja ancho id="notas" rotulo="Notas" linea={`${nNotas} guías con números que medimos nosotros.`}>
+          <Franja id="notas" rotulo="Notas" linea={`${nNotas} guías con números que medimos nosotros.`}>
             <Notas compacto />
             <Fondo href="/blog">Todas las notas</Fondo>
           </Franja>
 
-          <Franja ancho id="ahora" rotulo="En qué ando" linea="Lo que hago hoy, actualizado a diario.">
+          <Franja id="ahora" rotulo="En qué ando" linea="Lo que hago hoy, actualizado a diario.">
             <Ahora compacto />
             <Fondo href="/now">Toda la bitácora</Fondo>
           </Franja>
 
-          <Franja ancho id="quien" rotulo="Quién está detrás" linea="La parte técnica la dirige Víctor Alejandro Jiménez Gallo.">
+          <Franja id="quien" rotulo="Quién está detrás" linea="La parte técnica la dirige Víctor Alejandro Jiménez Gallo.">
             <Quien compacto />
             <Fondo href="/about">Perfil completo (EN)</Fondo>
           </Franja>
