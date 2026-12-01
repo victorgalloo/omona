@@ -10,8 +10,12 @@
  */
 export const HERO_EYEBROW = 'Negocios latinos en EE. UU. · ES + EN';
 
-/** Una frase por producto, con el mismo peso; cada una va en su renglón. */
-export const HERO_FRASES = ['Te encuentran.', 'Les contestas primero.', 'Cobras seguro.'] as const;
+/**
+ * Una frase por renglón, mismo peso. Victor, 1-dic-2026 15:45: «Cobra seguro no se entiende» → torneo de `frase`:
+ * ganó el titular de dos frases (8.0 contra 7.17 del campeón, publicado por mandato sin margen); pagos vive en su
+ * pestaña «Tus pagos seguros».
+ */
+export const HERO_FRASES = ['Te encuentran.', 'Les contestas primero.'] as const;
 
 /**
  * Orden del pitch en la portada (skill pitch-omona, Victor 30-nov-2026: «es el
@@ -19,7 +23,7 @@ export const HERO_FRASES = ['Te encuentran.', 'Les contestas primero.', 'Cobras 
  * h1 (el resultado) → zoom out (HERO_DESC) → verlo (el verificador de embudo).
  * El eyebrow ya no se pinta en la página: solo queda en la imagen al compartir.
  */
-export const HERO_TENSION = 'Si tu cliente no te encuentra o nadie le contesta, le compra a otro.';
+export const HERO_TENSION = 'Si no te encuentran o nadie contesta, tu cliente le compra a otro.';
 
 /**
  * Cifra propia: `comercial/medicion_embudo_us_hispanos.json` (26-nov-2026),
@@ -32,7 +36,7 @@ export const HERO_DATO = {
 
 /** Zoom out: qué es Omona en una línea (el eje: procesos comerciales operados por agentes) + la cifra de Victor. */
 export const HERO_DESC =
-  'Lo hacen agentes: programas que trabajan con inteligencia artificial y contestan a tus clientes día y noche, en español e inglés. Te ayudan a salir en Google y a que ChatGPT te mencione. Más de 30 agentes en operación diaria.';
+  'Te ayudamos a salir en Google y un programa contesta a tu cliente por WhatsApp, día y noche, en español e inglés. También a que ChatGPT te mencione. Son programas que trabajan solos: más de 30 agentes en operación diaria.';
 
 /** `promesa` repite la frase del h1; `nombre` es el producto; `linea` es el titular de su franja. */
 export const PRODUCTOS = [
@@ -50,7 +54,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'defensa',
-    promesa: 'Cobras seguro',
+    promesa: 'Tus pagos seguros',
     nombre: 'Ciberseguridad defensiva',
     linea: 'Frena el correo falso que se hace pasar por ti o tu proveedor para desviar un pago.',
   },
