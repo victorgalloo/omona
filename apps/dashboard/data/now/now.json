@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-30T14:01:18.490Z",
+  "generatedAt": "2026-12-01T14:00:29.673Z",
   "updated": "2026-11-30",
   "foco": [
     {
-      "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents.",
-      "en": "9 pull requests awaiting review in Hermes Agent and Strands Agents.",
+      "es": "10 pull requests esperando revisión en Hermes Agent y Strands Agents.",
+      "en": "10 pull requests awaiting review in Hermes Agent and Strands Agents.",
       "url": "https://omona.tech/open-source"
     },
     {
@@ -21,6 +21,14 @@
   "items": [
     {
       "date": "2026-11-30",
+      "kind": "pr",
+      "es": "Abrí agentcore-samples#2424: docs(browser): make the domain-filtering and proxy deploy commands run as written",
+      "en": "Opened agentcore-samples#2424: docs(browser): make the domain-filtering and proxy deploy commands run as written",
+      "url": "https://github.com/awslabs/agentcore-samples/pull/2424",
+      "ref": "awslabs/agentcore-samples#2424"
+    },
+    {
+      "date": "2026-11-30",
       "kind": "nota",
       "es": "Cómo aparecer en ChatGPT con tu negocio",
       "en": "Cómo aparecer en ChatGPT con tu negocio (note in Spanish)",
@@ -30,10 +38,42 @@
     {
       "date": "2026-11-30",
       "kind": "nota",
+      "es": "Cómo responder reseñas de Google: 8 ejemplos",
+      "en": "Cómo responder reseñas de Google: 8 ejemplos (note in Spanish)",
+      "url": "https://omona.tech/blog/como-responder-resenas-de-google",
+      "ref": "nota:como-responder-resenas-de-google"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "nota",
       "es": "How to Get Your Business on ChatGPT (2026)",
       "en": "How to Get Your Business on ChatGPT (2026) (note in Spanish)",
       "url": "https://omona.tech/blog/how-to-get-your-business-on-chatgpt",
       "ref": "nota:how-to-get-your-business-on-chatgpt"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "nota",
+      "es": "How to Respond to Google Reviews: 8 Examples",
+      "en": "How to Respond to Google Reviews: 8 Examples (note in Spanish)",
+      "url": "https://omona.tech/blog/how-to-respond-to-google-reviews",
+      "ref": "nota:how-to-respond-to-google-reviews"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "nota",
+      "es": "How to stop email spoofing and look-alikes",
+      "en": "How to stop email spoofing and look-alikes (note in Spanish)",
+      "url": "https://omona.tech/blog/how-to-stop-email-spoofing-lookalike-domains",
+      "ref": "nota:how-to-stop-email-spoofing-lookalike-domains"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "nota",
+      "es": "Suplantación de correo: cómo evitarla",
+      "en": "Suplantación de correo: cómo evitarla (note in Spanish)",
+      "url": "https://omona.tech/blog/suplantacion-correo-dominios-parecidos",
+      "ref": "nota:suplantacion-correo-dominios-parecidos"
     },
     {
       "date": "2026-11-29",
@@ -298,46 +338,6 @@
       "en": "Opened hermes-agent#157956: Opt-in tts.normalize_loudness: one ffmpeg loudnorm pass to -16 LUFS so every voice note plays at the same volume.",
       "url": "https://github.com/NousResearch/hermes-agent/pull/157956",
       "ref": "NousResearch/hermes-agent#157956"
-    },
-    {
-      "date": "2026-11-19",
-      "kind": "pr",
-      "es": "Abrí hermes-agent#157955: El gateway respeta display.platforms.<plataforma>.memory_notifications: el aviso de memoria se puede apagar solo en WhatsApp.",
-      "en": "Opened hermes-agent#157955: The gateway honors display.platforms.<platform>.memory_notifications, so memory notices can be turned off per platform.",
-      "url": "https://github.com/NousResearch/hermes-agent/pull/157955",
-      "ref": "NousResearch/hermes-agent#157955"
-    },
-    {
-      "date": "2026-11-19",
-      "kind": "reporte",
-      "es": "Reporté hermes-agent#157954. Normalización de volumen opcional para la salida de TTS (la implementa el PR #157956).",
-      "en": "Reported hermes-agent#157954. Opt-in loudness normalization for TTS output (implemented in PR #157956).",
-      "url": "https://github.com/NousResearch/hermes-agent/issues/157954",
-      "ref": "NousResearch/hermes-agent#157954"
-    },
-    {
-      "date": "2026-11-19",
-      "kind": "programa",
-      "es": "Abrí mi perfil en AWS Builder Center (@victorgalloo) y entré a la lista de espera de AWS Community Builders.",
-      "en": "Opened my AWS Builder Center profile (@victorgalloo) and joined the AWS Community Builders waitlist.",
-      "url": "https://builder.aws.com/community/@victorgalloo",
-      "ref": "manual:2026-11-19:programa"
-    },
-    {
-      "date": "2026-11-14",
-      "kind": "evento",
-      "es": "Fui al arranque del Hackatón México 2026 (CoDi + pey) en León y empecé inscripcion-codi.",
-      "en": "Attended the Hackatón México 2026 kickoff (CoDi + pey) in León and started inscripcion-codi.",
-      "url": "https://hackatonmexico.com",
-      "ref": "manual:2026-11-14:evento"
-    },
-    {
-      "date": "2026-10-29",
-      "kind": "reporte",
-      "es": "Reporté hermes-agent#146546. En Bedrock, AWS_PROFILE + AWS_BEARER_TOKEN_BEDROCK en un mismo perfil tumbaba el cliente AnthropicBedrock. Arreglo: PR #146559 de @linye157.",
-      "en": "Reported hermes-agent#146546. On Bedrock, AWS_PROFILE + AWS_BEARER_TOKEN_BEDROCK in one profile crashed the AnthropicBedrock client. Fix: PR #146559 by @linye157.",
-      "url": "https://github.com/NousResearch/hermes-agent/issues/146546",
-      "ref": "NousResearch/hermes-agent#146546"
     }
   ]
 }
