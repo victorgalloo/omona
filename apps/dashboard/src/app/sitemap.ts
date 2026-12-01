@@ -116,6 +116,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/mensaje-confirmacion-cita', '/en/appointment-reminder-template'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/mensaje-confirmacion-cita`,
+          'es-MX': `${baseUrl}/mensaje-confirmacion-cita`,
+          'en-US': `${baseUrl}/en/appointment-reminder-template`,
+          en: `${baseUrl}/en/appointment-reminder-template`,
+          'x-default': `${baseUrl}/en/appointment-reminder-template`,
+        },
+      },
+    })),
     ...['/verificador-dmarc-spf', '/en/dmarc-spf-checker'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

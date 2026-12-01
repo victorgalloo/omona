@@ -205,6 +205,7 @@ const TRAMOS: { href: string; label: string; que: string }[] = [
   { href: '/agente-seguimiento-whatsapp', label: 'Seguimiento por WhatsApp', que: 'cada mañana, a quién le toca y su mensaje ya escrito, para que no te dejen en visto' },
   { href: '/agente-ficha-google', label: 'Ficha de Google', que: 'un agente publica cada semana y contesta cada reseña en su idioma' },
   { href: '/generador-saludo-buzon-de-voz', label: 'Buzón y llamada perdida', que: 'saludo bilingüe y SMS de vuelta cuando no contestas' },
+  { href: '/mensaje-confirmacion-cita', label: 'Recordatorios de cita', que: 'confirmación y recordatorio listos para mandar, para que sí lleguen' },
   { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Seguimiento y traspaso', que: 'a tu vendedor con resumen y sin precios inventados' },
   { href: '/comercial-ia/contratistas', label: 'Por giro', que: 'contratistas: plomería, HVAC, electricidad, techos' },
 ];

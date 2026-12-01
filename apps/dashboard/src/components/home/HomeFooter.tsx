@@ -36,6 +36,8 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-Lead Checker (EN)' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón' },
       { href: '/en/voicemail-greeting-generator', label: 'Voicemail Greeting Generator (EN)' },
+      { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita' },
+      { href: '/en/appointment-reminder-template', label: 'Appointment reminders (EN)' },
       { href: '/seguridad', label: 'Ciberseguridad e IA' },
       { href: '/en/security', label: 'Security (EN)' },
       { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },
