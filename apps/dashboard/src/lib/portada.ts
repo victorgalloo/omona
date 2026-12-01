@@ -64,7 +64,7 @@ export const PRODUCTOS = [
  */
 
 /** El único llamado de la portada: menú, héroe, pestañas, método, la idea y cierre llevan este mismo texto. */
-export const BOTON = 'Mide tu negocio gratis';
+export const BOTON = 'Revisa tu página gratis';
 
 /**
  * Barra de aviso: lo último que se lanzó (producto o herramienta gratis). Se pinta solo los 14 días que siguen a

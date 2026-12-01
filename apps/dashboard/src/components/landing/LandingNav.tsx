@@ -49,7 +49,7 @@ const LINKS_PORTADA = [
   { href: '#todo', label: 'Todo lo que ya funciona' },
   { href: '/blog', label: 'Notas' },
 ];
-const BOTON_PORTADA = 'Mide tu negocio gratis';
+const BOTON_PORTADA = 'Revisa tu página gratis';
 
 const AGENDA_MAILTO =
   'mailto:victor@omona.tech?subject=Agendar%20revisi%C3%B3n%20de%20arquitectura%20y%20agentes%20IA%20%E2%80%94%20Omona';
