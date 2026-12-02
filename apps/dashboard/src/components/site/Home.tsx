@@ -29,6 +29,7 @@ import {
   HERO_LIGA,
   HERO_PLANES,
   HERO_SUB,
+  IMPLEMENTAR,
   INCLUIDO_PLANES,
   PLANES,
   PLANES_INCLUYE,
@@ -39,6 +40,7 @@ import {
   TRAMOS,
   producto,
 } from '@/lib/portada';
+import { PLANES_EN, PLANES_EN_INCLUYE, PLANES_EN_INTRO_PAGINA, PLANES_EN_LLAMADO } from '@/lib/planesEn';
 import { MUESTRA as MUESTRA_SEGUIMIENTO } from '@/lib/seguimiento';
 import { armarSaludo, armarTexto, type DatosBuzon } from '@/lib/buzon';
 import { armarMensaje, type DatosRecordatorio } from '@/lib/recordatorio';
@@ -931,20 +933,35 @@ export function Pestanas() {
  * renglones separados por raya horizontal); en cada una: nombre en mono mayúsculas, precio grande en 600, empleados y
  * uso. Sin cajas, sin fichas, sin sombras, sin «más popular». Debajo, `PLANES_INCLUYE` y la liga por WhatsApp (la única
  * excepción al llamado único: no hay cobro en línea). Textos en lib/portada.ts.
+ *
+ * La reusa la página de servicio (/implementar-inteligencia-artificial-en-tu-negocio y su pareja en inglés, encargo del
+ * 2-dic-2026): `lang` cambia a los textos de lib/planesEn.ts (mismos números), `titulo` e `intro` ponen la pregunta y
+ * su respuesta, y `ligaServicio` (solo en la portada) agrega junto a `PLANES_INCLUYE` la liga a esa página.
  */
-export function Planes() {
+export function Planes({
+  lang = 'es',
+  titulo,
+  intro,
+  ligaServicio = true,
+}: { lang?: 'es' | 'en'; titulo?: string; intro?: string; ligaServicio?: boolean } = {}) {
+  const en = lang === 'en';
+  const planes = en ? PLANES_EN : PLANES;
+  const incluye = en ? PLANES_EN_INCLUYE : PLANES_INCLUYE;
+  const llamado = en ? PLANES_EN_LLAMADO : PLANES_LLAMADO;
   return (
     <section data-seccion="planes" id="planes" aria-labelledby="planes-h" className="scroll-mt-24 pb-[var(--section-gap)]">
       <Wrap>
         <h2 id="planes-h" className="max-w-[20em] text-balance text-titular text-obsidian">
-          {PLANES_TITULAR}
+          {titulo ?? PLANES_TITULAR}
         </h2>
-        <p className="mt-4 max-w-[40em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">{PLANES_INTRO}</p>
+        <p className="mt-4 max-w-[40em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">
+          {intro ?? (en ? PLANES_EN_INTRO_PAGINA : PLANES_INTRO)}
+        </p>
         {/* Tres columnas desde 1024 px (con «USD 1,000» a 40–48 px no caben tres en tableta); antes, renglones. La
             cifra va grande y «al mes» a su lado en tamaño de cuerpo: el texto es el mismo de `PLANES`. */}
         <ul className="mt-10 grid border-y border-linea lg:grid-cols-3">
-          {PLANES.map((p) => {
-            const [cifra, periodo] = p.precio.split(/\s(?=al mes$)/);
+          {planes.map((p) => {
+            const [cifra, periodo] = p.precio.split(/\s(?=(?:al mes|a month)$)/);
             return (
               <li
                 key={p.nombre}
@@ -970,14 +987,24 @@ export function Planes() {
           })}
         </ul>
         <div className="mt-6 flex flex-col gap-x-8 gap-y-3 md:flex-row md:items-baseline md:justify-between">
-          <p className="max-w-[44em] text-pretty text-body text-obsidian">{PLANES_INCLUYE}</p>
+          <p className="max-w-[44em] text-pretty text-body text-obsidian">
+            {incluye}
+            {ligaServicio ? (
+              <>
+                {' '}
+                <Link href={IMPLEMENTAR[lang].href} className="liga">
+                  {IMPLEMENTAR[lang].label}
+                </Link>
+              </>
+            ) : null}
+          </p>
           <a
-            href={PLANES_LLAMADO.href}
+            href={llamado.href}
             target="_blank"
             rel="noopener"
             className="liga inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[18px] font-semibold sm:text-[20px]"
           >
-            {PLANES_LLAMADO.label} <Flecha />
+            {llamado.label} <Flecha />
           </a>
         </div>
       </Wrap>

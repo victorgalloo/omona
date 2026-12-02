@@ -236,6 +236,16 @@ export const INCLUIDO_PLANES = {
   href: '/#planes',
 } as const;
 
+/**
+ * La página de servicio que posiciona el h1 de la portada (encargo del 2-dic-2026: «posicionarme profundamente en
+ * este header»). Pareja ES/EN con hreflang recíproco. El texto de la liga lleva la búsqueda: se usa igual desde la
+ * portada (`Planes`), el pie, /comercial-ia, las páginas de giro y las de los dos agentes.
+ */
+export const IMPLEMENTAR = {
+  es: { href: '/implementar-inteligencia-artificial-en-tu-negocio', label: 'Cómo implementamos inteligencia artificial en tu negocio' },
+  en: { href: '/en/ai-implementation-services', label: 'AI implementation services for small business' },
+} as const;
+
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
 export const ALT_IMAGEN = `Omona: ${HERO_TITULO} ${HERO_GIROS_INTRO} ${HERO_PLANES}`;
 

@@ -8,7 +8,7 @@ import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { MUESTRA, type Pieza } from '@/lib/agenteFicha';
 import { EN_PATH, ES_PATH, T, ligaCls, type Lang } from '@/components/site/agenteFichaTextos';
 import { conLigaPlanes } from '@/components/site/incluidoPlanes';
-import { INCLUIDO_PLANES } from '@/lib/portada';
+import { IMPLEMENTAR, INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
  * Producto p-006 «Agente de ficha de Google» (gerencia de producto, carril a1: agentes que operan el proceso comercial).
@@ -144,6 +144,9 @@ export function AgenteFichaPage({ lang }: { lang: Lang }) {
                   <a href={INCLUIDO_PLANES.href} className={`${ligaCls} mt-1 block text-body`}>
                     {INCLUIDO_PLANES[lang]}
                   </a>
+                  <Link href={IMPLEMENTAR[lang].href} className={`${ligaCls} mt-1 block text-body`}>
+                    {IMPLEMENTAR[lang].label}
+                  </Link>
                 </p>
                 <a href="#pedir" className="btn-fill">
                   {t.pedir}

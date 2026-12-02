@@ -1,17 +1,26 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { BarraAviso, TiraMarcas, Hero, Encuentran, Pestanas, Planes, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
-import { HERO_TITULO } from '@/lib/portada';
+import { HERO_FRASES, PLANES } from '@/lib/portada';
+import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import ossData from '../../data/oss/oss.json';
 import nowData from '../../data/now/now.json';
 
-/** El título de la portada es su h1 (`HERO_FRASES`, la frase de Victor del 2-dic-2026): no se copia, se deriva. */
-const TITLE = `${HERO_TITULO} · Omona`;
-const DESC =
-  'Posicionamiento en Google, ChatGPT, Claude y Gemini, agentes de IA bilingües y ciberseguridad para negocios latinos en Estados Unidos.';
+/**
+ * El título de la portada sale de su h1 (`HERO_FRASES`, la frase de Victor del 2-dic-2026): no se copia, se deriva.
+ * Encargo del 2-dic-2026 («posicionarme profundamente en este header»): ≤ 58 caracteres, así que van las dos primeras
+ * frases sin la coma ni la marca: «Implementamos inteligencia artificial en tu negocio» (51). La marca va en `siteName`
+ * y en el JSON-LD. El h1 no cambia.
+ */
+const TITLE = `${HERO_FRASES[0]} ${HERO_FRASES[1].replace(/,$/, '')}`;
+/**
+ * 120–155 caracteres (141): la frase del encabezado, «en cualquier proceso y en cualquier industria», «empleados
+ * digitales» y el precio de entrada, que sale de `PLANES`. Sin ciberseguridad aquí (encargo del 2-dic-2026).
+ */
+const DESC = `${TITLE}, en cualquier proceso y en cualquier industria: empleados digitales desde ${PLANES[0].precio}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,6 +55,8 @@ const jsonLdGraph = {
   '@graph': [
     { ...ORG, description: ORG_DESC_ES },
     PERSON,
+    // El servicio que nombra el h1, con los tres planes de `PLANES` (mismo `@id` en la página de servicio).
+    servicioIA(),
     { '@type': 'WebSite', '@id': `${BASE}/#website`, name: 'Omona', url: BASE, inLanguage: 'es-US', publisher: { '@id': ORG_ID } },
     {
       '@type': 'WebPage',

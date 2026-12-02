@@ -221,6 +221,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    // Página de servicio del h1 de la portada (encargo del 2-dic-2026), pareja con hreflang recíproco.
+    ...['/implementar-inteligencia-artificial-en-tu-negocio', '/en/ai-implementation-services'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.95,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/implementar-inteligencia-artificial-en-tu-negocio`,
+          'es-MX': `${baseUrl}/implementar-inteligencia-artificial-en-tu-negocio`,
+          'en-US': `${baseUrl}/en/ai-implementation-services`,
+          en: `${baseUrl}/en/ai-implementation-services`,
+          'x-default': `${baseUrl}/implementar-inteligencia-artificial-en-tu-negocio`,
+        },
+      },
+    })),
     ...['/kit-fichas-bing-apple-yelp', '/en/bing-places-listing-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

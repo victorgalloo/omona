@@ -10,6 +10,7 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import type { GiroLang, GiroTexto } from '@/lib/giros';
+import { IMPLEMENTAR } from '@/lib/portada';
 
 const liga =
   'liga underline underline-offset-4';
@@ -296,6 +297,12 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
               {t.guiasH}
             </h2>
             <ul className="mt-3 divide-y divide-hair border-y border-hair">
+              {/* La página de servicio del h1 de la portada (encargo del 2-dic-2026), con el texto de la búsqueda. */}
+              <li className="py-3 text-base">
+                <Link href={IMPLEMENTAR[lang].href} className={liga}>
+                  {IMPLEMENTAR[lang].label} →
+                </Link>
+              </li>
               {t.guias.map((g) => (
                 <li key={g.href} className="py-3 text-base">
                   <Link href={g.href} className={liga}>

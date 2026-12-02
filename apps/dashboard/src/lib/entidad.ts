@@ -1,9 +1,10 @@
 /**
  * La entidad: Omona (organización) y Victor Gallo (persona, fundador).
  *
- * Desde el 22-nov-2026 Omona NO es un producto: es el laboratorio de ingeniería
- * independiente de Victor para su trabajo open source (PRs, reportes, notas).
- * Nada de ofertas, precios ni servicios en el JSON-LD.
+ * Este archivo declara SOLO la organización y la persona: sin ofertas ni precios aquí.
+ * Desde el 2-dic-2026 el servicio y sus planes (USD 250 / 500 / 1,000 al mes) se declaran
+ * aparte, en `lib/servicioIA.ts`, con `provider` = `ORG_ID`. (El 22-nov-2026 Omona era solo
+ * el laboratorio open source de Victor y no llevaba servicios; eso ya no aplica.)
  *
  * Los `@id` son los mismos que usa victorgallo.com (`https://victorgallo.com/#victor`),
  * así los buscadores y los motores generativos unen las dos páginas como una

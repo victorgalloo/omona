@@ -9,7 +9,7 @@ import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { MUESTRA, sinNumero, type ItemLista } from '@/lib/seguimiento';
 import { EN_PATH, ES_PATH, T, ligaCls, type Lang } from '@/components/site/agenteSeguimientoTextos';
 import { conLigaPlanes } from '@/components/site/incluidoPlanes';
-import { INCLUIDO_PLANES } from '@/lib/portada';
+import { IMPLEMENTAR, INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
  * Producto p-007 «Agente de seguimiento por WhatsApp» (gerencia de producto, carril a1: agentes que operan el proceso
@@ -221,6 +221,9 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
                   <a href={INCLUIDO_PLANES.href} className={`${ligaCls} mt-1 block text-body`}>
                     {INCLUIDO_PLANES[lang]}
                   </a>
+                  <Link href={IMPLEMENTAR[lang].href} className={`${ligaCls} mt-1 block text-body`}>
+                    {IMPLEMENTAR[lang].label}
+                  </Link>
                 </p>
                 <p className="w-full text-base leading-[1.5] text-charcoal">{t.llega}</p>
                 <a href="#pedir" className="btn-fill">

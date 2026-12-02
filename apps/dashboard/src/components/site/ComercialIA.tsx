@@ -21,6 +21,7 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import { NOMBRE_LEGAL, REDES } from '@/lib/perfil';
+import { IMPLEMENTAR } from '@/lib/portada';
 import { CORREO_SEGURIDAD, PERSONA_MORAL_EN, PERSONA_MORAL_ES } from './Seguridad';
 
 type Lang = 'es' | 'en';
@@ -339,6 +340,12 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
                   </Link>
                 </Fragment>
               ))}
+            </p>
+            {/* La página de servicio del h1 de la portada (encargo del 2-dic-2026), con el texto de la búsqueda. */}
+            <p className="mt-2 text-base leading-[1.5] text-charcoal">
+              <Link href={IMPLEMENTAR[lang].href} className="liga underline underline-offset-4">
+                {IMPLEMENTAR[lang].label}
+              </Link>
             </p>
           </Wrap>
         </section>

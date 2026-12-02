@@ -1,14 +1,20 @@
-import { PLANES } from '@/lib/portada';
+import { IMPLEMENTAR, PLANES } from '@/lib/portada';
+import { whatsappHref } from '@/lib/whatsapp';
 
 /**
- * Los tres planes de empleados digitales en inglés, para /llms.txt y /llms-full.txt. Sale de `PLANES` (portada.ts):
- * si cambia un precio, una cifra o el número de empleados allá (el «7» es `TRAMOS.length`), cambia aquí solo.
- * Traduce cambiando las palabras, no los números.
+ * Los tres planes de empleados digitales en inglés, para /llms.txt, /llms-full.txt y /en/ai-implementation-services.
+ * Sale de `PLANES` (portada.ts): si cambia un precio, una cifra o el número de empleados allá (el «7» es
+ * `TRAMOS.length`), cambia aquí solo. Traduce cambiando las palabras, no los números.
  */
 /** `PLANES_TITULAR` / `PLANES_INCLUYE` / `PLANES_INTRO` en inglés. */
 export const PLANES_EN_TITULO = 'Digital employee plans (turnkey)';
 export const PLANES_EN_INTRO =
   'Implementation and monthly GroqCloud usage included. We install them, connect them to the business and leave them working; the owner configures nothing.';
+
+/** Lo mismo que `PLANES_INTRO` / `PLANES_INCLUYE` / `PLANES_LLAMADO`, en la voz de la página (le habla al dueño). */
+export const PLANES_EN_INTRO_PAGINA = 'We install them, connect them to your business and leave them working. You configure nothing.';
+export const PLANES_EN_INCLUYE = 'All plans include implementation and monthly use of GroqCloud’s AI.';
+export const PLANES_EN_LLAMADO = { label: 'Ask for yours on WhatsApp', href: whatsappHref(`${IMPLEMENTAR.en.href}#planes`) };
 
 export const PLANES_EN = PLANES.map((p) => ({
   nombre: p.nombre,
