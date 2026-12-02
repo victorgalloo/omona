@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="Appointment reminder schedule: confirmation at booking, reminder one day before, reminder 2 hours before, a same-day text if they did not show, and the no-show policy sent with the confirmation. Of 15 top Google pages for appointment reminder text and template, none has a reminder in Spanish.">
+<rect width="920" height="330" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
+<text x="32" y="36" font-size="11" fill="#666666" letter-spacing="0.06em">APPOINTMENT REMINDER SCHEDULE BY TEXT OR WHATSAPP</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#ebebeb" stroke-width="1"/>
+<line x1="80" y1="112" x2="840" y2="112" stroke="#c9c9c9" stroke-width="1"/>
+<circle cx="80" cy="112" r="9" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="80" y="88" font-size="12" text-anchor="middle" fill="#666666">AT BOOKING</text>
+<text x="80" y="146" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Confirmation</text>
+<text x="80" y="166" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">+ your no-show policy</text>
+<circle cx="270" cy="112" r="9" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="270" y="88" font-size="12" text-anchor="middle" fill="#666666">1 DAY BEFORE</text>
+<text x="270" y="146" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Reminder</text>
+<text x="270" y="166" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">reply 1 or 2</text>
+<circle cx="460" cy="112" r="9" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="460" y="88" font-size="12" text-anchor="middle" fill="#666666">2 HOURS BEFORE</text>
+<text x="460" y="146" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Last reminder</text>
+<text x="460" y="166" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">see you soon</text>
+<circle cx="650" cy="112" r="9" fill="#ffffff" stroke="#171717" stroke-width="1.5"/>
+<text x="650" y="88" font-size="12" text-anchor="middle" fill="#666666">START TIME</text>
+<text x="650" y="146" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Appointment</text>
+<text x="650" y="166" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">they show up</text>
+<circle cx="840" cy="112" r="9" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="840" y="88" font-size="12" text-anchor="middle" fill="#666666">SAME DAY</text>
+<text x="840" y="146" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600">If they missed it</text>
+<text x="840" y="166" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">offer a new time</text>
+<line x1="32" y1="196" x2="888" y2="196" stroke="#ebebeb" stroke-width="1"/>
+<rect x="32" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="54" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="76" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="98" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="120" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="142" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="164" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="186" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="208" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="230" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="252" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="274" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="296" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="318" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<rect x="340" y="214" width="16" height="16" rx="3" fill="#ffffff" stroke="#8f8f8f" stroke-width="1"/>
+<text x="374" y="227" font-size="13" font-family="system-ui, -apple-system, sans-serif">0 of 15 have a reminder in Spanish</text>
+<text x="32" y="262" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Confirm with 1 or 2, not YES or SÍ. Add “Reply STOP to opt out” to every text.</text>
+<text x="32" y="282" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Of the 15 top Google pages we could read for “appointment reminder text” and “template” (US).</text>
+<text x="32" y="314" font-size="11" fill="#666666">Searches of 2026-12-02 on Google US (top 10 for each query, 15 readable, duplicates removed). omona.tech</text>
+</g></svg>

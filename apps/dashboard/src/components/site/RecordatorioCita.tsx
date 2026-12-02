@@ -136,6 +136,7 @@ const T = {
     cochrane: 'Gurol-Urganci y otros, «Mobile phone messaging reminders for attendance at healthcare appointments», Cochrane (2013)',
     linksLabel: 'Guías relacionadas:',
     links: [
+      { href: '/blog/recordatorio-y-mensaje-de-confirmacion-de-cita', label: 'Guía: cuándo mandar cada recordatorio y cómo avisar tu regla si no llegan' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón de voz' },
       { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento por WhatsApp' },
       { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
@@ -247,6 +248,7 @@ const T = {
     cochrane: 'Gurol-Urganci et al., “Mobile phone messaging reminders for attendance at healthcare appointments”, Cochrane (2013)',
     linksLabel: 'Related guides:',
     links: [
+      { href: '/blog/appointment-reminder-text-templates', label: 'Guide: when to send each reminder, plus a no-show policy text' },
       { href: '/en/voicemail-greeting-generator', label: 'Voicemail greeting generator' },
       { href: '/en/quote-follow-up-agent', label: 'Quote follow-up agent' },
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-lead checker' },
