@@ -10,10 +10,11 @@ import { Logo } from '../shared/Logo';
  * La barra (DESIGN_SYSTEM.md §7). La usan la portada, el blog, /open-source,
  * /about y las páginas legales: lo que se arregle aquí se arregla en todas.
  *
- * Sistema «Papel»: 64 px, pegada arriba, papel al 85 % con desenfoque de 20px
- * y un filo de 1 px #ebebeb. Marca a la izquierda (el glyph + `omona`),
- * enlaces de 16 px en el gris de cuerpo (el activo en tinta y 500, sin caja)
- * y a la derecha una liga de texto y un solo botón lleno en tinta, radio 6.
+ * Sistema «Contraste»: 64 px, pegada arriba, blanco pleno (sin desenfoque)
+ * con un filo inferior de 1 px en tinta. Marca a la izquierda (el glyph +
+ * `omona`), enlaces de 16 px en tinta y 500 (el activo subrayado; al pasar el
+ * cursor, subrayado) y a la derecha una liga de texto y un solo botón lleno
+ * en tinta, radio 6.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor, no un
  * producto. Sin Demo, sin Aplicar, sin «Cómo trabajo». v2: + Ahora (/now).
@@ -64,7 +65,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
   const activo = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 border-b border-linea bg-lienzo/85 backdrop-blur-[20px]">
+    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 border-b border-obsidian bg-white">
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-6 lg:px-12">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[6px]" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>
@@ -78,8 +79,8 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
                 key={l.href}
                 href={l.href}
                 aria-current={activo(l.href) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-[6px] px-2.5 py-2 text-base transition-colors ${
-                  activo(l.href) ? 'font-medium text-obsidian' : 'text-cuerpo hover:text-obsidian'
+                className={`whitespace-nowrap rounded-[6px] px-2.5 py-2 text-base font-medium text-obsidian decoration-1 underline-offset-[6px] ${
+                  activo(l.href) ? 'underline' : 'hover:underline'
                 }`}
               >
                 {l.label}
@@ -90,7 +91,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
 
         <div className={`hidden shrink-0 items-center gap-5 ${portada ? 'lg:flex' : 'xl:flex'}`}>
           {!portada && (
-            <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[6px] py-2 text-base text-cuerpo transition-colors hover:text-obsidian">
+            <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[6px] py-2 text-base font-medium text-obsidian decoration-1 underline-offset-[6px] hover:underline">
               {lang === 'en' ? 'Book review' : 'Agendar llamada'}
             </a>
           )}
@@ -102,7 +103,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-[6px] text-obsidian transition-colors hover:bg-control ${portada ? 'lg:hidden' : 'xl:hidden'}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-[6px] text-obsidian transition-shadow hover:shadow-anillo motion-reduce:transition-none ${portada ? 'lg:hidden' : 'xl:hidden'}`}
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={lang === 'en' ? (open ? 'Close menu' : 'Open menu') : open ? 'Cerrar menú' : 'Abrir menú'}
@@ -112,7 +113,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
       </div>
 
       {open && (
-        <div id="menu-movil" className={`border-b border-linea bg-lienzo px-6 pb-6 pt-2 ${portada ? 'lg:hidden' : 'xl:hidden'}`}>
+        <div id="menu-movil" className={`border-b border-obsidian bg-white px-6 pb-6 pt-2 ${portada ? 'lg:hidden' : 'xl:hidden'}`}>
           <ul className="flex flex-col divide-y divide-hair">
             {links.map((l) => (
               <li key={l.href}>
@@ -120,7 +121,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
                   href={l.href}
                   onClick={() => setOpen(false)}
                   aria-current={activo(l.href) ? 'page' : undefined}
-                  className={`block py-3 text-body ${activo(l.href) ? 'font-medium text-obsidian' : 'text-obsidian hover:text-cuerpo'}`}
+                  className={`block py-3 text-body font-medium text-obsidian decoration-1 underline-offset-[6px] ${activo(l.href) ? 'underline' : 'hover:underline'}`}
                 >
                   {l.label}
                 </Link>

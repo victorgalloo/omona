@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { BarraAviso, TiraMarcas, Hero, Encuentran, Pestanas, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
+import { BarraAviso, TiraMarcas, Hero, Encuentran, Pestanas, Planes, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
+import { HERO_TITULO } from '@/lib/portada';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import ossData from '../../data/oss/oss.json';
 import nowData from '../../data/now/now.json';
 
-const TITLE = 'Omona · IA Bilingüe y Ciberseguridad en EE. UU.';
+/** El título de la portada es su h1 (`HERO_FRASES`, la frase de Victor del 2-dic-2026): no se copia, se deriva. */
+const TITLE = `${HERO_TITULO} · Omona`;
 const DESC =
   'Posicionamiento en Google, ChatGPT, Claude y Gemini, agentes de IA bilingües y ciberseguridad para negocios latinos en Estados Unidos.';
 
@@ -90,7 +92,7 @@ export default function LandingPage() {
     <div className="md min-h-screen bg-paper text-obsidian">
       <JsonLd data={jsonLdGraph} />
       {/* Hito 9 (1-dic-2026): estructura de ClickFunnels. Aviso → menú con un botón → logos → héroe con el campo →
-          pestañas «Tu …» → prueba → para quién → método → la idea → todo lo que ya funciona → cierre → pie. */}
+          pestañas «Tu …» → planes (2-dic-2026) → prueba → para quién → método → la idea → todo lo que ya funciona → cierre → pie. */}
       <BarraAviso />
       <LandingNav portada />
       {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. */}
@@ -99,6 +101,7 @@ export default function LandingPage() {
         <Hero />
         <Encuentran />
         <Pestanas />
+        <Planes />
         <Prueba />
         <ParaQuien />
         <Metodo />
@@ -106,7 +109,7 @@ export default function LandingPage() {
         <Todo />
         <Cierre />
       </main>
-      <HomeFooter />
+      <HomeFooter trasBanda />
     </div>
   );
 }

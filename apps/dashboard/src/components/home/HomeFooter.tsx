@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 
 /**
- * El pie (DESIGN_SYSTEM.md §5, sistema «Papel»). Componente de servidor: sin
- * estado. Sobre el mismo papel que la página, un renglón por grupo de ligas con
- * líneas finas entre ellos, texto de 16 px.
+ * El pie (DESIGN_SYSTEM.md §5, sistema «Contraste»). Componente de servidor:
+ * sin estado. Blanco, con filo superior en tinta; un renglón por grupo de ligas
+ * (sello del grupo en mono y en tinta) con líneas negras entre ellos, ligas en
+ * tinta de 16 px. Si encima va una banda de tinta, el pie sigue en blanco.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor Gallo, sin
  * producto. Aquí solo van el laboratorio (open source, blog, about) y los
@@ -76,8 +77,9 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
   },
 ];
 
+/** Una sola convención de liga en todo el pie (2-dic-2026): la `.liga` del sistema, subrayada siempre. */
 function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
-  const cls = 'text-base text-stone transition-colors hover:text-obsidian hover:underline hover:decoration-1 hover:underline-offset-[3px]';
+  const cls = 'liga text-base';
   return l.ext ? (
     <a href={l.href} target="_blank" rel="noopener noreferrer me" className={cls}>
       {l.label}
@@ -97,7 +99,7 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
 function Grupo({ c }: { c: (typeof COLUMNAS)[number] }) {
   return (
     <div className="grid gap-y-2 py-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-8">
-      <p className="sello sello-tenue pt-[3px]">{c.titulo}</p>
+      <p className="sello pt-[2px] !text-[14px]">{c.titulo}</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-1">
         {c.links.map((l) => (
           <li key={l.href}>
@@ -113,34 +115,40 @@ function Grupo({ c }: { c: (typeof COLUMNAS)[number] }) {
 const ORDEN = ['Herramientas', 'In English', 'Laboratorio', 'Victor', 'Feeds'];
 const GRUPOS = ORDEN.map((t) => COLUMNAS.find((c) => c.titulo === t)).filter((c): c is (typeof COLUMNAS)[number] => Boolean(c));
 
-export function HomeFooter() {
+/**
+ * `trasBanda`: el pie va justo debajo de una banda a todo lo ancho (el cierre de la portada). Ahí no lleva el filo
+ * superior ni el margen de sección (quedaba una raya bajo la banda y ~120 px de blanco vacío): arranca con su aire.
+ */
+export function HomeFooter({ trasBanda = false }: { trasBanda?: boolean } = {}) {
   return (
-    <footer className="mt-[var(--section-gap)] border-t border-linea pb-24">
+    <footer className={`bg-white pb-24 ${trasBanda ? 'pt-6' : 'mt-[var(--section-gap)] border-t border-obsidian'}`}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
         <div className="flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
           <Link href="/" className="flex w-fit items-center gap-2 rounded-[6px]" aria-label="Omona — inicio">
             <Logo size={18} className="text-obsidian" />
             <span className="text-body font-medium tracking-[-0.03em] text-obsidian">omona</span>
           </Link>
-          <p className="max-w-[60ch] text-base text-stone sm:text-right">
+          <p className="max-w-[60ch] text-base text-obsidian sm:text-right">
             Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
           </p>
         </div>
 
-        <div className="mt-6 divide-y divide-linea border-y border-linea">
+        {/* Con todas las líneas en tinta, las de entre renglones pesaban de más: los separa el aire y quedan solo arriba y abajo. */}
+        <div className="mt-6 border-y border-obsidian py-2">
           {GRUPOS.map((c) => (
             <Grupo key={c.titulo} c={c} />
           ))}
         </div>
 
         {/* El correo va aparte, no como una liga más de un grupo. */}
-        <p className="mt-6 text-base text-charcoal">
+        <p className="mt-6 text-base text-obsidian">
           <a href="mailto:victor@omona.tech" className="liga">
             victor@omona.tech
           </a>
         </p>
 
-        <div className="mt-4 flex flex-col gap-2 text-base text-graphite sm:flex-row sm:items-center sm:justify-between">
+        {/* Copyright y aviso legal en tinta (antes en #404040). */}
+        <div className="mt-4 flex flex-col gap-2 text-base text-obsidian sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Omona · León, México</p>
           <p className="sm:text-right">
             Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}

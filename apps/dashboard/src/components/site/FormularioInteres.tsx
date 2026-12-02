@@ -205,7 +205,7 @@ export function FormularioInteres({
         <span>{t.privacidad}</span>
       </label>
       <div className="sm:col-span-2">
-        <button type="submit" disabled={estado === 'enviando'} className="btn-fill disabled:opacity-50">
+        <button type="submit" disabled={estado === 'enviando'} className="btn-fill">
           {estado === 'enviando' ? t.enviando : boton}
         </button>
         {error && <p className="mt-3 border-l-2 border-obsidian pl-3 text-base text-obsidian">× {error}</p>}

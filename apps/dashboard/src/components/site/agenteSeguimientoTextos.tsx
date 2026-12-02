@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
  * Producto p-007 «Agente de seguimiento por WhatsApp» · textos ES/EN de la página, en el orden del pitch
@@ -15,8 +16,7 @@ export const ALO = 'https://alogestorhub.com/blog/como-dar-seguimiento-whatsapp-
 export const BELKINS = 'https://belkins.io/blog/sales-follow-up-statistics';
 export const META_24H = 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#customer-service-window-csw';
 export const QUICKWA = 'https://quickwa.com/blog/whatsapp-statistics-usa-2026';
-export const PRECIO = 49;
-export const PRECIO_MX = 490;
+// Sin precio propio desde el 2-dic-2026: va incluido en los planes de empleados digitales (`INCLUIDO_PLANES`).
 export const CUPO = 10;
 
 export const ligaCls = 'font-semibold text-azul underline underline-offset-[3px] transition-colors hover:text-azul-fuerte';
@@ -44,8 +44,6 @@ export const T = {
     llega: 'Cada mañana te llega por WhatsApp a quién le toca y su mensaje ya escrito.',
     muestraHeroCap: 'Muestra real · lo que te llega cada mañana',
     muestraHeroMas: (n: number) => `y ${n} más en la lista de hoy ↓`,
-    precio: 'al mes',
-    mx: `México: ${PRECIO_MX} MXN al mes`,
     pedir: 'Pedir mi agente',
     guia: { href: '/blog/mensajes-de-seguimiento-a-clientes', label: '¿Te dejaron en visto? Guía con los 20 mensajes y el día de cada uno' },
     herrLiga: 'Escribe tus mensajes gratis ↓',
@@ -127,11 +125,11 @@ export const T = {
       ],
       [
         '¿Cuánto cuesta?',
-        `USD ${PRECIO} al mes (México: ${PRECIO_MX} MXN al mes). La herramienta para escribir tus mensajes es gratis.`,
+        `${INCLUIDO_PLANES.es}. La herramienta para escribir tus mensajes es gratis.`,
       ],
     ] as [string, string][],
-    pedirH: `Pedir mi agente — USD ${PRECIO} al mes`,
-    pedirSub: `México: ${PRECIO_MX} MXN al mes. Sin pago en esta página: te escribimos de victor@omona.tech con la forma de pago y cómo registrar tus primeros prospectos. Cupo: ${CUPO} negocios en diciembre.`,
+    pedirH: 'Pedir mi agente',
+    pedirSub: `${INCLUIDO_PLANES.es}. Sin pago en esta página: te escribimos de victor@omona.tech con la forma de pago y cómo registrar tus primeros prospectos. Cupo: ${CUPO} negocios en diciembre.`,
     otro: { href: EN_PATH, label: 'English version' },
   },
   en: {
@@ -151,8 +149,6 @@ export const T = {
     llega: 'Every morning on WhatsApp: who is due today and their message, already written.',
     muestraHeroCap: 'Real sample · what you get every morning',
     muestraHeroMas: (n: number) => `and ${n} more on today’s list ↓`,
-    precio: 'per month',
-    mx: null as string | null,
     pedir: 'Get my agent',
     guia: { href: '/blog/quote-follow-up-text-examples', label: 'Quote follow up guide: all 20 texts and the day to send each one' },
     herrLiga: 'Write your messages free ↓',
@@ -232,10 +228,10 @@ export const T = {
         'Do I need WhatsApp Business or the API?',
         'No. It works with regular WhatsApp or WhatsApp Business; for text messages, copy and paste. The agent does not connect to your account: it sends you the list and you send each message from your number.',
       ],
-      ['How much does it cost?', `USD ${PRECIO} per month. The message writer is free.`],
+      ['How much does it cost?', `${INCLUIDO_PLANES.en}. The message writer is free.`],
     ] as [string, string][],
-    pedirH: `Get my agent — USD ${PRECIO} per month`,
-    pedirSub: `No payment on this page: we email you from victor@omona.tech with the payment method and how to log your first leads. Spots: ${CUPO} businesses in December.`,
+    pedirH: 'Get my agent',
+    pedirSub: `${INCLUIDO_PLANES.en}. No payment on this page: we email you from victor@omona.tech with the payment method and how to log your first leads. Spots: ${CUPO} businesses in December.`,
     otro: { href: ES_PATH, label: 'Versión en español' },
   },
 };

@@ -170,7 +170,7 @@ export function Sidebar({ mobile, onClose }: { mobile?: boolean; onClose?: () =>
                       {isActive && (
                         <motion.div
                           layoutId="sidebar-active"
-                          className="absolute inset-0 bg-surface-2 rounded-xl"
+                          className="absolute inset-0 bg-surface-2 rounded-xl shadow-[inset_0_0_0_1px_var(--border)]"
                           transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                         />
                       )}
@@ -196,7 +196,7 @@ export function Sidebar({ mobile, onClose }: { mobile?: boolean; onClose?: () =>
             className={cn(
               'flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors',
               pathname === '/admin'
-                ? 'text-foreground font-medium bg-surface-2'
+                ? 'text-foreground font-medium bg-surface-2 shadow-[inset_0_0_0_1px_var(--border)]'
                 : 'text-muted hover:text-foreground hover:bg-surface'
             )}
           >

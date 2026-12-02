@@ -242,8 +242,10 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
             <Logo size={22} className="text-foreground" />
             <span className="font-mono text-sm font-semibold text-foreground">omona_</span>
           </div>
-          <div className="h-px w-24 overflow-hidden bg-border">
-            <div className="h-full w-1/2 animate-shimmer bg-foreground" />
+          {/* La pista es una línea de 1 px y lo que corre es un tramo de 3 px: con la línea en tinta, se distinguen por grosor. */}
+          <div className="relative h-[3px] w-24 overflow-hidden">
+            <div aria-hidden className="absolute inset-x-0 top-px h-px bg-border" />
+            <div className="relative h-full w-1/2 animate-shimmer bg-foreground" />
           </div>
         </div>
       </div>

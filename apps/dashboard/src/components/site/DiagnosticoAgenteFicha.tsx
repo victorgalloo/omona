@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { FormularioInteres, type Campo } from '@/components/site/FormularioInteres';
 import { PREGUNTAS_FICHA, diagnosticarFicha, type Accion, type Banda, type Lang, type Respuestas } from '@/lib/agenteFicha';
+import { conLigaPlanes } from '@/components/site/incluidoPlanes';
+import { INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
  * Producto p-006 · diagnóstico gratis de la ficha de Google en el navegador (0 tokens, sin servidor) + solicitud.
@@ -38,9 +40,8 @@ const TXT = {
     escala: 'Para darle tamaño: de cada 100 negocios con Perfil de Google, 35 lo mantienen activo (BrightLocal, 1,002 dueños, 2026).',
     aviso: 'El puntaje lee tus respuestas contra las páginas de ayuda de Google. No mide tu posición en Maps ni la promete.',
     pedirLiga: 'Pedir mi agente →',
-    pedirH: 'Pedir mi agente — USD 99 al mes por perfil',
-    pedirSub:
-      'México: 990 MXN al mes. Sin pago en esta página: te escribimos de victor@omona.tech con la forma de pago y los pasos para darnos acceso de administrador. Cupo: 5 perfiles en el primer grupo.',
+    pedirH: 'Pedir mi agente',
+    pedirSub: `${INCLUIDO_PLANES.es}. Sin pago en esta página: te escribimos de victor@omona.tech con la forma de pago y los pasos para darnos acceso de administrador. Cupo: 5 perfiles en el primer grupo.`,
     conDiag: 'Tus respuestas del diagnóstico viajan con tu solicitud.',
     sinDiag: 'Si haces el diagnóstico de arriba primero, tus respuestas viajan con tu solicitud.',
     boton: 'Pedir mi agente',
@@ -72,9 +73,8 @@ const TXT = {
     escala: 'For scale: out of every 100 businesses with a Google Business Profile, 35 keep it active (BrightLocal, 1,002 owners, 2026).',
     aviso: 'The score reads your answers against Google’s help pages. It does not measure or promise your position on Maps.',
     pedirLiga: 'Get my agent →',
-    pedirH: 'Get my agent — USD 99 per month per profile',
-    pedirSub:
-      'No payment on this page: we email you from victor@omona.tech with the payment method and the steps to add us as a manager. Spots: 5 profiles in the first group.',
+    pedirH: 'Get my agent',
+    pedirSub: `${INCLUIDO_PLANES.en}. No payment on this page: we email you from victor@omona.tech with the payment method and the steps to add us as a manager. Spots: 5 profiles in the first group.`,
     conDiag: 'Your diagnosis answers travel with your request.',
     sinDiag: 'If you run the diagnosis above first, your answers travel with your request.',
     boton: 'Get my agent',
@@ -209,7 +209,7 @@ export function DiagnosticoAgenteFicha({ lang, ruta, children }: { lang: Lang; r
         <h2 id="pedir-h" className={h2Cls}>
           {t.pedirH}
         </h2>
-        <p className="mt-2 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
+        <p className="mt-2 max-w-[72ch] text-base text-charcoal">{conLigaPlanes(t.pedirSub, ligaCls)}</p>
         <p className="mt-1 mb-6 text-base text-stone">{res ? t.conDiag : t.sinDiag}</p>
         <FormularioInteres
           lang={lang}

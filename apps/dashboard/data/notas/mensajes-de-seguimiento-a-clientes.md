@@ -116,6 +116,6 @@ El dato del 36 % no es nuestro. Viene de la muestra de un proveedor de programas
 
 Usa la [herramienta gratis de mensajes de seguimiento](/agente-seguimiento-whatsapp). Eliges qué pasó y escribes el nombre de tu cliente y lo que pidió. Te salen los 4 mensajes con su día, en español e inglés. Cada uno trae su botón para abrirlo en tu WhatsApp ya escrito. No sale nada de tu navegador.
 
-¿No quieres llevar la cuenta tú? En la misma página está nuestro agente de seguimiento, un programa que trabaja solo. Cada mañana te manda a tu WhatsApp a quién le toca hoy, con su mensaje listo. Tú das el toque desde tu número. Cuesta USD 49 al mes (México: 490 MXN al mes).
+¿No quieres llevar la cuenta tú? En la misma página está nuestro agente de seguimiento, un programa que trabaja solo. Cada mañana te manda a tu WhatsApp a quién le toca hoy, con su mensaje listo. Tú das el toque desde tu número. [Incluido en los planes de empleados digitales, desde USD 250 al mes](/#planes).
 
 Versión en inglés: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples). Relacionado: [Mensaje para confirmar una cita](/mensaje-confirmacion-cita). Contacto: [victor@omona.tech](mailto:victor@omona.tech).

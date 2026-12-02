@@ -145,7 +145,8 @@ export function TourDemo() {
             <span
               key={p.id}
               aria-hidden
-              className={`h-px flex-1 transition-colors ${i <= paso ? 'bg-foreground' : 'bg-hairline'}`}
+              // «Contraste»: la línea ya es tinta, así que el paso hecho se distingue por grosor (3 px) y no por color.
+              className={`flex-1 bg-foreground ${i <= paso ? 'h-[3px]' : 'h-px'}`}
             />
           ))}
         </div>

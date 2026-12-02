@@ -7,11 +7,14 @@ import { FormularioInteres, type Campo } from '@/components/site/FormularioInter
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { MUESTRA, sinNumero, type ItemLista } from '@/lib/seguimiento';
-import { EN_PATH, ES_PATH, PRECIO, T, type Lang } from '@/components/site/agenteSeguimientoTextos';
+import { EN_PATH, ES_PATH, T, ligaCls, type Lang } from '@/components/site/agenteSeguimientoTextos';
+import { conLigaPlanes } from '@/components/site/incluidoPlanes';
+import { INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
  * Producto p-007 «Agente de seguimiento por WhatsApp» (gerencia de producto, carril a1: agentes que operan el proceso
- * comercial). Pedido directo de Victor (30-nov-2026). Nombre, promesa y precio: ~/.hermes/omona/pmf/productos.json.
+ * comercial). Pedido directo de Victor (30-nov-2026). Nombre y promesa: ~/.hermes/omona/pmf/productos.json. Sin precio propio desde el
+ * 2-dic-2026: incluido en los planes de empleados digitales (`INCLUIDO_PLANES`, liga a /#planes).
  * Pareja ES/EN con hreflang recíproco: /agente-seguimiento-whatsapp ↔ /en/quote-follow-up-agent.
  * Herramienta gratis en el navegador (0 tokens) con data/agente-seguimiento/reglas.json; llamado = solicitud a
  * /api/interes (p-007). Muestra = data/agente-seguimiento/muestra.json, salida real de
@@ -215,9 +218,9 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
                 <p className="tabular-nums">
                   <span className="mono-label block text-graphite">{t.nombre}</span>
-                  <span className="text-titular-chico font-semibold leading-none text-obsidian">USD {PRECIO}</span>
-                  <span className="mono-label ml-2 text-grafito">{t.precio}</span>
-                  {t.mx && <span className="mono-label mt-1 block text-charcoal">{t.mx}</span>}
+                  <a href={INCLUIDO_PLANES.href} className={`${ligaCls} mt-1 block text-body`}>
+                    {INCLUIDO_PLANES[lang]}
+                  </a>
                 </p>
                 <p className="w-full text-base leading-[1.5] text-charcoal">{t.llega}</p>
                 <a href="#pedir" className="btn-fill">
@@ -353,7 +356,7 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
               <h2 id="pedir-h" className={h2Cls}>
                 {t.pedirH}
               </h2>
-              <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
+              <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{conLigaPlanes(t.pedirSub, ligaCls)}</p>
               <FormularioInteres lang={lang} producto={PRODUCTO} ruta={t.path} campos={CAMPOS[lang]} boton={t.pedir} />
             </section>
           </div>
@@ -368,7 +371,7 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
               {t.faq.map(([q, a]) => (
                 <div key={q} className="py-4">
                   <h3 className="text-body font-semibold text-obsidian">{q}</h3>
-                  <p className="mt-1.5 max-w-[72ch] text-body leading-[1.5] text-charcoal">{a}</p>
+                  <p className="mt-1.5 max-w-[72ch] text-body leading-[1.5] text-charcoal">{conLigaPlanes(a, ligaCls)}</p>
                 </div>
               ))}
             </div>

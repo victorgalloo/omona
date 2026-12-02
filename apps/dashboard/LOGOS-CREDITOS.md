@@ -63,16 +63,17 @@ written permission from AWS and Anthropic is still pending (see above). **Revert
 Other logos on the site (home "I contribute to / I build on" strip) are documented in the omona-tech skill and
 `src/lib/perfil.ts` (`CONTRIBUYO`, `CONSTRUYO_SOBRE`).
 
-## Home hero image: the lighthouse (`public/portada/faro.webp`, `src/components/site/FaroHero.tsx`)
+## Home image: the lighthouse (`public/portada/faro-puntos.webp` and `faro-puntos-600.webp` on the blue band, `faro-blanco.webp` on white; `src/components/site/FaroHero.tsx`)
 
 Owner (2026-12-01), about the light lighthouse ad: «Me encanta, esto debe de ser el header». Not a logo: a public-domain
-engraving, cropped and with drawn rays behind it.
+engraving, cropped. On the blue band it is turned into a white halftone dot screen with transparency and has no rays;
+on white it keeps the engraving with drawn rays behind it.
 
 - **Work:** «Vuurtoren van Blankenberge», Rijksmuseum RP-P-1910-3985, 1850–1899.
 - **License:** CC0 (public domain).
 - **Source:** https://commons.wikimedia.org/wiki/File:Vuurtoren_van_Blankenberge,_RP-P-1910-3985.jpg
 
-## Buzo de la sección «Empleados digitales» (`public/portada/buzo.webp`)
+## Buzo de la sección «Empleados digitales» (`public/portada/buzo-blanco.webp`)
 Dos láminas de Louis Figuier, «Les Merveilles de la science», tomo 4, París, c. 1870. Dominio público (Wikimedia Commons).
 - Buzo: Fig. 418, «Plongeur revêtu de l'habit en caoutchouc et du réservoir-régulateur».
   https://commons.wikimedia.org/wiki/File:T4-_d659_-_Fig._418_%E2%80%94_Plongeur_rev%C3%AAtu_de_l%E2%80%99habit_en_caoutchouc.png

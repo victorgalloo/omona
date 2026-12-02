@@ -454,7 +454,7 @@ export default function AdminPage() {
                               if (days) void doAction(acc.id, 'extend-trial', { days: parseInt(days, 10) });
                             }}
                             disabled={!!actionLoading}
-                            className="rounded-lg bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-border disabled:opacity-50"
+                            className="rounded-lg bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-[inset_0_0_0_2px_var(--border)] disabled:opacity-50"
                           >
                             <Clock className="mr-1 inline h-3 w-3" />
                             Extender

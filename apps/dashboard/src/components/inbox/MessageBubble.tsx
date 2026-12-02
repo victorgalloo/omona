@@ -38,15 +38,16 @@ export function MessageBubble({ content, role, createdAt, isLast }: MessageBubbl
         <div className="flex items-center justify-end gap-1 mt-1">
           <span className={cn(
             'text-[11px] leading-none',
-            isUser ? 'text-background/60' : 'text-muted'
+            isUser ? 'text-background' : 'text-muted'
           )}>
             {formatTime(createdAt)}
           </span>
+          {/* Sobre la tinta, la hora y las palomitas en blanco pleno (al 40–60 % no se leían). */}
           {isUser && (
             isLast ? (
-              <CheckCheck className={cn('h-3.5 w-3.5', 'text-background/60')} />
+              <CheckCheck className={cn('h-3.5 w-3.5', 'text-background')} />
             ) : (
-              <CheckCheck className="h-3.5 w-3.5 text-background/40" />
+              <CheckCheck className="h-3.5 w-3.5 text-background" />
             )
           )}
         </div>

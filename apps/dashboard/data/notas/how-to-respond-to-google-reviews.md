@@ -103,6 +103,6 @@ One visit to the homepage of each active member business listed in public Hispan
 
 ## Next step: check your profile in 2 minutes
 
-Answer 10 questions about your Google Business Profile and get your score, free: [Google My Business management check](/en/google-my-business-management). Rather not do this every week? The same page shows our agent. It posts weekly and replies to every review in its language, for USD 99 a month per profile.
+Answer 10 questions about your Google Business Profile and get your score, free: [Google My Business management check](/en/google-my-business-management). Rather not do this every week? The same page shows our agent. It posts weekly and replies to every review in its language. [Included in the digital employee plans, from USD 250 a month](/#planes).
 
 Spanish version: [Cómo responder reseñas de Google](/blog/como-responder-resenas-de-google). Related: [How to get your business on ChatGPT](/blog/how-to-get-your-business-on-chatgpt). Contact: [victor@omona.tech](mailto:victor@omona.tech).

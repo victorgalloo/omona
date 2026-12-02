@@ -58,37 +58,42 @@ const config: Config = {
         },
         // El verde es el único color: ✓ y confirmaciones.
         terminal: {
-          red: '#ebebeb',
-          yellow: '#ebebeb',
+          red: '#171717',
+          yellow: '#171717',
           green: '#297a3a',
         },
-        // Sistema «Papel» (DESIGN_SYSTEM.md §2). Los nombres viejos quedan
+        // Sistema «Contraste» (DESIGN_SYSTEM.md §2). Los nombres viejos quedan
         // como alias para que nada cambie de clase: `azul` y `azul-boton` ya
-        // no son azules, son la tinta (ligas y botón lleno).
+        // no son azules, son la tinta (ligas y botón lleno). Cuerpo y líneas
+        // en tinta; secundario #404040 solo para metadatos; lienzo blanco.
         azul: '#171717',
-        'azul-fuerte': '#4d4d4d',
+        'azul-fuerte': '#171717',
         'azul-boton': '#171717',
         tinta: '#171717',
-        hierro: '#4d4d4d',
-        cuerpo: '#4d4d4d',
-        grafito: '#666666',
-        acero: '#8f8f8f',
+        // El único color de superficie (2-dic-2026): azul eléctrico, SOLO para las bandas (`.banda`, `--banda`).
+        // Nunca para texto sobre blanco, ligas, bordes ni íconos.
+        electrico: '#1414E6',
+        hierro: '#171717',
+        cuerpo: '#171717',
+        grafito: '#404040',
+        // Acero y ceniza solo pintan la barra de desplazamiento.
+        acero: '#c9c9c9',
         ceniza: '#c9c9c9',
-        linea: '#ebebeb',
-        control: '#ebebeb',
-        bruma: '#fafafa',
-        escarcha: '#fafafa',
-        lienzo: '#fafafa',
+        linea: '#171717',
+        control: '#171717',
+        bruma: '#ffffff',
+        escarcha: '#ffffff',
+        lienzo: '#ffffff',
         verde: '#297a3a',
         naranja: '#9a4a00',
-        paper: '#fafafa',
-        hair: '#ebebeb',
-        ash: '#8f8f8f',
-        smoke: '#666666',
-        graphite: '#666666',
-        slate: '#666666',
-        stone: '#666666',
-        charcoal: '#4d4d4d',
+        paper: '#ffffff',
+        hair: '#171717',
+        ash: '#c9c9c9',
+        smoke: '#404040',
+        graphite: '#404040',
+        slate: '#404040',
+        stone: '#404040',
+        charcoal: '#171717',
         obsidian: '#171717',
         info: {
           DEFAULT: 'var(--info)',
@@ -150,28 +155,29 @@ const config: Config = {
         sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
       },
-      // Titulares en 450 (los fuerza globals.css en .md); `font-medium` y
-      // `font-semibold` valen 500: nada pasa de ahí salvo `font-bold`.
+      // Titulares en 600 (los fuerza globals.css en .md); `font-medium` vale
+      // 500 (énfasis, enlaces de la barra) y `font-semibold` 600 (títulos de tarjeta).
       fontWeight: {
-        titular: '450',
+        titular: '600',
         medium: '500',
-        semibold: '500',
+        semibold: '600',
       },
       fontSize: {
         // Nada que se lea baja de 16 px. `text-base` es el rótulo / meta.
         base: ['16px', { lineHeight: '1.5', letterSpacing: '0' }],
         label: ['16px', { lineHeight: '1.5', letterSpacing: '0' }],
         body: ['16px', { lineHeight: '1.6', letterSpacing: '0' }],
-        sub: ['20px', { lineHeight: '1.4', letterSpacing: '-0.01em' }],
-        'titular-chico': ['24px', { lineHeight: '1.15', letterSpacing: '-0.035em' }],
-        titular: ['clamp(30px, 3.6vw, 40px)', { lineHeight: '1.08', letterSpacing: '-0.05em' }],
-        'display-sm': ['clamp(34px, 4.6vw, 48px)', { lineHeight: '1.05', letterSpacing: '-0.05em' }],
-        'display': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.06em' }],
-        'display-lg': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.06em' }],
-        'display-hero': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.06em' }],
+        // Subtítulo / frase bajo un titular: 450, en tinta (el color lo pone quien lo usa).
+        sub: ['20px', { lineHeight: '1.4', letterSpacing: '-0.01em', fontWeight: '450' }],
+        'titular-chico': ['24px', { lineHeight: '1.15', letterSpacing: '-0.035em', fontWeight: '600' }],
+        titular: ['clamp(30px, 3.6vw, 40px)', { lineHeight: '1.05', letterSpacing: '-0.045em', fontWeight: '600' }],
+        'display-sm': ['clamp(34px, 4.6vw, 48px)', { lineHeight: '1.04', letterSpacing: '-0.05em', fontWeight: '600' }],
+        'display': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '600' }],
+        'display-lg': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '600' }],
+        'display-hero': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '600' }],
       },
-      // Sin sombras de elevación. Queda el anillo fino de 1 px (tarjetas) y
-      // el anillo de foco en tinta.
+      // Sin sombras de elevación. Queda el contorno negro de 1 px (tarjetas),
+      // que engorda a 2 px al pasar el cursor, y el anillo de foco en tinta.
       boxShadow: {
         DEFAULT: 'none',
         sm: 'none',
@@ -180,13 +186,14 @@ const config: Config = {
         xl: 'none',
         '2xl': 'none',
         inner: 'none',
-        subtle: '0 0 0 1px rgba(0,0,0,.08)',
-        card: '0 0 0 1px rgba(0,0,0,.08)',
-        'card-hover': '0 0 0 1px rgba(0,0,0,.32)',
-        anillo: '0 0 0 1px rgba(0,0,0,.08)',
+        subtle: '0 0 0 1px #171717',
+        card: '0 0 0 1px #171717',
+        'card-hover': '0 0 0 2px #171717',
+        anillo: '0 0 0 1px #171717',
+        'anillo-fuerte': '0 0 0 2px #171717',
         elevated: 'none',
-        ring: '0 0 0 1px rgba(0,0,0,.08)',
-        ghost: '0 0 0 1px #ebebeb',
+        ring: '0 0 0 1px #171717',
+        ghost: '0 0 0 1px #171717',
         'focus-green': '0 0 0 2px #171717',
         foco: '0 0 0 2px #171717',
       },

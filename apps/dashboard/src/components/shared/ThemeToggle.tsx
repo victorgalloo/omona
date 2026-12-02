@@ -13,7 +13,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="p-2 rounded-full bg-surface-2 hover:bg-border transition-colors"
+      className="p-2 rounded-full bg-surface-2 shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-[inset_0_0_0_2px_var(--border)] motion-reduce:transition-none"
       title="Cambiar tema"
     >
       <Sun className="h-4 w-4 text-foreground hidden [html[data-theme=dark]_&]:block" />

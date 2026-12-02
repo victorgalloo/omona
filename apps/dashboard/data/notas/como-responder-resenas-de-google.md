@@ -103,6 +103,6 @@ Una visita a la portada de cada negocio miembro que aparece en directorios públ
 
 ## Siguiente paso: revisa tu perfil en 2 minutos
 
-Contesta 10 preguntas sobre tu Perfil de Negocio de Google y recibe tu puntaje, gratis: [diagnóstico de tu ficha de Google](/agente-ficha-google). ¿No quieres hacerlo cada semana? En la misma página está nuestro agente. Publica cada semana y contesta cada reseña en su idioma, por USD 99 al mes por perfil (México: 990 MXN al mes).
+Contesta 10 preguntas sobre tu Perfil de Negocio de Google y recibe tu puntaje, gratis: [diagnóstico de tu ficha de Google](/agente-ficha-google). ¿No quieres hacerlo cada semana? En la misma página está nuestro agente. Publica cada semana y contesta cada reseña en su idioma. [Incluido en los planes de empleados digitales, desde USD 250 al mes](/#planes).
 
 Versión en inglés: [How to respond to Google reviews](/blog/how-to-respond-to-google-reviews). Relacionado: [Cómo aparecer en ChatGPT con tu negocio](/blog/como-aparecer-en-chatgpt-negocio). Contacto: [victor@omona.tech](mailto:victor@omona.tech).

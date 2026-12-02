@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { FUENTES_FICHA as F } from '@/lib/agenteFicha';
+import { INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
  * Producto p-006 «Agente de ficha de Google» · textos ES/EN de la página (orden del pitch: tensión → dato →
@@ -28,7 +29,7 @@ export const T = {
     path: ES_PATH,
     nombre: 'Agente de ficha de Google',
     title: 'Agente de ficha de Google · Perfil de Negocio | Omona',
-    desc: 'Un agente publica cada semana en tu Perfil de Negocio de Google y contesta cada reseña en su idioma. Diagnóstico gratis. USD 99 al mes por perfil.',
+    desc: `Un agente publica cada semana en tu Perfil de Negocio de Google y contesta cada reseña en su idioma. Diagnóstico gratis. ${INCLUIDO_PLANES.es}.`,
     tension: (
       <>
         9 de cada 10 clientes esperan que contestes su reseña en Google. Solo la mitad de los dueños lo hace ({L(BL_DUENOS, 'BrightLocal, 2026')}).
@@ -39,8 +40,6 @@ export const T = {
       'Hoy eso lo opera un agente, en español y en inglés: publica cada semana, contesta cada reseña en el idioma en que se escribió y lo delicado te lo pregunta antes por WhatsApp. Operamos más de 30 agentes a diario en procesos comerciales; este atiende tu ficha.',
     para: 'Para negocios locales en EE. UU. y México con su ficha ya verificada: oficios a domicilio, restaurantes, clínicas, talleres y salones.',
     muestraHeroCap: 'Muestra real · respuesta que deja lista el agente',
-    precio: 'al mes por perfil',
-    mx: 'México: 990 MXN al mes',
     pedir: 'Pedir mi agente',
     diagLiga: 'Diagnóstico gratis de tu ficha ↓',
     diagH: 'Diagnóstico gratis: ¿cómo está tu ficha de Google?',
@@ -133,7 +132,7 @@ export const T = {
       ],
       [
         '¿Cuánto cuesta?',
-        'USD 99 al mes por perfil (México: 990 MXN al mes). El Perfil de Negocio de Google es gratis; lo que se paga es la operación semanal del agente.',
+        `${INCLUIDO_PLANES.es}. El Perfil de Negocio de Google es gratis; lo que se paga es la operación semanal del agente.`,
       ],
     ],
     otro: { href: EN_PATH, label: 'English version' },
@@ -142,7 +141,7 @@ export const T = {
     path: EN_PATH,
     nombre: 'Google My Business Management Agent',
     title: 'Google My Business Management Agent, EN + ES | Omona',
-    desc: 'An agent posts weekly on your Google Business Profile and replies to every review in its language. Free profile check. USD 99 per month per profile.',
+    desc: `An agent posts weekly on your Google Business Profile and replies to every review in its language. Free profile check. ${INCLUIDO_PLANES.en}.`,
     tension: (
       <>
         9 in 10 customers expect you to reply to their Google review. Only half of business owners do ({L(BL_DUENOS, 'BrightLocal, 2026')}).
@@ -153,8 +152,6 @@ export const T = {
       'An agent can run it now, in English and Spanish: it posts every week, replies to every review in the language it was written in, and asks you on WhatsApp before anything sensitive. We run more than 30 agents a day on sales processes; this one looks after your profile.',
     para: 'For local businesses in the US and Mexico whose profile is already verified: home services, restaurants, clinics, auto shops and salons.',
     muestraHeroCap: 'Real sample · a reply the agent leaves ready',
-    precio: 'per month per profile',
-    mx: null as string | null,
     pedir: 'Get my agent',
     diagLiga: 'Free profile check ↓',
     diagH: 'Free check: how is your Google Business Profile doing?',
@@ -247,7 +244,7 @@ export const T = {
       ],
       [
         'How much does it cost?',
-        'USD 99 per month per profile. Google Business Profile itself is free; what you pay for is the agent’s weekly work.',
+        `${INCLUIDO_PLANES.en}. Google Business Profile itself is free; what you pay for is the agent’s weekly work.`,
       ],
     ],
     otro: { href: ES_PATH, label: 'Versión en español' },
