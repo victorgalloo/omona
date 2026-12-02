@@ -1,0 +1,377 @@
+{
+  "_nota": "Producto p-005 «Kit de fichas en Bing Places, Apple Maps y Yelp». Fuente ÚNICA de límites, formatos, giros y plantillas: la leen IGUAL la página (/kit-fichas-bing-apple-yelp, /en/bing-places-listing-kit) y la entrega ~/.hermes/omona/pmf/entrega/p-005/generar.py. Cada límite sale de la documentación oficial de su plataforma (campo fuente). Si una plataforma no publica un límite, va null y se dice «sin límite publicado». Cambia una regla aquí, nunca en el TSX ni en el .py. Revisado el 2-dic-2026.",
+  "revisado": "2026-12-02",
+  "plataformas": {
+    "bing": {
+      "nombre": "Bing Places",
+      "alta": "https://www.bingplaces.com/",
+      "fuente": "https://www.bingplaces.com/Help",
+      "fuente_api": "https://cdn.bingplaces.com/tpshared/BingPlaces_API_Latest.pdf",
+      "limites": {
+        "nombre": 90,
+        "direccion1": 38,
+        "descripcion": 4096
+      },
+      "campo_descripcion": {
+        "es": "Descripción",
+        "en": "Description"
+      },
+      "horario": {
+        "es": "Un renglón por día: <Día> hh:mm AM - hh:mm PM, con los días en inglés (Sun, Mon, Tue, Wed, Thu, Fri, Sat) y hasta dos turnos por día. Si dejas el horario vacío, Bing te pone abierto 24 horas: marca cerrados los días que no abres.",
+        "en": "One line per day: <Day> hh:mm AM - hh:mm PM, days as Sun, Mon, Tue, Wed, Thu, Fri, Sat, up to two time slots per day. If you leave hours empty, Bing shows you open 24 hours: mark the days you're closed."
+      }
+    },
+    "apple": {
+      "nombre": "Apple Business Connect",
+      "alta": "https://business.apple.com/",
+      "fuente": "https://support.apple.com/guide/business/review-the-add-multiple-locations-template-axm5aeeda7f4/web",
+      "fuente_verificar": "https://support.apple.com/guide/business/sign-up-and-verify-your-organization-axm402206497/web",
+      "limites": {
+        "acerca": 500,
+        "acerca_otro_idioma": 500
+      },
+      "campo_descripcion": {
+        "es": "Acerca de (About)",
+        "en": "About"
+      },
+      "horario": {
+        "es": "Texto libre: Apple lo interpreta solo. Escríbelo claro, en inglés y por rangos de días. Si Apple no lo entiende, te avisa y lo corriges a mano en la sección Info de tu ubicación.",
+        "en": "Free text: Apple reads it on its own. Write it clearly by day ranges. If Apple can't read it, it warns you and you fix it by hand in your location's Info section."
+      }
+    },
+    "yelp": {
+      "nombre": "Yelp",
+      "alta": "https://biz.yelp.com/claim",
+      "fuente": "https://biz.yelp.com/support-center/article/What-are-the-guidelines-for-the-From-the-Business-information",
+      "fuente_api": "https://docs.developer.yelp.com/reference/create_business_update_v1",
+      "fuente_categorias": "https://docs.developer.yelp.com/docs/resources-categories",
+      "limites": {
+        "especialidades": 1500,
+        "especialidades_minimo": 15
+      },
+      "reglas_texto": {
+        "es": "Sin ligas, sin palabras escritas todas en mayúsculas y sin código.",
+        "en": "No links, no words in all caps and no code."
+      },
+      "campo_descripcion": {
+        "es": "Especialidades (Specialties)",
+        "en": "Specialties"
+      },
+      "horario": {
+        "es": "Yelp no publica un formato de texto: el horario se elige día por día en el formulario, con hora de abrir y de cerrar (AM/PM).",
+        "en": "Yelp doesn't publish a text format: you pick the hours day by day in the form, with open and close time (AM/PM)."
+      }
+    },
+    "chatgpt": {
+      "nombre": "ChatGPT (Business Hub)",
+      "alta": "https://chatgpt.com/business-hub",
+      "fuente": "https://help.openai.com/en/articles/20001635-business-hub-and-business-agents",
+      "fuente_anuncio": "https://openai.com/index/introducing-businesses-chatgpt/",
+      "limites": {
+        "descripcion": null
+      },
+      "campo_descripcion": {
+        "es": "Datos del negocio",
+        "en": "Business details"
+      },
+      "horario": {
+        "es": "OpenAI no publica un formato de horario: usa el mismo texto que en Apple.",
+        "en": "OpenAI doesn't publish an hours format: use the same text as Apple."
+      },
+      "nota": {
+        "es": "Los locales y restaurantes por ahora solo pueden reclamar una ficha que ya exista en EE. UU. Para publicar cambios, OpenAI pide además verificar tu identidad con Persona.",
+        "en": "Local stores and restaurants can, for now, only claim a listing that already exists in the U.S. To publish changes, OpenAI also asks you to verify your identity with Persona."
+      }
+    }
+  },
+  "usps": {
+    "fuente": "https://pe.usps.com/text/pub28/welcome.htm",
+    "sufijos": {
+      "STREET": "St",
+      "ST": "St",
+      "AVENUE": "Ave",
+      "AVE": "Ave",
+      "AV": "Ave",
+      "BOULEVARD": "Blvd",
+      "BLVD": "Blvd",
+      "DRIVE": "Dr",
+      "DR": "Dr",
+      "ROAD": "Rd",
+      "RD": "Rd",
+      "LANE": "Ln",
+      "LN": "Ln",
+      "COURT": "Ct",
+      "CT": "Ct",
+      "PARKWAY": "Pkwy",
+      "PKWY": "Pkwy",
+      "HIGHWAY": "Hwy",
+      "HWY": "Hwy",
+      "PLACE": "Pl",
+      "PL": "Pl",
+      "CIRCLE": "Cir",
+      "CIR": "Cir",
+      "TRAIL": "Trl",
+      "TRL": "Trl",
+      "WAY": "Way",
+      "TERRACE": "Ter",
+      "TER": "Ter",
+      "FREEWAY": "Fwy",
+      "FWY": "Fwy",
+      "EXPRESSWAY": "Expy",
+      "EXPY": "Expy",
+      "LOOP": "Loop",
+      "SQUARE": "Sq",
+      "SQ": "Sq"
+    },
+    "direccionales": {
+      "NORTH": "N",
+      "SOUTH": "S",
+      "EAST": "E",
+      "WEST": "W",
+      "NORTHEAST": "NE",
+      "NORTHWEST": "NW",
+      "SOUTHEAST": "SE",
+      "SOUTHWEST": "SW",
+      "N": "N",
+      "S": "S",
+      "E": "E",
+      "W": "W",
+      "NE": "NE",
+      "NW": "NW",
+      "SE": "SE",
+      "SW": "SW"
+    },
+    "unidades": {
+      "SUITE": "Ste",
+      "STE": "Ste",
+      "APARTMENT": "Apt",
+      "APT": "Apt",
+      "UNIT": "Unit",
+      "BUILDING": "Bldg",
+      "BLDG": "Bldg",
+      "FLOOR": "Fl",
+      "FL": "Fl",
+      "ROOM": "Rm",
+      "RM": "Rm",
+      "#": "Ste",
+      "LOCAL": "Ste",
+      "INTERIOR": "Ste"
+    },
+    "estados": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "PR",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ]
+  },
+  "idiomas": {
+    "es_en": {
+      "es": "español e inglés",
+      "en": "English and Spanish"
+    },
+    "es": {
+      "es": "español",
+      "en": "Spanish"
+    },
+    "en": {
+      "es": "inglés",
+      "en": "English"
+    }
+  },
+  "giros": {
+    "plomeria": {
+      "es": "Plomería",
+      "en": "Plumbing",
+      "yelp": "Plumbing",
+      "buscar": "plumb",
+      "domicilio": true,
+      "servicio_es": "servicio de plomería para casas y negocios",
+      "servicio_en": "plumbing service for homes and businesses"
+    },
+    "hvac": {
+      "es": "Aire acondicionado y calefacción",
+      "en": "HVAC",
+      "yelp": "Heating & Air Conditioning/HVAC",
+      "buscar": "HVAC",
+      "domicilio": true,
+      "servicio_es": "instalación y reparación de aire acondicionado y calefacción",
+      "servicio_en": "air conditioning and heating installation and repair"
+    },
+    "electricidad": {
+      "es": "Electricidad",
+      "en": "Electrical",
+      "yelp": "Electricians",
+      "buscar": "electric",
+      "domicilio": true,
+      "servicio_es": "trabajos de electricidad para casas y negocios",
+      "servicio_en": "electrical work for homes and businesses"
+    },
+    "techos": {
+      "es": "Techos (roofing)",
+      "en": "Roofing",
+      "yelp": "Roofing",
+      "buscar": "roof",
+      "domicilio": true,
+      "servicio_es": "instalación y reparación de techos",
+      "servicio_en": "roof installation and repair"
+    },
+    "limpieza": {
+      "es": "Limpieza de casas",
+      "en": "House cleaning",
+      "yelp": "Home Cleaning",
+      "buscar": "cleaning",
+      "domicilio": true,
+      "servicio_es": "limpieza de casas y oficinas",
+      "servicio_en": "house and office cleaning"
+    },
+    "jardineria": {
+      "es": "Jardinería",
+      "en": "Landscaping",
+      "yelp": "Landscaping",
+      "buscar": "landscap",
+      "domicilio": true,
+      "servicio_es": "jardinería y mantenimiento de jardines",
+      "servicio_en": "landscaping and yard maintenance"
+    },
+    "mudanzas": {
+      "es": "Mudanzas",
+      "en": "Movers",
+      "yelp": "Movers",
+      "buscar": "mover",
+      "domicilio": true,
+      "servicio_es": "mudanzas locales de casas y oficinas",
+      "servicio_en": "local home and office moves"
+    },
+    "restaurante": {
+      "es": "Restaurante mexicano",
+      "en": "Mexican restaurant",
+      "yelp": "Mexican",
+      "buscar": "Mexican restaurant",
+      "domicilio": false,
+      "servicio_es": "comida mexicana",
+      "servicio_en": "Mexican food"
+    },
+    "salon": {
+      "es": "Salón de belleza",
+      "en": "Hair salon",
+      "yelp": "Hair Salons",
+      "buscar": "hair salon",
+      "domicilio": false,
+      "servicio_es": "cortes, color y peinados",
+      "servicio_en": "haircuts, color and styling"
+    },
+    "taller": {
+      "es": "Taller mecánico",
+      "en": "Auto repair",
+      "yelp": "Auto Repair",
+      "buscar": "auto repair",
+      "domicilio": false,
+      "servicio_es": "reparación y mantenimiento de autos",
+      "servicio_en": "car repair and maintenance"
+    },
+    "dentista": {
+      "es": "Clínica dental",
+      "en": "Dentist",
+      "yelp": "Dentists",
+      "buscar": "dentist",
+      "domicilio": false,
+      "servicio_es": "atención dental",
+      "servicio_en": "dental care"
+    },
+    "otro": {
+      "es": "Otro",
+      "en": "Other",
+      "yelp": null,
+      "buscar": null,
+      "domicilio": null,
+      "servicio_es": null,
+      "servicio_en": null
+    }
+  },
+  "plantillas": {
+    "_nota": "Marcadores: {negocio} {servicios} {ciudad} {estado} {modo} {idiomas}. {modo} sale de modo_domicilio o modo_local. Sin teléfonos ni ligas dentro de las descripciones (Yelp no acepta ligas).",
+    "modo_domicilio": {
+      "es": "Vamos a tu casa o negocio en {ciudad} y sus alrededores",
+      "en": "We come to your home or business in {ciudad} and nearby areas"
+    },
+    "modo_local": {
+      "es": "Te esperamos en nuestro local de {ciudad}",
+      "en": "Visit us at our place in {ciudad}"
+    },
+    "bing": {
+      "es": "{negocio} ofrece {servicios} en {ciudad}, {estado}. {modo}. Te atendemos en {idiomas}, así que puedes explicar lo que necesitas en el idioma que prefieras. Llámanos o escríbenos para pedir tu cita o tu cotización.",
+      "en": "{negocio} offers {servicios} in {ciudad}, {estado}. {modo}. We serve you in {idiomas}, so you can tell us what you need in the language you prefer. Call or message us to book a visit or ask for a quote."
+    },
+    "apple": {
+      "es": "{negocio}: {servicios} en {ciudad}, {estado}. {modo}. Te atendemos en {idiomas}.",
+      "en": "{negocio}: {servicios} in {ciudad}, {estado}. {modo}. We serve you in {idiomas}."
+    },
+    "yelp": {
+      "es": "{negocio}: {servicios} en {ciudad}, {estado}. {modo}. Te atendemos en {idiomas}, para que pidas lo que necesitas en tu idioma.",
+      "en": "{negocio}: {servicios} in {ciudad}, {estado}. {modo}. We serve you in {idiomas}, so you can ask for what you need in your language."
+    },
+    "chatgpt": {
+      "es": "{negocio} ofrece {servicios} en {ciudad}, {estado}. {modo}. Atención en {idiomas}.",
+      "en": "{negocio} offers {servicios} in {ciudad}, {estado}. {modo}. Service in {idiomas}."
+    }
+  },
+  "muestra": {
+    "_nota": "Negocio ficticio (teléfono del rango 555-01XX, reservado para ficción). La página publica la salida de generar.py muestra con estos datos; no se escribe a mano.",
+    "negocio": "Plomería Hernández",
+    "giro": "plomeria",
+    "direccion": "1234 west commerce street suite 5, San Antonio, TX 78207",
+    "telefono": "(210) 555-0147",
+    "horario": "lun a vie 8:00 a 18:00; sáb 9:00 a 13:00",
+    "idiomas": "es_en",
+    "sitio": "plomeriahernandez.example",
+    "servicios": ""
+  }
+}

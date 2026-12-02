@@ -221,6 +221,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/kit-fichas-bing-apple-yelp', '/en/bing-places-listing-kit'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/kit-fichas-bing-apple-yelp`,
+          'es-US': `${baseUrl}/kit-fichas-bing-apple-yelp`,
+          'en-US': `${baseUrl}/en/bing-places-listing-kit`,
+          en: `${baseUrl}/en/bing-places-listing-kit`,
+          'x-default': `${baseUrl}/kit-fichas-bing-apple-yelp`,
+        },
+      },
+    })),
     ...['/agente-ficha-google', '/en/google-my-business-management'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

@@ -305,6 +305,14 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
                 {t.gratis}
               </Link>
             </div>
+            {/* Siguiente paso (ida y vuelta con p-005, kit de fichas en Bing Places, Apple Maps y Yelp). */}
+            <p className="mt-3 max-w-[64ch] text-pretty text-base leading-[1.5] text-charcoal">
+              <Link href={en ? '/en/bing-places-listing-kit' : '/kit-fichas-bing-apple-yelp'} className="liga text-base">
+                {en
+                  ? 'Next step: your Bing Places, Apple Maps and Yelp listings, so ChatGPT can find you too (USD 79).'
+                  : 'Siguiente paso: tus fichas en Bing Places, Apple Maps y Yelp, para que ChatGPT también te encuentre (USD 79).'}
+              </Link>
+            </p>
           </div>
         </section>
 

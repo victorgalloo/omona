@@ -1,0 +1,180 @@
+{
+  "generado_por": "generar.py muestra (~/.hermes/omona/pmf/entrega/p-005); datos ficticios de reglas.json → muestra",
+  "negocio": "Plomería Hernández",
+  "giro": {
+    "es": "Plomería",
+    "en": "Plumbing",
+    "yelp": "Plumbing",
+    "buscar": "plumb",
+    "domicilio": true,
+    "servicio_es": "servicio de plomería para casas y negocios",
+    "servicio_en": "plumbing service for homes and businesses"
+  },
+  "entrada": {
+    "direccion": "1234 west commerce street suite 5, San Antonio, TX 78207",
+    "telefono": "(210) 555-0147",
+    "horario": "lun a vie 8:00 a 18:00; sáb 9:00 a 13:00"
+  },
+  "direccion": {
+    "linea1": "1234 W Commerce St",
+    "linea2": "Ste 5",
+    "calle": "1234 W Commerce St Ste 5",
+    "ciudad": "San Antonio",
+    "estado": "TX",
+    "zip": "78207",
+    "completa": "1234 W Commerce St Ste 5, San Antonio, TX 78207",
+    "bing1": "1234 W Commerce St Ste 5",
+    "bing2": ""
+  },
+  "telefono": "+12105550147",
+  "telefono_bonito": "(210) 555-0147",
+  "sitio": "https://plomeriahernandez.example",
+  "idiomas": {
+    "es": "español e inglés",
+    "en": "English and Spanish"
+  },
+  "horario": {
+    "maestra_es": "Lun–Vie 8:00–18:00 · Sáb 9:00–13:00 · Dom cerrado",
+    "maestra_en": "Mon–Fri 8:00 AM–6:00 PM; Sat 9:00 AM–1:00 PM; Sun Closed",
+    "bing": [
+      "Mon 08:00 AM-06:00 PM",
+      "Tue 08:00 AM-06:00 PM",
+      "Wed 08:00 AM-06:00 PM",
+      "Thu 08:00 AM-06:00 PM",
+      "Fri 08:00 AM-06:00 PM",
+      "Sat 09:00 AM-01:00 PM"
+    ],
+    "bing_cerrado": [
+      "Sun"
+    ],
+    "apple": "Mon-Fri 8:00 AM-6:00 PM; Sat 9:00 AM-1:00 PM; Sun Closed",
+    "yelp": [
+      [
+        "Mon",
+        [
+          [
+            "8:00 AM",
+            "6:00 PM"
+          ]
+        ]
+      ],
+      [
+        "Tue",
+        [
+          [
+            "8:00 AM",
+            "6:00 PM"
+          ]
+        ]
+      ],
+      [
+        "Wed",
+        [
+          [
+            "8:00 AM",
+            "6:00 PM"
+          ]
+        ]
+      ],
+      [
+        "Thu",
+        [
+          [
+            "8:00 AM",
+            "6:00 PM"
+          ]
+        ]
+      ],
+      [
+        "Fri",
+        [
+          [
+            "8:00 AM",
+            "6:00 PM"
+          ]
+        ]
+      ],
+      [
+        "Sat",
+        [
+          [
+            "9:00 AM",
+            "1:00 PM"
+          ]
+        ]
+      ],
+      [
+        "Sun",
+        []
+      ]
+    ],
+    "chatgpt": "Mon-Fri 8:00 AM-6:00 PM; Sat 9:00 AM-1:00 PM; Sun Closed"
+  },
+  "descripciones": {
+    "bing": {
+      "es": {
+        "texto": "Plomería Hernández ofrece servicio de plomería para casas y negocios en San Antonio, TX. Vamos a tu casa o negocio en San Antonio y sus alrededores. Te atendemos en español e inglés, así que puedes explicar lo que necesitas en el idioma que prefieras. Llámanos o escríbenos para pedir tu cita o tu cotización.",
+        "caracteres": 309,
+        "limite": 4096
+      },
+      "en": {
+        "texto": "Plomería Hernández offers plumbing service for homes and businesses in San Antonio, TX. We come to your home or business in San Antonio and nearby areas. We serve you in English and Spanish, so you can tell us what you need in the language you prefer. Call or message us to book a visit or ask for a quote.",
+        "caracteres": 306,
+        "limite": 4096
+      }
+    },
+    "apple": {
+      "es": {
+        "texto": "Plomería Hernández: servicio de plomería para casas y negocios en San Antonio, TX. Vamos a tu casa o negocio en San Antonio y sus alrededores. Te atendemos en español e inglés.",
+        "caracteres": 176,
+        "limite": 500
+      },
+      "en": {
+        "texto": "Plomería Hernández: plumbing service for homes and businesses in San Antonio, TX. We come to your home or business in San Antonio and nearby areas. We serve you in English and Spanish.",
+        "caracteres": 184,
+        "limite": 500
+      }
+    },
+    "yelp": {
+      "es": {
+        "texto": "Plomería Hernández: servicio de plomería para casas y negocios en San Antonio, TX. Vamos a tu casa o negocio en San Antonio y sus alrededores. Te atendemos en español e inglés, para que pidas lo que necesitas en tu idioma.",
+        "caracteres": 222,
+        "limite": 1500
+      },
+      "en": {
+        "texto": "Plomería Hernández: plumbing service for homes and businesses in San Antonio, TX. We come to your home or business in San Antonio and nearby areas. We serve you in English and Spanish, so you can ask for what you need in your language.",
+        "caracteres": 235,
+        "limite": 1500
+      }
+    },
+    "chatgpt": {
+      "es": {
+        "texto": "Plomería Hernández ofrece servicio de plomería para casas y negocios en San Antonio, TX. Vamos a tu casa o negocio en San Antonio y sus alrededores. Atención en español e inglés.",
+        "caracteres": 178,
+        "limite": null
+      },
+      "en": {
+        "texto": "Plomería Hernández offers plumbing service for homes and businesses in San Antonio, TX. We come to your home or business in San Antonio and nearby areas. Service in English and Spanish.",
+        "caracteres": 185,
+        "limite": null
+      }
+    }
+  },
+  "categorias": {
+    "bing": "escribe «plumb» en el buscador de categorías y elige la más cercana a lo que haces",
+    "apple": "escribe «plumb» en el buscador de categorías y elige la más cercana a lo que haces",
+    "yelp": "«Plumbing» (nombre exacto de la lista pública de Yelp)",
+    "chatgpt": "OpenAI no publica su lista de categorías: si te pide giro, usa «Plumbing»"
+  },
+  "archivos": [
+    "ficha_maestra.md",
+    "ficha_maestra.csv",
+    "descripciones.md",
+    "guia-bing.md",
+    "guia-apple.md",
+    "guia-yelp.md",
+    "guia-chatgpt.md",
+    "lista-comparacion.md",
+    "lista-comparacion.csv"
+  ]
+}
