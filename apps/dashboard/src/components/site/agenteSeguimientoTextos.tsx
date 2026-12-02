@@ -47,6 +47,7 @@ export const T = {
     precio: 'al mes',
     mx: `México: ${PRECIO_MX} MXN al mes`,
     pedir: 'Pedir mi agente',
+    guia: { href: '/blog/mensajes-de-seguimiento-a-clientes', label: '¿Te dejaron en visto? Guía con los 20 mensajes y el día de cada uno' },
     herrLiga: 'Escribe tus mensajes gratis ↓',
     herrH: 'Gratis: escribe tus mensajes de seguimiento a clientes',
     herrSub:
@@ -153,6 +154,7 @@ export const T = {
     precio: 'per month',
     mx: null as string | null,
     pedir: 'Get my agent',
+    guia: { href: '/blog/quote-follow-up-text-examples', label: 'Quote follow up guide: all 20 texts and the day to send each one' },
     herrLiga: 'Write your messages free ↓',
     herrH: 'Free: write your quote follow up messages',
     herrSub:
