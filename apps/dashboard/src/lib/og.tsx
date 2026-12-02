@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { ALT_IMAGEN, HERO_EYEBROW, HERO_FRASES, HERO_SUB, PRODUCTOS, versionImagen } from '@/lib/portada';
+import { ALT_IMAGEN, GIROS_IMAGEN, HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, PRODUCTOS, versionImagen } from '@/lib/portada';
 
 /**
  * Tarjeta Open Graph del sistema «Papel» (DESIGN_SYSTEM.md): papel #fafafa,
@@ -83,7 +83,7 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
 /**
  * Imagen que sale al compartir omona.tech (y cualquier página sin imagen propia).
  * No lleva texto propio: dibuja el héroe de la portada con `lib/portada.ts`
- * (el h1, la frase de abajo `HERO_SUB` y los tres productos), así que cambia sola cuando
+ * (el h1, `HERO_GIROS_INTRO` con los primeros giros y los tres productos), así que cambia sola cuando
  * cambia la portada. En WhatsApp se ve chica: manda el título; los productos
  * van abajo, en una sola fila.
  */
@@ -109,15 +109,26 @@ export function ogPortada() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <Sello>{HERO_EYEBROW}</Sello>
+            {/* El h1, una frase por renglón. «Implementa inteligencia artificial» mide ~13.8 em con este tracking y la
+                tarjeta deja 1022 px de ancho (1200 − 2×36 − 2×52 − 2 de anillo): cabría hasta ~74 px; 70 px (~965 px)
+                deja margen para el error del cálculo. */}
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               {HERO_FRASES.map((f) => (
-                <span key={f} style={{ fontSize: 96, fontWeight: 400, lineHeight: 1.02, color: TINTA, letterSpacing: '-5px' }}>
+                <span key={f} style={{ fontSize: 70, fontWeight: 400, lineHeight: 1.04, color: TINTA, letterSpacing: '-3.5px', whiteSpace: 'nowrap' }}>
                   {f}
                 </span>
               ))}
             </div>
-            {/* Bajo el h1 de una frase, la frase de Victor (`HERO_SUB`): ocupa el renglón que dejó la segunda frase. */}
-            <span style={{ fontSize: 34, fontWeight: 400, lineHeight: 1.3, color: TINTA, letterSpacing: '-0.6px', maxWidth: 940 }}>{HERO_SUB}</span>
+            {/* Bajo el h1, como en la portada: `HERO_GIROS_INTRO` y los giros que caben en dos renglones (`GIROS_IMAGEN`),
+                cada nombre entero (sin partirlo) y separados por « · ». */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.5px', maxWidth: 1022 }}>
+              <span style={{ color: GRAFITO, whiteSpace: 'nowrap', marginRight: 9 }}>{HERO_GIROS_INTRO}</span>
+              {GIROS_IMAGEN.map((g, i) => (
+                <span key={g.label} style={{ color: TINTA, whiteSpace: 'nowrap', marginRight: 9 }}>
+                  {i < GIROS_IMAGEN.length - 1 ? `${g.label} ·` : g.label}
+                </span>
+              ))}
+            </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px solid ${LINEA}`, paddingTop: 18 }}>
             {PRODUCTOS.map((p, i) => (

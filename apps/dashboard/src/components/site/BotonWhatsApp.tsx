@@ -1,11 +1,12 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { esIngles, whatsappHref } from '@/lib/whatsapp';
 
 // Botón flotante de WhatsApp en todo el sitio público (Victor, 30-nov-2026).
 // Abre el chat con su número y un saludo que dice desde qué página llegan, la
-// misma práctica que recomienda el verificador de embudo.
-export const WHATSAPP_NUMERO = '524779083304';
+// misma práctica que recomienda el verificador de embudo. El número y el
+// destino viven en `lib/whatsapp.ts` (la portada los usa desde el servidor).
 
 // El panel (login, inbox, leads…) queda fuera: ahí el botón estorba a quien
 // opera y ya existe su propio contacto de soporte.
@@ -16,13 +17,6 @@ const PRIVADAS = [
 ];
 
 const esPrivada = (ruta: string) => PRIVADAS.some((p) => ruta === p || ruta.startsWith(`${p}/`));
-const esIngles = (ruta: string) => ruta === '/about' || ruta === '/en' || ruta.startsWith('/en/');
-
-export function whatsappHref(ruta: string) {
-  const pagina = `omona.tech${ruta === '/' ? '' : ruta}`;
-  const texto = esIngles(ruta) ? `Hi Victor, I'm coming from ${pagina}` : `Hola Victor, vengo de ${pagina}`;
-  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
-}
 
 export function BotonWhatsApp() {
   const pathname = usePathname() || '/';

@@ -8,15 +8,66 @@
  * propio: se dibuja con estas constantes. Si cambias el título o un producto
  * aquí, cambian la portada y la imagen en el mismo despliegue.
  */
+import { whatsappHref } from './whatsapp';
+
 export const HERO_EYEBROW = 'Negocios latinos en EE. UU. · ES + EN';
 
 /**
- * El h1, una frase por renglón. Victor, 1-dic-2026 19:19: «Lo de que conteste tu agente no debe de ser el header,
- * eso ya está súper choteado jaja, más lo de te posicionamos en Google»; y del anuncio «QUE TE VEAN · Te
- * encuentran.»: «Uf súper cool». Queda una sola frase; la respuesta del agente baja a su pestaña.
- * (Antes, 1-dic 15:45: «Te encuentran. Les contestas primero.», 8.0 contra 7.17 en su torneo.)
+ * El h1, una frase por renglón (en escritorio). Victor, 2-dic-2026 09:25: «En Omona, en el header debe de venir:
+ * "Implementa inteligencia artificial en tu negocio". Y pones todas las verticales de negocio en las que se pueden
+ * aplicar, por favor.» Los giros van debajo (`GIROS_PORTADA`).
+ * (Antes, 1-dic-2026: «Te encuentran.», la pieza del faro; ya no es el h1, bajó entera a la sección «encuentran».)
  */
-export const HERO_FRASES = ['Te encuentran.'] as const;
+export const HERO_FRASES = ['Implementa inteligencia artificial', 'en tu negocio'] as const;
+
+/** La frase bajo el h1 que presenta la lista de giros. */
+export const HERO_GIROS_INTRO = 'Se aplica en el giro que tengas:';
+
+/** Texto del «ver más» de la lista en celular (son 14 giros y una liga de contacto: sin número). */
+export const VER_GIROS = 'Ver todos los giros';
+
+/**
+ * Renglón sobre el campo del héroe: por dónde se empieza. Sale de `HERO_DESC` («Empiezan por que te encuentren»),
+ * para que el campo de «Revisa tu página gratis» no quede suelto bajo un titular que habla de inteligencia artificial.
+ */
+export const HERO_CAMPO_INTRO = 'Primero, revisa si Google y ChatGPT pueden leer tu página:';
+
+/**
+ * Los giros de la portada, en el orden y con los textos de Victor (encargo del 2-dic-2026). `href` solo donde hay una
+ * página viva del giro en `app/`. Nunca escuelas ni educación (frontera con otro negocio de Victor), ni giros que no
+ * estén aquí. Sin frase de venta: solo nombres. El último elemento no es un giro: es la liga al WhatsApp del sitio.
+ */
+export const GIROS_PORTADA = [
+  { label: 'Construcción y contratistas', href: '/comercial-ia/contratistas' },
+  { label: 'Plomería, aire acondicionado y limpieza' },
+  { label: 'Clínicas y dentistas' },
+  { label: 'Salones, barberías y spas' },
+  { label: 'Talleres mecánicos' },
+  { label: 'Restaurantes y comida' },
+  { label: 'Tiendas y comercios' },
+  { label: 'Inmobiliarias' },
+  { label: 'Contadores e impuestos' },
+  { label: 'Abogados y consultoría' },
+  { label: 'Seguros y finanzas', href: '/comercial-ia/seguros-e-impuestos' },
+  { label: 'Mudanzas y transporte' },
+  { label: 'Agencias de marketing' },
+  { label: 'Manufactura y mayoreo' },
+  { label: '¿No ves el tuyo? Escríbenos', href: whatsappHref('/'), escribenos: true },
+] as const;
+
+export type GiroPortada = (typeof GIROS_PORTADA)[number];
+
+/** Solo los giros (sin la liga «¿No ves el tuyo?»). */
+export const GIROS: readonly GiroPortada[] = GIROS_PORTADA.filter((g) => !('escribenos' in g));
+
+/**
+ * Los giros que caben en la imagen compartida (`ogPortada`), en dos renglones de 30 px junto a `HERO_GIROS_INTRO` y
+ * sin cortar ningún nombre. Calculado con los anchos de la letra de la imagen sobre 1022 px: renglón 1, la intro y
+ * «Construcción y contratistas» (~810 px); renglón 2, «Plomería, aire acondicionado y limpieza» y «Clínicas y
+ * dentistas» (~830 px). Un cuarto («Salones, barberías y spas», ~340 px) ya no cabe. Si cambias la lista o el tamaño,
+ * vuelve a mirar la imagen.
+ */
+export const GIROS_IMAGEN = GIROS.slice(0, 3);
 
 /**
  * Orden del pitch en la portada (skill pitch-omona, Victor 30-nov-2026: «es el
@@ -118,10 +169,13 @@ export function producto(id: ProductoId) {
 }
 
 /**
- * Bajo el h1: la `linea` de posicionamiento, la frase de Victor del anuncio (1-dic-2026), tal cual. Sale de
- * `PRODUCTOS` para no escribirla dos veces.
+ * La `linea` de posicionamiento, la frase de Victor del anuncio (1-dic-2026), tal cual. Sale de `PRODUCTOS` para no
+ * escribirla dos veces. Desde el 2-dic-2026 ya no va en el héroe: va bajo «Te encuentran.» en la sección del faro.
  */
 export const HERO_SUB: string = producto('posicionamiento').linea;
+
+/** El h2 de la sección del faro (hasta el 1-dic-2026 era el h1): la `promesa` de posicionamiento con punto. */
+export const ENCUENTRAN_TITULAR = `${producto('posicionamiento').promesa}.`;
 
 /** Rótulo de la franja: «Te encuentran · Posicionamiento SEO + GEO». */
 export function rotuloProducto(id: ProductoId) {
@@ -130,7 +184,7 @@ export function rotuloProducto(id: ProductoId) {
 }
 
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
-export const ALT_IMAGEN = `Omona: ${HERO_FRASES.join(' ')} ${HERO_SUB} ${PRODUCTOS.map((p) => p.nombre).join(', ')}.`;
+export const ALT_IMAGEN = `Omona: ${HERO_FRASES.join(' ')}. ${HERO_GIROS_INTRO} ${GIROS_IMAGEN.map((g) => g.label).join(' · ')}.`;
 
 /**
  * Versión de la imagen compartida: va en su URL (`/opengraph-image/<versión>`).
@@ -139,7 +193,7 @@ export const ALT_IMAGEN = `Omona: ${HERO_FRASES.join(' ')} ${HERO_SUB} ${PRODUCT
  * (el commit), así que también se renueva cuando solo cambia el dibujo.
  */
 export function versionImagen(): string {
-  const base = JSON.stringify([HERO_EYEBROW, HERO_FRASES, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '']);
+  const base = JSON.stringify([HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, GIROS_PORTADA, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '']);
   let h = 0x811c9dc5; // FNV-1a de 32 bits: sin dependencias, igual en Node y en edge
   for (let i = 0; i < base.length; i++) {
     h ^= base.charCodeAt(i);

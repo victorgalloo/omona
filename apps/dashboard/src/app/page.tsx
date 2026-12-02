@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { BarraAviso, TiraMarcas, Hero, Pestanas, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
+import { BarraAviso, TiraMarcas, Hero, Encuentran, Pestanas, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -97,6 +97,7 @@ export default function LandingPage() {
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
         <TiraMarcas />
         <Hero />
+        <Encuentran />
         <Pestanas />
         <Prueba />
         <ParaQuien />

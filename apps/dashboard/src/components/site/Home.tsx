@@ -15,8 +15,44 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Check, ChevronDown, Search } from 'lucide-react';
-import { AVISO, BOTON, HERO_DATO, HERO_DESC, HERO_FRASES, HERO_LIGA, HERO_SUB, SECCIONES, producto } from '@/lib/portada';
+import {
+  ArrowDown,
+  ArrowRight,
+  Calculator,
+  CarFront,
+  Check,
+  ChevronDown,
+  Factory,
+  HardHat,
+  House,
+  Megaphone,
+  MessageCircle,
+  Scale,
+  Scissors,
+  Search,
+  ShieldCheck,
+  Stethoscope,
+  Store,
+  Truck,
+  UtensilsCrossed,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react';
+import {
+  AVISO,
+  BOTON,
+  ENCUENTRAN_TITULAR,
+  GIROS,
+  GIROS_PORTADA,
+  HERO_DATO,
+  HERO_DESC,
+  HERO_FRASES,
+  HERO_GIROS_INTRO,
+  HERO_LIGA,
+  HERO_SUB,
+  SECCIONES,
+  producto,
+  type GiroPortada, HERO_CAMPO_INTRO, VER_GIROS } from '@/lib/portada';
 import { MUESTRA as MUESTRA_SEGUIMIENTO } from '@/lib/seguimiento';
 import { armarSaludo, armarTexto, type DatosBuzon } from '@/lib/buzon';
 import { armarMensaje, type DatosRecordatorio } from '@/lib/recordatorio';
@@ -650,11 +686,14 @@ function PieTramo({ id }: { id: string }) {
   );
 }
 
+/** Ceja del héroe desde el 2-dic-2026 (encargo «Implementa inteligencia artificial en tu negocio»). */
+const CEJA_HERO = 'Empleados digitales';
+
 /**
- * Ceja del héroe, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»). La frase larga `HERO_TENSION`
- * sigue en portada.ts para el pitch.
+ * Ceja de la sección del faro, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»); hasta el 2-dic-2026
+ * era la del héroe. La frase larga `HERO_TENSION` sigue en portada.ts para el pitch.
  */
-const CEJA_HERO = 'Que te vean';
+const CEJA_ENCUENTRAN = 'Que te vean';
 
 /**
  * La conversación de Laura con el agente, hasta que queda agendada. Hasta el 1-dic-2026 era la escena del héroe;
@@ -721,18 +760,103 @@ function BusquedaLaura() {
 }
 
 /**
- * 2 · Héroe como el anuncio del faro (Victor, 1-dic-2026: «Me encanta, esto debe de ser el header»; boceto y estilos
- * medidos en `.encargo/faro/`). Una columna centrada: ceja, h1 «Te encuentran.», la frase de Victor (`HERO_SUB`),
- * el campo del verificador de visibilidad, el dato con su fuente, el faro y la liga a los empleados digitales.
- * `overflow-x-clip`: los rayos del faro se salen de su caja. El campo, el dato y la liga van encima de los rayos
- * (`relative z-[2]`). Tamaños con `!` donde una clase de globals.css (`.sello`, `.md h1`) les ganaría.
+ * Un ícono de línea por giro, en el orden de `GIROS_PORTADA` (la clave es el nombre: si cambia un nombre en
+ * portada.ts, TypeScript pide su ícono aquí).
+ */
+const ICONO_GIRO: Record<GiroPortada['label'], LucideIcon> = {
+  'Construcción y contratistas': HardHat,
+  'Plomería, aire acondicionado y limpieza': Wrench,
+  'Clínicas y dentistas': Stethoscope,
+  'Salones, barberías y spas': Scissors,
+  'Talleres mecánicos': CarFront,
+  'Restaurantes y comida': UtensilsCrossed,
+  'Tiendas y comercios': Store,
+  Inmobiliarias: House,
+  'Contadores e impuestos': Calculator,
+  'Abogados y consultoría': Scale,
+  'Seguros y finanzas': ShieldCheck,
+  'Mudanzas y transporte': Truck,
+  'Agencias de marketing': Megaphone,
+  'Manufactura y mayoreo': Factory,
+  '¿No ves el tuyo? Escríbenos': MessageCircle,
+};
+
+/**
+ * Una ficha de la lista de giros. Celular: ícono y nombre en un renglón. Desde 768 px: ícono arriba y nombre abajo,
+ * anclados arriba, para que el nombre tenga todo el ancho de la ficha (con el ícono al lado, «Plomería, aire
+ * acondicionado y limpieza» caía en tres renglones a 5 columnas). En el héroe los giros son nombres, no ligas (dos
+ * fichas con liga y doce sin ella se leía como error): sus páginas se enlazan desde «Para quién». La única liga es la
+ * última, «¿No ves el tuyo? Escríbenos», misma ficha con el texto subrayado.
+ */
+function FichaGiro({ g }: { g: GiroPortada }) {
+  const Icono = ICONO_GIRO[g.label];
+  const caja =
+    'flex h-full min-h-[48px] flex-row items-center gap-2.5 rounded-[6px] bg-white px-3.5 py-2 text-left text-obsidian shadow-anillo md:min-h-0 md:flex-col md:items-start md:gap-1.5 md:px-3';
+  const icono = <Icono aria-hidden strokeWidth={1.75} className="h-4 w-4 shrink-0" />;
+  const nombre = 'block text-base leading-[1.3]';
+  return (
+    <li className="min-w-0">
+      {'escribenos' in g ? (
+        <a href={g.href} target="_blank" rel="noopener" className={`${caja} transition-shadow hover:shadow-[0_0_0_1px_var(--tinta)]`}>
+          {icono}
+          <span className={`${nombre} underline decoration-obsidian/30 decoration-1 underline-offset-[3px]`}>{g.label}</span>
+        </a>
+      ) : (
+        <span className={caja}>
+          {icono}
+          <span className={nombre}>{g.label}</span>
+        </span>
+      )}
+    </li>
+  );
+}
+
+/**
+ * La lista de giros del héroe: UNA sola `<ul>` en el HTML del servidor, sin JS. Desde 768 px, rejilla de 3 columnas
+ * × 5 renglones y de 5 × 3 desde 1280 px, sin huecos. En celular es una columna (dos desde 640 px) que enseña los
+ * primeros 6; el resto lo abre el `<details>` «Ver todos los giros», que va ANTES de la lista en el HTML para poder
+ * gobernarla con CSS (`.giros-heroe` en globals.css) y se pinta debajo con `order`.
+ */
+function GirosHero() {
+  return (
+    <div className="mx-auto mt-[clamp(14px,1.4vw,18px)] flex flex-col">
+      <details className="group order-2 mt-1.5 md:hidden">
+        <summary className="mx-auto flex min-h-[44px] w-fit cursor-pointer list-none items-center gap-1.5 text-base text-obsidian [&::-webkit-details-marker]:hidden">
+          <span className="underline decoration-obsidian/30 decoration-1 underline-offset-[3px]">{VER_GIROS}</span>
+          <ChevronDown
+            aria-hidden
+            strokeWidth={1.75}
+            className="h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none group-open:rotate-180"
+          />
+        </summary>
+      </details>
+      <ul
+        aria-label="Giros en los que se aplica"
+        className="giros-heroe order-1 grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:auto-rows-fr md:grid-cols-3 md:gap-2 xl:grid-cols-5"
+      >
+        {GIROS_PORTADA.map((g) => (
+          <FichaGiro key={g.label} g={g} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * 2 · Héroe (Victor, 2-dic-2026 09:25: «En el header debe de venir: "Implementa inteligencia artificial en tu
+ * negocio". Y pones todas las verticales de negocio en las que se pueden aplicar»). Una columna centrada: ceja, h1,
+ * `HERO_GIROS_INTRO`, la rejilla de giros (la pieza visual), el campo del verificador de visibilidad y el dato con su
+ * fuente. Cabe entero en la primera pantalla a 1440×900. El h1 va a `clamp(36px,5.3vw,72px)`: dos renglones en
+ * escritorio (uno por `<span>`) y tres a 390 px («Implementa / inteligencia artificial / en tu negocio», con
+ * `text-balance`). Tamaños con `!` donde una clase de globals.css (`.sello`, `.md h1`) les ganaría.
+ * Hasta el 1-dic-2026 el héroe era el anuncio del faro: bajó entero a `Encuentran()`.
  */
 export function Hero() {
   return (
-    <header data-seccion="heroe" className="overflow-x-clip pb-[clamp(28px,4vw,48px)] pt-[clamp(28px,4vw,52px)]">
+    <header data-seccion="heroe" className="pb-[clamp(28px,4vw,48px)] pt-[clamp(22px,2.4vw,32px)]">
       <Wrap className="text-center">
         <p className="sello font-medium text-obsidian !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
-        <h1 className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-obsidian">
+        <h1 className="mt-[14px] text-balance text-[length:clamp(36px,5.3vw,72px)] !leading-none !tracking-[-0.05em] text-obsidian">
           {HERO_FRASES.map((f, i) => (
             <Fragment key={f}>
               {i > 0 ? ' ' : null}
@@ -740,17 +864,10 @@ export function Hero() {
             </Fragment>
           ))}
         </h1>
-        {/* La frase de Victor, tal cual (`producto('posicionamiento').linea`), en tinta. */}
-        <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] leading-[1.36] text-obsidian">
-          {HERO_SUB}
-        </p>
-        {/* Se empieza desde el héroe: el campo del verificador de visibilidad, con el mismo botón de toda la página
-            (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
-        <div className="relative z-[2] mx-auto mt-[clamp(22px,2.4vw,32px)] max-w-[600px] text-left">
-          <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
-        </div>
-        {/* El dato propio, en chico: las cifras en tinta, lo demás en el gris de cuerpo. */}
-        <p className="relative z-[2] mx-auto mt-[14px] max-w-[62ch] text-pretty text-[15px] leading-[1.5] text-charcoal">
+        <p className="mx-auto mt-[clamp(12px,1.2vw,16px)] text-balance text-sub text-obsidian">{HERO_GIROS_INTRO}</p>
+        <GirosHero />
+        {/* Orden del pitch: el dato va antes de «verlo» (el campo). El dato propio, en chico: las cifras en tinta, lo demás en el gris de cuerpo. */}
+        <p className="mx-auto mt-[clamp(18px,1.6vw,22px)] max-w-[62ch] text-pretty text-[15px] leading-[1.5] text-charcoal lg:max-w-none">
           {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
             i % 2 ? (
               <strong key={i} className="font-medium text-obsidian">
@@ -764,6 +881,46 @@ export function Hero() {
             {HERO_DATO.fuente.label}
           </Link>
         </p>
+        {/* Se empieza desde el héroe: el campo del verificador de visibilidad, con el mismo botón de toda la página
+            (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
+        <div className="mx-auto mt-[14px] max-w-[600px] text-left">
+          {/* Puente entre «implementa IA» y el campo: por dónde se empieza (misma idea que `HERO_DESC`). */}
+          <p className="mb-2.5 text-balance text-center text-base font-medium text-obsidian">{HERO_CAMPO_INTRO}</p>
+          <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
+        </div>
+      </Wrap>
+    </header>
+  );
+}
+
+/**
+ * 2b · «Te encuentran.»: la pieza del faro, que fue el héroe del 1-dic-2026 (Victor: «Me encanta, esto debe de ser el
+ * header»; boceto y estilos medidos en `.encargo/faro/`), entera y con el mismo acomodo, tamaños y espaciados, justo
+ * después del héroe. Ceja, h2 (el tamaño del h1 de entonces), la frase de Victor (`HERO_SUB`), el botón único de la
+ * página (ancla #verificador, en lugar del campo y el dato, que se quedaron en el héroe), el faro y la liga a los
+ * empleados digitales. `overflow-x-clip`: los rayos del faro se salen de su caja; el botón y la liga van encima de
+ * los rayos (`relative z-[2]`).
+ */
+export function Encuentran() {
+  return (
+    <section
+      data-seccion="encuentran"
+      id="te-encuentran"
+      aria-labelledby="te-encuentran-h"
+      className="overflow-x-clip pb-[clamp(28px,4vw,48px)] pt-[clamp(28px,4vw,52px)]"
+    >
+      <Wrap className="text-center">
+        <p className="sello font-medium text-obsidian !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
+        <h2 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-obsidian">
+          {ENCUENTRAN_TITULAR}
+        </h2>
+        {/* La frase de Victor, tal cual (`producto('posicionamiento').linea`), en tinta. */}
+        <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] leading-[1.36] text-obsidian">
+          {HERO_SUB}
+        </p>
+        <p className="relative z-[2] mt-[clamp(22px,2.4vw,32px)]">
+          <Boton />
+        </p>
         <div className="mt-[clamp(44px,4.6vw,72px)]">
           <FaroHero className="w-[min(380px,62vw)]" />
         </div>
@@ -773,7 +930,7 @@ export function Hero() {
           </a>
         </p>
       </Wrap>
-    </header>
+    </section>
   );
 }
 
@@ -906,12 +1063,18 @@ export function Prueba() {
   );
 }
 
-/** 5 · Para quién: una tarjeta por giro con página viva, con su línea (la de su página). */
+/** La línea de cada página de giro (la de su página), por ruta. */
+const QUE_GIRO: Record<string, string> = {
+  '/comercial-ia/contratistas': 'Plomería, aire acondicionado, electricidad y techos.',
+  '/comercial-ia/seguros-e-impuestos': 'Seguros, impuestos y contabilidad.',
+};
+
+/**
+ * 5 · Para quién: una tarjeta por giro con página viva, con su línea (la de su página). Los nombres salen de
+ * `GIROS_PORTADA` (los que llevan `href`), para que la portada no tenga dos listas de giros distintas.
+ */
 export function ParaQuien() {
-  const giros = [
-    { href: '/comercial-ia/contratistas', label: 'Contratistas', que: 'Plomería, aire acondicionado, electricidad y techos.' },
-    { href: '/comercial-ia/seguros-e-impuestos', label: 'Agencias de seguros y oficinas de impuestos', que: 'Seguros, impuestos y contabilidad.' },
-  ];
+  const giros = GIROS.flatMap((g) => ('href' in g ? [{ href: g.href, label: g.label, que: QUE_GIRO[g.href] }] : []));
   return (
     <section data-seccion="para-quien" aria-labelledby="para-quien" className="pb-[var(--section-gap)]">
       <Wrap>
