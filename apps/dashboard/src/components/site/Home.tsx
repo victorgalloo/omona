@@ -31,6 +31,7 @@ import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
 import { DiagnosticoVisibilidad } from './DiagnosticoVisibilidad';
+import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
@@ -783,17 +784,31 @@ export function Hero() {
  * columna; desde 1024 px son pestañas: los siete títulos en fila (dos renglones de 4 + 3 hasta 1279 px, uno solo
  * desde 1280), la abierta en tinta, y su panel a todo lo ancho debajo (`.pestanas` en globals.css, con
  * `::details-content`). Panel: frase, botón y pasos a la izquierda; la muestra a la derecha; las guías al pie.
- * Arriba, el zoom out (`HERO_DESC`).
+ * Arriba, el zoom out (`HERO_DESC`) con el buzo del anuncio «A fondo» (`BuzoSeccion`).
  */
+const CEJA_EMPLEADOS = 'A fondo';
+
 export function Pestanas() {
   const [idea, ...resto] = HERO_DESC.split(/(?<=\.)\s+/);
   return (
     <section data-seccion="pestanas" aria-labelledby="hero-description" className="pb-[var(--section-gap)]">
       <Wrap>
-        <h2 id="hero-description" className="max-w-[38em] scroll-mt-24 text-pretty text-[22px] text-stone sm:text-[28px]">
-          <span className="text-obsidian">{idea}</span> {resto.join(' ')}
-        </h2>
-        <div className="pestanas mt-8 sm:mt-10">
+        {/* Como el anuncio «A fondo»: ceja, la idea en grande, la explicación en gris y el buzo. En escritorio el
+            texto va a la izquierda, centrado al alto del grabado; en celular el buzo baja después del texto. */}
+        <div className="grid items-center gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <p className="sello">{CEJA_EMPLEADOS}</p>
+            <h2
+              id="hero-description"
+              className="mt-4 max-w-[17em] scroll-mt-24 text-balance text-[30px] leading-[1.08] tracking-[-0.035em] text-obsidian sm:text-[44px]"
+            >
+              {idea}
+            </h2>
+            <p className="mt-5 max-w-[34em] text-pretty text-[18px] leading-[1.5] text-stone sm:text-[20px]">{resto.join(' ')}</p>
+          </div>
+          <BuzoSeccion className="w-[min(340px,84vw)] lg:w-[380px] xl:w-[420px]" />
+        </div>
+        <div className="pestanas mt-8">
           {TRAMOS.map((t, i) => (
             <details key={t.id} id={t.id} name="tu" open={i === 0} className={`${GRUPO[0]} scroll-mt-24`}>
               <summary className={sumCls}>

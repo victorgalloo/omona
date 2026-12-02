@@ -71,3 +71,11 @@ engraving, cropped and with drawn rays behind it.
 - **Work:** «Vuurtoren van Blankenberge», Rijksmuseum RP-P-1910-3985, 1850–1899.
 - **License:** CC0 (public domain).
 - **Source:** https://commons.wikimedia.org/wiki/File:Vuurtoren_van_Blankenberge,_RP-P-1910-3985.jpg
+
+## Buzo de la sección «Empleados digitales» (`public/portada/buzo.webp`)
+Dos láminas de Louis Figuier, «Les Merveilles de la science», tomo 4, París, c. 1870. Dominio público (Wikimedia Commons).
+- Buzo: Fig. 418, «Plongeur revêtu de l'habit en caoutchouc et du réservoir-régulateur».
+  https://commons.wikimedia.org/wiki/File:T4-_d659_-_Fig._418_%E2%80%94_Plongeur_rev%C3%AAtu_de_l%E2%80%99habit_en_caoutchouc.png
+- Linterna: Fig. 407, «Lampe sous-marine de Cabirol».
+  https://commons.wikimedia.org/wiki/File:T4-_d649_-_Fig._407_%E2%80%94_Lampe_sous-marine_de_Cabirol.png
+Se quitó el fondo marino, se prolongó la escala y los rayos de la linterna son dibujo nuevo.
