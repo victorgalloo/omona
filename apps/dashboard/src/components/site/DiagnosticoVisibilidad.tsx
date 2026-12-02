@@ -112,7 +112,23 @@ function migas(url: string): string {
   }
 }
 
-export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+/**
+ * `campo` (portada, 1-dic-2026: el héroe y el cierre corren este verificador): solo el campo y el botón, sin título
+ * ni ejemplo, alineado a la izquierda y con el resultado debajo; igual que `DiagnosticoEmbudo campo`. `id` cambia el
+ * ancla (la portada lleva dos: `verificador` arriba y `empieza` al cierre) y `boton` el texto del botón. Sin `campo`
+ * queda como en su página. Este verificador no pide casilla de autorización.
+ */
+export function DiagnosticoVisibilidad({
+  lang = 'es',
+  campo = false,
+  id = 'verificador',
+  boton,
+}: {
+  lang?: 'es' | 'en';
+  campo?: boolean;
+  id?: string;
+  boton?: string;
+}) {
   const t = COPY[lang];
   const en = lang === 'en';
   const [dominio, setDominio] = useState('');
@@ -180,10 +196,11 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
   const pasan = res ? res.controles.filter((c) => c.pasa).length : 0;
 
   return (
-    <section id="verificador" aria-labelledby="verificador-heading">
+    <section id={id} aria-labelledby={campo ? undefined : `${id}-heading`} aria-label={campo ? t.title : undefined} className={campo ? 'scroll-mt-24' : undefined}>
+      {!campo && (
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <h2 id="verificador-heading" className="text-heading text-obsidian">
+          <h2 id={`${id}-heading`} className="text-heading text-obsidian">
             {t.title}
           </h2>
           <p className="mt-2 max-w-[68ch] text-body text-charcoal">{t.sub}</p>
@@ -202,13 +219,14 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
           </button>
         </div>
       </div>
+      )}
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void correr(dominio);
         }}
-        className="mt-6"
+        className={campo ? 'max-w-[680px]' : 'mt-6'}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
@@ -226,7 +244,7 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
             />
           </div>
           <button type="submit" disabled={cargando} className="btn-fill btn-campo shrink-0">
-            {cargando ? t.btnRunning : t.btnRun}
+            {cargando ? t.btnRunning : boton ?? t.btnRun}
           </button>
         </div>
       </form>
@@ -240,7 +258,7 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
       </div>
 
       {res && (
-        <div className="mt-8 tabular-nums">
+        <div className={campo ? 'mt-8 tabular-nums text-left' : 'mt-8 tabular-nums'}>
           {/* 1. Puntaje: el resultado principal, en la tarjeta de cifra */}
           <div className="bloque-cifra flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <p className="text-display font-semibold leading-none">
@@ -341,7 +359,14 @@ export function DiagnosticoVisibilidad({ lang = 'es' }: { lang?: 'es' | 'en' }) 
           </div>
 
           {/* 6. CTA: lo que le toca hacer al visitante, en la tarjeta de escenario */}
-          <div className="escenario mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          {/* Con `campo` (héroe y cierre de la portada) va sin tarjeta: solo una línea abajo, como en DiagnosticoEmbudo. */}
+          <div
+            className={
+              campo
+                ? 'mt-8 flex flex-col justify-between gap-6 border-b border-hair pb-6 lg:flex-row lg:items-center'
+                : 'escenario mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-center'
+            }
+          >
             <div className="max-w-[62ch]">
               <p className="text-sub font-semibold text-obsidian">{t.ctaTitle}</p>
               <p className="mt-1 text-body text-charcoal">{t.ctaSub}</p>

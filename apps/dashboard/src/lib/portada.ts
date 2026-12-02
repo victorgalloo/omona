@@ -11,34 +11,43 @@
 export const HERO_EYEBROW = 'Negocios latinos en EE. UU. · ES + EN';
 
 /**
- * Una frase por renglón, mismo peso. Victor, 1-dic-2026 15:45: «Cobra seguro no se entiende» → torneo de `frase`:
- * ganó el titular de dos frases (8.0 contra 7.17 del campeón, publicado por mandato sin margen); pagos vive en su
- * pestaña «Tus pagos seguros».
+ * El h1, una frase por renglón. Victor, 1-dic-2026 19:19: «Lo de que conteste tu agente no debe de ser el header,
+ * eso ya está súper choteado jaja, más lo de te posicionamos en Google»; y del anuncio «QUE TE VEAN · Te
+ * encuentran.»: «Uf súper cool». Queda una sola frase; la respuesta del agente baja a su pestaña.
+ * (Antes, 1-dic 15:45: «Te encuentran. Les contestas primero.», 8.0 contra 7.17 en su torneo.)
  */
-export const HERO_FRASES = ['Te encuentran.', 'Les contestas primero.'] as const;
+export const HERO_FRASES = ['Te encuentran.'] as const;
 
 /**
  * Orden del pitch en la portada (skill pitch-omona, Victor 30-nov-2026: «es el
  * santo grial… así nos debemos de vender»): tensión del cliente → dato propio →
- * h1 (el resultado) → zoom out (HERO_DESC) → verlo (el verificador de embudo).
+ * h1 (el resultado) → zoom out (HERO_DESC) → verlo (desde el 1-dic-2026, el verificador de visibilidad).
  * El eyebrow ya no se pinta en la página: solo queda en la imagen al compartir.
  */
-export const HERO_TENSION = 'Si no te encuentran o nadie contesta, tu cliente le compra a otro.';
+export const HERO_TENSION = 'Si no sales cuando te buscan, tu cliente le compra a otro.';
 
 /**
- * Cifra propia: `comercial/medicion_embudo_us_hispanos.json` (26-nov-2026),
- * canal_texto_inmediato = 67 de 593 (11.3 %) → 88.7 % sin forma de escribir al instante.
+ * Cifra propia de visibilidad: `BASE_VISIBILIDAD` de `lib/visibilidad.ts` (595 sitios, 27-nov-2026), control
+ * `description` = 44: el % de sitios con meta description de 70 a 160 caracteres, ya publicado en
+ * /verificador-visibilidad-ia («44 % tiene una descripción del largo correcto»). El héroe lo dice al revés
+ * (Victor, 1-dic-2026: «solo 44 de cada 100 lo tienen bien» se leía como si no hubiera problema): 100 − 44 = 56 de
+ * cada 100, misma base de 595. No pasar el control = no tener descripción o tenerla de otro largo; «no tienen bien
+ * puesta» cubre las dos, así que es cierto para los 56. Si re-mides, cambia este número junto con `BASE_VISIBILIDAD`.
  */
 export const HERO_DATO = {
-  texto: 'De 593 negocios hispanos en EE. UU., 9 de cada 10 no tienen en su página principal cómo escribirles al momento.',
-  fuente: { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Cómo lo medimos, nov. 2026' },
+  texto: 'De 595 negocios hispanos en EE. UU., 56 de cada 100 no tienen bien puesta la descripción que muestra Google.',
+  fuente: { href: '/verificador-visibilidad-ia', label: 'Cómo lo medimos, nov. 2026' },
 };
 
-/** Zoom out: qué es Omona en una línea (el eje: procesos comerciales operados por agentes) + la cifra de Victor. */
+/**
+ * Zoom out, el h2 sobre las pestañas. Victor, 1-dic-2026: «Y lo de los agentes, o sea que llegan tan profundo como tú
+ * quieras, que son empleados digitales». La primera oración va en tinta y el resto en gris (`Pestanas` lo parte); las
+ * pestañas de abajo son esos niveles de profundidad, en el mismo orden. Cierra con la cifra de Victor.
+ */
 export const HERO_DESC =
-  'Te ayudamos a salir en Google y un programa contesta a tu cliente por WhatsApp, día y noche, en español e inglés. También a que ChatGPT te mencione. Son programas que trabajan solos: más de 30 agentes en operación diaria.';
+  'Empleados digitales que llegan tan profundo como tú quieras. Empiezan por que te encuentren y siguen hasta donde tú digas: contestar, dar seguimiento, confirmar citas y cuidar tus pagos. Más de 30 agentes en operación diaria, en español e inglés.';
 
-/** `promesa` repite la frase del h1; `nombre` es el producto; `linea` es el titular de su franja. */
+/** `promesa` es el rótulo corto; `nombre` es el producto; `linea` es el titular de su pestaña. */
 export const PRODUCTOS = [
   {
     id: 'posicionamiento',
@@ -50,7 +59,8 @@ export const PRODUCTOS = [
     id: 'agentes',
     promesa: 'Les contestas primero',
     nombre: 'Agentes bilingües',
-    linea: 'Tu cliente recibe respuesta en el primer minuto, en español o inglés.',
+    // Empleado digital (1-dic-2026), solo con hechos que ya están en el sitio: menos de 1 minuto y traspaso con resumen.
+    linea: 'Tu empleado digital contesta en menos de un minuto, en español o inglés, y te pasa al cliente listo.',
   },
   {
     id: 'defensa',
@@ -80,11 +90,15 @@ export const AVISO = {
   liga: { href: '/agente-seguimiento-whatsapp', label: 'Míralo' },
 };
 
-/** Liga chica bajo el campo del héroe: baja al método. */
-export const HERO_LIGA = { href: '#metodo', label: 'Cómo funciona' };
+/**
+ * Liga chica al pie del héroe, bajo el faro: baja a las pestañas (el h2 `#hero-description` es el ancla de esa
+ * sección). Es la única mención de los agentes en el héroe: una pieza, una idea.
+ */
+export const HERO_LIGA = { href: '#hero-description', label: 'Conoce a tus empleados digitales' };
 
 export const SECCIONES = {
-  pestanas: 'Un agente para cada parte de tu venta.',
+  // Es la primera oración de `HERO_DESC`, que ya se pinta como h2 de las pestañas: no se pinta aparte (saldría dos veces).
+  pestanas: 'Empleados digitales que llegan tan profundo como tú quieras.',
   prueba: 'Lo que sí puedes comprobar',
   paraQuien: 'Para negocios latinos en Estados Unidos que atienden en español e inglés.',
   metodo: 'Así trabaja tu venta, de principio a fin.',
@@ -103,6 +117,12 @@ export function producto(id: ProductoId) {
   return PRODUCTOS.find((p) => p.id === id)!;
 }
 
+/**
+ * Bajo el h1: la `linea` de posicionamiento, la frase de Victor del anuncio (1-dic-2026), tal cual. Sale de
+ * `PRODUCTOS` para no escribirla dos veces.
+ */
+export const HERO_SUB: string = producto('posicionamiento').linea;
+
 /** Rótulo de la franja: «Te encuentran · Posicionamiento SEO + GEO». */
 export function rotuloProducto(id: ProductoId) {
   const p = producto(id);
@@ -110,7 +130,7 @@ export function rotuloProducto(id: ProductoId) {
 }
 
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
-export const ALT_IMAGEN = `Omona: ${HERO_FRASES.join(' ')} ${PRODUCTOS.map((p) => p.nombre).join(', ')}.`;
+export const ALT_IMAGEN = `Omona: ${HERO_FRASES.join(' ')} ${HERO_SUB} ${PRODUCTOS.map((p) => p.nombre).join(', ')}.`;
 
 /**
  * Versión de la imagen compartida: va en su URL (`/opengraph-image/<versión>`).
@@ -119,7 +139,7 @@ export const ALT_IMAGEN = `Omona: ${HERO_FRASES.join(' ')} ${PRODUCTOS.map((p) =
  * (el commit), así que también se renueva cuando solo cambia el dibujo.
  */
 export function versionImagen(): string {
-  const base = JSON.stringify([HERO_EYEBROW, HERO_FRASES, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '']);
+  const base = JSON.stringify([HERO_EYEBROW, HERO_FRASES, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '']);
   let h = 0x811c9dc5; // FNV-1a de 32 bits: sin dependencias, igual en Node y en edge
   for (let i = 0; i < base.length; i++) {
     h ^= base.charCodeAt(i);

@@ -1055,6 +1055,8 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
       border-radius: 6px;
     }
     .pestanas > details[open] > summary h3 { color: #FFFFFF; }
+    /* El número de nivel («01» … «07») va en gris; sobre la tinta de la abierta, el gris claro del cierre negro. */
+    .pestanas > details[open] > summary h3 .nivel { color: #D4D4D4; }
     .pestanas > details[open] > summary:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
     .pestanas > details::details-content { grid-column: 1 / -1; grid-row: 3; min-width: 0; }
     .pestanas > details > .panel-tu {
@@ -1065,8 +1067,11 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
     }
   }
   @media (min-width: 1280px) {
-    .pestanas { grid-template-columns: repeat(7, auto); }
+    .pestanas { grid-template-columns: repeat(7, auto); column-gap: 6px; }
     .pestanas > details::details-content { grid-row: 2; }
+    /* Con el número de nivel delante, los siete títulos caben en un renglón bajando el aire a los lados del título
+       (la flecha no se pinta en pestañas); el tamaño del título no cambia. */
+    .pestanas > details > summary { padding-left: 8px; padding-right: 8px; }
   }
 }
 

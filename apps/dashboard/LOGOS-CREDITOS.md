@@ -62,3 +62,12 @@ written permission from AWS and Anthropic is still pending (see above). **Revert
 
 Other logos on the site (home "I contribute to / I build on" strip) are documented in the omona-tech skill and
 `src/lib/perfil.ts` (`CONTRIBUYO`, `CONSTRUYO_SOBRE`).
+
+## Home hero image: the lighthouse (`public/portada/faro.webp`, `src/components/site/FaroHero.tsx`)
+
+Owner (2026-12-01), about the light lighthouse ad: «Me encanta, esto debe de ser el header». Not a logo: a public-domain
+engraving, cropped and with drawn rays behind it.
+
+- **Work:** «Vuurtoren van Blankenberge», Rijksmuseum RP-P-1910-3985, 1850–1899.
+- **License:** CC0 (public domain).
+- **Source:** https://commons.wikimedia.org/wiki/File:Vuurtoren_van_Blankenberge,_RP-P-1910-3985.jpg

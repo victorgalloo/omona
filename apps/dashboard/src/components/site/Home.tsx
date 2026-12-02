@@ -15,8 +15,8 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Check, ChevronDown } from 'lucide-react';
-import { AVISO, BOTON, HERO_DATO, HERO_DESC, HERO_FRASES, HERO_LIGA, SECCIONES, producto } from '@/lib/portada';
+import { ArrowDown, ArrowRight, Check, ChevronDown, Search } from 'lucide-react';
+import { AVISO, BOTON, HERO_DATO, HERO_DESC, HERO_FRASES, HERO_LIGA, HERO_SUB, SECCIONES, producto } from '@/lib/portada';
 import { MUESTRA as MUESTRA_SEGUIMIENTO } from '@/lib/seguimiento';
 import { armarSaludo, armarTexto, type DatosBuzon } from '@/lib/buzon';
 import { armarMensaje, type DatosRecordatorio } from '@/lib/recordatorio';
@@ -30,7 +30,8 @@ import ossData from '../../../data/oss/oss.json';
 import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
-import { DiagnosticoEmbudo } from './DiagnosticoEmbudo';
+import { DiagnosticoVisibilidad } from './DiagnosticoVisibilidad';
+import { FaroHero } from './FaroHero';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
 type Pr = {
@@ -210,15 +211,19 @@ const DEFENSA_HERO: { n: string; paso: string; dato: string }[] = [
 /**
  * Tramos del proceso comercial con página o herramienta viva (eje, 30-nov-2026). Desde el Hito 9 (1-dic-2026,
  * estructura de ClickFunnels) cada tramo es una pestaña «Tu …» de la portada: tramo nuevo = una línea aquí y su
- * muestra en `MuestraTramo`. `id` es el ancla (#posicionamiento, #agentes y #defensa siguen vivas).
+ * muestra en `MuestraTramo`. `id` es el ancla (#posicionamiento, #agentes y #defensa siguen vivas). Desde el
+ * 1-dic-2026 (h1 «Te encuentran.») `posicionamiento` va primero y llega abierta. Desde la segunda pasada del mismo
+ * día (los agentes son «empleados digitales que llegan tan profundo como tú quieras») el orden es el de la
+ * profundidad y cada título lleva su nivel («01» … «07», del índice): te encuentran → contestan → la llamada
+ * perdida → seguimiento → citas → ficha → pagos.
  */
 const TRAMOS: { id: string; tu: string; linea: string; href: string; pagina: string }[] = [
+  { id: 'posicionamiento', tu: 'Tu posicionamiento', linea: 'Primero, que te encuentren: en Google y en los asistentes de IA.', href: '/verificador-visibilidad-ia', pagina: 'Revisa gratis si te encuentran' },
   { id: 'agentes', tu: 'Tu primera respuesta', linea: producto('agentes').linea, href: '/comercial-ia', pagina: 'Ver cómo funciona' },
-  { id: 'posicionamiento', tu: 'Tu posicionamiento', linea: producto('posicionamiento').linea, href: '/verificador-visibilidad-ia', pagina: 'Revisa gratis si te encuentran' },
-  { id: 'seguimiento', tu: 'Tu seguimiento', linea: 'Cada mañana te dice a quién le toca escribir y te deja el mensaje listo, para que no te dejen en visto.', href: '/agente-seguimiento-whatsapp', pagina: 'Ver el agente de seguimiento' },
-  { id: 'ficha', tu: 'Tu ficha de Google', linea: 'Un agente publica cada semana en tu ficha de Google y contesta cada reseña en el idioma del cliente.', href: '/agente-ficha-google', pagina: 'Ver el agente de tu ficha' },
   { id: 'buzon', tu: 'Tu llamada perdida', linea: 'Tu buzón saluda en los dos idiomas y le manda un texto a quien no alcanzaste a contestar.', href: '/generador-saludo-buzon-de-voz', pagina: 'Haz tu saludo gratis' },
+  { id: 'seguimiento', tu: 'Tu seguimiento', linea: 'Cada mañana te dice a quién le toca escribir y te deja el mensaje listo, para que no te dejen en visto.', href: '/agente-seguimiento-whatsapp', pagina: 'Ver el agente de seguimiento' },
   { id: 'citas', tu: 'Tus citas', linea: 'La confirmación y el recordatorio quedan listos para mandar, para que tus clientes sí lleguen.', href: '/mensaje-confirmacion-cita', pagina: 'Haz tu recordatorio gratis' },
+  { id: 'ficha', tu: 'Tu ficha de Google', linea: 'Un agente publica cada semana en tu ficha de Google y contesta cada reseña en el idioma del cliente.', href: '/agente-ficha-google', pagina: 'Ver el agente de tu ficha' },
   { id: 'defensa', tu: 'Tus pagos seguros', linea: producto('defensa').linea, href: '/seguridad', pagina: 'Ver qué cubrimos' },
 ];
 
@@ -331,9 +336,9 @@ function PasosRegistro({ filas }: { filas: { n: string; paso: string; dato: stri
  * Las guías de un área: un renglón compacto al pie del panel, a todo lo ancho. La liga a la página del área
  * (`a.mas`) ya va junto al botón de la pestaña (`TRAMOS[].href`, misma página), así que aquí no se repite.
  */
-function Guias({ a }: { a: AreaHero }) {
+function Guias({ a, className = 'mt-8' }: { a: AreaHero; className?: string }) {
   return (
-    <div className="mt-8 grid gap-y-2 border-t border-linea pt-5 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-x-6">
+    <div className={`${className} grid gap-y-2 border-t border-linea pt-5 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-x-6`}>
       <p className="sello sello-tenue pt-[2px]">Guías</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-base">
         {a.guias.map((g) => (
@@ -351,8 +356,8 @@ function Guias({ a }: { a: AreaHero }) {
 // ── Portada v9: la misma estructura (Hito 9), contada como una sola historia (sistema «Papel», 1-dic-2026) ──
 // El orden no cambia: aviso → menú con un botón → logos → héroe con el campo → pestañas «Tu …» → prueba →
 // para quién → método → la idea → todo lo que ya funciona → cierre → pie. Lo que cambia es que cada sección
-// enseña un momento de la misma historia: Laura (clienta de un negocio de ejemplo) escribe de noche, el agente
-// le contesta (héroe), le llega su seguimiento (pestaña «Tu seguimiento», muestra real de muestra.json) y
+// enseña un momento de la misma historia: Laura (clienta de un negocio de ejemplo) busca de noche y encuentra al
+// negocio (pestaña 01 «Tu posicionamiento»; el héroe es el faro desde el 1-dic-2026), le escribe y el agente le contesta (pestaña «Tu primera respuesta»), le llega su seguimiento (pestaña «Tu seguimiento», muestra real de muestra.json) y
 // recorre las cinco etapas del método. Un solo eje a la izquierda. Nada inventado: lo que es ejemplo lo dice.
 
 /** El llamado de la portada: siempre al campo del héroe y con el mismo texto. */
@@ -434,9 +439,16 @@ const CITA_EJEMPLO: DatosRecordatorio = {
 function MuestraTramo({ id }: { id: string }) {
   switch (id) {
     case 'agentes':
-      return <Registro titulo="Hoy · Con Omona" lineas={lineasHoy(AREAS_HERO[0])} />;
+      return <ConversacionLaura />;
     case 'posicionamiento':
-      return <Posicionamiento />;
+      return (
+        <>
+          <BusquedaLaura />
+          <div className="mt-5">
+            <PosicionamientoMas />
+          </div>
+        </>
+      );
     case 'seguimiento':
       return (
         <Muestra titulo="el mensaje que el agente dejó listo (negocio de ejemplo)">
@@ -475,11 +487,35 @@ function MuestraTramo({ id }: { id: string }) {
   }
 }
 
-/** El detalle de posicionamiento que vivía en su tarjeta (candado del 27-nov-2026: sin nombre, plan, clientes ni resultados). */
+/**
+ * La conversación de Laura que hasta el 1-dic-2026 era la escena del héroe (`ESCENA`), ahora la muestra de «Tu
+ * primera respuesta», en claro: la tarjeta invertida queda solo en el héroe.
+ */
+function ConversacionLaura() {
+  return (
+    <Muestra titulo="Laura escribe de noche por WhatsApp (negocio de ejemplo)">
+      {ESCENA.map((b, i) => (
+        <Burbuja key={i} lado={b.lado} quien={`${b.lado === 'sale' ? 'Agente' : 'Laura'} · ${b.nota ? `${b.nota} · ` : ''}${b.hora}`}>
+          {b.texto}
+        </Burbuja>
+      ))}
+      <p className="flex items-start gap-2 font-mono text-[14px] text-obsidian">
+        <Hecho className="mt-[3px] h-4 w-4" />
+        <span>Visita agendada: jueves, 10:00</span>
+      </p>
+    </Muestra>
+  );
+}
+
+/**
+ * El detalle de posicionamiento que vivía en su tarjeta (candado del 27-nov-2026: sin nombre, plan, clientes ni
+ * resultados). Desde que la búsqueda de Laura es la muestra de la pestaña (1-dic-2026) va en la columna de la frase,
+ * bajo el botón.
+ */
 function Posicionamiento() {
   return (
-    <>
       <Registro
+        className="mt-6"
         titulo="SEO + GEO"
         lineas={[
           { tipo: 'entra', texto: 'SEO es Google. GEO son los asistentes de IA: ChatGPT, Claude y Gemini.' },
@@ -508,12 +544,22 @@ function Posicionamiento() {
             texto: (
               <>
                 <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business
-                Hub, Bing y Yelp, con el dato de 596 negocios hispanos.
+                Hub, Bing y Yelp.
               </>
             ),
           },
         ]}
       />
+  );
+}
+
+/**
+ * Lo que iba debajo del registro de posicionamiento: va bajo la muestra (la búsqueda de Laura), en la columna derecha,
+ * columna de la frase, para que no quede media columna vacía junto al registro.
+ */
+function PosicionamientoMas() {
+  return (
+    <>
       <VerMasInterno titulo="La muestra del método es este mismo sitio.">
         <ul className="mt-1 grid gap-1.5 border-l border-hair pl-4">
           <Vin>
@@ -559,21 +605,38 @@ function Defensa() {
   );
 }
 
-/** Lo que va bajo el botón, en la columna de la frase: el porqué del área y sus pasos (agentes y pagos). */
+/**
+ * Lo que va bajo el botón, en la columna de la frase: el porqué del área y sus pasos (agentes y pagos), o el
+ * registro «SEO + GEO» (posicionamiento).
+ */
 function IzquierdaTramo({ id, parte }: { id: string; parte: 'porque' | 'pasos' }) {
+  if (id === 'posicionamiento') return parte === 'pasos' ? <Posicionamiento /> : null;
   const a = id === 'agentes' ? AREAS_HERO[0] : id === 'defensa' ? AREAS_HERO[1] : null;
   if (!a) return null;
   if (parte === 'porque') return <p className="mt-5 max-w-[44ch] text-pretty text-body text-charcoal">{a.porque}</p>;
   return (
     <VerMasInterno titulo={id === 'agentes' ? 'Los 5 pasos' : 'Las 3 capas'}>
       <PasosRegistro filas={id === 'agentes' ? FLUJO_HERO : DEFENSA_HERO} />
+      {/* El «Hoy · Con Omona» de agentes era la muestra de su pestaña; desde el 1-dic-2026 la muestra es la
+          conversación de Laura y este registro queda aquí, plegado, para no alargar la columna de la muestra. */}
+      {id === 'agentes' ? <Registro className="mt-3" titulo="Hoy · Con Omona" lineas={lineasHoy(a)} /> : null}
     </VerMasInterno>
   );
 }
 
-/** El pie del panel, a todo lo ancho: las guías del área y, en pagos, el diagnóstico de dominio (#diagnostico). */
+/**
+ * Pie de la columna de la frase (solo agentes; el de posicionamiento va bajo su muestra): en escritorio va en la segunda fila de la rejilla,
+ * pegado abajo, junto a la muestra que ocupa las dos filas; así el espacio que sobra queda entre bloques y no como
+ * media columna vacía. En celular el orden no cambia: frase, muestra y luego esto.
+ */
+function PieIzquierda({ id }: { id: string }) {
+  if (id === 'agentes') return <Guias a={AREAS_HERO[0]} className="mt-0" />;
+  return null;
+}
+const CON_PIE_IZQUIERDA = new Set(['agentes']);
+
+/** El pie del panel, a todo lo ancho: en pagos, las guías y el diagnóstico de dominio (#diagnostico). */
 function PieTramo({ id }: { id: string }) {
-  if (id === 'agentes') return <Guias a={AREAS_HERO[0]} />;
   if (id !== 'defensa') return null;
   return (
     <>
@@ -586,17 +649,15 @@ function PieTramo({ id }: { id: string }) {
   );
 }
 
-/** Ceja del héroe: la tensión en un sello corto (la frase larga `HERO_TENSION` sigue en portada.ts para el pitch). */
-const CEJA_HERO = '¿Nadie contesta?';
+/**
+ * Ceja del héroe, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»). La frase larga `HERO_TENSION`
+ * sigue en portada.ts para el pitch.
+ */
+const CEJA_HERO = 'Que te vean';
 
 /**
- * La escena del héroe: una conversación de WhatsApp de noche que contesta el agente. Es la única tarjeta invertida
- * de la pantalla (la noche). Datos: el cliente que escribe fuera de horario (`AREAS_HERO[0].filas[0]`), la primera
- * respuesta en menos de 60 segundos con una pregunta por turno (`FLUJO_HERO` 02 y 03) y Laura, la clienta del
- * minisplit de la muestra de seguimiento (`data/agente-seguimiento/muestra.json`, negocio ficticio).
- */
-/**
- * La conversación completa de la escena, hasta que queda agendada. Las dos primeras burbujas y el cierre salen de
+ * La conversación de Laura con el agente, hasta que queda agendada. Hasta el 1-dic-2026 era la escena del héroe;
+ * ahora es la muestra de la pestaña «Tu primera respuesta» (`ConversacionLaura`). Las dos primeras burbujas y el cierre salen de
  * datos que ya existen (la pregunta de Laura, la primera respuesta en menos de un minuto con una pregunta por turno
  * de `FLUJO_HERO`, el minisplit de 1 tonelada de la muestra de seguimiento, la revisión del jueves a las 10 de la
  * muestra de citas). Lo demás es ejemplo, corto y sin precios.
@@ -609,45 +670,49 @@ const ESCENA: { lado: 'entra' | 'sale'; hora: string; texto: string; nota?: stri
   { lado: 'entra', hora: '22:49', texto: 'Sí, el jueves.' },
 ];
 
-function Escena() {
+/**
+ * La búsqueda de Laura, muestra de la pestaña 01 «Tu posicionamiento» (hasta el 1-dic-2026 era la escena del héroe,
+ * en tarjeta negra; el héroe ahora es el faro). Laura busca de noche quién le instale un minisplit y encuentra a
+ * Climas Rivera (negocio ficticio de `data/agente-seguimiento/muestra.json`) en Google y en ChatGPT. En claro, como
+ * las muestras de las otras pestañas. Un dibujo sobrio, no una captura: solo los NOMBRES de los buscadores, sin
+ * logos, colores de marca, posición, estrellas ni cifras. Menos de 45 palabras. Mide lo que mide su contenido (estirada
+ * al alto de la columna dejaba huecos entre bloques); debajo va «La muestra del método» y el contacto. El pie enlaza con la pestaña 02 (22:47: le escribe).
+ */
+const RESULTADOS_ESCENA: { donde: string; titulo?: string; texto: string }[] = [
+  { donde: 'Google', titulo: 'Climas Rivera', texto: 'Instalación de minisplit. Atiende en español e inglés.' },
+  { donde: 'ChatGPT', texto: 'Climas Rivera instala minisplits en casa y negocio. Contesta por WhatsApp.' },
+];
+
+function BusquedaLaura() {
   return (
     <figure
-      aria-label="Ejemplo: Laura escribe por WhatsApp de noche, el agente le contesta y la visita queda agendada"
-      className="tarjeta-negra flex h-full flex-col overflow-hidden"
+      aria-label="Ejemplo: Laura busca un minisplit de noche y encuentra a Climas Rivera"
+      className="rounded-[6px] bg-lienzo p-4 shadow-anillo sm:p-5"
     >
-      {/* Cabecera de la conversación: quién escribe y a qué hora. */}
-      <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6">
-        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2a2a2a] text-body">
-          L
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="text-body font-medium">Laura</div>
-          <div className="font-mono text-[13px] text-[#a1a1a1]">WhatsApp · 22:47</div>
-        </div>
-        <figcaption className="sello shrink-0 text-[#a1a1a1]">Ejemplo</figcaption>
-      </div>
-      <ol className="flex flex-1 flex-col justify-end gap-3 px-4 py-5 sm:px-6 sm:py-6">
-        {ESCENA.map((b, i) => (
-          <li key={i} className={`flex ${b.lado === 'sale' ? 'justify-end' : 'justify-start'}`}>
-            <div
-              className={`max-w-[85%] rounded-[6px] px-4 py-2.5 sm:max-w-[20rem] ${b.lado === 'sale' ? 'bg-white text-obsidian' : 'bg-[#2a2a2a]'}`}
-            >
-              <span className="sr-only">{b.lado === 'sale' ? 'Agente: ' : 'Laura: '}</span>
-              <p className={`text-pretty text-body ${b.lado === 'sale' ? 'text-obsidian' : ''}`}>{b.texto}</p>
-              <div className={`mt-1 flex items-center gap-1.5 font-mono text-[13px] ${b.lado === 'sale' ? 'justify-end text-graphite' : 'text-[#a1a1a1]'}`}>
-                {b.lado === 'sale' ? <Hecho className="h-3.5 w-3.5" /> : null}
-                <span>{b.nota ? `${b.nota} · ${b.hora}` : b.hora}</span>
-              </div>
+      <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="sello">Ejemplo</span>
+        <span className="text-base text-stone">Laura busca en su celular · 22:41</span>
+      </figcaption>
+      <div className="mt-4 grid gap-4">
+        {/* Lo que escribe: una caja de búsqueda genérica, sin la cara de ningún buscador. */}
+        <p className="flex items-center gap-2.5 rounded-[6px] bg-white px-4 py-3 text-body text-obsidian shadow-anillo">
+          <Search aria-hidden strokeWidth={1.75} className="h-4 w-4 shrink-0 text-stone" />
+          <span className="min-w-0">minisplit instalado cerca de mí</span>
+        </p>
+        {RESULTADOS_ESCENA.map((r) => (
+          <div key={r.donde}>
+            <p className="sello sello-tenue">{r.donde}</p>
+            {/* Google: una ficha (blanca). ChatGPT: una respuesta en texto, con una línea a la izquierda. */}
+            <div className={`mt-2 ${r.titulo ? 'rounded-[6px] bg-white px-4 py-3 shadow-anillo' : 'border-l border-hair py-1 pl-4'}`}>
+              {r.titulo ? <p className="text-body font-medium text-obsidian">{r.titulo}</p> : null}
+              <p className="text-pretty text-body text-charcoal">{r.texto}</p>
             </div>
-          </li>
+          </div>
         ))}
-      </ol>
-      {/* Cómo termina: agendada. (El resumen para tu vendedor ya lo cuenta la pestaña «Tu primera respuesta»; aquí
-          se omite para no pasar de las palabras del héroe.) */}
-      <div className="border-t border-white/10 px-4 py-3.5 font-mono text-[14px] sm:px-6">
-        <p className="flex items-start gap-2">
-          <Check aria-hidden strokeWidth={2.25} className="mt-[3px] h-4 w-4 shrink-0 text-verde" />
-          <span>Visita agendada: jueves, 10:00</span>
+        {/* Cómo termina: la encontró y le escribe (la conversación sigue en la pestaña 02, «Tu primera respuesta»). */}
+        <p className="flex items-start gap-2 font-mono text-[14px] text-obsidian">
+          <Hecho className="mt-[3px] h-4 w-4" />
+          <span>Laura te encontró. 22:47: te escribe.</span>
         </p>
       </div>
     </figure>
@@ -655,63 +720,65 @@ function Escena() {
 }
 
 /**
- * 2 · Héroe a dos columnas, alineado a la izquierda. Izquierda: la tensión (ceja), el h1 de Victor (sin cambio), el
- * dato con su fuente, el campo que corre el verificador ahí mismo y la liga al método. Derecha: la escena. En
- * celular la escena baja después del campo, que queda arriba del pliegue.
+ * 2 · Héroe como el anuncio del faro (Victor, 1-dic-2026: «Me encanta, esto debe de ser el header»; boceto y estilos
+ * medidos en `.encargo/faro/`). Una columna centrada: ceja, h1 «Te encuentran.», la frase de Victor (`HERO_SUB`),
+ * el campo del verificador de visibilidad, el dato con su fuente, el faro y la liga a los empleados digitales.
+ * `overflow-x-clip`: los rayos del faro se salen de su caja. El campo, el dato y la liga van encima de los rayos
+ * (`relative z-[2]`). Tamaños con `!` donde una clase de globals.css (`.sello`, `.md h1`) les ganaría.
  */
 export function Hero() {
   return (
-    <header data-seccion="heroe" className="pb-12 pt-8 sm:pt-10 lg:pb-16 lg:pt-10">
-      <Wrap>
-        <div className="grid items-stretch gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
-          <div className="min-w-0 lg:py-2">
-            <p className="sello font-medium text-obsidian">{CEJA_HERO}</p>
-            {/* Una frase por renglón en todos los anchos. Tamaños en utilidades (las clases de globals.css le ganan a las
-                variantes por ancho); tracking e interlínea con `!` porque `.md h1` los fija. */}
-            <h1 className="mt-4 text-[length:clamp(28px,7.6vw,40px)] !leading-[1.04] !tracking-[-0.04em] text-obsidian sm:text-[length:clamp(40px,6vw,52px)] lg:text-[length:clamp(44px,4.3vw,58px)]">
-              {HERO_FRASES.map((f, i) => (
-                <Fragment key={f}>
-                  {i > 0 ? ' ' : null}
-                  <span className="block">{f}</span>
-                </Fragment>
-              ))}
-            </h1>
-            {/* El dato propio: las cifras en tinta, lo demás en el gris de cuerpo. */}
-            <p className="mt-5 max-w-[46ch] text-pretty text-body text-charcoal sm:text-sub">
-              {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
-                i % 2 ? (
-                  <strong key={i} className="font-medium text-obsidian">
-                    {s}
-                  </strong>
-                ) : (
-                  s
-                ),
-              )}{' '}
-              <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap text-base">
-                {HERO_DATO.fuente.label}
-              </Link>
-            </p>
-            {/* Se empieza desde el héroe: el campo del verificador del proceso comercial, con el mismo botón de toda la página (ancla #verificador). */}
-            <div className="mt-7 max-w-[600px]">
-              <DiagnosticoEmbudo lang="es" campo id="verificador" boton={BOTON} />
-            </div>
-            <p className="mt-2">
-              <a href={HERO_LIGA.href} className="liga inline-flex min-h-[44px] items-center gap-1.5 text-base">
-                {HERO_LIGA.label} <Flecha abajo />
-              </a>
-            </p>
-          </div>
-          <div className="min-w-0">
-            <Escena />
-          </div>
+    <header data-seccion="heroe" className="overflow-x-clip pb-[clamp(28px,4vw,48px)] pt-[clamp(28px,4vw,52px)]">
+      <Wrap className="text-center">
+        <p className="sello font-medium text-obsidian !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
+        <h1 className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-obsidian">
+          {HERO_FRASES.map((f, i) => (
+            <Fragment key={f}>
+              {i > 0 ? ' ' : null}
+              <span className="block">{f}</span>
+            </Fragment>
+          ))}
+        </h1>
+        {/* La frase de Victor, tal cual (`producto('posicionamiento').linea`), en tinta. */}
+        <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] leading-[1.36] text-obsidian">
+          {HERO_SUB}
+        </p>
+        {/* Se empieza desde el héroe: el campo del verificador de visibilidad, con el mismo botón de toda la página
+            (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
+        <div className="relative z-[2] mx-auto mt-[clamp(22px,2.4vw,32px)] max-w-[600px] text-left">
+          <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
         </div>
+        {/* El dato propio, en chico: las cifras en tinta, lo demás en el gris de cuerpo. */}
+        <p className="relative z-[2] mx-auto mt-[14px] max-w-[62ch] text-pretty text-[15px] leading-[1.5] text-charcoal">
+          {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
+            i % 2 ? (
+              <strong key={i} className="font-medium text-obsidian">
+                {s}
+              </strong>
+            ) : (
+              s
+            ),
+          )}{' '}
+          <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap text-[15px]">
+            {HERO_DATO.fuente.label}
+          </Link>
+        </p>
+        <div className="mt-[clamp(44px,4.6vw,72px)]">
+          <FaroHero className="w-[min(380px,62vw)]" />
+        </div>
+        <p className="relative z-[2] mt-2">
+          <a href={HERO_LIGA.href} className="liga inline-flex min-h-[44px] items-center gap-1.5 text-base">
+            {HERO_LIGA.label} <Flecha abajo />
+          </a>
+        </p>
       </Wrap>
     </header>
   );
 }
 
 /**
- * 3 · Pestañas «Tu …»: una por tramo vivo (`TRAMOS`). Cada una es un <details name="tu"> (acordeón exclusivo, sin
+ * 3 · Pestañas «Tu …»: una por tramo vivo (`TRAMOS`), leídas como niveles de profundidad de los empleados digitales
+ * (cada título lleva su «01» … «07»). Cada una es un <details name="tu"> (acordeón exclusivo, sin
  * JS, todo en el HTML del servidor). La primera llega abierta con su muestra. Hasta 1023 px son un acordeón de una
  * columna; desde 1024 px son pestañas: los siete títulos en fila (dos renglones de 4 + 3 hasta 1279 px, uno solo
  * desde 1280), la abierta en tinta, y su panel a todo lo ancho debajo (`.pestanas` en globals.css, con
@@ -723,14 +790,19 @@ export function Pestanas() {
   return (
     <section data-seccion="pestanas" aria-labelledby="hero-description" className="pb-[var(--section-gap)]">
       <Wrap>
-        <h2 id="hero-description" className="max-w-[38em] text-pretty text-[22px] text-stone sm:text-[28px]">
+        <h2 id="hero-description" className="max-w-[38em] scroll-mt-24 text-pretty text-[22px] text-stone sm:text-[28px]">
           <span className="text-obsidian">{idea}</span> {resto.join(' ')}
         </h2>
         <div className="pestanas mt-8 sm:mt-10">
           {TRAMOS.map((t, i) => (
             <details key={t.id} id={t.id} name="tu" open={i === 0} className={`${GRUPO[0]} scroll-mt-24`}>
               <summary className={sumCls}>
-                <h3 className="whitespace-nowrap text-body font-medium text-obsidian">{t.tu}</h3>
+                {/* El nivel de profundidad delante del título, en mono chico y gris (`.nivel`: en la pestaña abierta, sobre
+                    tinta, se aclara en globals.css). */}
+                <h3 className="whitespace-nowrap text-body font-medium text-obsidian">
+                  <span className="nivel mr-1.5 font-mono text-[12px] font-normal tabular-nums text-stone">{String(i + 1).padStart(2, '0')}</span>
+                  {t.tu}
+                </h3>
                 <ChevronDown
                   aria-hidden
                   strokeWidth={1.75}
@@ -738,8 +810,8 @@ export function Pestanas() {
                 />
               </summary>
               <div className="panel-tu p-5 sm:p-6 lg:p-8">
-                <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-                  <div className="min-w-0">
+                <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12">
+                  <div className="min-w-0 lg:col-start-1 lg:row-start-1">
                     <p className="max-w-[26ch] text-balance text-[22px] leading-[1.2] tracking-[-0.03em] text-obsidian sm:text-[24px]">{t.linea}</p>
                     <IzquierdaTramo id={t.id} parte="porque" />
                     <div className="mt-6 flex flex-col items-start gap-x-5 gap-y-2 sm:flex-row sm:items-center">
@@ -750,9 +822,14 @@ export function Pestanas() {
                     </div>
                     <IzquierdaTramo id={t.id} parte="pasos" />
                   </div>
-                  <div className="min-w-0">
+                  <div className={`min-w-0 lg:col-start-2 lg:row-start-1 ${CON_PIE_IZQUIERDA.has(t.id) ? 'lg:row-span-2' : ''}`}>
                     <MuestraTramo id={t.id} />
                   </div>
+                  {CON_PIE_IZQUIERDA.has(t.id) ? (
+                    <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-end">
+                      <PieIzquierda id={t.id} />
+                    </div>
+                  ) : null}
                 </div>
                 <PieTramo id={t.id} />
               </div>
@@ -773,7 +850,7 @@ const TESTIMONIOS: { frase: string; quien: string; permiso: string }[] = [];
 /** 4 · Prueba: solo lo comprobable (medición propia con liga, la cifra de Victor y el código a la vista), en tres celdas parejas. */
 export function Prueba() {
   const filas: { cifra: string; texto: string; liga?: { href: string; label: string } }[] = [
-    { cifra: '593', texto: 'negocios hispanos en EE. UU. que medimos uno por uno, en noviembre de 2026.', liga: HERO_DATO.fuente },
+    { cifra: '595', texto: 'negocios hispanos en EE. UU. que medimos uno por uno, en noviembre de 2026.', liga: HERO_DATO.fuente },
     { cifra: '30+', texto: 'agentes en operación diaria.' },
     { cifra: 'GitHub', texto: 'lo que construimos queda a la vista de cualquiera.', liga: { href: '/open-source', label: 'Verlo' } },
   ];
@@ -853,7 +930,7 @@ export function ParaQuien() {
 }
 
 /**
- * 6 · El método en etapas: una línea de tiempo numerada que sigue a Laura, la clienta del ejemplo del héroe, de
+ * 6 · El método en etapas: una línea de tiempo numerada que sigue a Laura, la clienta del ejemplo de las pestañas, de
  * principio a fin. Cada etapa conserva la liga a lo que la opera.
  */
 const ETAPAS: { etapa: string; laura: string; href: string }[] = [
@@ -897,7 +974,7 @@ export function Metodo() {
 
 /**
  * 7 · La idea: la voz de Victor, con su retrato (la única foto de la portada). Es uno de los tres momentos de
- * contraste de la página (escena, retrato, cierre). La primera frase de `SECCIONES.idea.texto` repite los 5 pasos
+ * contraste de la página (faro, retrato, cierre). La primera frase de `SECCIONES.idea.texto` repite los 5 pasos
  * del método, que acaban de salir arriba: no se pinta (la constante queda entera); la segunda va como cita del dueño.
  * Sin botón: el cierre ya lo trae.
  */
@@ -1053,7 +1130,7 @@ export function Todo() {
 
 /**
  * 9 · Cierre: el mismo campo y el mismo botón del héroe (ancla #empieza), en la única tarjeta invertida del final
- * (`.cierre-negro` en globals.css: la escena del héroe también es invertida, pero queda a más de una pantalla).
+ * (`.cierre-negro` en globals.css).
  * Titular a la izquierda y campo a la derecha en escritorio; apilado en celular. El resultado del verificador, si se
  * corre aquí, sale en un panel blanco dentro de la tarjeta.
  */
@@ -1066,7 +1143,7 @@ export function Cierre() {
             {SECCIONES.cierre}
           </h2>
           <div className="min-w-0">
-            <DiagnosticoEmbudo lang="es" campo id="empieza" boton={BOTON} />
+            <DiagnosticoVisibilidad lang="es" campo id="empieza" boton={BOTON} />
           </div>
         </div>
       </Wrap>

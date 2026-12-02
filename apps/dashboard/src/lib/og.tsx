@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { ALT_IMAGEN, HERO_EYEBROW, HERO_FRASES, PRODUCTOS, versionImagen } from '@/lib/portada';
+import { ALT_IMAGEN, HERO_EYEBROW, HERO_FRASES, HERO_SUB, PRODUCTOS, versionImagen } from '@/lib/portada';
 
 /**
  * Tarjeta Open Graph del sistema «Papel» (DESIGN_SYSTEM.md): papel #fafafa,
@@ -83,7 +83,7 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
 /**
  * Imagen que sale al compartir omona.tech (y cualquier página sin imagen propia).
  * No lleva texto propio: dibuja el héroe de la portada con `lib/portada.ts`
- * (las frases del h1 y los tres productos), así que cambia sola cuando
+ * (el h1, la frase de abajo `HERO_SUB` y los tres productos), así que cambia sola cuando
  * cambia la portada. En WhatsApp se ve chica: manda el título; los productos
  * van abajo, en una sola fila.
  */
@@ -111,11 +111,13 @@ export function ogPortada() {
             <Sello>{HERO_EYEBROW}</Sello>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               {HERO_FRASES.map((f) => (
-                <span key={f} style={{ fontSize: 76, fontWeight: 400, lineHeight: 1.02, color: TINTA, letterSpacing: '-4px' }}>
+                <span key={f} style={{ fontSize: 96, fontWeight: 400, lineHeight: 1.02, color: TINTA, letterSpacing: '-5px' }}>
                   {f}
                 </span>
               ))}
             </div>
+            {/* Bajo el h1 de una frase, la frase de Victor (`HERO_SUB`): ocupa el renglón que dejó la segunda frase. */}
+            <span style={{ fontSize: 34, fontWeight: 400, lineHeight: 1.3, color: TINTA, letterSpacing: '-0.6px', maxWidth: 940 }}>{HERO_SUB}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px solid ${LINEA}`, paddingTop: 18 }}>
             {PRODUCTOS.map((p, i) => (
