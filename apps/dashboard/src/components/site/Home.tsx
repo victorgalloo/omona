@@ -27,7 +27,7 @@ import {
   HERO_FRASES,
   HERO_GIROS_INTRO,
   HERO_LIGA,
-  HERO_PLANES,
+  HERO_OFERTA,
   HERO_SUB,
   IMPLEMENTAR,
   INCLUIDO_PLANES,
@@ -666,7 +666,7 @@ function PieTramo({ id }: { id: string }) {
 }
 
 /** Ceja del héroe desde el 2-dic-2026 (encargo «Implementa inteligencia artificial en tu negocio»). */
-const CEJA_HERO = 'Empleados digitales';
+const CEJA_HERO = 'Empleados digitales: programas, no personas';
 
 /**
  * Ceja de la sección del faro, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»); hasta el 2-dic-2026
@@ -742,7 +742,7 @@ function BusquedaLaura() {
 /**
  * 2 · Héroe (Victor, 2-dic-2026 10:50: «saca un nuevo diseño que diga eso: "Implementamos inteligencia artificial en
  * tu negocio, en cualquier proceso"»; 10:34: «concentrarlo en cualquier industria, literal… lo de las cartas no me
- * encantó»). Una columna centrada: ceja, h1, «En cualquier industria.», la oferta (`HERO_PLANES`, liga a #planes), el
+ * encantó»). Una columna centrada: ceja, h1, «En cualquier industria.», la oferta (`HERO_OFERTA`, liga a #planes), el
  * dato con su fuente y el campo del verificador. Sin rejilla ni fichas de giros (los giros con página siguen en «Para
  * quién»). El h1 va un renglón por frase (`<span class="block">`, tres en escritorio; cuatro a 390 px porque la
  * primera se parte en «Implementamos / inteligencia artificial»). `clamp(32px,5.2vw,76px)`: la frase más larga,
@@ -789,9 +789,9 @@ export function Hero() {
         </div>
         {/* El precio va DESPUÉS de lo que se puede usar (orden del pitch) y manda a la sección de planes. */}
         <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] text-balance text-sub font-medium text-obsidian">
-          {HERO_PLANES}{' '}
+          {HERO_OFERTA}{' '}
           <a href="#planes" className="liga whitespace-nowrap">
-            Ver los planes <Flecha abajo />
+            Ver planes <Flecha abajo />
           </a>
         </p>
       </Wrap>

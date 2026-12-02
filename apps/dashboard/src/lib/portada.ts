@@ -31,14 +31,26 @@ export const HERO_TITULO: string = HERO_FRASES.join(' ');
  */
 export const HERO_GIROS_INTRO = 'En cualquier industria.';
 
-/** La oferta en un renglón, bajo `HERO_GIROS_INTRO`, con liga a la sección de planes (`#planes`). */
-export const HERO_PLANES = 'Empleados digitales desde USD 250 al mes, llave en mano.';
+/**
+ * La oferta en un renglón. La imagen al compartir y su texto alternativo la dibujan tal cual (ahí va en UNA fila:
+ * en WhatsApp solo se lee el título).
+ */
+export const HERO_PLANES = 'Empleados digitales desde USD 250 al mes; te los instalamos.';
+
+/**
+ * El renglón de la oferta en el héroe, bajo el campo, con liga a la sección de planes (`#planes`): qué hacen los
+ * empleados digitales antes del precio. Ganó el torneo de la pieza `frase` del 2-dic-2026 (gerencia de copy, 7.17
+ * contra 5.67 del texto anterior, 3 lectores por versión: «¿qué procesos?» y «¿qué me dan por 250?» eran las dudas).
+ * Mismos hechos que `HERO_DESC`, `PLANES_INTRO` y la `linea` de defensa.
+ */
+export const HERO_OFERTA =
+  'Empleados digitales que contestan clientes, confirman citas y frenan el correo falso que desvía tus pagos. Desde USD 250 al mes; te los instalamos.';
 
 /**
  * Renglón sobre el campo del héroe: por dónde se empieza. Sale de `HERO_DESC` («Empiezan por que te encuentren»),
  * para que el campo de «Revisa tu página gratis» no quede suelto bajo un titular que habla de inteligencia artificial.
  */
-export const HERO_CAMPO_INTRO = 'Primero, revisa si Google y ChatGPT pueden leer tu página:';
+export const HERO_CAMPO_INTRO = 'Mira cómo sales:';
 
 /**
  * Los giros, en el orden y con los textos de Victor (encargo del 2-dic-2026). Desde la pasada 2 del mismo día ya no van
@@ -86,8 +98,8 @@ export const HERO_TENSION = 'Si no sales cuando te buscan, tu cliente le compra 
  * puesta» cubre las dos, así que es cierto para los 56. Si re-mides, cambia este número junto con `BASE_VISIBILIDAD`.
  */
 export const HERO_DATO = {
-  texto: 'De 595 negocios hispanos en EE. UU., 56 de cada 100 no tienen bien puesta la descripción que muestra Google.',
-  fuente: { href: '/verificador-visibilidad-ia', label: 'Cómo lo medimos, nov. 2026' },
+  texto: '56 de cada 100 negocios hispanos en EE. UU. no tienen bien puesto el resumen que el cliente lee en Google.',
+  fuente: { href: '/verificador-visibilidad-ia', label: 'Revisamos 595, nov. 2026' },
 };
 
 /**
