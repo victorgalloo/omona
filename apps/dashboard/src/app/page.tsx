@@ -93,7 +93,8 @@ export default function LandingPage() {
           pestañas «Tu …» → prueba → para quién → método → la idea → todo lo que ya funciona → cierre → pie. */}
       <BarraAviso />
       <LandingNav portada />
-      <main>
+      {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. */}
+      <main className="[--section-gap:72px] lg:[--section-gap:112px]">
         <TiraMarcas />
         <Hero />
         <Pestanas />

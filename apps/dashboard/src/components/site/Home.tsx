@@ -1,6 +1,7 @@
 /**
- * La portada (DESIGN_SYSTEM.md). Desde el 1-dic-2026 (Hito 9) lleva la estructura de ClickFunnels: ver
- * «Portada v8» abajo y ~/.hermes/omona/pitch/estructura-clickfunnels.md. Lo de abajo es historia.
+ * La portada (DESIGN_SYSTEM.md, sistema «Papel»). Desde el 1-dic-2026 (Hito 9) lleva la estructura de
+ * ClickFunnels, y desde la v9 (mismo día) cuenta una sola historia: ver «Portada v9» abajo y
+ * ~/.hermes/omona/pitch/estructura-clickfunnels.md. Lo de abajo es historia.
  *
  * Antes: el laboratorio open source de Victor Gallo.
  *
@@ -14,7 +15,8 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { AVISO, BOTON, HERO_DATO, HERO_DESC, HERO_FRASES, HERO_LIGA, HERO_TENSION, SECCIONES, producto } from '@/lib/portada';
+import { ArrowDown, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { AVISO, BOTON, HERO_DATO, HERO_DESC, HERO_FRASES, HERO_LIGA, SECCIONES, producto } from '@/lib/portada';
 import { MUESTRA as MUESTRA_SEGUIMIENTO } from '@/lib/seguimiento';
 import { armarSaludo, armarTexto, type DatosBuzon } from '@/lib/buzon';
 import { armarMensaje, type DatosRecordatorio } from '@/lib/recordatorio';
@@ -113,7 +115,7 @@ export function Seccion({ id, eyebrow, h, sub, more }: { id: string; eyebrow?: s
   );
 }
 
-// ── 1. Portada v7 (sistema «Galería», 30-nov-2026) ──
+// ── 1. Portada v8 (sistema «Papel», 1-dic-2026): una sola historia con el mismo cliente de ejemplo ──
 // Héroe centrado en blanco (tensión, titular, dato, un botón) → el verificador
 // debajo, sin caja → banda de bruma con los tres productos en tarjetas blancas
 // → «Para saber más». Los textos no cambian: solo dónde y cómo se pintan.
@@ -161,7 +163,7 @@ const AREAS_HERO: AreaHero[] = [
       { href: '/blog/agentes-en-jerarquia-gerentes-subagentes', label: 'Agentes en jerarquía' },
       { href: '/verificador-embudo-bilingue', label: 'Mide tu sitio gratis' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón bilingüe' },
-      { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026: 534 negocios hispanos' },
+      { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026 de negocios hispanos' },
     ],
   },
   {
@@ -186,7 +188,7 @@ const AREAS_HERO: AreaHero[] = [
       { href: '/blog/plan-wisp-irs-ftc-safeguards-preparadores-impuestos', label: 'Plan WISP del IRS' },
       { href: '/blog/fraude-ach-wire-facturas-falsas-contratistas', label: 'Fraude ACH y wire' },
       { href: '/blog/seguridad-agentes-ia-aws-bedrock-mcp', label: 'Agentes seguros en AWS' },
-      { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026: 534 negocios hispanos' },
+      { href: '/blog/informe-negocios-hispanos-estados-unidos-2026', label: 'Informe 2026 de negocios hispanos' },
     ],
   },
 ];
@@ -220,22 +222,48 @@ const TRAMOS: { id: string; tu: string; linea: string; href: string; pagina: str
   { id: 'defensa', tu: 'Tus pagos seguros', linea: producto('defensa').linea, href: '/seguridad', pagina: 'Ver qué cubrimos' },
 ];
 
-/** Liga dentro de una frase: azul 600 subrayada. */
-const ligaCls = 'liga underline decoration-1 underline-offset-[3px]';
-/** Liga de cierre de bloque: azul 600 con flecha, sin subrayado. */
+/** Liga dentro de una frase: tinta con subrayado fino (clase `.liga` de globals.css). */
+const ligaCls = 'liga';
+/** Liga de cierre de bloque. */
 const fondoCls = 'liga text-body';
 
-function FranjasHero({ filas }: { filas: { n: string; paso: string; dato: string }[] }) {
+/** Flecha de las ligas: icono dibujado (lucide), en el color del texto, nunca un glifo. */
+function Flecha({ abajo = false }: { abajo?: boolean }) {
+  const Icono = abajo ? ArrowDown : ArrowRight;
+  return <Icono aria-hidden strokeWidth={1.75} className="inline-block h-4 w-4 shrink-0" />;
+}
+
+/** Palomita verde (lucide): lo que el agente ya hizo. */
+function Hecho({ className = 'h-4 w-4' }: { className?: string }) {
+  return <Check aria-hidden strokeWidth={2.25} className={`inline-block shrink-0 text-verde ${className}`} />;
+}
+
+type LineaRegistro = { tipo: 'entra' | 'hecho'; texto: React.ReactNode; n?: string; dato?: string };
+
+/**
+ * Panel de registro (`.cli`): Geist Mono, una línea por evento. `›` en tinta para lo que entra; ✓ en verde para lo
+ * que hizo el agente. El dato de cada línea va a la derecha (abajo en celular).
+ */
+function Registro({ titulo, lineas, className = '' }: { titulo?: string; lineas: LineaRegistro[]; className?: string }) {
   return (
-    <ol className="mt-3 divide-y divide-hair border-y border-hair">
-      {filas.map((x) => (
-        <li key={x.n} className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1 py-3 sm:grid-cols-[2rem_minmax(0,1fr)_auto]">
-          <span className="mono-label tabular-nums text-graphite">{x.n}</span>
-          <span className="text-body font-medium text-obsidian">{x.paso}</span>
-          <span className="col-start-2 text-base tabular-nums text-charcoal sm:col-start-3 sm:text-right">{x.dato}</span>
-        </li>
-      ))}
-    </ol>
+    <figure className={`cli ${className}`}>
+      {titulo ? <figcaption className="sello sello-tenue mb-3">{titulo}</figcaption> : null}
+      <ol className="grid gap-2">
+        {lineas.map((l, i) => (
+          <li key={i} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto] sm:gap-x-5">
+            <span aria-hidden className={l.tipo === 'hecho' ? 'ok' : 'text-obsidian'}>
+              {l.tipo === 'hecho' ? '✓' : '›'}
+            </span>
+            <span className="min-w-0">
+              <span className="sr-only">{l.tipo === 'hecho' ? 'Hecho: ' : 'Entra: '}</span>
+              {l.n ? <span className="dim mr-2">{l.n}</span> : null}
+              {l.texto}
+            </span>
+            {l.dato ? <span className="dim col-start-2 sm:col-start-3 sm:text-right">{l.dato}</span> : null}
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
 
@@ -257,12 +285,12 @@ function Vin({ children }: { children: React.ReactNode }) {
  */
 export function Franja({ id, rotulo, linea, children }: { id: string; rotulo: string; linea: React.ReactNode; children: React.ReactNode }) {
   return (
-    <details id={id} className={`${GRUPO[0]} scroll-mt-20`}>
+    <details id={id} className={`${GRUPO[0]} scroll-mt-24`}>
       {/* El <h2> lleva solo la línea (titular limpio para buscadores y lectores de pantalla); «Ver más» va de hermano. */}
       <summary className={`${sumCls} block py-5 md:grid md:grid-cols-[16ch_minmax(0,1fr)] md:items-baseline md:gap-x-8 md:py-6`}>
-        <span className="mono-label mb-1.5 block text-stone md:mb-0">{rotulo}</span>
+        <span className="sello sello-tenue mb-1.5 block md:mb-0">{rotulo}</span>
         <span className="block">
-          <h2 className="inline text-body font-semibold text-obsidian sm:text-sub">{linea}</h2>
+          <h2 className="inline text-body text-obsidian sm:text-sub">{linea}</h2>
           <span className="max-md:-ml-3 max-md:mt-1.5 max-md:block">
             <VerMas nivel={0} />
           </span>
@@ -273,72 +301,59 @@ export function Franja({ id, rotulo, linea, children }: { id: string; rotulo: st
   );
 }
 
-/** Segundo nivel de «ver más» dentro de una franja. */
+/** Segundo nivel de «ver más» dentro de una pestaña. */
 function VerMasInterno({ titulo, children }: { titulo: React.ReactNode; children: React.ReactNode }) {
   return (
-    <details className={`${GRUPO[1]} mt-5`}>
-      <summary className={`${sumCls} text-body font-medium text-obsidian`}>
+    <details className={`${GRUPO[1]} mt-4`}>
+      <summary className={`${sumCls} inline-flex min-h-[44px] flex-wrap items-center text-body font-medium text-obsidian`}>
         {titulo}
         <VerMas nivel={1} />
       </summary>
-      <div className="pt-1">{children}</div>
+      <div className="pt-2">{children}</div>
     </details>
   );
 }
 
-function FilasHoy({ a }: { a: AreaHero }) {
-  return (
-    <>
-      <p className="max-w-[52ch] text-pretty text-body text-stone">{a.porque}</p>
-      <div className="mt-5 hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-end gap-x-6 border-b border-acero pb-2 text-base font-semibold text-obsidian sm:grid">
-        <span>Hoy</span>
-        <span>Con Omona</span>
-      </div>
-      <dl className="mt-4 divide-y divide-hair border-y border-hair sm:mt-0 sm:border-t-0">
-        {a.filas.map((f) => (
-          <div key={f.hoy} className="grid content-start gap-y-1.5 py-3.5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] sm:gap-x-6">
-            <dt className="text-pretty text-base text-stone">{f.hoy}</dt>
-            <dd className="flex gap-2 text-body font-medium text-obsidian">
-              <span aria-hidden className="text-stone sm:hidden">→</span>
-              <span className="text-pretty">{f.con}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </>
-  );
+/** «Hoy» → «Con Omona» de un área, como registro: lo que entra hoy y lo que hace el agente. */
+function lineasHoy(a: AreaHero): LineaRegistro[] {
+  return a.filas.flatMap((f): LineaRegistro[] => [
+    { tipo: 'entra', texto: f.hoy },
+    { tipo: 'hecho', texto: f.con },
+  ]);
 }
 
-function FondoArea({ a }: { a: AreaHero }) {
+/** Los pasos de un flujo como registro numerado: el primero entra, los demás los hace el agente. */
+function PasosRegistro({ filas }: { filas: { n: string; paso: string; dato: string }[] }) {
+  return <Registro lineas={filas.map((x, i): LineaRegistro => ({ tipo: i === 0 ? 'entra' : 'hecho', n: x.n, texto: x.paso, dato: x.dato }))} />;
+}
+
+/**
+ * Las guías de un área: un renglón compacto al pie del panel, a todo lo ancho. La liga a la página del área
+ * (`a.mas`) ya va junto al botón de la pestaña (`TRAMOS[].href`, misma página), así que aquí no se repite.
+ */
+function Guias({ a }: { a: AreaHero }) {
   return (
-    <>
-      <p className="mt-6">
-        <Link href={a.mas.href} className={fondoCls}>
-          {a.mas.label} →
-        </Link>
-      </p>
-      <ul className="mt-4 flex flex-col gap-y-2 text-base sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-1.5">
-        <li className="mono-label text-stone">Guías</li>
+    <div className="mt-8 grid gap-y-2 border-t border-linea pt-5 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-x-6">
+      <p className="sello sello-tenue pt-[2px]">Guías</p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-base">
         {a.guias.map((g) => (
           <li key={g.href}>
             <Link href={g.href} className="liga">
-              {g.label} →
+              {g.label}
             </Link>
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
 
-// ── Portada v8: la estructura de ClickFunnels (Hito 9, 1-dic-2026) ──
-// Victor: «básate en ClickFunnels de Russell Brunson… no del diseño, sino de la
-// estructura». Orden (pitch/estructura-clickfunnels.md): aviso → menú con un
-// botón → héroe con el campo → pestañas «Tu …» → prueba → para quién → método →
-// la idea → todo lo que ya funciona → cierre → pie. Un solo llamado (`BOTON`),
-// el mismo en toda la página; cada sección, 60 palabras visibles o menos con
-// todo cerrado. Diseño «Galería» sin cambio. Nada inventado: sin testimonios,
-// contadores ni logos de prensa.
+// ── Portada v9: la misma estructura (Hito 9), contada como una sola historia (sistema «Papel», 1-dic-2026) ──
+// El orden no cambia: aviso → menú con un botón → logos → héroe con el campo → pestañas «Tu …» → prueba →
+// para quién → método → la idea → todo lo que ya funciona → cierre → pie. Lo que cambia es que cada sección
+// enseña un momento de la misma historia: Laura (clienta de un negocio de ejemplo) escribe de noche, el agente
+// le contesta (héroe), le llega su seguimiento (pestaña «Tu seguimiento», muestra real de muestra.json) y
+// recorre las cinco etapas del método. Un solo eje a la izquierda. Nada inventado: lo que es ejemplo lo dice.
 
 /** El llamado de la portada: siempre al campo del héroe y con el mismo texto. */
 function Boton({ className = '' }: { className?: string }) {
@@ -354,12 +369,12 @@ export function BarraAviso() {
   const dias = (Date.now() - new Date(`${AVISO.fecha}T12:00:00-06:00`).getTime()) / 86_400_000;
   if (dias > 14) return null;
   return (
-    <section data-seccion="aviso" aria-label="Lo más nuevo" className="banda-bruma">
+    <section data-seccion="aviso" aria-label="Lo más nuevo" className="border-b border-linea bg-white">
       <Wrap>
-        <p className="py-2.5 text-center text-base text-charcoal">
+        <p className="py-2.5 text-base text-charcoal">
           {AVISO.texto}{' '}
-          <Link href={AVISO.liga.href} className="liga whitespace-nowrap">
-            {AVISO.liga.label} →
+          <Link href={AVISO.liga.href} className="liga inline-flex items-center gap-1 whitespace-nowrap">
+            {AVISO.liga.label} <Flecha />
           </Link>
         </p>
       </Wrap>
@@ -370,18 +385,31 @@ export function BarraAviso() {
 /** Muestra real de lo que entrega un agente (salida de su muestra.json o de su herramienta), con un negocio de ejemplo. */
 function Muestra({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <figure className="escenario mt-5">
-      <figcaption className="mono-label text-stone">{titulo}</figcaption>
-      <div className="mt-3 grid gap-3">{children}</div>
+    <figure className="rounded-[6px] bg-lienzo p-4 shadow-anillo sm:p-5">
+      <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="sello">Ejemplo</span>
+        <span className="text-base text-stone">{titulo}</span>
+      </figcaption>
+      <div className="mt-4 grid gap-3">{children}</div>
     </figure>
   );
 }
 
-function Burbuja({ quien, children }: { quien: string; children: React.ReactNode }) {
+/**
+ * Burbuja de conversación. `entra`: lo que escribe el cliente (izquierda, gris). `sale`: lo que deja listo el
+ * agente (derecha, blanca, con ✓ verde).
+ */
+function Burbuja({ quien, lado = 'sale', children }: { quien: string; lado?: 'entra' | 'sale'; children: React.ReactNode }) {
+  const sale = lado === 'sale';
   return (
-    <div>
-      <p className="text-base font-semibold text-obsidian">{quien}</p>
-      <p className="mt-1 whitespace-pre-line text-pretty text-body text-charcoal [overflow-wrap:anywhere]">{children}</p>
+    <div className={`flex ${sale ? 'justify-end' : 'justify-start'}`}>
+      <div className={`max-w-[36rem] rounded-[6px] px-4 py-3 ${sale ? 'bg-white shadow-anillo' : 'bg-control'}`}>
+        <p className="flex items-center gap-1.5 text-base text-stone">
+          {sale ? <Hecho /> : null}
+          <span>{quien}</span>
+        </p>
+        <p className="mt-1 whitespace-pre-line text-pretty text-body text-obsidian [overflow-wrap:anywhere]">{children}</p>
+      </div>
     </div>
   );
 }
@@ -402,31 +430,25 @@ const CITA_EJEMPLO: DatosRecordatorio = {
   direccion: '100 Main St, Houston, TX',
 };
 
-/** Lo que va dentro de cada pestaña, después de su línea: una muestra real o el detalle que ya existía. */
+/** Lo que va dentro de cada pestaña, junto a su línea: una muestra real, en burbujas o en registro. */
 function MuestraTramo({ id }: { id: string }) {
   switch (id) {
     case 'agentes':
-      return (
-        <>
-          <FilasHoy a={AREAS_HERO[0]} />
-          <VerMasInterno titulo="Los 5 pasos">
-            <FranjasHero filas={FLUJO_HERO} />
-          </VerMasInterno>
-          <FondoArea a={AREAS_HERO[0]} />
-        </>
-      );
+      return <Registro titulo="Hoy · Con Omona" lineas={lineasHoy(AREAS_HERO[0])} />;
     case 'posicionamiento':
       return <Posicionamiento />;
     case 'seguimiento':
       return (
-        <Muestra titulo="Muestra: el mensaje que el agente dejó listo (negocio de ejemplo)">
+        <Muestra titulo="el mensaje que el agente dejó listo (negocio de ejemplo)">
           <Burbuja quien={`Para ${SEGUIMIENTO_EJEMPLO.nombre} · ${SEGUIMIENTO_EJEMPLO.situacion_es}`}>{SEGUIMIENTO_EJEMPLO.texto}</Burbuja>
         </Muestra>
       );
     case 'ficha':
       return RESENA_EJEMPLO ? (
-        <Muestra titulo="Muestra: una reseña y la respuesta del agente (negocio de ejemplo)">
-          <Burbuja quien={`Reseña de ${RESENA_EJEMPLO.estrellas} estrellas`}>{RESENA_EJEMPLO.resena}</Burbuja>
+        <Muestra titulo="una reseña y la respuesta del agente (negocio de ejemplo)">
+          <Burbuja lado="entra" quien={`Reseña de ${RESENA_EJEMPLO.estrellas} estrellas`}>
+            {RESENA_EJEMPLO.resena}
+          </Burbuja>
           <Burbuja quien="Respuesta">{RESENA_EJEMPLO.respuesta}</Burbuja>
         </Muestra>
       ) : null;
@@ -434,7 +456,7 @@ function MuestraTramo({ id }: { id: string }) {
       const saludo = armarSaludo(BUZON_EJEMPLO).es ?? '';
       const sms = armarTexto(BUZON_EJEMPLO).es ?? '';
       return (
-        <Muestra titulo="Muestra: lo que arma la herramienta para un plomero">
+        <Muestra titulo="lo que arma la herramienta para un plomero">
           <Burbuja quien="Saludo del buzón">{saludo}</Burbuja>
           {sms ? <Burbuja quien="Texto de vuelta a quien llamó">{sms}</Burbuja> : null}
         </Muestra>
@@ -442,7 +464,7 @@ function MuestraTramo({ id }: { id: string }) {
     }
     case 'citas':
       return (
-        <Muestra titulo="Muestra: recordatorio un día antes, por texto (clínica de ejemplo)">
+        <Muestra titulo="recordatorio un día antes, por texto (clínica de ejemplo)">
           <Burbuja quien="Para Ana">{armarMensaje(CITA_EJEMPLO).es ?? ''}</Burbuja>
         </Muestra>
       );
@@ -457,23 +479,43 @@ function MuestraTramo({ id }: { id: string }) {
 function Posicionamiento() {
   return (
     <>
-      <ul className="grid gap-1.5">
-        <Vin>SEO es Google. GEO son los asistentes de IA: ChatGPT, Claude y Gemini.</Vin>
-        <Vin>
-          <Link href="/kit-visibilidad-ia" className={ligaCls}>Kit de visibilidad en IA bilingüe</Link>: los archivos corregidos de tu
-          sitio en español e inglés, USD 149 una vez.
-        </Vin>
-        <Vin>
-          <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con
-          las reglas de Google y expediente de apelación en español e inglés, USD 49 una vez.
-        </Vin>
-        <Vin>
-          <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business Hub,
-          Bing y Yelp, con el dato de 596 negocios hispanos.
-        </Vin>
-      </ul>
+      <Registro
+        titulo="SEO + GEO"
+        lineas={[
+          { tipo: 'entra', texto: 'SEO es Google. GEO son los asistentes de IA: ChatGPT, Claude y Gemini.' },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
+                <Link href="/kit-visibilidad-ia" className={ligaCls}>Kit de visibilidad en IA bilingüe</Link>: los archivos corregidos de tu sitio
+                en español e inglés
+              </>
+            ),
+            dato: 'USD 149 una vez',
+          },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
+                <Link href="/perfil-google-suspendido" className={ligaCls}>¿Google suspendió tu Perfil de Negocio?</Link> Diagnóstico gratis con las
+                reglas de Google y expediente de apelación en español e inglés
+              </>
+            ),
+            dato: 'USD 49 una vez',
+          },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
+                <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business
+                Hub, Bing y Yelp, con el dato de 596 negocios hispanos.
+              </>
+            ),
+          },
+        ]}
+      />
       <VerMasInterno titulo="La muestra del método es este mismo sitio.">
-        <ul className="mt-2 grid gap-1.5 border-l border-hair pl-4">
+        <ul className="mt-1 grid gap-1.5 border-l border-hair pl-4">
           <Vin>
             <a href="/llms.txt" className={ligaCls}>llms.txt</a> y <a href="/llms-full.txt" className={ligaCls}>llms-full.txt</a>: el sitio
             explicado para modelos de IA.
@@ -486,9 +528,9 @@ function Posicionamiento() {
           </Vin>
         </ul>
       </VerMasInterno>
-      <p className="mt-6">
-        <a href="mailto:victor@omona.tech" className={fondoCls}>
-          Contacto: victor@omona.tech →
+      <p className="mt-2">
+        <a href="mailto:victor@omona.tech" className={`${fondoCls} inline-flex min-h-[44px] items-center gap-1.5`}>
+          Contacto: victor@omona.tech <Flecha />
         </a>
       </p>
     </>
@@ -498,18 +540,44 @@ function Posicionamiento() {
 /** Respaldo (ciberseguridad): el detalle que vivía en #defensa, con el diagnóstico de dominio y su ancla #diagnostico. */
 function Defensa() {
   return (
+    <Registro
+      titulo="Hoy · Con Omona"
+      lineas={[
+        ...lineasHoy(AREAS_HERO[1]),
+        {
+          tipo: 'hecho',
+          texto: (
+            <>
+              <Link href="/kit-anti-desvio-pagos" className={ligaCls}>Kit anti-desvío de pagos</Link>: tus registros SPF, DKIM y DMARC y el
+              protocolo de llamada antes de pagar
+            </>
+          ),
+          dato: 'USD 199 una vez',
+        },
+      ]}
+    />
+  );
+}
+
+/** Lo que va bajo el botón, en la columna de la frase: el porqué del área y sus pasos (agentes y pagos). */
+function IzquierdaTramo({ id, parte }: { id: string; parte: 'porque' | 'pasos' }) {
+  const a = id === 'agentes' ? AREAS_HERO[0] : id === 'defensa' ? AREAS_HERO[1] : null;
+  if (!a) return null;
+  if (parte === 'porque') return <p className="mt-5 max-w-[44ch] text-pretty text-body text-charcoal">{a.porque}</p>;
+  return (
+    <VerMasInterno titulo={id === 'agentes' ? 'Los 5 pasos' : 'Las 3 capas'}>
+      <PasosRegistro filas={id === 'agentes' ? FLUJO_HERO : DEFENSA_HERO} />
+    </VerMasInterno>
+  );
+}
+
+/** El pie del panel, a todo lo ancho: las guías del área y, en pagos, el diagnóstico de dominio (#diagnostico). */
+function PieTramo({ id }: { id: string }) {
+  if (id === 'agentes') return <Guias a={AREAS_HERO[0]} />;
+  if (id !== 'defensa') return null;
+  return (
     <>
-      <FilasHoy a={AREAS_HERO[1]} />
-      <ul className="mt-4 grid gap-1.5">
-        <Vin>
-          <Link href="/kit-anti-desvio-pagos" className={ligaCls}>Kit anti-desvío de pagos</Link>: tus registros SPF, DKIM y DMARC y
-          el protocolo de llamada antes de pagar, USD 199 una vez.
-        </Vin>
-      </ul>
-      <VerMasInterno titulo="Las 3 capas">
-        <FranjasHero filas={DEFENSA_HERO} />
-      </VerMasInterno>
-      <FondoArea a={AREAS_HERO[1]} />
+      <Guias a={AREAS_HERO[1]} />
       {/* Chrome abre los <details> que lo contienen al llegar por /#diagnostico. */}
       <div className="mt-8">
         <DiagnosticoSaaS lang="es" />
@@ -518,99 +586,175 @@ function Defensa() {
   );
 }
 
-/** 2 · Héroe: tensión → h1 de Victor (sin cambio) → la cifra con su fuente → el campo que corre el verificador ahí mismo → liga chica al método. */
+/** Ceja del héroe: la tensión en un sello corto (la frase larga `HERO_TENSION` sigue en portada.ts para el pitch). */
+const CEJA_HERO = '¿Nadie contesta?';
+
+/**
+ * La escena del héroe: una conversación de WhatsApp de noche que contesta el agente. Es la única tarjeta invertida
+ * de la pantalla (la noche). Datos: el cliente que escribe fuera de horario (`AREAS_HERO[0].filas[0]`), la primera
+ * respuesta en menos de 60 segundos con una pregunta por turno (`FLUJO_HERO` 02 y 03) y Laura, la clienta del
+ * minisplit de la muestra de seguimiento (`data/agente-seguimiento/muestra.json`, negocio ficticio).
+ */
+/**
+ * La conversación completa de la escena, hasta que queda agendada. Las dos primeras burbujas y el cierre salen de
+ * datos que ya existen (la pregunta de Laura, la primera respuesta en menos de un minuto con una pregunta por turno
+ * de `FLUJO_HERO`, el minisplit de 1 tonelada de la muestra de seguimiento, la revisión del jueves a las 10 de la
+ * muestra de citas). Lo demás es ejemplo, corto y sin precios.
+ */
+const ESCENA: { lado: 'entra' | 'sale'; hora: string; texto: string; nota?: string }[] = [
+  { lado: 'entra', hora: '22:47', texto: '¿Cuánto el minisplit instalado?' },
+  { lado: 'sale', hora: '22:47', texto: 'Hola, Laura. ¿Casa o negocio?', nota: 'en menos de 1 minuto' },
+  { lado: 'entra', hora: '22:48', texto: 'Casa. Es para un cuarto.' },
+  { lado: 'sale', hora: '22:48', texto: 'Te cotizo uno de 1 tonelada. ¿Visita el jueves a las 10?' },
+  { lado: 'entra', hora: '22:49', texto: 'Sí, el jueves.' },
+];
+
+function Escena() {
+  return (
+    <figure
+      aria-label="Ejemplo: Laura escribe por WhatsApp de noche, el agente le contesta y la visita queda agendada"
+      className="tarjeta-negra flex h-full flex-col overflow-hidden"
+    >
+      {/* Cabecera de la conversación: quién escribe y a qué hora. */}
+      <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6">
+        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2a2a2a] text-body">
+          L
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="text-body font-medium">Laura</div>
+          <div className="font-mono text-[13px] text-[#a1a1a1]">WhatsApp · 22:47</div>
+        </div>
+        <figcaption className="sello shrink-0 text-[#a1a1a1]">Ejemplo</figcaption>
+      </div>
+      <ol className="flex flex-1 flex-col justify-end gap-3 px-4 py-5 sm:px-6 sm:py-6">
+        {ESCENA.map((b, i) => (
+          <li key={i} className={`flex ${b.lado === 'sale' ? 'justify-end' : 'justify-start'}`}>
+            <div
+              className={`max-w-[85%] rounded-[6px] px-4 py-2.5 sm:max-w-[20rem] ${b.lado === 'sale' ? 'bg-white text-obsidian' : 'bg-[#2a2a2a]'}`}
+            >
+              <span className="sr-only">{b.lado === 'sale' ? 'Agente: ' : 'Laura: '}</span>
+              <p className={`text-pretty text-body ${b.lado === 'sale' ? 'text-obsidian' : ''}`}>{b.texto}</p>
+              <div className={`mt-1 flex items-center gap-1.5 font-mono text-[13px] ${b.lado === 'sale' ? 'justify-end text-graphite' : 'text-[#a1a1a1]'}`}>
+                {b.lado === 'sale' ? <Hecho className="h-3.5 w-3.5" /> : null}
+                <span>{b.nota ? `${b.nota} · ${b.hora}` : b.hora}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {/* Cómo termina: agendada. (El resumen para tu vendedor ya lo cuenta la pestaña «Tu primera respuesta»; aquí
+          se omite para no pasar de las palabras del héroe.) */}
+      <div className="border-t border-white/10 px-4 py-3.5 font-mono text-[14px] sm:px-6">
+        <p className="flex items-start gap-2">
+          <Check aria-hidden strokeWidth={2.25} className="mt-[3px] h-4 w-4 shrink-0 text-verde" />
+          <span>Visita agendada: jueves, 10:00</span>
+        </p>
+      </div>
+    </figure>
+  );
+}
+
+/**
+ * 2 · Héroe a dos columnas, alineado a la izquierda. Izquierda: la tensión (ceja), el h1 de Victor (sin cambio), el
+ * dato con su fuente, el campo que corre el verificador ahí mismo y la liga al método. Derecha: la escena. En
+ * celular la escena baja después del campo, que queda arriba del pliegue.
+ */
 export function Hero() {
   return (
-    <header data-seccion="heroe" className="pb-12 pt-10 text-center sm:pb-16 sm:pt-16 lg:pt-24">
+    <header data-seccion="heroe" className="pb-12 pt-8 sm:pt-10 lg:pb-16 lg:pt-10">
       <Wrap>
-        <p className="mx-auto max-w-[36ch] text-balance text-[19px] font-semibold leading-[1.21] tracking-[0.012em] text-obsidian sm:text-[21px] sm:leading-[1.19] md:max-w-none">
-          {HERO_TENSION}
-        </p>
-        {/* Una frase por renglón en todos los anchos: una por producto, mismo peso. Lo comparte la imagen que sale al compartir el dominio. */}
-        {/* Tamaños en utilidades (no la clase .text-display de globals.css, que le gana a las variantes por ancho). */}
-        <h1 className="mt-4 text-[length:clamp(28px,8.4vw,34px)] font-semibold text-obsidian sm:mt-5 sm:text-display-hero">
-          {HERO_FRASES.map((f, i) => (
-            <Fragment key={f}>
-              {i > 0 ? ' ' : null}
-              <span className="block">{f}</span>
-            </Fragment>
-          ))}
-        </h1>
-        {/* El dato propio va en texto llano bajo el titular: las cifras en tinta y 600, lo demás en gris. */}
-        <p className="mx-auto mt-5 max-w-[54ch] text-pretty text-body text-stone sm:mt-6 sm:text-sub sm:leading-[1.38]">
-          {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
-            i % 2 ? (
-              <strong key={i} className="font-semibold text-obsidian">
-                {s}
-              </strong>
-            ) : (
-              s
-            ),
-          )}{' '}
-          <Link href={HERO_DATO.fuente.href} className="whitespace-nowrap text-base underline decoration-1 underline-offset-[3px] transition-colors hover:text-obsidian">
-            {HERO_DATO.fuente.label}
-          </Link>
-        </p>
-        {/* Se empieza desde el héroe: el campo del verificador del proceso comercial, con el mismo botón de toda la página (ancla #verificador). */}
-        <div className="mt-7 sm:mt-9">
-          <DiagnosticoEmbudo lang="es" campo id="verificador" boton={BOTON} />
+        <div className="grid items-stretch gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div className="min-w-0 lg:py-2">
+            <p className="sello font-medium text-obsidian">{CEJA_HERO}</p>
+            {/* Una frase por renglón en todos los anchos. Tamaños en utilidades (las clases de globals.css le ganan a las
+                variantes por ancho); tracking e interlínea con `!` porque `.md h1` los fija. */}
+            <h1 className="mt-4 text-[length:clamp(28px,7.6vw,40px)] !leading-[1.04] !tracking-[-0.04em] text-obsidian sm:text-[length:clamp(40px,6vw,52px)] lg:text-[length:clamp(44px,4.3vw,58px)]">
+              {HERO_FRASES.map((f, i) => (
+                <Fragment key={f}>
+                  {i > 0 ? ' ' : null}
+                  <span className="block">{f}</span>
+                </Fragment>
+              ))}
+            </h1>
+            {/* El dato propio: las cifras en tinta, lo demás en el gris de cuerpo. */}
+            <p className="mt-5 max-w-[46ch] text-pretty text-body text-charcoal sm:text-sub">
+              {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
+                i % 2 ? (
+                  <strong key={i} className="font-medium text-obsidian">
+                    {s}
+                  </strong>
+                ) : (
+                  s
+                ),
+              )}{' '}
+              <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap text-base">
+                {HERO_DATO.fuente.label}
+              </Link>
+            </p>
+            {/* Se empieza desde el héroe: el campo del verificador del proceso comercial, con el mismo botón de toda la página (ancla #verificador). */}
+            <div className="mt-7 max-w-[600px]">
+              <DiagnosticoEmbudo lang="es" campo id="verificador" boton={BOTON} />
+            </div>
+            <p className="mt-2">
+              <a href={HERO_LIGA.href} className="liga inline-flex min-h-[44px] items-center gap-1.5 text-base">
+                {HERO_LIGA.label} <Flecha abajo />
+              </a>
+            </p>
+          </div>
+          <div className="min-w-0">
+            <Escena />
+          </div>
         </div>
-        <p className="mt-3">
-          <a href={HERO_LIGA.href} className="liga inline-flex min-h-[44px] items-center text-base">
-            {HERO_LIGA.label} ↓
-          </a>
-        </p>
       </Wrap>
     </header>
   );
 }
 
-/** Abre/cierra de una pestaña: solo el galón, sin texto (cada palabra visible cuenta en el tope de la sección). */
-function Galon() {
-  return (
-    <span aria-hidden className="ml-2 inline-block text-azul transition-transform motion-reduce:transition-none group-open/n0:rotate-90">
-      ›
-    </span>
-  );
-}
-
 /**
  * 3 · Pestañas «Tu …»: una por tramo vivo (`TRAMOS`). Cada una es un <details name="tu"> (acordeón exclusivo, sin
- * JS, todo en el HTML del servidor): cerradas van en fila como pestañas y la abierta baja a todo lo ancho con su
- * línea, una muestra real y el mismo botón. Arriba, el zoom out (`HERO_DESC`): qué es un agente, en llano.
+ * JS, todo en el HTML del servidor). La primera llega abierta con su muestra. Hasta 1023 px son un acordeón de una
+ * columna; desde 1024 px son pestañas: los siete títulos en fila (dos renglones de 4 + 3 hasta 1279 px, uno solo
+ * desde 1280), la abierta en tinta, y su panel a todo lo ancho debajo (`.pestanas` en globals.css, con
+ * `::details-content`). Panel: frase, botón y pasos a la izquierda; la muestra a la derecha; las guías al pie.
+ * Arriba, el zoom out (`HERO_DESC`).
  */
 export function Pestanas() {
   const [idea, ...resto] = HERO_DESC.split(/(?<=\.)\s+/);
   return (
-    <section data-seccion="pestanas" aria-labelledby="hero-description" className="banda-bruma py-[var(--section-gap)]">
+    <section data-seccion="pestanas" aria-labelledby="hero-description" className="pb-[var(--section-gap)]">
       <Wrap>
-        <h2 id="hero-description" className="mx-auto max-w-[34em] text-pretty text-center text-[21px] font-semibold leading-[1.19] text-stone sm:text-[28px] sm:leading-[1.14]">
+        <h2 id="hero-description" className="max-w-[38em] text-pretty text-[22px] text-stone sm:text-[28px]">
           <span className="text-obsidian">{idea}</span> {resto.join(' ')}
         </h2>
-        {/* Cerradas: una fila de pestañas centrada (se parte en dos renglones si no cabe). La abierta baja a todo lo ancho. */}
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {TRAMOS.map((t) => (
-            <details
-              key={t.id}
-              id={t.id}
-              name="tu"
-              className={`${GRUPO[0]} tarjeta-blanca w-full min-w-0 flex-none scroll-mt-20 open:order-last open:w-full sm:w-auto`}
-            >
-              <summary className={`${sumCls} flex items-center justify-between !rounded-[28px] px-6 py-4`}>
-                <h3 className="text-body font-semibold text-obsidian">{t.tu}</h3>
-                <Galon />
+        <div className="pestanas mt-8 sm:mt-10">
+          {TRAMOS.map((t, i) => (
+            <details key={t.id} id={t.id} name="tu" open={i === 0} className={`${GRUPO[0]} scroll-mt-24`}>
+              <summary className={sumCls}>
+                <h3 className="whitespace-nowrap text-body font-medium text-obsidian">{t.tu}</h3>
+                <ChevronDown
+                  aria-hidden
+                  strokeWidth={1.75}
+                  className="h-4 w-4 shrink-0 text-stone transition-transform duration-200 motion-reduce:transition-none group-open/n0:rotate-180"
+                />
               </summary>
-              <div className="px-6 pb-8 lg:px-8">
-                <p className="max-w-[40ch] text-balance text-[24px] font-semibold leading-[1.17] text-obsidian">{t.linea}</p>
-                <div className="mt-5">
-                  <MuestraTramo id={t.id} />
+              <div className="panel-tu p-5 sm:p-6 lg:p-8">
+                <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+                  <div className="min-w-0">
+                    <p className="max-w-[26ch] text-balance text-[22px] leading-[1.2] tracking-[-0.03em] text-obsidian sm:text-[24px]">{t.linea}</p>
+                    <IzquierdaTramo id={t.id} parte="porque" />
+                    <div className="mt-6 flex flex-col items-start gap-x-5 gap-y-2 sm:flex-row sm:items-center">
+                      <Boton />
+                      <Link href={t.href} className="liga inline-flex min-h-[44px] items-center gap-1.5 text-body">
+                        {t.pagina} <Flecha />
+                      </Link>
+                    </div>
+                    <IzquierdaTramo id={t.id} parte="pasos" />
+                  </div>
+                  <div className="min-w-0">
+                    <MuestraTramo id={t.id} />
+                  </div>
                 </div>
-                <div className="mt-7 flex flex-col items-start gap-x-6 gap-y-3 sm:flex-row sm:items-center">
-                  <Boton />
-                  <Link href={t.href} className="liga inline-flex min-h-[44px] items-center text-body">
-                    {t.pagina} →
-                  </Link>
-                </div>
+                <PieTramo id={t.id} />
               </div>
             </details>
           ))}
@@ -626,7 +770,7 @@ export function Pestanas() {
  */
 const TESTIMONIOS: { frase: string; quien: string; permiso: string }[] = [];
 
-/** 4 · Prueba: solo lo comprobable (medición propia con liga, la cifra de Victor y el código a la vista). */
+/** 4 · Prueba: solo lo comprobable (medición propia con liga, la cifra de Victor y el código a la vista), en tres celdas parejas. */
 export function Prueba() {
   const filas: { cifra: string; texto: string; liga?: { href: string; label: string } }[] = [
     { cifra: '593', texto: 'negocios hispanos en EE. UU. que medimos uno por uno, en noviembre de 2026.', liga: HERO_DATO.fuente },
@@ -634,20 +778,21 @@ export function Prueba() {
     { cifra: 'GitHub', texto: 'lo que construimos queda a la vista de cualquiera.', liga: { href: '/open-source', label: 'Verlo' } },
   ];
   return (
-    <section data-seccion="prueba" aria-labelledby="prueba" className="py-[var(--section-gap)]">
+    <section data-seccion="prueba" aria-labelledby="prueba" className="pb-[var(--section-gap)]">
       <Wrap>
         <h2 id="prueba" className="text-titular text-obsidian">
           {SECCIONES.prueba}
         </h2>
-        <dl className="mt-8 grid divide-y divide-hair border-y border-hair md:grid-cols-3 md:divide-x md:divide-y-0">
+        <dl className="mt-8 grid overflow-hidden rounded-[6px] bg-white shadow-anillo md:grid-cols-3">
           {filas.map((f) => (
-            <div key={f.cifra} className="py-6 md:px-6 md:first:pl-0">
-              <dt className="text-titular font-semibold tabular-nums text-obsidian">{f.cifra}</dt>
-              <dd className="mt-2 text-pretty text-body text-charcoal">
-                {f.texto}{' '}
+            <div key={f.cifra} className="flex flex-col gap-3 border-b border-linea p-5 last:border-b-0 sm:p-6 md:border-b-0 md:border-r md:last:border-r-0">
+              {/* Las tres al mismo tamaño, uno donde la palabra «GitHub» convive con las cifras sin parecer una. */}
+              <dt className="text-[32px] leading-none tracking-[-0.04em] text-obsidian [font-weight:450] tabular-nums">{f.cifra}</dt>
+              <dd className="flex flex-1 flex-col gap-3 text-pretty text-body text-charcoal">
+                <span>{f.texto}</span>
                 {f.liga ? (
-                  <Link href={f.liga.href} className="liga whitespace-nowrap">
-                    {f.liga.label} →
+                  <Link href={f.liga.href} className="liga mt-auto inline-flex w-fit items-center gap-1 whitespace-nowrap">
+                    {f.liga.label} <Flecha />
                   </Link>
                 ) : null}
               </dd>
@@ -669,79 +814,118 @@ export function Prueba() {
   );
 }
 
-/** 5 · Para quién: los giros que ya tienen página viva. */
+/** 5 · Para quién: una tarjeta por giro con página viva, con su línea (la de su página). */
 export function ParaQuien() {
   const giros = [
-    { href: '/comercial-ia/contratistas', label: 'Contratistas', que: 'plomería, aire acondicionado, electricidad y techos' },
-    { href: '/comercial-ia/seguros-e-impuestos', label: 'Agencias de seguros y oficinas de impuestos', que: '' },
+    { href: '/comercial-ia/contratistas', label: 'Contratistas', que: 'Plomería, aire acondicionado, electricidad y techos.' },
+    { href: '/comercial-ia/seguros-e-impuestos', label: 'Agencias de seguros y oficinas de impuestos', que: 'Seguros, impuestos y contabilidad.' },
   ];
   return (
-    <section data-seccion="para-quien" aria-labelledby="para-quien" className="banda-bruma py-[var(--section-gap)]">
+    <section data-seccion="para-quien" aria-labelledby="para-quien" className="pb-[var(--section-gap)]">
       <Wrap>
-        <h2 id="para-quien" className="max-w-[24em] text-balance text-titular text-obsidian">
-          {SECCIONES.paraQuien}
-        </h2>
-        <ul className="mt-6 grid gap-2">
-          {giros.map((g) => (
-            <li key={g.href} className="text-body text-charcoal">
-              <Link href={g.href} className={ligaCls}>
-                {g.label}
-              </Link>
-              {g.que ? `: ${g.que}.` : '.'}
-            </li>
-          ))}
-        </ul>
-      </Wrap>
-    </section>
-  );
-}
-
-/** 6 · El método en etapas: solo etapas con algo vivo, cada una ligada a lo que la opera. */
-const ETAPAS: { etapa: string; que: string; href: string }[] = [
-  { etapa: 'Te encuentran', que: 'en Google, en ChatGPT y en tu ficha.', href: '/verificador-visibilidad-ia' },
-  { etapa: 'Te escriben', que: 'porque tienen cómo hacerlo al momento.', href: '/verificador-embudo-bilingue' },
-  { etapa: 'Les contestas', que: 'en menos de un minuto, en su idioma.', href: '/comercial-ia' },
-  { etapa: 'Les das seguimiento', que: 'a cotizaciones y citas, sin dejarlos en visto.', href: '/agente-seguimiento-whatsapp' },
-  { etapa: 'Regresan y te recomiendan', que: 'y cada reseña recibe respuesta.', href: '/agente-ficha-google' },
-];
-
-export function Metodo() {
-  return (
-    <section data-seccion="metodo" aria-labelledby="metodo-h" id="metodo" className="scroll-mt-20 py-[var(--section-gap)]">
-      <Wrap>
-        <h2 id="metodo-h" className="text-titular text-obsidian">
-          {SECCIONES.metodo}
-        </h2>
-        <ol className="mt-8 grid list-decimal gap-y-1 border-y border-hair py-4 pl-6 marker:font-semibold marker:text-graphite md:grid-cols-5 md:gap-x-8 md:pl-0 md:[list-style:none]">
-          {ETAPAS.map((e) => (
-            <li key={e.etapa} className="py-2 text-body text-charcoal md:py-3">
-              <Link href={e.href} className="font-semibold text-obsidian hover:text-azul">
-                {e.etapa}
-              </Link>{' '}
-              <span className="md:block">{e.que}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-8">
-          <Boton />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12">
+          <h2 id="para-quien" className="max-w-[18em] text-balance text-titular text-obsidian">
+            {SECCIONES.paraQuien}
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {giros.map((g) => (
+              <li key={g.href} className="min-w-0">
+                <Link href={g.href} className="tarjeta-blanca group flex h-full flex-col justify-between gap-6 p-5 sm:p-6">
+                  <span>
+                    <span className="block text-[20px] leading-[1.25] tracking-[-0.02em] text-obsidian underline decoration-obsidian/30 decoration-1 underline-offset-[4px] transition-colors group-hover:decoration-obsidian">
+                      {g.label}
+                    </span>
+                    <span className="mt-2 block text-body text-charcoal">{g.que}</span>
+                  </span>
+                  <ArrowRight
+                    aria-hidden
+                    strokeWidth={1.75}
+                    className="h-5 w-5 text-obsidian transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-1"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Wrap>
     </section>
   );
 }
 
-/** 7 · La idea: la forma de pensar, de `FILOSOFIA` (líneas 1 y 2), sin frases de clientes. */
-export function LaIdea() {
+/**
+ * 6 · El método en etapas: una línea de tiempo numerada que sigue a Laura, la clienta del ejemplo del héroe, de
+ * principio a fin. Cada etapa conserva la liga a lo que la opera.
+ */
+const ETAPAS: { etapa: string; laura: string; href: string }[] = [
+  { etapa: 'Te encuentran', laura: 'Laura busca quién instale su minisplit.', href: '/verificador-visibilidad-ia' },
+  { etapa: 'Te escriben', laura: 'Te escribe por WhatsApp, de noche.', href: '/verificador-embudo-bilingue' },
+  { etapa: 'Les contestas', laura: 'Recibe respuesta en menos de un minuto.', href: '/comercial-ia' },
+  { etapa: 'Les das seguimiento', laura: 'Te dejó en visto; le llega tu mensaje.', href: '/agente-seguimiento-whatsapp' },
+  { etapa: 'Regresan y te recomiendan', laura: 'Te deja reseña y la contestas.', href: '/agente-ficha-google' },
+];
+
+export function Metodo() {
   return (
-    <section data-seccion="idea" aria-labelledby="idea" className="banda-bruma py-[var(--section-gap)]">
+    <section data-seccion="metodo" aria-labelledby="metodo-h" id="metodo" className="scroll-mt-24 pb-[var(--section-gap)]">
       <Wrap>
-        <div className="mx-auto max-w-[44rem] text-center">
-          <h2 id="idea" className="text-balance text-titular text-obsidian">
-            {SECCIONES.idea.h}
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          <h2 id="metodo-h" className="text-titular text-obsidian">
+            {SECCIONES.metodo}
           </h2>
-          <p className="mt-4 text-pretty text-sub text-charcoal">{SECCIONES.idea.texto}</p>
-          <div className="mt-8">
-            <Boton />
+          <p className="sello">Ejemplo · Laura</p>
+        </div>
+        {/* Línea de 1 px en tinta, marcador de 10 px relleno y número en mono 13 px. Los títulos reservan dos renglones
+            en escritorio para que el 05 no se parta distinto a los demás. */}
+        <ol className="mt-10 grid md:grid-cols-5 md:gap-6">
+          {ETAPAS.map((e, i) => (
+            <li key={e.etapa} className="relative border-l border-obsidian pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pt-6">
+              <span aria-hidden className="absolute -left-[5.5px] top-[4px] h-2.5 w-2.5 rounded-full bg-obsidian md:-top-[5.5px] md:left-0" />
+              <p className="font-mono text-[13px] leading-[1.4] text-obsidian tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+              <p className="mt-2 text-[20px] leading-[1.25] tracking-[-0.02em] md:min-h-[2.5em]">
+                <Link href={e.href} className="liga">
+                  {e.etapa}
+                </Link>
+              </p>
+              <p className="mt-2 max-w-[30ch] text-pretty text-body text-charcoal">{e.laura}</p>
+            </li>
+          ))}
+        </ol>
+      </Wrap>
+    </section>
+  );
+}
+
+/**
+ * 7 · La idea: la voz de Victor, con su retrato (la única foto de la portada). Es uno de los tres momentos de
+ * contraste de la página (escena, retrato, cierre). La primera frase de `SECCIONES.idea.texto` repite los 5 pasos
+ * del método, que acaban de salir arriba: no se pinta (la constante queda entera); la segunda va como cita del dueño.
+ * Sin botón: el cierre ya lo trae.
+ */
+export function LaIdea() {
+  const cita = SECCIONES.idea.texto.split(/(?<=\.)\s+/).slice(1).join(' ');
+  return (
+    <section data-seccion="idea" aria-labelledby="idea" className="pb-[var(--section-gap)]">
+      <Wrap>
+        <div className="tarjeta-blanca grid gap-8 overflow-hidden sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-stretch md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <figure className="m-0 flex flex-col">
+            <img
+              src="/victor/victor-gallo-412.webp"
+              width={412}
+              height={512}
+              alt="Victor Gallo"
+              loading="lazy"
+              decoding="async"
+              className="block h-72 w-full object-cover object-top grayscale sm:aspect-[412/512] sm:h-auto sm:min-h-0 sm:flex-1"
+            />
+            <figcaption className="px-5 py-3 text-base text-charcoal sm:px-6">Victor Gallo · quien lo construye</figcaption>
+          </figure>
+          <div className="flex max-w-[44rem] flex-col justify-center px-5 pb-8 sm:py-10 sm:pl-0 sm:pr-10 lg:py-14 lg:pr-14">
+            <h2 id="idea" className="text-balance text-titular text-obsidian">
+              {SECCIONES.idea.h}
+            </h2>
+            <blockquote className="mt-6 border-l border-obsidian pl-5">
+              <p className="text-pretty text-[20px] leading-[1.45] tracking-[-0.01em] text-obsidian sm:text-[22px]">«{cita}»</p>
+            </blockquote>
           </div>
         </div>
       </Wrap>
@@ -749,18 +933,18 @@ export function LaIdea() {
   );
 }
 
-/** 8 · Todo lo que ya funciona: rejilla de lo vivo, una línea cada cosa, con su precio a la vista. */
-const GRATIS: { href: string; label: string }[] = [
-  { href: '/verificador-embudo-bilingue', label: '¿Te pueden escribir?' },
-  { href: '/verificador-visibilidad-ia', label: '¿Te encuentran?' },
-  { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón' },
-  { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita' },
+/** 8 · Todo lo que ya funciona: una tarjeta por cosa viva, con lo que hace y el precio pegado al nombre. */
+const GRATIS: { href: string; label: string; linea: string }[] = [
+  { href: '/verificador-embudo-bilingue', label: '¿Te pueden escribir?', linea: 'Revisa si te pueden escribir al momento.' },
+  { href: '/verificador-visibilidad-ia', label: '¿Te encuentran?', linea: 'Lo que Google y ChatGPT ven de tu sitio.' },
+  { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón', linea: 'Tu buzón saluda en los dos idiomas.' },
+  { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita', linea: 'Para que tus clientes sí lleguen.' },
 ];
-const CON_PRECIO: { href: string; label: string; precio: string }[] = [
-  { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento', precio: 'USD 49 al mes' },
-  { href: '/agente-ficha-google', label: 'Agente de tu ficha', precio: 'USD 99 al mes' },
-  { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149' },
-  { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49' },
+const CON_PRECIO: { href: string; label: string; precio: string; linea: string }[] = [
+  { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento', precio: 'USD 49 al mes', linea: 'Para que no te dejen en visto.' },
+  { href: '/agente-ficha-google', label: 'Agente de tu ficha', precio: 'USD 99 al mes', linea: 'Contesta cada reseña en el idioma del cliente.' },
+  { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149 una vez', linea: 'Los archivos corregidos de tu sitio.' },
+  { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49 una vez', linea: 'Expediente de apelación en español e inglés.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
@@ -770,43 +954,74 @@ const PAGOS: { href: string; label: string }[] = [
   { href: '/seguridad', label: 'Qué cubrimos' },
 ];
 
+/**
+ * Una tarjeta de «Todo lo que ya funciona»: toda la tarjeta es la liga (flecha arriba a la derecha), el nombre,
+ * lo que hace y, si tiene, el precio pegado abajo en mono. El grupo («Gratis» / «Con precio») lo dice su sello.
+ */
+function TarjetaProducto({ href, label, linea, precio }: { href: string; label: string; linea: string; precio?: string }) {
+  return (
+    <li className="min-w-0">
+      <Link href={href} className="tarjeta-blanca group flex h-full min-h-[11.5rem] flex-col gap-2 p-5">
+        <span className="flex items-start justify-between gap-3">
+          <span className="text-body font-medium text-obsidian">{label}</span>
+          <ArrowRight
+            aria-hidden
+            strokeWidth={1.75}
+            className="mt-[3px] h-4 w-4 shrink-0 text-obsidian transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-0.5"
+          />
+        </span>
+        <span className="text-pretty text-body text-charcoal">{linea}</span>
+        {precio ? <span className="mt-auto whitespace-nowrap pt-3 font-mono text-[16px] font-medium tabular-nums text-obsidian">{precio}</span> : null}
+      </Link>
+    </li>
+  );
+}
+
+/** Un grupo de tarjetas: su sello a la izquierda (arriba en celular y tableta) y sus cuatro tarjetas. */
+function GrupoTodo({ sello, children }: { sello: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-3 lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-6">
+      <p className="sello flex items-center gap-1.5 lg:items-start lg:pt-5">{sello}</p>
+      {children}
+    </div>
+  );
+}
+
 export function Todo() {
   return (
-    <section data-seccion="todo" aria-labelledby="todo" className="py-[var(--section-gap)]">
+    <section data-seccion="todo" aria-labelledby="todo" className="pb-[var(--section-gap)]">
       <Wrap>
-        <h2 id="todo" className="scroll-mt-20 text-titular text-obsidian">
+        <h2 id="todo" className="scroll-mt-24 text-titular text-obsidian">
           {SECCIONES.todo}
         </h2>
-        <div className="mt-8 grid gap-8 border-t border-hair pt-6 md:grid-cols-2 md:gap-12">
-          <div>
-            <p className="mono-label text-stone">Gratis</p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {/* Una sola rejilla de 4 (2 en tableta, 1 en celular): «Gratis» arriba, «Con precio» abajo, todas las
+            tarjetas de la misma altura (`min-h` común; el texto más largo cabe en ella). */}
+        <div className="mt-8 grid gap-8">
+          <GrupoTodo
+            sello={
+              <span className="flex items-center gap-1.5 text-verde">
+                <Hecho />
+                Gratis
+              </span>
+            }
+          >
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {GRATIS.map((g) => (
-                <li key={g.href}>
-                  <Link href={g.href} className="liga text-body">
-                    {g.label}
-                  </Link>
-                </li>
+                <TarjetaProducto key={g.href} {...g} />
               ))}
             </ul>
-          </div>
-          <div>
-            <p className="mono-label text-stone">Con precio</p>
-            <ul className="mt-3 grid gap-2">
+          </GrupoTodo>
+          <GrupoTodo sello="Con precio">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {CON_PRECIO.map((g) => (
-                <li key={g.href} className="flex flex-wrap items-baseline justify-between gap-x-4 text-body">
-                  <Link href={g.href} className="liga">
-                    {g.label}
-                  </Link>
-                  <span className="tabular-nums text-charcoal">{g.precio}</span>
-                </li>
+                <TarjetaProducto key={g.href} {...g} />
               ))}
             </ul>
-          </div>
+          </GrupoTodo>
         </div>
-        <div className="mt-8 divide-y divide-hair border-y border-hair">
+        <div className="mt-10 divide-y divide-linea border-y border-linea">
           <details className={`${GRUPO[2]}`}>
-            <summary className={`${sumCls} py-4 text-body font-semibold text-obsidian`}>
+            <summary className={`${sumCls} flex min-h-[56px] flex-wrap items-center py-3 text-body font-medium text-obsidian`}>
               Pagos seguros: que no te desvíen un pago con un correo falso
               <VerMas nivel={2} />
             </summary>
@@ -821,7 +1036,7 @@ export function Todo() {
             </ul>
           </details>
           <details className={`${GRUPO[3]}`}>
-            <summary className={`${sumCls} py-4 text-body font-semibold text-obsidian`}>
+            <summary className={`${sumCls} flex min-h-[56px] flex-wrap items-center py-3 text-body font-medium text-obsidian`}>
               Quién está detrás
               <VerMas nivel={3} />
             </summary>
@@ -835,22 +1050,28 @@ export function Todo() {
   );
 }
 
-/** 9 · Cierre: el mismo campo y el mismo botón del héroe (ancla #empieza). */
+/**
+ * 9 · Cierre: el mismo campo y el mismo botón del héroe (ancla #empieza), en la única tarjeta invertida del final
+ * (`.cierre-negro` en globals.css: la escena del héroe también es invertida, pero queda a más de una pantalla).
+ * Titular a la izquierda y campo a la derecha en escritorio; apilado en celular. El resultado del verificador, si se
+ * corre aquí, sale en un panel blanco dentro de la tarjeta.
+ */
 export function Cierre() {
   return (
-    <section data-seccion="cierre" aria-labelledby="cierre" className="banda-bruma py-[var(--section-gap)] text-center">
+    <section data-seccion="cierre" aria-labelledby="cierre">
       <Wrap>
-        <h2 id="cierre" className="mx-auto max-w-[22em] text-balance text-titular text-obsidian">
-          {SECCIONES.cierre}
-        </h2>
-        <div className="mt-8">
-          <DiagnosticoEmbudo lang="es" campo id="empieza" boton={BOTON} />
+        <div className="cierre-negro grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12 lg:p-14">
+          <h2 id="cierre" className="max-w-[16em] text-balance text-titular text-white">
+            {SECCIONES.cierre}
+          </h2>
+          <div className="min-w-0">
+            <DiagnosticoEmbudo lang="es" campo id="empieza" boton={BOTON} />
+          </div>
         </div>
       </Wrap>
     </section>
   );
 }
-
 
 // ── 2. Logos: contribuyo a / construyo sobre ────────────────────
 // Uso nominativo: cada logo liga a la evidencia y el pie lo aclara.
@@ -860,7 +1081,7 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
   return (
     <a
       href={m.href}
-      className="group flex min-h-[112px] flex-col justify-between gap-4 p-4 transition-colors hover:bg-[#f5f5f7] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-azul/30 sm:p-5"
+      className="group flex min-h-[112px] flex-col justify-between gap-4 p-4 transition-colors hover:bg-lienzo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-obsidian sm:p-5"
       aria-label={`${m.nombre} (${m.dueno}): ${txt}`}
     >
       <span className="flex h-10 items-center gap-2.5 transition-[filter] group-hover:brightness-[0.25]">
@@ -908,7 +1129,7 @@ export function TiraMarcas() {
   return (
     <section aria-label="Trabajamos con">
       <Wrap>
-        <div className="flex flex-col gap-y-2.5 py-2.5 lg:flex-row lg:items-center lg:justify-between lg:py-3">
+        <div className="flex flex-col gap-y-3 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-x-10 lg:py-5">
           <p className="shrink-0 whitespace-nowrap text-base leading-6 text-graphite">Trabajamos con</p>
           {/* La altura de cada logo va en em: en pantallas chicas la fila entera baja de tamaño sin deformar ninguno.
               Celular: dos renglones (3 + 2). Tableta: un renglón. Escritorio: el <ul> se disuelve

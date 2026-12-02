@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { Toaster } from 'sonner';
 import { PHProvider } from '@/components/providers/PostHogProvider';
@@ -9,10 +9,10 @@ import { LanguageProvider } from '@/contexts/LanguageContext';
 import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
 import './globals.css';
 
-// Letra del sistema (SF Pro en Mac/iPhone). Inter, self-hosted por next/font,
-// es el respaldo para Windows y Android (--font-inter). Geist Mono (paquete
-// `geist`, OFL) queda solo para código real (--font-geist-mono).
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+// Sistema «Papel»: Geist Sans para leer (--font-geist-sans) y Geist Mono para
+// rótulos, cejas, metadatos y paneles (--font-geist-mono). Las dos salen del
+// paquete `geist` (OFL), self-hosted por next/font: variables, así que el
+// peso 450 de los titulares existe de verdad.
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://omona.tech';
 
@@ -80,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${GeistMono.variable}`}>
+    <html lang="es" data-theme="light" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
         <ThemeScript />
         <GoogleAnalytics />

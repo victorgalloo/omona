@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 
 /**
- * El pie (DESIGN_SYSTEM.md §5). Componente de servidor: sin estado. Banda de
- * bruma a todo lo ancho, líneas finas entre sus tres pisos, texto de 16 px.
+ * El pie (DESIGN_SYSTEM.md §5, sistema «Papel»). Componente de servidor: sin
+ * estado. Sobre el mismo papel que la página, un renglón por grupo de ligas con
+ * líneas finas entre ellos, texto de 16 px.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor Gallo, sin
  * producto. Aquí solo van el laboratorio (open source, blog, about) y los
@@ -24,31 +25,35 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
     ],
   },
   {
-    titulo: 'Áreas',
+    titulo: 'Herramientas',
     links: [
       { href: '/comercial-ia', label: 'Procesos comerciales + IA' },
-      { href: '/en/commercial-ai', label: 'Commercial + AI (EN)' },
       { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe para contratistas' },
-      { href: '/en/commercial-ai/contractors', label: 'Contractor Answering Service (EN)' },
       { href: '/comercial-ia/seguros-e-impuestos', label: 'Recepcionista para seguros e impuestos' },
-      { href: '/en/commercial-ai/insurance-agencies', label: 'Insurance Agent Answering Service (EN)' },
       { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
-      { href: '/en/speed-to-lead-checker', label: 'Speed-to-Lead Checker (EN)' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón' },
-      { href: '/en/voicemail-greeting-generator', label: 'Voicemail Greeting Generator (EN)' },
       { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita' },
-      { href: '/en/appointment-reminder-template', label: 'Appointment reminders (EN)' },
       { href: '/seguridad', label: 'Ciberseguridad e IA' },
-      { href: '/en/security', label: 'Security (EN)' },
       { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },
-      { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC Checker (EN)' },
       { href: '/verificador-registro-spf', label: 'Verificador de registro SPF' },
-      { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
       { href: '/verificador-cabeceras-seguridad', label: 'Verificador de cabeceras de seguridad' },
-      { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
       { href: '/verificador-visibilidad-ia', label: 'Verificador de visibilidad en IA' },
+    ],
+  },
+  {
+    titulo: 'In English',
+    links: [
+      { href: '/en/commercial-ai', label: 'Commercial + AI (EN)' },
+      { href: '/en/commercial-ai/contractors', label: 'Contractor Answering Service (EN)' },
+      { href: '/en/commercial-ai/insurance-agencies', label: 'Insurance Agent Answering Service (EN)' },
+      { href: '/en/speed-to-lead-checker', label: 'Speed-to-Lead Checker (EN)' },
+      { href: '/en/voicemail-greeting-generator', label: 'Voicemail Greeting Generator (EN)' },
+      { href: '/en/appointment-reminder-template', label: 'Appointment reminders (EN)' },
+      { href: '/en/security', label: 'Security (EN)' },
+      { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC Checker (EN)' },
+      { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
+      { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
       { href: '/en/ai-visibility-checker', label: 'AI Visibility Checker (EN)' },
-      { href: 'mailto:victor@omona.tech', label: 'victor@omona.tech' },
     ],
   },
   {
@@ -72,7 +77,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
 ];
 
 function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
-  const cls = 'text-base text-stone transition-colors hover:text-obsidian hover:underline hover:underline-offset-[3px]';
+  const cls = 'text-base text-stone transition-colors hover:text-obsidian hover:underline hover:decoration-1 hover:underline-offset-[3px]';
   return l.ext ? (
     <a href={l.href} target="_blank" rel="noopener noreferrer me" className={cls}>
       {l.label}
@@ -84,11 +89,16 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
   );
 }
 
-function Columna({ c }: { c: (typeof COLUMNAS)[number] }) {
+/**
+ * Un grupo del pie = un renglón: el sello del grupo en mono a la izquierda y sus ligas seguidas, que se
+ * acomodan solas a lo ancho. Cuatro renglones en lugar de cuatro columnas altas: el pie pesa menos que el
+ * contenido y conserva todas sus ligas (son para buscadores).
+ */
+function Grupo({ c }: { c: (typeof COLUMNAS)[number] }) {
   return (
-    <div>
-      <p className="mb-3 text-base font-semibold text-obsidian">{c.titulo}</p>
-      <ul className="space-y-2">
+    <div className="grid gap-y-2 py-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-8">
+      <p className="sello sello-tenue pt-[3px]">{c.titulo}</p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1">
         {c.links.map((l) => (
           <li key={l.href}>
             <Liga l={l} />
@@ -99,58 +109,46 @@ function Columna({ c }: { c: (typeof COLUMNAS)[number] }) {
   );
 }
 
-// «Áreas» es la columna larga (19 ligas): va en su propia fila, repartida en
-// columnas de texto, para que las ligas no se partan en dos renglones.
-const CORTAS = COLUMNAS.filter((c) => c.titulo !== 'Áreas');
-const AREAS = COLUMNAS.find((c) => c.titulo === 'Áreas');
+// Orden de los renglones: lo que más se busca primero.
+const ORDEN = ['Herramientas', 'In English', 'Laboratorio', 'Victor', 'Feeds'];
+const GRUPOS = ORDEN.map((t) => COLUMNAS.find((c) => c.titulo === t)).filter((c): c is (typeof COLUMNAS)[number] => Boolean(c));
 
 export function HomeFooter() {
   return (
-    <footer className="banda-bruma mt-[var(--section-gap)] pb-24">
+    <footer className="mt-[var(--section-gap)] border-t border-linea pb-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
-        <div className="pt-12">
-          {/* Misma retícula de tres columnas que «Áreas», para que los dos pisos caigan en los mismos ejes. */}
-          <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-3">
-            <div className="col-span-2 lg:col-span-1">
-              <Link href="/" className="flex w-fit items-center gap-2 rounded-[12px]" aria-label="Omona — inicio">
-                <Logo size={18} className="text-obsidian" />
-                <span className="text-body font-semibold tracking-[-0.03em] text-obsidian">omona</span>
-              </Link>
-              <p className="mt-3 max-w-[38ch] text-base text-stone">
-                Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
-              </p>
-            </div>
-            <Columna c={CORTAS[0]} />
-            <div className="flex flex-col gap-8">
-              {CORTAS.slice(1).map((c) => (
-                <Columna key={c.titulo} c={c} />
-              ))}
-            </div>
-          </div>
+        <div className="flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
+          <Link href="/" className="flex w-fit items-center gap-2 rounded-[6px]" aria-label="Omona — inicio">
+            <Logo size={18} className="text-obsidian" />
+            <span className="text-body font-medium tracking-[-0.03em] text-obsidian">omona</span>
+          </Link>
+          <p className="max-w-[60ch] text-base text-stone sm:text-right">
+            Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
+          </p>
+        </div>
 
-          {AREAS && (
-            <div className="mt-8 border-t border-hair pt-6">
-              <p className="mb-3 text-base font-semibold text-obsidian">{AREAS.titulo}</p>
-              <ul className="gap-x-8 sm:columns-2 lg:columns-3">
-                {AREAS.links.map((l) => (
-                  <li key={l.href} className="mb-2 break-inside-avoid">
-                    <Liga l={l} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        <div className="mt-6 divide-y divide-linea border-y border-linea">
+          {GRUPOS.map((c) => (
+            <Grupo key={c.titulo} c={c} />
+          ))}
+        </div>
 
-          <div className="mt-8 flex flex-col gap-2 border-t border-hair pt-6 text-base text-graphite sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Omona · León, México</p>
-            <p className="sm:text-right lg:whitespace-nowrap">
-              Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}
-              <a href="https://victorgallo.com" className="liga">
-                Victor Gallo
-              </a>
-              .
-            </p>
-          </div>
+        {/* El correo va aparte, no como una liga más de un grupo. */}
+        <p className="mt-6 text-base text-charcoal">
+          <a href="mailto:victor@omona.tech" className="liga">
+            victor@omona.tech
+          </a>
+        </p>
+
+        <div className="mt-4 flex flex-col gap-2 text-base text-graphite sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Omona · León, México</p>
+          <p className="sm:text-right">
+            Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}
+            <a href="https://victorgallo.com" className="liga">
+              Victor Gallo
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>

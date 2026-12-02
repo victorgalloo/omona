@@ -28,16 +28,21 @@
   animation: marquee 40s linear infinite;
 }
 
-/* Foco y selección del sistema «Galería»: el azul de los botones. */
+/* Foco y selección del sistema «Papel»: en tinta. */
 :focus-visible,
 :where(a, button, summary, input, select, textarea):focus-visible {
-  outline: 2px solid #0071e3;
+  outline: 2px solid #171717;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(0, 113, 227, 0.24);
+  background: #171717;
+  color: #ffffff;
 }
+
+/* El cursor de escritura y las casillas, también en tinta. */
+input, textarea { caret-color: #171717; }
+input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
@@ -109,132 +114,134 @@
 
 @layer base {
   /* ─────────────────────────────────────────────────────────────
-     SISTEMA «GALERÍA» (30-nov-2026)
+     SISTEMA «PAPEL» (1-dic-2026)
 
-     Spec completa: DESIGN_SYSTEM.md (raíz del repo). Lienzo blanco y
-     bandas de bruma #f5f5f7 con tarjetas de radio 28 sin sombra; tinta
-     #1d1d1f, secundario #707070, línea fina #d6d6d6. El azul es
-     puntuación: #0066cc en ligas y #0071e3 solo en el botón en píldora.
-     Sin gradientes, sin sombras, sin bloques de color.
+     Spec completa: DESIGN_SYSTEM.md (raíz del repo). Lienzo #fafafa,
+     tarjetas blancas de radio 6 con anillo fino de 1 px, tinta #171717,
+     cuerpo #4d4d4d, secundario #666, línea #ebebeb. Cero azul: el botón
+     lleno y las ligas van en tinta. Único color: verde #297a3a para ✓.
+     Sin gradientes, sin sombras, sin bandas de color.
 
-     Los nombres viejos (ink, bone, neon-*, electric, paper, hair…) se
-     quedan como ALIAS del sistema para que el panel privado y las
-     páginas que aún los usan hereden el aspecto sin tocarlas.
+     Los nombres viejos (azul, bruma, ink, bone, neon-*, electric, paper,
+     hair…) se quedan como ALIAS del sistema para que el panel privado y
+     las páginas que aún los usan hereden el aspecto sin tocarlas.
      ───────────────────────────────────────────────────────────── */
 
   :root,
   [data-theme='light'],
   [data-theme='dark'] {
-    /* Paleta base del sistema. */
-    --azul: #0066cc;
-    --azul-fuerte: #004f9e;
-    --azul-boton: #0071e3;
-    --azul-boton-hover: #0068d6;
-    --tinta: #1d1d1f;
-    --hierro: #1d1d1f;
-    --grafito: #707070;
-    --acero: #86868b;
-    --ceniza: #86868b;
-    --linea: #d6d6d6;
-    --control: #e6e6e8;
-    --bruma: #f5f5f7;
-    --escarcha: #fafafc;
-    --hover: #f5f5f7;
-    --foco: #0071e3;
-    --verde: #1a7f37;
-    --verde-fondo: #e7f6ea;
+    /* Paleta base. «azul» es un alias: ya no es azul, es la tinta. */
+    --azul: #171717;
+    --azul-fuerte: #4d4d4d;
+    --azul-boton: #171717;
+    --azul-boton-hover: #383838;
+    --tinta: #171717;
+    --hierro: #4d4d4d;
+    --grafito: #666666;
+    --acero: #8f8f8f;
+    --ceniza: #c9c9c9;
+    --linea: #ebebeb;
+    --control: #ebebeb;
+    --bruma: #fafafa;
+    --escarcha: #fafafa;
+    --lienzo: #fafafa;
+    --hover: #f5f5f5;
+    --foco: #171717;
+    --anillo: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    --anillo-fuerte: 0 0 0 1px rgba(0, 0, 0, 0.32);
+    --verde: #297a3a;
+    --verde-fondo: #eaf4ec;
     --rojo: #b3261e;
     --rojo-fondo: #fdecea;
-    --ambar: #b64400;
+    --ambar: #9a4a00;
     --ambar-fondo: #fff2dc;
 
     /* Escalas de letra y radios. */
     --t-rotulo: 16px;
-    --t-cuerpo: 17px;
-    --t-subtitulo: 21px;
-    --t-titular-chico: 28px;
-    --t-titular: clamp(32px, 3.4vw, 40px);
+    --t-cuerpo: 16px;
+    --t-subtitulo: 20px;
+    --t-titular-chico: 24px;
+    --t-titular: clamp(30px, 3.6vw, 40px);
     --t-titular-grande: 48px;
-    --t-display: 80px;
-    --r-bloque: 28px;
-    --r-tarjeta: 28px;
-    --r-campo: 24px;
-    --r-chico: 12px;
+    --t-display: 72px;
+    --r-bloque: 6px;
+    --r-tarjeta: 6px;
+    --r-campo: 6px;
+    --r-chico: 6px;
     --r-pildora: 9999px;
-    --section-gap: clamp(56px, 6.3vw, 90px);
-    --card-padding: clamp(24px, 2.4vw, 32px);
+    --section-gap: clamp(64px, 10vw, 120px);
+    --card-padding: clamp(16px, 2vw, 24px);
 
     /* Alias de compatibilidad (nombres viejos → sistema nuevo). */
-    --ink: #1d1d1f;
+    --ink: #171717;
     --bone: #FFFFFF;
     --neon-lime: #FFFFFF;
     --neon-yellow: #FFFFFF;
     --neon-cyan: #FFFFFF;
     --neon-magenta: #FFFFFF;
     --neon-orange: #FFFFFF;
-    --electric-blue: #0071e3;
-    --ink-rgb: 29 29 31;
+    --electric-blue: #171717;
+    --ink-rgb: 23 23 23;
     --bone-rgb: 255 255 255;
     --neon-lime-rgb: 255 255 255;
     --neon-yellow-rgb: 255 255 255;
     --neon-cyan-rgb: 255 255 255;
     --neon-magenta-rgb: 255 255 255;
     --neon-orange-rgb: 255 255 255;
-    --electric-blue-rgb: 0 113 227;
+    --electric-blue-rgb: 23 23 23;
 
-    --paper: #FFFFFF;
+    --paper: #fafafa;
     --pure: #FFFFFF;
-    --hair: #d6d6d6;
-    --ash: #86868b;
-    --smoke: #707070;
-    --graphite: #707070;
-    --slate: #707070;
-    --stone: #707070;
-    --charcoal: #1d1d1f;
-    --obsidian: #1d1d1f;
-    --carbon: #1d1d1f;
-    --terminal-green: #1a7f37;
-    --ring-card: none;
-    --ring-ghost: none;
+    --hair: #ebebeb;
+    --ash: #8f8f8f;
+    --smoke: #666666;
+    --graphite: #666666;
+    --slate: #666666;
+    --stone: #666666;
+    --charcoal: #4d4d4d;
+    --obsidian: #171717;
+    --carbon: #000000;
+    --terminal-green: #297a3a;
+    --ring-card: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    --ring-ghost: 0 0 0 1px #ebebeb;
   }
 
   /* ── Tema claro (único en el marketing) ───────────────────────── */
   :root,
   [data-theme='light'] {
-    --background: #FFFFFF;
-    --foreground: #1d1d1f;
-    --background-rgb: 255 255 255;
-    --foreground-rgb: 29 29 31;
+    --background: #fafafa;
+    --foreground: #171717;
+    --background-rgb: 250 250 250;
+    --foreground-rgb: 23 23 23;
     --surface: #FFFFFF;
-    /* Bruma: bandas a todo lo ancho, tarjetas sobre blanco y pie. */
-    --surface-2: #f5f5f7;
+    --surface-2: #fafafa;
     --surface-elevated: #FFFFFF;
-    /* --muted: secundario (#707070, 4.9:1 sobre blanco);
-       --muted-foreground: cuerpo (tinta). */
-    --muted: #707070;
-    --muted-foreground: #1d1d1f;
+    /* --muted: secundario (#666, 5.7:1 sobre blanco y 5.5:1 sobre el
+       lienzo); --muted-foreground: cuerpo (#4d4d4d). */
+    --muted: #666666;
+    --muted-foreground: #4d4d4d;
 
-    --border: #d6d6d6;
-    --border-hover: #86868b;
-    --border-strong: #1d1d1f;
-    --hairline: #d6d6d6;
-    --md-syntax: #86868b;
+    --border: #ebebeb;
+    --border-hover: #c9c9c9;
+    --border-strong: #171717;
+    --hairline: #ebebeb;
+    --md-syntax: #8f8f8f;
 
-    --accent-green: #1a7f37;
-    --accent-link: #0066cc;
+    --accent-green: #297a3a;
+    --accent-link: #171717;
 
-    --info: #0066cc;
+    --info: #171717;
     --info-muted: #FFFFFF;
-    --warning: #b64400;
+    --warning: #9a4a00;
     --warning-muted: #fff2dc;
-    --success: #1a7f37;
-    --success-muted: #e7f6ea;
+    --success: #297a3a;
+    --success-muted: #eaf4ec;
     --error: #b3261e;
     --error-muted: #fdecea;
 
     --shadow-color: transparent;
-    --focus-ring: #0071e3;
-    --focus-ring-alpha: rgba(0, 113, 227, 0.32);
+    --focus-ring: #171717;
+    --focus-ring-alpha: rgba(23, 23, 23, 0.16);
   }
 
   /* ── Modo oscuro ────────────────────────────────────────────── */
@@ -298,15 +305,15 @@
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 4px;
+  background: #c9c9c9;
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border) var(--background);
+  scrollbar-color: #c9c9c9 var(--background);
 }
 
 /* Utility classes */
@@ -326,36 +333,39 @@
 }
 
 /* ── Blog GEO (prosa de artículos) ── */
-/* Cuerpo 17 px / 400; h2 28 px / 600; h3 21 px / 600; ligas azules
-   subrayadas; tablas 16 px; código en mono con radio 12. */
-.geo-prose { max-width: 68ch; font-size: 17px; line-height: 1.6; letter-spacing: -0.374px; color: var(--hierro); }
+/* Sistema «Papel»: cuerpo 17 px / 400 en #4d4d4d; h2 28 px / 450; h3 20 px /
+   450; ligas en tinta con subrayado fino; tablas 16 px; código en Geist Mono
+   sobre blanco con anillo fino y radio 6. */
+.geo-prose { max-width: 68ch; font-size: 17px; line-height: 1.65; letter-spacing: 0; color: var(--hierro); }
 .geo-prose h2 {
-  font-size: 28px; font-weight: 600; letter-spacing: 0.196px; line-height: 1.14;
-  margin: 44px 0 14px; color: var(--tinta);
+  font-size: 28px; font-weight: 450; letter-spacing: -0.04em; line-height: 1.1;
+  margin: 48px 0 14px; color: var(--tinta);
 }
-/* 21px y no 16px: con el cuerpo en 17px un h3 de 16 era MAS PEQUENO que el
+/* 20px y no 16px: con el cuerpo en 17px un h3 de 16 era MAS PEQUENO que el
    parrafo que encabezaba, y la jerarquia del articulo se leia al reves. */
-.geo-prose h3 { font-size: 21px; font-weight: 600; letter-spacing: 0.231px; margin: 32px 0 10px; line-height: 1.19; color: var(--tinta); }
+.geo-prose h3 { font-size: 20px; font-weight: 450; letter-spacing: -0.02em; margin: 32px 0 10px; line-height: 1.25; color: var(--tinta); }
 .geo-prose p { margin-bottom: 16px; color: var(--hierro); line-height: 1.6; }
 .geo-prose ul, .geo-prose ol { margin: 0 0 16px 24px; color: var(--hierro); }
 .geo-prose li { margin-bottom: 8px; line-height: 1.6; }
 .geo-prose ul { list-style: disc; }
 .geo-prose ol { list-style: decimal; }
 .geo-prose li::marker { color: var(--tinta); }
-/* En prosa la liga es azul y va subrayada siempre. */
+/* En prosa la liga va en tinta y subrayada siempre, con un subrayado fino
+   que se oscurece al pasar el cursor. */
 .geo-prose a {
-  color: var(--azul);
+  color: var(--tinta);
   font-weight: 400;
   text-decoration: underline;
-  text-decoration-color: currentColor;
+  text-decoration-color: rgba(23, 23, 23, 0.4);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
+  transition: text-decoration-color .15s ease;
 }
-.geo-prose a:hover { color: var(--azul-fuerte); }
-.geo-prose strong { font-weight: 600; color: var(--tinta); }
+.geo-prose a:hover { text-decoration-color: var(--tinta); }
+.geo-prose strong { font-weight: 500; color: var(--tinta); }
 .geo-prose blockquote {
-  border-left: 2px solid var(--linea);
+  border-left: 1px solid var(--tinta);
   background: transparent;
   padding: 4px 0 4px 18px; border-radius: 0;
   margin: 20px 0; color: var(--hierro);
@@ -367,30 +377,30 @@
      con hash y solo lo expone por esa variable. En em para que siga al
      párrafo; 0.88em de 17 px son 15 px, sobre el mínimo de 14 para código. */
   font-family: var(--font-mono), 'SF Mono', Menlo, monospace;
-  font-size: 0.88em; background: var(--bruma);
-  border: 0;
-  padding: 2px 6px; border-radius: 10px;
+  font-size: 0.88em; background: #FFFFFF;
+  border: 0; box-shadow: var(--anillo);
+  padding: 1px 5px; border-radius: 4px;
   overflow-wrap: anywhere;
 }
 .geo-prose pre {
-  background: var(--bruma);
-  border: 0;
-  border-radius: 20px; padding: 18px 20px; overflow-x: auto; margin: 20px 0;
+  background: #FFFFFF;
+  border: 0; box-shadow: var(--anillo);
+  border-radius: 6px; padding: 16px 20px; overflow-x: auto; margin: 20px 0;
   font-size: 14px; line-height: 1.6;
 }
-.geo-prose pre code { background: none; border: none; padding: 0; color: var(--tinta); font-size: 14px; border-radius: 0; overflow-wrap: normal; }
+.geo-prose pre code { background: none; border: none; box-shadow: none; padding: 0; color: var(--tinta); font-size: 14px; border-radius: 0; overflow-wrap: normal; }
 /* Superíndice de cita: es metadato, no texto corrido, pero tampoco baja de 14. */
 .geo-prose .cite { color: var(--grafito); font-size: 14px; vertical-align: super; }
 .geo-prose .table-wrap {
   overflow-x: auto; margin: 20px 0;
-  border: 1px solid var(--linea); border-radius: 20px;
+  border: 0; box-shadow: var(--anillo); border-radius: 6px;
   background: #FFFFFF;
 }
-.geo-prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.4; }
+.geo-prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .geo-prose th {
-  text-align: left; font-weight: 600; color: var(--tinta);
-  font-size: 16px; letter-spacing: -0.2px;
-  padding: 12px 16px; border-bottom: 1px solid var(--acero);
+  text-align: left; font-weight: 500; color: var(--tinta);
+  font-size: 16px; letter-spacing: 0;
+  padding: 12px 16px; border-bottom: 1px solid var(--ceniza);
 }
 .geo-prose td { padding: 12px 16px; border-bottom: 1px solid var(--linea); vertical-align: top; }
 .geo-prose tbody tr:last-child td { border-bottom: none; }
@@ -399,8 +409,8 @@
 /* ═════════════════════════════════════════════════════════════
    HOME — SUPERFICIE TÉCNICA
 
-   La home se rehízo sobre una sola superficie con reglas de 1px, al
-   modo de Vercel / GitHub / Supabase, y con un presupuesto de
+   La home se rehízo sobre una sola superficie con reglas de 1px y con
+   un presupuesto de
    movimiento deliberadamente pobre. Lo que se quitó y por qué:
 
    - Los <video> con autoplay. Eran seis loops de Remotion, ~18 MB, y
@@ -573,7 +583,7 @@ article[id] {
 }
 
 /* ── Rejilla con reglas compartidas ───────────────────────────
-   El patrón de tarjeta de Vercel: celdas separadas por una sola
+   Celdas separadas por una sola
    línea, no por un borde por celda (que da líneas dobles al juntarse
    y esquinas gruesas). El truco es el borde negativo del contenedor
    más un borde por celda: cada línea se dibuja una vez. */
@@ -729,9 +739,9 @@ article[id] {
      El mono no se fue del sitio: se fue del texto corrido. Sigue en la ruta
      del nav, los rotulos //, las pastillas de resultado, la formula y el EOF,
      que ahora lo declaran explicitamente en su marcado. */
-  font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.374px;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
 .md p,
@@ -785,189 +795,334 @@ article[id] {
 
 
 /* ═════════════════════════════════════════════════════════════
-   SISTEMA «GALERÍA» — utilidades del sitio
-   Spec: DESIGN_SYSTEM.md. Lienzo blanco y bandas de bruma (#f5f5f7)
-   con tarjetas de radio 28, sin sombra ni borde. Una sola familia (la
-   del sistema, con Inter de respaldo): titulares en 600, cuerpo y
-   controles en 400, nada que se lea por debajo de 16 px. El azul es
-   puntuación: ligas #0066cc y botón en píldora #0071e3.
+   SISTEMA «PAPEL» — utilidades del sitio
+   Spec: DESIGN_SYSTEM.md. Papel #fafafa, tarjetas blancas de radio 6 con
+   un anillo de 1 px (rgba 0,0,0,.08), sin sombra. Geist Sans para leer,
+   Geist Mono para sellar (rótulos, cejas, metadatos, pasos, paneles).
+   Titulares en 450, nada que se lea por debajo de 16 px. Cero azul: el
+   botón lleno y las ligas van en tinta #171717; el único color es el
+   verde #297a3a de ✓ y confirmaciones.
    ═════════════════════════════════════════════════════════════ */
 
 :root {
   /* --font-mono la leen el CSS del corpus y los paneles de código. */
   --font-mono: var(--font-geist-mono);
-  --font-sistema: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-sistema: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 body {
   font-family: var(--font-sistema);
-  background-color: #FFFFFF;
+  background-color: var(--lienzo);
   color: var(--tinta);
+  font-size: 16px;
 }
 
-/* Titulares en 600. Se fuerza en el marketing (.md) porque el corpus de
-   guías y las páginas viejas traen otros pesos en línea. El titular más
-   grande aprieta a -0.015em (‑1.2 px a 80 px); los h2 van sin apretar. */
-.md h1, .md h2, .md h3 { font-weight: 600 !important; }
-.md h1 { letter-spacing: -0.015em; line-height: 1.05; }
-.md h2 { letter-spacing: 0; }
+/* Cifras de tabla parejas en todo el sitio público. */
+.md :is(table, dl, .tabular-nums) { font-variant-numeric: tabular-nums; }
+
+/* Titulares en 450. Se fuerza en el marketing (.md) porque el corpus de
+   guías y las páginas viejas traen otros pesos en línea. El h1 aprieta a
+   -0.055em con interlínea 1.02; los h2 a -0.04em. */
+.md h1, .md h2, .md h3 { font-weight: 450 !important; }
+.md h1 { letter-spacing: -0.055em; line-height: 1.02; }
+.md h2 { letter-spacing: -0.04em; line-height: 1.1; }
+.md h3 { letter-spacing: -0.02em; }
 .md a, .md p, .md li, .md h1, .md h2, .md h3 { overflow-wrap: break-word; }
 
-/* Ceja: 16 px · 600 en tinta. Su variante tenue y el rótulo / metadato
-   van en 400 y gris secundario: el peso se reserva para los titulares. */
-.eyebrow {
-  font-size: 16px;
-  line-height: 1.35;
-  letter-spacing: -0.2px;
-  font-weight: 600;
+/* Sello: Geist Mono 13 px, MAYÚSCULAS, tracking 0.07em. Solo sellos
+   cortos (de 1 a 4 palabras: «EJEMPLO», «GRATIS», «01»); una frase nunca
+   va aquí. */
+.sello {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 400;
   color: var(--tinta);
 }
-.eyebrow-muted { color: var(--grafito); font-weight: 400; }
+.sello-tenue { color: var(--grafito); }
+
+/* Ceja de las páginas interiores y rótulo / metadato: Geist Mono a 16 px,
+   en caja normal. Van a 16 y no a 13 porque en ~30 páginas llevan frases
+   completas («Herramienta gratuita · Área 01 · …», «Muestra: …»), y nada
+   que sea frase baja de 16. */
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--tinta);
+}
+.eyebrow-muted { color: var(--grafito); }
 
 .mono-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 16px;
-  line-height: 1.35;
-  letter-spacing: -0.2px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   font-weight: 400;
 }
 
 /* ── Superficies ──────────────────────────────────────────────
-   Nivel 0 blanco (lienzo y tarjeta sobre bruma), nivel 1 bruma (banda a
-   todo lo ancho, tarjeta sobre blanco, pie). La separación sale del
-   cambio de fondo y del radio 28, nunca de una sombra. */
-.banda-bruma { background: var(--bruma); }
+   Nivel 0 papel #fafafa (el lienzo), nivel 1 tarjeta blanca con anillo
+   fino, nivel 2 tarjeta invertida #171717 (una por pantalla, como mucho).
+   La separación entre secciones sale del aire: sin bandas ni rayas. */
+.banda-bruma { background: transparent; }
 
-/* Tarjeta: bruma sobre el lienzo blanco, radio 28, sin borde ni sombra. */
-.ring-card { background: var(--bruma); border: 0; border-radius: 28px; box-shadow: none; }
-.ring-ghost { border: 1px solid var(--linea); border-radius: 28px; box-shadow: none; }
-/* Una tarjeta que es liga se oscurece un paso al pasar el cursor. */
-a.ring-card { transition: background-color .15s ease; }
-a.ring-card:hover { background: var(--control); }
+/* Tarjeta: blanca, radio 6, anillo de 1 px. */
+.ring-card,
+.tarjeta-blanca,
+.tarjeta-escena,
+.escenario,
+.bloque-cifra {
+  background: #FFFFFF;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: var(--anillo);
+}
+.ring-ghost { border: 0; border-radius: 6px; box-shadow: 0 0 0 1px var(--linea); }
+/* Una tarjeta que es liga marca el anillo al pasar el cursor. */
+a.ring-card,
+a.tarjeta-blanca { transition: box-shadow .15s ease; }
+a.ring-card:hover,
+a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 
 /* Escenario: lo que le toca hacer al visitante (un formulario, el cierre
-   de un verificador). Tarjeta de bruma con el contenido en tinta. */
-.escenario {
-  background: var(--bruma);
-  color: var(--tinta);
-  border: 0;
-  border-radius: 28px;
-  padding: var(--card-padding);
+   de un verificador). Cifra: el puntaje o el dato principal, en tinta. */
+.escenario,
+.bloque-cifra { color: var(--tinta); padding: var(--card-padding); }
+.tarjeta-escena { padding: clamp(20px, 3vw, 40px); }
+
+/* Tarjeta invertida: la única tarjeta oscura de la pantalla. */
+.tarjeta-negra {
+  background: var(--tinta);
+  color: #FFFFFF;
+  border-radius: 6px;
 }
+.tarjeta-negra :is(h2, h3, p, li, dt, dd, span) { color: inherit; }
 
-/* Cifra principal: el puntaje de un verificador, el dato de una página.
-   Tarjeta de bruma; el número va en tinta y 600, nunca sobre color. */
-.bloque-cifra {
-  background: var(--bruma);
-  color: var(--tinta);
-  border: 0;
-  border-radius: 28px;
-  padding: var(--card-padding);
+/* Una tarjeta dentro de otra tarjeta baja al papel (sin doble blanco). */
+:is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) :is(.escenario, .bloque-cifra, .ring-card) {
+  background: var(--lienzo);
 }
+:is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) .cli { background: var(--lienzo); }
 
-/* Tarjeta blanca sobre una banda de bruma (los productos de la portada). */
-.tarjeta-blanca { background: #FFFFFF; border-radius: 28px; }
-/* La misma con relleno propio, para un bloque que no trae el suyo. */
-.tarjeta-escena { background: #FFFFFF; border-radius: 28px; padding: clamp(24px, 4.4vw, 56px); }
-
-/* Una tarjeta dentro de una superficie de bruma se pinta en blanco… */
-:is(.banda-bruma, .escenario, .bloque-cifra, .ring-card) :is(.escenario, .bloque-cifra, .ring-card, .cli) {
-  background: #FFFFFF;
-}
-/* …dentro de una tarjeta blanca vuelve a bruma, y lo que lleve adentro, a blanco. */
-.banda-bruma :is(.tarjeta-blanca, .tarjeta-escena) :is(.escenario, .bloque-cifra, .ring-card) { background: var(--bruma); }
-.banda-bruma :is(.tarjeta-blanca, .tarjeta-escena) :is(.escenario, .bloque-cifra, .ring-card) :is(.escenario, .bloque-cifra, .ring-card, .cli) { background: #FFFFFF; }
-
-/* ── Título de sección: 24 px / 600 sobre una línea fina. ── */
+/* ── Título de sección: 24 px / 450 sobre una línea fina. ── */
 .titulo-seccion {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--linea);
-  font-size: 24px; line-height: 1.17; letter-spacing: 0.216px; font-weight: 600;
+  font-size: 24px; line-height: 1.15; letter-spacing: -0.035em; font-weight: 450;
   color: var(--tinta);
 }
 
-/* ── Píldora: etiqueta corta de estado o filtro. ── */
+/* ── Etiqueta: corta, de estado o de filtro. Radio 6. ── */
 .pildora {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 28px; padding: 2px 12px;
-  border: 1px solid var(--linea); border-radius: 9999px;
+  min-height: 28px; padding: 2px 10px;
+  border: 0; border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--linea);
   background: #FFFFFF; color: var(--tinta);
-  font-size: 16px; line-height: 1.35; letter-spacing: -0.2px; font-weight: 400;
+  font-size: 16px; line-height: 1.35; letter-spacing: 0; font-weight: 400;
   white-space: nowrap;
 }
-.pildora-verde { background: var(--verde-fondo); border-color: transparent; color: var(--verde); }
-.pildora-rojo { background: var(--rojo-fondo); border-color: transparent; color: var(--rojo); }
-.pildora-ambar { background: var(--ambar-fondo); border-color: transparent; color: var(--ambar); }
-.pildora-azul { background: var(--azul-boton); border-color: var(--azul-boton); color: #FFFFFF; }
-.pildora-negra { background: var(--tinta); border-color: var(--tinta); color: #FFFFFF; }
+.pildora-verde { background: var(--verde-fondo); box-shadow: none; color: var(--verde); }
+.pildora-rojo { background: var(--rojo-fondo); box-shadow: none; color: var(--rojo); }
+.pildora-ambar { background: var(--ambar-fondo); box-shadow: none; color: var(--ambar); }
+.pildora-azul,
+.pildora-negra { background: var(--tinta); box-shadow: none; color: #FFFFFF; }
 
 /* Punto de estado de 10 px. */
 .punto { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 9999px; background: var(--ceniza); }
 
-/* Liga del sistema: azul en 400; se subraya al pasar el cursor. */
-.liga { color: var(--azul); font-weight: 400; transition: color .15s ease; }
-.liga:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Liga del sistema: tinta con subrayado fino; el subrayado se oscurece al
+   pasar el cursor. */
+.liga {
+  color: var(--tinta);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(23, 23, 23, 0.36);
+  text-underline-offset: 3px;
+  transition: text-decoration-color .15s ease;
+}
+.liga:hover { text-decoration-color: var(--tinta); }
 
-/* ── Botones: píldora, alto 44, 17 px / 400. ── */
+/* ── Botones: radio 6, alto 44, 16 px / 500. ── */
 .btn-fill,
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 0 22px; border-radius: 9999px;
-  font-size: 17px; line-height: 1.18; font-weight: 400; letter-spacing: -0.374px;
-  text-align: center;
-  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+  min-height: 44px; padding: 0 18px; border-radius: 6px;
+  font-size: 16px; line-height: 1.2; font-weight: 500; letter-spacing: -0.01em;
+  text-align: center; text-decoration: none;
+  transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
-/* El azul lleno es solo para el botón: nunca fondo de bloque ni de sección. */
+/* Principal: tinta llena con texto blanco. */
 .btn-fill {
-  background: var(--azul-boton); color: #FFFFFF; border: 1px solid var(--azul-boton);
+  background: var(--azul-boton); color: #FFFFFF; border: 0;
 }
-.btn-fill:hover { background: var(--azul-boton-hover); border-color: var(--azul-boton-hover); }
-.btn-fill:disabled { background: var(--control); border-color: var(--control); color: var(--grafito); cursor: not-allowed; }
-/* Secundario: sin relleno, contorno fino de acero. */
+.btn-fill:hover { background: var(--azul-boton-hover); }
+.btn-fill:disabled { background: var(--control); color: var(--grafito); cursor: not-allowed; }
+/* Secundario: blanco con contorno fino. */
 .btn-ghost {
-  background: transparent; color: var(--tinta); border: 1px solid var(--acero);
+  background: #FFFFFF; color: var(--tinta); border: 0;
+  box-shadow: 0 0 0 1px var(--ceniza);
 }
-.btn-ghost:hover { border-color: var(--tinta); }
-/* Estado elegido (filtro activo): píldora en tinta. */
-.btn-elegido { background: var(--tinta); color: #FFFFFF; border: 1px solid var(--tinta); }
+.btn-ghost:hover { box-shadow: 0 0 0 1px var(--tinta); }
+/* Estado elegido (filtro activo): tinta llena. */
+.btn-elegido { background: var(--tinta); color: #FFFFFF; border: 0; box-shadow: none; }
 /* Junto a un campo: su mismo alto. (Una utilidad min-h-* no le gana a .btn-fill.) */
 .btn-campo { min-height: 48px; }
-/* Variante compacta para la barra. */
-.btn-chico { min-height: 36px; padding: 0 16px; font-size: 16px; letter-spacing: -0.2px; }
+/* Variante para la barra: el mismo alto mínimo de 44, menos relleno. */
+.btn-chico { min-height: 44px; padding: 0 14px; font-size: 16px; }
 
-/* ── Campo: alto 48, en píldora, contorno fino de acero, texto 17 px. ── */
+/* ── Campo: alto 48, radio 6, contorno fino, texto 16 px. ── */
 .campo {
   min-height: 48px;
   border: 1px solid var(--acero);
-  border-radius: 24px;
+  border-radius: 6px;
   background: #FFFFFF;
-  font-size: 17px;
+  font-size: 16px;
 }
-.campo:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; }
+.campo:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; border-color: var(--tinta); }
 
-/* ── Panel de código real: mono sobre bruma, radio 20, sin borde. ── */
+/* ── Panel de registro: blanco, anillo fino, radio 6, Geist Mono 14 px.
+   `›` en tinta para lo que entra; `✓` en verde para lo que hizo el agente. ── */
 .cli {
-  background: var(--bruma); border-radius: 20px; border: 0; box-shadow: none;
-  padding: 18px 20px; font-family: var(--font-geist-mono), ui-monospace, monospace;
+  background: #FFFFFF; border-radius: 6px; border: 0; box-shadow: var(--anillo);
+  padding: 16px 20px; font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 14px; line-height: 1.7; color: var(--tinta);
   min-width: 0; overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .cli .ok { color: var(--verde); }
 .cli .dim { color: var(--grafito); }
 
-/* ── Escala de titulares (peso 600). ── */
+/* ── Pestañas «Tu …» de la portada ─────────────────────────────
+   Cada pestaña es un <details name="tu"> (acordeón exclusivo, sin JS).
+   Hasta 1023 px es una lista de una columna: la abierta se despliega en su
+   lugar. Desde 1024 px, si el navegador sabe ubicar `::details-content`,
+   son pestañas de verdad: cada <details> se disuelve (`display: contents`),
+   los siete títulos quedan en fila en el orden de siempre (la abierta en
+   tinta con texto blanco) y el panel abierto baja a todo lo ancho debajo.
+   1024–1279: dos renglones de títulos (4 + 3). Desde 1280: uno solo de 7
+   (las 7 caben: ~1100 px de 1184). Los paneles cerrados miden 0 (el
+   navegador los oculta con content-visibility), así que todos comparten el
+   mismo renglón sin estorbarse. */
+.pestanas {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pestanas > details {
+  min-width: 0;
+  background: #FFFFFF;
+  border-radius: 6px;
+  box-shadow: var(--anillo);
+}
+.pestanas > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  transition: background-color .15s ease;
+}
+.pestanas > details:not([open]) > summary:hover { background: var(--hover); }
+.pestanas > details[open] > summary { border-bottom: 1px solid var(--linea); border-radius: 6px 6px 0 0; }
+/* Solo donde está probado (Chromium): `interpolate-size` acota la regla. Safari y Firefox reconocen
+   `::details-content` pero no se comprobó que disuelvan el <details>; ahí queda el acordeón, que sirve en todos. */
+@supports selector(::details-content) and (interpolate-size: allow-keywords) {
+  @media (min-width: 1024px) {
+    .pestanas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pestanas > details { display: contents; }
+    .pestanas > details > summary {
+      min-height: 48px;
+      background: #FFFFFF;
+      box-shadow: var(--anillo);
+      border-radius: 6px;
+    }
+    .pestanas > details > summary > svg { display: none; }
+    .pestanas > details[open] > summary,
+    .pestanas > details[open] > summary:hover {
+      background: var(--tinta);
+      box-shadow: none;
+      border-bottom: 0;
+      border-radius: 6px;
+    }
+    .pestanas > details[open] > summary h3 { color: #FFFFFF; }
+    .pestanas > details[open] > summary:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+    .pestanas > details::details-content { grid-column: 1 / -1; grid-row: 3; min-width: 0; }
+    .pestanas > details > .panel-tu {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: var(--anillo);
+    }
+  }
+  @media (min-width: 1280px) {
+    .pestanas { grid-template-columns: repeat(7, auto); }
+    .pestanas > details::details-content { grid-row: 2; }
+  }
+}
+
+/* Alias de «pasar el cursor»: en ~30 páginas el título de una tarjeta o una
+   liga se ponía azul al pasar el cursor (`hover:text-azul`,
+   `group-hover:text-azul`). El azul ahora es tinta, así que el aviso pasa a
+   ser un subrayado fino. */
+.hover\:text-azul:hover,
+.group:hover .group-hover\:text-azul {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* El foco dentro de la tarjeta invertida va en blanco: en tinta no se vería. */
+.tarjeta-negra :focus-visible { outline-color: #FFFFFF; }
+
+/* Cierre de la portada: tarjeta invertida con el campo del verificador. No
+   usa `.tarjeta-negra` (que hereda el blanco a todo el texto) porque el
+   resultado del verificador sale aquí mismo: ese resultado va en un panel
+   blanco con sus colores de siempre. El campo sigue blanco; el botón se
+   invierte (blanco con texto en tinta) para verse sobre el negro. */
+.cierre-negro {
+  background: var(--tinta);
+  color: #FFFFFF;
+  border-radius: 6px;
+}
+.cierre-negro form label { color: #D4D4D4; }
+.cierre-negro form input[type='checkbox'] { accent-color: #FFFFFF; }
+.cierre-negro form .btn-fill { background: #FFFFFF; color: var(--tinta); }
+.cierre-negro form .btn-fill:hover { background: #E5E5E5; }
+.cierre-negro form .btn-fill:disabled { background: #D4D4D4; color: var(--grafito); }
+.cierre-negro .campo:focus-within,
+.cierre-negro :focus-visible { outline-color: #FFFFFF; }
+.cierre-negro section > div:not([aria-live]) {
+  margin-top: 24px;
+  padding: 20px;
+  background: #FFFFFF;
+  color: var(--tinta);
+  border-radius: 6px;
+}
+.cierre-negro section > div:not([aria-live]) :focus-visible { outline-color: var(--tinta); }
+
+/* ── Escala de titulares (peso 450, tracking cerrado). ── */
 .text-display {
-  font-size: clamp(40px, 6.6vw, 80px); line-height: 1.05; letter-spacing: -0.015em; font-weight: 600;
+  font-size: clamp(40px, 6vw, 72px); line-height: 1.0; letter-spacing: -0.06em; font-weight: 450;
 }
 .text-heading-lg {
-  font-size: clamp(34px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -0.003em; font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 48px); line-height: 1.05; letter-spacing: -0.05em; font-weight: 450;
 }
 .text-heading {
-  font-size: 28px; line-height: 1.14; letter-spacing: 0.196px; font-weight: 600;
+  font-size: 28px; line-height: 1.1; letter-spacing: -0.04em; font-weight: 450;
 }
 .text-titular {
-  font-size: clamp(32px, 3.4vw, 40px); line-height: 1.1; letter-spacing: 0; font-weight: 600;
+  font-size: clamp(30px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -0.05em; font-weight: 450;
 }
 .text-subtitulo {
-  font-size: 21px; line-height: 1.24; letter-spacing: 0.231px;
+  font-size: 20px; line-height: 1.4; letter-spacing: -0.01em;
 }

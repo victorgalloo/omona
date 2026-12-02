@@ -189,7 +189,7 @@ export function DiagnosticoEmbudo({
           e.preventDefault();
           void correr(dominio, autorizado);
         }}
-        className={campo ? 'mx-auto max-w-[680px]' : compacto ? 'mx-auto mt-6 max-w-[680px]' : 'mt-6'}
+        className={campo ? 'max-w-[680px]' : compacto ? 'mx-auto mt-6 max-w-[680px]' : 'mt-6'}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
@@ -210,7 +210,7 @@ export function DiagnosticoEmbudo({
             {cargando ? t.btnRunning : boton ?? t.btnRun}
           </button>
         </div>
-        <label className={`flex cursor-pointer items-start gap-2.5 text-base text-stone ${campo ? 'mt-3 justify-center text-left' : 'mt-4'} ${compacto ? 'text-left sm:justify-center' : ''}`}>
+        <label className={`flex cursor-pointer items-start gap-2.5 text-base text-stone ${campo ? 'mt-3 text-left' : 'mt-4'} ${compacto ? 'text-left sm:justify-center' : ''}`}>
           <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-azul" />
           <span>{campo ? AUTH_CORTO[lang] : t.authLabel}</span>
         </label>

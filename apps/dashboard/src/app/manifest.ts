@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Pull requests, reportes y notas de ingeniería de Victor Gallo sobre agentes de IA en Amazon Bedrock.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFFFF',
-    theme_color: '#FFFFFF',
+    background_color: '#fafafa',
+    theme_color: '#fafafa',
     lang: 'es-MX',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },

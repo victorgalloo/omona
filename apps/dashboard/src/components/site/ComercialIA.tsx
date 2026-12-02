@@ -13,6 +13,7 @@
  *   comerciales educativos + IA»). En Omona el alcance comercial es para empresas
  *   B2B y PyMEs en México fuera de educación.
  */
+import { Fragment } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
@@ -326,10 +327,17 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
             </p>
             <p className="mt-2 text-base leading-[1.5] text-charcoal">
               {t.giroLead}{' '}
-              {t.giros.map((g) => (
-                <Link key={g.href} href={g.href} className="liga underline underline-offset-4">
-                  {g.label}
-                </Link>
+              {t.giros.map((g, i) => (
+                <Fragment key={g.href}>
+                  {i > 0 ? (
+                    <span aria-hidden className="mx-2 text-graphite">
+                      ·
+                    </span>
+                  ) : null}
+                  <Link href={g.href} className="liga underline underline-offset-4">
+                    {g.label}
+                  </Link>
+                </Fragment>
               ))}
             </p>
           </Wrap>
