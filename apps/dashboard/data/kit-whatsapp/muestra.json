@@ -1,0 +1,69 @@
+{
+  "generado_por": "generar.py muestra (~/.hermes/omona/pmf/entrega/p-004)",
+  "ficticio": true,
+  "negocio": "Limpiezas Morales",
+  "oficio": "limpieza",
+  "zona": "Houston, TX",
+  "horario": "lun a sáb de 8:00 a 18:00",
+  "numero": "17135550147",
+  "numero_bonito": "+1 713 555 0147",
+  "servicios": [
+    {
+      "es": "Limpieza regular",
+      "en": "Regular cleaning",
+      "desde": "90"
+    },
+    {
+      "es": "Limpieza profunda",
+      "en": "Deep cleaning",
+      "desde": "160"
+    },
+    {
+      "es": "Limpieza de mudanza",
+      "en": "Move-out cleaning",
+      "desde": "220"
+    }
+  ],
+  "respuestas": [
+    {
+      "atajo": "/precio",
+      "es": "Estos son nuestros precios de arranque:\n• Limpieza regular: desde $90\n• Limpieza profunda: desde $160\n• Limpieza de mudanza: desde $220\nEl precio final depende de lo que veamos. ¿Nos mandas fotos de los cuartos o del área que quieres que limpiemos?",
+      "en": "These are our starting prices:\n• Regular cleaning: from $90\n• Deep cleaning: from $160\n• Move-out cleaning: from $220\nThe final price depends on what we see. Can you send us photos of the rooms or area you want cleaned?"
+    },
+    {
+      "atajo": "/fotos",
+      "es": "Para darte un precio más exacto, ¿nos mandas fotos de los cuartos o del área que quieres que limpiemos? Con eso te contestamos rápido.",
+      "en": "To give you a closer price, can you send us photos of the rooms or area you want cleaned? That way we can reply fast."
+    },
+    {
+      "atajo": "/visita",
+      "es": "Con gusto vamos. Hacemos una visita rápida para ver el espacio. ¿Qué día y a qué hora te queda mejor?",
+      "en": "Happy to come by. We do a quick walkthrough to see the space. What day and time works best for you?"
+    }
+  ],
+  "ausencia": {
+    "es": "Gracias por escribir a Limpiezas Morales. Ahorita estamos fuera de horario (lun a sáb de 8:00 a 18:00). Déjanos tu mensaje y mañana a primera hora te contestamos.",
+    "en": "Thanks for texting Limpiezas Morales. We are closed right now (Mon to Sat from 8:00 to 18:00). Leave us your message and we will reply first thing tomorrow."
+  },
+  "saludo": {
+    "es": "¡Hola! Gracias por escribir a Limpiezas Morales. Cuéntanos qué necesitas y en qué parte de Houston, TX estás. Si puedes, mándanos fotos de los cuartos o del área que quieres que limpiemos.",
+    "en": "Hi! Thanks for texting Limpiezas Morales. Tell us what you need and where in Houston, TX you are. If you can, send us photos of the rooms or area you want cleaned."
+  },
+  "link": {
+    "es": "https://wa.me/17135550147?text=Hola%2C%20vi%20su%20informaci%C3%B3n%20y%20quiero%20un%20precio.",
+    "en": "https://wa.me/17135550147?text=Hi%2C%20I%20saw%20your%20info%20and%20would%20like%20a%20price."
+  },
+  "boton_html": "<!-- Botón de WhatsApp: pégalo antes de </body> -->\n<a href=\"https://wa.me/17135550147?text=Hola%2C%20vi%20su%20informaci%C3%B3n%20y%20quiero%20un%20precio.\" target=\"_blank\" rel=\"noopener\" aria-label=\"Escríbenos por WhatsApp\"\n   style=\"position:fixed;right:20px;bottom:20px;z-index:9999;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#25D366;color:#fff;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)\">\n  Escríbenos por WhatsApp\n</a>",
+  "total_respuestas": 15,
+  "archivos": [
+    "perfil.md",
+    "catalogo.csv",
+    "respuestas-rapidas.md",
+    "ausencia-saludo.md",
+    "etiquetas.md",
+    "links.md",
+    "qr",
+    "boton-whatsapp.html",
+    "instalar.md"
+  ]
+}

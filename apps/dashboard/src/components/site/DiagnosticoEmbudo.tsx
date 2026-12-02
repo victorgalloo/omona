@@ -43,6 +43,7 @@ const COPY = {
     ctaMore: 'Ver cómo funciona',
     badge: { ok: 'OK', aviso: 'Aviso', brecha: 'Brecha' },
     err: 'Error de red al revisar el sitio.',
+    waLiga: { href: '/kit-whatsapp-business#generador', label: 'Haz gratis tu link de WhatsApp con el mensaje ya escrito' },
   },
   en: {
     title: 'Does your website answer in the first minute, in your customer’s language?',
@@ -64,6 +65,7 @@ const COPY = {
     ctaMore: 'See how it works',
     badge: { ok: 'Pass', aviso: 'Warn', brecha: 'Gap' },
     err: 'Network error while checking the website.',
+    waLiga: { href: '/en/whatsapp-business-kit#generador', label: 'Make your free WhatsApp link with a pre-written message' },
   },
 };
 
@@ -266,6 +268,13 @@ export function DiagnosticoEmbudo({
                   <p className="text-body font-semibold text-obsidian">{c.control}</p>
                   <p className="mt-0.5 break-words text-base text-charcoal">{c.detalle}</p>
                   {c.estado !== 'ok' && <p className="mt-1 text-base text-stone">→ {c.recomendacion}</p>}
+                  {c.id === 'contexto-precargado' && c.estado !== 'ok' && (
+                    <p className="mt-1 text-base">
+                      <a href={t.waLiga.href} className="liga" data-liga="kit-whatsapp">
+                        {t.waLiga.label} →
+                      </a>
+                    </p>
+                  )}
                 </div>
                 <span className="text-base text-stone sm:text-right">
                   {c.base}% {t.baseLabel}

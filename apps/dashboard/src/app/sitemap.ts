@@ -206,6 +206,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/kit-whatsapp-business', '/en/whatsapp-business-kit'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/kit-whatsapp-business`,
+          'es-US': `${baseUrl}/kit-whatsapp-business`,
+          'en-US': `${baseUrl}/en/whatsapp-business-kit`,
+          en: `${baseUrl}/en/whatsapp-business-kit`,
+          'x-default': `${baseUrl}/kit-whatsapp-business`,
+        },
+      },
+    })),
     ...['/agente-ficha-google', '/en/google-my-business-management'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

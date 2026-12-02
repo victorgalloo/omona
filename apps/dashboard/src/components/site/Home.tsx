@@ -945,6 +945,7 @@ const CON_PRECIO: { href: string; label: string; precio: string; linea: string }
   { href: '/agente-ficha-google', label: 'Agente de tu ficha', precio: 'USD 99 al mes', linea: 'Contesta cada reseña en el idioma del cliente.' },
   { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149 una vez', linea: 'Los archivos corregidos de tu sitio.' },
   { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49 una vez', linea: 'Expediente de apelación en español e inglés.' },
+  { href: '/kit-whatsapp-business', label: 'Kit de WhatsApp Business', precio: 'USD 49 una vez', linea: 'Tu WhatsApp listo en dos idiomas, con link y QR.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
