@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:00:29.614Z",
+  "generatedAt": "2026-12-02T14:00:46.038Z",
   "author": "victorgalloo",
   "stats": {
     "prs": 10,
@@ -233,9 +233,9 @@
       "number": 146546,
       "title": "[Bug]: Bedrock (anthropic_messages): AWS_PROFILE + AWS_BEARER_TOKEN_BEDROCK in a profile crashes AnthropicBedrock with \"Cannot specify both api_key and AWS credentials\"",
       "url": "https://github.com/NousResearch/hermes-agent/issues/146546",
-      "state": "open",
+      "state": "closed",
       "createdAt": "2026-10-29T15:49:02Z",
-      "closedAt": null,
+      "closedAt": "2026-12-01T21:11:48Z",
       "es": "Reporte: en Bedrock, AWS_PROFILE + AWS_BEARER_TOKEN_BEDROCK en un mismo perfil tumbaba el cliente AnthropicBedrock.",
       "en": "Report: on Bedrock, AWS_PROFILE + AWS_BEARER_TOKEN_BEDROCK in one profile crashed the AnthropicBedrock client.",
       "fixedBy": {
@@ -264,7 +264,7 @@
       "description": "Cobro de inscripciones escolares con CoDi desde WhatsApp · Hackatón México 2026 (León)",
       "language": "TypeScript",
       "license": "MIT",
-      "pushedAt": "2026-12-01T13:20:49Z",
+      "pushedAt": "2026-12-02T13:45:07Z",
       "stars": 0,
       "es": "Cobro de inscripciones escolares con CoDi desde WhatsApp. Proyecto para el Hackatón México 2026 (León), licencia MIT.",
       "en": "School enrollment payments with CoDi (Mexico's instant-payment rail) from WhatsApp. Built for Hackatón México 2026 (León), MIT license."
