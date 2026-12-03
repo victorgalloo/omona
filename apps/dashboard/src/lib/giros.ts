@@ -4,8 +4,10 @@
  * ChatGPT cita páginas de SERVICIO con título = servicio + público + lugar,
  * FAQPage y hreflang. Cada giro lleva solo el dato propio que la medición sí
  * separa (`por_categoria` de medicion_embudo_us_hispanos.json y
- * medicion_precios_handoff_us.json, ~/.hermes/omona/comercial/). Sin `Offer`
- * ni precio: Omona no ha publicado uno para el Área 01. Cero sector educativo.
+ * medicion_precios_handoff_us.json, ~/.hermes/omona/comercial/). Precio = el de
+ * los planes de empleados digitales (`PLANES` en portada.ts, desde USD 250 al
+ * mes, 2-dic-2026): la FAQ «¿Cuánto cuesta?» y el `AggregateOffer` del JSON-LD
+ * salen de ahí. Cero sector educativo.
  *
  * Cifras de construcción (medición 26 y 28-nov-2026, cámaras hispanas FWHCC TX +
  * SHCCNJ NJ): 75 portadas activas (embudo) y 71 con texto (precios); 69 con
@@ -195,6 +197,10 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
         a: 'La primera pregunta separa la emergencia. Si hay agua saliendo, gas, chispas o una casa sin calefacción, el agente avisa de inmediato a la persona de guardia y le da al cliente la indicación de seguridad; no intenta resolverla por mensaje.',
       },
       {
+        q: '¿Cuánto cuesta?',
+        a: 'Va incluida en los planes de empleados digitales: USD 250, 500 o 1,000 al mes, con la instalación incluida. El de USD 250 trae una recepcionista y unas 1,000 conversaciones al mes.',
+      },
+      {
         q: '¿Cómo sé cómo está hoy mi sitio?',
         a: 'Con el verificador gratuito de respuesta rápida: en 2 segundos revisa 7 controles (texto inmediato, mensaje precargado, clic para llamar, formulario, agenda, español e inglés) y los compara con 593 negocios hispanos de EE. UU.',
       },
@@ -333,6 +339,10 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
       {
         q: 'What happens with an emergency at night?',
         a: 'The first question separates emergencies. If water is leaking, there is gas, sparks or a house without heat, the agent alerts the on-call person immediately and gives the customer the safety instruction; it does not try to solve it by text.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'It is included in the digital employee plans: USD 250, 500 or 1,000 a month, setup included. The USD 250 plan comes with one receptionist and about 1,000 conversations a month.',
       },
       {
         q: 'How do I see where my website stands today?',
@@ -500,7 +510,7 @@ export const SEGUROS: Record<GiroLang, GiroTexto> = {
       },
       {
         q: '¿Cuánto cuesta?',
-        a: 'Todavía no hay un precio publicado. Depende de cuántos canales y cuántos mensajes atiende tu oficina. Escríbele a Victor y te dice cuánto sería para la tuya.',
+        a: 'Va incluida en los planes de empleados digitales: USD 250, 500 o 1,000 al mes, con la instalación incluida. El de USD 250 trae una recepcionista y unas 1,000 conversaciones al mes.',
       },
       {
         q: '¿Cómo sé cómo está hoy mi página?',
@@ -652,7 +662,7 @@ export const SEGUROS: Record<GiroLang, GiroTexto> = {
       },
       {
         q: 'How much does it cost?',
-        a: 'There is no published price yet. It depends on how many channels and messages your office handles. Email Victor and he will tell you what it would be for yours.',
+        a: 'It is included in the digital employee plans: USD 250, 500 or 1,000 a month, setup included. The USD 250 plan comes with one receptionist and about 1,000 conversations a month.',
       },
       {
         q: 'How do I see where my website stands today?',

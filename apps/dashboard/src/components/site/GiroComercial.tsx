@@ -1,7 +1,8 @@
 /**
  * Página de servicio por giro del Área 01 (/comercial-ia/<giro> ↔ /en/commercial-ai/<giro>).
  * Textos y cifras en lib/giros.ts. Franjas con divisores de 1 px (sin .ring-card),
- * FAQ visible = FAQPage del JSON-LD, Service sin Offer ni precio, areaServed US.
+ * FAQ visible = FAQPage del JSON-LD, Service con AggregateOffer = los planes de
+ * empleados digitales (`PLANES`, mensual en USD), areaServed US.
  */
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -10,7 +11,7 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import type { GiroLang, GiroTexto } from '@/lib/giros';
-import { IMPLEMENTAR } from '@/lib/portada';
+import { IMPLEMENTAR, PLANES } from '@/lib/portada';
 
 const liga =
   'liga underline underline-offset-4';
@@ -39,6 +40,9 @@ export function metadataGiro(par: Record<GiroLang, GiroTexto>, lang: GiroLang): 
     twitter: { card: 'summary_large_image', title: t.title, description: t.description },
   };
 }
+
+/** Precios mensuales de los planes (`PLANES` en portada.ts), en número: «USD 1,000 al mes» → 1000. */
+const PRECIOS_PLANES = PLANES.map((p) => Number(p.precio.replace(/[^0-9]/g, '')));
 
 export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>; lang: GiroLang }) {
   const t = par[lang];
@@ -83,6 +87,14 @@ export function GiroComercial({ par, lang }: { par: Record<GiroLang, GiroTexto>;
         availableLanguage: ['es', 'en'],
         audience: { '@type': 'BusinessAudience', audienceType: t.audiencia },
         url,
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'USD',
+          lowPrice: Math.min(...PRECIOS_PLANES),
+          highPrice: Math.max(...PRECIOS_PLANES),
+          offerCount: PRECIOS_PLANES.length,
+          url: en ? `${BASE}${IMPLEMENTAR.en.href}#planes` : `${BASE}/#planes`,
+        },
       },
       {
         '@type': 'FAQPage',

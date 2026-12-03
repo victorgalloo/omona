@@ -2,7 +2,7 @@
 title: "Bilingual answering service: AI in 60 seconds"
 description: "Bilingual answering service with AI for US small businesses: original data on 593 Hispanic chamber member sites, guardrails and a 7-day plan."
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-03
 tags: bilingual answering service, spanish answering service, ai receptionist, after-hours answering service, hispanic small business
 image: /blog/bilingual-answering-service-ai-small-business/primera-respuesta-camaras-hispanas.svg
 imageAlt: First-response channels on 593 US Hispanic chamber member homepages; 11.3% instant text, 25.5% bilingual, 3.5% both
@@ -85,5 +85,7 @@ The model (for example Claude on Amazon Bedrock) only writes the sentence; code 
 **Is an AI receptionist safe for a small business?** Only if prices, scope and dates are checked in code before each message is sent, and a person takes over on request. A prompt that says "be nice and sell" is not a guardrail.
 
 **Do I need WhatsApp or SMS?** Use the channel your customers already use. In our sample, 2.5% of homepages link to SMS and 2.2% to WhatsApp; a phone-only homepage (35.4%) loses every lead that prefers to text.
+
+**How much does a bilingual answering service cost?** Services with live receptionists usually charge per minute or per call. Ours is included in the [digital employee plans](/en/ai-implementation-services#planes): USD 250, 500 or 1,000 a month, setup included. The USD 250 plan covers about 1,000 conversations a month.
 
 More on the commercial side of [Omona's Commercial AI practice](/en/commercial-ai); for plumbing, HVAC, electrical and roofing, see the [bilingual answering service for contractors](/en/commercial-ai/contractors). Spanish version: [Recepcionista bilingüe con IA](/blog/recepcionista-bilingue-ia-negocios-latinos).

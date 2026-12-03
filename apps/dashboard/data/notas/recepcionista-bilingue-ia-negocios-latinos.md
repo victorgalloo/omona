@@ -2,7 +2,7 @@
 title: Recepcionista bilingüe con IA en 60 segundos
 description: Recepcionista y servicio de contestación bilingüe con IA para negocios latinos en EE. UU.: medición de 593 sitios hispanos, candados y plan de 7 días.
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-03
 tags: servicio de contestación bilingüe, recepcionista virtual bilingüe, agentes de ia para negocios, negocios latinos estados unidos, whatsapp
 image: /blog/recepcionista-bilingue-ia-negocios-latinos/primera-respuesta-camaras-hispanas.svg
 imageAlt: Canales de primera respuesta en 593 portadas de miembros de cámaras hispanas en EE. UU.; 11.3 % texto inmediato, 25.5 % bilingüe
@@ -87,5 +87,7 @@ El modelo (por ejemplo, Claude en Amazon Bedrock) solo redacta la frase; el cód
 **¿Es seguro un recepcionista con IA para un negocio pequeño?** Solo si precios, alcance y fechas se verifican en código antes de enviar cada mensaje, y una persona toma el control cuando se lo piden. Un prompt que dice «sé amable y vende» no es un candado.
 
 **¿Necesito WhatsApp o SMS?** Usa el canal que ya usan tus clientes. En nuestra muestra, el 2.5 % de las portadas enlaza a SMS y el 2.2 % a WhatsApp; una portada con solo teléfono (35.4 %) pierde a todo prospecto que prefiere escribir.
+
+**¿Cuánto cuesta una recepcionista que contesta en español e inglés?** Los servicios con personas suelen cobrar por minuto o por llamada. La nuestra va incluida en los [planes de empleados digitales](/#planes): USD 250, 500 o 1,000 al mes, con la instalación incluida. El de USD 250 cubre unas 1,000 conversaciones al mes.
 
 Más sobre el área de [procesos comerciales + IA de Omona](/comercial-ia); para plomería, HVAC, electricidad y techos, mira la [recepcionista bilingüe con IA para contratistas](/comercial-ia/contratistas). Versión en inglés: [Bilingual answering service with AI](/blog/bilingual-answering-service-ai-small-business).
