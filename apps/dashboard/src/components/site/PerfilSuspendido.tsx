@@ -216,7 +216,11 @@ const T = {
           Agente de ficha de Google
         </Link>
         , un programa que trabaja solo, publica cada semana y contesta cada reseña en su idioma; lo delicado te lo pregunta antes
-        por WhatsApp.
+        por WhatsApp. ¿Google te pide verificar con video y te lo rechaza?{' '}
+        <Link href="/verificacion-google-mi-negocio" className={ligaCls}>
+          Kit de verificación por video
+        </Link>{' '}
+        (USD 39).
       </>
     ),
     otro: { href: EN_PATH, label: 'English version' },
@@ -338,7 +342,12 @@ const T = {
         <Link href="/en/google-my-business-management" className={ligaCls}>
           Google My Business Management Agent
         </Link>{' '}
-        posts every week and replies to every review in its language, and asks you on WhatsApp before anything sensitive.
+        posts every week and replies to every review in its language, and asks you on WhatsApp before anything sensitive. Google keeps
+        rejecting your verification video?{' '}
+        <Link href="/en/google-my-business-verification" className={ligaCls}>
+          Video Verification Kit
+        </Link>{' '}
+        (USD 39).
       </>
     ),
     otro: { href: ES_PATH, label: 'Versión en español' },

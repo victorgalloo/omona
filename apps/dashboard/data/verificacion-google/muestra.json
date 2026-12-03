@@ -1,0 +1,101 @@
+{
+  "_nota": "Generado por ~/.hermes/omona/pmf/entrega/p-008/generar.py muestra --escribir. No lo edites a mano.",
+  "caso": {
+    "atiende": "domicilio",
+    "letrero": "casa",
+    "direccion": "oculta",
+    "pidio": "video",
+    "rechazos": "2-3",
+    "motivo": "alrededores",
+    "nombre": "igual",
+    "zona": "menos2h",
+    "cambio": "nada",
+    "docs": "vehiculo,tarjetas,licencia,ein",
+    "negocio": "Garza Roofing",
+    "oficio": "roofing",
+    "ciudad": "San Antonio, TX",
+    "desde": "1-3"
+  },
+  "rechazos_texto": {
+    "es": "3 rechazos",
+    "en": "3 rejections"
+  },
+  "causa": "alrededores",
+  "situaciones": [
+    "muchos_rechazos",
+    "ein_visible"
+  ],
+  "guion_es": [
+    {
+      "t": "0–10 s",
+      "que": "Dónde operas",
+      "como": "Empieza en la esquina: el letrero de tu calle bien enfocado, el número de tu casa y algo de tu cuadra que se reconozca. Sin cortar, camina hacia tu casa."
+    },
+    {
+      "t": "10–20 s",
+      "que": "Que el negocio existe",
+      "como": "Enseña tu camioneta o tráiler rotulado, la escalera y los rollos de shingle o la lámina. Que se lea bien el nombre «Garza Roofing»."
+    },
+    {
+      "t": "20–30 s",
+      "que": "Tu herramienta en uso",
+      "como": "Haz algo de tu trabajo: carga la escalera o usa la pistola de clavos unos segundos."
+    },
+    {
+      "t": "30–40 s",
+      "que": "Que tú lo manejas",
+      "como": "Abre con tu llave la cochera o el cuarto donde guardas el equipo y enseña tu licencia o permiso del oficio con el nombre «Garza Roofing». Tapa con el dedo los números de cuenta, fiscales o de identificación."
+    },
+    {
+      "t": "40–45 s",
+      "que": "Cierre",
+      "como": "Termina otra vez en el nombre «Garza Roofing». No cortes: detén la grabación dentro de la app."
+    }
+  ],
+  "lista_es": [
+    "El nombre del perfil es el mismo de tu camioneta, licencia y facturas, letra por letra.",
+    "El tipo de negocio es el correcto: zona de servicio si vas con el cliente; local solo con letrero fijo.",
+    "Tu zona tiene 20 zonas o menos y no pasa de unas 2 horas de manejo.",
+    "Grabas en tu base (la dirección que diste a Google), de día y en tu horario.",
+    "Tienes a la mano un documento con el nombre exacto, con los números tapados.",
+    "Una sola toma de 30 segundos o más, sin cortes, desde la app en tu celular, con batería y señal.",
+    "Sin caras de otras personas ni datos privados."
+  ],
+  "guion_en": [
+    {
+      "t": "0–10 s",
+      "que": "Where you operate",
+      "como": "Start at the corner: your street sign in focus, the number of your home and something recognizable on your block. Without cutting, walk to your home."
+    },
+    {
+      "t": "10–20 s",
+      "que": "That the business exists",
+      "como": "Show your truck or trailer with your branding, your ladder and the shingle bundles or metal panels. Make sure the name “Garza Roofing” is easy to read."
+    },
+    {
+      "t": "20–30 s",
+      "que": "Your tools in use",
+      "como": "Do a bit of your work: load the ladder or use the nail gun for a few seconds."
+    },
+    {
+      "t": "30–40 s",
+      "que": "That you manage it",
+      "como": "Unlock the garage or room where you keep your equipment with your key and show your trade license or permit with the name “Garza Roofing”. Cover account, tax or ID numbers with your finger."
+    },
+    {
+      "t": "40–45 s",
+      "que": "Close",
+      "como": "End on the name “Garza Roofing” again. Don't cut: stop the recording inside the app."
+    }
+  ],
+  "lista_en": [
+    "The profile name matches your truck, license and invoices, letter by letter.",
+    "The business type is right: service area if you go to the customer; storefront only with a permanent sign.",
+    "Your area has 20 areas or fewer and stays within about 2 hours of driving.",
+    "You record at your base (the address you gave Google), in daylight and during your hours.",
+    "You have a document with the exact name at hand, numbers covered.",
+    "One take of 30 seconds or more, no cuts, from the app on your phone, with battery and signal.",
+    "No other people's faces or private info."
+  ],
+  "tipo": "domicilio"
+}

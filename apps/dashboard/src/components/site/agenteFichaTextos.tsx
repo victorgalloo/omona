@@ -107,6 +107,9 @@ export const T = {
       <>
         No levanta suspensiones: para eso está el <a href="/perfil-google-suspendido" className={ligaCls}>diagnóstico de Perfil de Google suspendido</a>.
       </>,
+      <>
+        ¿Google te pide verificar con video y te lo rechaza? <a href="/verificacion-google-mi-negocio" className={ligaCls}>Kit de verificación por video</a> (USD 39).
+      </>,
       'No borra reseñas ni le pide a nadie que cambie la suya.',
     ],
     politicaH: 'Lo que pide Google a quien administra tu ficha',
@@ -218,6 +221,9 @@ export const T = {
       'It does not create or verify profiles: yours must already be verified.',
       <>
         It does not lift suspensions: for that there is the <a href="/en/suspended-google-business-profile" className={ligaCls}>suspended Google Business Profile diagnosis</a>.
+      </>,
+      <>
+        Google keeps rejecting your verification video? <a href="/en/google-my-business-verification" className={ligaCls}>Video Verification Kit</a> (USD 39).
       </>,
       'It does not delete reviews or ask anyone to change theirs.',
     ],

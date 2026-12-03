@@ -282,6 +282,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/verificacion-google-mi-negocio', '/en/google-my-business-verification'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/verificacion-google-mi-negocio`,
+          'es-MX': `${baseUrl}/verificacion-google-mi-negocio`,
+          'en-US': `${baseUrl}/en/google-my-business-verification`,
+          en: `${baseUrl}/en/google-my-business-verification`,
+          'x-default': `${baseUrl}/verificacion-google-mi-negocio`,
+        },
+      },
+    })),
     ...['/kit-anti-desvio-pagos', '/en/wire-fraud-protection-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

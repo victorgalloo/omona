@@ -559,6 +559,16 @@ function Posicionamiento() {
             tipo: 'hecho',
             texto: (
               <>
+                <Link href="/verificacion-google-mi-negocio" className={ligaNombreCls}>¿Google rechaza tu video de verificación?</Link> Diagnóstico gratis y
+                guion de una sola toma en español e inglés
+              </>
+            ),
+            dato: 'USD 39 una vez',
+          },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
                 <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business
                 Hub, Bing y Yelp.
               </>
