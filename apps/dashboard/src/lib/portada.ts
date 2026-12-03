@@ -41,16 +41,18 @@ export const HERO_PLANES = 'Empleados digitales desde USD 250 al mes; te los ins
  * El renglón de la oferta en el héroe, bajo el campo, con liga a la sección de planes (`#planes`): qué hacen los
  * empleados digitales antes del precio. Ganó el torneo de la pieza `frase` del 2-dic-2026 (gerencia de copy, 7.17
  * contra 5.67 del texto anterior, 3 lectores por versión: «¿qué procesos?» y «¿qué me dan por 250?» eran las dudas).
+ * 3-dic-2026: ganó otro torneo (8.17 contra 7.0): dice las tareas con verbos de todos los días y que para WhatsApp y
+ * citas no hace falta página web (7 de 9 lectores solo tenían Facebook o WhatsApp y se sentían fuera).
  * Mismos hechos que `HERO_DESC`, `PLANES_INTRO` y la `linea` de defensa.
  */
 export const HERO_OFERTA =
-  'Empleados digitales que contestan clientes, confirman citas y frenan el correo falso que desvía tus pagos. Desde USD 250 al mes; te los instalamos.';
+  'Contestan tu WhatsApp, confirman citas y frenan correos falsos que te piden pagar a otra cuenta. Para tu WhatsApp y tus citas no necesitas página web. Desde USD 250 al mes; nosotros los instalamos.';
 
 /**
  * Renglón sobre el campo del héroe: por dónde se empieza. Sale de `HERO_DESC` («Empiezan por que te encuentren»),
  * para que el campo de «Revisa tu página gratis» no quede suelto bajo un titular que habla de inteligencia artificial.
  */
-export const HERO_CAMPO_INTRO = 'Mira cómo sales:';
+export const HERO_CAMPO_INTRO = '¿Tienes página web? Mira qué sale de ti en Google:';
 
 /**
  * Los giros, en el orden y con los textos de Victor (encargo del 2-dic-2026). Desde la pasada 2 del mismo día ya no van
@@ -98,8 +100,8 @@ export const HERO_TENSION = 'Si no sales cuando te buscan, tu cliente le compra 
  * puesta» cubre las dos, así que es cierto para los 56. Si re-mides, cambia este número junto con `BASE_VISIBILIDAD`.
  */
 export const HERO_DATO = {
-  texto: '56 de cada 100 negocios hispanos en EE. UU. no tienen bien puesto el resumen que el cliente lee en Google.',
-  fuente: { href: '/verificador-visibilidad-ia', label: 'Revisamos 595, nov. 2026' },
+  texto: '56 de cada 100 negocios hispanos en EE. UU. no tienen bien la frase que sale de ellos en Google.',
+  fuente: { href: '/verificador-visibilidad-ia', label: 'De 595 páginas que revisamos, nov. 2026' },
 };
 
 /**

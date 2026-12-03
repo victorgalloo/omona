@@ -676,7 +676,7 @@ function PieTramo({ id }: { id: string }) {
 }
 
 /** Ceja del héroe desde el 2-dic-2026 (encargo «Implementa inteligencia artificial en tu negocio»). */
-const CEJA_HERO = 'Empleados digitales: programas, no personas';
+const CEJA_HERO = 'Programas que hacen tareas de tu negocio';
 
 /**
  * Ceja de la sección del faro, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»); hasta el 2-dic-2026
