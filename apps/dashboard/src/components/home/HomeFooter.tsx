@@ -23,6 +23,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/conocimiento', label: 'Conocimiento' },
       { href: '/en/knowledge', label: 'Knowledge (EN)' },
       { href: '/blog', label: 'Blog' },
+      { href: '/casos/superleads', label: 'Caso SuperLeads' },
       { href: '/about', label: 'About' },
     ],
   },
@@ -58,6 +59,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
       { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
       { href: '/en/ai-visibility-checker', label: 'AI Visibility Checker (EN)' },
+      { href: '/en/case-studies/superleads', label: 'SuperLeads case' },
     ],
   },
   {

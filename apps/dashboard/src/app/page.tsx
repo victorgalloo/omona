@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { BarraAviso, TiraMarcas, Hero, Encuentran, Pestanas, Planes, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
+import { BarraAviso, TiraMarcas, Hero, CasoFranja, Encuentran, Pestanas, Planes, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
 import { HERO_FRASES, PLANES } from '@/lib/portada';
 import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
@@ -110,6 +110,8 @@ export default function LandingPage() {
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
         <TiraMarcas />
         <Hero />
+        {/* 3-dic-2026: la franja del caso SuperLeads, entre el héroe y la banda del faro. */}
+        <CasoFranja />
         <Encuentran />
         <Pestanas />
         <Planes />

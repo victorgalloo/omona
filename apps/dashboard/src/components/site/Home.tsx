@@ -19,6 +19,7 @@ import { ArrowDown, ArrowRight, Check, ChevronDown, Search } from 'lucide-react'
 import {
   AVISO,
   BOTON,
+  CASO_FRANJA,
   ENCUENTRAN_TITULAR,
   GIROS,
   HERO_CAMPO_INTRO,
@@ -806,6 +807,28 @@ export function Hero() {
         </p>
       </Wrap>
     </header>
+  );
+}
+
+/**
+ * 2a · Franja del caso SuperLeads (encargo del 3-dic-2026): justo debajo del héroe y antes de la banda azul del faro.
+ * Delgada, fondo blanco, línea de 1 px arriba y abajo; en computadora un solo renglón (ceja mono + frase + liga con
+ * flecha), en celular dos o tres. No es tarjeta: sin imagen ni logo. Texto en `CASO_FRANJA` (lib/portada.ts). El
+ * `pb` deja blanco antes de la banda (el héroe pide 72 px o más antes del azul).
+ */
+export function CasoFranja() {
+  return (
+    <section data-seccion="caso" aria-label={CASO_FRANJA.ceja} className="pb-[clamp(56px,5.5vw,80px)]">
+      <Wrap>
+        <p className="flex flex-col gap-y-1.5 border-y border-linea py-4 text-base text-obsidian lg:flex-row lg:items-baseline lg:justify-center lg:gap-x-5">
+          <span className="sello">{CASO_FRANJA.ceja}</span>
+          <span className="text-pretty">{CASO_FRANJA.texto}</span>
+          <Link href={CASO_FRANJA.liga.href} className="liga inline-flex w-fit items-center gap-1.5 whitespace-nowrap font-medium">
+            {CASO_FRANJA.liga.label} <Flecha />
+          </Link>
+        </p>
+      </Wrap>
+    </section>
   );
 }
 

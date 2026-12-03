@@ -260,6 +260,16 @@ export const IMPLEMENTAR = {
   en: { href: '/en/ai-implementation-services', label: 'AI implementation services for small business' },
 } as const;
 
+/**
+ * Franja del caso SuperLeads, justo debajo del héroe y antes de «Te encuentran.» (encargo del 3-dic-2026). Texto
+ * FINAL de `.encargo/caso.es.md`, versión 2 («Franja para la portada»): no se reescribe. Solo el nombre de SuperLeads, sin logo.
+ */
+export const CASO_FRANJA = {
+  ceja: 'Caso real',
+  texto: '45 agentes de inteligencia artificial trabajan en ventas en SuperLeads. Los dirige una persona.',
+  liga: { label: 'Ver el caso en video (1 min)', href: '/casos/superleads' },
+} as const;
+
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
 export const ALT_IMAGEN = `Omona: ${HERO_TITULO} ${HERO_GIROS_INTRO} ${HERO_PLANES}`;
 

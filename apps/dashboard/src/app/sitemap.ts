@@ -237,6 +237,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    // Caso SuperLeads y su índice (encargo del 3-dic-2026), cada pareja con hreflang recíproco.
+    ...[
+      ['/casos/superleads', '/en/case-studies/superleads', 0.9],
+      ['/casos', '/en/case-studies', 0.7],
+    ].flatMap(([es, en, priority]) =>
+      [es, en].map((p) => ({
+        url: `${baseUrl}${p}`,
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: priority as number,
+        alternates: {
+          languages: {
+            'es-US': `${baseUrl}${es}`,
+            'es-MX': `${baseUrl}${es}`,
+            'en-US': `${baseUrl}${en}`,
+            en: `${baseUrl}${en}`,
+            'x-default': `${baseUrl}${es}`,
+          },
+        },
+      })),
+    ),
     ...['/kit-fichas-bing-apple-yelp', '/en/bing-places-listing-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
