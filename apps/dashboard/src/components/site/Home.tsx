@@ -1208,11 +1208,12 @@ const EN_PLANES: { href: string; label: string; linea: string }[] = [
   { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento', linea: 'Para que no te dejen en visto.' },
   { href: '/agente-ficha-google', label: 'Agente de tu ficha', linea: 'Contesta cada reseña en el idioma del cliente.' },
 ];
-/** Lo de pago único: una fila de 3. */
+/** Lo de pago único: una fila de 4 (como «Gratis»). */
 const CON_PRECIO: { href: string; label: string; precio: string; linea: string }[] = [
   { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149 una vez', linea: 'Los archivos corregidos de tu sitio.' },
   { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49 una vez', linea: 'Expediente de apelación en español e inglés.' },
   { href: '/kit-whatsapp-business', label: 'Kit de WhatsApp Business', precio: 'USD 49 una vez', linea: 'Tu WhatsApp listo en dos idiomas, con link y QR.' },
+  { href: '/kit-fichas-bing-apple-yelp', label: 'Kit de fichas en Bing, Apple y Yelp', precio: 'USD 79 una vez', linea: 'Para que ChatGPT también te encuentre.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
@@ -1265,7 +1266,7 @@ export function Todo() {
           {SECCIONES.todo}
         </h2>
         {/* «Gratis» (fila de 4), «En los planes» (los dos agentes, sin precio, con la línea que manda a #planes) y
-            «Con precio» (lo de pago único, fila de 3). */}
+            «Con precio» (lo de pago único, fila de 4). */}
         <div className="mt-8 grid gap-8">
           <GrupoTodo
             sello={
@@ -1299,7 +1300,7 @@ export function Todo() {
             </ul>
           </GrupoTodo>
           <GrupoTodo sello="Con precio">
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {CON_PRECIO.map((g) => (
                 <TarjetaProducto key={g.href} {...g} />
               ))}

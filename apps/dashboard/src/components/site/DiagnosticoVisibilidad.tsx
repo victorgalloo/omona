@@ -56,6 +56,7 @@ const COPY = {
     ctaSub: 'Kit de visibilidad en IA bilingüe: los archivos y textos corregidos de tu sitio, en español e inglés, listos para subir. USD 149 una vez.',
     ctaBook: 'Pedir mi kit →',
     ctaMore: 'Escribir a victor@omona.tech',
+    fichas: 'Siguiente paso: tus fichas en Bing Places, Apple Maps y Yelp, para que ChatGPT también te encuentre. USD 79 una vez',
     err: 'Error de red al revisar el sitio.',
   },
   en: {
@@ -95,6 +96,7 @@ const COPY = {
     ctaSub: 'Bilingual AI Visibility Fix Kit: the corrected files and copy for your website, in Spanish and English, ready to upload. USD 149, one time.',
     ctaBook: 'Get my kit →',
     ctaMore: 'Email victor@omona.tech',
+    fichas: 'Next step: your Bing Places, Apple Maps and Yelp listings, so ChatGPT can find you too. USD 79, one time',
     err: 'Network error while checking the website.',
   },
 };
@@ -380,6 +382,14 @@ export function DiagnosticoVisibilidad({
               </a>
             </div>
           </div>
+          {/* p-005: siguiente paso desde el resultado del verificador (solo en su página; la portada no cambia). */}
+          {!campo && (
+            <p className="mt-4 text-body">
+              <a href={en ? '/en/bing-places-listing-kit' : '/kit-fichas-bing-apple-yelp'} className="font-medium text-obsidian underline underline-offset-4">
+                {t.fichas} →
+              </a>
+            </p>
+          )}
         </div>
       )}
     </section>
