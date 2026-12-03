@@ -48,7 +48,7 @@ const CAMPOS: Record<Lang, Campo[]> = {
         { v: 'en', l: 'Inglés' },
       ],
     },
-    { name: 'sitio', label: 'Sitio web (si tienes)', tipo: 'texto', placeholder: 'plomeriahernandez.com' },
+    { name: 'web', label: 'Sitio web (si tienes)', tipo: 'texto', placeholder: 'plomeriahernandez.com' },
     { name: 'servicios', label: 'Lo que más haces (opcional)', tipo: 'texto', placeholder: 'destape de drenajes y calentadores de agua' },
   ],
   en: [
@@ -73,7 +73,7 @@ const CAMPOS: Record<Lang, Campo[]> = {
         { v: 'en', l: 'English' },
       ],
     },
-    { name: 'sitio', label: 'Website (if you have one)', tipo: 'texto', placeholder: 'plomeriahernandez.com' },
+    { name: 'web', label: 'Website (if you have one)', tipo: 'texto', placeholder: 'plomeriahernandez.com' },
     { name: 'servicios', label: 'What you do most (optional)', tipo: 'texto', placeholder: 'drain cleaning and water heaters' },
   ],
 };
