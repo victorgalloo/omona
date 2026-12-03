@@ -77,6 +77,10 @@ const T = {
         <Link href="/blog/suplantacion-correo-dominios-parecidos" className={ligaCls}>
           dominio parecido al tuyo
         </Link>
+        . Antes de pagar:{' '}
+        <Link href="/blog/facturas-falsas-como-saber-si-una-es-falsa" className={ligaCls}>
+          cómo saber si una factura es falsa
+        </Link>
         .
       </>
     ),
@@ -160,6 +164,10 @@ const T = {
         comes from a{' '}
         <Link href="/blog/how-to-stop-email-spoofing-lookalike-domains" className={ligaCls}>
           look-alike domain
+        </Link>
+        . Before you pay:{' '}
+        <Link href="/blog/fake-invoice-email-what-to-check-before-paying" className={ligaCls}>
+          how to spot a fake invoice email
         </Link>
         .
       </>
