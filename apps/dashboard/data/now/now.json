@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02T14:00:46.114Z",
-  "updated": "2026-11-30",
+  "generatedAt": "2026-12-03T14:00:46.620Z",
+  "updated": "2026-12-02",
   "foco": [
     {
-      "es": "10 pull requests esperando revisión en Hermes Agent y Strands Agents.",
-      "en": "10 pull requests awaiting review in Hermes Agent and Strands Agents.",
+      "es": "11 pull requests esperando revisión en Hermes Agent y Strands Agents.",
+      "en": "11 pull requests awaiting review in Hermes Agent and Strands Agents.",
       "url": "https://omona.tech/open-source"
     },
     {
@@ -19,6 +19,46 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-02",
+      "kind": "pr",
+      "es": "Abrí agentcore-samples#2451: fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "en": "Opened agentcore-samples#2451: fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "url": "https://github.com/awslabs/agentcore-samples/pull/2451",
+      "ref": "awslabs/agentcore-samples#2451"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "nota",
+      "es": "Appointment Reminder Texts That Cut No-Shows",
+      "en": "Appointment Reminder Texts That Cut No-Shows (note in Spanish)",
+      "url": "https://omona.tech/blog/appointment-reminder-text-templates",
+      "ref": "nota:appointment-reminder-text-templates"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "nota",
+      "es": "Mensajes de seguimiento a clientes: 20 ejemplos",
+      "en": "Mensajes de seguimiento a clientes: 20 ejemplos (note in Spanish)",
+      "url": "https://omona.tech/blog/mensajes-de-seguimiento-a-clientes",
+      "ref": "nota:mensajes-de-seguimiento-a-clientes"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "nota",
+      "es": "Quote follow up: 20 text examples, EN + ES",
+      "en": "Quote follow up: 20 text examples, EN + ES (note in Spanish)",
+      "url": "https://omona.tech/blog/quote-follow-up-text-examples",
+      "ref": "nota:quote-follow-up-text-examples"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "nota",
+      "es": "Recordatorio y mensaje de confirmación de cita",
+      "en": "Recordatorio y mensaje de confirmación de cita (note in Spanish)",
+      "url": "https://omona.tech/blog/recordatorio-y-mensaje-de-confirmacion-de-cita",
+      "ref": "nota:recordatorio-y-mensaje-de-confirmacion-de-cita"
+    },
     {
       "date": "2026-11-30",
       "kind": "pr",
@@ -298,46 +338,6 @@
       "en": "Credenciales de AWS Bedrock en Hermes Agent (note in Spanish)",
       "url": "https://omona.tech/blog/bedrock-credenciales-hermes-agent",
       "ref": "nota:bedrock-credenciales-hermes-agent"
-    },
-    {
-      "date": "2026-11-22",
-      "kind": "sitio",
-      "es": "omona.tech pasa a ser mi laboratorio open source: aportes, notas y esta bitácora, sin producto.",
-      "en": "omona.tech becomes my open-source lab: contributions, notes and this log, no product.",
-      "url": "https://omona.tech",
-      "ref": "manual:2026-11-22:sitio"
-    },
-    {
-      "date": "2026-11-21",
-      "kind": "nota",
-      "es": "Normalizar volumen TTS en notas de voz (-16 LUFS)",
-      "en": "Normalizar volumen TTS en notas de voz (-16 LUFS) (note in Spanish)",
-      "url": "https://omona.tech/blog/normalizar-volumen-tts-notas-de-voz",
-      "ref": "nota:normalizar-volumen-tts-notas-de-voz"
-    },
-    {
-      "date": "2026-11-20",
-      "kind": "pr",
-      "es": "Abrí hermes-agent#158458: Los scripts de build de Node ya corren desde un checkout con symlink (antes salían en 0 sin hacer nada).",
-      "en": "Opened hermes-agent#158458: Node build scripts now run from a symlinked checkout (they used to exit 0 without doing anything).",
-      "url": "https://github.com/NousResearch/hermes-agent/pull/158458",
-      "ref": "NousResearch/hermes-agent#158458"
-    },
-    {
-      "date": "2026-11-19",
-      "kind": "pr",
-      "es": "Abrí hermes-agent#158100: /bg enviado como respuesta a un mensaje ahora le pasa ese mensaje al agente en segundo plano como contexto.",
-      "en": "Opened hermes-agent#158100: /bg sent as a reply now gives the background agent the replied-to message as context.",
-      "url": "https://github.com/NousResearch/hermes-agent/pull/158100",
-      "ref": "NousResearch/hermes-agent#158100"
-    },
-    {
-      "date": "2026-11-19",
-      "kind": "pr",
-      "es": "Abrí hermes-agent#157956: Opción tts.normalize_loudness: un pase de ffmpeg loudnorm a -16 LUFS para que cada nota de voz suene al mismo volumen.",
-      "en": "Opened hermes-agent#157956: Opt-in tts.normalize_loudness: one ffmpeg loudnorm pass to -16 LUFS so every voice note plays at the same volume.",
-      "url": "https://github.com/NousResearch/hermes-agent/pull/157956",
-      "ref": "NousResearch/hermes-agent#157956"
     }
   ]
 }

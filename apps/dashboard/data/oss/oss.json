@@ -1,17 +1,37 @@
 {
-  "generatedAt": "2026-12-02T14:00:46.038Z",
+  "generatedAt": "2026-12-03T14:00:46.529Z",
   "author": "victorgalloo",
   "stats": {
-    "prs": 10,
+    "prs": 11,
     "merged": 0,
-    "open": 10,
+    "open": 11,
     "closed": 0,
     "repos": 4,
     "issues": 2,
-    "additions": 618,
-    "deletions": 56
+    "additions": 677,
+    "deletions": 71
   },
   "prs": [
+    {
+      "key": "awslabs/agentcore-samples#2451",
+      "repo": "awslabs/agentcore-samples",
+      "number": 2451,
+      "title": "fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "url": "https://github.com/awslabs/agentcore-samples/pull/2451",
+      "state": "open",
+      "createdAt": "2026-12-03T04:09:54Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "additions": 59,
+      "deletions": 15,
+      "changedFiles": 3,
+      "comments": 0,
+      "fixes": null,
+      "area": null,
+      "es": "fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "en": "fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "post": null
+    },
     {
       "key": "awslabs/agentcore-samples#2424",
       "repo": "awslabs/agentcore-samples",
@@ -264,7 +284,7 @@
       "description": "Cobro de inscripciones escolares con CoDi desde WhatsApp · Hackatón México 2026 (León)",
       "language": "TypeScript",
       "license": "MIT",
-      "pushedAt": "2026-12-02T13:45:07Z",
+      "pushedAt": "2026-12-03T13:21:57Z",
       "stars": 0,
       "es": "Cobro de inscripciones escolares con CoDi desde WhatsApp. Proyecto para el Hackatón México 2026 (León), licencia MIT.",
       "en": "School enrollment payments with CoDi (Mexico's instant-payment rail) from WhatsApp. Built for Hackatón México 2026 (León), MIT license."
