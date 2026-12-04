@@ -134,7 +134,7 @@ function Cita({ r, lang }: { r: Regla; lang: Lang }) {
   );
 }
 
-export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: string }) {
+export function DiagnosticoPerfilSuspendido({ lang, ruta, precio }: { lang: Lang; ruta: string; precio?: number }) {
   const t = TXT[lang];
   const es = lang === 'es';
   const [resp, setResp] = useState<Respuestas>(INICIAL);
@@ -331,7 +331,7 @@ export function DiagnosticoPerfilSuspendido({ lang, ruta }: { lang: Lang; ruta: 
         </h2>
         <p className="mt-2 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
         <p className="mt-1 mb-6 text-base text-stone">{causas ? t.conDiag : t.sinDiag}</p>
-        <FormularioInteres lang={lang} producto={PRODUCTO} ruta={ruta} campos={t.campos} boton={t.boton} extra={extra} />
+        <FormularioInteres lang={lang} producto={PRODUCTO} ruta={ruta} campos={t.campos} boton={t.boton} extra={extra} pago={precio ? { usd: precio } : undefined} />
       </section>
     </>
   );

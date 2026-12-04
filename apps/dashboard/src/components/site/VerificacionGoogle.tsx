@@ -414,7 +414,7 @@ export function VerificacionGooglePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <DiagnosticoVerificacion lang={lang} ruta={t.path} titulo={t.diagH} sub={t.diagSub}>
+        <DiagnosticoVerificacion lang={lang} ruta={t.path} titulo={t.diagH} sub={t.diagSub} precio={PRECIO}>
           <section className="py-10 sm:py-12" aria-labelledby="muestra">
             <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
               <h2 id="muestra" className={`${h2Cls} scroll-mt-20`}>

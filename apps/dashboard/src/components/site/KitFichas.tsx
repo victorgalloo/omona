@@ -433,7 +433,7 @@ export function KitFichasPage({ lang }: { lang: Lang }) {
                 {t.pedirH}
               </h2>
               <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
-              <FormularioInteres lang={lang} producto={PRODUCTO} ruta={t.path} campos={CAMPOS[lang]} boton={t.pedir} />
+              <FormularioInteres lang={lang} producto={PRODUCTO} ruta={t.path} campos={CAMPOS[lang]} boton={t.pedir} pago={{ usd: PRECIO }} />
             </section>
           </div>
         </section>

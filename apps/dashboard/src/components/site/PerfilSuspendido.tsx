@@ -483,7 +483,7 @@ export function PerfilSuspendidoPage({ lang }: { lang: Lang }) {
               {t.diagH}
             </h2>
             <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.diagSub}</p>
-            <DiagnosticoPerfilSuspendido lang={lang} ruta={t.path} />
+            <DiagnosticoPerfilSuspendido lang={lang} ruta={t.path} precio={PRECIO} />
           </div>
         </section>
 

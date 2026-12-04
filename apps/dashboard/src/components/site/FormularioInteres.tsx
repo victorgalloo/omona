@@ -5,6 +5,9 @@ import { useEffect, useState } from 'react';
 /**
  * Formulario de solicitud de un producto → POST /api/interes (Worker `omona-interes`, aviso a Victor).
  * Reusable: cada producto pasa sus campos. `dominio` se llena solo con ?dominio= (lo manda el verificador).
+ * Kits de pago único: con `pago` aparece además «Pagar USD … con tarjeta» (POST /api/pago → Stripe Checkout con los
+ * mismos datos), SOLO si GET /api/pago dice activo: true. Si no, el formulario queda igual que siempre. Stripe
+ * devuelve a la misma página con ?pago=ok o ?pago=cancelado (#pedir) y aquí se enseña el mensaje.
  */
 
 type Lang = 'es' | 'en';
@@ -34,7 +37,13 @@ const TXT = {
       autorizacion: 'Solo atendemos al dueño o administrador del dominio: marca la casilla.',
       tope: 'Demasiados envíos seguidos. Intenta en unos minutos o escribe a victor@omona.tech.',
       otro: 'No se pudo enviar. Escribe a victor@omona.tech.',
+      pago: 'No se pudo abrir el pago. Intenta otra vez o manda la solicitud.',
     } as Record<string, string>,
+    pagar: (usd: number) => `Pagar USD ${usd} con tarjeta`,
+    abriendo: 'Abriendo el pago…',
+    pagoNota: 'Pagas en la página de Stripe y vuelves aquí.',
+    pagado: 'Gracias. En cuanto Stripe confirme tu pago te escribimos a tu correo con los siguientes pasos.',
+    cancelado: 'No se hizo ningún cargo. Puedes intentar otra vez o mandar la solicitud.',
   },
   en: {
     correo: 'Your email',
@@ -57,7 +66,13 @@ const TXT = {
       autorizacion: 'We only work with the owner or administrator of the domain: tick the box.',
       tope: 'Too many submissions in a row. Try again in a few minutes or email victor@omona.tech.',
       otro: 'Could not send. Email victor@omona.tech.',
+      pago: 'Could not open the payment page. Try again or send the request.',
     } as Record<string, string>,
+    pagar: (usd: number) => `Pay USD ${usd} by card`,
+    abriendo: 'Opening payment…',
+    pagoNota: "You pay on Stripe's page and come back here.",
+    pagado: 'Thank you. As soon as Stripe confirms your payment, we will email you with the next steps.',
+    cancelado: 'No charge was made. You can try again or send the request.',
   },
 };
 
@@ -72,6 +87,7 @@ export function FormularioInteres({
   boton,
   casilla,
   extra,
+  pago,
 }: {
   lang: Lang;
   producto: string;
@@ -82,11 +98,40 @@ export function FormularioInteres({
   casilla?: { name: string; label: string; error?: string };
   /** Datos que la página ya tiene (p. ej. respuestas de un diagnóstico): viajan con la solicitud. */
   extra?: Record<string, string>;
+  /** Kit de pago único: precio en dólares que ya publica la página. El botón solo sale si el cobro está activo. */
+  pago?: { usd: number };
 }) {
   const t = TXT[lang];
   const [vals, setVals] = useState<Record<string, string>>({});
-  const [estado, setEstado] = useState<'listo' | 'enviando' | 'ok'>('listo');
+  const [estado, setEstado] = useState<'listo' | 'enviando' | 'ok' | 'pagando' | 'pagado'>('listo');
   const [error, setError] = useState<string | null>(null);
+  const [cobro, setCobro] = useState(false);
+  const [cancelado, setCancelado] = useState(false);
+
+  // Cobro con tarjeta: el botón aparece solo si el Worker ya tiene las llaves. Al volver de Stripe, el mensaje.
+  const usdPago = pago?.usd;
+  useEffect(() => {
+    if (!usdPago) return;
+    const q = new URLSearchParams(window.location.search);
+    const vuelta = q.get('pago');
+    if (vuelta === 'ok' || vuelta === 'cancelado') {
+      if (vuelta === 'ok') setEstado('pagado');
+      else setCancelado(true);
+      q.delete('pago');
+      const resto = q.toString();
+      window.history.replaceState(null, '', `${window.location.pathname}${resto ? `?${resto}` : ''}${window.location.hash}`);
+    }
+    let vivo = true;
+    fetch('/api/pago')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { activo?: unknown } | null) => {
+        if (vivo && j?.activo === true) setCobro(true);
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, [usdPago]);
 
   // Prellenado desde la URL (?dominio=…&proveedor=…): lo mandan los verificadores. Una opción solo si existe.
   useEffect(() => {
@@ -106,6 +151,7 @@ export function FormularioInteres({
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
+    const conPago = Boolean(pago && cobro && (e.nativeEvent as SubmitEvent).submitter?.hasAttribute('data-pago'));
     const f = new FormData(e.currentTarget);
     const datos: Record<string, string> = { ...(extra || {}) };
     for (const c of campos) datos[c.name] = String(f.get(c.name) || '').trim();
@@ -115,6 +161,34 @@ export function FormularioInteres({
         return;
       }
       datos[casilla.name] = 'sí';
+    }
+    if (conPago) {
+      setEstado('pagando');
+      try {
+        const r = await fetch('/api/pago', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            producto,
+            idioma: lang,
+            correo: String(f.get('correo') || ''),
+            campos: { ...datos, idioma_pagina: lang },
+            mensaje: String(f.get('mensaje') || ''),
+            privacidad: f.get('privacidad') === 'on',
+            sitio: String(f.get('sitio') || ''),
+          }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { ok?: boolean; motivo?: string; url?: string };
+        if (r.ok && j.ok && typeof j.url === 'string' && j.url.startsWith('https://checkout.stripe.com/')) {
+          window.location.assign(j.url);
+          return;
+        }
+        setError(t.error[j.motivo || ''] || t.error.pago);
+      } catch {
+        setError(t.error.pago);
+      }
+      setEstado('listo');
+      return;
     }
     setEstado('enviando');
     try {
@@ -142,6 +216,14 @@ export function FormularioInteres({
       setError(t.error.otro);
     }
     setEstado('listo');
+  }
+
+  if (estado === 'pagado') {
+    return (
+      <p role="status" className="ring-card px-5 py-6 text-body leading-[1.5] text-obsidian sm:px-6">
+        ✓ {t.pagado}
+      </p>
+    );
   }
 
   if (estado === 'ok') {
@@ -205,9 +287,24 @@ export function FormularioInteres({
         <span>{t.privacidad}</span>
       </label>
       <div className="sm:col-span-2">
-        <button type="submit" disabled={estado === 'enviando'} className="btn-fill">
-          {estado === 'enviando' ? t.enviando : boton}
-        </button>
+        {pago && cobro ? (
+          <>
+            {cancelado && <p className="mb-3 text-base text-obsidian">{t.cancelado}</p>}
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="submit" data-pago="" disabled={estado !== 'listo'} className="btn-fill">
+                {estado === 'pagando' ? t.abriendo : t.pagar(pago.usd)}
+              </button>
+              <button type="submit" disabled={estado !== 'listo'} className="btn-ghost">
+                {estado === 'enviando' ? t.enviando : boton}
+              </button>
+            </div>
+            <p className="mt-2 text-base text-grafito">{t.pagoNota}</p>
+          </>
+        ) : (
+          <button type="submit" disabled={estado === 'enviando'} className="btn-fill">
+            {estado === 'enviando' ? t.enviando : boton}
+          </button>
+        )}
         {error && <p className="mt-3 border-l-2 border-obsidian pl-3 text-base text-obsidian">× {error}</p>}
       </div>
     </form>

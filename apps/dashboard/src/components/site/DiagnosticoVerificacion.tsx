@@ -133,12 +133,15 @@ export function DiagnosticoVerificacion({
   titulo,
   sub,
   children,
+  precio,
 }: {
   lang: Lang;
   ruta: string;
   titulo: string;
   sub: string;
   children?: ReactNode;
+  /** Precio en dólares que publica la página (botón de pago con tarjeta cuando el cobro está activo). */
+  precio?: number;
 }) {
   const t = TXT[lang];
   const es = lang === 'es';
@@ -337,7 +340,7 @@ export function DiagnosticoVerificacion({
           </h2>
           <p className="mt-2 max-w-[72ch] text-base text-charcoal">{t.pedirSub}</p>
           <p className="mt-1 mb-6 text-base text-stone">{hecho ? t.conDiag : t.sinDiag}</p>
-          <FormularioInteres lang={lang} producto={PRODUCTO} ruta={ruta} campos={campos} boton={t.boton} extra={extra} />
+          <FormularioInteres lang={lang} producto={PRODUCTO} ruta={ruta} campos={campos} boton={t.boton} extra={extra} pago={precio ? { usd: precio } : undefined} />
         </div>
       </section>
     </>

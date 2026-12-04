@@ -397,7 +397,7 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
               {t.pedirH}
             </h2>
             <p className="mt-2 mb-6 text-base text-charcoal">{t.pedirSub}</p>
-            <FormularioInteres lang={lang} producto={PRODUCTO} ruta={t.path} campos={t.campos} boton={t.pedir} />
+            <FormularioInteres lang={lang} producto={PRODUCTO} ruta={t.path} campos={t.campos} boton={t.pedir} pago={{ usd: PRECIO }} />
             <p className="mt-8 text-base text-stone">
               <Link href={t.otro.href} className="liga">
                 {t.otro.label} →
