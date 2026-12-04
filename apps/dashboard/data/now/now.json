@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T14:00:46.620Z",
-  "updated": "2026-12-02",
+  "generatedAt": "2026-12-04T14:00:28.087Z",
+  "updated": "2026-12-03",
   "foco": [
     {
       "es": "11 pull requests esperando revisión en Hermes Agent y Strands Agents.",
@@ -19,6 +19,22 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-03",
+      "kind": "nota",
+      "es": "Facturas falsas: cómo saber si una es falsa",
+      "en": "Facturas falsas: cómo saber si una es falsa (note in Spanish)",
+      "url": "https://omona.tech/blog/facturas-falsas-como-saber-si-una-es-falsa",
+      "ref": "nota:facturas-falsas-como-saber-si-una-es-falsa"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "nota",
+      "es": "Fake invoice email: what to check before paying",
+      "en": "Fake invoice email: what to check before paying (note in Spanish)",
+      "url": "https://omona.tech/blog/fake-invoice-email-what-to-check-before-paying",
+      "ref": "nota:fake-invoice-email-what-to-check-before-paying"
+    },
     {
       "date": "2026-12-02",
       "kind": "pr",
@@ -322,22 +338,6 @@
       "en": "Opened harness-sdk#6468: The TypeScript http_request tool reports its own timeout message instead of Node's generic abort error.",
       "url": "https://github.com/strands-agents/harness-sdk/pull/6468",
       "ref": "strands-agents/harness-sdk#6468"
-    },
-    {
-      "date": "2026-11-22",
-      "kind": "nota",
-      "es": "Jerarquía de agentes y subagentes en producción",
-      "en": "Jerarquía de agentes y subagentes en producción (note in Spanish)",
-      "url": "https://omona.tech/blog/agentes-en-jerarquia-gerentes-subagentes",
-      "ref": "nota:agentes-en-jerarquia-gerentes-subagentes"
-    },
-    {
-      "date": "2026-11-22",
-      "kind": "nota",
-      "es": "Credenciales de AWS Bedrock en Hermes Agent",
-      "en": "Credenciales de AWS Bedrock en Hermes Agent (note in Spanish)",
-      "url": "https://omona.tech/blog/bedrock-credenciales-hermes-agent",
-      "ref": "nota:bedrock-credenciales-hermes-agent"
     }
   ]
 }
