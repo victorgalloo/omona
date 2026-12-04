@@ -152,6 +152,20 @@ export function HomeFooter({ trasBanda = false }: { trasBanda?: boolean } = {}) 
           </a>
         </p>
 
+        {/* Ficha en el directorio PickAnAgency (frente 4, enlaces): su liga de vuelta en el pie de la portada vuelve dofollow la que apunta a omona.tech. */}
+        <p className="mt-2 text-base text-obsidian">
+          Estamos en{' '}
+          <a
+            href="https://www.pickanagency.com/agencies/omona?ref=pa-859f84a8a0c45d615c1a33a2bb7dafb3"
+            target="_blank"
+            rel="noopener"
+            className="liga"
+          >
+            Pick an Agency
+          </a>
+          .
+        </p>
+
         {/* Copyright y aviso legal en tinta (antes en #404040). */}
         <div className="mt-4 flex flex-col gap-2 text-base text-obsidian sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Omona · León, México</p>
