@@ -37,6 +37,7 @@ export const PERSON_SAME_AS = [
   REDES.github,
   'https://victorgalloo.github.io/',
   REDES.builder,
+  'https://dev.to/victorgallomx',
 ];
 
 export const PERSON_REF = { '@id': PERSON_ID };
