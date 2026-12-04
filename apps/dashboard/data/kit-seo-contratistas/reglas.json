@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "nota": "Reglas y plantillas del Kit de SEO para contratistas (p-010). Las leen IGUAL la página (src/lib/kitSeo.ts, generador en el navegador) y la entrega (~/.hermes/omona/pmf/entrega/p-010/generar.py). Cambia una plantilla aquí, nunca en el TSX ni en el .py. Marcadores: {negocio} {servicio} {Servicio} {ciudad} {estado} {telefono} {oficio} {oficio_art} {que} {trabajo} {detalle} {idiomas} {ciudades}.",
+  "topes": {
+    "servicios": 10,
+    "ciudades": 15,
+    "title_max": 58,
+    "meta_min": 80,
+    "meta_max": 155,
+    "dueno_min": 40,
+    "dueno_max": 600,
+    "repetido_max": 0.5
+  },
+  "repetido_nota": "Candado contra páginas casi iguales (doorway pages): de cada página de ciudad, máximo el 50 % del texto (contado en letras, frase por frase) puede estar en frases idénticas de otra página de ciudad del mismo kit, con la ciudad y el estado cambiados por la misma marca. generar.py lo revisa en cada kit (sale 2 y dice qué ciudad necesita más texto del dueño) y --self-test lo prueba.",
+  "fuentes": {
+    "spam": "https://developers.google.com/search/docs/essentials/spam-policies#doorways",
+    "titulos": "https://developers.google.com/search/docs/appearance/title-link",
+    "descripcion": "https://developers.google.com/search/docs/appearance/snippet",
+    "datos_negocio": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
+    "idiomas": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+    "indexar": "https://support.google.com/webmasters/answer/9012289"
+  },
+  "idiomas": {
+    "es_en": {
+      "en": "We speak English and Spanish.",
+      "es": "Hablamos español e inglés."
+    },
+    "en": {
+      "en": "",
+      "es": ""
+    },
+    "es": {
+      "en": "",
+      "es": ""
+    }
+  },
+  "giros": {
+    "roofing": {
+      "es": "Techos (roofing)",
+      "en": "Roofing",
+      "tipo": "RoofingContractor",
+      "oficio": {
+        "en": "roofing contractor",
+        "es": "contratista de techos"
+      },
+      "oficio_art": {
+        "en": "a roofing contractor",
+        "es": "un contratista de techos"
+      },
+      "servicios": {
+        "roof-repair": {
+          "en": "roof repair",
+          "es": "reparación de techo",
+          "que_en": "We find where the water gets in, replace the damaged shingles or flashing and seal the area.",
+          "que_es": "Buscamos por dónde entra el agua, cambiamos las tejas o la lámina dañada y sellamos la zona."
+        },
+        "roof-replacement": {
+          "en": "roof replacement",
+          "es": "cambio de techo",
+          "que_en": "We take off the old roof, check the wood deck underneath and install the new roof.",
+          "que_es": "Quitamos el techo viejo, revisamos la base de madera y ponemos el techo nuevo."
+        },
+        "roof-inspection": {
+          "en": "roof inspection",
+          "es": "inspección de techo",
+          "que_en": "We go up, check the shingles, flashing, vents and gutters, and tell you what we see.",
+          "que_es": "Subimos, revisamos tejas, láminas, ventilas y canaletas, y te decimos lo que vemos."
+        },
+        "storm-damage": {
+          "en": "storm damage repair",
+          "es": "reparación por daño de tormenta",
+          "que_en": "We check hail and wind damage, cover what was left open and repair what the storm broke.",
+          "que_es": "Revisamos el daño por granizo y viento, tapamos lo que quedó abierto y reparamos lo que rompió la tormenta."
+        },
+        "gutters": {
+          "en": "gutter installation",
+          "es": "instalación de canaletas",
+          "que_en": "We measure, install and seal gutters and downspouts so the water goes away from the house.",
+          "que_es": "Medimos, instalamos y sellamos canaletas y bajantes para que el agua se vaya lejos de la casa."
+        }
+      },
+      "faq": [
+        {
+          "q_en": "How do I know if my roof has a leak?",
+          "a_en": "Look for stains on the ceiling, peeling paint or a damp smell in the attic. If you see one, call {negocio} at {telefono} before it spreads.",
+          "q_es": "¿Cómo sé si mi techo tiene una gotera?",
+          "a_es": "Busca manchas en el techo de adentro, pintura que se cae u olor a humedad en el ático. Si ves algo, llama a {negocio} al {telefono} antes de que crezca."
+        },
+        {
+          "q_en": "What should I do after a hail or wind storm in {ciudad}?",
+          "a_en": "Take photos from the ground, do not climb on the roof and call {negocio}. We check the damage and tell you what we see.",
+          "q_es": "¿Qué hago después de una tormenta de granizo o viento en {ciudad}?",
+          "a_es": "Toma fotos desde el piso, no te subas al techo y llama a {negocio}. Revisamos el daño y te decimos lo que vemos."
+        },
+        {
+          "q_en": "Can you repair part of the roof instead of replacing all of it?",
+          "a_en": "It depends on the damage. After we look at it, we tell you if a repair is enough or if a new roof makes more sense.",
+          "q_es": "¿Pueden reparar solo una parte del techo en lugar de cambiarlo todo?",
+          "a_es": "Depende del daño. Después de revisarlo te decimos si basta con reparar o si conviene un techo nuevo."
+        },
+        {
+          "q_en": "How long does {servicio} take?",
+          "a_en": "It depends on the size of the roof and the weather. We tell you the time when we see the job.",
+          "q_es": "¿Cuánto tarda el trabajo de {servicio}?",
+          "a_es": "Depende del tamaño del techo y del clima. Te decimos el tiempo cuando vemos el trabajo."
+        }
+      ]
+    },
+    "hvac": {
+      "es": "Aire acondicionado y calefacción (HVAC)",
+      "en": "HVAC",
+      "tipo": "HVACBusiness",
+      "oficio": {
+        "en": "HVAC contractor",
+        "es": "técnico de aire acondicionado y calefacción"
+      },
+      "oficio_art": {
+        "en": "an HVAC contractor",
+        "es": "un técnico de aire acondicionado y calefacción"
+      },
+      "servicios": {
+        "ac-repair": {
+          "en": "AC repair",
+          "es": "reparación de aire acondicionado",
+          "que_en": "We find out why the AC is not cooling and repair the part that failed.",
+          "que_es": "Buscamos por qué no enfría el aire y reparamos la pieza que falló."
+        },
+        "ac-installation": {
+          "en": "AC installation",
+          "es": "instalación de aire acondicionado",
+          "que_en": "We size the unit for your home and install it with its lines and its thermostat.",
+          "que_es": "Calculamos el equipo para tu casa y lo instalamos con sus líneas y su termostato."
+        },
+        "heating-repair": {
+          "en": "heating repair",
+          "es": "reparación de calefacción",
+          "que_en": "We check the furnace or heat pump and repair what keeps it from heating.",
+          "que_es": "Revisamos el calentador o la bomba de calor y reparamos lo que no lo deja calentar."
+        },
+        "hvac-maintenance": {
+          "en": "HVAC maintenance",
+          "es": "mantenimiento de aire y calefacción",
+          "que_en": "We clean, check and adjust the system before the season starts.",
+          "que_es": "Limpiamos, revisamos y ajustamos el equipo antes de que empiece la temporada."
+        },
+        "duct-cleaning": {
+          "en": "duct cleaning",
+          "es": "limpieza de ductos",
+          "que_en": "We clean the ducts and vents so the air moves better through the house.",
+          "que_es": "Limpiamos los ductos y las rejillas para que el aire corra mejor por la casa."
+        }
+      },
+      "faq": [
+        {
+          "q_en": "Why is my AC running but not cooling?",
+          "a_en": "It can be a dirty filter, low refrigerant or a part that failed. Change the filter first; if it still does not cool, call {negocio} at {telefono}.",
+          "q_es": "¿Por qué mi aire prende pero no enfría?",
+          "a_es": "Puede ser un filtro sucio, falta de gas o una pieza que falló. Cambia primero el filtro; si sigue sin enfriar, llama a {negocio} al {telefono}."
+        },
+        {
+          "q_en": "How often should I service my system?",
+          "a_en": "Many homeowners do it twice a year: cooling before summer and heating before winter. Your unit's manual says what its maker asks for.",
+          "q_es": "¿Cada cuánto le doy mantenimiento a mi equipo?",
+          "a_es": "Muchos lo hacen dos veces al año: el aire antes del verano y la calefacción antes del invierno. El manual de tu equipo dice qué pide su fabricante."
+        },
+        {
+          "q_en": "Should I repair or replace my AC?",
+          "a_en": "It depends on the age of the unit and the cost of the repair. After we check it, we give you both options.",
+          "q_es": "¿Reparo o cambio mi aire?",
+          "a_es": "Depende de la edad del equipo y del costo de la reparación. Después de revisarlo te damos las dos opciones."
+        },
+        {
+          "q_en": "What can I do while I wait for the technician in {ciudad}?",
+          "a_en": "Check that the thermostat is set to cool, the breaker is on and the filter is clean. Then wait for {negocio}.",
+          "q_es": "¿Qué hago mientras llega el técnico en {ciudad}?",
+          "a_es": "Revisa que el termostato esté en frío, que el interruptor esté arriba y que el filtro esté limpio. Luego espera a {negocio}."
+        }
+      ]
+    },
+    "plomeria": {
+      "es": "Plomería",
+      "en": "Plumbing",
+      "tipo": "Plumber",
+      "oficio": {
+        "en": "plumber",
+        "es": "plomero"
+      },
+      "oficio_art": {
+        "en": "a plumber",
+        "es": "un plomero"
+      },
+      "servicios": {
+        "drain-cleaning": {
+          "en": "drain cleaning",
+          "es": "destape de drenaje",
+          "que_en": "We clear the clogged drain and check the line to see why it clogged.",
+          "que_es": "Destapamos el drenaje y revisamos la línea para ver por qué se tapó."
+        },
+        "water-heater-repair": {
+          "en": "water heater repair",
+          "es": "reparación de calentador de agua",
+          "que_en": "We check the water heater, repair it or tell you if it is time to replace it.",
+          "que_es": "Revisamos el calentador, lo reparamos o te decimos si ya conviene cambiarlo."
+        },
+        "leak-repair": {
+          "en": "leak repair",
+          "es": "reparación de fugas",
+          "que_en": "We find the leak, fix the pipe or fitting and check the area around it.",
+          "que_es": "Encontramos la fuga, arreglamos el tubo o la conexión y revisamos alrededor."
+        },
+        "repiping": {
+          "en": "repiping",
+          "es": "cambio de tubería",
+          "que_en": "We replace the old or damaged pipes in the house.",
+          "que_es": "Cambiamos la tubería vieja o dañada de la casa."
+        },
+        "fixture-installation": {
+          "en": "faucet and toilet installation",
+          "es": "instalación de llaves y sanitarios",
+          "que_en": "We install faucets, toilets and sinks and check that nothing leaks.",
+          "que_es": "Instalamos llaves, sanitarios y lavabos y revisamos que no haya fugas."
+        }
+      },
+      "faq": [
+        {
+          "q_en": "What do I do if a pipe bursts?",
+          "a_en": "Close the main water valve, turn off the water heater and call {negocio} at {telefono}.",
+          "q_es": "¿Qué hago si se revienta un tubo?",
+          "a_es": "Cierra la llave principal del agua, apaga el calentador y llama a {negocio} al {telefono}."
+        },
+        {
+          "q_en": "Why does my drain keep clogging?",
+          "a_en": "It is often grease, hair or roots in the line. A plumber can check the line to find the cause.",
+          "q_es": "¿Por qué se me tapa el drenaje seguido?",
+          "a_es": "Muchas veces es grasa, pelo o raíces en la línea. Un plomero puede revisar la línea para encontrar la causa."
+        },
+        {
+          "q_en": "How do I know if I have a hidden leak?",
+          "a_en": "Close every faucet and look at the water meter. If it still moves, there may be a leak. Call {negocio} to find it.",
+          "q_es": "¿Cómo sé si tengo una fuga escondida?",
+          "a_es": "Cierra todas las llaves y mira el medidor del agua. Si sigue moviéndose, puede haber una fuga. Llama a {negocio} para encontrarla."
+        },
+        {
+          "q_en": "Should I repair or replace my water heater?",
+          "a_en": "It depends on its age and on what failed. After we check it, we give you both options and their cost.",
+          "q_es": "¿Reparo o cambio mi calentador?",
+          "a_es": "Depende de su edad y de qué falló. Después de revisarlo te damos las dos opciones y su costo."
+        }
+      ]
+    },
+    "jardineria": {
+      "es": "Jardinería",
+      "en": "Landscaping",
+      "tipo": "HomeAndConstructionBusiness",
+      "oficio": {
+        "en": "landscaper",
+        "es": "jardinero"
+      },
+      "oficio_art": {
+        "en": "a landscaper",
+        "es": "un jardinero"
+      },
+      "servicios": {
+        "lawn-care": {
+          "en": "lawn care",
+          "es": "mantenimiento de jardín",
+          "que_en": "We mow, edge and clean up the lawn on the days you choose.",
+          "que_es": "Cortamos el pasto, orillamos y limpiamos el jardín en los días que tú eliges."
+        },
+        "landscaping": {
+          "en": "landscaping",
+          "es": "diseño de jardines",
+          "que_en": "We plan and plant flower beds, shrubs and trees for your yard.",
+          "que_es": "Planeamos y sembramos camas de flores, arbustos y árboles en tu jardín."
+        },
+        "sprinkler-repair": {
+          "en": "sprinkler repair",
+          "es": "reparación de riego",
+          "que_en": "We find the broken head, pipe or valve and get the sprinklers working again.",
+          "que_es": "Encontramos el aspersor, el tubo o la válvula rota y dejamos el riego funcionando."
+        },
+        "tree-trimming": {
+          "en": "tree trimming",
+          "es": "poda de árboles",
+          "que_en": "We trim the branches and clean up everything we cut.",
+          "que_es": "Podamos las ramas y recogemos todo lo que cortamos."
+        },
+        "sod-installation": {
+          "en": "sod installation",
+          "es": "instalación de pasto en rollo",
+          "que_en": "We prepare the soil and lay the new sod.",
+          "que_es": "Preparamos la tierra y ponemos el pasto nuevo en rollo."
+        }
+      },
+      "faq": [
+        {
+          "q_en": "How often should I mow my lawn?",
+          "a_en": "In the growing season, many lawns need it every week. {negocio} can set the days that fit your yard in {ciudad}.",
+          "q_es": "¿Cada cuánto hay que cortar el pasto?",
+          "a_es": "En temporada de crecimiento, muchos jardines lo necesitan cada semana. {negocio} arma contigo los días que le quedan a tu jardín en {ciudad}."
+        },
+        {
+          "q_en": "Why are there dry spots in my lawn?",
+          "a_en": "It can be a broken sprinkler head, uneven watering or pests. We check the yard and tell you what we see.",
+          "q_es": "¿Por qué hay partes secas en mi pasto?",
+          "a_es": "Puede ser un aspersor roto, riego disparejo o plagas. Revisamos el jardín y te decimos lo que vemos."
+        },
+        {
+          "q_en": "When is a good time to plant in {ciudad}?",
+          "a_en": "It depends on the plant and on the local weather. Ask {negocio} and we tell you what grows well in your yard.",
+          "q_es": "¿Cuándo conviene sembrar en {ciudad}?",
+          "a_es": "Depende de la planta y del clima de la zona. Pregúntale a {negocio} y te decimos qué se da bien en tu jardín."
+        },
+        {
+          "q_en": "What do you need from me before the first visit?",
+          "a_en": "Access to the yard, where the water valve is and whether there are pets or a locked gate. Tell {negocio} when you call {telefono}.",
+          "q_es": "¿Qué necesitan de mí antes de la primera visita?",
+          "a_es": "Acceso al jardín, saber dónde está la llave del agua y si hay mascotas o reja con llave. Díselo a {negocio} cuando llames al {telefono}."
+        }
+      ]
+    },
+    "otro": {
+      "es": "Otro oficio",
+      "en": "Other trade",
+      "tipo": "HomeAndConstructionBusiness",
+      "oficio": {
+        "en": "contractor",
+        "es": "contratista"
+      },
+      "oficio_art": {
+        "en": "a contractor",
+        "es": "un contratista"
+      },
+      "servicios": {},
+      "faq": [
+        {
+          "q_en": "How do I explain what I need?",
+          "a_en": "Tell us what you see, where it is and since when. A photo helps a lot.",
+          "q_es": "¿Cómo les explico lo que necesito?",
+          "a_es": "Dinos qué ves, dónde está y desde cuándo. Una foto ayuda mucho."
+        },
+        {
+          "q_en": "How long will the job take?",
+          "a_en": "It depends on the size of the job. We tell you the time when we see it.",
+          "q_es": "¿Cuánto va a tardar el trabajo?",
+          "a_es": "Depende del tamaño del trabajo. Te decimos el tiempo cuando lo vemos."
+        },
+        {
+          "q_en": "What happens after I call?",
+          "a_en": "We ask a few questions, set up a visit and tell you what we see before we start any work.",
+          "q_es": "¿Qué pasa después de que llamo?",
+          "a_es": "Te hacemos unas preguntas, quedamos en una visita y te decimos lo que vemos antes de empezar."
+        },
+        {
+          "q_en": "Can I send photos first?",
+          "a_en": "Yes. Send them to {negocio} when you call or write, and tell us your address in {ciudad}.",
+          "q_es": "¿Puedo mandar fotos antes?",
+          "a_es": "Sí. Mándaselas a {negocio} cuando llames o escribas, y dinos tu dirección en {ciudad}."
+        }
+      ]
+    }
+  },
+  "que_generico": {
+    "en": "Tell us what you need and we explain how we do it before we start.",
+    "es": "Cuéntanos qué necesitas y te explicamos cómo lo hacemos antes de empezar."
+  },
+  "faq_comunes": [
+    {
+      "q_en": "Do you work in {ciudad}?",
+      "a_en": "Yes. {negocio} works in {ciudad}, {estado}. Call {telefono} and tell us your address.",
+      "q_es": "¿Trabajan en {ciudad}?",
+      "a_es": "Sí. {negocio} trabaja en {ciudad}, {estado}. Llama al {telefono} y dinos tu dirección."
+    },
+    {
+      "q_en": "How do I get a quote for {servicio} in {ciudad}?",
+      "a_en": "Call or write to {negocio} at {telefono}. Tell us what you need and send a photo if you can.",
+      "q_es": "¿Cómo pido una cotización de {servicio} en {ciudad}?",
+      "a_es": "Llama o escribe a {negocio} al {telefono}. Cuéntanos qué necesitas y manda una foto si puedes."
+    },
+    {
+      "q_en": "What should I have ready before you come?",
+      "a_en": "Your address, a good time for the visit and, if you can, a photo of the problem. That way we bring what we need.",
+      "q_es": "¿Qué tengo que tener listo antes de que vengan?",
+      "a_es": "Tu dirección, una hora buena para la visita y, si puedes, una foto del problema. Así llevamos lo necesario."
+    }
+  ],
+  "faq_ciudad_giro": 2,
+  "faq_ciudad_comunes": [
+    1
+  ],
+  "faq_servicio_comunes": [
+    1,
+    2
+  ],
+  "faq_nota": "Página de ciudad: 2 preguntas del giro que rotan con el orden de la ciudad (ciudades vecinas no repiten) + la de cotización. Página de servicio: las 4 del giro + cotización + qué tener listo (6). Así lo propio del dueño pesa más en cada página de ciudad.",
+  "html": {
+    "nota_head": "Pega esto en el <head> de la página, o copia cada dato en los campos de SEO de tu WordPress, Wix o Squarespace",
+    "nota_cuerpo": "Pega esto en el cuerpo de la página",
+    "otro_idioma": {
+      "en": "Ver esta página en español",
+      "es": "See this page in English"
+    },
+    "otro_lang": {
+      "en": "es",
+      "es": "en"
+    }
+  },
+  "md": {
+    "title": "Título (title)",
+    "meta": "Descripción (meta description)",
+    "url": "Dirección de la página",
+    "otra": {
+      "en": "Misma página en español",
+      "es": "Misma página en inglés"
+    },
+    "letras": "letras"
+  },
+  "ciudad": {
+    "title": {
+      "en": [
+        "{Servicio} in {ciudad}, {estado} | {negocio}",
+        "{Servicio} in {ciudad}, {estado}",
+        "{Servicio} {ciudad}"
+      ],
+      "es": [
+        "{Servicio} en {ciudad}, {estado} | {negocio}",
+        "{Servicio} en {ciudad}, {estado}",
+        "{Servicio} {ciudad}"
+      ]
+    },
+    "meta": {
+      "en": [
+        "{Servicio} in {ciudad}, {estado} by {negocio}, a local {oficio}. {idiomas} Call {telefono}.",
+        "{Servicio} in {ciudad}, {estado} by {negocio}, a local {oficio}. Call {telefono}.",
+        "{Servicio} in {ciudad}, {estado}. Call {negocio} at {telefono}. {idiomas}",
+        "{Servicio} in {ciudad}, {estado}. Call {negocio} at {telefono}.",
+        "{Servicio} in {ciudad}. Call {telefono}.",
+        "{Servicio} in {ciudad}, {estado} by {negocio}, a local {oficio}. {que} Call {telefono}."
+      ],
+      "es": [
+        "{Servicio} en {ciudad}, {estado} con {negocio}, {oficio} local. {idiomas} Llama al {telefono}.",
+        "{Servicio} en {ciudad}, {estado} con {negocio}, {oficio} local. Llama al {telefono}.",
+        "{Servicio} en {ciudad}, {estado}. Llama a {negocio} al {telefono}. {idiomas}",
+        "{Servicio} en {ciudad}, {estado}. Llama a {negocio} al {telefono}.",
+        "{Servicio} en {ciudad}. Llama al {telefono}.",
+        "{Servicio} en {ciudad}, {estado} con {negocio}, {oficio} local. {que} Llama al {telefono}."
+      ]
+    },
+    "h1": {
+      "en": "{Servicio} in {ciudad}, {estado}",
+      "es": "{Servicio} en {ciudad}, {estado}"
+    },
+    "intro": {
+      "en": [
+        "{negocio} does {servicio} in {ciudad}, {estado}. {que}",
+        "Need {servicio} in {ciudad}? {negocio} is {oficio_art} who works there. {que}",
+        "{que} That is how {negocio} handles {servicio} for its customers in {ciudad}, {estado}."
+      ],
+      "es": [
+        "{negocio} hace {servicio} en {ciudad}, {estado}. {que}",
+        "¿Necesitas {servicio} en {ciudad}? {negocio} es {oficio_art} que trabaja ahí. {que}",
+        "{que} Así lo hace {negocio} con sus clientes de {ciudad}, {estado}."
+      ]
+    },
+    "h2_trabajo": {
+      "en": "A recent job in {ciudad}",
+      "es": "Un trabajo reciente en {ciudad}"
+    },
+    "h2_detalle": {
+      "en": "Working in {ciudad}",
+      "es": "Trabajar en {ciudad}"
+    },
+    "h2_servicios": {
+      "en": "Other services",
+      "es": "Otros servicios"
+    },
+    "h2_faq": {
+      "en": "Questions about {servicio} in {ciudad}",
+      "es": "Preguntas sobre {servicio} en {ciudad}"
+    },
+    "h2_contacto": {
+      "en": "Call {negocio}",
+      "es": "Llama a {negocio}"
+    }
+  },
+  "servicio_pag": {
+    "title": {
+      "en": [
+        "{Servicio} | {negocio}",
+        "{Servicio} in {ciudad1}, {estado1}",
+        "{Servicio}"
+      ],
+      "es": [
+        "{Servicio} | {negocio}",
+        "{Servicio} en {ciudad1}, {estado1}",
+        "{Servicio}"
+      ]
+    },
+    "meta": {
+      "en": [
+        "{Servicio} by {negocio}, a local {oficio} in {ciudades}. {idiomas} Call {telefono}.",
+        "{Servicio} by {negocio}, a local {oficio} in {ciudades}. Call {telefono}.",
+        "{Servicio} by {negocio}, a local {oficio}. {idiomas} Call {telefono}.",
+        "{Servicio} by {negocio}, a local {oficio}. Call {telefono}.",
+        "{Servicio} by {negocio}. Call {telefono}.",
+        "{Servicio} by {negocio}, a local {oficio}. {que} Call {telefono}."
+      ],
+      "es": [
+        "{Servicio} con {negocio}, {oficio} local en {ciudades}. {idiomas} Llama al {telefono}.",
+        "{Servicio} con {negocio}, {oficio} local en {ciudades}. Llama al {telefono}.",
+        "{Servicio} con {negocio}, {oficio} local. {idiomas} Llama al {telefono}.",
+        "{Servicio} con {negocio}, {oficio} local. Llama al {telefono}.",
+        "{Servicio} con {negocio}. Llama al {telefono}.",
+        "{Servicio} con {negocio}, {oficio} local. {que} Llama al {telefono}."
+      ]
+    },
+    "h1": {
+      "en": "{Servicio} by {negocio}",
+      "es": "{Servicio} con {negocio}"
+    },
+    "intro": {
+      "en": "{negocio} does {servicio} in {ciudades}. {que}",
+      "es": "{negocio} hace {servicio} en {ciudades}. {que}"
+    },
+    "h2_ciudades": {
+      "en": "Where we have done this job",
+      "es": "Dónde hemos hecho este trabajo"
+    },
+    "h2_faq": {
+      "en": "Questions about {servicio}",
+      "es": "Preguntas sobre {servicio}"
+    }
+  },
+  "contacto": {
+    "llamar": {
+      "en": "Call {telefono}",
+      "es": "Llama al {telefono}"
+    },
+    "whatsapp": {
+      "en": "WhatsApp",
+      "es": "WhatsApp"
+    },
+    "licencia": {
+      "en": "License: {licencia}",
+      "es": "Licencia: {licencia}"
+    }
+  },
+  "chicas": [
+    "a",
+    "an",
+    "and",
+    "as",
+    "at",
+    "by",
+    "for",
+    "in",
+    "of",
+    "on",
+    "or",
+    "the",
+    "to",
+    "with"
+  ],
+  "estados": [
+    "AL",
+    "AK",
+    "AZ",
+    "AR",
+    "CA",
+    "CO",
+    "CT",
+    "DE",
+    "DC",
+    "FL",
+    "GA",
+    "HI",
+    "ID",
+    "IL",
+    "IN",
+    "IA",
+    "KS",
+    "KY",
+    "LA",
+    "ME",
+    "MD",
+    "MA",
+    "MI",
+    "MN",
+    "MS",
+    "MO",
+    "MT",
+    "NE",
+    "NV",
+    "NH",
+    "NJ",
+    "NM",
+    "NY",
+    "NC",
+    "ND",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "PR",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VT",
+    "VA",
+    "WA",
+    "WV",
+    "WI",
+    "WY"
+  ],
+  "errores": {
+    "negocio": {
+      "es": "Escribe el nombre de tu negocio.",
+      "en": "Write your business name."
+    },
+    "giro": {
+      "es": "Elige tu giro.",
+      "en": "Pick your trade."
+    },
+    "servicio": {
+      "es": "Elige un servicio o escríbelo en inglés y en español.",
+      "en": "Pick a service or write it in English and in Spanish."
+    },
+    "servicio_sin_par": {
+      "es": "Escribe el servicio en inglés y en español, separado con «/» (ejemplo: deck repair / reparación de terraza).",
+      "en": "Write the service in English and Spanish, separated by «/» (example: deck repair / reparación de terraza)."
+    },
+    "ciudad": {
+      "es": "Escribe la ciudad con su estado en dos letras (ejemplo: San Antonio, TX).",
+      "en": "Write the city with its two-letter state (example: San Antonio, TX)."
+    },
+    "telefono": {
+      "es": "Revisa el teléfono: 10 dígitos de EE. UU.",
+      "en": "Check the phone: 10 U.S. digits."
+    },
+    "whatsapp": {
+      "es": "Revisa el WhatsApp: 10 dígitos de EE. UU.",
+      "en": "Check the WhatsApp number: 10 U.S. digits."
+    },
+    "web": {
+      "es": "Escribe tu web (ejemplo: tunegocio.com).",
+      "en": "Write your website (example: yourbusiness.com)."
+    },
+    "trabajo_en": {
+      "es": "Cuenta un trabajo real que hiciste en esa ciudad, en inglés (40 letras o más).",
+      "en": "Describe a real job you did in that city, in English (40 characters or more)."
+    },
+    "trabajo_es": {
+      "es": "Cuenta un trabajo real que hiciste en esa ciudad, en español (40 letras o más).",
+      "en": "Describe a real job you did in that city, in Spanish (40 characters or more)."
+    },
+    "detalle_en": {
+      "es": "Escribe algo de esa ciudad que solo sabe quien trabaja ahí, en inglés (40 letras o más).",
+      "en": "Write something about that city only someone who works there knows, in English (40 characters or more)."
+    },
+    "detalle_es": {
+      "es": "Escribe algo de esa ciudad que solo sabe quien trabaja ahí, en español (40 letras o más).",
+      "en": "Write something about that city only someone who works there knows, in Spanish (40 characters or more)."
+    },
+    "largo": {
+      "es": "El nombre del negocio, el servicio o la ciudad son tan largos que el título no cabe en 58 letras. Acórtalos.",
+      "en": "The business name, service or city is so long that the title does not fit in 58 characters. Shorten them."
+    },
+    "demasiados": {
+      "es": "El kit llega hasta 10 servicios y 15 ciudades.",
+      "en": "The kit covers up to 10 services and 15 cities."
+    }
+  },
+  "muestra": {
+    "negocio": "Techos García",
+    "giro": "roofing",
+    "servicio": "roof-repair",
+    "ciudad": "San Antonio, TX",
+    "telefono": "(210) 555-0182",
+    "whatsapp": "(210) 555-0182",
+    "licencia": "",
+    "web": "techosgarcia.example",
+    "idiomas": "es_en",
+    "trabajo_en": "In October we fixed a leak on a 1950s house near Tobin Hill. The flashing around the chimney had rusted through, and water ran down the inside wall.",
+    "trabajo_es": "En octubre arreglamos una gotera en una casa de los años cincuenta cerca de Tobin Hill. La lámina de la chimenea estaba oxidada y el agua bajaba por la pared.",
+    "detalle_en": "Many houses here still have their first shingle roof, and spring hail is common, so on every visit we also check for hail damage.",
+    "detalle_es": "Muchas casas de aquí siguen con su primer techo de tejas y en primavera cae granizo seguido, así que en cada visita también revisamos el daño por granizo."
+  }
+}

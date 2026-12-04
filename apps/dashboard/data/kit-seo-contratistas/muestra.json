@@ -1,0 +1,286 @@
+{
+  "generado_por": "generar.py muestra (p-010)",
+  "entrada": {
+    "negocio": "Techos García",
+    "giro": "roofing",
+    "servicio": "roof-repair",
+    "ciudad": "San Antonio, TX",
+    "telefono": "(210) 555-0182",
+    "whatsapp": "(210) 555-0182",
+    "licencia": "",
+    "web": "techosgarcia.example",
+    "idiomas": "es_en",
+    "trabajo_en": "In October we fixed a leak on a 1950s house near Tobin Hill. The flashing around the chimney had rusted through, and water ran down the inside wall.",
+    "trabajo_es": "En octubre arreglamos una gotera en una casa de los años cincuenta cerca de Tobin Hill. La lámina de la chimenea estaba oxidada y el agua bajaba por la pared.",
+    "detalle_en": "Many houses here still have their first shingle roof, and spring hail is common, so on every visit we also check for hail damage.",
+    "detalle_es": "Muchas casas de aquí siguen con su primer techo de tejas y en primavera cae granizo seguido, así que en cada visita también revisamos el daño por granizo."
+  },
+  "giro": "RoofingContractor",
+  "paginas": {
+    "en": {
+      "url": "https://techosgarcia.example/roof-repair-san-antonio-tx",
+      "alternos": {
+        "en": "https://techosgarcia.example/roof-repair-san-antonio-tx",
+        "es": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx",
+        "x-default": "https://techosgarcia.example/roof-repair-san-antonio-tx"
+      },
+      "title": "Roof Repair in San Antonio, TX | Techos García",
+      "meta": "Roof Repair in San Antonio, TX by Techos García, a local roofing contractor. We speak English and Spanish. Call (210) 555-0182.",
+      "h1": "Roof Repair in San Antonio, TX",
+      "secciones": [
+        {
+          "h2": null,
+          "p": [
+            "Techos García does roof repair in San Antonio, TX. We find where the water gets in, replace the damaged shingles or flashing and seal the area."
+          ]
+        },
+        {
+          "h2": "A recent job in San Antonio",
+          "p": [
+            "In October we fixed a leak on a 1950s house near Tobin Hill. The flashing around the chimney had rusted through, and water ran down the inside wall."
+          ]
+        },
+        {
+          "h2": "Working in San Antonio",
+          "p": [
+            "Many houses here still have their first shingle roof, and spring hail is common, so on every visit we also check for hail damage."
+          ]
+        }
+      ],
+      "h2_faq": "Questions about roof repair in San Antonio",
+      "faq": [
+        {
+          "q": "How do I know if my roof has a leak?",
+          "a": "Look for stains on the ceiling, peeling paint or a damp smell in the attic. If you see one, call Techos García at (210) 555-0182 before it spreads."
+        },
+        {
+          "q": "What should I do after a hail or wind storm in San Antonio?",
+          "a": "Take photos from the ground, do not climb on the roof and call Techos García. We check the damage and tell you what we see."
+        },
+        {
+          "q": "How do I get a quote for roof repair in San Antonio?",
+          "a": "Call or write to Techos García at (210) 555-0182. Tell us what you need and send a photo if you can."
+        }
+      ],
+      "h2_contacto": "Call Techos García",
+      "contacto": [
+        {
+          "tipo": "tel",
+          "texto": "Call (210) 555-0182",
+          "href": "tel:+12105550182"
+        },
+        {
+          "tipo": "wa",
+          "texto": "WhatsApp",
+          "href": "https://wa.me/12105550182"
+        },
+        {
+          "tipo": "texto",
+          "texto": "We speak English and Spanish."
+        }
+      ],
+      "otro": {
+        "lang": "es",
+        "href": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx",
+        "texto": "Ver esta página en español"
+      },
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "RoofingContractor",
+            "@id": "https://techosgarcia.example/#negocio",
+            "name": "Techos García",
+            "url": "https://techosgarcia.example/",
+            "telephone": "+12105550182",
+            "areaServed": {
+              "@type": "City",
+              "name": "San Antonio, TX"
+            },
+            "knowsLanguage": [
+              "en",
+              "es"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://techosgarcia.example/roof-repair-san-antonio-tx",
+            "url": "https://techosgarcia.example/roof-repair-san-antonio-tx",
+            "name": "Roof Repair in San Antonio, TX | Techos García",
+            "inLanguage": "en",
+            "about": {
+              "@id": "https://techosgarcia.example/#negocio"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://techosgarcia.example/roof-repair-san-antonio-tx#preguntas",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I know if my roof has a leak?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Look for stains on the ceiling, peeling paint or a damp smell in the attic. If you see one, call Techos García at (210) 555-0182 before it spreads."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should I do after a hail or wind storm in San Antonio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Take photos from the ground, do not climb on the roof and call Techos García. We check the damage and tell you what we see."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get a quote for roof repair in San Antonio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Call or write to Techos García at (210) 555-0182. Tell us what you need and send a photo if you can."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<!-- Pega esto en el <head> de la página, o copia cada dato en los campos de SEO de tu WordPress, Wix o Squarespace -->\n<title>Roof Repair in San Antonio, TX | Techos García</title>\n<meta name=\"description\" content=\"Roof Repair in San Antonio, TX by Techos García, a local roofing contractor. We speak English and Spanish. Call (210) 555-0182.\">\n<link rel=\"canonical\" href=\"https://techosgarcia.example/roof-repair-san-antonio-tx\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://techosgarcia.example/roof-repair-san-antonio-tx\">\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://techosgarcia.example/roof-repair-san-antonio-tx\">\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"RoofingContractor\",\n      \"@id\": \"https://techosgarcia.example/#negocio\",\n      \"name\": \"Techos García\",\n      \"url\": \"https://techosgarcia.example/\",\n      \"telephone\": \"+12105550182\",\n      \"areaServed\": {\n        \"@type\": \"City\",\n        \"name\": \"San Antonio, TX\"\n      },\n      \"knowsLanguage\": [\n        \"en\",\n        \"es\"\n      ]\n    },\n    {\n      \"@type\": \"WebPage\",\n      \"@id\": \"https://techosgarcia.example/roof-repair-san-antonio-tx\",\n      \"url\": \"https://techosgarcia.example/roof-repair-san-antonio-tx\",\n      \"name\": \"Roof Repair in San Antonio, TX | Techos García\",\n      \"inLanguage\": \"en\",\n      \"about\": {\n        \"@id\": \"https://techosgarcia.example/#negocio\"\n      }\n    },\n    {\n      \"@type\": \"FAQPage\",\n      \"@id\": \"https://techosgarcia.example/roof-repair-san-antonio-tx#preguntas\",\n      \"mainEntity\": [\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How do I know if my roof has a leak?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Look for stains on the ceiling, peeling paint or a damp smell in the attic. If you see one, call Techos García at (210) 555-0182 before it spreads.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"What should I do after a hail or wind storm in San Antonio?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Take photos from the ground, do not climb on the roof and call Techos García. We check the damage and tell you what we see.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How do I get a quote for roof repair in San Antonio?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Call or write to Techos García at (210) 555-0182. Tell us what you need and send a photo if you can.\"\n          }\n        }\n      ]\n    }\n  ]\n}\n</script>\n\n<!-- Pega esto en el cuerpo de la página -->\n<h1>Roof Repair in San Antonio, TX</h1>\n<p>Techos García does roof repair in San Antonio, TX. We find where the water gets in, replace the damaged shingles or flashing and seal the area.</p>\n<h2>A recent job in San Antonio</h2>\n<p>In October we fixed a leak on a 1950s house near Tobin Hill. The flashing around the chimney had rusted through, and water ran down the inside wall.</p>\n<h2>Working in San Antonio</h2>\n<p>Many houses here still have their first shingle roof, and spring hail is common, so on every visit we also check for hail damage.</p>\n<h2>Questions about roof repair in San Antonio</h2>\n<h3>How do I know if my roof has a leak?</h3>\n<p>Look for stains on the ceiling, peeling paint or a damp smell in the attic. If you see one, call Techos García at (210) 555-0182 before it spreads.</p>\n<h3>What should I do after a hail or wind storm in San Antonio?</h3>\n<p>Take photos from the ground, do not climb on the roof and call Techos García. We check the damage and tell you what we see.</p>\n<h3>How do I get a quote for roof repair in San Antonio?</h3>\n<p>Call or write to Techos García at (210) 555-0182. Tell us what you need and send a photo if you can.</p>\n<h2>Call Techos García</h2>\n<p><a href=\"tel:+12105550182\">Call (210) 555-0182</a></p>\n<p><a href=\"https://wa.me/12105550182\">WhatsApp</a></p>\n<p>We speak English and Spanish.</p>\n<p lang=\"es\"><a href=\"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\" hreflang=\"es\">Ver esta página en español</a></p>\n",
+      "md": "# Roof Repair in San Antonio, TX\n\n- Título (title): Roof Repair in San Antonio, TX | Techos García (46 letras)\n- Descripción (meta description): Roof Repair in San Antonio, TX by Techos García, a local roofing contractor. We speak English and Spanish. Call (210) 555-0182. (127 letras)\n- Dirección de la página: https://techosgarcia.example/roof-repair-san-antonio-tx\n- Misma página en español: https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\n\nTechos García does roof repair in San Antonio, TX. We find where the water gets in, replace the damaged shingles or flashing and seal the area.\n\n## A recent job in San Antonio\n\nIn October we fixed a leak on a 1950s house near Tobin Hill. The flashing around the chimney had rusted through, and water ran down the inside wall.\n\n## Working in San Antonio\n\nMany houses here still have their first shingle roof, and spring hail is common, so on every visit we also check for hail damage.\n\n## Questions about roof repair in San Antonio\n\n### How do I know if my roof has a leak?\n\nLook for stains on the ceiling, peeling paint or a damp smell in the attic. If you see one, call Techos García at (210) 555-0182 before it spreads.\n\n### What should I do after a hail or wind storm in San Antonio?\n\nTake photos from the ground, do not climb on the roof and call Techos García. We check the damage and tell you what we see.\n\n### How do I get a quote for roof repair in San Antonio?\n\nCall or write to Techos García at (210) 555-0182. Tell us what you need and send a photo if you can.\n\n## Call Techos García\n\n[Call (210) 555-0182](tel:+12105550182)\n\n[WhatsApp](https://wa.me/12105550182)\n\nWe speak English and Spanish.\n",
+      "letras_title": 46,
+      "letras_meta": 127
+    },
+    "es": {
+      "url": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx",
+      "alternos": {
+        "en": "https://techosgarcia.example/roof-repair-san-antonio-tx",
+        "es": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx",
+        "x-default": "https://techosgarcia.example/roof-repair-san-antonio-tx"
+      },
+      "title": "Reparación de techo en San Antonio, TX | Techos García",
+      "meta": "Reparación de techo en San Antonio, TX con Techos García, contratista de techos local. Hablamos español e inglés. Llama al (210) 555-0182.",
+      "h1": "Reparación de techo en San Antonio, TX",
+      "secciones": [
+        {
+          "h2": null,
+          "p": [
+            "Techos García hace reparación de techo en San Antonio, TX. Buscamos por dónde entra el agua, cambiamos las tejas o la lámina dañada y sellamos la zona."
+          ]
+        },
+        {
+          "h2": "Un trabajo reciente en San Antonio",
+          "p": [
+            "En octubre arreglamos una gotera en una casa de los años cincuenta cerca de Tobin Hill. La lámina de la chimenea estaba oxidada y el agua bajaba por la pared."
+          ]
+        },
+        {
+          "h2": "Trabajar en San Antonio",
+          "p": [
+            "Muchas casas de aquí siguen con su primer techo de tejas y en primavera cae granizo seguido, así que en cada visita también revisamos el daño por granizo."
+          ]
+        }
+      ],
+      "h2_faq": "Preguntas sobre reparación de techo en San Antonio",
+      "faq": [
+        {
+          "q": "¿Cómo sé si mi techo tiene una gotera?",
+          "a": "Busca manchas en el techo de adentro, pintura que se cae u olor a humedad en el ático. Si ves algo, llama a Techos García al (210) 555-0182 antes de que crezca."
+        },
+        {
+          "q": "¿Qué hago después de una tormenta de granizo o viento en San Antonio?",
+          "a": "Toma fotos desde el piso, no te subas al techo y llama a Techos García. Revisamos el daño y te decimos lo que vemos."
+        },
+        {
+          "q": "¿Cómo pido una cotización de reparación de techo en San Antonio?",
+          "a": "Llama o escribe a Techos García al (210) 555-0182. Cuéntanos qué necesitas y manda una foto si puedes."
+        }
+      ],
+      "h2_contacto": "Llama a Techos García",
+      "contacto": [
+        {
+          "tipo": "tel",
+          "texto": "Llama al (210) 555-0182",
+          "href": "tel:+12105550182"
+        },
+        {
+          "tipo": "wa",
+          "texto": "WhatsApp",
+          "href": "https://wa.me/12105550182"
+        },
+        {
+          "tipo": "texto",
+          "texto": "Hablamos español e inglés."
+        }
+      ],
+      "otro": {
+        "lang": "en",
+        "href": "https://techosgarcia.example/roof-repair-san-antonio-tx",
+        "texto": "See this page in English"
+      },
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "RoofingContractor",
+            "@id": "https://techosgarcia.example/#negocio",
+            "name": "Techos García",
+            "url": "https://techosgarcia.example/",
+            "telephone": "+12105550182",
+            "areaServed": {
+              "@type": "City",
+              "name": "San Antonio, TX"
+            },
+            "knowsLanguage": [
+              "en",
+              "es"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx",
+            "url": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx",
+            "name": "Reparación de techo en San Antonio, TX | Techos García",
+            "inLanguage": "es",
+            "about": {
+              "@id": "https://techosgarcia.example/#negocio"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx#preguntas",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo sé si mi techo tiene una gotera?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Busca manchas en el techo de adentro, pintura que se cae u olor a humedad en el ático. Si ves algo, llama a Techos García al (210) 555-0182 antes de que crezca."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué hago después de una tormenta de granizo o viento en San Antonio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Toma fotos desde el piso, no te subas al techo y llama a Techos García. Revisamos el daño y te decimos lo que vemos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo pido una cotización de reparación de techo en San Antonio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Llama o escribe a Techos García al (210) 555-0182. Cuéntanos qué necesitas y manda una foto si puedes."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<!-- Pega esto en el <head> de la página, o copia cada dato en los campos de SEO de tu WordPress, Wix o Squarespace -->\n<title>Reparación de techo en San Antonio, TX | Techos García</title>\n<meta name=\"description\" content=\"Reparación de techo en San Antonio, TX con Techos García, contratista de techos local. Hablamos español e inglés. Llama al (210) 555-0182.\">\n<link rel=\"canonical\" href=\"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://techosgarcia.example/roof-repair-san-antonio-tx\">\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://techosgarcia.example/roof-repair-san-antonio-tx\">\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"RoofingContractor\",\n      \"@id\": \"https://techosgarcia.example/#negocio\",\n      \"name\": \"Techos García\",\n      \"url\": \"https://techosgarcia.example/\",\n      \"telephone\": \"+12105550182\",\n      \"areaServed\": {\n        \"@type\": \"City\",\n        \"name\": \"San Antonio, TX\"\n      },\n      \"knowsLanguage\": [\n        \"en\",\n        \"es\"\n      ]\n    },\n    {\n      \"@type\": \"WebPage\",\n      \"@id\": \"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\",\n      \"url\": \"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\",\n      \"name\": \"Reparación de techo en San Antonio, TX | Techos García\",\n      \"inLanguage\": \"es\",\n      \"about\": {\n        \"@id\": \"https://techosgarcia.example/#negocio\"\n      }\n    },\n    {\n      \"@type\": \"FAQPage\",\n      \"@id\": \"https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx#preguntas\",\n      \"mainEntity\": [\n        {\n          \"@type\": \"Question\",\n          \"name\": \"¿Cómo sé si mi techo tiene una gotera?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Busca manchas en el techo de adentro, pintura que se cae u olor a humedad en el ático. Si ves algo, llama a Techos García al (210) 555-0182 antes de que crezca.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"¿Qué hago después de una tormenta de granizo o viento en San Antonio?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Toma fotos desde el piso, no te subas al techo y llama a Techos García. Revisamos el daño y te decimos lo que vemos.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"¿Cómo pido una cotización de reparación de techo en San Antonio?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Llama o escribe a Techos García al (210) 555-0182. Cuéntanos qué necesitas y manda una foto si puedes.\"\n          }\n        }\n      ]\n    }\n  ]\n}\n</script>\n\n<!-- Pega esto en el cuerpo de la página -->\n<h1>Reparación de techo en San Antonio, TX</h1>\n<p>Techos García hace reparación de techo en San Antonio, TX. Buscamos por dónde entra el agua, cambiamos las tejas o la lámina dañada y sellamos la zona.</p>\n<h2>Un trabajo reciente en San Antonio</h2>\n<p>En octubre arreglamos una gotera en una casa de los años cincuenta cerca de Tobin Hill. La lámina de la chimenea estaba oxidada y el agua bajaba por la pared.</p>\n<h2>Trabajar en San Antonio</h2>\n<p>Muchas casas de aquí siguen con su primer techo de tejas y en primavera cae granizo seguido, así que en cada visita también revisamos el daño por granizo.</p>\n<h2>Preguntas sobre reparación de techo en San Antonio</h2>\n<h3>¿Cómo sé si mi techo tiene una gotera?</h3>\n<p>Busca manchas en el techo de adentro, pintura que se cae u olor a humedad en el ático. Si ves algo, llama a Techos García al (210) 555-0182 antes de que crezca.</p>\n<h3>¿Qué hago después de una tormenta de granizo o viento en San Antonio?</h3>\n<p>Toma fotos desde el piso, no te subas al techo y llama a Techos García. Revisamos el daño y te decimos lo que vemos.</p>\n<h3>¿Cómo pido una cotización de reparación de techo en San Antonio?</h3>\n<p>Llama o escribe a Techos García al (210) 555-0182. Cuéntanos qué necesitas y manda una foto si puedes.</p>\n<h2>Llama a Techos García</h2>\n<p><a href=\"tel:+12105550182\">Llama al (210) 555-0182</a></p>\n<p><a href=\"https://wa.me/12105550182\">WhatsApp</a></p>\n<p>Hablamos español e inglés.</p>\n<p lang=\"en\"><a href=\"https://techosgarcia.example/roof-repair-san-antonio-tx\" hreflang=\"en\">See this page in English</a></p>\n",
+      "md": "# Reparación de techo en San Antonio, TX\n\n- Título (title): Reparación de techo en San Antonio, TX | Techos García (54 letras)\n- Descripción (meta description): Reparación de techo en San Antonio, TX con Techos García, contratista de techos local. Hablamos español e inglés. Llama al (210) 555-0182. (138 letras)\n- Dirección de la página: https://techosgarcia.example/es/reparacion-de-techo-san-antonio-tx\n- Misma página en inglés: https://techosgarcia.example/roof-repair-san-antonio-tx\n\nTechos García hace reparación de techo en San Antonio, TX. Buscamos por dónde entra el agua, cambiamos las tejas o la lámina dañada y sellamos la zona.\n\n## Un trabajo reciente en San Antonio\n\nEn octubre arreglamos una gotera en una casa de los años cincuenta cerca de Tobin Hill. La lámina de la chimenea estaba oxidada y el agua bajaba por la pared.\n\n## Trabajar en San Antonio\n\nMuchas casas de aquí siguen con su primer techo de tejas y en primavera cae granizo seguido, así que en cada visita también revisamos el daño por granizo.\n\n## Preguntas sobre reparación de techo en San Antonio\n\n### ¿Cómo sé si mi techo tiene una gotera?\n\nBusca manchas en el techo de adentro, pintura que se cae u olor a humedad en el ático. Si ves algo, llama a Techos García al (210) 555-0182 antes de que crezca.\n\n### ¿Qué hago después de una tormenta de granizo o viento en San Antonio?\n\nToma fotos desde el piso, no te subas al techo y llama a Techos García. Revisamos el daño y te decimos lo que vemos.\n\n### ¿Cómo pido una cotización de reparación de techo en San Antonio?\n\nLlama o escribe a Techos García al (210) 555-0182. Cuéntanos qué necesitas y manda una foto si puedes.\n\n## Llama a Techos García\n\n[Llama al (210) 555-0182](tel:+12105550182)\n\n[WhatsApp](https://wa.me/12105550182)\n\nHablamos español e inglés.\n",
+      "letras_title": 54,
+      "letras_meta": 138
+    }
+  },
+  "negocio": "Techos García"
+}

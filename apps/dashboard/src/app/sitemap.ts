@@ -288,6 +288,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/kit-seo-contratistas', '/en/roofing-seo-kit'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/kit-seo-contratistas`,
+          'es-US': `${baseUrl}/kit-seo-contratistas`,
+          'en-US': `${baseUrl}/en/roofing-seo-kit`,
+          en: `${baseUrl}/en/roofing-seo-kit`,
+          'x-default': `${baseUrl}/kit-seo-contratistas`,
+        },
+      },
+    })),
     ...['/agente-ficha-google', '/en/google-my-business-management'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

@@ -456,6 +456,11 @@ export function KitFichasPage({ lang }: { lang: Lang }) {
                 {t.otro.label} →
               </Link>
             </p>
+            <p className="mt-3 text-base text-stone">
+              <Link href={t.siguiente.href} className="liga">
+                {t.siguiente.label} →
+              </Link>
+            </p>
           </div>
         </section>
       </main>

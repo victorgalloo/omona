@@ -67,6 +67,7 @@ const T = {
     links: [
       { href: '/verificador-embudo-bilingue', label: 'Respuesta rápida y sitio bilingüe' },
       { href: '/verificador-dmarc-spf', label: 'SPF/DMARC' },
+      { href: '/kit-seo-contratistas', label: 'Kit de SEO para contratistas' },
       { href: EN_PATH, label: 'English version (US)' },
     ],
     mas: 'Ver respuesta',
@@ -117,6 +118,7 @@ const T = {
     links: [
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-lead & bilingual site' },
       { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC' },
+      { href: '/en/roofing-seo-kit', label: 'Roofing SEO kit' },
       { href: ES_PATH, label: 'Versión en español (EE. UU.)' },
     ],
     mas: 'Show answer',
