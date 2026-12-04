@@ -18,7 +18,7 @@ export default function PrivacidadPage() {
       <main className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
         <p className="eyebrow">Legal · privacidad</p>
         <h1 className="text-heading-lg mb-4 text-obsidian">Política de Privacidad</h1>
-        <p className="text-base text-muted mb-12">Última actualización: 28 de noviembre de 2026</p>
+        <p className="text-base text-muted mb-12">Última actualización: 4 de diciembre de 2026</p>
 
         <div className="space-y-10 text-muted-foreground text-body leading-[1.6]">
           <section>
@@ -64,6 +64,7 @@ export default function PrivacidadPage() {
               <li><strong className="text-foreground">Supabase:</strong> para almacenamiento de datos y autenticación.</li>
               <li><strong className="text-foreground">Resend:</strong> para envío de correos electrónicos de notificación.</li>
               <li><strong className="text-foreground">Cloudflare:</strong> para guardar las solicitudes que llegan desde el sitio.</li>
+              <li><strong className="text-foreground">Stripe:</strong> para cobrar con tarjeta cuando pagas un producto en el sitio. El pago se hace en la página de Stripe: recibe tu correo, tu nombre y los datos de tu tarjeta. Nosotros no vemos ni guardamos el número de tu tarjeta; solo recibimos el aviso de que el pago se hizo, con tu correo, el producto y el monto.</li>
               <li><strong className="text-foreground">Analítica web (Google Analytics, PostHog):</strong> para medir de forma agregada las visitas al sitio público (páginas vistas, país, dispositivo, origen de la visita y si se usó una herramienta o se envió una solicitud, sin lo que escribiste en ella). Sin señales publicitarias ni personalización de anuncios; el panel de la plataforma no se mide con Google Analytics.</li>
               <li><strong className="text-foreground">Apple Push Notification Service (APNs):</strong> para notificaciones push en dispositivos iOS.</li>
               <li><strong className="text-foreground">Autoridades legales:</strong> cuando sea requerido por ley.</li>
