@@ -1,0 +1,153 @@
+{
+ "fecha": "2026-12-02",
+ "negocios": [
+  {
+   "negocio": "Refaccionaria Los Treviño",
+   "ciudad": "Monterrey, Nuevo León",
+   "dueno": "Rogelio",
+   "moneda": "MXN",
+   "idioma": "es",
+   "fecha": "2026-12-02",
+   "encabezado": {
+    "es": "Buenos días, Rogelio. Hoy toca cobrarle a 4 clientes de Refaccionaria Los Treviño. Cada mensaje ya va escrito: toca la liga y se abre tu WhatsApp con el texto; tú decides si lo mandas.",
+    "en": "Good morning, Rogelio. 4 customers of Refaccionaria Los Treviño are due for a reminder today. Each message is already written: tap the link and WhatsApp opens with the text; you decide whether to send it."
+   },
+   "items": [
+    {
+     "folio": "F-1120",
+     "cliente": "Talleres Peña",
+     "idioma": "es",
+     "moneda": "MXN",
+     "monto": "$7,640.50",
+     "vence": "2026-11-02",
+     "dias": 30,
+     "paso": "mas30",
+     "etiqueta_es": "Carta de cobranza · 30 días después",
+     "etiqueta_en": "Final notice · 30 days late",
+     "texto": "Hola Talleres Peña, este es mi último aviso sobre la factura F-1120 por $7,640.50, vencida desde el lunes 2 de noviembre. Te mando la carta de cobranza con el detalle. Te pido que me contestes antes del miércoles 9 de diciembre para acordar cómo la resolvemos.\n— Rogelio, Refaccionaria Los Treviño",
+     "liga": "https://wa.me/528155500203?text=Hola%20Talleres%20Pe%C3%B1a%2C%20este%20es%20mi%20%C3%BAltimo%20aviso%20sobre%20la%20factura%20F-1120%20por%20%247%2C640.50%2C%20vencida%20desde%20el%20lunes%202%20de%20noviembre.%20Te%20mando%20la%20carta%20de%20cobranza%20con%20el%20detalle.%20Te%20pido%20que%20me%20contestes%20antes%20del%20mi%C3%A9rcoles%209%20de%20diciembre%20para%20acordar%20c%C3%B3mo%20la%20resolvemos.%0A%E2%80%94%20Rogelio%2C%20Refaccionaria%20Los%20Trevi%C3%B1o",
+     "correo": null,
+     "carta": "2 de diciembre de 2026\n\nAsunto: Carta de cobranza · factura F-1120\n\nEstimado(a) Talleres Peña:\n\nLe escribo por la factura F-1120 por $7,640.50, que venció el 2 de noviembre de 2026. A la fecha de esta carta lleva 30 días vencida y no tenemos registrado su pago.\n\nLe pido una de estas dos cosas antes del 9 de diciembre de 2026:\n1. Pagar el total de $7,640.50, o\n2. Contestarme para acordar una fecha de pago o dividirlo en pagos.\n\nSi ya hizo el pago, le agradezco que me mande el comprobante y dé por atendida esta carta.\n\nAtentamente,\nRogelio, Refaccionaria Los Treviño"
+    },
+    {
+     "folio": "F-1151",
+     "cliente": "Grupo Muñoz Transportes",
+     "idioma": "es",
+     "moneda": "MXN",
+     "monto": "$18,900.00",
+     "vence": "2026-11-20",
+     "dias": 12,
+     "paso": "promesa",
+     "etiqueta_es": "Prometió fecha y no llegó",
+     "etiqueta_en": "Promised a date, no payment yet",
+     "texto": "Hola Grupo Muñoz Transportes, quedamos en que el martes 1 de diciembre pagabas la factura F-1151 por $18,900.00 y todavía no la veo. ¿Me confirmas si ya salió el pago?\n— Rogelio, Refaccionaria Los Treviño",
+     "liga": "https://wa.me/528155500204?text=Hola%20Grupo%20Mu%C3%B1oz%20Transportes%2C%20quedamos%20en%20que%20el%20martes%201%20de%20diciembre%20pagabas%20la%20factura%20F-1151%20por%20%2418%2C900.00%20y%20todav%C3%ADa%20no%20la%20veo.%20%C2%BFMe%20confirmas%20si%20ya%20sali%C3%B3%20el%20pago%3F%0A%E2%80%94%20Rogelio%2C%20Refaccionaria%20Los%20Trevi%C3%B1o",
+     "correo": null,
+     "carta": null
+    },
+    {
+     "folio": "F-1162",
+     "cliente": "Autoservicio La Loma",
+     "idioma": "es",
+     "moneda": "MXN",
+     "monto": "$12,300.00",
+     "vence": "2026-11-25",
+     "dias": 7,
+     "paso": "mas7",
+     "etiqueta_es": "Firme · 7 días después",
+     "etiqueta_en": "Firm · 7 days late",
+     "texto": "Hola Autoservicio La Loma, la factura F-1162 por $12,300.00 venció el miércoles 25 de noviembre y lleva 7 días sin pago. ¿Me confirmas en qué fecha la vas a pagar?\n— Rogelio, Refaccionaria Los Treviño",
+     "liga": "https://wa.me/528155500202?text=Hola%20Autoservicio%20La%20Loma%2C%20la%20factura%20F-1162%20por%20%2412%2C300.00%20venci%C3%B3%20el%20mi%C3%A9rcoles%2025%20de%20noviembre%20y%20lleva%207%20d%C3%ADas%20sin%20pago.%20%C2%BFMe%20confirmas%20en%20qu%C3%A9%20fecha%20la%20vas%20a%20pagar%3F%0A%E2%80%94%20Rogelio%2C%20Refaccionaria%20Los%20Trevi%C3%B1o",
+     "correo": null,
+     "carta": null
+    },
+    {
+     "folio": "F-1187",
+     "cliente": "Taller Mecánico Hernández",
+     "idioma": "es",
+     "moneda": "MXN",
+     "monto": "$4,850.00",
+     "vence": "2026-12-05",
+     "dias": -3,
+     "paso": "antes",
+     "etiqueta_es": "Amable · 3 días antes",
+     "etiqueta_en": "Friendly · 3 days before",
+     "texto": "Hola Taller Mecánico Hernández, te recuerdo que la factura F-1187 por $4,850.00 vence el sábado 5 de diciembre. Si ya la tienes programada, ignora este mensaje. ¡Gracias!\n— Rogelio, Refaccionaria Los Treviño",
+     "liga": "https://wa.me/528155500201?text=Hola%20Taller%20Mec%C3%A1nico%20Hern%C3%A1ndez%2C%20te%20recuerdo%20que%20la%20factura%20F-1187%20por%20%244%2C850.00%20vence%20el%20s%C3%A1bado%205%20de%20diciembre.%20Si%20ya%20la%20tienes%20programada%2C%20ignora%20este%20mensaje.%20%C2%A1Gracias!%0A%E2%80%94%20Rogelio%2C%20Refaccionaria%20Los%20Trevi%C3%B1o",
+     "correo": null,
+     "carta": null
+    }
+   ],
+   "detenidos": [
+    {
+     "folio": "F-1158",
+     "cliente": "Taller Eléctrico Salinas",
+     "estado": "pagada",
+     "texto": "pagó"
+    }
+   ],
+   "pie": {
+    "es": "Cuando te paguen, contesta «pagó» y el folio, y la saco de la lista. Si te prometen fecha: «prometió», el folio y la fecha. Nada se manda solo.",
+    "en": "When they pay, reply «paid» and the invoice number and I take it off the list. If they promise a date: «promised», the invoice number and the date. Nothing is sent on its own."
+   }
+  },
+  {
+   "negocio": "Rivera Comfort Heating & Air",
+   "ciudad": "Houston, Texas",
+   "dueno": "Luis",
+   "moneda": "USD",
+   "idioma": "es",
+   "fecha": "2026-12-02",
+   "encabezado": {
+    "es": "Buenos días, Luis. Hoy toca cobrarle a 2 clientes de Rivera Comfort Heating & Air. Cada mensaje ya va escrito: toca la liga y se abre tu WhatsApp con el texto; tú decides si lo mandas.",
+    "en": "Good morning, Luis. 2 customers of Rivera Comfort Heating & Air are due for a reminder today. Each message is already written: tap the link and WhatsApp opens with the text; you decide whether to send it."
+   },
+   "items": [
+    {
+     "folio": "INV-2017",
+     "cliente": "Rosa Martínez",
+     "idioma": "es",
+     "moneda": "USD",
+     "monto": "$2,450.00",
+     "vence": "2026-11-17",
+     "dias": 15,
+     "paso": "mas15",
+     "etiqueta_es": "Propuesta de pagos · 15 días después",
+     "etiqueta_en": "Payment plan · 15 days late",
+     "texto": "Hola Rosa Martínez, la factura INV-2017 por $2,450.00 lleva 15 días vencida. Si pagarla completa ahora se te complica, la podemos dividir en dos pagos: $1,225.00 esta semana y $1,225.00 en 15 días. ¿Te funciona?\n— Luis, Rivera Comfort Heating & Air",
+     "liga": "https://wa.me/17135550302?text=Hola%20Rosa%20Mart%C3%ADnez%2C%20la%20factura%20INV-2017%20por%20%242%2C450.00%20lleva%2015%20d%C3%ADas%20vencida.%20Si%20pagarla%20completa%20ahora%20se%20te%20complica%2C%20la%20podemos%20dividir%20en%20dos%20pagos%3A%20%241%2C225.00%20esta%20semana%20y%20%241%2C225.00%20en%2015%20d%C3%ADas.%20%C2%BFTe%20funciona%3F%0A%E2%80%94%20Luis%2C%20Rivera%20Comfort%20Heating%20%26%20Air",
+     "correo": null,
+     "carta": null
+    },
+    {
+     "folio": "INV-2041",
+     "cliente": "Mike Johnson",
+     "idioma": "en",
+     "moneda": "USD",
+     "monto": "$1,200.00",
+     "vence": "2026-12-02",
+     "dias": 0,
+     "paso": "vence",
+     "etiqueta_es": "El día que vence",
+     "etiqueta_en": "On the due date",
+     "texto": "Hi Mike Johnson, invoice INV-2041 for $1,200.00 is due today. If it helps, I can send you the payment details again. Want me to send them?\n— Luis, Rivera Comfort Heating & Air",
+     "liga": "https://wa.me/17135550301?text=Hi%20Mike%20Johnson%2C%20invoice%20INV-2041%20for%20%241%2C200.00%20is%20due%20today.%20If%20it%20helps%2C%20I%20can%20send%20you%20the%20payment%20details%20again.%20Want%20me%20to%20send%20them%3F%0A%E2%80%94%20Luis%2C%20Rivera%20Comfort%20Heating%20%26%20Air",
+     "correo": "mailto:?subject=Payment%20reminder%20%C2%B7%20invoice%20INV-2041&body=Hi%20Mike%20Johnson%2C%20invoice%20INV-2041%20for%20%241%2C200.00%20is%20due%20today.%20If%20it%20helps%2C%20I%20can%20send%20you%20the%20payment%20details%20again.%20Want%20me%20to%20send%20them%3F%0A%E2%80%94%20Luis%2C%20Rivera%20Comfort%20Heating%20%26%20Air",
+     "carta": null
+    }
+   ],
+   "detenidos": [
+    {
+     "folio": "INV-2029",
+     "cliente": "Karen Smith",
+     "estado": "pide_hablar",
+     "texto": "pidió hablar contigo: llámale tú"
+    }
+   ],
+   "pie": {
+    "es": "Cuando te paguen, contesta «pagó» y el folio, y la saco de la lista. Si te prometen fecha: «prometió», el folio y la fecha. Nada se manda solo.",
+    "en": "When they pay, reply «paid» and the invoice number and I take it off the list. If they promise a date: «promised», the invoice number and the date. Nothing is sent on its own."
+   }
+  }
+ ]
+}

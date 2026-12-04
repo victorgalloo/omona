@@ -1,0 +1,134 @@
+{
+  "_nota": "Producto p-009 «Agente de recordatorio de pago por WhatsApp». Reglas y plantillas que leen IGUAL la herramienta gratis de la página (src/lib/cobranza.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-009/agente.py). Cambia una plantilla aquí, nunca en el TSX ni en el .py. Marcadores: {cliente} (si va vacío se quita con el espacio de antes), {folio} (si va vacío se quita con el espacio de antes), {monto}, {pago1} y {pago2} (el monto en dos partes), {vence} (fecha de vencimiento), {limite} (7 días después del último aviso), {promesa} (fecha que prometió), {dias} (días vencida), {fecha_carta}, {firma}. Días = días contra la fecha de vencimiento. Ningún aviso cae en domingo (se recorre al lunes) y la lista no se arma de noche.",
+  "horario": { "desde": 8, "hasta": 20, "sin_domingo": true },
+  "dias_limite": 7,
+  "firma": { "es": "\n— {firma}", "en": "\n— {firma}" },
+  "firma_vacia": { "es": "[Tu nombre y el de tu negocio]", "en": "[Your name and business name]" },
+  "cliente_vacio": { "es": "Estimado(a) cliente", "en": "Dear customer" },
+  "monedas": ["MXN", "USD"],
+  "asunto": { "es": "Recordatorio de pago · factura {folio}", "en": "Payment reminder · invoice {folio}" },
+  "meses": {
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "dias_semana": {
+    "es": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
+    "en": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+  },
+  "prohibidas": [
+    "buro",
+    "demanda",
+    "demandar",
+    "abogado",
+    "embargo",
+    "carcel",
+    "juicio",
+    "despacho de cobranza",
+    "ultima oportunidad",
+    "garantiz",
+    "familia",
+    "lawsuit",
+    "sue you",
+    "attorney",
+    "lawyer",
+    "collection agency",
+    "credit bureau",
+    "credit report",
+    "jail",
+    "last chance",
+    "guarantee",
+    "family"
+  ],
+  "pasos": [
+    {
+      "n": 1,
+      "id": "antes",
+      "dia": -3,
+      "es_etiqueta": "Amable · 3 días antes",
+      "en_etiqueta": "Friendly · 3 days before",
+      "es": "Hola {cliente}, te recuerdo que la factura {folio} por {monto} vence el {vence}. Si ya la tienes programada, ignora este mensaje. ¡Gracias!",
+      "en": "Hi {cliente}, a friendly reminder that invoice {folio} for {monto} is due on {vence}. If it's already scheduled, please ignore this message. Thank you!"
+    },
+    {
+      "n": 2,
+      "id": "vence",
+      "dia": 0,
+      "es_etiqueta": "El día que vence",
+      "en_etiqueta": "On the due date",
+      "es": "Hola {cliente}, hoy vence la factura {folio} por {monto}. Si te sirve, te paso otra vez los datos para pagar. ¿Te los mando?",
+      "en": "Hi {cliente}, invoice {folio} for {monto} is due today. If it helps, I can send you the payment details again. Want me to send them?"
+    },
+    {
+      "n": 3,
+      "id": "mas7",
+      "dia": 7,
+      "es_etiqueta": "Firme · 7 días después",
+      "en_etiqueta": "Firm · 7 days late",
+      "es": "Hola {cliente}, la factura {folio} por {monto} venció el {vence} y lleva 7 días sin pago. ¿Me confirmas en qué fecha la vas a pagar?",
+      "en": "Hi {cliente}, invoice {folio} for {monto} was due on {vence} and is now 7 days past due. Can you confirm the date you'll pay it?"
+    },
+    {
+      "n": 4,
+      "id": "mas15",
+      "dia": 15,
+      "es_etiqueta": "Propuesta de pagos · 15 días después",
+      "en_etiqueta": "Payment plan · 15 days late",
+      "es": "Hola {cliente}, la factura {folio} por {monto} lleva 15 días vencida. Si pagarla completa ahora se te complica, la podemos dividir en dos pagos: {pago1} esta semana y {pago2} en 15 días. ¿Te funciona?",
+      "en": "Hi {cliente}, invoice {folio} for {monto} is now 15 days past due. If paying it all at once is hard right now, we can split it into two payments: {pago1} this week and {pago2} in 15 days. Would that work?"
+    },
+    {
+      "n": 5,
+      "id": "mas30",
+      "dia": 30,
+      "es_etiqueta": "Carta de cobranza · 30 días después",
+      "en_etiqueta": "Final notice · 30 days late",
+      "es": "Hola {cliente}, este es mi último aviso sobre la factura {folio} por {monto}, vencida desde el {vence}. Te mando la carta de cobranza con el detalle. Te pido que me contestes antes del {limite} para acordar cómo la resolvemos.",
+      "en": "Hi {cliente}, this is my final notice about invoice {folio} for {monto}, past due since {vence}. I'm sending you the collection letter with the details. Please reply by {limite} so we can agree on how to settle it."
+    }
+  ],
+  "promesa": {
+    "es_etiqueta": "Prometió fecha y no llegó",
+    "en_etiqueta": "Promised a date, no payment yet",
+    "es": "Hola {cliente}, quedamos en que el {promesa} pagabas la factura {folio} por {monto} y todavía no la veo. ¿Me confirmas si ya salió el pago?",
+    "en": "Hi {cliente}, we agreed you'd pay invoice {folio} for {monto} on {promesa}, and I don't see it yet. Can you confirm whether the payment went out?"
+  },
+  "carta": {
+    "es": [
+      "{fecha_carta}",
+      "",
+      "Asunto: Carta de cobranza · factura {folio}",
+      "",
+      "{saludo}:",
+      "",
+      "Le escribo por la factura {folio} por {monto}, que venció el {vence}. A la fecha de esta carta lleva {dias} días vencida y no tenemos registrado su pago.",
+      "",
+      "Le pido una de estas dos cosas antes del {limite}:",
+      "1. Pagar el total de {monto}, o",
+      "2. Contestarme para acordar una fecha de pago o dividirlo en pagos.",
+      "",
+      "Si ya hizo el pago, le agradezco que me mande el comprobante y dé por atendida esta carta.",
+      "",
+      "Atentamente,",
+      "{firma}"
+    ],
+    "en": [
+      "{fecha_carta}",
+      "",
+      "Subject: Final notice · invoice {folio}",
+      "",
+      "{saludo},",
+      "",
+      "I am writing about invoice {folio} for {monto}, which was due on {vence}. As of the date of this letter it is {dias} days past due, and we have no record of your payment.",
+      "",
+      "Please do one of the following by {limite}:",
+      "1. Pay the full balance of {monto}, or",
+      "2. Reply to agree on a payment date or a payment plan.",
+      "",
+      "If you have already paid, please send us the receipt and disregard this letter.",
+      "",
+      "Sincerely,",
+      "{firma}"
+    ],
+    "saludo": { "es": "Estimado(a) {cliente}", "en": "Dear {cliente}" }
+  }
+}

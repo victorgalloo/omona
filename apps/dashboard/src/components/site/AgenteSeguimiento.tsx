@@ -383,6 +383,11 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
                 {t.otro.label} →
               </Link>
             </p>
+            <p className="mt-3 text-base text-stone">
+              <Link href={t.cobranza.href} className="liga">
+                {t.cobranza.label} →
+              </Link>
+            </p>
           </div>
         </section>
       </main>

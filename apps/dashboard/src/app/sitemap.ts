@@ -206,6 +206,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-recordatorio-de-pago', '/en/invoice-reminder-agent'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agente-recordatorio-de-pago`,
+          'es-US': `${baseUrl}/agente-recordatorio-de-pago`,
+          'en-US': `${baseUrl}/en/invoice-reminder-agent`,
+          en: `${baseUrl}/en/invoice-reminder-agent`,
+          'x-default': `${baseUrl}/agente-recordatorio-de-pago`,
+        },
+      },
+    })),
     ...['/kit-whatsapp-business', '/en/whatsapp-business-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

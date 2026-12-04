@@ -1240,6 +1240,7 @@ const GRATIS: { href: string; label: string; linea: string }[] = [
 const EN_PLANES: { href: string; label: string; linea: string }[] = [
   { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento', linea: 'Para que no te dejen en visto.' },
   { href: '/agente-ficha-google', label: 'Agente de tu ficha', linea: 'Contesta cada reseña en el idioma del cliente.' },
+  { href: '/agente-recordatorio-de-pago', label: 'Agente de cobranza', linea: 'Te dice a quién cobrarle hoy, con el mensaje listo.' },
 ];
 /** Lo de pago único: una fila de 4 (como «Gratis»). */
 const CON_PRECIO: { href: string; label: string; precio: string; linea: string }[] = [
