@@ -51,7 +51,7 @@ const T = {
       ['26 %', 'tiene su página en español y en inglés (151 de 593)'],
       ['3.5 %', 'tiene su página en los dos idiomas y además te deja escribir al momento (21 de 593)'],
     ] as [string, string][],
-    toolLead: '¿Tu página pasa estas mismas 7 revisiones? Revisarla no cuesta nada.',
+    toolLead: '¿Tu página pasa estas 7 revisiones? Que el cliente te pueda escribir al momento. Que tu botón de WhatsApp o de texto ya traiga el mensaje escrito. Que te llamen con un toque. Que tenga formulario de contacto y citas en línea. Que esté en español y en inglés, y que Google lo sepa. Revisarla no cuesta nada.',
     toolCta: 'Revisa tu página gratis en 2 segundos →',
     toolHref: '/verificador-embudo-bilingue',
     stagesH: 'Qué hace el sistema por ti, paso a paso',
@@ -82,7 +82,7 @@ const T = {
       },
       {
         k: '04',
-        h: 'Un equipo de programas que se revisa, y tu correo cuidado',
+        h: 'Un programa vigila a los demás, y aparte te ayudamos a cuidar el correo',
         p: 'Varios programas se reparten el trabajo y uno los supervisa. Medimos si siguen las reglas y qué resultado dan. También revisamos tu correo para que sea más difícil que alguien mande cotizaciones falsas a tu nombre.',
       },
     ],
@@ -108,10 +108,10 @@ const T = {
     whoH: 'Quién está detrás',
     whoSub: 'Alguien que ha vendido de verdad y que maneja estos programas todos los días.',
     creds: [
-      ['Ventas y programas', 'Víctor vende sistemas de ventas y arma los programas que dan seguimiento a los clientes todos los días. Hoy tiene más de 30 agentes en operación diaria.'],
+      ['Ventas y programas', 'Víctor vende sistemas de ventas y arma los programas que les dan seguimiento a los clientes todos los días. Hoy tiene trabajando más de 30 empleados digitales: programas que trabajan solos, cada uno con una sola meta. Una meta puede ser, por ejemplo, recordarles la cita a tus clientes, que te encuentren en Google, escribirle al que te dejó en visto o buscar clientes nuevos.'],
       ['Dónde ha trabajado', 'Atendió a pequeñas y medianas empresas en el banco BanBajío. Hizo tecnología para ventas en Globant. Y dio asesoría financiera en una casa de bolsa mexicana.'],
       ['Estudios y código', 'Estudió Contaduría y Finanzas. Se certificó en México como asesor de inversiones. Tomó el curso de programación CS50 de Harvard. Publica código abierto, que cualquiera puede revisar, y aporta a Hermes Agent y Strands Agents.'],
-      ['Quién opera Omona', `Omona atiende a distancia, en español e inglés, a negocios latinos en Estados Unidos y a empresas en México. La opera ${PERSONA_MORAL_ES}, desde León, Guanajuato, bajo la dirección de ${NOMBRE_LEGAL}.`],
+      ['Quién opera Omona', `Omona atiende a distancia, en español e inglés, a negocios latinos en Estados Unidos y a empresas en México. Es una empresa registrada: la opera ${PERSONA_MORAL_ES}, desde León, Guanajuato, bajo la dirección de ${NOMBRE_LEGAL}.`],
     ] as [string, string][],
   },
   en: {
@@ -133,7 +133,7 @@ const T = {
       ['26%', 'have their website in both English and Spanish (151 of 593)'],
       ['3.5%', 'have a bilingual website and also let you text right away (21 of 593)'],
     ] as [string, string][],
-    toolLead: 'Does your website pass these same 7 checks? Finding out is free.',
+    toolLead: 'Does your website pass these 7 checks? Customers can message you right away. Your WhatsApp or text button comes with the message already typed. One tap to call. A contact form. Online booking. Spanish and English, and Google knows you have both. Finding out is free.',
     toolCta: 'Check your website free in 2 seconds →',
     toolHref: '/en/speed-to-lead-checker',
     stagesH: 'What the system does for you, step by step',
@@ -164,7 +164,7 @@ const T = {
       },
       {
         k: '04',
-        h: 'A team of programs that gets checked, plus help guarding your email',
+        h: 'One program keeps an eye on the others, and we help guard your email too',
         p: 'Several programs split the work, and one keeps an eye on the rest. We track whether they follow the rules and what results they bring. We also check your email so it\'s harder for someone to send fake quotes in your name.',
       },
     ],
@@ -190,7 +190,7 @@ const T = {
     whoH: 'Who\'s behind this',
     whoSub: 'Someone who has really sold, and who runs these programs every day.',
     creds: [
-      ['Sales and programs', 'Víctor sells sales systems and builds the programs that follow up with customers every day. Today he has more than 30 agents in daily operation.'],
+      ['Sales and programs', 'Víctor sells sales systems and builds the programs that follow up with customers every day. Today he has more than 30 digital employees at work: programs that run on their own, each with just one goal. For example, a goal could be reminding your customers of appointments, getting you found on Google, following up with whoever left you on read, or finding new customers.'],
       ['Where he\'s worked', 'Small-business banking at BanBajío, a Mexican bank. Sales tech at Globant. Financial advice at a Mexican brokerage firm.'],
       ['Training and code', 'He studied accounting and finance. He earned a Mexican certification to advise on investments. He took Harvard\'s CS50 coding course. He shares open source code anyone can read, and he contributes to Hermes Agent and Strands Agents.'],
       ['Who runs Omona', `Omona works remotely, in English and Spanish, with Hispanic-owned businesses in the US and companies in Mexico. It's run by ${PERSONA_MORAL_EN} in León, Guanajuato, led by ${NOMBRE_LEGAL}.`],
