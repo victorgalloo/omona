@@ -226,7 +226,7 @@ export const TRAMOS: { id: string; tu: string; linea: string; href: string; pagi
  */
 export const PLANES_TITULAR = 'Empleados digitales, llave en mano.';
 export const PLANES_INTRO =
-  'Los instalamos, los conectamos a tu negocio y los dejamos trabajando. Tú no configuras nada.';
+  'Nosotros los instalamos y conectamos. Tú no configuras nada. Después los vigilamos todos los días y cuidamos que den resultado.';
 export const PLANES = [
   { nombre: 'Uno', precio: 'USD 250 al mes', empleados: '1 empleado digital',
     uso: 'Unas 1,000 conversaciones al mes (25 millones de tokens)' },
@@ -235,7 +235,14 @@ export const PLANES = [
   { nombre: 'Completo', precio: 'USD 1,000 al mes', empleados: `${TRAMOS.length} empleados digitales: tu venta de principio a fin`,
     uso: 'Unas 6,000 conversaciones al mes (150 millones de tokens)' },
 ] as const;
-export const PLANES_INCLUYE = 'Todos incluyen la implementación y el uso mensual de la inteligencia de GroqCloud.';
+/**
+ * `PLANES_INTRO` y `PLANES_INCLUYE`: mandato de Victor del 4-dic-2026, 16:10 («llave en mano… nosotros nos encargamos
+ * de todo. Monitoreo y resultados»). Ganó el torneo `planes` de la gerencia de copy (8.67 contra 7.33, 3 lectores por
+ * versión): con el texto anterior 0 de 3 sabían que después de instalar los seguimos cuidando; con este, 3 de 3.
+ * «Resultado» va como compromiso de trabajo, nunca como cifra ni garantía.
+ */
+export const PLANES_INCLUYE =
+  'Todos incluyen la instalación y la inteligencia artificial que usan cada mes (la de GroqCloud). Sabemos de ventas: los armamos según cómo vende tu negocio.';
 /** La única excepción al llamado único (`BOTON`): un plan necesita por dónde pedirse y no hay cobro en línea. Va como liga. */
 export const PLANES_LLAMADO = { label: 'Pide el tuyo por WhatsApp', href: whatsappHref('/#planes') };
 

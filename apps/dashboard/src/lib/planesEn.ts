@@ -12,8 +12,10 @@ export const PLANES_EN_INTRO =
   'Implementation and monthly GroqCloud usage included. We install them, connect them to the business and leave them working; the owner configures nothing.';
 
 /** Lo mismo que `PLANES_INTRO` / `PLANES_INCLUYE` / `PLANES_LLAMADO`, en la voz de la página (le habla al dueño). */
-export const PLANES_EN_INTRO_PAGINA = 'We install them, connect them to your business and leave them working. You configure nothing.';
-export const PLANES_EN_INCLUYE = 'All plans include implementation and monthly use of GroqCloud’s AI.';
+export const PLANES_EN_INTRO_PAGINA =
+  'We install them and connect them. You don’t set up a thing. After that, we check on them every day and work to make sure they get results.';
+export const PLANES_EN_INCLUYE =
+  'Every plan includes setup and the AI they use each month, from GroqCloud. We know sales, so we set them up around the way your business sells.';
 export const PLANES_EN_LLAMADO = { label: 'Ask for yours on WhatsApp', href: whatsappHref(`${IMPLEMENTAR.en.href}#planes`) };
 
 export const PLANES_EN = PLANES.map((p) => ({
