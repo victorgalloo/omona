@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Lista de prospección de clientes en orden, de quien ya te conoce a quien no: 1 clientes que ya te compraron, 2 quien pidió precio y no cerró, 3 clientes contentos para pedir recomendación, 4 negocios que atienden a tu mismo cliente, 5 negocios que no te conocen, por correo o en persona. De las 13 guías que Google México muestra primero para prospección de clientes, ninguna trae un mensaje listo para mandar.">
+<rect width="920" height="420" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
+<text x="32" y="36" font-size="11" fill="#666666" letter-spacing="0.06em">PROSPECCIÓN DE CLIENTES: A QUIÉN ESCRIBIR PRIMERO</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#ebebeb" stroke-width="1"/>
+<text x="72" y="74" font-size="11" fill="#666666">A QUIÉN</text>
+<text x="470" y="74" font-size="11" fill="#666666">POR DÓNDE</text>
+<text x="650" y="74" font-size="11" fill="#666666">QUÉ LE DICES</text>
+<circle cx="46" cy="99" r="11" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="46" y="103" font-size="12" text-anchor="middle" fill="#ffffff">1</text>
+<text x="72" y="104" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Clientes que ya te compraron</text>
+<text x="470" y="104" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">WhatsApp</text>
+<text x="650" y="104" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">¿Ya toca revisión?</text>
+<line x1="32" y1="122" x2="888" y2="122" stroke="#ebebeb" stroke-width="1"/>
+<circle cx="46" cy="143" r="11" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="46" y="147" font-size="12" text-anchor="middle" fill="#ffffff">2</text>
+<text x="72" y="148" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Te pidieron precio y no cerró</text>
+<text x="470" y="148" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">WhatsApp</text>
+<text x="650" y="148" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">¿Lo sigues necesitando?</text>
+<line x1="32" y1="166" x2="888" y2="166" stroke="#ebebeb" stroke-width="1"/>
+<circle cx="46" cy="187" r="11" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+<text x="46" y="191" font-size="12" text-anchor="middle" fill="#ffffff">3</text>
+<text x="72" y="192" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Clientes contentos</text>
+<text x="470" y="192" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">WhatsApp</text>
+<text x="650" y="192" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">¿Me recomiendas con alguien?</text>
+<line x1="32" y1="210" x2="888" y2="210" stroke="#ebebeb" stroke-width="1"/>
+<circle cx="46" cy="231" r="11" fill="#ffffff" stroke="#171717" stroke-width="1.5"/>
+<text x="46" y="235" font-size="12" text-anchor="middle" fill="#171717">4</text>
+<text x="72" y="236" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Negocios que atienden a tu mismo cliente</text>
+<text x="470" y="236" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Llamada o visita</text>
+<text x="650" y="236" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Nos recomendamos</text>
+<line x1="32" y1="254" x2="888" y2="254" stroke="#ebebeb" stroke-width="1"/>
+<circle cx="46" cy="275" r="11" fill="#ffffff" stroke="#171717" stroke-width="1.5"/>
+<text x="46" y="279" font-size="12" text-anchor="middle" fill="#171717">5</text>
+<text x="72" y="280" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Negocios que no te conocen</text>
+<text x="470" y="280" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Correo o en persona</text>
+<text x="650" y="280" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Una pregunta corta</text>
+<line x1="32" y1="298" x2="888" y2="298" stroke="#ebebeb" stroke-width="1"/>
+<text x="32" y="332" font-size="13" font-family="system-ui, -apple-system, sans-serif" font-weight="600">Ninguna (0 de cada 13) de las guías que Google México muestra primero trae un mensaje listo para mandar.</text>
+<text x="32" y="354" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Los tres primeros ya te dieron su número: ahí sí va WhatsApp. A quien no te conoce, nunca por WhatsApp.</text>
+<text x="32" y="398" font-size="11" fill="#666666">Búsqueda del 4-dic-2026 en Google México: «prospección de clientes», con y sin acento. omona.tech</text>
+</g></svg>
