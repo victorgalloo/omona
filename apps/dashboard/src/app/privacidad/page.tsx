@@ -64,7 +64,7 @@ export default function PrivacidadPage() {
               <li><strong className="text-foreground">Supabase:</strong> para almacenamiento de datos y autenticación.</li>
               <li><strong className="text-foreground">Resend:</strong> para envío de correos electrónicos de notificación.</li>
               <li><strong className="text-foreground">Cloudflare:</strong> para guardar las solicitudes que llegan desde el sitio.</li>
-              <li><strong className="text-foreground">Analítica web (Google Analytics, PostHog):</strong> para medir de forma agregada las visitas al sitio público (páginas vistas, país, dispositivo y origen de la visita). Sin señales publicitarias ni personalización de anuncios; el panel de la plataforma no se mide con Google Analytics.</li>
+              <li><strong className="text-foreground">Analítica web (Google Analytics, PostHog):</strong> para medir de forma agregada las visitas al sitio público (páginas vistas, país, dispositivo, origen de la visita y si se usó una herramienta o se envió una solicitud, sin lo que escribiste en ella). Sin señales publicitarias ni personalización de anuncios; el panel de la plataforma no se mide con Google Analytics.</li>
               <li><strong className="text-foreground">Apple Push Notification Service (APNs):</strong> para notificaciones push en dispositivos iOS.</li>
               <li><strong className="text-foreground">Autoridades legales:</strong> cuando sea requerido por ley.</li>
             </ul>
