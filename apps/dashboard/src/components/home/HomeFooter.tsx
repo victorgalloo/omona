@@ -163,6 +163,16 @@ export function HomeFooter({ trasBanda = false }: { trasBanda?: boolean } = {}) 
           >
             Pick an Agency
           </a>
+          {/* AgentLocker (frente 4, 5-dic-2026): ficha del agente de seguimiento; la liga de vuelta adelanta su aprobación a 24 h. */}
+          {' '}y en{' '}
+          <a
+            href="https://agentlocker.ai/agent/omona-quote-follow-up-agent"
+            target="_blank"
+            rel="noopener"
+            className="liga"
+          >
+            AgentLocker
+          </a>
           .
         </p>
 
