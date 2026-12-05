@@ -1,0 +1,160 @@
+{
+ "fecha": "2027-02-15",
+ "lunes": {
+  "negocio": "Frío Norte Heating & Air",
+  "ciudad": "Houston, Texas",
+  "dueno": "Martín",
+  "giro": "hvac",
+  "idioma": "es",
+  "fecha": "2027-02-15",
+  "encabezado": {
+   "es": "Buenos días, Martín. Esta semana en Frío Norte Heating & Air: 4 visitas de temporada por avisar y 3 planes por renovar. Cada mensaje ya va escrito: toca la liga y se abre tu WhatsApp con el texto; tú decides si lo mandas.",
+   "en": "Good morning, Martín. This week at Frío Norte Heating & Air: 4 seasonal visits to schedule and 3 plans up for renewal. Each message is already written: tap the link and WhatsApp opens with the text; you decide whether to send it."
+  },
+  "secciones": {
+   "es": {
+    "visitas": "Visitas de temporada por avisar",
+    "sin_respuesta": "No contestaron el aviso de la semana pasada",
+    "renovaciones": "Planes por renovar",
+    "hechos": "Ya quedaron"
+   },
+   "en": {
+    "visitas": "Seasonal visits to schedule",
+    "sin_respuesta": "Didn't reply to last week's message",
+    "renovaciones": "Plans up for renewal",
+    "hechos": "All set"
+   }
+  },
+  "visitas": [
+   {
+    "tipo": "visita",
+    "id": "rosa-delgado",
+    "cliente": "Rosa Delgado",
+    "idioma": "es",
+    "equipo": "minisplit de la recámara",
+    "etiqueta_es": "Visita de temporada",
+    "etiqueta_en": "Seasonal visit",
+    "texto": "Hola Rosa Delgado, soy Frío Norte Heating & Air. Ya toca la afinación del aire acondicionado de tu plan de mantenimiento (minisplit de la recámara). Te propongo el miércoles 3 de marzo. ¿Te queda bien? Si no, dime qué día te acomoda.",
+    "liga": "https://wa.me/17135550402?text=Hola%20Rosa%20Delgado%2C%20soy%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air.%20Ya%20toca%20la%20afinaci%C3%B3n%20del%20aire%20acondicionado%20de%20tu%20plan%20de%20mantenimiento%20(minisplit%20de%20la%20rec%C3%A1mara).%20Te%20propongo%20el%20mi%C3%A9rcoles%203%20de%20marzo.%20%C2%BFTe%20queda%20bien%3F%20Si%20no%2C%20dime%20qu%C3%A9%20d%C3%ADa%20te%20acomoda.",
+    "visita": "afinación del aire acondicionado",
+    "propuesta": "2027-03-03",
+    "propuesta_es": "miércoles 3 de marzo",
+    "propuesta_en": "Wednesday, March 3",
+    "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//omona.tech//p-011//ES\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:frio-norte-heating-air-rosa-delgado-2027-03-03@omona.tech\r\nDTSTAMP:20270303T120000Z\r\nDTSTART;VALUE=DATE:20270303\r\nDTEND;VALUE=DATE:20270304\r\nSUMMARY:afinación del aire acondicionado · Rosa Delgado\r\nDESCRIPTION:minisplit de la recámara · WhatsApp 17135550402\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   },
+   {
+    "tipo": "visita",
+    "id": "karen-walsh",
+    "cliente": "Karen Walsh",
+    "idioma": "en",
+    "equipo": "heat pump",
+    "etiqueta_es": "Visita de temporada",
+    "etiqueta_en": "Seasonal visit",
+    "texto": "Hi Karen Walsh, this is Frío Norte Heating & Air. It's time for the A/C tune-up included in your maintenance plan (heat pump). How about Friday, March 5? If that day doesn't work, just tell me which day does.",
+    "liga": "https://wa.me/17135550403?text=Hi%20Karen%20Walsh%2C%20this%20is%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air.%20It's%20time%20for%20the%20A%2FC%20tune-up%20included%20in%20your%20maintenance%20plan%20(heat%20pump).%20How%20about%20Friday%2C%20March%205%3F%20If%20that%20day%20doesn't%20work%2C%20just%20tell%20me%20which%20day%20does.",
+    "visita": "A/C tune-up",
+    "propuesta": "2027-03-05",
+    "propuesta_es": "viernes 5 de marzo",
+    "propuesta_en": "Friday, March 5",
+    "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//omona.tech//p-011//ES\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:frio-norte-heating-air-karen-walsh-2027-03-05@omona.tech\r\nDTSTAMP:20270305T120000Z\r\nDTSTART;VALUE=DATE:20270305\r\nDTEND;VALUE=DATE:20270306\r\nSUMMARY:A/C tune-up · Karen Walsh\r\nDESCRIPTION:heat pump · WhatsApp 17135550403\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   },
+   {
+    "tipo": "visita",
+    "id": "jorge-medina",
+    "cliente": "Jorge Medina",
+    "idioma": "es",
+    "equipo": "aire central y calefacción",
+    "etiqueta_es": "Visita de temporada",
+    "etiqueta_en": "Seasonal visit",
+    "texto": "Hola Jorge Medina, soy Frío Norte Heating & Air. Ya toca la afinación del aire acondicionado de tu plan de mantenimiento (aire central y calefacción). Te propongo el lunes 8 de marzo. ¿Te queda bien? Si no, dime qué día te acomoda.",
+    "liga": "https://wa.me/17135550404?text=Hola%20Jorge%20Medina%2C%20soy%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air.%20Ya%20toca%20la%20afinaci%C3%B3n%20del%20aire%20acondicionado%20de%20tu%20plan%20de%20mantenimiento%20(aire%20central%20y%20calefacci%C3%B3n).%20Te%20propongo%20el%20lunes%208%20de%20marzo.%20%C2%BFTe%20queda%20bien%3F%20Si%20no%2C%20dime%20qu%C3%A9%20d%C3%ADa%20te%20acomoda.",
+    "visita": "afinación del aire acondicionado",
+    "propuesta": "2027-03-08",
+    "propuesta_es": "lunes 8 de marzo",
+    "propuesta_en": "Monday, March 8",
+    "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//omona.tech//p-011//ES\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:frio-norte-heating-air-jorge-medina-2027-03-08@omona.tech\r\nDTSTAMP:20270308T120000Z\r\nDTSTART;VALUE=DATE:20270308\r\nDTEND;VALUE=DATE:20270309\r\nSUMMARY:afinación del aire acondicionado · Jorge Medina\r\nDESCRIPTION:aire central y calefacción · WhatsApp 17135550404\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   }
+  ],
+  "sin_respuesta": [
+   {
+    "tipo": "sin_respuesta",
+    "id": "mike-turner",
+    "cliente": "Mike Turner",
+    "idioma": "en",
+    "equipo": "upstairs central A/C",
+    "etiqueta_es": "No contestó el aviso anterior",
+    "etiqueta_en": "No reply to the last message",
+    "texto": "Hi Mike Turner, following up from Frío Norte Heating & Air about the A/C tune-up in your plan. Monday, March 1 is still saved for you. Just reply yes, or tell me the day you prefer.",
+    "liga": "https://wa.me/17135550401?text=Hi%20Mike%20Turner%2C%20following%20up%20from%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air%20about%20the%20A%2FC%20tune-up%20in%20your%20plan.%20Monday%2C%20March%201%20is%20still%20saved%20for%20you.%20Just%20reply%20yes%2C%20or%20tell%20me%20the%20day%20you%20prefer.",
+    "visita": "A/C tune-up",
+    "propuesta": "2027-03-01",
+    "propuesta_es": "lunes 1 de marzo",
+    "propuesta_en": "Monday, March 1",
+    "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//omona.tech//p-011//ES\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:frio-norte-heating-air-mike-turner-2027-03-01@omona.tech\r\nDTSTAMP:20270301T120000Z\r\nDTSTART;VALUE=DATE:20270301\r\nDTEND;VALUE=DATE:20270302\r\nSUMMARY:A/C tune-up · Mike Turner\r\nDESCRIPTION:upstairs central A/C · WhatsApp 17135550401\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   }
+  ],
+  "renovaciones": [
+   {
+    "tipo": "renov7",
+    "id": "carmen-ruiz",
+    "cliente": "Carmen Ruiz",
+    "idioma": "es",
+    "equipo": "aire central",
+    "etiqueta_es": "Renovación · aviso de 7 días",
+    "etiqueta_en": "Renewal · 7-day notice",
+    "texto": "Hola Carmen Ruiz, soy Frío Norte Heating & Air. Tu plan de mantenimiento vence el 24 de febrero de 2027, en 9 días. Si quieres que sigamos cuidando tu equipo, contéstame «sí» y te aparto tus visitas del año que entra. El precio del siguiente año es $289.00.",
+    "liga": "https://wa.me/17135550413?text=Hola%20Carmen%20Ruiz%2C%20soy%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air.%20Tu%20plan%20de%20mantenimiento%20vence%20el%2024%20de%20febrero%20de%202027%2C%20en%209%20d%C3%ADas.%20Si%20quieres%20que%20sigamos%20cuidando%20tu%20equipo%2C%20cont%C3%A9stame%20%C2%ABs%C3%AD%C2%BB%20y%20te%20aparto%20tus%20visitas%20del%20a%C3%B1o%20que%20entra.%20El%20precio%20del%20siguiente%20a%C3%B1o%20es%20%24289.00.",
+    "renueva": "2027-02-24",
+    "dias": 9
+   },
+   {
+    "tipo": "renov30",
+    "id": "david-klein",
+    "cliente": "David Klein",
+    "idioma": "en",
+    "equipo": "central A/C and furnace",
+    "etiqueta_es": "Renovación · aviso de 30 días",
+    "etiqueta_en": "Renewal · 30-day notice",
+    "texto": "Hi David Klein, a reminder from Frío Norte Heating & Air: your maintenance plan expires on March 19, 2027, in 32 days. Shall we renew it? Reply \"yes\" and it's done; if you have a question, I'm here. Next year's price is $319.00.",
+    "liga": "https://wa.me/17135550414?text=Hi%20David%20Klein%2C%20a%20reminder%20from%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air%3A%20your%20maintenance%20plan%20expires%20on%20March%2019%2C%202027%2C%20in%2032%20days.%20Shall%20we%20renew%20it%3F%20Reply%20%22yes%22%20and%20it's%20done%3B%20if%20you%20have%20a%20question%2C%20I'm%20here.%20Next%20year's%20price%20is%20%24319.00.",
+    "renueva": "2027-03-19",
+    "dias": 32
+   },
+   {
+    "tipo": "renov60",
+    "id": "nestor-gomez",
+    "cliente": "Néstor Gómez",
+    "idioma": "es",
+    "equipo": "minisplit del cuarto de los niños",
+    "etiqueta_es": "Renovación · aviso de 60 días",
+    "etiqueta_en": "Renewal · 60-day notice",
+    "texto": "Hola Néstor Gómez, soy Frío Norte Heating & Air. Tu plan de mantenimiento (minisplit del cuarto de los niños) vence el 18 de abril de 2027, en 62 días. Si quieres seguir con tus dos visitas al año, contéstame «sí» y lo dejo listo.",
+    "liga": "https://wa.me/17135550415?text=Hola%20N%C3%A9stor%20G%C3%B3mez%2C%20soy%20Fr%C3%ADo%20Norte%20Heating%20%26%20Air.%20Tu%20plan%20de%20mantenimiento%20(minisplit%20del%20cuarto%20de%20los%20ni%C3%B1os)%20vence%20el%2018%20de%20abril%20de%202027%2C%20en%2062%20d%C3%ADas.%20Si%20quieres%20seguir%20con%20tus%20dos%20visitas%20al%20a%C3%B1o%2C%20cont%C3%A9stame%20%C2%ABs%C3%AD%C2%BB%20y%20lo%20dejo%20listo.",
+    "renueva": "2027-04-18",
+    "dias": 62
+   }
+  ],
+  "hechos": [
+   {
+    "id": "irma-soto",
+    "cliente": "Irma Soto",
+    "estado": "no_renueva",
+    "texto": "no renueva: ya no le escribo de renovación",
+    "texto_es": "no renueva: ya no le escribo de renovación",
+    "texto_en": "not renewing: no more renewal messages"
+   },
+   {
+    "id": "paul-hughes",
+    "cliente": "Paul Hughes",
+    "estado": "renovo",
+    "texto": "renovó su plan",
+    "texto_es": "renovó su plan",
+    "texto_en": "renewed their plan"
+   }
+  ],
+  "pie": {
+   "es": "Cuando un cliente te conteste, responde «agendó», «renovó» o «no renueva» con su nombre y yo acomodo lo que sigue. Nada se manda solo.",
+   "en": "When a customer replies, answer «booked», «renewed» or «not renewing» with their name and I take care of what comes next. Nothing is sent on its own."
+  }
+ }
+}

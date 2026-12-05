@@ -132,6 +132,7 @@ export const T = {
     pedirSub: `${INCLUIDO_PLANES.es}. Sin pago en esta página: te escribimos de victor@omona.tech con la forma de pago y cómo registrar tus primeros prospectos. Cupo: ${CUPO} negocios en diciembre.`,
     otro: { href: EN_PATH, label: 'English version' },
     cobranza: { href: '/agente-recordatorio-de-pago', label: 'Agente de recordatorio de pago por WhatsApp' },
+    mantenimiento: { href: '/agente-contratos-mantenimiento', label: 'Agente de contratos de mantenimiento' },
   },
   en: {
     path: EN_PATH,
@@ -235,5 +236,6 @@ export const T = {
     pedirSub: `${INCLUIDO_PLANES.en}. No payment on this page: we email you from victor@omona.tech with the payment method and how to log your first leads. Spots: ${CUPO} businesses in December.`,
     otro: { href: ES_PATH, label: 'Versión en español' },
     cobranza: { href: '/en/invoice-reminder-agent', label: 'Invoice Reminder Agent' },
+    mantenimiento: { href: '/en/hvac-maintenance-agreement', label: 'HVAC Maintenance Agreement Agent' },
   },
 };

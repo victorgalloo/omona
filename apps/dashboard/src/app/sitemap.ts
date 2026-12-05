@@ -221,6 +221,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-contratos-mantenimiento', '/en/hvac-maintenance-agreement'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agente-contratos-mantenimiento`,
+          'es-US': `${baseUrl}/agente-contratos-mantenimiento`,
+          'en-US': `${baseUrl}/en/hvac-maintenance-agreement`,
+          en: `${baseUrl}/en/hvac-maintenance-agreement`,
+          'x-default': `${baseUrl}/agente-contratos-mantenimiento`,
+        },
+      },
+    })),
     ...['/kit-whatsapp-business', '/en/whatsapp-business-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

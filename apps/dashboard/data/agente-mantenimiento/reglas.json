@@ -1,0 +1,488 @@
+{
+  "_nota": "Producto p-011 «Agente de contratos de mantenimiento». Reglas y plantillas que leen IGUAL la herramienta gratis (src/lib/mantenimiento.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-011/agente.py). Cambia una plantilla aquí, nunca en el TSX ni en el .py. Valores *_def son ejemplos que el dueño cambia.",
+  "horario": {
+    "desde": 8,
+    "hasta": 20,
+    "sin_domingo": true
+  },
+  "aviso_visita": {
+    "antes_min": 15,
+    "antes_max": 21,
+    "recordatorio_dias": 7
+  },
+  "renovacion_marcas": [
+    60,
+    30,
+    7
+  ],
+  "visitas_por_dia_def": 4,
+  "cancelar_dias_def": 30,
+  "margen_def": 40,
+  "descuento_def": 10,
+  "costo_hora_def": "85",
+  "meses": {
+    "es": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "en": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "dias_semana": {
+    "es": [
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado",
+      "domingo"
+    ],
+    "en": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "temporadas": [
+    {
+      "id": "primavera",
+      "mes": 3,
+      "es": "primavera (marzo)",
+      "en": "spring (March)"
+    },
+    {
+      "id": "verano",
+      "mes": 6,
+      "es": "verano (junio)",
+      "en": "summer (June)"
+    },
+    {
+      "id": "otono",
+      "mes": 9,
+      "es": "otoño (septiembre)",
+      "en": "fall (September)"
+    },
+    {
+      "id": "invierno",
+      "mes": 12,
+      "es": "invierno (diciembre)",
+      "en": "winter (December)"
+    }
+  ],
+  "giros": [
+    {
+      "id": "hvac",
+      "es": "Aire acondicionado y calefacción",
+      "en": "HVAC (heating and air conditioning)",
+      "titulo": {
+        "es": "Aire acondicionado y calefacción",
+        "en": "Heating and air conditioning (HVAC)"
+      },
+      "equipo_def": {
+        "es": "1 sistema central de aire acondicionado y calefacción (condensador, manejadora de aire y termostato)",
+        "en": "1 central air conditioning and heating system (condenser, air handler and thermostat)"
+      },
+      "horas_def": "1.5",
+      "temporadas_def": [
+        "primavera",
+        "otono"
+      ],
+      "visita": {
+        "primavera": {
+          "es": "afinación del aire acondicionado",
+          "en": "A/C tune-up"
+        },
+        "verano": {
+          "es": "afinación del aire acondicionado",
+          "en": "A/C tune-up"
+        },
+        "otono": {
+          "es": "afinación de la calefacción",
+          "en": "heating tune-up"
+        },
+        "invierno": {
+          "es": "afinación de la calefacción",
+          "en": "heating tune-up"
+        }
+      },
+      "incluye": {
+        "es": [
+          "Revisar y limpiar el serpentín del condensador",
+          "Cambiar el filtro de aire estándar",
+          "Revisar el refrigerante y las presiones",
+          "Revisar y apretar las conexiones eléctricas; medir capacitor y contactor",
+          "Limpiar la línea y la charola del drenaje",
+          "Revisar el termostato y que el sistema arranque bien",
+          "En la visita de calefacción: revisar quemador, encendido e intercambiador de calor"
+        ],
+        "en": [
+          "Inspect and clean the condenser coil",
+          "Replace the standard air filter",
+          "Check refrigerant levels and pressures",
+          "Inspect and tighten electrical connections; test capacitor and contactor",
+          "Clear the condensate drain line and pan",
+          "Check the thermostat and system startup",
+          "On the heating visit: inspect burner, ignition and heat exchanger"
+        ]
+      },
+      "no_incluye": {
+        "es": "Refacciones, refrigerante adicional y reparaciones no están incluidos: se cotizan aparte y el Cliente decide antes de que se hagan.",
+        "en": "Parts, additional refrigerant and repairs are not included: they are quoted separately and the Customer approves them before any work is done."
+      }
+    },
+    {
+      "id": "albercas",
+      "es": "Albercas",
+      "en": "Pool service",
+      "titulo": {
+        "es": "Alberca",
+        "en": "Pool service"
+      },
+      "equipo_def": {
+        "es": "1 alberca con su bomba, filtro y calentador",
+        "en": "1 pool with its pump, filter and heater"
+      },
+      "horas_def": "2",
+      "temporadas_def": [
+        "primavera",
+        "otono"
+      ],
+      "visita": {
+        "primavera": {
+          "es": "apertura de temporada de la alberca",
+          "en": "spring pool opening"
+        },
+        "verano": {
+          "es": "revisión de verano de la alberca",
+          "en": "summer pool check"
+        },
+        "otono": {
+          "es": "cierre de temporada de la alberca",
+          "en": "fall pool closing"
+        },
+        "invierno": {
+          "es": "revisión de invierno de la alberca",
+          "en": "winter pool check"
+        }
+      },
+      "incluye": {
+        "es": [
+          "Revisar bomba, motor y filtro",
+          "Limpiar o retrolavar el filtro",
+          "Revisar el calentador y el temporizador",
+          "Medir y balancear el agua: cloro, pH y alcalinidad",
+          "Buscar fugas visibles en el equipo y la tubería",
+          "Limpiar las canastas del desnatador y de la bomba"
+        ],
+        "en": [
+          "Inspect the pump, motor and filter",
+          "Clean or backwash the filter",
+          "Check the heater and the timer",
+          "Test and balance the water: chlorine, pH and alkalinity",
+          "Look for visible leaks in the equipment and plumbing",
+          "Empty the skimmer and pump baskets"
+        ]
+      },
+      "no_incluye": {
+        "es": "Químicos adicionales, piezas y reparaciones no están incluidos: se cotizan aparte y el Cliente decide antes de que se hagan.",
+        "en": "Extra chemicals, parts and repairs are not included: they are quoted separately and the Customer approves them before any work is done."
+      }
+    },
+    {
+      "id": "jardineria",
+      "es": "Jardinería",
+      "en": "Lawn care and landscaping",
+      "titulo": {
+        "es": "Jardinería",
+        "en": "Lawn care"
+      },
+      "equipo_def": {
+        "es": "Jardín delantero y trasero: pasto, setos y camas de plantas",
+        "en": "Front and back yard: lawn, hedges and planting beds"
+      },
+      "horas_def": "3",
+      "temporadas_def": [
+        "primavera",
+        "otono"
+      ],
+      "visita": {
+        "primavera": {
+          "es": "arranque de primavera del jardín",
+          "en": "spring lawn startup"
+        },
+        "verano": {
+          "es": "revisión de verano del jardín",
+          "en": "summer yard check"
+        },
+        "otono": {
+          "es": "limpieza de otoño del jardín",
+          "en": "fall yard cleanup"
+        },
+        "invierno": {
+          "es": "preparación de invierno del jardín",
+          "en": "winter yard prep"
+        }
+      },
+      "incluye": {
+        "es": [
+          "Airear el pasto",
+          "Fertilizar según la temporada",
+          "Podar setos y arbustos",
+          "Recoger hojas y ramas",
+          "Revisar el riego: aspersores y horario",
+          "Dejar limpias las orillas y las camas de plantas"
+        ],
+        "en": [
+          "Aerate the lawn",
+          "Apply seasonal fertilizer",
+          "Trim hedges and shrubs",
+          "Clear leaves and branches",
+          "Check the irrigation: sprinklers and schedule",
+          "Clean edges and planting beds"
+        ]
+      },
+      "no_incluye": {
+        "es": "Plantas nuevas, piezas del riego y trabajos extra no están incluidos: se cotizan aparte y el Cliente decide antes de que se hagan.",
+        "en": "New plants, irrigation parts and extra work are not included: they are quoted separately and the Customer approves them before any work is done."
+      }
+    },
+    {
+      "id": "plagas",
+      "es": "Control de plagas",
+      "en": "Pest control",
+      "titulo": {
+        "es": "Control de plagas",
+        "en": "Pest control"
+      },
+      "equipo_def": {
+        "es": "La casa por dentro y por fuera, más la orilla del terreno",
+        "en": "Inside and outside of the home, plus the property perimeter"
+      },
+      "horas_def": "1",
+      "temporadas_def": [
+        "primavera",
+        "otono"
+      ],
+      "visita": {
+        "primavera": {
+          "es": "tratamiento de primavera",
+          "en": "spring treatment"
+        },
+        "verano": {
+          "es": "tratamiento de verano",
+          "en": "summer treatment"
+        },
+        "otono": {
+          "es": "tratamiento de otoño",
+          "en": "fall treatment"
+        },
+        "invierno": {
+          "es": "tratamiento de invierno",
+          "en": "winter treatment"
+        }
+      },
+      "incluye": {
+        "es": [
+          "Revisar la casa por dentro y por fuera",
+          "Tratar la orilla exterior de la casa",
+          "Tratar por donde entran las plagas: puertas, ventanas y tuberías",
+          "Revisar y cambiar trampas o cebos",
+          "Dejar un reporte de lo que se encontró y qué se recomienda"
+        ],
+        "en": [
+          "Inspect the inside and outside of the home",
+          "Treat the exterior perimeter",
+          "Treat entry points: doors, windows and pipes",
+          "Check and replace traps or bait stations",
+          "Leave a report of what was found and what is recommended"
+        ]
+      },
+      "no_incluye": {
+        "es": "Termitas, chinches, animales y tratamientos especiales no están incluidos: se cotizan aparte y el Cliente decide antes de que se hagan.",
+        "en": "Termites, bed bugs, wildlife and special treatments are not included: they are quoted separately and the Customer approves them before any work is done."
+      }
+    }
+  ],
+  "beneficios": {
+    "es": [
+      "Prioridad en la agenda cuando hay mucho trabajo",
+      "Aviso cuando toca cada visita, sin que el Cliente tenga que acordarse"
+    ],
+    "en": [
+      "Priority scheduling during the busy season",
+      "A heads-up when each visit is due, so the Customer doesn't have to remember"
+    ]
+  },
+  "descuento_frase": {
+    "es": "{descuento} % de descuento en reparaciones mientras el plan esté vigente",
+    "en": "{descuento}% off repairs while the plan is active"
+  },
+  "renovacion": {
+    "auto": {
+      "es": "Al terminar el año, el plan se renueva solo por un año más. El precio es el mismo, salvo que el Negocio avise otro por escrito con al menos 30 días de anticipación. El Cliente puede cancelar antes de que se renueve.",
+      "en": "At the end of the year, the plan renews automatically for one more year. The price stays the same, unless the Business gives a new price in writing at least 30 days in advance. The Customer may cancel before it renews."
+    },
+    "manual": {
+      "es": "Al terminar el año, el plan termina. Antes de que venza, el Negocio le avisa al Cliente por si quiere renovarlo.",
+      "en": "At the end of the year, the plan ends. Before it expires, the Business lets the Customer know in case they want to renew."
+    }
+  },
+  "contrato": {
+    "es": [
+      "CONTRATO DE MANTENIMIENTO · {titulo}",
+      "",
+      "{negocio} (el «Negocio») y ______________________________ (el «Cliente»), con domicilio del servicio en ______________________________, acuerdan este plan de mantenimiento.",
+      "",
+      "1. Equipo cubierto",
+      "{equipo}",
+      "",
+      "2. Visitas",
+      "Dos visitas al año: {visita1} en {temporada1} y {visita2} en {temporada2}. El Negocio le avisa al Cliente unas tres semanas antes para acordar el día.",
+      "",
+      "3. Qué incluye cada visita",
+      "{incluye}",
+      "",
+      "4. Beneficios del plan",
+      "{beneficios}",
+      "",
+      "5. Qué no incluye",
+      "{no_incluye}",
+      "",
+      "6. Precio",
+      "{precio} al año, en la forma de pago que acuerden el Negocio y el Cliente.",
+      "",
+      "7. Vigencia y renovación",
+      "El plan dura un año desde la fecha de firma. {renovacion}",
+      "",
+      "8. Cómo cancelar",
+      "Cualquiera de las dos partes puede cancelar avisando por escrito (mensaje o correo) con {cancelar_dias} días de anticipación. Si se cancela antes de terminar el año, el Negocio y el Cliente acuerdan por escrito qué pasa con la parte que no se usó.",
+      "",
+      "Fecha de firma: ____________________",
+      "",
+      "Por el Negocio: ______________________________",
+      "",
+      "Cliente: ______________________________",
+      "",
+      "Plantilla informativa hecha en omona.tech. No es asesoría legal: revisa las reglas de contratos de servicio de tu estado antes de usarla."
+    ],
+    "en": [
+      "MAINTENANCE AGREEMENT · {titulo}",
+      "",
+      "{negocio} (the \"Business\") and ______________________________ (the \"Customer\"), service address ______________________________, agree to this maintenance plan.",
+      "",
+      "1. Equipment covered",
+      "{equipo}",
+      "",
+      "2. Visits",
+      "Two visits a year: {visita1} in {temporada1} and {visita2} in {temporada2}. The Business contacts the Customer about three weeks ahead to agree on the day.",
+      "",
+      "3. What each visit includes",
+      "{incluye}",
+      "",
+      "4. Plan benefits",
+      "{beneficios}",
+      "",
+      "5. What is not included",
+      "{no_incluye}",
+      "",
+      "6. Price",
+      "{precio} per year, paid the way the Business and the Customer agree.",
+      "",
+      "7. Term and renewal",
+      "The plan lasts one year from the signing date. {renovacion}",
+      "",
+      "8. How to cancel",
+      "Either party may cancel with {cancelar_dias} days' written notice (text message or email). If the plan is canceled before the year ends, the Business and the Customer agree in writing on what happens with the unused part.",
+      "",
+      "Signing date: ____________________",
+      "",
+      "For the Business: ______________________________",
+      "",
+      "Customer: ______________________________",
+      "",
+      "Informational template made at omona.tech. Not legal advice: check your state's rules for service contracts before using it."
+    ]
+  },
+  "mensajes": {
+    "visita": {
+      "es_etiqueta": "Visita de temporada",
+      "en_etiqueta": "Seasonal visit",
+      "es": "Hola {cliente}, soy {negocio}. Ya toca la {visita} de tu plan de mantenimiento ({equipo}). Te propongo el {propuesta}. ¿Te queda bien? Si no, dime qué día te acomoda.",
+      "en": "Hi {cliente}, this is {negocio}. It's time for the {visita} included in your maintenance plan ({equipo}). How about {propuesta}? If that day doesn't work, just tell me which day does."
+    },
+    "sin_respuesta": {
+      "es_etiqueta": "No contestó el aviso anterior",
+      "en_etiqueta": "No reply to the last message",
+      "es": "Hola {cliente}, te escribo otra vez de {negocio} por la {visita} de tu plan. Sigue apartado el {propuesta}. Contéstame con un sí o con el día que prefieras.",
+      "en": "Hi {cliente}, following up from {negocio} about the {visita} in your plan. {propuesta} is still saved for you. Just reply yes, or tell me the day you prefer."
+    },
+    "renov60": {
+      "es_etiqueta": "Renovación · aviso de 60 días",
+      "en_etiqueta": "Renewal · 60-day notice",
+      "es": "Hola {cliente}, soy {negocio}. Tu plan de mantenimiento ({equipo}) vence el {renueva}, en {dias} días. Si quieres seguir con tus dos visitas al año, contéstame «sí» y lo dejo listo.{precio_frase}",
+      "en": "Hi {cliente}, this is {negocio}. Your maintenance plan ({equipo}) expires on {renueva}, in {dias} days. If you'd like to keep your two visits a year, reply \"yes\" and I'll take care of it.{precio_frase}"
+    },
+    "renov30": {
+      "es_etiqueta": "Renovación · aviso de 30 días",
+      "en_etiqueta": "Renewal · 30-day notice",
+      "es": "Hola {cliente}, te recuerdo de {negocio}: tu plan de mantenimiento vence el {renueva}, en {dias} días. ¿Lo renovamos? Contéstame «sí» y queda listo; si tienes una duda, aquí estoy.{precio_frase}",
+      "en": "Hi {cliente}, a reminder from {negocio}: your maintenance plan expires on {renueva}, in {dias} days. Shall we renew it? Reply \"yes\" and it's done; if you have a question, I'm here.{precio_frase}"
+    },
+    "renov7": {
+      "es_etiqueta": "Renovación · aviso de 7 días",
+      "en_etiqueta": "Renewal · 7-day notice",
+      "es": "Hola {cliente}, soy {negocio}. Tu plan de mantenimiento vence el {renueva}, en {dias} días. Si quieres que sigamos cuidando tu equipo, contéstame «sí» y te aparto tus visitas del año que entra.{precio_frase}",
+      "en": "Hi {cliente}, this is {negocio}. Your maintenance plan expires on {renueva}, in {dias} days. If you'd like us to keep taking care of your equipment, reply \"yes\" and I'll save your visits for next year.{precio_frase}"
+    }
+  },
+  "cuenta": {
+    "es": "{costo} por hora × {horas} h por visita × 2 visitas = {base} de costo; más {margen} % de margen = {sugerido} al año.",
+    "en": "{costo} per hour × {horas} h per visit × 2 visits = {base} cost; plus {margen}% margin = {sugerido} per year."
+  },
+  "vacio": "______________________________",
+  "precio_frase": {
+    "es": " El precio del siguiente año es {precio}.",
+    "en": " Next year's price is {precio}."
+  },
+  "prohibidas": [
+    "garantiz",
+    "guarantee",
+    "ultima oportunidad",
+    "last chance",
+    "demanda",
+    "lawsuit",
+    "abogado",
+    "attorney",
+    "seguro social",
+    "social security",
+    "multa",
+    "penalty"
+  ]
+}
