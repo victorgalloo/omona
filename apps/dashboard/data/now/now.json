@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T14:00:28.087Z",
-  "updated": "2026-12-03",
+  "generatedAt": "2026-12-05T14:00:25.280Z",
+  "updated": "2026-12-04",
   "foco": [
     {
       "es": "11 pull requests esperando revisión en Hermes Agent y Strands Agents.",
@@ -19,6 +19,22 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-04",
+      "kind": "nota",
+      "es": "How to Get Clients When Referrals Dry Up",
+      "en": "How to Get Clients When Referrals Dry Up (note in Spanish)",
+      "url": "https://omona.tech/blog/how-to-get-clients-when-referrals-dry-up",
+      "ref": "nota:how-to-get-clients-when-referrals-dry-up"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "nota",
+      "es": "\"Prospección de clientes: a quién escribir\"",
+      "en": "\"Prospección de clientes: a quién escribir\" (note in Spanish)",
+      "url": "https://omona.tech/blog/prospeccion-de-clientes",
+      "ref": "nota:prospeccion-de-clientes"
+    },
     {
       "date": "2026-12-03",
       "kind": "nota",
@@ -322,22 +338,6 @@
       "en": "Published Security for AI agents: defensive-only reviews, with written authorization, a disclaimer and a named responsible person.",
       "url": "https://omona.tech/seguridad",
       "ref": "manual:2026-11-24:sitio"
-    },
-    {
-      "date": "2026-11-22",
-      "kind": "pr",
-      "es": "Abrí hermes-agent#159082: fix(bedrock): let the context probe reach models with a maxTokens floor",
-      "en": "Opened hermes-agent#159082: fix(bedrock): let the context probe reach models with a maxTokens floor",
-      "url": "https://github.com/NousResearch/hermes-agent/pull/159082",
-      "ref": "NousResearch/hermes-agent#159082"
-    },
-    {
-      "date": "2026-11-22",
-      "kind": "pr",
-      "es": "Abrí harness-sdk#6468: http_request (TypeScript) reporta su propio mensaje de timeout en lugar del genérico de Node.",
-      "en": "Opened harness-sdk#6468: The TypeScript http_request tool reports its own timeout message instead of Node's generic abort error.",
-      "url": "https://github.com/strands-agents/harness-sdk/pull/6468",
-      "ref": "strands-agents/harness-sdk#6468"
     }
   ]
 }

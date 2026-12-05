@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:00:28.022Z",
+  "generatedAt": "2026-12-05T14:00:25.218Z",
   "author": "victorgalloo",
   "stats": {
     "prs": 11,
@@ -8,7 +8,7 @@
     "closed": 0,
     "repos": 4,
     "issues": 2,
-    "additions": 677,
+    "additions": 678,
     "deletions": 71
   },
   "prs": [
@@ -202,10 +202,10 @@
       "createdAt": "2026-11-19T20:21:41Z",
       "mergedAt": null,
       "closedAt": null,
-      "additions": 245,
+      "additions": 246,
       "deletions": 4,
       "changedFiles": 7,
-      "comments": 0,
+      "comments": 1,
       "fixes": "#157954",
       "area": "tts",
       "es": "Opción tts.normalize_loudness: un pase de ffmpeg loudnorm a -16 LUFS para que cada nota de voz suene al mismo volumen.",
@@ -284,7 +284,7 @@
       "description": "Cobro de inscripciones escolares con CoDi desde WhatsApp · Hackatón México 2026 (León)",
       "language": "TypeScript",
       "license": "MIT",
-      "pushedAt": "2026-12-04T13:24:48Z",
+      "pushedAt": "2026-12-05T13:19:49Z",
       "stars": 0,
       "es": "Cobro de inscripciones escolares con CoDi desde WhatsApp. Proyecto para el Hackatón México 2026 (León), licencia MIT.",
       "en": "School enrollment payments with CoDi (Mexico's instant-payment rail) from WhatsApp. Built for Hackatón México 2026 (León), MIT license."
@@ -295,7 +295,7 @@
       "description": "How SuperLeads uses AWS (Bedrock, SageMaker, EC2 mx-central-1) and NVIDIA (Nemotron, NeMo) to automate school & university admissions in LATAM — architecture, training & evaluation showcase (EN/ES)",
       "language": null,
       "license": null,
-      "pushedAt": "2026-12-03T19:51:56Z",
+      "pushedAt": "2026-12-04T23:04:25Z",
       "stars": 0,
       "es": "Arquitectura de referencia (EN/ES): agentes de admisiones sobre Amazon Bedrock, SageMaker y EC2 con modelos NVIDIA Nemotron y NeMo para entrenamiento y evaluación.",
       "en": "Reference architecture (EN/ES): admissions agents on Amazon Bedrock, SageMaker and EC2, with NVIDIA Nemotron and NeMo for training and evaluation."
