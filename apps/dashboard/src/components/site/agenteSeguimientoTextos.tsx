@@ -34,14 +34,14 @@ export const T = {
     desc: 'Cada mañana un agente te manda por WhatsApp los mensajes de seguimiento del día ya escritos y los envías con un toque. Gratis: escribe los tuyos.',
     tension: (
       <>
-        Mandas el precio, te dejan en visto y nadie vuelve a escribir. De 552 conversaciones de WhatsApp en 12 negocios de México, 36 % terminó con un mensaje del negocio sin respuesta y solo 3 % recibió un segundo intento ({L(ALO, 'muestra de un proveedor de CRM, 2026')}).
+        Mandas el precio, te dejan en visto y nadie vuelve a escribir. De 552 conversaciones de WhatsApp en 12 negocios de México, 36 % terminó con un mensaje del negocio sin respuesta y solo 3 % recibió un segundo intento ({L(ALO, 'muestra de un proveedor de software de ventas, 2026')}).
       </>
     ),
     h1: 'Mensajes de seguimiento a clientes por WhatsApp, escritos por un agente para que no te dejen en visto',
     zoom:
-      'Hoy un agente puede llevar esa lista por ti: cada mañana te dice a quién le toca y te da el mensaje ya escrito, en español o en inglés. Tú das un toque y sale desde tu número. Operamos más de 30 agentes a diario en procesos comerciales; este lleva tu seguimiento.',
+      'Un programa lleva esa lista por ti. Cada mañana te dice a quién le toca y te da el mensaje ya escrito, en español o en inglés. Tú das un toque y sale desde tu número. Le decimos empleado digital o agente: trabaja solo y tiene una sola meta, tu seguimiento. Otros recuerdan citas, hacen que te encuentren en Google o cobran lo que te deben.',
     para: 'Para negocios que cotizan y venden por WhatsApp desde su propio número, en México y EE. UU.: oficios, talleres, clínicas, salones, seguros, inmobiliarias.',
-    llega: 'Cada mañana te llega por WhatsApp a quién le toca y su mensaje ya escrito.',
+    llega: 'Te lo entregamos funcionando: eso es llave en mano. Tú no instalas ni configuras nada. Lo vigilamos todos los días y cuidamos que dé resultado. Sabemos de ventas: cada mensaje se arma según lo que pasó con ese cliente.',
     muestraHeroCap: 'Muestra real · lo que te llega cada mañana',
     muestraHeroMas: (n: number) => `y ${n} más en la lista de hoy ↓`,
     pedir: 'Pedir mi agente',
@@ -58,7 +58,7 @@ export const T = {
       ['Tu lista cada mañana', 'A las 8:00 te llega a quién le toca hoy y su mensaje, redactado según lo que pasó y en el idioma del cliente.'],
       ['Un toque y sale', 'Cada mensaje trae su liga: la tocas, WhatsApp se abre con el texto y lo mandas desde tu número.'],
       ['Tres toques y un cierre', 'A 1, 3 y 7 días, y un cierre amable a los 14. Cada uno trae algo nuevo; nunca «¿ya viste mi mensaje?».'],
-      ['Se detiene solo', 'Le contestas «contestó Laura», «compró Laura» o «no escribir Laura» y sale de la lista.'],
+      ['Tú dices cuándo parar', 'Le contestas «contestó Laura», «compró Laura» o «no escribir Laura» y sale de la lista.'],
       ['Resumen semanal', 'Una página: cuántos retomaste, cuántos contestaron y cuántos cerraste.'],
     ] as [string, string][],
     muestraH: 'Muestra: la lista de una mañana',
@@ -69,7 +69,7 @@ export const T = {
     candadosH: 'Candados del agente',
     candados: [
       'No manda nada solo desde tu número: tú das el toque.',
-      'No usa la API de WhatsApp ni herramientas que arriesguen tu cuenta.',
+      'Nada de trucos que pongan en riesgo tu cuenta.',
       'Máximo 3 toques y un cierre por cliente.',
       'Se detiene al primer «no» o «ya no me escribas».',
       'Nunca de noche ni en domingo.',
@@ -85,10 +85,10 @@ export const T = {
         En correo, donde sí está medido a escala, 58.6 % de las respuestas llega después del primer mensaje ({L(BELKINS, 'Belkins, más de 7.5 millones de correos de venta, 2025')}). Es correo, no WhatsApp: en WhatsApp no hay un estudio de ese tamaño.
       </>,
     ],
-    apiH: 'Por qué sin la API de WhatsApp',
+    apiH: 'Por qué tú das el toque',
     api: [
       <>
-        Pasadas 24 horas desde el último mensaje de tu cliente, la API solo deja mandar plantillas aprobadas por Meta ({L(META_24H, 'Meta, ventana de atención')}).
+        Por la vía oficial de WhatsApp, 24 horas después del último mensaje de tu cliente, un programa solo puede mandarle plantillas: textos fijos que aprueba Meta ({L(META_24H, 'lo explica Meta')}).
       </>,
       <>
         Y desde el 1 de abril de 2025 Meta no entrega plantillas de marketing a números de EE. UU. ({L(QUICKWA, 'quickwa, 2026')}). Desde tu propio WhatsApp, el seguimiento sale como cualquier mensaje tuyo.
@@ -120,8 +120,8 @@ export const T = {
         'Escribirle una vez más con algo útil, no con «¿ya viste mi mensaje?». La herramienta gratis de esta página te da los cuatro mensajes según lo que pasó: pidió precio, mandaste cotización, dijo «lo pienso», cita sin confirmar o cliente que no vuelve.',
       ],
       [
-        '¿Necesito WhatsApp Business o la API?',
-        'No. Sirve con WhatsApp normal o WhatsApp Business. El agente no se conecta a tu cuenta: te manda la lista y tú envías cada mensaje desde tu número.',
+        '¿Necesito WhatsApp Business o algo especial?',
+        'No. Sirve con WhatsApp normal o WhatsApp Business, y no se conecta a tu cuenta.',
       ],
       [
         '¿Cuánto cuesta?',
@@ -129,7 +129,7 @@ export const T = {
       ],
     ] as [string, string][],
     pedirH: 'Pedir mi agente',
-    pedirSub: `${INCLUIDO_PLANES.es}. Sin pago en esta página: te escribimos de victor@omona.tech con la forma de pago y cómo registrar tus primeros prospectos. Cupo: ${CUPO} negocios en diciembre.`,
+    pedirSub: `${INCLUIDO_PLANES.es}. Te escribimos de victor@omona.tech con la forma de pago. Luego solo mandas una línea por cliente y das el toque. Cupo: ${CUPO} negocios en diciembre.`,
     otro: { href: EN_PATH, label: 'English version' },
     cobranza: { href: '/agente-recordatorio-de-pago', label: 'Agente de recordatorio de pago por WhatsApp' },
     mantenimiento: { href: '/agente-contratos-mantenimiento', label: 'Agente de contratos de mantenimiento' },
@@ -141,14 +141,14 @@ export const T = {
     desc: 'Every morning an agent sends you the day’s quote follow up messages on WhatsApp, already written; you send each with one tap. Free message writer.',
     tension: (
       <>
-        You send the quote, they leave you on read, and nobody follows up. Of 552 WhatsApp conversations at 12 businesses in Mexico, 36% ended with an unanswered message from the business and only 3% got a second try ({L(ALO, 'a CRM vendor’s sample, 2026, in Spanish')}).
+        You send the quote, they leave you on read, and nobody follows up. Of 552 WhatsApp conversations at 12 businesses in Mexico, 36% ended with an unanswered message from the business and only 3% got a second try ({L(ALO, 'a sales software vendor’s sample, 2026, in Spanish')}).
       </>
     ),
     h1: 'Quote follow up by text and WhatsApp, written by an agent in English and Spanish',
     zoom:
-      'An agent can keep that list for you now: every morning it tells you who is due and gives you the message already written, in English or Spanish. You tap once and it goes out from your own number. We run more than 30 agents a day on sales processes; this one runs your follow-up.',
+      'A program keeps that list for you. Every morning it tells you who is due and hands you the message, already written, in English or Spanish. You tap once and it goes out from your own number. We call it a digital employee, or agent: it works on its own and has one job, your follow-up. Others send appointment reminders, get you found on Google or collect what you’re owed.',
     para: 'For businesses that quote and sell over WhatsApp or text from their own number, in the US and Mexico: home services, auto shops, clinics, salons, insurance, real estate.',
-    llega: 'Every morning on WhatsApp: who is due today and their message, already written.',
+    llega: 'We hand it to you up and running: that’s turnkey. You don’t install or set up a thing. We check on it every day and work to make it pay off. We know sales, so each message fits what happened with that customer.',
     muestraHeroCap: 'Real sample · what you get every morning',
     muestraHeroMas: (n: number) => `and ${n} more on today’s list ↓`,
     pedir: 'Get my agent',
@@ -165,7 +165,7 @@ export const T = {
       ['Your list every morning', 'At 8:00 a.m. you get who is due today and their message, written for what happened and in the customer’s language.'],
       ['One tap and it goes out', 'Each message has its link: tap it, WhatsApp opens with the text, and you send it from your number.'],
       ['Three touches and a close', 'At 1, 3 and 7 days, plus a friendly close at 14. Each one brings something new; never «did you see my message?».'],
-      ['It stops on its own', 'Reply «replied Laura», «bought Laura» or «stop Laura» and they come off the list.'],
+      ['You say when to stop', 'Reply «replied Laura», «bought Laura» or «stop Laura» and they come off the list.'],
       ['Weekly summary', 'One page: how many you picked back up, how many replied and how many you closed.'],
     ] as [string, string][],
     muestraH: 'Sample: one morning’s list',
@@ -176,7 +176,7 @@ export const T = {
     candadosH: 'The agent’s guardrails',
     candados: [
       'It never sends anything from your number on its own: you tap.',
-      'It does not use the WhatsApp API or tools that put your account at risk.',
+      'No tricks that put your account at risk.',
       'At most 3 touches and one close per customer.',
       'It stops at the first «no» or «stop texting me».',
       'Never at night and never on Sunday.',
@@ -192,10 +192,10 @@ export const T = {
         In email, where it is measured at scale, 58.6% of replies come after the first message ({L(BELKINS, 'Belkins, more than 7.5 million sales emails, 2025')}). That is email, not WhatsApp: there is no study that size for WhatsApp.
       </>,
     ],
-    apiH: 'Why no WhatsApp API',
+    apiH: 'Why you tap send yourself',
     api: [
       <>
-        Once 24 hours pass since your customer’s last message, the API only lets you send templates approved by Meta ({L(META_24H, 'Meta, customer service window')}).
+        Through WhatsApp’s official route, 24 hours after the customer’s last message, a program can only send templates: canned texts Meta approves ({L(META_24H, 'Meta explains it')}).
       </>,
       <>
         And since April 1, 2025 Meta has not delivered marketing templates to US numbers ({L(QUICKWA, 'quickwa, 2026')}). From your own WhatsApp, a follow-up goes out like any other message of yours.
@@ -227,13 +227,13 @@ export const T = {
         'Something useful, not «just checking in». The free tool on this page writes the four messages for what happened: asked for a price, you sent a quote, «let me think about it», appointment not confirmed, or a past customer who has not come back.',
       ],
       [
-        'Do I need WhatsApp Business or the API?',
-        'No. It works with regular WhatsApp or WhatsApp Business; for text messages, copy and paste. The agent does not connect to your account: it sends you the list and you send each message from your number.',
+        'Do I need WhatsApp Business or anything special?',
+        'No. It works with regular WhatsApp or WhatsApp Business, and it never connects to your account. For text messages, copy and paste.',
       ],
       ['How much does it cost?', `${INCLUIDO_PLANES.en}. The message writer is free.`],
     ] as [string, string][],
     pedirH: 'Get my agent',
-    pedirSub: `${INCLUIDO_PLANES.en}. No payment on this page: we email you from victor@omona.tech with the payment method and how to log your first leads. Spots: ${CUPO} businesses in December.`,
+    pedirSub: `${INCLUIDO_PLANES.en}. We email you from victor@omona.tech with how to pay. After that, all you do is text one line per customer and tap send. Spots: ${CUPO} businesses in December.`,
     otro: { href: ES_PATH, label: 'Versión en español' },
     cobranza: { href: '/en/invoice-reminder-agent', label: 'Invoice Reminder Agent' },
     mantenimiento: { href: '/en/hvac-maintenance-agreement', label: 'HVAC Maintenance Agreement Agent' },
