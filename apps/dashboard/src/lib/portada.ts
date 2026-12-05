@@ -161,6 +161,16 @@ export const AVISO = {
  */
 export const HERO_LIGA = { href: '#hero-description', label: 'Conoce a tus empleados digitales' };
 
+/**
+ * El lema de Omona (Victor, 4-dic-2026, 21:30: «simple y sencillo»). Literal: tres frases, en ese orden, ni una
+ * palabra distinta; no va a torneo. Vive en el pie de todo el sitio, en «la idea» de la portada y en /llms*.txt.
+ * El inglés es traducción de trabajo, no dictada por Victor.
+ */
+export const LEMA = {
+  es: 'Omona te hace ganar más dinero. Omona te ahorra tiempo. Omona potencia tu conocimiento.',
+  en: 'Omona makes you more money. Omona saves you time. Omona boosts your knowledge.',
+} as const;
+
 export const SECCIONES = {
   // Es la primera oración de `HERO_DESC`, que ya se pinta como h2 de las pestañas: no se pinta aparte (saldría dos veces).
   pestanas: 'Empleados digitales que llegan tan profundo como tú quieras.',
@@ -170,7 +180,7 @@ export const SECCIONES = {
   idea: {
     h: 'Tu negocio entero es una venta que nunca se detiene.',
     texto:
-      'Te encuentran, te escriben, les contestas, les das seguimiento y regresan. Trato a los agentes como empleados: una persona supervisa y el agente pone las horas.',
+      `Te encuentran, te escriben, les contestas, les das seguimiento y regresan. ${LEMA.es}`,
   },
   todo: 'Todo lo que ya funciona',
   cierre: '¿Listo? Escribe tu sitio y velo en 2 segundos.',

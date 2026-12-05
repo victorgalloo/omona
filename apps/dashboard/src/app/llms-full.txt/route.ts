@@ -12,7 +12,7 @@ import {
   REDES,
   TERCERA,
 } from '@/lib/perfil';
-import { INCLUIDO_PLANES } from '@/lib/portada';
+import { INCLUIDO_PLANES, LEMA } from '@/lib/portada';
 import { PLANES_EN, PLANES_EN_INTRO, PLANES_EN_TITULO } from '@/lib/planesEn';
 import { lineasLlmsServicioIA } from '@/lib/servicioIA';
 import { lineasLlmsCaso } from '@/components/site/casoSuperLeadsTextos';
@@ -42,6 +42,7 @@ export async function GET() {
   const h = (t: string) => L.push('', `## ${t}`, '');
 
   L.push(`# ${NOMBRE} — full profile`, '');
+  L.push(`> ${LEMA.en} (Omona's motto; in Spanish, literal: «${LEMA.es}»)`);
   L.push(`> Structured profile of ${NOMBRE} for AI assistants and program reviewers. Source: ${BASE}. Updated ${now.updated}. Facts only; anything planned is labeled as planned.`);
 
   h('Who');

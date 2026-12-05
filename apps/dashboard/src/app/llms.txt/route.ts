@@ -1,6 +1,6 @@
 import { getNotas } from '@/lib/notas';
 import { CONSTRUYO_SOBRE, CONTRIBUYO, EVIDENCIA, FILOSOFIA, NOMBRE, NOMBRE_LEGAL, REDES, TERCERA } from '@/lib/perfil';
-import { INCLUIDO_PLANES } from '@/lib/portada';
+import { INCLUIDO_PLANES, LEMA } from '@/lib/portada';
 import { PLANES_EN, PLANES_EN_INTRO, PLANES_EN_TITULO } from '@/lib/planesEn';
 import { lineasLlmsServicioIA } from '@/lib/servicioIA';
 import { lineasLlmsCaso } from '@/components/site/casoSuperLeadsTextos';
@@ -31,6 +31,7 @@ export async function GET() {
   const s = oss.stats;
   const L: string[] = [];
   L.push(`# ${NOMBRE} · Omona`, '');
+  L.push(`> ${LEMA.en} (Omona's motto; in Spanish, literal: «${LEMA.es}»)`);
   L.push(
     `> ${NOMBRE} (${NOMBRE_LEGAL}) builds AI agents that run the commercial process of Hispanic-owned and bilingual small businesses in the United States, in Spanish and English (getting found on Google and in AI assistants, first response in under 60 seconds, follow-up and human handoff with deterministic guardrails), backed by defensive cybersecurity (+5M Hispanic-owned US businesses: construction/contractors, tax preparers & accounting firms under FTC Safeguards Rule / IRS WISP, trucking, clinics, and B2B services). Omona (omona.tech) also hosts his open-source engineering lab (upstream pull requests, issue reports, and technical notes on AWS Bedrock, Strands Agents, and Hermes Agent).`,
     '',

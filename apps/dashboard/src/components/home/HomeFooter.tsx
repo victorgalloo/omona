@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '../shared/Logo';
-import { IMPLEMENTAR } from '@/lib/portada';
+import { IMPLEMENTAR, LEMA } from '@/lib/portada';
 
 /**
  * El pie (DESIGN_SYSTEM.md §5, sistema «Contraste»). Componente de servidor:
@@ -134,7 +134,7 @@ export function HomeFooter({ trasBanda = false }: { trasBanda?: boolean } = {}) 
             <span className="text-body font-medium tracking-[-0.03em] text-obsidian">omona</span>
           </Link>
           <p className="max-w-[60ch] text-base text-obsidian sm:text-right">
-            Agentes comerciales bilingües con IA y ciberseguridad defensiva para negocios latinos en EE. UU., más laboratorio open source.
+            {LEMA.es}
           </p>
         </div>
 
