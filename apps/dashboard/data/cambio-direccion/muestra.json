@@ -1,0 +1,131 @@
+{
+  "_nota": "Generado por ~/.hermes/omona/pmf/entrega/p-012/generar.py muestra --escribir. No lo edites a mano.",
+  "taller": {
+    "campos": {
+      "negocio": "Hernández Auto Repair",
+      "giro": "taller",
+      "cambio": "mudanza_misma",
+      "ademas": "nada",
+      "momento": "antes",
+      "verificar": "no",
+      "fichas": "una",
+      "resenas": "aqui",
+      "categoria": "no",
+      "letrero": "parte",
+      "cuando": "1-3",
+      "nuevo": "Airline Dr, Houston, TX"
+    },
+    "caso": "mudanza_misma",
+    "riesgo": "bajo",
+    "otros": [],
+    "situaciones": [
+      "letrero_pendiente"
+    ],
+    "causa_es": "Te mudas en la misma ciudad con el mismo nombre. Google mueve tus reseñas solo si editas tu misma ficha.",
+    "pasos_es": [
+      "Toma capturas de tu ficha antes del cambio: reseñas y liga.",
+      "Pon la dirección nueva en tu letrero, página web, tarjetas y papeles.",
+      "Edita la dirección en tu misma ficha, sin abrir otra.",
+      "Si Google te pide verificar, hazlo desde esa misma ficha, con el letrero y la calle nueva a la vista.",
+      "Revisa en una semana que las reseñas sigan contigo.",
+      "Cambia la dirección en los demás lugares donde sales (lista del kit)."
+    ],
+    "antes_es": [
+      {
+        "titulo": "Primero el letrero, después Google",
+        "texto": "Pon el letrero, la página web y los papeles con la dirección o el nombre nuevo antes de tocar tu ficha: es lo que Google va a revisar."
+      }
+    ],
+    "formulario_es": [
+      "Soy el dueño de Hernández Auto Repair. El [fecha del cambio] nos mudamos a otra dirección en la misma ciudad y conservamos el mismo nombre. El nombre o la dirección nueva es: Airline Dr, Houston, TX.",
+      "Es el mismo negocio, con el mismo dueño y los mismos clientes. No creamos la ficha nueva para tener más reseñas.",
+      "- Ficha vieja (donde están las reseñas): [liga de tu ficha con las reseñas]",
+      "- Ficha nueva (la que se queda): [liga de la ficha nueva]",
+      "- Pruebas que puedo mandar: foto del letrero, recibo o contrato con la dirección nueva, licencia o permiso.",
+      "Les pido revisar si pueden pasar las reseñas de la ficha vieja a la nueva. Gracias.",
+      "Hernández Auto Repair"
+    ],
+    "causa_en": "You're moving within the same city with the same name. Google moves your reviews automatically if you edit your same listing.",
+    "pasos_en": [
+      "Screenshot your listing before the change: reviews and link.",
+      "Put the new address on your sign, website, cards and paperwork.",
+      "Edit the address on your same listing, without opening another one.",
+      "If Google asks you to verify, do it from that same listing, with the sign and the new street in view.",
+      "Check in a week that your reviews are still with you.",
+      "Change the address everywhere else you show up (list in the kit)."
+    ],
+    "antes_en": [
+      {
+        "titulo": "Sign first, Google second",
+        "texto": "Put up the sign, website and paperwork with the new address or name before you touch your listing: that's what Google will check."
+      }
+    ],
+    "formulario_en": [
+      "I am the owner of Hernández Auto Repair. On [date of the change], we moved to a new address in the same city and kept the same name. The new name or address is: Airline Dr, Houston, TX.",
+      "It is the same business, with the same owner and the same customers. We did not create the new listing to get more reviews.",
+      "- Old listing (where the reviews are): [link to your listing with the reviews]",
+      "- New listing (the one that stays): [link to the new listing]",
+      "- Proof I can send: photo of the sign, utility bill or lease with the new address, license or permit.",
+      "Please review whether the reviews from the old listing can be moved to the new one. Thank you.",
+      "Hernández Auto Repair"
+    ]
+  },
+  "salon": {
+    "campos": {
+      "negocio": "Salón Bella Luna",
+      "giro": "salon",
+      "cambio": "nombre_nuevo",
+      "ademas": "nada",
+      "momento": "antes",
+      "verificar": "no",
+      "fichas": "una",
+      "resenas": "aqui",
+      "categoria": "no",
+      "letrero": "todo",
+      "cuando": "este_mes",
+      "nuevo": "Luna Studio"
+    },
+    "caso": "nombre_nuevo",
+    "riesgo": "alto",
+    "otros": [],
+    "situaciones": [],
+    "causa_es": "Con un nombre nuevo, Google puede tratarte como negocio nuevo. Tus reseñas no pasan solas.",
+    "pasos_es": [
+      "Toma capturas de tu ficha con el nombre viejo: reseñas y liga.",
+      "Cambia primero el letrero, la página web, tus tarjetas y papeles al nombre nuevo.",
+      "Cambia el nombre en tu misma ficha, sin abrir otra.",
+      "Si Google te pide verificar, hazlo con el letrero y los papeles nuevos a la vista.",
+      "Si Google cierra la ficha vieja o te deja una nueva sin reseñas, no reabras la vieja: verifica la nueva y manda el formulario de mover reseñas.",
+      "Responde a tus reseñas viejas con el nombre nuevo, para que tus clientes sepan que eres el mismo negocio."
+    ],
+    "antes_es": [],
+    "formulario_es": [
+      "Soy el dueño de Salón Bella Luna. El [fecha del cambio] cambiamos el nombre del negocio. El nombre o la dirección nueva es: Luna Studio.",
+      "Es el mismo negocio, con el mismo dueño y los mismos clientes. No creamos la ficha nueva para tener más reseñas.",
+      "- Ficha vieja (donde están las reseñas): [liga de tu ficha con las reseñas]",
+      "- Ficha nueva (la que se queda): [liga de la ficha nueva]",
+      "- Pruebas que puedo mandar: foto del letrero, recibo o contrato con la dirección nueva, licencia o permiso.",
+      "Les pido revisar si pueden pasar las reseñas de la ficha vieja a la nueva. Gracias.",
+      "Salón Bella Luna"
+    ],
+    "causa_en": "With a new name, Google may treat you as a new business. Your reviews don't move by themselves.",
+    "pasos_en": [
+      "Screenshot your listing with the old name: reviews and link.",
+      "First change the sign, website, cards and paperwork to the new name.",
+      "Change the name on your same listing, without opening another one.",
+      "If Google asks you to verify, do it with the new sign and paperwork in view.",
+      "If Google closes the old listing or leaves you a new one without reviews, don't reopen the old one: verify the new one and send the move-reviews form.",
+      "Reply to your old reviews with the new name, so customers know you're the same business."
+    ],
+    "antes_en": [],
+    "formulario_en": [
+      "I am the owner of Salón Bella Luna. On [date of the change], we changed our business name. The new name or address is: Luna Studio.",
+      "It is the same business, with the same owner and the same customers. We did not create the new listing to get more reviews.",
+      "- Old listing (where the reviews are): [link to your listing with the reviews]",
+      "- New listing (the one that stays): [link to the new listing]",
+      "- Proof I can send: photo of the sign, utility bill or lease with the new address, license or permit.",
+      "Please review whether the reviews from the old listing can be moved to the new one. Thank you.",
+      "Salón Bella Luna"
+    ]
+  }
+}

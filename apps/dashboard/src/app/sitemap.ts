@@ -363,6 +363,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/cambiar-direccion-negocio-google', '/en/change-business-address-on-google'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/cambiar-direccion-negocio-google`,
+          'es-MX': `${baseUrl}/cambiar-direccion-negocio-google`,
+          'en-US': `${baseUrl}/en/change-business-address-on-google`,
+          en: `${baseUrl}/en/change-business-address-on-google`,
+          'x-default': `${baseUrl}/cambiar-direccion-negocio-google`,
+        },
+      },
+    })),
     ...['/kit-anti-desvio-pagos', '/en/wire-fraud-protection-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

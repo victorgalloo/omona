@@ -220,7 +220,11 @@ const T = {
         <Link href="/verificacion-google-mi-negocio" className={ligaCls}>
           Kit de verificación por video
         </Link>{' '}
-        (USD 39).
+        (USD 39). ¿Te vas a mudar o cambias de nombre?{' '}
+        <Link href="/cambiar-direccion-negocio-google" className={ligaCls}>
+          Kit para cambiar la dirección en Google
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: EN_PATH, label: 'English version' },
@@ -347,7 +351,11 @@ const T = {
         <Link href="/en/google-my-business-verification" className={ligaCls}>
           Video Verification Kit
         </Link>{' '}
-        (USD 39).
+        (USD 39). Moving or changing your name?{' '}
+        <Link href="/en/change-business-address-on-google" className={ligaCls}>
+          Google Business Address Change Kit
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: ES_PATH, label: 'Versión en español' },

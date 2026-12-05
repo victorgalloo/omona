@@ -570,6 +570,15 @@ function Posicionamiento() {
             tipo: 'hecho',
             texto: (
               <>
+                <Link href="/cambiar-direccion-negocio-google" className={ligaNombreCls}>¿Te vas a mudar o cambias de nombre?</Link> Revisión gratis de qué pasa con tus reseñas en Google y plan de cambio en español e inglés
+              </>
+            ),
+            dato: 'USD 49 una vez',
+          },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
                 <Link href="/blog/como-aparecer-en-chatgpt-negocio" className={ligaCls}>Cómo aparecer en ChatGPT con tu negocio</Link>: Business
                 Hub, Bing y Yelp.
               </>
@@ -1250,6 +1259,7 @@ const CON_PRECIO: { href: string; label: string; precio: string; linea: string }
   { href: '/kit-whatsapp-business', label: 'Kit de WhatsApp Business', precio: 'USD 49 una vez', linea: 'Tu WhatsApp listo en dos idiomas, con link y QR.' },
   { href: '/kit-fichas-bing-apple-yelp', label: 'Kit de fichas en Bing, Apple y Yelp', precio: 'USD 79 una vez', linea: 'Para que ChatGPT también te encuentre.' },
   { href: '/kit-seo-contratistas', label: 'Kit de SEO para contratistas', precio: 'USD 149 una vez', linea: 'Tus páginas por servicio y ciudad, en dos idiomas.' },
+  { href: '/cambiar-direccion-negocio-google', label: 'Cambio de dirección en Google', precio: 'USD 49 una vez', linea: 'Plan para mudarte o cambiar de nombre en Google.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },

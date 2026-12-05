@@ -461,6 +461,13 @@ export function KitFichasPage({ lang }: { lang: Lang }) {
                 {t.siguiente.label} →
               </Link>
             </p>
+            <p className="mt-3 text-base text-stone">
+              {en ? 'Moving or changing your name?' : '¿Te vas a mudar o cambias de nombre?'}{' '}
+              <Link href={en ? '/en/change-business-address-on-google' : '/cambiar-direccion-negocio-google'} className="liga">
+                {en ? 'Google Business Address Change Kit' : 'Kit para cambiar la dirección en Google'}
+              </Link>{' '}
+              (USD 49).
+            </p>
           </div>
         </section>
       </main>

@@ -148,7 +148,11 @@ const T = {
         <Link href="/agente-ficha-google" className={ligaCls}>
           Agente de ficha de Google
         </Link>{' '}
-        publica cada semana y contesta cada reseña en su idioma.
+        publica cada semana y contesta cada reseña en su idioma. ¿Te vas a mudar o cambias de nombre?{' '}
+        <Link href="/cambiar-direccion-negocio-google" className={ligaCls}>
+          Kit para cambiar la dirección en Google
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: EN_PATH, label: 'English version' },
@@ -269,7 +273,11 @@ const T = {
         <Link href="/en/google-my-business-management" className={ligaCls}>
           Google My Business Management Agent
         </Link>{' '}
-        posts every week and replies to every review in its language.
+        posts every week and replies to every review in its language. Moving or changing your name?{' '}
+        <Link href="/en/change-business-address-on-google" className={ligaCls}>
+          Google Business Address Change Kit
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: ES_PATH, label: 'Versión en español' },
