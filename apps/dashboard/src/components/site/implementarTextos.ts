@@ -90,7 +90,7 @@ export const T = {
     tension: 'Mientras lo decides, tu cliente escribe, nadie le contesta y le compra a otro.',
     dato: `De ${BASE_EMBUDO.n} negocios hispanos en EE. UU., casi 9 de cada 10 (${SIN_TEXTO_PCT} %) no le dan al cliente una forma de escribirles al momento: ni chat, ni mensaje de texto, ni WhatsApp.`,
     datoFuente: { href: '/verificador-embudo-bilingue', label: `Medición propia de ${BASE_EMBUDO.n} portadas, 26-nov-2026` },
-    zoom: 'Hoy un empleado digital contesta, da seguimiento y confirma citas de día y de noche, en español e inglés. Tú decides por qué proceso empieza y hasta dónde llega.',
+    zoom: 'Un empleado digital es un programa que trabaja solo en una tarea de tu negocio, como contestarles a tus clientes. Te lo entregamos funcionando: eso es llave en mano. Tú no instalas, no configuras ni aprendes nada.',
     verIntro: 'Empieza por lo que ya puedes ver: revisa si un cliente puede escribirte al momento desde tu página.',
     procesosH: '¿En qué procesos de tu negocio se implementa?',
     procesos: `En cualquier proceso de tu venta, de principio a fin. Hoy operan ${TRAMOS.length}: que te encuentren, la primera respuesta, la llamada perdida, el seguimiento, las citas, tu ficha de Google y tus pagos. Cada uno es un empleado digital que puedes ver trabajando en su página.`,
@@ -107,19 +107,19 @@ export const T = {
       'Es para negocios latinos en Estados Unidos que atienden en español e inglés: de contratistas y clínicas a restaurantes, inmobiliarias y despachos de impuestos. Si tus clientes te escriben, te llaman o hacen cita, hay un proceso donde un empleado digital ya puede trabajar.',
     giros: girosEs,
     comoH: '¿Cómo implementamos la inteligencia artificial en tu negocio?',
-    como: 'Llave en mano: tú eliges el plan y nosotros hacemos lo demás. Instalamos a tus empleados digitales, los conectamos a tu negocio y los dejamos trabajando. Tú no configuras nada. Una persona supervisa su trabajo y, cuando un cliente está listo, el empleado digital te lo pasa.',
-    // Los pasos 2 a 4 son `PLANES_INTRO` («Los instalamos, los conectamos a tu negocio y los dejamos trabajando. Tú no
-    // configuras nada.») partido en sus frases; el 1 es la liga de WhatsApp de los planes. Ni plazos ni reuniones.
+    como: 'Nosotros nos encargamos de todo, también después de instalar: vigilamos todos los días a tu empleado digital y cuidamos que dé resultado. Nuestro fuerte son las ventas, no la tecnología: lo armamos según cómo le vendes tú a tus clientes.',
+    // Llave en mano (mandato del 4-dic-2026, 16:10): `zoom` dice qué es y que llega funcionando; `como` y los pasos, que
+    // nosotros lo vigilamos y lo ajustamos después. Ni plazos ni reuniones.
     pasos: [
-      'Eliges tu plan de empleados digitales y nos lo pides por WhatsApp.',
-      'Los instalamos.',
-      'Los conectamos a tu negocio.',
-      'Los dejamos trabajando. Tú no configuras nada.',
+      'Pides tu plan por WhatsApp.',
+      'Lo instalamos y lo conectamos a tu negocio.',
+      'Contesta en español e inglés y te pasa al cliente cuando está listo.',
+      'Nosotros lo ajustamos; tú no tocas nada.',
     ],
     precioH: '¿Cuánto cuesta implementar inteligencia artificial en un negocio?',
     precio: `Desde ${PLANES[0].precio}. Hay tres planes. ${planesCortoEs} Cada plan trae sus conversaciones al mes, y la inteligencia que las contesta ya va incluida.`,
     quienH: '¿Quién implementa la inteligencia artificial en tu negocio?',
-    quien: `Victor Gallo y su equipo de agentes: más de 30 agentes en operación diaria, en español e inglés. Lo que afirmamos sale de mediciones propias, como la de ${BASE_EMBUDO.n} negocios hispanos de noviembre de 2026, y el código que aportamos es público en GitHub.`,
+    quien: `Victor Gallo y su equipo. Hoy Victor tiene trabajando más de 30 empleados digitales, cada uno con una sola meta, como recordar citas, que te encuentren en Google o buscar clientes nuevos. Lo que te decimos sale de mediciones propias, como la de ${BASE_EMBUDO.n} negocios hispanos.`,
     quienLigas: [
       { href: '/about', label: 'Quién es Victor Gallo' },
       { href: '/verificador-embudo-bilingue', label: `La medición de ${BASE_EMBUDO.n} negocios` },
@@ -129,7 +129,7 @@ export const T = {
     faq: [
       [
         '¿Qué es un empleado digital?',
-        'Un agente de inteligencia artificial que hace un proceso de tu negocio como lo haría un empleado: contesta, da seguimiento, confirma citas o cuida tus pagos. Una persona supervisa y el agente pone las horas, en español e inglés.',
+        'Un programa que trabaja solo en una tarea de tu negocio: contesta, da seguimiento, confirma citas o cuida tus pagos. Pone las horas por ti, en español e inglés, y nosotros lo vigilamos.',
       ],
       ['¿Necesito saber de tecnología?', `No. ${PLANES_INTRO}`],
       ['¿Qué incluye el precio?', `${PLANES_INCLUYE} Cada plan trae sus empleados digitales y sus conversaciones al mes. ${planesEs}`],
@@ -154,7 +154,7 @@ export const T = {
     tension: 'While you decide, a customer texts you, nobody answers, and they buy from someone else.',
     dato: `Of ${BASE_EMBUDO.n} Hispanic-owned businesses in the US, almost 9 out of 10 (${SIN_TEXTO_PCT}%) give a customer no way to text them right away: no chat, no text line, no WhatsApp.`,
     datoFuente: { href: '/en/speed-to-lead-checker', label: `Our own count of ${BASE_EMBUDO.n} homepages, Nov 26, 2026` },
-    zoom: 'Today, a digital employee answers, follows up and confirms appointments day and night, in English and Spanish. You decide which process it starts with and how far it goes.',
+    zoom: 'A digital employee is a program that handles one job in your business by itself, like answering your customers. It comes to you already working. That’s turnkey: you don’t install, set up or learn a thing.',
     verIntro: 'Start with something you can see: check whether a customer can text you right away from your website.',
     procesosH: 'Which business processes can AI run?',
     procesos: `Any process in your sale, start to finish. These AI automation services already run ${TRAMOS.length} of them: getting found, the first reply, the missed call, follow-up, appointments, your Google listing and your payments. Each one is a digital employee you can see working on its own page.`,
@@ -171,17 +171,17 @@ export const T = {
       'Omona is for Latino-owned businesses in the US that serve customers in English and Spanish: from contractors and clinics to restaurants, real estate and tax offices. If your customers text, call or book, there is already a process an AI agent can run for a small business like yours.',
     giros: girosEn,
     comoH: 'How do we implement AI in your business?',
-    como: 'Turnkey: you pick a plan and we do the rest. We install your digital employees, connect them to your business and leave them working. You configure nothing. A person supervises their work, and when a customer is ready, the digital employee hands them to you.',
+    como: 'We take care of everything, even after it’s live: we check on your digital employee every day and work to make sure it gets results. Selling is our strong suit, not tech, so we build it around the way you sell.',
     pasos: [
-      'You pick your digital employee plan and ask for it on WhatsApp.',
-      'We install them.',
-      'We connect them to your business.',
-      'We leave them working. You configure nothing.',
+      'You pick your plan on WhatsApp.',
+      'We install it and connect it to your business.',
+      'It answers in English and Spanish and hands customers over to you once they’re ready.',
+      'We keep adjusting it. You don’t touch a thing.',
     ],
     precioH: 'How much do AI implementation services cost for a small business?',
     precio: `From ${PLANES_EN[0].precio}. There are three plans. ${planesCortoEn} Each plan comes with its conversations a month, and the AI that answers them is already included.`,
     quienH: 'Who implements AI in your small business?',
-    quien: `Victor Gallo, founder of Omona, and his team of agents: more than 30 agents in daily operation, in English and Spanish. If you were looking for an AI consultant for small business, here the work gets done for you. What we claim comes from our own counts, like the one of ${BASE_EMBUDO.n} Hispanic-owned businesses in November 2026. Our code is public on GitHub.`,
+    quien: `Victor Gallo, founder of Omona, and his team. Right now he has more than 30 digital employees at work, each with one goal, like appointment reminders, getting found on Google or finding new customers. If you were looking for an AI consultant for small business, we don’t just advise: we do the work. Our claims come from our own counts, such as ${BASE_EMBUDO.n} Hispanic-owned businesses.`,
     quienLigas: [
       { href: '/about', label: 'Who Victor Gallo is' },
       { href: '/en/speed-to-lead-checker', label: `The count of ${BASE_EMBUDO.n} businesses` },
@@ -191,7 +191,7 @@ export const T = {
     faq: [
       [
         'What is a digital employee?',
-        'An AI agent that runs one process of your business the way an employee would: it answers, follows up, confirms appointments or protects your payments. A person supervises and the agent puts in the hours, in English and Spanish.',
+        'A program that handles one job in your business by itself: it answers, follows up, confirms appointments or protects your payments. It puts in the hours, in both languages, and we keep an eye on it.',
       ],
       ['Do I need to know about technology?', `No. ${PLANES_EN_INTRO_PAGINA}`],
       ['What does the price include?', `${PLANES_EN_INCLUYE} Each plan comes with its digital employees and its conversations a month. ${planesEn}`],
