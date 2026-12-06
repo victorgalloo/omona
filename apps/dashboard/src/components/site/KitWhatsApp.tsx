@@ -220,6 +220,11 @@ export function KitWhatsAppPage({ lang }: { lang: Lang }) {
             </h2>
             <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.herrSub}</p>
             <GeneradorLinkWhatsApp lang={lang} ruta={t.path} />
+            <p className="mt-6 max-w-[72ch] text-base">
+              <Link href={t.guia.href} className="liga">
+                {t.guia.label}
+              </Link>
+            </p>
             <p className="mt-6 max-w-[72ch] text-body leading-[1.5] text-charcoal">{t.escala}</p>
 
             <div className="pt-14">
