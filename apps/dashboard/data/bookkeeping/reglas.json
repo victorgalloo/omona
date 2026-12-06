@@ -1,0 +1,149 @@
+{
+  "producto": "p-016",
+  "version": 1,
+  "nota": "Reglas de la revisión gratis «¿qué tan al día están tus libros?» y del reporte mensual. Las lee IGUAL la página (src/lib/bookkeeping.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-016/reporte.py). Cambia la regla aquí, nunca en el TSX ni en el .py.",
+  "aviso": {
+    "es": "Esto es orientación, no asesoría fiscal ni contable. Tu preparador de impuestos decide qué necesita.",
+    "en": "This is guidance, not tax or accounting advice. Your tax preparer decides what they need."
+  },
+  "preguntas": [
+    {
+      "id": "banco",
+      "es": "¿Tienes una cuenta de banco solo para el negocio?",
+      "en": "Do you have a bank account just for the business?",
+      "opciones": [
+        { "v": "si", "es": "Sí, solo para el negocio", "en": "Yes, only for the business", "puntos": 0, "juntar": [] },
+        { "v": "mezclada", "es": "No, uso la misma que la personal", "en": "No, I use my personal account", "puntos": 2, "juntar": ["separar_cuenta"] }
+      ]
+    },
+    {
+      "id": "cuadre",
+      "es": "¿Cuándo fue la última vez que cuadraste el banco con tus registros?",
+      "en": "When did you last match your bank statement to your records?",
+      "opciones": [
+        { "v": "este_mes", "es": "Este mes o el pasado", "en": "This month or last month", "puntos": 0, "juntar": [] },
+        { "v": "meses", "es": "Hace varios meses", "en": "Several months ago", "puntos": 1, "juntar": ["saldos"] },
+        { "v": "nunca", "es": "Nunca lo he hecho", "en": "I never have", "puntos": 2, "juntar": ["saldos"] }
+      ]
+    },
+    {
+      "id": "recibos",
+      "es": "¿Guardas los recibos de lo que compras para el negocio?",
+      "en": "Do you keep receipts for what you buy for the business?",
+      "opciones": [
+        { "v": "todos", "es": "Sí, casi todos", "en": "Yes, almost all of them", "puntos": 0, "juntar": [] },
+        { "v": "algunos", "es": "Algunos", "en": "Some", "puntos": 1, "juntar": ["recibos"] },
+        { "v": "no", "es": "No los guardo", "en": "I don't keep them", "puntos": 2, "juntar": ["recibos"] }
+      ]
+    },
+    {
+      "id": "ganancia",
+      "es": "¿Sabes cuánto ganaste el mes pasado?",
+      "en": "Do you know how much you made last month?",
+      "opciones": [
+        { "v": "exacto", "es": "Sí, la cifra exacta", "en": "Yes, the exact number", "puntos": 0, "juntar": [] },
+        { "v": "aprox", "es": "Más o menos", "en": "Roughly", "puntos": 1, "juntar": ["cobros"] },
+        { "v": "no", "es": "No sé", "en": "I don't know", "puntos": 2, "juntar": ["cobros"] }
+      ]
+    },
+    {
+      "id": "contratistas",
+      "es": "¿Les pagas a contratistas o ayudantes que no están en nómina?",
+      "en": "Do you pay contractors or helpers who are not on payroll?",
+      "opciones": [
+        { "v": "no", "es": "No", "en": "No", "puntos": 0, "juntar": [] },
+        { "v": "si_datos", "es": "Sí, y tengo sus datos", "en": "Yes, and I have their details", "puntos": 0, "juntar": ["pagos_contratistas"] },
+        { "v": "si_sin_datos", "es": "Sí, pero no tengo sus datos", "en": "Yes, but I don't have their details", "puntos": 1, "juntar": ["pagos_contratistas", "datos_contratistas"] }
+      ]
+    },
+    {
+      "id": "meses",
+      "es": "¿Cuántos meses llevas sin registrar tus movimientos?",
+      "en": "How many months since you last recorded your transactions?",
+      "opciones": [
+        { "v": "0", "es": "Estoy al día", "en": "I'm up to date", "puntos": 0, "juntar": [] },
+        { "v": "1-3", "es": "De 1 a 3 meses", "en": "1 to 3 months", "puntos": 1, "juntar": [] },
+        { "v": "4-12", "es": "De 4 a 12 meses", "en": "4 to 12 months", "puntos": 2, "juntar": ["atrasados"] },
+        { "v": "mas", "es": "Más de un año", "en": "More than a year", "puntos": 3, "juntar": ["atrasados"] }
+      ]
+    }
+  ],
+  "niveles": {
+    "regla": "sin_libros si meses = «mas» o la suma de puntos es 8 o más; al_dia si meses = «0» y la suma es 1 o menos; si no, atrasado.",
+    "sin_libros_meses": "mas",
+    "sin_libros_puntos": 8,
+    "al_dia_meses": "0",
+    "al_dia_puntos": 1,
+    "textos": {
+      "al_dia": {
+        "es": { "titulo": "Al día", "linea": "Tus libros están al día. Lo que sigue es no perder el ritmo: cerrar cada mes antes del día 15." },
+        "en": { "titulo": "Up to date", "linea": "Your books are up to date. The next step is to keep the pace: close each month before the 15th." }
+      },
+      "atrasado": {
+        "es": { "titulo": "Atrasado", "linea": "Tienes meses sin cuadrar. Todavía se ponen al día, pero cada mes que pasa cuesta más reconstruirlo." },
+        "en": { "titulo": "Behind", "linea": "You have months that don't match. You can still catch up, but every month that goes by is harder to rebuild." }
+      },
+      "sin_libros": {
+        "es": { "titulo": "Sin libros", "linea": "Hoy no hay libros que revisar. Se empieza por juntar los estados de cuenta y ordenar mes por mes." },
+        "en": { "titulo": "No books", "linea": "Today there are no books to review. You start by gathering your bank statements and sorting month by month." }
+      }
+    }
+  },
+  "juntar": {
+    "estados": {
+      "siempre": true,
+      "es": "Los estados de cuenta en PDF de cada banco y tarjeta del negocio, de cada mes que falta.",
+      "en": "The PDF statements of every business bank account and card, for each missing month."
+    },
+    "separar_cuenta": {
+      "es": "Abrir una cuenta de banco solo para el negocio. Mientras, marca en tu estado de cuenta personal qué movimientos son del negocio.",
+      "en": "Open a bank account just for the business. Meanwhile, mark which transactions on your personal statement belong to the business."
+    },
+    "saldos": {
+      "es": "El saldo final de cada cuenta y tarjeta del último mes que sí cuadró, o del primer mes que se va a registrar.",
+      "en": "The ending balance of each account and card for the last month that matched, or for the first month to be recorded."
+    },
+    "recibos": {
+      "es": "Fotos de los recibos que tengas: material, herramienta, gasolina, reparaciones. Lo que no tenga recibo se pregunta.",
+      "en": "Photos of the receipts you have: materials, tools, gas, repairs. Anything without a receipt gets a question."
+    },
+    "cobros": {
+      "es": "Lo que cobraste fuera del banco: efectivo, Zelle, Square, cheques. Con eso se sabe cuánto entró de verdad.",
+      "en": "What you collected outside the bank: cash, Zelle, Square, checks. That shows how much really came in."
+    },
+    "pagos_contratistas": {
+      "es": "La lista de contratistas o ayudantes a quienes les pagaste este año y cuánto le diste a cada uno.",
+      "en": "The list of contractors or helpers you paid this year and how much you paid each one."
+    },
+    "datos_contratistas": {
+      "es": "El nombre completo y la dirección de cada contratista, en el formulario W-9 (la hoja que él te llena). Lo guardas tú; tu preparador lo usa en enero.",
+      "en": "Each contractor's full name and address, on a W-9 form (the sheet they fill out for you). You keep it; your tax preparer uses it in January."
+    },
+    "atrasados": {
+      "es": "Ponerse al día con meses atrasados se cotiza aparte, antes de empezar.",
+      "en": "Catching up on past months is quoted separately, before we start."
+    }
+  },
+  "categorias": {
+    "ventas": { "tipo": "ingreso", "es": "Ventas", "en": "Sales" },
+    "otros_ingresos": { "tipo": "ingreso", "es": "Otros ingresos", "en": "Other income" },
+    "materiales": { "tipo": "gasto", "es": "Material y plantas", "en": "Materials and plants" },
+    "contratistas": { "tipo": "gasto", "es": "Pagos a contratistas", "en": "Contract labor" },
+    "gasolina": { "tipo": "gasto", "es": "Gasolina", "en": "Fuel" },
+    "vehiculo": { "tipo": "gasto", "es": "Reparaciones del camión", "en": "Truck repairs" },
+    "herramienta": { "tipo": "gasto", "es": "Herramienta y equipo", "en": "Tools and equipment" },
+    "seguro": { "tipo": "gasto", "es": "Seguro", "en": "Insurance" },
+    "telefono": { "tipo": "gasto", "es": "Teléfono e internet", "en": "Phone and internet" },
+    "publicidad": { "tipo": "gasto", "es": "Publicidad", "en": "Advertising" },
+    "programas": { "tipo": "gasto", "es": "Programas y aplicaciones", "en": "Software and apps" },
+    "comidas": { "tipo": "gasto", "es": "Comidas de trabajo", "en": "Work meals" },
+    "comisiones": { "tipo": "gasto", "es": "Comisiones del banco", "en": "Bank fees" },
+    "pago_tarjeta": { "tipo": "traspaso", "es": "Pago de la tarjeta", "en": "Card payment" },
+    "retiro_dueno": { "tipo": "dueno", "es": "Retiro del dueño", "en": "Owner's draw" },
+    "aporte_dueno": { "tipo": "dueno", "es": "Dinero que metió el dueño", "en": "Owner contribution" }
+  },
+  "prohibidas": [
+    "certificado", "certified", "garantizado", "guaranteed", "te deja en regla", "cumple con el irs",
+    "irs compliant", "evita multas", "presentamos tus impuestos", "e-file", "itin", "cpa", "auditoría", "audit"
+  ]
+}

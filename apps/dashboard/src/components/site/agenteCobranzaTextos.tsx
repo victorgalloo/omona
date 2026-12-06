@@ -123,6 +123,7 @@ export const T = {
     guia: { href: '/blog/recordatorio-de-pago-mensajes-de-cobranza', label: '¿Te prometió una fecha y no pagó? Guía con los 6 mensajes de cobranza y el día de cada uno' },
     seguimiento: { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento por WhatsApp' },
     taxes: { href: '/agente-documentos-taxes', label: 'Agente de documentos para hacer taxes' },
+    bookkeeping: { href: '/bookkeeping-en-espanol', label: 'Contabilidad mensual en español para tu negocio' },
     otro: { href: EN_PATH, label: 'English version' },
   },
   en: {
@@ -216,6 +217,7 @@ export const T = {
     guia: { href: '/blog/past-due-invoice-email-collection-letter-template', label: 'Past due invoice email guide: all 5 templates by day, the collection letter and the Spanish versions' },
     seguimiento: { href: '/en/quote-follow-up-agent', label: 'Quote Follow-Up Agent for WhatsApp' },
     taxes: { href: '/en/tax-organizer-agent', label: 'Tax Organizer and Missing Documents Agent' },
+    bookkeeping: { href: '/en/monthly-bookkeeping-services', label: 'Monthly Bookkeeping in Spanish' },
     otro: { href: ES_PATH, label: 'Versión en español' },
   },
 };

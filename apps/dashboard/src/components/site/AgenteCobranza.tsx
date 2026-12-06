@@ -435,6 +435,11 @@ export function AgenteCobranzaPage({ lang }: { lang: Lang }) {
                 {t.taxes.label} →
               </Link>
             </p>
+            <p className="mt-3 text-base text-stone">
+              <Link href={t.bookkeeping.href} className="liga">
+                {t.bookkeeping.label} →
+              </Link>
+            </p>
           </div>
         </section>
       </main>

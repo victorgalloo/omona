@@ -393,6 +393,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/bookkeeping-en-espanol', '/en/monthly-bookkeeping-services'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/bookkeeping-en-espanol`,
+          'es-US': `${baseUrl}/bookkeeping-en-espanol`,
+          'en-US': `${baseUrl}/en/monthly-bookkeeping-services`,
+          en: `${baseUrl}/en/monthly-bookkeeping-services`,
+          'x-default': `${baseUrl}/bookkeeping-en-espanol`,
+        },
+      },
+    })),
     ...['/kit-anti-desvio-pagos', '/en/wire-fraud-protection-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
