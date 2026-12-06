@@ -36,7 +36,7 @@ export async function GET() {
     `> ${NOMBRE} (${NOMBRE_LEGAL}) builds AI agents that run the commercial process of Hispanic-owned and bilingual small businesses in the United States, in Spanish and English (getting found on Google and in AI assistants, first response in under 60 seconds, follow-up and human handoff with deterministic guardrails), backed by defensive cybersecurity (+5M Hispanic-owned US businesses: construction/contractors, tax preparers & accounting firms under FTC Safeguards Rule / IRS WISP, trucking, clinics, and B2B services). Omona (omona.tech) also hosts his open-source engineering lab (upstream pull requests, issue reports, and technical notes on AWS Bedrock, Strands Agents, and Hermes Agent).`,
     '',
   );
-  L.push('- He runs more than 30 AI agents in daily operation on commercial processes: search and AI-assistant positioning, response, appointment reminders, prospecting, follow-up and content.');
+  L.push('- He runs more than 30 digital employees on commercial processes, each a program that works on its own toward a single goal: getting found on Google and in AI assistants, first response, appointment reminders, finding new customers, follow-up and content.');
   L.push(`- ${TERCERA.superleads}`);
   L.push(`- ${TERCERA.lab}`);
   L.push(

@@ -1072,13 +1072,13 @@ const TESTIMONIOS: { frase: string; quien: string; permiso: string }[] = [];
 
 /**
  * 4 · Prueba: solo lo comprobable (medición propia con liga, la cifra de Victor y el código a la vista), en tres celdas
- * con la MISMA estructura: cifra, texto y liga. «30+» completa su frase con la de `HERO_DESC` («Más de 30 agentes en
- * operación diaria, en español e inglés») y liga a las pestañas, donde se ve qué hace cada uno (`HERO_LIGA`).
+ * con la MISMA estructura: cifra, texto y liga. «30+» es la cifra de Victor («más de 30 empleados digitales, cada uno
+ * con una sola meta»; `HERO_DESC` dice qué es uno) y liga a las pestañas, donde se ve qué hace cada uno (`HERO_LIGA`).
  */
 export function Prueba() {
   const filas: { cifra: string; texto: string; liga: { href: string; label: string } }[] = [
     { cifra: '595', texto: 'negocios hispanos en EE. UU. que medimos uno por uno, en noviembre de 2026.', liga: HERO_DATO.fuente },
-    { cifra: '30+', texto: 'agentes en operación diaria, en español e inglés.', liga: HERO_LIGA },
+    { cifra: '30+', texto: 'empleados digitales, cada uno con una sola meta.', liga: HERO_LIGA },
     { cifra: 'GitHub', texto: 'lo que construimos queda a la vista de cualquiera.', liga: { href: '/open-source', label: 'Verlo' } },
   ];
   return (

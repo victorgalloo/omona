@@ -107,10 +107,12 @@ export const HERO_DATO = {
 /**
  * Zoom out, el h2 sobre las pestañas. Victor, 1-dic-2026: «Y lo de los agentes, o sea que llegan tan profundo como tú
  * quieras, que son empleados digitales». La primera oración va en tinta y el resto en gris (`Pestanas` lo parte); las
- * pestañas de abajo son esos niveles de profundidad, en el mismo orden. Cierra con la cifra de Victor.
+ * pestañas de abajo son esos niveles de profundidad, en el mismo orden. Lo demás dice qué es un empleado digital y da tres
+ * metas en el orden del mandato del 4-dic-2026 («más de 30 agentes en operación diaria» no se entendía; torneo de Julia
+ * del 6-dic, publicado por mandato sin margen). «Te escribe el mensaje»: el de seguimiento arma el texto y el dueño da el toque.
  */
 export const HERO_DESC =
-  'Empleados digitales que llegan tan profundo como tú quieras. Empiezan por que te encuentren y siguen hasta donde tú digas: contestar, dar seguimiento, confirmar citas y cuidar tus pagos. Más de 30 agentes en operación diaria, en español e inglés.';
+  'Empleados digitales que llegan tan profundo como tú quieras. Un empleado digital es un programa que trabaja solo, con una sola meta. Uno recuerda tus citas. Otro te hace aparecer en Google. Otro te escribe el mensaje para quien te dejó en visto.';
 
 /** `promesa` es el rótulo corto; `nombre` es el producto; `linea` es el titular de su pestaña. */
 export const PRODUCTOS = [
