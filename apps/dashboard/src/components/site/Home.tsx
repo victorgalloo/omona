@@ -570,6 +570,16 @@ function Posicionamiento() {
             tipo: 'hecho',
             texto: (
               <>
+                <Link href="/quitar-resena-yelp" className={ligaNombreCls}>¿Una reseña falsa en Yelp?</Link> Revisión gratis con las reglas de Yelp y
+                el texto del reporte en español e inglés
+              </>
+            ),
+            dato: 'USD 49 una vez',
+          },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
                 <Link href="/cambiar-direccion-negocio-google" className={ligaNombreCls}>¿Te vas a mudar o cambias de nombre?</Link> Revisión gratis de qué pasa con tus reseñas en Google y plan de cambio en español e inglés
               </>
             ),
@@ -1262,6 +1272,7 @@ const CON_PRECIO: { href: string; label: string; precio: string; linea: string }
   { href: '/kit-seo-contratistas', label: 'Kit de SEO para contratistas', precio: 'USD 149 una vez', linea: 'Tus páginas por servicio y ciudad, en dos idiomas.' },
   { href: '/cambiar-direccion-negocio-google', label: 'Cambio de dirección en Google', precio: 'USD 49 una vez', linea: 'Plan para mudarte o cambiar de nombre en Google.' },
   { href: '/bookkeeping-en-espanol', label: 'Contabilidad mensual en español', precio: 'USD 250 al mes', linea: 'Cada mes sabes cuánto entró, salió y te quedó.' },
+  { href: '/quitar-resena-yelp', label: 'Reseña falsa en Yelp', precio: 'USD 49 una vez', linea: 'El texto del reporte, listo para mandarlo tú.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },

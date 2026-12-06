@@ -135,6 +135,15 @@ export const T = {
     ] as [string, string][],
     otro: { href: '/kit-visibilidad-ia', label: '¿Tienes página web? Mira el kit de visibilidad en IA bilingüe' },
     siguiente: { href: '/kit-seo-contratistas', label: '¿Contratista? Arma también tus páginas por servicio y ciudad (USD 149).' },
+    yelp: (
+      <>
+        ¿Una reseña falsa en Yelp?{' '}
+        <a href="/quitar-resena-yelp" className="liga">
+          Kit para quitar una reseña de Yelp
+        </a>{' '}
+        (USD 49).
+      </>
+    ),
   },
   en: {
     path: EN_PATH,
@@ -249,5 +258,14 @@ export const T = {
     ] as [string, string][],
     otro: { href: '/en/ai-visibility-fix-kit', label: 'Have a website? See the Bilingual AI Visibility Fix Kit' },
     siguiente: { href: '/en/roofing-seo-kit', label: 'Contractor? Also get your service and city pages (USD 149).' },
+    yelp: (
+      <>
+        Fake review on Yelp?{' '}
+        <a href="/en/how-to-remove-yelp-review" className="liga">
+          Yelp Review Removal Kit
+        </a>{' '}
+        (USD 49).
+      </>
+    ),
   },
 };

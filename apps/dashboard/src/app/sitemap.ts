@@ -378,6 +378,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/quitar-resena-yelp', '/en/how-to-remove-yelp-review'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/quitar-resena-yelp`,
+          'es-MX': `${baseUrl}/quitar-resena-yelp`,
+          'en-US': `${baseUrl}/en/how-to-remove-yelp-review`,
+          en: `${baseUrl}/en/how-to-remove-yelp-review`,
+          'x-default': `${baseUrl}/quitar-resena-yelp`,
+        },
+      },
+    })),
     ...['/cambiar-direccion-negocio-google', '/en/change-business-address-on-google'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

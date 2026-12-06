@@ -468,6 +468,7 @@ export function KitFichasPage({ lang }: { lang: Lang }) {
               </Link>{' '}
               (USD 49).
             </p>
+            <p className="mt-3 text-base text-stone">{t.yelp}</p>
           </div>
         </section>
       </main>

@@ -224,6 +224,10 @@ const T = {
         <Link href="/cambiar-direccion-negocio-google" className={ligaCls}>
           Kit para cambiar la dirección en Google
         </Link>{' '}
+        (USD 49). ¿Una reseña falsa en Yelp?{' '}
+        <Link href="/quitar-resena-yelp" className={ligaCls}>
+          Kit para quitar una reseña de Yelp
+        </Link>{' '}
         (USD 49).
       </>
     ),
@@ -354,6 +358,10 @@ const T = {
         (USD 39). Moving or changing your name?{' '}
         <Link href="/en/change-business-address-on-google" className={ligaCls}>
           Google Business Address Change Kit
+        </Link>{' '}
+        (USD 49). Fake review on Yelp?{' '}
+        <Link href="/en/how-to-remove-yelp-review" className={ligaCls}>
+          Yelp Review Removal Kit
         </Link>{' '}
         (USD 49).
       </>

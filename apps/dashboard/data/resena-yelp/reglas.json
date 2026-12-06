@@ -1,0 +1,1003 @@
+{
+ "_nota": "Generado por ~/.hermes/omona/pmf/entrega/p-014/reglas_fuente.py. Cambia la regla ahí; lo leen igual lib/resenaYelp.ts y generar.py.",
+ "fuentes": {
+  "guias": "https://www.yelp.com/guidelines",
+  "cuando_reportar": "https://www.yelp-support.com/article/When-should-I-report-a-review?l=en_US",
+  "como_reportar": "https://www.yelp-support.com/article/How-do-I-report-a-review?l=en_US",
+  "recomendacion": "https://trust.yelp.com/recommendation-software/",
+  "no_recomendadas": "https://biz.yelp.com/support-center/article/Why-aren-t-all-of-my-reviews-being-recommended",
+  "no_pedir": "https://www.yelp-support.com/article/Don-t-Ask-for-Reviews?l=en_US",
+  "extorsion": "https://biz.yelp.com/support-center/article/What-should-I-do-if-a-reviewer-demands-something-in-exchange-for-removing-a-review",
+  "difamacion": "https://biz.yelp.com/support-center/article/Will-Yelp-remove-a-false-or-defamatory-review",
+  "responder": "https://biz.yelp.com/support-center/article/How-do-I-respond-to-reviews-of-my-business",
+  "cancelar_ads": "https://biz.yelp.com/support-center/article/How-do-I-cancel-my-Yelp-advertising-program",
+  "precios": "https://business.yelp.com/local-business-pricing/",
+  "reclamar": "https://biz.yelp.com/claim",
+  "contacto": "https://business.yelp.com/resources/articles/how-to-contact-yelp?domain=local-business",
+  "informe_2025": "https://blog.yelp.com/news/2025-trust-and-safety-report/",
+  "bbb": "https://bbb.org/us/tx/dallas/profile/internet-service/yelp-inc-0875-90922388/addressId/125729",
+  "trustpilot": "https://www.trustpilot.com/review/business.yelp.com",
+  "renewlocal": "https://renewlocal.com/services/yelp-review-dispute",
+  "reputationmedics": "https://reputationmedics.com/pricing",
+  "reputationhound": "https://reputationhound.com"
+ },
+ "dato": {
+  "fuente": "informe_2025",
+  "total_es": "unos 22 millones",
+  "total_en": "about 22 million",
+  "no_recomendadas_pct": 17,
+  "quitadas_pct": 11,
+  "anio": 2025
+ },
+ "preguntas": [
+  {
+   "id": "problema",
+   "es": "¿Qué te pasa con Yelp?",
+   "en": "What's going on with Yelp?",
+   "opciones": [
+    [
+     "falsa",
+     "Una reseña falsa o de alguien que no es cliente",
+     "A fake review, or one from someone who was never a customer"
+    ],
+    [
+     "competidor",
+     "Una reseña de un competidor o exempleado",
+     "A review from a competitor or former employee"
+    ],
+    [
+     "no_recomendadas",
+     "Mis reseñas buenas salen como «no recomendadas»",
+     "My good reviews show up as \"not recommended\""
+    ],
+    [
+     "cargo_ads",
+     "Un cargo de Yelp Ads que no esperaba",
+     "A Yelp Ads charge I did not expect"
+    ],
+    [
+     "otro",
+     "Otra cosa con una reseña",
+     "Something else with a review"
+    ]
+   ]
+  },
+  {
+   "id": "quien",
+   "mostrar_si": [
+    {
+     "problema": [
+      "falsa",
+      "competidor",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Quién crees que la escribió?",
+   "en": "Who do you think wrote it?",
+   "opciones": [
+    [
+     "cliente",
+     "Un cliente de verdad",
+     "A real customer"
+    ],
+    [
+     "no_cliente",
+     "Alguien que nunca fue mi cliente (no hay registro de que viniera)",
+     "Someone who was never my customer (no record of them)"
+    ],
+    [
+     "competidor",
+     "Un competidor o alguien de un negocio como el mío",
+     "A competitor or someone in my line of business"
+    ],
+    [
+     "exempleado",
+     "Un empleado o exempleado",
+     "An employee or former employee"
+    ],
+    [
+     "conocido",
+     "Un amigo, familiar o socio",
+     "A friend, relative or business partner"
+    ],
+    [
+     "nose",
+     "No sé quién",
+     "I don't know who"
+    ]
+   ]
+  },
+  {
+   "id": "tema",
+   "mostrar_si": [
+    {
+     "problema": [
+      "falsa",
+      "competidor",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿De qué habla la reseña?",
+   "en": "What is the review about?",
+   "opciones": [
+    [
+     "experiencia",
+     "De lo que le pasó con mi negocio",
+     "What happened to them at my business"
+    ],
+    [
+     "otro_negocio",
+     "De otro negocio u otra sucursal",
+     "A different business or location"
+    ],
+    [
+     "oidas",
+     "De lo que le pasó a otra persona, o de algo que vio en redes o en las noticias",
+     "Something that happened to someone else, or something seen on social media or the news"
+    ],
+    [
+     "fuera",
+     "De política, de cómo trato a mis empleados u otra cosa que no es la atención",
+     "Politics, how I treat my staff, or something that is not the customer experience"
+    ],
+    [
+     "solo_info",
+     "Solo de mis horarios, precios o reglas",
+     "Only my hours, prices or policies"
+    ],
+    [
+     "otra_resena",
+     "Se pelea con la reseña de otra persona",
+     "It argues with someone else's review"
+    ]
+   ]
+  },
+  {
+   "id": "contenido",
+   "mostrar_si": [
+    {
+     "problema": [
+      "falsa",
+      "competidor",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Trae algo de esto?",
+   "en": "Does it include any of this?",
+   "opciones": [
+    [
+     "nada",
+     "Nada de esto",
+     "None of this"
+    ],
+    [
+     "amenaza",
+     "Una amenaza",
+     "A threat"
+    ],
+    [
+     "odio",
+     "Insultos por raza, religión, origen u otra cosa así",
+     "Insults about race, religion, origin or similar"
+    ],
+    [
+     "lascivo",
+     "Algo sexual o vulgar",
+     "Something sexual or lewd"
+    ],
+    [
+     "datos",
+     "El nombre completo, teléfono o dirección de un empleado o cliente",
+     "An employee's or customer's full name, phone or address"
+    ],
+    [
+     "promocion",
+     "Anuncia a otro negocio («mejor llamen a…»)",
+     "It promotes another business (\"call so-and-so instead\")"
+    ]
+   ]
+  },
+  {
+   "id": "copia",
+   "mostrar_si": [
+    {
+     "problema": [
+      "falsa",
+      "competidor",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Parece copiada o escrita con un programa de IA?",
+   "en": "Does it look copied or written with an AI tool?",
+   "opciones": [
+    [
+     "no",
+     "No",
+     "No"
+    ],
+    [
+     "copiada",
+     "Está copiada de otra página",
+     "It is copied from another site"
+    ],
+    [
+     "ia",
+     "Parece escrita con IA (ChatGPT u otro)",
+     "It looks written with AI (ChatGPT or similar)"
+    ],
+    [
+     "nose",
+     "No sé",
+     "I don't know"
+    ]
+   ]
+  },
+  {
+   "id": "oleada",
+   "mostrar_si": [
+    {
+     "problema": [
+      "falsa",
+      "competidor",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Llegó junto con otras de golpe?",
+   "en": "Did it come with others all at once?",
+   "opciones": [
+    [
+     "no",
+     "No, llegó sola",
+     "No, it came alone"
+    ],
+    [
+     "viral",
+     "Sí, después de que alguien habló de mi negocio en redes o en las noticias",
+     "Yes, after someone talked about my business on social media or the news"
+    ],
+    [
+     "varias",
+     "Sí, varias en pocos días, de cuentas nuevas",
+     "Yes, several in a few days, from new accounts"
+    ]
+   ]
+  },
+  {
+   "id": "pago",
+   "mostrar_si": [
+    {
+     "problema": [
+      "falsa",
+      "competidor",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Hay dinero de por medio?",
+   "en": "Is money involved?",
+   "opciones": [
+    [
+     "no",
+     "No",
+     "No"
+    ],
+    [
+     "le_pagaron",
+     "Creo que a esa persona le pagaron o le dieron algo por escribirla",
+     "I think that person got paid or got something to write it"
+    ],
+    [
+     "me_piden",
+     "Alguien me pide dinero o algo gratis por quitarla",
+     "Someone is asking me for money or freebies to remove it"
+    ]
+   ]
+  },
+  {
+   "id": "pediste",
+   "es": "¿Tú o tu equipo le piden reseñas a sus clientes?",
+   "en": "Do you or your staff ask customers for reviews?",
+   "opciones": [
+    [
+     "no",
+     "No",
+     "No"
+    ],
+    [
+     "si",
+     "Sí (en persona, por mensaje, en encuestas o con algo a cambio)",
+     "Yes (in person, by text, in surveys or with something in return)"
+    ]
+   ]
+  }
+ ],
+ "reglas": [
+  {
+   "id": "no_recomendadas",
+   "si": [
+    {
+     "problema": [
+      "no_recomendadas"
+     ]
+    }
+   ],
+   "fuente": "no_recomendadas",
+   "seccion_es": "Why aren’t all of my reviews being recommended?",
+   "seccion_en": "Why aren’t all of my reviews being recommended?",
+   "categoria_es": "Reseñas no recomendadas",
+   "categoria_en": "Not recommended reviews",
+   "causa_es": "Tus reseñas buenas no están borradas: el programa de Yelp las esconde. Eso no se reporta ni se apela.",
+   "causa_en": "Your good reviews are not deleted: Yelp's software hides them. That is not something you can report or appeal.",
+   "regla_es": "Yelp dice que un programa decide qué reseñas recomienda; esconde las que parecen pedidas por el negocio, las de alguien ligado a él y las de cuentas que casi no usan Yelp, aunque sean de un cliente real. Nadie en Yelp puede cambiarlo a mano.",
+   "regla_en": "Yelp says software decides which reviews to recommend; it hides ones that look requested by the business, ones from people tied to it, and ones from barely active accounts, even from real customers. No one at Yelp can override it by hand.",
+   "reportable": "no",
+   "evidencia_es": [],
+   "evidencia_en": [],
+   "reporte_en": "",
+   "reporte_es": "",
+   "que_hacer_es": "Deja de pedir reseñas, también en encuestas o correos. Las escondidas pueden volver a salir con el tiempo, cuando quien las escribió usa más Yelp. No pagues a quien prometa «desbloquearlas».",
+   "que_hacer_en": "Stop asking for reviews, including in surveys or emails. Hidden reviews can come back over time as their writers use Yelp more. Don't pay anyone who promises to \"unlock\" them.",
+   "respuesta": "gracias",
+   "duenos": {
+    "fuente": "trustpilot",
+    "es": "Un dueño cuenta que Yelp escondió cuatro reseñas buenas porque «parecían pedidas», por venir de cuentas nuevas.",
+    "en": "One owner says Yelp hid four positive reviews because they \"appeared to be asked for\", since they came from new accounts."
+   }
+  },
+  {
+   "id": "cargo_ads",
+   "si": [
+    {
+     "problema": [
+      "cargo_ads"
+     ]
+    }
+   ],
+   "fuente": "cancelar_ads",
+   "seccion_es": "How do I cancel my Yelp advertising program?",
+   "seccion_en": "How do I cancel my Yelp advertising program?",
+   "categoria_es": "Cargos de Yelp Ads",
+   "categoria_en": "Yelp Ads charges",
+   "causa_es": "Esto no es una reseña: es un cobro. Se arregla cancelando bien y pidiendo la aclaración por escrito.",
+   "causa_en": "This is not a review: it is a charge. You fix it by canceling the right way and asking for an explanation in writing.",
+   "regla_es": "Yelp dice que si no tienes contrato a plazo puedes parar tu campaña cuando quieras desde Billing → Manage → Cancel, y que si tienes contrato llames a su equipo al (855) 380-9357.",
+   "regla_en": "Yelp says that without a term contract you can stop your campaign anytime from Billing → Manage → Cancel, and that with a contract you call its team at (855) 380-9357.",
+   "reportable": "no",
+   "evidencia_es": [],
+   "evidencia_en": [],
+   "reporte_en": "",
+   "reporte_es": "",
+   "que_hacer_es": "Cancela desde Billing y recarga la página para ver que quedó. Guarda captura de la cancelación y de cada cargo. Pide por escrito que te expliquen el cargo y, si no lo autorizaste, pregúntale a tu banco cómo disputarlo.",
+   "que_hacer_en": "Cancel from Billing and refresh to confirm it went through. Screenshot the cancellation and every charge. Ask in writing for an explanation of the charge and, if you didn't authorize it, ask your bank how to dispute it.",
+   "respuesta": "ninguna",
+   "duenos": {
+    "fuente": "bbb",
+    "es": "Un dueño se quejó ante el BBB de un cargo de USD 570 por publicidad que dice que no autorizó.",
+    "en": "One owner complained to the BBB about a USD 570 advertising charge they say they did not authorize."
+   }
+  },
+  {
+   "id": "contenido_inapropiado",
+   "si": [
+    {
+     "contenido": [
+      "amenaza",
+      "odio",
+      "lascivo"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The review contains inappropriate content",
+   "seccion_en": "The review contains inappropriate content",
+   "categoria_es": "Contenido inapropiado",
+   "categoria_en": "Inappropriate content",
+   "causa_es": "Esta reseña rompe una regla clara de Yelp: amenazas, odio o algo vulgar no se permiten.",
+   "causa_en": "This review breaks a clear Yelp rule: threats, hate speech or lewd content are not allowed.",
+   "regla_es": "Yelp dice que quita una reseña si trae amenazas, acoso, lenguaje de odio o comentarios sexuales.",
+   "regla_en": "Yelp says it removes a review that contains threats, harassment, hate speech or lewd commentary.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña completa, con fecha y nombre de quien la escribió.",
+    "Copia exacta de la frase que amenaza o insulta."
+   ],
+   "evidencia_en": [
+    "A screenshot of the full review, with the date and reviewer name.",
+    "The exact sentence with the threat or insult."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} contains {detalle}. Yelp's Content Guidelines do not allow threats, hate speech or lewd commentary. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} trae {detalle}. Las reglas de contenido de Yelp no permiten amenazas, lenguaje de odio ni comentarios sexuales. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala ya y no la contestes con enojo. Si la amenaza es contra alguien, avisa también a la policía.",
+   "que_hacer_en": "Report it now and don't answer it angrily. If the threat is against someone, also tell the police.",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "datos_privados",
+   "si": [
+    {
+     "contenido": [
+      "datos"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The review contains inappropriate content (private information)",
+   "seccion_en": "The review contains inappropriate content (private information)",
+   "categoria_es": "Datos personales",
+   "categoria_en": "Private information",
+   "causa_es": "Esta reseña publica datos personales de alguien: eso rompe las reglas de Yelp.",
+   "causa_en": "This review publishes someone's private information: that breaks Yelp's rules.",
+   "regla_es": "Yelp dice que una reseña no debe publicar información privada, como el nombre completo o la dirección de un empleado.",
+   "regla_en": "Yelp says a review should not post private information, such as an employee's full name or address.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña donde se vea el dato personal."
+   ],
+   "evidencia_en": [
+    "A screenshot of the review showing the private information."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} posts private information: {detalle}. Yelp's Content Guidelines ask reviewers not to post private information about employees or patrons. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} publica datos personales: {detalle}. Las reglas de contenido de Yelp piden no publicar información privada de empleados ni clientes. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala y dile a la persona afectada que ya lo hiciste.",
+   "que_hacer_en": "Report it and let the affected person know you did.",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "extorsion",
+   "si": [
+    {
+     "pago": [
+      "me_piden"
+     ]
+    }
+   ],
+   "fuente": "extorsion",
+   "seccion_es": "What should I do if a reviewer demands something in exchange for removing a review?",
+   "seccion_en": "What should I do if a reviewer demands something in exchange for removing a review?",
+   "categoria_es": "Te piden algo por quitarla",
+   "categoria_en": "Demand to remove a review",
+   "causa_es": "Te están pidiendo dinero o algo gratis por quitar una reseña: Yelp lo prohíbe y quiere saberlo.",
+   "causa_en": "Someone is demanding money or freebies to remove a review: Yelp forbids it and wants to know.",
+   "regla_es": "Yelp dice que pedir dinero o cosas gratis a cambio de quitar o no publicar una reseña rompe sus reglas. Pide que no pagues ni negocies, que guardes todo y que avises a su equipo de soporte pronto.",
+   "regla_en": "Yelp says demanding money or freebies to remove or not post a review breaks its rules. It asks you not to pay or engage, to save everything and to tell its Support team promptly.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de cada mensaje, correo o llamada donde te piden algo.",
+    "La reseña y la fecha en que llegó."
+   ],
+   "evidencia_en": [
+    "Screenshots of every message, email or call log where they ask for something.",
+    "The review and the date it was posted."
+   ],
+   "reporte_en": "The person who wrote the review posted on {fecha} ({autor}) asked me for {detalle} in exchange for removing it. Screenshots attached. Your guidelines do not allow this. Please investigate.",
+   "reporte_es": "Quien escribió la reseña del {fecha} ({autor}) me pidió {detalle} a cambio de quitarla. Adjunto las capturas. Según sus reglas, esto no se permite. Les pido que lo investiguen.",
+   "que_hacer_es": "No pagues ni contestes. Manda todo a soporte de Yelp por su página de contacto, no solo con el botón de reportar.",
+   "que_hacer_en": "Don't pay or reply. Send everything to Yelp Support through its contact page, not just the report button.",
+   "respuesta": "ninguna"
+  },
+  {
+   "id": "conflicto",
+   "si": [
+    {
+     "quien": [
+      "competidor",
+      "exempleado",
+      "conocido"
+     ]
+    },
+    {
+     "contenido": [
+      "promocion"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The reviewer has an apparent conflict of interest",
+   "seccion_en": "The reviewer has an apparent conflict of interest",
+   "categoria_es": "Conflicto de interés",
+   "categoria_en": "Conflict of interest",
+   "causa_es": "Si la escribió un competidor, un exempleado o alguien ligado a ti, o anuncia a otro negocio, Yelp sí la quita, pero solo con pruebas.",
+   "causa_en": "If a competitor, a former employee or someone tied to you wrote it, or it promotes another business, Yelp does remove it, but only with proof.",
+   "regla_es": "Yelp dice que quita una reseña cuando es claro que la escribió alguien con conflicto de interés: empleados o exempleados, competidores, amigos o familia, o quien promueve a otro negocio. Avisa que sospechar no basta: pide pruebas.",
+   "regla_en": "Yelp says it removes a review when it is clear it was written by someone with a conflict of interest: current or former employees, competitors, friends or family, or someone promoting another business. It warns that suspicion is not enough: it wants evidence.",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "Lo que liga a esa persona con el otro negocio o contigo: su perfil, una foto con el uniforme, la nómina donde trabajó.",
+    "Si nombra a otro negocio, la frase exacta.",
+    "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes)."
+   ],
+   "evidencia_en": [
+    "What ties that person to the other business or to you: their profile, a photo in uniform, the payroll where they worked.",
+    "If it names another business, the exact sentence.",
+    "Your customer, appointment or sales records for that date (without other customers' details)."
+   ],
+   "reporte_en": "I believe the review by {autor} posted on {fecha} was written by someone with a conflict of interest: {detalle}. I am attaching what shows it. Yelp's Content Guidelines do not allow reviews from competitors, employees or former employees. Please review it.",
+   "reporte_es": "Creo que la reseña de {autor} del {fecha} la escribió alguien con conflicto de interés: {detalle}. Adjunto lo que lo muestra. Las reglas de Yelp no permiten reseñas de competidores, empleados o exempleados. Les pido que la revisen.",
+   "que_hacer_es": "Junta la prueba antes de reportar: un reporte sin prueba casi nunca pasa. Contesta en público con calma, sin acusar a nadie con nombre.",
+   "que_hacer_en": "Gather the proof before you report: a report without proof rarely works. Reply publicly and calmly, without accusing anyone by name.",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "pagada",
+   "si": [
+    {
+     "pago": [
+      "le_pagaron"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The reviewer has an apparent conflict of interest (paid or incentivized)",
+   "seccion_en": "The reviewer has an apparent conflict of interest (paid or incentivized)",
+   "categoria_es": "Reseña pagada",
+   "categoria_en": "Paid review",
+   "causa_es": "Si a esa persona le pagaron o le dieron algo por escribirla, rompe las reglas de Yelp; necesitas mostrarlo.",
+   "causa_en": "If that person got paid or got something to write it, it breaks Yelp's rules; you need to show it.",
+   "regla_es": "Yelp dice que quita reseñas de personas a las que les pagaron o les dieron algo a cambio, y que pide pruebas específicas.",
+   "regla_en": "Yelp says it removes reviews from people who were paid or otherwise incentivized, and asks for specific evidence.",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "La oferta de pago, la publicación o el mensaje que lo muestra."
+   ],
+   "evidencia_en": [
+    "The payment offer, post or message that shows it."
+   ],
+   "reporte_en": "I have evidence that the person who wrote the review posted on {fecha} ({autor}) received something in exchange: {detalle}. Evidence attached. Your guidelines do not allow this. Please review it.",
+   "reporte_es": "Tengo pruebas de que a quien escribió la reseña del {fecha} ({autor}) le dieron algo a cambio: {detalle}. Adjunto la prueba. Según sus reglas, esto no se permite. Les pido que la revisen.",
+   "que_hacer_es": "Sin la prueba, no la reportes como pagada: contéstala en público y guarda lo que encuentres.",
+   "que_hacer_en": "Without proof, don't report it as paid: reply publicly and keep whatever you find.",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "otro_negocio",
+   "si": [
+    {
+     "tema": [
+      "otro_negocio"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The review doesn’t focus on the reviewer’s own consumer experience",
+   "seccion_en": "The review doesn’t focus on the reviewer’s own consumer experience",
+   "categoria_es": "Reseña de otro negocio",
+   "categoria_en": "Review meant for another business",
+   "causa_es": "Si la reseña es de otro negocio u otra sucursal, Yelp la quita.",
+   "causa_en": "If the review is about a different business or location, Yelp removes it.",
+   "regla_es": "Yelp dice que una reseña va solo en la página del lugar que visitaste, y que quita la que es claramente de otro negocio.",
+   "regla_en": "Yelp says a review belongs only on the page of the location visited, and removes one that was clearly meant for another business.",
+   "reportable": "si",
+   "evidencia_es": [
+    "La frase que muestra que habla de otro lugar: otra dirección, otro nombre, algo que no vendes."
+   ],
+   "evidencia_en": [
+    "The sentence that shows it is about another place: another address, another name, something you don't sell."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} is about a different business: {detalle}. Yelp's Content Guidelines say reviews should only be posted on the page of the location visited. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} es de otro negocio: {detalle}. Las reglas de Yelp piden publicar la reseña solo en la página del lugar que visitó. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala con la frase exacta. Contesta en público, amable: «creemos que esta reseña es de otro negocio».",
+   "que_hacer_en": "Report it with the exact sentence. Reply publicly and kindly: \"we believe this review is about another business\".",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "no_primera_mano",
+   "si": [
+    {
+     "tema": [
+      "oidas"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The review doesn’t focus on the reviewer’s own consumer experience",
+   "seccion_en": "The review doesn’t focus on the reviewer’s own consumer experience",
+   "categoria_es": "No es su propia experiencia",
+   "categoria_en": "Not their own experience",
+   "causa_es": "Si cuenta lo que le pasó a otro o algo que vio en redes, no es su experiencia: Yelp la puede quitar.",
+   "causa_en": "If it tells what happened to someone else or something seen online, it is not their own experience: Yelp may remove it.",
+   "regla_es": "Yelp dice que puede quitar reseñas basadas en la experiencia de otra persona, en algo que le contaron o que vio en las noticias.",
+   "regla_en": "Yelp says it may remove reviews based on someone else's experience, on something the reviewer heard from a friend, or saw on the news.",
+   "reportable": "si",
+   "evidencia_es": [
+    "La frase donde dice que se lo contaron o que lo vio en redes o noticias."
+   ],
+   "evidencia_en": [
+    "The sentence where they say they heard it or saw it online or on the news."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} does not describe their own consumer experience: {detalle}. Yelp's Content Guidelines say reviews should be about the reviewer's own experience. Please review it.",
+   "reporte_es": "La reseña de {autor} del {fecha} no cuenta su propia experiencia: {detalle}. Las reglas de Yelp piden que la reseña sea de la experiencia de quien la escribe. Les pido que la revisen.",
+   "que_hacer_es": "Repórtala citando la frase. Contesta en público sin pelear.",
+   "que_hacer_en": "Report it quoting the sentence. Reply publicly without arguing.",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "fuera_de_tema",
+   "si": [
+    {
+     "tema": [
+      "fuera",
+      "solo_info",
+      "otra_resena"
+     ]
+    }
+   ],
+   "fuente": "guias",
+   "seccion_es": "General Guidelines: Relevance",
+   "seccion_en": "General Guidelines: Relevance",
+   "categoria_es": "Fuera de tema",
+   "categoria_en": "Not relevant",
+   "causa_es": "Si habla de política, de tus empleados, solo de horarios o se pelea con otra reseña, no es sobre la atención: Yelp la puede quitar.",
+   "causa_en": "If it is about politics, your staff, only your hours, or argues with another review, it is not about the customer experience: Yelp may remove it.",
+   "regla_es": "Yelp dice que una reseña no es lugar para hablar de política, de cómo trata un negocio a sus empleados o de otras cosas que no son la experiencia de compra, y que puede quitar las que solo hablan de horarios o reglas, o que solo discuten con otra reseña.",
+   "regla_en": "Yelp says reviews aren't the place for political rants, a business's employment practices or other matters outside the consumer experience, and that it may remove reviews that only cover hours or policies, or that mainly dispute another review.",
+   "reportable": "si",
+   "evidencia_es": [
+    "La reseña completa: Yelp tiene que ver que no habla de la atención."
+   ],
+   "evidencia_en": [
+    "The full review: Yelp needs to see it is not about the customer experience."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} does not address the consumer experience: {detalle}. Yelp's Content Guidelines (Relevance) say this does not belong in a review. Please review it.",
+   "reporte_es": "La reseña de {autor} del {fecha} no habla de su experiencia como cliente: {detalle}. Las reglas de Yelp (Relevance) dicen que eso no va en una reseña. Les pido que la revisen.",
+   "que_hacer_es": "Repórtala. Si habla de tus empleados, no los defiendas con nombre en público.",
+   "que_hacer_en": "Report it. If it talks about your staff, don't defend them by name in public.",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "oleada",
+   "si": [
+    {
+     "oleada": [
+      "viral"
+     ]
+    }
+   ],
+   "fuente": "informe_2025",
+   "seccion_es": "Trust & Safety Report 2025: Unusual Activity Alerts",
+   "seccion_en": "Trust & Safety Report 2025: Unusual Activity Alerts",
+   "categoria_es": "Oleada por redes o noticias",
+   "categoria_en": "Influx after social media or news",
+   "causa_es": "Si llegaron muchas después de que hablaron de ti en redes, Yelp las revisa como grupo y quita las que no son de clientes.",
+   "causa_en": "If many arrived after you were talked about online, Yelp reviews them as a group and removes those that are not from customers.",
+   "regla_es": "Yelp dice que en 2025 quitó más de 80,000 reseñas que no eran de experiencia propia y que pone avisos en páginas que reciben una oleada así, la mayoría por publicaciones virales.",
+   "regla_en": "Yelp says that in 2025 it removed more than 80,000 reviews that did not reflect firsthand experiences and places alerts on pages that get an influx like that, mostly from viral posts.",
+   "reportable": "si",
+   "evidencia_es": [
+    "La publicación en redes o la nota que provocó la oleada, con fecha.",
+    "Lista de las reseñas que llegaron después, con fecha."
+   ],
+   "evidencia_en": [
+    "The social media post or news story that set off the influx, with its date.",
+    "A list of the reviews that came after, with dates."
+   ],
+   "reporte_en": "Since {fecha} my page has been getting reviews from people who are not customers, after {detalle}. The one by {autor} is one of them. Please review the whole page and remove those that are not firsthand experiences.",
+   "reporte_es": "Desde el {fecha} mi página recibe reseñas de gente que no es cliente, después de {detalle}. La de {autor} es una de ellas. Les pido que revisen la página completa y quiten las que no son de experiencia propia.",
+   "que_hacer_es": "Reporta cada reseña y escribe a soporte una sola vez con la lista completa. No contestes una por una mientras dura.",
+   "que_hacer_en": "Report each review and write to Support once with the full list. Don't reply to them one by one while it lasts.",
+   "respuesta": "ninguna"
+  },
+  {
+   "id": "copiada",
+   "si": [
+    {
+     "copia": [
+      "copiada"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The review doesn’t focus on the reviewer’s own consumer experience (plagiarized)",
+   "seccion_en": "The review doesn’t focus on the reviewer’s own consumer experience (plagiarized)",
+   "categoria_es": "Reseña copiada",
+   "categoria_en": "Plagiarized review",
+   "causa_es": "Si está copiada de otra página, Yelp la quita cuando es claro de dónde salió.",
+   "causa_en": "If it is copied from another site, Yelp removes it when it is clear where it came from.",
+   "regla_es": "Yelp dice que cuando es claro que una reseña se copió de otra fuente, la quita.",
+   "regla_en": "Yelp says that when it is clear a review was copied from another source, it removes it.",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "La liga de la página de donde se copió."
+   ],
+   "evidencia_en": [
+    "The link to the page it was copied from."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} is copied from another source: {detalle}. Yelp's Content Guidelines ask people to post their own content. Please review it.",
+   "reporte_es": "La reseña de {autor} del {fecha} está copiada de otra página: {detalle}. Las reglas de Yelp piden que cada quien escriba lo suyo. Les pido que la revisen.",
+   "que_hacer_es": "Busca una frase de la reseña entre comillas en Google para encontrar el original y manda esa liga.",
+   "que_hacer_en": "Search a sentence from the review in quotes on Google to find the original, and send that link.",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "escrita_ia",
+   "si": [
+    {
+     "copia": [
+      "ia"
+     ]
+    }
+   ],
+   "fuente": "guias",
+   "seccion_es": "General Guidelines: Post your own content",
+   "seccion_en": "General Guidelines: Post your own content",
+   "categoria_es": "Escrita con IA",
+   "categoria_en": "Written with AI",
+   "causa_es": "Yelp no permite reseñas escritas con IA, pero es difícil de probar: repórtala solo si hay algo más.",
+   "causa_en": "Yelp does not allow reviews written with AI, but it is hard to prove: report it only if there is something more.",
+   "regla_es": "Yelp dice que no se deben usar programas de IA para escribir o corregir reseñas. En 2025 filtró casi medio millón que parecían escritas así.",
+   "regla_en": "Yelp says third-party AI tools should not be used to write or revise reviews. In 2025 it filtered out nearly half a million that looked written that way.",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "Algo concreto: el mismo texto en otra reseña, frases que no tienen que ver con tu negocio, una cuenta que publica muchas iguales."
+   ],
+   "evidencia_en": [
+    "Something concrete: the same text in another review, sentences unrelated to your business, an account posting many alike."
+   ],
+   "reporte_en": "I believe the review by {autor} posted on {fecha} was written with an AI tool and does not describe a real experience: {detalle}. Yelp's Content Guidelines do not allow using AI tools to write reviews. Please review it.",
+   "reporte_es": "Creo que la reseña de {autor} del {fecha} se escribió con un programa de IA y no cuenta una experiencia real: {detalle}. Las reglas de Yelp no permiten usar IA para escribir reseñas. Les pido que la revisen.",
+   "que_hacer_es": "Si solo «suena» a IA, no basta: contéstala en público y repórtala cuando tengas algo concreto.",
+   "que_hacer_en": "If it only \"sounds\" like AI, that is not enough: reply publicly and report it when you have something concrete.",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "no_cliente",
+   "si": [
+    {
+     "quien": [
+      "no_cliente"
+     ]
+    }
+   ],
+   "fuente": "cuando_reportar",
+   "seccion_es": "The review doesn’t focus on the reviewer’s own consumer experience",
+   "seccion_en": "The review doesn’t focus on the reviewer’s own consumer experience",
+   "categoria_es": "No hay experiencia de cliente",
+   "categoria_en": "No consumer experience",
+   "causa_es": "Que no esté en tu registro no basta: Yelp acepta reseñas de quien te llamó o te pidió precio. Se quita si muestras que lo que cuenta no pudo pasar.",
+   "causa_en": "Not being in your records is not enough: Yelp accepts reviews from people who called or asked for a quote. It comes down if you show what it describes could not have happened.",
+   "regla_es": "Yelp dice que una reseña debe contar la experiencia de quien la escribe como cliente o posible cliente. Avisa que sospechar no basta y pide pruebas concretas.",
+   "regla_en": "Yelp says a review should reflect the writer's own experience as a consumer or prospective customer. It warns that mere suspicion isn't enough and asks for specific evidence.",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes).",
+    "Lo que no cuadra: un día que estabas cerrado, un platillo o servicio que no das, un empleado que no existe.",
+    "Captura de la reseña y del perfil de quien la escribió."
+   ],
+   "evidencia_en": [
+    "Your customer, appointment or sales records for that date (without other customers' details).",
+    "What doesn't add up: a day you were closed, a dish or service you don't offer, an employee who doesn't exist.",
+    "A screenshot of the review and of the reviewer's profile."
+   ],
+   "reporte_en": "We have no record of {autor} as a customer or of a quote request, and what the review posted on {fecha} describes could not have happened: {detalle}. Yelp's Content Guidelines say reviews should reflect the reviewer's own experience. Please review it.",
+   "reporte_es": "No hay registro de que {autor} haya sido cliente o haya pedido precio, y lo que cuenta en su reseña del {fecha} no pudo pasar: {detalle}. Las reglas de Yelp piden que la reseña sea de la experiencia de quien la escribe. Les pido que la revisen.",
+   "que_hacer_es": "Busca lo que no cuadra antes de reportar. Contesta en público, amable: «no encontramos tu visita, escríbenos para arreglarlo».",
+   "que_hacer_en": "Find what doesn't add up before you report. Reply publicly and kindly: \"we can't find your visit, message us so we can make it right\".",
+   "respuesta": "no_registro"
+  }
+ ],
+ "sin_regla": {
+  "id": "honesta",
+  "si": [],
+  "fuente": "difamacion",
+  "seccion_es": "Will Yelp remove a false or defamatory review?",
+  "seccion_en": "Will Yelp remove a false or defamatory review?",
+  "categoria_es": "Reseña negativa pero honesta",
+  "categoria_en": "Negative but honest review",
+  "causa_es": "Con tus respuestas, parece una reseña mala pero de un cliente real: Yelp no la quita.",
+  "causa_en": "From your answers, it looks like a bad review from a real customer: Yelp will not remove it.",
+  "regla_es": "Yelp dice que quita solo lo que rompe sus reglas, que deja que cada quien sostenga lo que escribe y que no toma partido cuando el negocio y el cliente cuentan los hechos distinto. Sí te deja contestar en público.",
+  "regla_en": "Yelp says it only removes what breaks its rules, generally lets users stand behind what they write, and does not take sides in factual disputes. It does let you reply publicly.",
+  "reportable": "no",
+  "evidencia_es": [],
+  "evidencia_en": [],
+  "reporte_en": "",
+  "reporte_es": "",
+  "que_hacer_es": "No la reportes: contéstala en público, con calma y con lo que vas a cambiar. Quien lee tu página ve tu respuesta.",
+  "que_hacer_en": "Don't report it: reply publicly, calmly, saying what you will change. People reading your page see your reply.",
+  "respuesta": "honesta"
+ },
+ "situaciones": [
+  {
+   "id": "deja_de_pedir",
+   "si": [
+    {
+     "pediste": [
+      "si"
+     ]
+    }
+   ],
+   "fuente": "no_pedir",
+   "causa_es": "Primero, deja de pedir reseñas: Yelp esconde las que parecen pedidas, también las buenas.",
+   "causa_en": "First, stop asking for reviews: Yelp hides the ones that look requested, good ones included.",
+   "regla_es": "Yelp dice que no le pidas reseñas a nadie (clientes, amigos, tu lista de correos), ni en encuestas, ni con descuentos o regalos, y que su programa no recomienda las que parecen pedidas.",
+   "regla_en": "Yelp says not to ask anyone for reviews (customers, friends, your mailing list), not in surveys and not with discounts or gifts, and that its software does not recommend reviews that look requested."
+  },
+  {
+   "id": "varias_de_golpe",
+   "si": [
+    {
+     "oleada": [
+      "varias"
+     ]
+    }
+   ],
+   "fuente": "extorsion",
+   "causa_es": "Llegaron varias de golpe: repórtalas una por una y avisa a soporte del pico.",
+   "causa_en": "Several arrived at once: report them one by one and tell Support about the spike.",
+   "regla_es": "Yelp dice que vigila los picos de reseñas buenas y malas, investiga cuando llegan muchas de golpe y quita las que rompen sus reglas.",
+   "regla_en": "Yelp says it monitors spikes in both positive and negative reviews, investigates influxes of activity and removes content that violates its policies."
+  }
+ ],
+ "respuestas": {
+  "no_registro": {
+   "es": "Hola, {autor}. Buscamos tu visita en nuestro registro y no la encontramos. Nos importa que cada cliente salga contento: escríbenos por mensaje con la fecha y lo que pasó, y lo revisamos. — {negocio}",
+   "en": "Hi {autor}. We looked for your visit in our records and couldn't find it. We care that every customer leaves happy: send us a message with the date and what happened, and we'll look into it. — {negocio}"
+  },
+  "honesta": {
+   "es": "Hola, {autor}. Gracias por decirnos. Sentimos que tu experiencia no fue buena. Ya lo platicamos con el equipo para que no se repita. Si nos escribes por mensaje, queremos arreglarlo contigo. — {negocio}",
+   "en": "Hi {autor}. Thank you for telling us. We're sorry your experience wasn't good. We've talked it over with the team so it doesn't happen again. If you message us, we'd like to make it right. — {negocio}"
+  },
+  "fuera": {
+   "es": "Hola. Esta reseña no habla de una visita a nuestro negocio y ya la reportamos a Yelp. A quien nos lee: con gusto le contamos cómo trabajamos por mensaje. — {negocio}",
+   "en": "Hello. This review is not about a visit to our business, and we have reported it to Yelp. To anyone reading: we're happy to tell you how we work, just message us. — {negocio}"
+  },
+  "gracias": {
+   "es": "Gracias por venir y por escribirnos, {autor}. ¡Te esperamos pronto! — {negocio}",
+   "en": "Thanks for coming in and for writing to us, {autor}. See you soon! — {negocio}"
+  },
+  "ninguna": null
+ },
+ "no_hacer": [
+  {
+   "fuente": "no_pedir",
+   "es": "No le pidas reseñas a nadie, ni con descuentos o regalos: Yelp las esconde y puede poner un aviso en tu página.",
+   "en": "Don't ask anyone for reviews, or offer discounts or gifts for them: Yelp hides them and may put an alert on your page."
+  },
+  {
+   "fuente": "no_pedir",
+   "es": "No ofrezcas nada a quien escribió la reseña para que la quite: Yelp tampoco lo permite.",
+   "en": "Don't offer the reviewer anything to remove the review: Yelp doesn't allow that either."
+  },
+  {
+   "fuente": "extorsion",
+   "es": "No le pagues a quien te pide dinero por quitar una reseña: Yelp dice que pagar no hace que la quiten.",
+   "en": "Don't pay anyone who asks for money to remove a review: Yelp says paying won't get it removed."
+  },
+  {
+   "fuente": "guias",
+   "es": "No escribas reseñas de tu negocio ni de tu competencia, ni pidas a familia o amigos que lo hagan.",
+   "en": "Don't write reviews of your own business or your competitors, or ask family or friends to."
+  },
+  {
+   "fuente": "responder",
+   "es": "No contestes con enojo: tu respuesta la ve todo el que abre tu página.",
+   "en": "Don't reply angrily: everyone who opens your page sees your reply."
+  }
+ ],
+ "si_dice_no": [
+  {
+   "fuente": "como_reportar",
+   "es": "Yelp te avisa por correo lo que decidió; puede tardar varios días. Mientras, el reporte se ve con una banderita junto a la reseña.",
+   "en": "Yelp emails you its decision; it can take several days. Meanwhile, the report shows as a flag next to the review."
+  },
+  {
+   "fuente": "contacto",
+   "es": "Si tienes una prueba nueva, escríbele a soporte de Yelp desde su página de contacto o llama al (877) 767-9357, con la liga de la reseña y la prueba.",
+   "en": "If you have new evidence, contact Yelp Support from its contact page or call (877) 767-9357, with the review link and the evidence."
+  },
+  {
+   "fuente": "difamacion",
+   "es": "Yelp no toma partido cuando tú y el cliente cuentan distinto. Si un juez dicta una orden final de que la reseña es difamatoria, Yelp pide que se la mandes a soporte.",
+   "en": "Yelp does not take sides when you and the customer tell it differently. If a court issues a final order that the review is defamatory, Yelp asks you to send it to Support."
+  },
+  {
+   "fuente": "difamacion",
+   "es": "Si la reseña te acusa de algo falso y grave que te está costando clientes, un abogado de tu estado te dice si vale la pena. Esto no es consejo legal.",
+   "en": "If the review falsely accuses you of something serious that is costing you customers, a lawyer in your state can tell you if it is worth pursuing. This is not legal advice."
+  },
+  {
+   "fuente": "responder",
+   "es": "La reseña que se queda se contesta en público: es lo que sí puedes controlar.",
+   "en": "A review that stays gets a public reply: that is the part you do control."
+  }
+ ],
+ "lista_pagina": [
+  {
+   "fuente": "reclamar",
+   "es": "Reclama tu página en biz.yelp.com/claim: es gratis.",
+   "en": "Claim your page at biz.yelp.com/claim: it is free."
+  },
+  {
+   "fuente": "responder",
+   "es": "Pon una foto de perfil y un nombre de cuenta aprobados: Yelp los pide para que puedas contestar reseñas.",
+   "en": "Add an approved profile photo and account name: Yelp requires them for you to reply to reviews."
+  },
+  {
+   "fuente": "responder",
+   "es": "Contesta en público cada reseña, también las buenas.",
+   "en": "Reply publicly to every review, good ones too."
+  },
+  {
+   "fuente": "precios",
+   "es": "Contesta los mensajes y las cotizaciones que te piden por Yelp: vienen en la página gratis.",
+   "en": "Answer the messages and quote requests you get on Yelp: they come with the free page."
+  },
+  {
+   "fuente": "precios",
+   "es": "Revisa horarios, teléfono, servicios y fotos: todo cabe en la página gratis.",
+   "en": "Check your hours, phone, services and photos: all of it fits in the free page."
+  },
+  {
+   "fuente": "no_pedir",
+   "es": "No pidas reseñas: ni en persona, ni por mensaje, ni en encuestas.",
+   "en": "Don't ask for reviews: not in person, by text or in surveys."
+  }
+ ],
+ "calculadora": {
+  "fuente": "precios",
+  "minimo": 150,
+  "nota_es": "Yelp publica que Yelp Ads empieza en USD 150 al mes y que se cancela cuando quieras. El costo por clic no lo publica: míralo en tu panel.",
+  "nota_en": "Yelp publishes that Yelp Ads starts at USD 150 a month and can be canceled anytime. It does not publish the cost per click: check it in your dashboard."
+ },
+ "giros": {
+  "restaurante": {
+   "es": "restaurante",
+   "en": "restaurant"
+  },
+  "panaderia": {
+   "es": "panadería",
+   "en": "bakery"
+  },
+  "salon": {
+   "es": "salón de belleza",
+   "en": "beauty salon"
+  },
+  "taller": {
+   "es": "taller mecánico",
+   "en": "auto repair shop"
+  },
+  "plomeria": {
+   "es": "plomería",
+   "en": "plumbing"
+  },
+  "limpieza": {
+   "es": "limpieza",
+   "en": "cleaning"
+  },
+  "techos": {
+   "es": "techos",
+   "en": "roofing"
+  },
+  "otro": {
+   "es": "negocio local",
+   "en": "local business"
+  }
+ },
+ "precios_mercado": [
+  {
+   "quien": "Renew Local",
+   "fuente": "renewlocal",
+   "usd": 425,
+   "es": "USD 425 por reseña",
+   "en": "USD 425 per review"
+  },
+  {
+   "quien": "Reputation Hound",
+   "fuente": "reputationhound",
+   "usd": 600,
+   "es": "desde USD 600 por reseña de Yelp",
+   "en": "from USD 600 per Yelp review"
+  },
+  {
+   "quien": "Reputation Medics",
+   "fuente": "reputationmedics",
+   "usd": 697,
+   "es": "USD 697 por reseña de Yelp",
+   "en": "USD 697 per Yelp review"
+  }
+ ]
+}

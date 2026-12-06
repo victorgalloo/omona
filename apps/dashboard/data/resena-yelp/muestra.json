@@ -1,0 +1,95 @@
+{
+  "_nota": "Generado por ~/.hermes/omona/pmf/entrega/p-014/generar.py muestra --escribir. No lo edites a mano.",
+  "casos": [
+    {
+      "negocio": "Taquería El Comal",
+      "ciudad": "Houston, TX",
+      "giro": {
+        "es": "restaurante",
+        "en": "restaurant"
+      },
+      "resena": {
+        "autor": "Mike R.",
+        "fecha": "2026-11-10",
+        "estrellas": 1,
+        "texto": "Waited an hour for the brisket plate on Sunday night. Worst service in Houston."
+      },
+      "respuestas": {
+        "problema": "falsa",
+        "quien": "no_cliente",
+        "tema": "experiencia",
+        "contenido": "nada",
+        "copia": "no",
+        "oleada": "no",
+        "pago": "no",
+        "pediste": "no"
+      },
+      "categoria": "no_cliente",
+      "categoria_es": "No hay experiencia de cliente",
+      "categoria_en": "No consumer experience",
+      "reportable": "con_evidencia",
+      "fuente": "cuando_reportar",
+      "regla_es": "Yelp dice que una reseña debe contar la experiencia de quien la escribe como cliente o posible cliente. Avisa que sospechar no basta y pide pruebas concretas.",
+      "regla_en": "Yelp says a review should reflect the writer's own experience as a consumer or prospective customer. It warns that mere suspicion isn't enough and asks for specific evidence.",
+      "evidencia_es": [
+        "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes).",
+        "Lo que no cuadra: un día que estabas cerrado, un platillo o servicio que no das, un empleado que no existe.",
+        "Captura de la reseña y del perfil de quien la escribió."
+      ],
+      "evidencia_en": [
+        "Your customer, appointment or sales records for that date (without other customers' details).",
+        "What doesn't add up: a day you were closed, a dish or service you don't offer, an employee who doesn't exist.",
+        "A screenshot of the review and of the reviewer's profile."
+      ],
+      "reporte_en": "We have no record of Mike R. as a customer or of a quote request, and what the review posted on 2026-11-10 describes could not have happened: it says they waited for a brisket plate on Sunday night, but we are closed on Sundays and we do not sell brisket. Yelp's Content Guidelines say reviews should reflect the reviewer's own experience. Please review it.",
+      "reporte_es": "No hay registro de que Mike R. haya sido cliente o haya pedido precio, y lo que cuenta en su reseña del 2026-11-10 no pudo pasar: dice que esperó un plato de brisket un domingo en la noche, pero cerramos los domingos y no vendemos brisket. Las reglas de Yelp piden que la reseña sea de la experiencia de quien la escribe. Les pido que la revisen.",
+      "respuesta_es": "Hola, Mike R. Buscamos tu visita en nuestro registro y no la encontramos. Nos importa que cada cliente salga contento: escríbenos por mensaje con la fecha y lo que pasó, y lo revisamos. — Taquería El Comal",
+      "respuesta_en": "Hi Mike R. We looked for your visit in our records and couldn't find it. We care that every customer leaves happy: send us a message with the date and what happened, and we'll look into it. — Taquería El Comal"
+    },
+    {
+      "negocio": "Ramírez Plumbing",
+      "ciudad": "Houston, TX",
+      "giro": {
+        "es": "plomería",
+        "en": "plumbing"
+      },
+      "resena": {
+        "autor": "J. Smith",
+        "fecha": "2026-11-21",
+        "estrellas": 1,
+        "texto": "They never showed up. Call Acme Pipe Pros instead, they are the best plumbers in town."
+      },
+      "respuestas": {
+        "problema": "competidor",
+        "quien": "nose",
+        "tema": "experiencia",
+        "contenido": "promocion",
+        "copia": "no",
+        "oleada": "no",
+        "pago": "no",
+        "pediste": "no"
+      },
+      "categoria": "conflicto",
+      "categoria_es": "Conflicto de interés",
+      "categoria_en": "Conflict of interest",
+      "reportable": "con_evidencia",
+      "fuente": "cuando_reportar",
+      "regla_es": "Yelp dice que quita una reseña cuando es claro que la escribió alguien con conflicto de interés: empleados o exempleados, competidores, amigos o familia, o quien promueve a otro negocio. Avisa que sospechar no basta: pide pruebas.",
+      "regla_en": "Yelp says it removes a review when it is clear it was written by someone with a conflict of interest: current or former employees, competitors, friends or family, or someone promoting another business. It warns that suspicion is not enough: it wants evidence.",
+      "evidencia_es": [
+        "Lo que liga a esa persona con el otro negocio o contigo: su perfil, una foto con el uniforme, la nómina donde trabajó.",
+        "Si nombra a otro negocio, la frase exacta.",
+        "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes)."
+      ],
+      "evidencia_en": [
+        "What ties that person to the other business or to you: their profile, a photo in uniform, the payroll where they worked.",
+        "If it names another business, the exact sentence.",
+        "Your customer, appointment or sales records for that date (without other customers' details)."
+      ],
+      "reporte_en": "I believe the review by J. Smith posted on 2026-11-21 was written by someone with a conflict of interest: the review sends readers to another plumbing company by name (\"Call Acme Pipe Pros instead\"), and we have no job or call from this person. I am attaching what shows it. Yelp's Content Guidelines do not allow reviews from competitors, employees or former employees. Please review it.",
+      "reporte_es": "Creo que la reseña de J. Smith del 2026-11-21 la escribió alguien con conflicto de interés: la reseña manda a la gente con otra plomería por su nombre («Call Acme Pipe Pros instead») y no hay trabajo ni llamada de esta persona. Adjunto lo que lo muestra. Las reglas de Yelp no permiten reseñas de competidores, empleados o exempleados. Les pido que la revisen.",
+      "respuesta_es": "Hola, J. Smith. Buscamos tu visita en nuestro registro y no la encontramos. Nos importa que cada cliente salga contento: escríbenos por mensaje con la fecha y lo que pasó, y lo revisamos. — Ramírez Plumbing",
+      "respuesta_en": "Hi J. Smith. We looked for your visit in our records and couldn't find it. We care that every customer leaves happy: send us a message with the date and what happened, and we'll look into it. — Ramírez Plumbing"
+    }
+  ]
+}
