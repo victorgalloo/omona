@@ -115,6 +115,7 @@ export const T = {
       ['¿Cuánto cuesta y cómo pago?', `USD ${PRECIO} una vez, sin mensualidad. Te escribimos con la forma de pago.`],
     ] as [string, string][],
     relacionadas: [
+      { href: '/blog/seo-para-contratistas-paginas-por-ciudad', label: 'Guía: la lista de SEO para techeros y contratistas, página por página' },
       { href: '/kit-fichas-bing-apple-yelp', label: 'Kit de fichas en Bing, Apple y Yelp' },
       { href: '/verificador-visibilidad-ia', label: '¿Te encuentra ChatGPT? Revisión gratis' },
       { href: '/comercial-ia/contratistas', label: 'Contestadora bilingüe para contratistas' },
@@ -209,6 +210,7 @@ export const T = {
       ['How much is it and how do I pay?', `USD ${PRECIO} one time, no monthly fee. We email you how to pay.`],
     ] as [string, string][],
     relacionadas: [
+      { href: '/blog/roofing-seo-service-and-city-pages', label: 'Roofing SEO checklist: service and city pages, page by page' },
       { href: '/en/bing-places-listing-kit', label: 'Bing Places, Apple Maps & Yelp Listing Kit' },
       { href: '/en/ai-visibility-checker', label: 'Does ChatGPT find you? Free check' },
       { href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors' },
