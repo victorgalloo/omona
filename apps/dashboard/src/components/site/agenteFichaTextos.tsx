@@ -37,8 +37,8 @@ export const T = {
     ),
     h1: 'Agente de ficha de Google: tu Perfil de Negocio de Google al día cada semana',
     zoom:
-      'Eso lo hace por ti un programa que trabaja solo y tiene una sola meta: tu ficha de Google. Le decimos empleado digital o agente. Publica cada semana y contesta cada reseña en español o inglés. Lo de rutina lo hace solo; lo delicado te lo pregunta antes por WhatsApp. Te lo entregamos funcionando: eso es llave en mano. Tú no instalas nada: solo nos das acceso a tu ficha. Lo vigilamos todos los días y cuidamos que dé resultado. Sabemos de ventas, no solo de tecnología.',
-    para: 'Para negocios locales en EE. UU. y México con su ficha ya verificada: cerrajeros, jardineros y otros oficios a domicilio, restaurantes, clínicas, talleres y salones. Ya no estás pendiente de cada reseña: solo apruebas las de 3 estrellas o menos.',
+      'Un programa que trabaja solo publica en tu ficha y contesta tus reseñas: le decimos empleado digital. Lo delicado te lo pregunta antes por WhatsApp. Te lo entregamos funcionando: eso es llave en mano. Tú no instalas nada. Lo vigilamos todos los días y cuidamos que dé resultado.',
+    para: 'Para negocios locales de EE. UU. y México con su ficha ya verificada.',
     muestraHeroCap: 'Muestra real · respuesta que deja lista el agente',
     pedir: 'Pedir mi agente',
     diagLiga: 'Diagnóstico gratis de tu ficha ↓',
@@ -152,8 +152,8 @@ export const T = {
     ),
     h1: 'Google My Business management, run by an agent in English and Spanish',
     zoom:
-      'A program that works on its own can do that for you. Its one goal: your Google profile. We call it a digital employee, or agent. It posts every week and answers every review in English or Spanish. Routine work it handles alone; anything sensitive, it asks you first on WhatsApp. We hand it over already working: that’s turnkey. You don’t install anything: you just give us access to your profile. We check on it every day and make sure it does its job. Selling is what we know best, not just the tech.',
-    para: 'For local businesses in the US and Mexico whose Google profile is already verified: locksmiths, plumbers, landscapers and other home services, restaurants, clinics, auto shops and salons. You no longer watch every review: you only approve the ones with 3 stars or fewer.',
+      'A program that works on its own posts on your profile and answers your reviews: we call it a digital employee. Anything sensitive, it asks you first on WhatsApp. We hand it over already working: that’s turnkey. You don’t install anything. We check on it every day and make sure it does its job.',
+    para: 'For local businesses in the US and Mexico with a verified Google profile.',
     muestraHeroCap: 'Real sample · a reply the agent wrote and left ready',
     pedir: 'Get my agent',
     diagLiga: 'Free profile check ↓',
