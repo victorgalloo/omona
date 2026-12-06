@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 534" width="920" height="534" role="img" aria-label="Política de cancelación de un negocio con citas en cuatro renglones: aviso con 24 horas, cancelar tarde cuesta el 50 por ciento, no llegar cuesta el servicio completo o el anticipo, 15 minutos de tolerancia. En Google México, 8 de cada 10 resultados para políticas de cancelación son de hoteles, vuelos, autobuses o rentas.">
+<rect width="920" height="534" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
+<text x="32" y="36" font-size="12" letter-spacing="0.06em" font-weight="600">POLÍTICA DE CANCELACIÓN: LA REGLA EN CUATRO RENGLONES</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#171717" stroke-width="1"/>
+<text x="32" y="76" font-size="12" fill="#404040">RENGLÓN</text>
+<text x="200" y="76" font-size="12" fill="#404040">QUÉ DICE</text>
+<text x="600" y="76" font-size="12" fill="#404040">EJEMPLO (TÚ ELIGES)</text>
+<rect x="32" y="96" width="148" height="72" fill="#171717"/>
+<text x="48" y="139" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Aviso</text>
+<text x="200" y="128" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Con cuánto tiempo cancelar</text>
+<text x="200" y="150" font-size="14" font-family="system-ui, -apple-system, sans-serif">Si no, aplica el cobro</text>
+<text x="600" y="139" font-size="14" font-family="system-ui, -apple-system, sans-serif">24 horas antes</text>
+<line x1="32" y1="180" x2="888" y2="180" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="188" width="148" height="72" fill="#171717"/>
+<text x="48" y="231" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Cancelar tarde</text>
+<text x="200" y="220" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Cuánto cuesta</text>
+<text x="200" y="242" font-size="14" font-family="system-ui, -apple-system, sans-serif">Avisó, pero tarde</text>
+<text x="600" y="231" font-size="14" font-family="system-ui, -apple-system, sans-serif">50 % del servicio</text>
+<line x1="32" y1="272" x2="888" y2="272" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="280" width="148" height="72" fill="#171717"/>
+<text x="48" y="323" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">No llegar</text>
+<text x="200" y="312" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">No vino y no avisó</text>
+<text x="200" y="334" font-size="14" font-family="system-ui, -apple-system, sans-serif">La regla más importante</text>
+<text x="600" y="323" font-size="14" font-family="system-ui, -apple-system, sans-serif">Servicio completo o anticipo</text>
+<line x1="32" y1="364" x2="888" y2="364" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="372" width="148" height="72" fill="#171717"/>
+<text x="48" y="415" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Llegar tarde</text>
+<text x="200" y="404" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Cuánto esperas</text>
+<text x="200" y="426" font-size="14" font-family="system-ui, -apple-system, sans-serif">Después se acorta o se cambia</text>
+<text x="600" y="415" font-size="14" font-family="system-ui, -apple-system, sans-serif">15 minutos</text>
+<line x1="32" y1="456" x2="888" y2="456" stroke="#171717" stroke-width="1"/>
+<text x="32" y="478" font-size="13" font-family="system-ui, -apple-system, sans-serif">Va en la confirmación al apartar y se repite en el recordatorio. Nunca cobres algo que no estaba aquí.</text>
+<text x="32" y="504" font-size="12" fill="#404040">GOOGLE MÉXICO, 6-DIC-2026: 8 DE CADA 10 RESULTADOS SON DE HOTELES, VUELOS O RENTAS · OMONA.TECH</text>
+</g></svg>

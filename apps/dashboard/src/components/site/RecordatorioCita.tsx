@@ -137,6 +137,7 @@ const T = {
     linksLabel: 'Guías relacionadas:',
     links: [
       { href: '/blog/recordatorio-y-mensaje-de-confirmacion-de-cita', label: 'Guía: cuándo mandar cada recordatorio y cómo avisar tu regla si no llegan' },
+      { href: '/blog/politicas-de-cancelacion-para-negocios', label: 'Políticas de cancelación listas para copiar, por giro' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón de voz' },
       { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento por WhatsApp' },
       { href: '/agente-contratos-mantenimiento', label: 'Agente de contratos de mantenimiento' },
@@ -251,6 +252,7 @@ const T = {
     linksLabel: 'Related guides:',
     links: [
       { href: '/blog/appointment-reminder-text-templates', label: 'Guide: when to send each reminder, plus a no-show policy text' },
+      { href: '/blog/no-show-policy-template', label: 'No-show and cancellation policy templates, by type of business' },
       { href: '/en/voicemail-greeting-generator', label: 'Voicemail greeting generator' },
       { href: '/en/quote-follow-up-agent', label: 'Quote follow-up agent' },
       { href: '/en/hvac-maintenance-agreement', label: 'HVAC maintenance agreement agent' },

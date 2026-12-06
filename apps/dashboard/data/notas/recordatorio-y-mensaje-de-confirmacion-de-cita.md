@@ -85,4 +85,4 @@ El 78.6 % contra 67.8 % viene de una revisión Cochrane de citas médicas, no es
 
 Usa la [herramienta gratis de mensajes de confirmación y recordatorio de cita](/mensaje-confirmacion-cita). Eliges tu giro y el momento, escribes el nombre de tu cliente, la fecha y la dirección. Te sale el mensaje en español, inglés o los dos, con la cuenta de mensajes si es SMS y un botón que lo abre en tu WhatsApp ya escrito. No sale nada de tu navegador.
 
-Versión en inglés: [Appointment Reminder Texts That Cut No-Shows](/blog/appointment-reminder-text-templates). Relacionado: [Mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [Appointment Reminder Texts That Cut No-Shows](/blog/appointment-reminder-text-templates). Relacionado: [Mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) · [Políticas de cancelación para tu negocio](/blog/politicas-de-cancelacion-para-negocios). Contacto: [victor@omona.tech](mailto:victor@omona.tech).

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 534" width="920" height="534" role="img" aria-label="A no-show and cancellation policy in four lines: 24 hours of notice, a late cancellation costs 50 percent, a no-show costs the full service or the deposit, 15 minutes grace for late arrivals. In Google US, 6 of the 10 top results for no show fee are about flights or hotels, and 0 of 31 top pages have a policy in Spanish.">
+<rect width="920" height="534" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
+<text x="32" y="36" font-size="12" letter-spacing="0.06em" font-weight="600">NO-SHOW AND CANCELLATION POLICY: FOUR LINES</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#171717" stroke-width="1"/>
+<text x="32" y="76" font-size="12" fill="#404040">LINE</text>
+<text x="200" y="76" font-size="12" fill="#404040">WHAT IT SAYS</text>
+<text x="600" y="76" font-size="12" fill="#404040">EXAMPLE (YOU PICK)</text>
+<rect x="32" y="96" width="148" height="72" fill="#171717"/>
+<text x="48" y="139" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Notice</text>
+<text x="200" y="128" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">How early to cancel</text>
+<text x="200" y="150" font-size="14" font-family="system-ui, -apple-system, sans-serif">Or the fee applies</text>
+<text x="600" y="139" font-size="14" font-family="system-ui, -apple-system, sans-serif">24 hours before</text>
+<line x1="32" y1="180" x2="888" y2="180" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="188" width="148" height="72" fill="#171717"/>
+<text x="48" y="231" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Late cancel</text>
+<text x="200" y="220" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">What it costs</text>
+<text x="200" y="242" font-size="14" font-family="system-ui, -apple-system, sans-serif">They told you, but late</text>
+<text x="600" y="231" font-size="14" font-family="system-ui, -apple-system, sans-serif">50 % of the service</text>
+<line x1="32" y1="272" x2="888" y2="272" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="280" width="148" height="72" fill="#171717"/>
+<text x="48" y="323" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">No-show</text>
+<text x="200" y="312" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">No visit, no call</text>
+<text x="200" y="334" font-size="14" font-family="system-ui, -apple-system, sans-serif">The line that matters most</text>
+<text x="600" y="323" font-size="14" font-family="system-ui, -apple-system, sans-serif">Full service or deposit</text>
+<line x1="32" y1="364" x2="888" y2="364" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="372" width="148" height="72" fill="#171717"/>
+<text x="48" y="415" font-size="17" fill="#ffffff" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Late arrival</text>
+<text x="200" y="404" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">How long you wait</text>
+<text x="200" y="426" font-size="14" font-family="system-ui, -apple-system, sans-serif">Then it gets shorter or moves</text>
+<text x="600" y="415" font-size="14" font-family="system-ui, -apple-system, sans-serif">15 minutes</text>
+<line x1="32" y1="456" x2="888" y2="456" stroke="#171717" stroke-width="1"/>
+<text x="32" y="478" font-size="13" font-family="system-ui, -apple-system, sans-serif">It goes in the confirmation when they book and again in the reminder. Never charge what is not here.</text>
+<text x="32" y="504" font-size="12" fill="#404040">GOOGLE US, DEC 6, 2026: 6 OF 10 TOP RESULTS FOR NO SHOW FEE ARE ABOUT FLIGHTS OR HOTELS · OMONA.TECH</text>
+</g></svg>
