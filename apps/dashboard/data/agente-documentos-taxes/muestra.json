@@ -1,0 +1,156 @@
+{
+ "fecha": "2027-02-22",
+ "nota": "Oficina ficticia corrida día por día del 15 al 22 de febrero de 2027 con agente.py; no se edita a mano.",
+ "manana": {
+  "oficina": "Taxes Garza",
+  "ciudad": "Houston, Texas",
+  "preparador": "Elena",
+  "idioma": "es",
+  "fecha": "2027-02-22",
+  "corte": "2027-03-15",
+  "encabezado": {
+   "es": "Buenos días, Elena. Hoy en Taxes Garza: 6 clientes te deben algo. Cada mensaje ya va escrito y pide un solo papel: toca la liga y se abre tu WhatsApp con el texto; tú decides si lo mandas.",
+   "en": "Good morning, Elena. Today at Taxes Garza: 6 clients still owe you something. Each message is already written and asks for one paper: tap the link and WhatsApp opens with the text; you decide whether to send it."
+  },
+  "secciones": {
+   "es": {
+    "nada": "No te han mandado nada",
+    "falta": "Les falta un papel",
+    "sin_respuesta": "Ya les avisaste y no contestaron: llámales",
+    "firma": "Falta su firma del 8879",
+    "prorroga": "Aviso de prórroga (tu último día para recibir papeles: 15 de marzo de 2027)",
+    "hechos": "Cómo va tu lista"
+   },
+   "en": {
+    "nada": "Haven’t sent you anything",
+    "falta": "Missing one paper",
+    "sin_respuesta": "Already messaged, no reply: give them a call",
+    "firma": "Waiting on their Form 8879 signature",
+    "prorroga": "Extension notice (your last day to receive papers: March 15, 2027)",
+    "hechos": "Where your list stands"
+   }
+  },
+  "nada": [
+   {
+    "id": "maria-lopez",
+    "cliente": "María López",
+    "idioma": "es",
+    "papel": "w2",
+    "papel_es": "W-2 de tu trabajo",
+    "papel_en": "W-2 from your job",
+    "faltan_es": [
+     "W-2 de tu trabajo",
+     "Fecha de nacimiento de cada dependiente y meses que vivió contigo"
+    ],
+    "faltan_en": [
+     "W-2 from your job",
+     "Date of birth of each dependent and months they lived with you"
+    ],
+    "texto": "Hola María, soy Elena de Taxes Garza. Para hacer tus taxes me falta el W-2 de tu trabajo. Te lo da tu patrón (la empresa que te paga por nómina). Por favor súbelo al portal de la oficina o tráelo en persona; no lo mandes por WhatsApp ni por correo. ¡Gracias!",
+    "liga": "https://wa.me/17135550106?text=Hola%20Mar%C3%ADa%2C%20soy%20Elena%20de%20Taxes%20Garza.%20Para%20hacer%20tus%20taxes%20me%20falta%20el%20W-2%20de%20tu%20trabajo.%20Te%20lo%20da%20tu%20patr%C3%B3n%20(la%20empresa%20que%20te%20paga%20por%20n%C3%B3mina).%20Por%20favor%20s%C3%BAbelo%20al%20portal%20de%20la%20oficina%20o%20tr%C3%A1elo%20en%20persona%3B%20no%20lo%20mandes%20por%20WhatsApp%20ni%20por%20correo.%20%C2%A1Gracias!"
+   }
+  ],
+  "falta": [
+   {
+    "id": "carlos-ruiz",
+    "cliente": "Carlos Ruiz",
+    "idioma": "es",
+    "papel": "1099r",
+    "papel_es": "1099-R de tu pensión o plan de retiro",
+    "papel_en": "1099-R from your pension or retirement plan",
+    "faltan_es": [
+     "1099-R de tu pensión o plan de retiro"
+    ],
+    "faltan_en": [
+     "1099-R from your pension or retirement plan"
+    ],
+    "texto": "Hola Carlos, soy Elena de Taxes Garza. Para hacer tus taxes me falta el 1099-R de tu pensión. Te lo manda quien te paga la pensión o el plan de retiro. Por favor súbelo al portal de la oficina o tráelo en persona; no lo mandes por WhatsApp ni por correo. ¡Gracias!",
+    "liga": "https://wa.me/17135550104?text=Hola%20Carlos%2C%20soy%20Elena%20de%20Taxes%20Garza.%20Para%20hacer%20tus%20taxes%20me%20falta%20el%201099-R%20de%20tu%20pensi%C3%B3n.%20Te%20lo%20manda%20quien%20te%20paga%20la%20pensi%C3%B3n%20o%20el%20plan%20de%20retiro.%20Por%20favor%20s%C3%BAbelo%20al%20portal%20de%20la%20oficina%20o%20tr%C3%A1elo%20en%20persona%3B%20no%20lo%20mandes%20por%20WhatsApp%20ni%20por%20correo.%20%C2%A1Gracias!"
+   }
+  ],
+  "sin_respuesta": [
+   {
+    "id": "kevin-brooks",
+    "cliente": "Kevin Brooks",
+    "idioma": "en",
+    "papel": "w2",
+    "papel_es": "W-2 de tu trabajo",
+    "papel_en": "W-2 from your job",
+    "faltan_es": [
+     "W-2 de tu trabajo",
+     "1095-A de tu seguro médico de Healthcare.gov"
+    ],
+    "faltan_en": [
+     "W-2 from your job",
+     "1095-A from your Healthcare.gov health plan"
+    ],
+    "texto": "Hi Kevin, Taxes Garza again: I’m still waiting for your W-2 from your job. If you can’t find it, tell me and we’ll see how to request it. Please upload it to the office portal or bring it in person; please don’t share it in this chat.",
+    "liga": "https://wa.me/17135550105?text=Hi%20Kevin%2C%20Taxes%20Garza%20again%3A%20I%E2%80%99m%20still%20waiting%20for%20your%20W-2%20from%20your%20job.%20If%20you%20can%E2%80%99t%20find%20it%2C%20tell%20me%20and%20we%E2%80%99ll%20see%20how%20to%20request%20it.%20Please%20upload%20it%20to%20the%20office%20portal%20or%20bring%20it%20in%20person%3B%20please%20don%E2%80%99t%20share%20it%20in%20this%20chat.",
+    "avisos_antes": 1,
+    "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//omona.tech//p-013//ES\r\nBEGIN:VEVENT\r\nUID:kevin-brooks-w2-2027-02-22@omona.tech\r\nDTSTAMP:20270222T080000\r\nDTSTART:20270222T120000\r\nDTEND:20270222T123000\r\nSUMMARY:Llamar a Kevin Brooks: falta W-2 de tu trabajo\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   }
+  ],
+  "firma": [
+   {
+    "id": "linda-nguyen",
+    "cliente": "Linda Nguyen",
+    "idioma": "en",
+    "papel": "8879",
+    "papel_es": "Firma del 8879",
+    "papel_en": "Form 8879 signature",
+    "faltan_es": [],
+    "faltan_en": [],
+    "texto": "Hi Linda, your return is ready. All I need is your signature on Form 8879, so I can file your return. Does Tuesday, February 23 at 10:00 work for you to come by Taxes Garza? If you sign online, check the email from our office.",
+    "liga": "https://wa.me/17135550103?text=Hi%20Linda%2C%20your%20return%20is%20ready.%20All%20I%20need%20is%20your%20signature%20on%20Form%208879%2C%20so%20I%20can%20file%20your%20return.%20Does%20Tuesday%2C%20February%2023%20at%2010%3A00%20work%20for%20you%20to%20come%20by%20Taxes%20Garza%3F%20If%20you%20sign%20online%2C%20check%20the%20email%20from%20our%20office.",
+    "cita": "2027-02-23",
+    "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//omona.tech//p-013//ES\r\nBEGIN:VEVENT\r\nUID:linda-nguyen-8879-2027-02-23@omona.tech\r\nDTSTAMP:20270223T080000\r\nDTSTART:20270223T100000\r\nDTEND:20270223T103000\r\nSUMMARY:Firma del 8879 · Linda Nguyen\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   }
+  ],
+  "prorroga": [
+   {
+    "id": "rosa-hernandez",
+    "cliente": "Rosa Hernández",
+    "idioma": "es",
+    "papel": "w2",
+    "papel_es": "W-2 de tu trabajo",
+    "papel_en": "W-2 from your job",
+    "faltan_es": [
+     "W-2 de tu trabajo",
+     "Pasaporte vigente (para el ITIN)"
+    ],
+    "faltan_en": [
+     "W-2 from your job",
+     "Valid passport (for the ITIN)"
+    ],
+    "texto": "Hola Rosa, el último día para entregar papeles en Taxes Garza es el 15 de marzo de 2027. Todavía me falta el W-2 de tu trabajo. Si no llega antes, pediré una prórroga. La prórroga da más tiempo para presentar, no para pagar: si debes impuestos, se pagan a tiempo.",
+    "liga": "https://wa.me/17135550101?text=Hola%20Rosa%2C%20el%20%C3%BAltimo%20d%C3%ADa%20para%20entregar%20papeles%20en%20Taxes%20Garza%20es%20el%2015%20de%20marzo%20de%202027.%20Todav%C3%ADa%20me%20falta%20el%20W-2%20de%20tu%20trabajo.%20Si%20no%20llega%20antes%2C%20pedir%C3%A9%20una%20pr%C3%B3rroga.%20La%20pr%C3%B3rroga%20da%20m%C3%A1s%20tiempo%20para%20presentar%2C%20no%20para%20pagar%3A%20si%20debes%20impuestos%2C%20se%20pagan%20a%20tiempo.",
+    "irs": "https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return"
+   },
+   {
+    "id": "james-carter",
+    "cliente": "James Carter",
+    "idioma": "en",
+    "papel": "gastos",
+    "papel_es": "Total de gastos del negocio",
+    "papel_en": "Business expense totals",
+    "faltan_es": [
+     "Total de gastos del negocio"
+    ],
+    "faltan_en": [
+     "Business expense totals"
+    ],
+    "texto": "Hi James, the last day to bring papers to Taxes Garza is March 15, 2027. I still need the total of your business expenses for the year (supplies, gas, phone). If it doesn’t arrive by then, I’ll file an extension. An extension gives more time to file, not to pay: if you owe taxes, they are still due on time.",
+    "liga": "https://wa.me/17135550102?text=Hi%20James%2C%20the%20last%20day%20to%20bring%20papers%20to%20Taxes%20Garza%20is%20March%2015%2C%202027.%20I%20still%20need%20the%20total%20of%20your%20business%20expenses%20for%20the%20year%20(supplies%2C%20gas%2C%20phone).%20If%20it%20doesn%E2%80%99t%20arrive%20by%20then%2C%20I%E2%80%99ll%20file%20an%20extension.%20An%20extension%20gives%20more%20time%20to%20file%2C%20not%20to%20pay%3A%20if%20you%20owe%20taxes%2C%20they%20are%20still%20due%20on%20time.",
+    "irs": "https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return"
+   }
+  ],
+  "hechos": {
+   "es": "0 esperando respuesta de ayer o antier · 0 con todo, en preparación · 0 ya firmaron",
+   "en": "0 waiting on a reply from the last two days · 0 with everything, in preparation · 0 already signed"
+  },
+  "pie": {
+   "es": "Marca «llegó» con un toque y mañana ya no sale. Este correo no lleva números de seguro social, montos ni documentos: solo nombre, WhatsApp, idioma y qué papel falta.",
+   "en": "Mark it «arrived» with one tap and it won’t show up tomorrow. This email carries no Social Security numbers, amounts or documents: only name, WhatsApp, language and which paper is missing."
+  }
+ }
+}

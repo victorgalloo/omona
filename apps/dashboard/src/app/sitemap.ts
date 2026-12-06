@@ -236,6 +236,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-documentos-taxes', '/en/tax-organizer-agent'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agente-documentos-taxes`,
+          'es-US': `${baseUrl}/agente-documentos-taxes`,
+          'en-US': `${baseUrl}/en/tax-organizer-agent`,
+          en: `${baseUrl}/en/tax-organizer-agent`,
+          'x-default': `${baseUrl}/agente-documentos-taxes`,
+        },
+      },
+    })),
     ...['/kit-whatsapp-business', '/en/whatsapp-business-kit'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

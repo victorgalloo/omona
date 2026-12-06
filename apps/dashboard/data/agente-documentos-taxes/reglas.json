@@ -1,0 +1,499 @@
+{
+ "anio_fiscal": 2026,
+ "temporada_meses": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "hora_min": 8,
+ "hora_max": 20,
+ "dias_recordatorio": 3,
+ "prorroga_dias_def": 21,
+ "prorroga_minimo_avisos": 2,
+ "cita_hora": "10:00",
+ "llamada_hora": "12:00",
+ "meses": {
+  "es": [
+   "enero",
+   "febrero",
+   "marzo",
+   "abril",
+   "mayo",
+   "junio",
+   "julio",
+   "agosto",
+   "septiembre",
+   "octubre",
+   "noviembre",
+   "diciembre"
+  ],
+  "en": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ]
+ },
+ "dias_semana": {
+  "es": [
+   "lunes",
+   "martes",
+   "miércoles",
+   "jueves",
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "en": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday",
+   "Sunday"
+  ]
+ },
+ "documentos": [
+  {
+   "id": "w2",
+   "es": "W-2 de tu trabajo",
+   "en": "W-2 from your job",
+   "pide_es": "el W-2 de tu trabajo",
+   "pide_en": "your W-2 from your job",
+   "quien_es": "Te lo da tu patrón (la empresa que te paga por nómina).",
+   "quien_en": "Your employer sends it (the company that pays you on payroll).",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-w-2",
+   "opcional": false
+  },
+  {
+   "id": "1099nec",
+   "es": "1099-NEC de cada compañía que te pagó",
+   "en": "1099-NEC from each company that paid you",
+   "pide_es": "el 1099-NEC de la compañía que te pagó por tu trabajo",
+   "pide_en": "your 1099-NEC from the company that paid you for your work",
+   "quien_es": "Te lo manda cada compañía que te pagó como contratista.",
+   "quien_en": "Each company that paid you as a contractor sends one.",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-1099-nec",
+   "opcional": false
+  },
+  {
+   "id": "ventas",
+   "es": "Total de lo que vendiste en el año",
+   "en": "Total sales for the year",
+   "pide_es": "el total de lo que vendiste en el año",
+   "pide_en": "the total of what you sold during the year",
+   "quien_es": "Lo sacas tú de tu libreta, tu banco o tu app de ventas.",
+   "quien_en": "You get it from your notebook, your bank or your sales app.",
+   "irs": "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040",
+   "opcional": false
+  },
+  {
+   "id": "1099k",
+   "es": "1099-K de la app o terminal con que cobras",
+   "en": "1099-K from the app or card reader you use",
+   "pide_es": "el 1099-K de la app o la terminal con la que cobras",
+   "pide_en": "your 1099-K from the app or card reader you get paid with",
+   "quien_es": "Te lo manda la app o la terminal de tarjetas con la que cobras, si te llegó.",
+   "quien_en": "The app or card reader you get paid with sends it, if you got one.",
+   "irs": "https://www.irs.gov/businesses/understanding-your-form-1099-k",
+   "opcional": true
+  },
+  {
+   "id": "gastos",
+   "es": "Total de gastos del negocio",
+   "en": "Business expense totals",
+   "pide_es": "el total de tus gastos del negocio del año (material, gasolina, teléfono)",
+   "pide_en": "the total of your business expenses for the year (supplies, gas, phone)",
+   "quien_es": "Lo haces tú: un total por cada tipo de gasto.",
+   "quien_en": "You make it: one total for each type of expense.",
+   "irs": "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040",
+   "opcional": false
+  },
+  {
+   "id": "pasaporte",
+   "es": "Pasaporte vigente (para el ITIN)",
+   "en": "Valid passport (for the ITIN)",
+   "pide_es": "tu pasaporte vigente, en persona, para llenar el W-7 del ITIN",
+   "pide_en": "your valid passport, in person, to fill out the W-7 for your ITIN",
+   "quien_es": "Es tuyo: lo traes en persona a la oficina.",
+   "quien_en": "It is yours: bring it to the office in person.",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-w-7",
+   "opcional": false
+  },
+  {
+   "id": "renta",
+   "es": "Lo que cobraste de renta y lo que gastaste en la propiedad",
+   "en": "Rent you collected and what you spent on the property",
+   "pide_es": "lo que cobraste de renta en el año y lo que gastaste en esa propiedad",
+   "pide_en": "the rent you collected during the year and what you spent on that property",
+   "quien_es": "Lo haces tú: el total del año de cada propiedad.",
+   "quien_en": "You make it: the year total for each property.",
+   "irs": "https://www.irs.gov/forms-pubs/about-schedule-e-form-1040",
+   "opcional": false
+  },
+  {
+   "id": "1099misc",
+   "es": "1099-MISC de quien te pagó la renta",
+   "en": "1099-MISC from whoever paid you rent",
+   "pide_es": "el 1099-MISC de quien te pagó la renta",
+   "pide_en": "your 1099-MISC from whoever paid you rent",
+   "quien_es": "Te lo manda la administradora o quien te pagó la renta, si te llegó.",
+   "quien_en": "The property manager or whoever paid you rent sends it, if you got one.",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-1099-misc",
+   "opcional": true
+  },
+  {
+   "id": "1098",
+   "es": "1098 de tu hipoteca",
+   "en": "1098 from your mortgage",
+   "pide_es": "el 1098 de tu hipoteca",
+   "pide_en": "your 1098 from your mortgage",
+   "quien_es": "Te lo manda el banco de tu hipoteca.",
+   "quien_en": "Your mortgage lender sends it.",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-1098",
+   "opcional": false
+  },
+  {
+   "id": "dependientes",
+   "es": "Fecha de nacimiento de cada dependiente y meses que vivió contigo",
+   "en": "Date of birth of each dependent and months they lived with you",
+   "pide_es": "la fecha de nacimiento de cada dependiente y cuántos meses vivió contigo",
+   "pide_en": "the date of birth of each dependent and how many months they lived with you",
+   "quien_es": "Lo das tú en la cita.",
+   "quien_en": "You give it at your appointment.",
+   "irs": "https://www.irs.gov/publications/p501",
+   "opcional": false
+  },
+  {
+   "id": "1095a",
+   "es": "1095-A de tu seguro médico de Healthcare.gov",
+   "en": "1095-A from your Healthcare.gov health plan",
+   "pide_es": "el 1095-A de tu seguro médico de Healthcare.gov",
+   "pide_en": "your 1095-A from your Healthcare.gov health plan",
+   "quien_es": "Te lo manda Healthcare.gov; también lo bajas de tu cuenta.",
+   "quien_en": "Healthcare.gov sends it; you can also download it from your account.",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-1095-a",
+   "opcional": false
+  },
+  {
+   "id": "ssa1099",
+   "es": "SSA-1099, la carta anual de tus beneficios",
+   "en": "SSA-1099, your yearly benefits statement",
+   "pide_es": "el SSA-1099, la carta anual de tus beneficios de la SSA",
+   "pide_en": "your SSA-1099, the yearly benefits statement from the SSA",
+   "quien_es": "Te lo manda la SSA en enero; también lo bajas de tu cuenta en ssa.gov.",
+   "quien_en": "The SSA sends it in January; you can also download it from your ssa.gov account.",
+   "irs": "https://www.irs.gov/faqs/social-security-income",
+   "opcional": false
+  },
+  {
+   "id": "1099r",
+   "es": "1099-R de tu pensión o plan de retiro",
+   "en": "1099-R from your pension or retirement plan",
+   "pide_es": "el 1099-R de tu pensión",
+   "pide_en": "your 1099-R from your pension",
+   "quien_es": "Te lo manda quien te paga la pensión o el plan de retiro.",
+   "quien_en": "Whoever pays your pension or retirement plan sends it.",
+   "irs": "https://www.irs.gov/forms-pubs/about-form-1099-r",
+   "opcional": false
+  }
+ ],
+ "firma": {
+  "id": "8879",
+  "es": "Firma del 8879",
+  "en": "Form 8879 signature",
+  "pide_es": "tu firma en el formulario 8879, para que yo pueda mandar tu declaración",
+  "pide_en": "your signature on Form 8879, so I can file your return",
+  "quien_es": "Lo firmas tú cuando tu declaración ya está lista.",
+  "quien_en": "You sign it once your return is ready.",
+  "irs": "https://www.irs.gov/forms-pubs/about-form-8879",
+  "opcional": false
+ },
+ "tipos": [
+  {
+   "id": "w2",
+   "es": "Trabaja por nómina (W-2)",
+   "en": "Works on payroll (W-2)",
+   "ayuda_es": "Le pagan por nómina y le descuentan impuestos.",
+   "ayuda_en": "Gets a paycheck with taxes taken out.",
+   "documentos": [
+    "w2"
+   ]
+  },
+  {
+   "id": "1099",
+   "es": "Trabaja por su cuenta o con 1099",
+   "en": "Self-employed or paid on a 1099",
+   "ayuda_es": "Le pagan como contratista, sin descuentos.",
+   "ayuda_en": "Gets paid as a contractor, with nothing taken out.",
+   "documentos": [
+    "1099nec",
+    "gastos"
+   ]
+  },
+  {
+   "id": "negocio",
+   "es": "Tiene negocio propio",
+   "en": "Owns a business",
+   "ayuda_es": "Vende y cobra en efectivo, con tarjeta o con apps.",
+   "ayuda_en": "Sells and gets paid in cash, by card or through apps.",
+   "documentos": [
+    "ventas",
+    "1099k",
+    "gastos"
+   ]
+  },
+  {
+   "id": "itin",
+   "es": "Necesita sacar o renovar su ITIN",
+   "en": "Needs to get or renew an ITIN",
+   "ayuda_es": "El ITIN es el número del IRS para quien no tiene seguro social.",
+   "ayuda_en": "The ITIN is the IRS number for people who can’t get an SSN.",
+   "documentos": [
+    "pasaporte"
+   ]
+  },
+  {
+   "id": "renta",
+   "es": "Renta una casa o departamento",
+   "en": "Rents out a house or apartment",
+   "ayuda_es": "Cobra renta de una propiedad suya.",
+   "ayuda_en": "Collects rent on a property they own.",
+   "documentos": [
+    "renta",
+    "1099misc",
+    "1098"
+   ]
+  },
+  {
+   "id": "hipoteca",
+   "es": "Paga hipoteca de su casa",
+   "en": "Pays a mortgage on their home",
+   "ayuda_es": "Tiene crédito hipotecario de la casa donde vive.",
+   "ayuda_en": "Has a mortgage on the home they live in.",
+   "documentos": [
+    "1098"
+   ]
+  },
+  {
+   "id": "dependientes",
+   "es": "Tiene hijos u otros dependientes",
+   "en": "Has children or other dependents",
+   "ayuda_es": "Alguien vive con él y depende de él.",
+   "ayuda_en": "Someone lives with them and depends on them.",
+   "documentos": [
+    "dependientes"
+   ]
+  },
+  {
+   "id": "mercado",
+   "es": "Tiene seguro médico de Healthcare.gov",
+   "en": "Has a Healthcare.gov health plan",
+   "ayuda_es": "Su seguro médico lo sacó en Healthcare.gov (Obamacare).",
+   "ayuda_en": "Got their health plan on Healthcare.gov (Obamacare).",
+   "documentos": [
+    "1095a"
+   ]
+  },
+  {
+   "id": "jubilado",
+   "es": "Recibe pensión o beneficios de retiro",
+   "en": "Gets a pension or retirement benefits",
+   "ayuda_es": "Cobra pensión, plan de retiro o beneficios de la SSA.",
+   "ayuda_en": "Gets a pension, a retirement plan or SSA benefits.",
+   "documentos": [
+    "ssa1099",
+    "1099r"
+   ]
+  }
+ ],
+ "canal_def": {
+  "es": "súbelo al portal de la oficina o tráelo en persona",
+  "en": "upload it to the office portal or bring it in person"
+ },
+ "canal_lista_def": {
+  "es": "Súbelos al portal de la oficina o tráelos en persona.",
+  "en": "Upload them to the office portal or bring them in person."
+ },
+ "oficina_vacia": {
+  "es": "Tu oficina de taxes",
+  "en": "Your tax office"
+ },
+ "cliente_vacio": {
+  "es": "________________",
+  "en": "________________"
+ },
+ "preguntas": {
+  "es": [
+   "¿Cambiaste de dirección, de trabajo o de estado civil este año?",
+   "¿Nació alguien o llegó a vivir contigo alguien que depende de ti?",
+   "¿Te llegó alguna carta del IRS o de tu estado? Tráela a la cita.",
+   "¿Tu cuenta de banco para el reembolso sigue igual? Dímelo en la cita, no por mensaje."
+  ],
+  "en": [
+   "Did you change your address, job or marital status this year?",
+   "Was anyone born, or did someone who depends on you move in?",
+   "Did you get any letter from the IRS or your state? Bring it to your appointment.",
+   "Is your bank account for the refund still the same? Tell me at your appointment, not by message."
+  ]
+ },
+ "aviso_seguro": {
+  "es": "Nunca mandes papeles ni números personales por WhatsApp ni por correo.",
+  "en": "Never send papers or personal numbers by WhatsApp or email."
+ },
+ "organizer": {
+  "es": [
+   "ORGANIZER DE IMPUESTOS {anio} (tax organizer)",
+   "{oficina}",
+   "Cliente: {cliente}",
+   "",
+   "Papeles que necesito para hacer tus taxes:",
+   "{documentos}",
+   "",
+   "Preguntas del año:",
+   "{preguntas}",
+   "",
+   "Cómo me los mandas: {canal}",
+   "{aviso}",
+   "Al final firmas el formulario 8879 para que se mande tu declaración.",
+   "",
+   "Lista informativa, no es asesoría fiscal. Tu preparador decide qué te pide."
+  ],
+  "en": [
+   "TAX ORGANIZER {anio}",
+   "{oficina}",
+   "Client: {cliente}",
+   "",
+   "Papers I need to do your taxes:",
+   "{documentos}",
+   "",
+   "Questions about your year:",
+   "{preguntas}",
+   "",
+   "How to get them to me: {canal}",
+   "{aviso}",
+   "At the end you sign Form 8879 so your return can be filed.",
+   "",
+   "Informational list, not tax advice. Your preparer decides what to ask for."
+  ]
+ },
+ "organizer_doc": {
+  "es": "[ ] {nombre}\n    {quien}\n    Más información: {irs}",
+  "en": "[ ] {nombre}\n    {quien}\n    More info: {irs}"
+ },
+ "lista_celular": {
+  "es": [
+   "{oficina}: papeles para tus taxes {anio}",
+   "{documentos}",
+   "{canal}",
+   "{aviso}"
+  ],
+  "en": [
+   "{oficina}: papers for your {anio} taxes",
+   "{documentos}",
+   "{canal}",
+   "{aviso}"
+  ]
+ },
+ "lista_doc": {
+  "es": "☐ {nombre}",
+  "en": "☐ {nombre}"
+ },
+ "mensajes": {
+  "primero": {
+   "es": "Hola {nombre}, soy {preparador} de {oficina}. Para hacer tus taxes me falta {papel}. {quien} Por favor {canal}; no lo mandes por WhatsApp ni por correo. ¡Gracias!",
+   "en": "Hi {nombre}, this is {preparador} from {oficina}. To do your taxes I still need {papel}. {quien} Please {canal}; please don’t share it by WhatsApp or email. Thank you!"
+  },
+  "recordatorio": {
+   "es": "Hola {nombre}, te escribo otra vez de {oficina}: sigo esperando {papel}. Si ya no lo tienes, dime y vemos cómo pedirlo. Por favor {canal}; no lo mandes por aquí.",
+   "en": "Hi {nombre}, {oficina} again: I’m still waiting for {papel}. If you can’t find it, tell me and we’ll see how to request it. Please {canal}; please don’t share it in this chat."
+  },
+  "firma": {
+   "es": "Hola {nombre}, tu declaración ya está lista. Solo falta {papel}. ¿Te queda bien venir a {oficina} el {cita}? Si firmas en línea, revisa el correo de la oficina.",
+   "en": "Hi {nombre}, your return is ready. All I need is {papel}. Does {cita} work for you to come by {oficina}? If you sign online, check the email from our office."
+  },
+  "prorroga": {
+   "es": "Hola {nombre}, el último día para entregar papeles en {oficina} es el {corte}. Todavía me falta {papel}. Si no llega antes, pediré una prórroga. La prórroga da más tiempo para presentar, no para pagar: si debes impuestos, se pagan a tiempo.",
+   "en": "Hi {nombre}, the last day to bring papers to {oficina} is {corte}. I still need {papel}. If it doesn’t arrive by then, I’ll file an extension. An extension gives more time to file, not to pay: if you owe taxes, they are still due on time."
+  }
+ },
+ "prorroga_irs": "https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return",
+ "correo": {
+  "encabezado": {
+   "es": "Buenos días, {preparador}. Hoy en {oficina}: {n} clientes te deben algo. Cada mensaje ya va escrito y pide un solo papel: toca la liga y se abre tu WhatsApp con el texto; tú decides si lo mandas.",
+   "en": "Good morning, {preparador}. Today at {oficina}: {n} clients still owe you something. Each message is already written and asks for one paper: tap the link and WhatsApp opens with the text; you decide whether to send it."
+  },
+  "secciones": {
+   "es": {
+    "nada": "No te han mandado nada",
+    "falta": "Les falta un papel",
+    "sin_respuesta": "Ya les avisaste y no contestaron: llámales",
+    "firma": "Falta su firma del 8879",
+    "prorroga": "Aviso de prórroga (tu último día para recibir papeles: {corte})",
+    "hechos": "Cómo va tu lista"
+   },
+   "en": {
+    "nada": "Haven’t sent you anything",
+    "falta": "Missing one paper",
+    "sin_respuesta": "Already messaged, no reply: give them a call",
+    "firma": "Waiting on their Form 8879 signature",
+    "prorroga": "Extension notice (your last day to receive papers: {corte})",
+    "hechos": "Where your list stands"
+   }
+  },
+  "hechos": {
+   "es": "{esperando} esperando respuesta de ayer o antier · {preparacion} con todo, en preparación · {firmados} ya firmaron",
+   "en": "{esperando} waiting on a reply from the last two days · {preparacion} with everything, in preparation · {firmados} already signed"
+  },
+  "ics_llamada": {
+   "es": "Llamar a {nombre}: falta {papel}",
+   "en": "Call {nombre}: still missing {papel}"
+  },
+  "ics_firma": {
+   "es": "Firma del 8879 · {nombre}",
+   "en": "Form 8879 signature · {nombre}"
+  },
+  "pie": {
+   "es": "Marca «llegó» con un toque y mañana ya no sale. Este correo no lleva números de seguro social, montos ni documentos: solo nombre, WhatsApp, idioma y qué papel falta.",
+   "en": "Mark it «arrived» with one tap and it won’t show up tomorrow. This email carries no Social Security numbers, amounts or documents: only name, WhatsApp, language and which paper is missing."
+  }
+ },
+ "prohibido_mensajes": [
+  "ssn",
+  "social security",
+  "seguro social",
+  "itin number",
+  "numero de itin",
+  "número de itin",
+  "adjunta",
+  "attach",
+  "mandame una foto",
+  "mándame una foto",
+  "send me a photo",
+  "send a photo",
+  "envíame una foto",
+  "mandalo por aqui",
+  "mándalo por aquí",
+  "send it here"
+ ],
+ "prohibido_promesas": [
+  "garantizado",
+  "guaranteed",
+  "sin prórrogas",
+  "no extensions",
+  "evita multas",
+  "avoid penalties",
+  "cumple con el irs",
+  "irs compliant"
+ ]
+}
