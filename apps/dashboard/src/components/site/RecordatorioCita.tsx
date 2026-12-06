@@ -254,7 +254,7 @@ const T = {
       { href: '/en/voicemail-greeting-generator', label: 'Voicemail greeting generator' },
       { href: '/en/quote-follow-up-agent', label: 'Quote follow-up agent' },
       { href: '/en/hvac-maintenance-agreement', label: 'HVAC maintenance agreement agent' },
-      { href: '/en/tax-organizer-agent', label: 'Tax Organizer Agent' },
+      { href: '/en/tax-organizer-agent', label: 'Tax Organizer and Missing Documents Agent' },
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-lead checker' },
       { href: ES_PATH, label: 'Versión en español (EE. UU.)' },
     ],

@@ -238,6 +238,6 @@ export const T = {
     otro: { href: ES_PATH, label: 'Versión en español' },
     cobranza: { href: '/en/invoice-reminder-agent', label: 'Invoice Reminder Agent' },
     mantenimiento: { href: '/en/hvac-maintenance-agreement', label: 'HVAC Maintenance Agreement Agent' },
-    taxes: { href: '/en/tax-organizer-agent', label: 'Tax Organizer Agent' },
+    taxes: { href: '/en/tax-organizer-agent', label: 'Tax Organizer and Missing Documents Agent' },
   },
 };

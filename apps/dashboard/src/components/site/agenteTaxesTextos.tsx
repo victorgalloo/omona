@@ -3,7 +3,7 @@ import { INCLUIDO_PLANES } from '@/lib/portada';
 import { PRORROGA_IRS } from '@/lib/taxes';
 
 /**
- * Producto p-013 «Agente de documentos para hacer taxes» / «Tax Organizer Agent» · textos ES/EN de la página, en el
+ * Producto p-013 «Agente de documentos para hacer taxes» / «Tax Organizer and Missing Documents Agent» · textos ES/EN de la página, en el
  * orden del pitch (tensión → cifra con fuente → herramienta y muestra antes del precio → escala → precio y un botón).
  * Sin precio propio: incluido en los planes de empleados digitales (`INCLUIDO_PLANES`, liga a /#planes).
  * Cifra: IRS, Failure to File Penalty. Contexto: preparadores en Reddit (rotulado como foro), precios públicos de
@@ -195,7 +195,7 @@ export const T = {
   },
   en: {
     path: EN_PATH,
-    nombre: 'Tax Organizer Agent',
+    nombre: 'Tax Organizer and Missing Documents Agent',
     title: 'Free Tax Organizer + Missing Documents Agent | Omona',
     desc: 'Free tax organizer in English and Spanish with the documents each client needs. Plus an agent that emails you every morning who is missing what.',
     h1: 'Clients not sending their tax documents? Free tax organizer + an agent that tells you who is missing what',

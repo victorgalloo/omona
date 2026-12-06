@@ -215,7 +215,7 @@ export const T = {
     pedirSub: `${INCLUIDO_PLANES.en}. No payment on this page: we email you from victor@omona.tech to choose your plan and load your invoices. Spots: ${CUPO} new businesses a month.`,
     guia: { href: '/blog/past-due-invoice-email-collection-letter-template', label: 'Past due invoice email guide: all 5 templates by day, the collection letter and the Spanish versions' },
     seguimiento: { href: '/en/quote-follow-up-agent', label: 'Quote Follow-Up Agent for WhatsApp' },
-    taxes: { href: '/en/tax-organizer-agent', label: 'Tax Organizer Agent' },
+    taxes: { href: '/en/tax-organizer-agent', label: 'Tax Organizer and Missing Documents Agent' },
     otro: { href: ES_PATH, label: 'Versión en español' },
   },
 };

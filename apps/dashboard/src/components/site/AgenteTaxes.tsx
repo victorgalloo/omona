@@ -12,7 +12,7 @@ import { conLigaPlanes } from '@/components/site/incluidoPlanes';
 import { INCLUIDO_PLANES } from '@/lib/portada';
 
 /**
- * Producto p-013 «Agente de documentos para hacer taxes» / «Tax Organizer Agent» (gerencia de producto).
+ * Producto p-013 «Agente de documentos para hacer taxes» / «Tax Organizer and Missing Documents Agent» (gerencia de producto).
  * Sin precio propio: incluido en los planes de empleados digitales (`INCLUIDO_PLANES`, liga a /#planes).
  * Pareja ES/EN con hreflang recíproco: /agente-documentos-taxes ↔ /en/tax-organizer-agent.
  * Herramienta gratis en el navegador (0 tokens) con data/agente-documentos-taxes/reglas.json; llamado = solicitud a
