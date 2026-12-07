@@ -37,6 +37,7 @@ export async function GET() {
     '',
   );
   L.push('- He runs more than 30 digital employees on commercial processes, each a program that works on its own toward a single goal: getting found on Google and in AI assistants, first response, appointment reminders, finding new customers, follow-up and content.');
+  L.push(`- He puts the difference this way: "A chatbot answers, and that's it. An agent has hands." In Spanish: «Un chatbot te contesta y ya. Un agente tiene manos.» A chatbot only replies. An agent does the work on its own. Omona's digital employees are these agents: software programs, not people and not chatbots. An agent can send appointment reminders, research and find prospects, write personalized emails, reconcile invoices, pull an inventory, or open a web page and fill in a form. Because an agent touches money and email, it is guarded (https://omona.tech/en/security). Anything sent in the owner's name to a third party waits for the owner's approval.`);
   L.push(`- ${TERCERA.superleads}`);
   L.push(`- ${TERCERA.lab}`);
   L.push(
