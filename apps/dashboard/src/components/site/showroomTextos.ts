@@ -22,7 +22,7 @@ export const IMAGEN = { src: '/showroom/tablero.jpg', ancho: 1600, alto: 841 } a
  * encabezado queda como en la versión 2. `segundos` es la duración real del archivo: el pie la dice.
  */
 export type Video = { src: string; poster: string; ancho: number; alto: number; segundos: number };
-export const VIDEO: Video | null = null;
+export const VIDEO: Video | null = { src: '/showroom/reel.mp4', poster: '/showroom/reel.jpg', ancho: 720, alto: 1280, segundos: 36 };
 
 export type Liga = { label: string; href: string };
 /** Renglón con el arranque en negrita: «**Se les pide por WhatsApp.** Con un mensaje…». `t` vacío si es solo la negrita. */
@@ -122,7 +122,7 @@ export const T: Record<Lang, Textos> = {
       { label: 'Un día de este equipo ↓', href: '#dia' },
     ],
     videoPie: (n) => `${n} segundos, sin voz: la diferencia y el equipo, en un vistazo.`,
-    videoAria: 'Video vertical sin voz: lo que hace un chatbot y lo que hace un agente con el mismo mensaje, y el equipo real de agentes.',
+    videoAria: 'Video vertical con música y sin voz: lo que hace un chatbot y lo que hace un agente con el mismo mensaje, y el equipo real de agentes.',
     sala1: {
       id: 'diferencia',
       h2: 'El mismo mensaje, dos resultados.',
@@ -295,8 +295,8 @@ export const T: Record<Lang, Textos> = {
       { label: 'Tour a real team ↓', href: '#tour' },
       { label: 'A day with this team ↓', href: '#day' },
     ],
-    videoPie: (n) => `${n} seconds, no sound: the difference and the team, at a glance.`,
-    videoAria: 'Vertical video with no sound: what a chatbot does and what an agent does with the same message, and the real team of agents.',
+    videoPie: (n) => `${n} seconds, in Spanish, no voice-over: a quick look at the difference and the team.`,
+    videoAria: 'Vertical video in Spanish, with music and no voice-over: what a chatbot does and what an agent does with the same message, and the real team of agents.',
     sala1: {
       id: 'difference',
       h2: 'One message, two outcomes.',
