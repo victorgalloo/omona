@@ -187,7 +187,7 @@ Dos familias, las dos del paquete `geist` (OFL), self-hosted por `next/font` y *
 El orden de secciones es fijo (lo pidió el dueño): aviso → menú con un botón → tira de logos → héroe con
 campo → «Te encuentran.» → «A fondo» + pestañas «Tu …» → planes → prueba → para quién → método → la idea →
 todo lo que ya funciona → cierre → pie. Ritmo de valor: **tinta** (aviso, delgada) → blanco (menú, logos)
-→ **azul** (la hoja del héroe sobre el azul, que sigue en «Te encuentran.») → blanco (de «A fondo» a «Todo lo que ya funciona», con la tarjeta
+→ blanco (la hoja del héroe, en negro pleno) → **azul** («Te encuentran.») → blanco (de «A fondo» a «Todo lo que ya funciona», con la tarjeta
 invertida en tinta de «La idea» como masa oscura a media página) → **azul** (cierre) → blanco (pie).
 
 1. **Aviso** (`BarraAviso`, `.banda .banda-aviso`): banda delgada en TINTA, texto blanco, la liga
@@ -195,17 +195,16 @@ invertida en tinta de «La idea» como masa oscura a media página) → **azul**
 2. **Menú** (`LandingNav portada`): blanco pleno, filo negro de borde a borde, tres enlaces y un botón lleno.
 3. **Tira de logos** (`TiraMarcas`, `data-marcas`): «Trabajamos con» en sello; arte oficial a color de
    cada marca, sin recolorear.
-4. **Héroe** (`Hero` + `CasoFranja`, desde el 7-dic-2026): una HOJA gris claro (`.hoja`, `--hoja` `#F1F1F4`)
-   puesta sobre el azul de las bandas, que asoma como marco y sigue sin corte hasta «Te encuentran.». En
-   la hoja TODO va en tinta azul (única excepción a «el azul no pinta texto»): ceja, h1, cifras, ligas,
-   raya y botón en `electrico`; texto corrido en `--banda-boton-texto`. Una columna centrada: ceja, h1 en la
-   letra de cartel de los anuncios (`--font-cartel`, Sofia Sans Extra Condensed a 500, un renglón por frase
-   desde 1024 px), «En cualquier industria.», el dato, el campo del verificador (`#verificador`, campo
-   blanco con contorno azul y botón azul), la oferta con liga a `#planes` y, al pie, el grabado de la
-   máquina diferencial de Babbage en franja ancha y tinta azul (`MotorHero`, `motor-azul.webp`) con su
-   raya y su pie de lámina. El caso (`CasoFranja`) es el último renglón de la hoja. A 1440×900 y 1280×800
-   el campo y su botón quedan completos arriba del pliegue. Referencia de Victor guardada en
-   `~/.hermes/omona/diseno/2026-12-07-heroe-cartel/ref-victor-3.jpg`.
+4. **Héroe** (`Hero` + `CasoFranja`, desde el 7-dic-2026): una HOJA (`.hoja`) en blanco pleno `#FFFFFF`
+   con TODO en negro pleno `#000000` (Victor: «negro brillante y fondo blanco brillante»): ceja, h1, cifras,
+   texto, ligas, raya, grabado y botón. Sin azul, sin gris y sin marco. Una columna centrada: ceja, h1 en
+   la letra de cartel de los anuncios (`--font-cartel`, Sofia Sans Extra Condensed a 500, un renglón por
+   frase desde 1024 px), «En cualquier industria.», el dato, el campo del verificador (`#verificador`,
+   contorno negro y botón negro), la oferta con liga a `#planes` y, al pie, el grabado de la máquina
+   diferencial de Babbage en franja ancha (`MotorHero`, `motor-negro.webp`) con su raya y su pie de
+   lámina. El caso (`CasoFranja`) es el último renglón de la hoja. A 1440×900 y 1280×800 el campo y su
+   botón quedan completos arriba del pliegue. Probado antes y cambiado por Victor el mismo día: la misma
+   hoja en gris claro con tinta y marco azules (`c4dbe74`).
 5. **«Te encuentran.»** (`Encuentran`, `.banda`): banda azul a todo lo ancho: ceja, titular y frase en
    blanco, botón blanco con texto `#0F0F78`, el faro en semitono de puntos blancos (`FaroHero noche`,
    `faro-puntos.webp`), plano, sin rayos ni resplandor; debajo la liga a los empleados digitales.

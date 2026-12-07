@@ -4,12 +4,12 @@
  * of a Philosopher» (1864). Dominio público; ver LOGOS-CREDITOS.md. Decorativo: no lleva texto alternativo.
  *
  * Va como franja ancha al pie de la hoja del héroe, casi a tamaño real: la manivela, los engranes, la placa
- * «CALCULATION COMPLETE» y las primeras ruedas de cifras, que se leen. Tinta azul (`#1414E6`) horneada en el archivo
- * sobre blanco 255; `mix-blend-multiply` deja pasar el gris claro de la hoja.
+ * «CALCULATION COMPLETE» y las primeras ruedas de cifras, que se leen. Tinta negra plena (`#000000`) horneada en el
+ * archivo sobre blanco 255; `mix-blend-multiply` por si el fondo de la hoja cambia.
  *
- * - Desde 640 px: `/portada/motor-azul.webp`, 2200 × 1137 (se pinta a 1184 de ancho como máximo). El corte de abajo
+ * - Desde 640 px: `/portada/motor-negro.webp`, 2200 × 1137 (se pinta a 1184 de ancho como máximo). El corte de abajo
  *   cae bajo una placa horizontal de la máquina.
- * - Celular: `/portada/motor-azul-movil.webp`, 760 × 660: recorte propio con la columna del centro (la de la placa) y
+ * - Celular: `/portada/motor-negro-movil.webp`, 760 × 660: recorte propio con la columna del centro (la de la placa) y
  *   la de la derecha, hasta el pilar derecho. A lo ancho completo las ruedas de cifras quedarían de 4 px.
  * - `<picture>` a mano (como el faro) y sin carga perezosa: baja un solo archivo y su borde de arriba ya asoma en
  *   la primera pantalla.
@@ -19,9 +19,9 @@ export function MotorHero({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden className={className}>
       <picture>
-        <source media="(max-width: 639px)" srcSet="/portada/motor-azul-movil.webp" width={760} height={660} />
+        <source media="(max-width: 639px)" srcSet="/portada/motor-negro-movil.webp" width={760} height={660} />
         <img
-          src="/portada/motor-azul.webp"
+          src="/portada/motor-negro.webp"
           alt=""
           width={2200}
           height={1137}
