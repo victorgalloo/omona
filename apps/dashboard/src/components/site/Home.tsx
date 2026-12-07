@@ -58,6 +58,7 @@ import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
 import { DiagnosticoVisibilidad } from './DiagnosticoVisibilidad';
 import { BuzoSeccion } from './BuzoSeccion';
+import { EngranesHero } from './EngranesHero';
 import { FaroHero } from './FaroHero';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
@@ -779,15 +780,21 @@ function BusquedaLaura() {
  * primera se parte en «Implementamos / inteligencia artificial»). `clamp(32px,5.2vw,76px)`: la frase más larga,
  * «Implementamos inteligencia artificial», mide ~15.2 em ≈ 1140 px a 75 px (1440) y ≈ 1010 px a 67 px (1280), dentro
  * de los 1184 del `Wrap`; a 360 px «inteligencia artificial» (~9.4 em ≈ 300 px a 32 px) cabe en un renglón. Sin la
- * rejilla de giros el campo y su botón quedan completos arriba del pliegue a 1440×900 y a 1280×800. Abajo, 72 px o
- * más de blanco antes de la banda azul. Tamaños con `!` donde una clase de globals.css (`.sello`, `.md h1`) les ganaría.
+ * rejilla de giros el campo y su botón quedan completos arriba del pliegue a 1440×900 y a 1280×800. Tamaños con `!`
+ * donde una clase de globals.css (`.sello`, `.md h1`) les ganaría.
+ *
+ * 7-dic-2026 (Victor: «modifica el header para que tenga la misma aura que el de te encuentran y empleados
+ * digitales»): el héroe es un cartel de la misma serie. Banda a todo lo ancho en marino (`.banda .banda-noche`, color
+ * en `--marino`), todo en blanco pleno, el campo en contorno blanco con el botón blanco macizo a su lado, y al
+ * pie los engranes de la pieza «en cualquier proceso» en semitono de puntos (`EngranesHero`), a sangre por abajo.
+ * Mismas palabras y mismo orden (ceja → h1 → industria → dato → campo → oferta): solo cambia el acomodo.
  */
 export function Hero() {
   return (
-    <header data-seccion="heroe" className="pb-[clamp(56px,5.5vw,80px)] pt-[clamp(22px,2.4vw,32px)]">
+    <header data-seccion="heroe" className="banda banda-noche overflow-hidden pb-0 pt-[clamp(40px,4.6vw,64px)]">
       <Wrap className="text-center">
-        <p className="sello font-medium text-obsidian !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
-        <h1 className="mt-[14px] text-[length:clamp(32px,5.4vw,72px)] !leading-[1.02] !tracking-[-0.05em] text-obsidian">
+        <p className="sello font-medium !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
+        <h1 className="mt-[14px] text-[length:clamp(32px,5.4vw,76px)] !leading-[1.02] !tracking-[-0.05em] text-white">
           {HERO_FRASES.map((f, i) => (
             <Fragment key={f}>
               {i > 0 ? ' ' : null}
@@ -795,12 +802,12 @@ export function Hero() {
             </Fragment>
           ))}
         </h1>
-        <p className="mx-auto mt-[clamp(16px,1.6vw,22px)] text-balance text-sub font-medium text-obsidian">{HERO_GIROS_INTRO}</p>
+        <p className="mx-auto mt-[clamp(16px,1.6vw,22px)] text-balance text-sub font-medium text-white">{HERO_GIROS_INTRO}</p>
         {/* Orden del pitch: el dato va antes de «verlo» (el campo). El dato propio, en tinta, con las cifras en 600. */}
-        <p className="mx-auto mt-[clamp(20px,2vw,28px)] max-w-[62ch] text-pretty text-base leading-[1.5] text-obsidian lg:max-w-none">
+        <p className="mx-auto mt-[clamp(20px,2vw,28px)] max-w-[760px] text-balance text-base leading-[1.5] text-white">
           {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
             i % 2 ? (
-              <strong key={i} className="whitespace-nowrap font-semibold text-obsidian">
+              <strong key={i} className="whitespace-nowrap font-semibold text-white">
                 {s}
               </strong>
             ) : (
@@ -815,16 +822,20 @@ export function Hero() {
             (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
         <div className="mx-auto mt-[14px] max-w-[600px] text-left">
           {/* Puente entre «implementa IA» y el campo: por dónde se empieza (misma idea que `HERO_DESC`). */}
-          <p className="mb-2.5 text-balance text-center text-base font-semibold text-obsidian">{HERO_CAMPO_INTRO}</p>
+          <p className="mb-2.5 text-balance text-center text-base font-semibold text-white">{HERO_CAMPO_INTRO}</p>
           <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
         </div>
         {/* El precio va DESPUÉS de lo que se puede usar (orden del pitch) y manda a la sección de planes. */}
-        <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] text-balance text-sub font-medium text-obsidian">
+        <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] max-w-[760px] text-balance text-base leading-[1.5] text-white">
           {HERO_OFERTA}{' '}
           <a href="#planes" className="liga whitespace-nowrap">
             Ver planes <Flecha abajo />
           </a>
         </p>
+        {/* Los engranes cierran la banda y sangran por abajo, como el faro en la banda azul. */}
+        <div className="mt-[clamp(48px,6.5vw,96px)]">
+          <EngranesHero />
+        </div>
       </Wrap>
     </header>
   );
@@ -833,14 +844,15 @@ export function Hero() {
 /**
  * 2a · Franja del caso SuperLeads (encargo del 3-dic-2026): justo debajo del héroe y antes de la banda azul del faro.
  * Delgada, fondo blanco, línea de 1 px arriba y abajo; en computadora un solo renglón (ceja mono + frase + liga con
- * flecha), en celular dos o tres. No es tarjeta: sin imagen ni logo. Texto en `CASO_FRANJA` (lib/portada.ts). El
- * `pb` deja blanco antes de la banda (el héroe pide 72 px o más antes del azul).
+ * flecha), en celular dos o tres. No es tarjeta: sin imagen ni logo. Texto en `CASO_FRANJA` (lib/portada.ts).
+ * Desde el 7-dic-2026 es el cintillo blanco entre dos carteles (el héroe en marino y la banda azul del faro): mismo
+ * aire arriba y abajo y sin rayas, porque las dos bandas ya lo enmarcan.
  */
 export function CasoFranja() {
   return (
-    <section data-seccion="caso" aria-label={CASO_FRANJA.ceja} className="pb-[clamp(56px,5.5vw,80px)]">
+    <section data-seccion="caso" aria-label={CASO_FRANJA.ceja} className="py-[clamp(40px,4.2vw,60px)]">
       <Wrap>
-        <p className="flex flex-col gap-y-1.5 border-y border-linea py-4 text-base text-obsidian lg:flex-row lg:items-baseline lg:justify-center lg:gap-x-5">
+        <p className="flex flex-col items-center gap-y-1.5 text-center text-base text-obsidian lg:flex-row lg:items-baseline lg:justify-center lg:gap-x-5 lg:text-left">
           <span className="sello">{CASO_FRANJA.ceja}</span>
           <span className="text-pretty">{CASO_FRANJA.texto}</span>
           <Link href={CASO_FRANJA.liga.href} className="liga inline-flex w-fit items-center gap-1.5 whitespace-nowrap font-medium">

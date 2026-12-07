@@ -73,6 +73,11 @@ on white it keeps the engraving with drawn rays behind it.
 - **License:** CC0 (public domain).
 - **Source:** https://commons.wikimedia.org/wiki/File:Vuurtoren_van_Blankenberge,_RP-P-1910-3985.jpg
 
+## Engranes del héroe (`public/portada/engranes-puntos-680.webp`, `-1440.webp`, `-2080.webp`; `src/components/site/EngranesHero.tsx`)
+- **Obra:** «Gears», parte de una prensa de imprenta del Musée des arts et métiers (París). Foto de Mustang Joe (Joe deSousa) en Flickr: https://www.flickr.com/photos/mustangjoe/20437315996/
+- **Licencia:** CC0 1.0 (dominio público), comprobada en la página el 2-dic-2026.
+- **Cambios:** volteada, el engrane chico completado con su propia media vuelta, pasada a semitono de puntos de un color con transparencia y con las orillas disueltas.
+
 ## Buzo de la sección «Empleados digitales» (`public/portada/buzo-blanco.webp`)
 Dos láminas de Louis Figuier, «Les Merveilles de la science», tomo 4, París, c. 1870. Dominio público (Wikimedia Commons).
 - Buzo: Fig. 418, «Plongeur revêtu de l'habit en caoutchouc et du réservoir-régulateur».

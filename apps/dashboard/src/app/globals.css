@@ -143,6 +143,9 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
     --azul-electrico: #1414E6;
     /* La banda: cambiar el color de TODAS las bandas es cambiar `--banda`. Blanco sobre #1414E6 = 9.2:1. */
     --banda: var(--azul-electrico);
+    /* El marino del héroe (7-dic-2026): la variante oscura de la misma serie de anuncios. Solo en `.banda-noche`. */
+    --marino: #050536;
+    --lavanda: #B4B4F0;
     --banda-texto: #FFFFFF;
     --banda-boton-texto: #0F0F78;
     --hierro: #171717;
@@ -1148,6 +1151,10 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 }
 .cierre-negro { border-radius: 6px; }
 .banda-aviso { --banda: var(--tinta); --banda-boton-texto: var(--tinta); }
+/* Héroe: la misma banda en marino. El botón es el blanco macizo de toda banda (texto en marino) y el campo va en
+   contorno blanco, sin relleno, con la letra en blanco y la sugerencia en el lavanda de los engranes: así lo más
+   claro del cartel es el botón, y campo y botón no se confunden (dos rectángulos blancos juntos no se distinguían). */
+.banda-noche { --banda: var(--marino); --banda-boton-texto: var(--marino); }
 :is(.banda, .banda-tinta, .cierre-negro) :is(.sello, .eyebrow, .mono-label, .sello-tenue, .eyebrow-muted, .liga) { color: var(--banda-texto); }
 :is(.banda, .banda-tinta, .cierre-negro) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--banda-texto); }
 :is(.banda, .banda-tinta, .cierre-negro) .btn-fill,
@@ -1169,6 +1176,10 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 .banda-cierre .btn-fill,
 .banda-cierre .btn-fill:disabled { background: var(--tinta); color: #FFFFFF; box-shadow: none; }
 .banda-cierre .btn-fill:not(:disabled):hover { background: #000000; color: #FFFFFF; box-shadow: none; }
+/* Héroe en marino: campo en contorno (solo el del formulario; el panel de resultado sigue blanco con su tinta). */
+.banda-noche form .campo { background: transparent; }
+.banda-noche form .campo :is(input, span) { color: #FFFFFF; caret-color: #FFFFFF; }
+.banda-noche form .campo ::placeholder { color: var(--lavanda); opacity: 1; }
 
 /* El resultado del verificador dentro de la banda: panel blanco, todo vuelve a la tinta. */
 :is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) {
