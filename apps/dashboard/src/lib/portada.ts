@@ -112,7 +112,19 @@ export const HERO_DATO = {
  * del 6-dic, publicado por mandato sin margen). «Te escribe el mensaje»: el de seguimiento arma el texto y el dueño da el toque.
  */
 export const HERO_DESC =
-  'Empleados digitales que llegan tan profundo como tú quieras. Un empleado digital es un programa que trabaja solo, con una sola meta. Uno recuerda tus citas. Otro te hace aparecer en Google. Otro te escribe el mensaje para quien te dejó en visto.';
+  'Empleados digitales que llegan tan profundo como tú quieras. Un chatbot te contesta y ya. Un agente tiene manos. No nada más contesta: él solo puede recordar citas o cuadrar facturas. Tus empleados digitales son agentes.';
+
+/**
+ * Victor, 7-dic-2026, 10:36: «Un chatbot te contesta y ya. Un agente literalmente tiene manos… y ciberseguridad».
+ * «Un chatbot te contesta y ya.» y «Un agente tiene manos.» son literales suyos (no van a torneo); lo demás de
+ * `HERO_DESC` ganó el torneo de Julia del 7-dic (publicado por mandato, sin margen: 9.0 contra 8.67). Los ejemplos son
+ * lo que un agente PUEDE hacer, no lo que trae cada plan. Esta es la línea de ciberseguridad que va pegada, con su liga.
+ * «Pueden tocar» y no «tocan»: varios agentes de los planes no cobran ni tocan pagos.
+ */
+export const HERO_SEGURIDAD = {
+  texto: 'Pueden tocar tu dinero y tu correo:',
+  liga: { href: '/seguridad', label: 'así los cuidamos.' },
+} as const;
 
 /** `promesa` es el rótulo corto; `nombre` es el producto; `linea` es el titular de su pestaña. */
 export const PRODUCTOS = [

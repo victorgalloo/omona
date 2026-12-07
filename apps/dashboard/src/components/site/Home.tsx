@@ -25,6 +25,7 @@ import {
   HERO_CAMPO_INTRO,
   HERO_DATO,
   HERO_DESC,
+  HERO_SEGURIDAD,
   HERO_FRASES,
   HERO_GIROS_INTRO,
   HERO_LIGA,
@@ -925,7 +926,9 @@ export function Pestanas() {
             >
               {idea}
             </h2>
-            <p className="mt-5 max-w-[34em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">{resto.join(' ')}</p>
+            <p className="mt-5 max-w-[34em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">{resto.join(' ')}{' '}{HERO_SEGURIDAD.texto}{' '}
+              <Link href={HERO_SEGURIDAD.liga.href} className="liga">{HERO_SEGURIDAD.liga.label}</Link>
+            </p>
           </div>
           <BuzoSeccion className="w-[min(340px,84vw)] lg:w-[380px] xl:w-[420px]" />
         </div>
