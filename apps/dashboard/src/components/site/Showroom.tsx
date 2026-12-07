@@ -6,14 +6,16 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Wrap } from '@/components/site/Home';
 import { BASE, ORG_ID } from '@/lib/entidad';
-import { EN_PATH, ES_PATH, IMAGEN, T, type Columna, type Lang, type Renglon } from '@/components/site/showroomTextos';
+import { EN_PATH, ES_PATH, IMAGEN, T, VIDEO, type Columna, type Lang, type Renglon } from '@/components/site/showroomTextos';
 
 /**
  * Página «Showroom»: /showroom ↔ /en/showroom, con hreflang recíproco (encargo del 7-dic-2026). Componente de servidor,
  * estática, sin JavaScript propio. Textos FINALES en `showroomTextos.ts`.
- * Una columna: encabezado → Sala 1 (la diferencia: el mismo mensaje con un chatbot y con un agente) → Sala 2 (el
- * recorrido por un equipo real, con la pantalla difuminada y las 7 paradas) → seguridad (un renglón entre líneas) →
- * cierre en la ÚNICA banda azul de la página, con un solo botón.
+ * Una columna: encabezado (con el video vertical a la derecha desde lg, bajo el h1 en celular; sin `VIDEO` queda
+ * como antes) → Sala 1 (la diferencia: el mismo mensaje con un chatbot y con un agente) → Sala 2 (el recorrido por un
+ * equipo real: la pantalla difuminada, las 7 paradas con su «Así se ve» plegado, un día del equipo, cómo se dirige y
+ * lo que todavía no hace) → seguridad (un renglón entre líneas) → preguntas del dueño → cierre en la ÚNICA banda azul
+ * de la página, con un solo botón.
  * Sistema «Contraste»: blanco, tinta, titulares 600, líneas de 1 px. Sin tarjetas con fondo, sin íconos decorativos.
  */
 
@@ -132,37 +134,62 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
         {/* A. Encabezado. */}
         <header className="pb-[var(--section-gap)] pt-10 lg:pt-16">
           <Wrap>
-            <p className="eyebrow mb-3">{t.ceja}</p>
-            <h1 className="max-w-[18em] text-balance text-[32px] !leading-[1.06] !tracking-[-0.04em] text-obsidian sm:text-[44px] lg:text-[length:clamp(48px,4.4vw,60px)] lg:!tracking-[-0.05em]">
-              {t.h1}
-            </h1>
-            {/* Desde lg, dos columnas: a la izquierda las dos oraciones y la explicación; a la derecha, el dato. En celular, en orden. */}
-            <div className="mt-8 grid gap-y-8 lg:mt-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-x-16">
+            {/* Con video: desde lg, el texto a la izquierda y el video a la derecha, a la altura del h1. En celular, el video va bajo el h1. */}
+            <div className={VIDEO ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] lg:gap-x-16' : undefined}>
               <div>
-                {/* Las dos oraciones del dueño, tal cual, en 600: una por renglón. */}
-                <p className="text-[length:clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
-                  {oraciones(t.bajada).map((o) => (
-                    <span key={o} className="block text-balance">
-                      {o}
-                    </span>
-                  ))}
-                </p>
-                <p className={`${parrafoCls} max-w-[30em] text-balance`}>{t.explicacion}</p>
+                <p className="eyebrow mb-3">{t.ceja}</p>
+                <h1 className="max-w-[18em] text-balance text-[32px] !leading-[1.06] !tracking-[-0.04em] text-obsidian sm:text-[44px] lg:text-[length:clamp(48px,4.4vw,60px)] lg:!tracking-[-0.05em]">
+                  {t.h1}
+                </h1>
               </div>
-              <div className="border-l border-obsidian pl-4 lg:self-start">
-                <p className="text-pretty text-[18px] leading-[1.55] text-obsidian">{t.dato}</p>
-                <p className="mt-2 text-pretty text-base text-grafito">{t.datoPie}</p>
+              {VIDEO ? (
+                <figure className="mx-auto mt-8 w-[300px] max-w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:mt-0 lg:w-[320px]">
+                  {/* Autoalojado y sin JavaScript: no se descarga hasta que se pulsa reproducir. */}
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={VIDEO.poster}
+                    width={VIDEO.ancho}
+                    height={VIDEO.alto}
+                    aria-label={t.videoAria}
+                    className="block aspect-[9/16] h-auto w-full rounded-[6px] border border-linea bg-white"
+                  >
+                    <source src={VIDEO.src} type="video/mp4" />
+                  </video>
+                  <figcaption className="mt-3 text-pretty text-base text-grafito">{t.videoPie(VIDEO.segundos)}</figcaption>
+                </figure>
+              ) : null}
+              <div className={VIDEO ? 'lg:col-start-1 lg:row-start-2' : undefined}>
+                {/* Sin video, desde lg: a la izquierda las dos oraciones y la explicación; a la derecha, el dato. Con video, en orden. */}
+                <div className={`mt-8 grid gap-y-8 lg:mt-10 ${VIDEO ? '' : 'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-x-16'}`}>
+                  <div>
+                    {/* Las dos oraciones del dueño, tal cual, en 600: una por renglón. */}
+                    <p className="text-[length:clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+                      {oraciones(t.bajada).map((o) => (
+                        <span key={o} className="block text-balance">
+                          {o}
+                        </span>
+                      ))}
+                    </p>
+                    <p className={`${parrafoCls} max-w-[30em] text-pretty`}>{t.explicacion}</p>
+                  </div>
+                  <div className={`border-l border-obsidian pl-4 lg:self-start ${VIDEO ? 'max-w-[34em]' : ''}`}>
+                    <p className="text-pretty text-[18px] leading-[1.55] text-obsidian">{t.dato}</p>
+                    <p className="mt-2 text-pretty text-base text-grafito">{t.datoPie}</p>
+                  </div>
+                </div>
+                <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[18px]">
+                  {t.ligasInternas.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} className="liga inline-block py-2">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[18px]">
-              {t.ligasInternas.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="liga inline-block py-2">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </Wrap>
         </header>
 
@@ -173,7 +200,9 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
               <h2 id={`${s1.id}-h`} className={h2Cls}>
                 {s1.h2}
               </h2>
-              <p className={parrafoCls}>{s1.entrada}</p>
+              {/* Se dice que es un ejemplo ANTES del caso. */}
+              <p className="eyebrow mb-0 mt-8">{s1.rotuloEjemplo}</p>
+              <p className={`${parrafoCls} !mt-2`}>{s1.entrada}</p>
               {/* Lo que escribe la clienta: burbuja del sistema (blanca con contorno negro, a la izquierda). */}
               <div className="mt-6 flex justify-start">
                 <p className="max-w-[36rem] rounded-[6px] bg-white px-4 py-3 text-pretty text-[18px] leading-[1.5] text-obsidian shadow-anillo [overflow-wrap:anywhere]">
@@ -193,7 +222,20 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
             </div>
 
             <div className={columnaCls}>
-              <p className={parrafoCls}>{s1.nota}</p>
+              {/* Qué es ejemplo y qué ya es real, de frente; el último párrafo lleva la liga a cómo funciona. */}
+              {s1.nota.map((n, i) => (
+                <p key={n} className={`${parrafoCls} ${i === 0 ? 'font-semibold' : ''}`}>
+                  {n}
+                  {i === s1.nota.length - 1 ? (
+                    <>
+                      {' '}
+                      <Link href={s1.notaLiga.href} className="liga">
+                        {s1.notaLiga.label}
+                      </Link>
+                    </>
+                  ) : null}
+                </p>
+              ))}
 
               <h3 className={`${h3Cls} mt-14`}>{s1.manosH}</h3>
               <p className={parrafoCls}>{s1.manosIntro}</p>
@@ -247,11 +289,40 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
                       <dd className="mt-1 text-pretty">{p.importa}</dd>
                     </div>
                   </dl>
+                  {/* «Así se ve»: <details> nativo, cerrado; sin JavaScript y Ctrl+F encuentra el texto. */}
+                  {p.asi ? (
+                    <details className="group text-[18px] leading-[1.55] text-obsidian md:col-start-2">
+                      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 font-semibold [&::-webkit-details-marker]:hidden">
+                        <span aria-hidden className="inline-block transition-transform group-open:rotate-90">
+                          &rsaquo;
+                        </span>
+                        <span className="liga !font-semibold">{s2.rotuloAsi}</span>
+                      </summary>
+                      <p className="mb-1 mt-1 border-l border-obsidian pl-4 text-pretty">{p.asi}</p>
+                    </details>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+
+            {/* Un día de este equipo: la hora y qué pasa. Solo lo que corre hoy. */}
+            <h3 id={s2.dia.id} className={`${h3Cls} mt-14 scroll-mt-20`}>
+              {s2.dia.h}
+            </h3>
+            <p className={`${parrafoCls} !mt-3`}>{s2.dia.intro}</p>
+            <ol className="mt-6 divide-y divide-linea border-y border-linea">
+              {s2.dia.momentos.map((m) => (
+                <li key={m.hora} className="grid gap-y-1 py-4 text-[18px] leading-[1.55] text-obsidian md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-12">
+                  <span className="font-semibold tabular-nums">{m.hora}</span>
+                  <span className="text-pretty">{m.que}</span>
                 </li>
               ))}
             </ol>
 
             <div className={columnaCls}>
+              <h3 className={`${h3Cls} mt-14`}>{s2.dirige.h}</h3>
+              <Renglones items={s2.dirige.items} />
+
               <h3 className={`${h3Cls} mt-14`}>{s2.faltaH}</h3>
               <Renglones items={s2.falta} />
 
@@ -284,9 +355,26 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
               </Link>
             </p>
           </section>
+
+          {/* E. Preguntas del dueño: respuestas cortas, a la vista, solo con hechos ya publicados en el sitio. */}
+          <section id={t.preguntas.id} aria-labelledby={`${t.preguntas.id}-h`} className={seccionCls}>
+            <div className={columnaCls}>
+              <h2 id={`${t.preguntas.id}-h`} className={h2Cls}>
+                {t.preguntas.h2}
+              </h2>
+              <dl className="mt-8 divide-y divide-linea border-y border-linea">
+                {t.preguntas.items.map((q) => (
+                  <div key={q.p} className="py-5">
+                    <dt className="text-balance text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] text-obsidian">{q.p}</dt>
+                    <dd className="mt-2 text-pretty text-[18px] leading-[1.55] text-obsidian">{q.r}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
         </Wrap>
 
-        {/* E. Cierre: la única banda azul de la página, con un solo botón. */}
+        {/* F. Cierre: la única banda azul de la página, con un solo botón. */}
         <section aria-labelledby="cierre-h" className="banda py-[clamp(64px,8vw,112px)]">
           <Wrap>
             <div className={columnaCls}>
