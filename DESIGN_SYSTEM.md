@@ -32,8 +32,6 @@ bandas, el único color es el de estado.
 | `electrico` / `--azul-electrico` → `--banda` | `#1414E6` | **solo** el fondo de las bandas a todo lo ancho (`.banda`) y la imagen al compartir. Nunca texto sobre blanco, ligas, bordes ni íconos |
 | `--banda-texto` | `#ffffff` | texto, ceja, ligas, contornos y foco dentro de la banda (9.2:1 sobre `#1414E6`) |
 | `--banda-boton-texto` | `#0F0F78` | texto del botón blanco dentro de la banda |
-| `--marino` | `#050536` | **solo** el fondo del héroe de la portada (`.banda-noche`): la variante oscura de la misma serie de anuncios |
-| `--lavanda` | `#B4B4F0` | la sugerencia del campo del héroe y el tono bajo de sus engranes; nunca texto que deba leerse |
 | `tinta`, `obsidian`, `azul`, `azul-boton` | `#171717` | titulares, botón lleno, ligas, marcadores, la barra de aviso, la tarjeta invertida, burbuja del agente |
 | `charcoal`, `hierro`, `cuerpo`, `azul-fuerte` | `#171717` | cuerpo de texto, descripciones de tarjeta, enlaces de la barra |
 | `linea`, `hair`, `control` | `#171717` | **toda** línea que se ve: 1 px en tinta (filo de la barra, divisores, contornos) |
@@ -125,7 +123,6 @@ Dos familias, las dos del paquete `geist` (OFL), self-hosted por `next/font` y *
 | 1 | Tarjeta | `#ffffff` + contorno negro 1 px | tarjetas, campos, `.cli`, pestañas, burbuja del cliente |
 | 2 | Tinta | `#171717`, texto blanco | `.tarjeta-negra` («La idea»), la barra de aviso, la pestaña abierta, la burbuja del agente |
 | 2 | Banda | `--banda` (`#1414E6`), texto blanco | `.banda` a todo lo ancho: «Te encuentran.» y el cierre |
-| 2 | Banda noche | `--marino` (`#050536`), texto blanco | `.banda .banda-noche`: solo el héroe de la portada |
 
 - Regla de anidado: **máximo dos niveles de contorno** en cualquier parte (p. ej. panel de la pestaña →
   burbuja). Lo de adentro de un panel con contorno (la muestra «EJEMPLO», el buscador, el resultado, el
@@ -137,13 +134,10 @@ Dos familias, las dos del paquete `geist` (OFL), self-hosted por `next/font` y *
   `.liga`, `.sello`, `.eyebrow`, los contornos interiores (`border-linea/hair/obsidian`), `.campo` (contorno
   blanco), checkbox, label del formulario y foco: todo en blanco pleno. Variantes: `.banda-aviso` (la barra
   delgada de arriba, en tinta: solo reasigna `--banda`) y `.banda-cierre` (botón en TINTA con texto blanco,
-  hover `#000`, para que no se confunda con el campo blanco) y `.banda-noche` (el héroe: reasigna `--banda` a
-  `--marino`; botón blanco macizo con texto marino y campo en contorno blanco, sin relleno, con letra blanca
-  y sugerencia en `--lavanda`). Si un verificador corre dentro, su resultado sale en un panel blanco con los
-  colores de siempre.
-- **Ritmo**: blanco → banda → blanco … → banda. Nunca dos bandas seguidas (entre el héroe marino y la banda
-  azul va el cintillo blanco del caso); el cambio es en seco (sin degradado). Ninguna otra sección lleva
-  fondo azul. Quedan derogadas «una tarjeta invertida por pantalla» y
+  hover `#000`, para que no se confunda con el campo blanco). Si un verificador corre dentro, su resultado
+  sale en un panel blanco con los colores de siempre.
+- **Ritmo**: blanco → banda → blanco … → banda. Nunca dos bandas seguidas; el cambio es en seco (sin
+  degradado). Ninguna otra sección lleva fondo azul. Quedan derogadas «una tarjeta invertida por pantalla» y
   «sin bandas a todo lo ancho».
 
 ## 5. Componentes (clases en `app/globals.css`)
@@ -192,8 +186,8 @@ Dos familias, las dos del paquete `geist` (OFL), self-hosted por `next/font` y *
 
 El orden de secciones es fijo (lo pidió el dueño): aviso → menú con un botón → tira de logos → héroe con
 campo → «Te encuentran.» → «A fondo» + pestañas «Tu …» → planes → prueba → para quién → método → la idea →
-todo lo que ya funciona → cierre → pie. Ritmo de valor: **tinta** (aviso, delgada) → blanco (menú, logos)
-→ **marino** (héroe) → blanco (cintillo del caso) → **azul** («Te encuentran.») → blanco (de «A fondo» a «Todo lo que ya funciona», con la tarjeta
+todo lo que ya funciona → cierre → pie. Ritmo de valor: **tinta** (aviso, delgada) → blanco (menú, logos,
+héroe) → **azul** («Te encuentran.») → blanco (de «A fondo» a «Todo lo que ya funciona», con la tarjeta
 invertida en tinta de «La idea» como masa oscura a media página) → **azul** (cierre) → blanco (pie).
 
 1. **Aviso** (`BarraAviso`, `.banda .banda-aviso`): banda delgada en TINTA, texto blanco, la liga
@@ -201,14 +195,15 @@ invertida en tinta de «La idea» como masa oscura a media página) → **azul**
 2. **Menú** (`LandingNav portada`): blanco pleno, filo negro de borde a borde, tres enlaces y un botón lleno.
 3. **Tira de logos** (`TiraMarcas`, `data-marcas`): «Trabajamos con» en sello; arte oficial a color de
    cada marca, sin recolorear.
-4. **Héroe** (`Hero`, `.banda .banda-noche`, desde el 7-dic-2026): cartel de la misma serie que «Te
-   encuentran.», en marino a todo lo ancho y con todo en blanco pleno: ceja, h1 en 600 («Implementamos
-   inteligencia artificial / en tu negocio, / en cualquier proceso.», un renglón por frase), «En cualquier
-   industria.» a tamaño de sub en 500, el dato con las cifras en 600, el campo del verificador
-   (`#verificador`, en contorno blanco, con el botón blanco macizo), la oferta con liga a `#planes` y, al
-   pie, los engranes en semitono de puntos de lavanda a blanco (`EngranesHero`, `engranes-puntos-*.webp`), a
-   sangre por abajo. Sin rejilla ni fichas de giros. A 1440×900 y 1280×800 el campo y su botón quedan
-   completos arriba del pliegue. Debajo, el caso (`CasoFranja`) es el cintillo blanco entre los dos carteles.
+4. **Héroe** (`Hero`, blanco; grabado desde el 7-dic-2026): ceja, h1 en 600 («Implementamos inteligencia
+   artificial / en tu negocio, / en cualquier proceso.»), «En cualquier industria.» a tamaño de sub en 500,
+   el dato con las cifras en 600, el campo del verificador (`#verificador`) y la oferta con liga a
+   `#planes`. Lleva su grabado, como «Te encuentran.» y «Empleados digitales»: la máquina diferencial de
+   Babbage (`MotorHero`, `motor-blanco.webp`, tinta sobre el lienzo con `mix-blend-multiply`) y su pie de
+   lámina en `.sello`. Desde 1024 px, dos columnas: texto a la izquierda (alineado a la izquierda) y grabado
+   a la derecha, entero arriba del pliegue; abajo de 1024 px, una columna centrada y el grabado al final.
+   Sin rejilla ni fichas de giros. A 1440×900 y 1280×800 el campo y su botón quedan completos arriba del
+   pliegue; ≥72 px de blanco antes de la banda azul.
 5. **«Te encuentran.»** (`Encuentran`, `.banda`): banda azul a todo lo ancho: ceja, titular y frase en
    blanco, botón blanco con texto `#0F0F78`, el faro en semitono de puntos blancos (`FaroHero noche`,
    `faro-puntos.webp`), plano, sin rayos ni resplandor; debajo la liga a los empleados digitales.

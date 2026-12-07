@@ -55,6 +55,13 @@ export const HERO_OFERTA =
 export const HERO_CAMPO_INTRO = '¿Tienes página web? Mira qué sale de ti en Google:';
 
 /**
+ * Pie de lámina del grabado del héroe (`MotorHero`): qué es y de cuándo, como en un museo. Solo hechos: la lámina
+ * dice «This plate was printed June, 1853». En escritorio va de canto junto al grabado («obra · año»); en celular,
+ * abajo, en dos renglones («obra» / «fecha»).
+ */
+export const HERO_GRABADO_PIE = { obra: 'Máquina diferencial de Babbage', fecha: 'Grabado de 1853', anio: '1853' };
+
+/**
  * Los giros, en el orden y con los textos de Victor (encargo del 2-dic-2026). Desde la pasada 2 del mismo día ya no van
  * en el héroe: solo los usa «Para quién» (los que llevan `href`). `href` solo donde hay una
  * página viva del giro en `app/`. Nunca escuelas ni educación (frontera con otro negocio de Victor), ni giros que no
