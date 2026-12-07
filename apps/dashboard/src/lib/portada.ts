@@ -54,12 +54,6 @@ export const HERO_OFERTA =
  */
 export const HERO_CAMPO_INTRO = '¿Tienes página web? Mira qué sale de ti en Google:';
 
-/**
- * Pie de lámina del grabado del héroe (`MotorHero`): qué es y de cuándo, como en un museo. Solo hechos: la lámina
- * dice «This plate was printed June, 1853». Va bajo la franja del grabado: «obra · fecha» en un renglón; en celular,
- * en dos.
- */
-export const HERO_GRABADO_PIE = { obra: 'Máquina diferencial de Babbage', fecha: 'Grabado de 1853' };
 
 /**
  * Los giros, en el orden y con los textos de Victor (encargo del 2-dic-2026). Desde la pasada 2 del mismo día ya no van

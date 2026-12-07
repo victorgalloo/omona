@@ -23,7 +23,6 @@ import {
   ENCUENTRAN_TITULAR,
   GIROS,
   HERO_CAMPO_INTRO,
-  HERO_GRABADO_PIE,
   HERO_DATO,
   HERO_DESC,
   HERO_SEGURIDAD,
@@ -60,7 +59,7 @@ import { DiagnosticoSaaS } from './DiagnosticoSaaS';
 import { DiagnosticoVisibilidad } from './DiagnosticoVisibilidad';
 import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
-import { MotorHero } from './MotorHero';
+import { IcebergHero } from './IcebergHero';
 import { cartel } from '@/lib/fuentes';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
@@ -794,8 +793,9 @@ function BusquedaLaura() {
  * grabado y botón. Nada de azul ni de gris aquí; el azul empieza en «Te encuentran.».
  * Una columna centrada, como el anuncio del faro. El h1 va en la letra de cartel de los anuncios (`--font-cartel`,
  * Sofia Sans Extra Condensed, peso 500, interlínea 0.97), un renglón por frase desde 1024 px: `7.4vw` ≈ 106 px a 1440
- * (la frase larga mide ~1200 px, dentro de la hoja). Al pie, el grabado de la máquina diferencial de Babbage en franja
- * ancha (`MotorHero`) con su raya y su pie de lámina. Mismas palabras y mismo orden. La hoja sigue en `CasoFranja`.
+ * (la frase larga mide ~1200 px, dentro de la hoja). Al pie, el iceberg (`IcebergHero`): la punta en el blanco de la
+ * hoja y el mar negro a sangre, con los siete tramos de la portada junto a la sonda (Victor: «algo simulando un
+ * iceberg y el conocimiento, artístico conceptual»). Mismas palabras y mismo orden. La hoja sigue en `CasoFranja`.
  */
 const TINTA_HOJA = 'text-black';
 
@@ -846,16 +846,11 @@ export function Hero() {
               Ver planes <Flecha abajo />
             </a>
           </p>
-          {/* El grabado, en franja ancha, cierra el héroe: termina en una raya negra y su pie de lámina. */}
-          <figure className="mx-auto mt-[clamp(36px,4.4vw,64px)] max-w-[1184px]">
-            <MotorHero />
-            <figcaption className="sello border-t border-black pt-3 text-center !text-black sm:text-left">
-              <span className="block sm:inline">{HERO_GRABADO_PIE.obra}</span>
-              <span className="hidden sm:inline"> · </span>
-              <span>{HERO_GRABADO_PIE.fecha}</span>
-            </figcaption>
-          </figure>
         </div>
+      </div>
+      {/* El iceberg cierra el héroe: el blanco de la hoja es su cielo y el mar negro va a sangre. */}
+      <div className="hoja pt-[clamp(20px,2.4vw,36px)]">
+        <IcebergHero />
       </div>
     </header>
   );
@@ -865,12 +860,12 @@ export function Hero() {
  * 2a · Franja del caso SuperLeads (encargo del 3-dic-2026): justo debajo del héroe y antes de la banda azul del faro.
  * En computadora un solo renglón (ceja mono + frase + liga con flecha), en celular dos o tres. No es tarjeta: sin
  * imagen ni logo. Texto en `CASO_FRANJA` (lib/portada.ts). Desde el 7-dic-2026 es el último renglón de la HOJA del
- * héroe (mismo blanco, misma tinta negra), bajo el pie del grabado; después viene la banda azul.
+ * héroe (mismo blanco, misma tinta negra), bajo el mar negro del iceberg; después viene la banda azul.
  */
 export function CasoFranja() {
   return (
     <section data-seccion="caso" aria-label={CASO_FRANJA.ceja}>
-      <div className={`hoja px-[clamp(24px,4vw,48px)] pb-[clamp(56px,6vw,88px)] pt-[clamp(20px,2vw,28px)] ${TINTA_HOJA}`}>
+      <div className={`hoja px-[clamp(24px,4vw,48px)] pb-[clamp(36px,4vw,56px)] pt-[clamp(28px,3vw,44px)] ${TINTA_HOJA}`}>
         <p className="mx-auto flex max-w-[1184px] flex-col items-center gap-y-1.5 text-center text-base lg:flex-row lg:items-baseline lg:justify-start lg:gap-x-5 lg:text-left">
           <span className="sello !text-black">{CASO_FRANJA.ceja}</span>
           <span className="text-pretty">{CASO_FRANJA.texto}</span>

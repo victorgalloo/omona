@@ -187,7 +187,7 @@ Dos familias, las dos del paquete `geist` (OFL), self-hosted por `next/font` y *
 El orden de secciones es fijo (lo pidió el dueño): aviso → menú con un botón → tira de logos → héroe con
 campo → «Te encuentran.» → «A fondo» + pestañas «Tu …» → planes → prueba → para quién → método → la idea →
 todo lo que ya funciona → cierre → pie. Ritmo de valor: **tinta** (aviso, delgada) → blanco (menú, logos)
-→ blanco (la hoja del héroe, en negro pleno) → **azul** («Te encuentran.») → blanco (de «A fondo» a «Todo lo que ya funciona», con la tarjeta
+→ blanco (la hoja del héroe, en negro pleno) → **negro** (el mar del iceberg) → blanco (el caso) → **azul** («Te encuentran.») → blanco (de «A fondo» a «Todo lo que ya funciona», con la tarjeta
 invertida en tinta de «La idea» como masa oscura a media página) → **azul** (cierre) → blanco (pie).
 
 1. **Aviso** (`BarraAviso`, `.banda .banda-aviso`): banda delgada en TINTA, texto blanco, la liga
@@ -197,14 +197,18 @@ invertida en tinta de «La idea» como masa oscura a media página) → **azul**
    cada marca, sin recolorear.
 4. **Héroe** (`Hero` + `CasoFranja`, desde el 7-dic-2026): una HOJA (`.hoja`) en blanco pleno `#FFFFFF`
    con TODO en negro pleno `#000000` (Victor: «negro brillante y fondo blanco brillante»): ceja, h1, cifras,
-   texto, ligas, raya, grabado y botón. Sin azul, sin gris y sin marco. Una columna centrada: ceja, h1 en
-   la letra de cartel de los anuncios (`--font-cartel`, Sofia Sans Extra Condensed a 500, un renglón por
-   frase desde 1024 px), «En cualquier industria.», el dato, el campo del verificador (`#verificador`,
-   contorno negro y botón negro), la oferta con liga a `#planes` y, al pie, el grabado de la máquina
-   diferencial de Babbage en franja ancha (`MotorHero`, `motor-negro.webp`) con su raya y su pie de
-   lámina. El caso (`CasoFranja`) es el último renglón de la hoja. A 1440×900 y 1280×800 el campo y su
-   botón quedan completos arriba del pliegue. Probado antes y cambiado por Victor el mismo día: la misma
-   hoja en gris claro con tinta y marco azules (`c4dbe74`).
+   texto, ligas y botón. Sin azul, sin gris y sin marco. Una columna centrada: ceja, h1 en la letra de
+   cartel de los anuncios (`--font-cartel`, Sofia Sans Extra Condensed a 500, un renglón por frase desde
+   1024 px), «En cualquier industria.», el dato, el campo del verificador (`#verificador`, contorno negro
+   y botón negro) y la oferta con liga a `#planes`. Lo cierra el ICEBERG (`IcebergHero`, Victor: «algo
+   simulando un iceberg y el conocimiento, artístico conceptual»): la punta chica en rayas negras sobre el
+   blanco de la hoja y, bajo la línea del agua, el mar en negro pleno A SANGRE con la masa enorme en rayas
+   blancas que adelgazan con la profundidad. Una sola familia de rayas, horizontales; el grosor es la luz.
+   Desde 768 px lleva a la derecha una sonda con los siete tramos (`TRAMOS[].tu`); en celular va solo el
+   dibujo. Es dibujo propio (`~/Recursos-Omona/anuncios/iceberg/web.py`). El caso (`CasoFranja`) es el
+   renglón blanco entre el mar negro y la banda azul. A 1440×900 y 1280×800 el campo y su botón quedan
+   completos arriba del pliegue. Probado antes y cambiado por Victor el mismo día: hoja gris con tinta y
+   marco azules (`c4dbe74`) y el grabado de la máquina diferencial de Babbage (`005b282`, `746051a`).
 5. **«Te encuentran.»** (`Encuentran`, `.banda`): banda azul a todo lo ancho: ceja, titular y frase en
    blanco, botón blanco con texto `#0F0F78`, el faro en semitono de puntos blancos (`FaroHero noche`,
    `faro-puntos.webp`), plano, sin rayos ni resplandor; debajo la liga a los empleados digitales.
