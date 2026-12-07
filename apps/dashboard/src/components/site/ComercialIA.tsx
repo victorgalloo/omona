@@ -37,7 +37,7 @@ const T = {
     other: { href: '/en/commercial-ai', label: 'English (US)' },
     eyebrow: 'Negocios latinos en Estados Unidos · español e inglés',
     h1: 'Tu WhatsApp bilingüe le contesta a cada cliente en menos de un minuto, antes de que se vaya con otro.',
-    sub: 'De 593 negocios de grupos de comercio latinos que revisamos, casi 9 de cada 10 no te dejan escribirles y recibir respuesta al momento. Un chatbot te contesta y ya. Un agente tiene manos. Por su cuenta puede recordar citas, buscar clientes o cuadrar facturas. Los que te ponemos contestan por WhatsApp, tu página o texto, confirman citas, le vuelven a escribir al que dejó de contestar y te pasan al cliente listo para cerrar. Te lo dejamos funcionando y tú no configuras nada. No nos vamos: lo vigilamos todos los días y cuidamos que dé resultado. Nuestro fuerte son las ventas, no la tecnología.',
+    sub: 'De 593 negocios de grupos de comercio latinos que revisamos, casi 9 de cada 10 no te dejan escribirles y recibir respuesta al momento. Un chatbot te contesta y ya. Un agente tiene manos. Por su cuenta puede recordar citas, buscar clientes o cuadrar facturas. Los que te ponemos contestan por WhatsApp, tu página o texto, y confirman citas. Le vuelven a escribir al que dejó de contestar y te pasan al cliente listo para cerrar. Te lo dejamos funcionando y tú no configuras nada. No nos vamos: lo vigilamos todos los días y cuidamos que dé resultado. Nuestro fuerte son las ventas, no la tecnología.',
     subSeguridad: { texto: 'Como un agente entra a tu WhatsApp y a tu correo, lo cuidamos:', liga: 'mira cómo.' },
     ctaPrimary: 'Escríbenos: revisamos cómo vendes y te damos precio →',
     ctaSecondary: 'Guía: contestar en español e inglés al momento →',
