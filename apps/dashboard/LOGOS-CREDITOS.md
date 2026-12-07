@@ -73,11 +73,14 @@ on white it keeps the engraving with drawn rays behind it.
 - **License:** CC0 (public domain).
 - **Source:** https://commons.wikimedia.org/wiki/File:Vuurtoren_van_Blankenberge,_RP-P-1910-3985.jpg
 
-## Máquina diferencial del héroe (`public/portada/motor-blanco.webp`; `src/components/site/MotorHero.tsx`)
+## Máquina diferencial del héroe (`public/portada/motor-azul.webp`; `src/components/site/MotorHero.tsx`)
 - **Obra:** «Impression from a woodcut of a small portion of Mr. Babbage's Difference Engine No. 1», grabado en madera sobre un dibujo de B. H. Babbage, impreso en junio de 1853. Frontispicio de Charles Babbage, «Passages from the Life of a Philosopher», Londres, 1864.
 - **Licencia:** dominio público.
 - **Source:** https://archive.org/details/passagesfromlife00babb (hoja n7)
-- **Cambios:** se quitaron la firma, la raya de base y el pie; papel llevado a blanco.
+- **Cambios:** recorte de la parte de arriba de la máquina, papel llevado a blanco y tinta pasada a azul.
+
+## Letra del titular del héroe (`src/app/fonts/SofiaSansExtraCondensed-latin.woff2`)
+- Sofia Sans Extra Condensed, de Lettersoup. **Licencia:** SIL Open Font License 1.1 (texto en `src/app/fonts/SofiaSansExtraCondensed-OFL.txt`). Recorte latino del archivo variable.
 
 ## Buzo de la sección «Empleados digitales» (`public/portada/buzo-blanco.webp`)
 Dos láminas de Louis Figuier, «Les Merveilles de la science», tomo 4, París, c. 1870. Dominio público (Wikimedia Commons).

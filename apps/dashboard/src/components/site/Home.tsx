@@ -61,6 +61,7 @@ import { DiagnosticoVisibilidad } from './DiagnosticoVisibilidad';
 import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
 import { MotorHero } from './MotorHero';
+import { cartel } from '@/lib/fuentes';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
 type Pr = {
@@ -785,95 +786,100 @@ function BusquedaLaura() {
  * más de blanco antes de la banda azul. Tamaños con `!` donde una clase de globals.css (`.sello`, `.md h1`) les ganaría.
  *
  * 7-dic-2026 (Victor: «modifica el header para que tenga la misma aura que el de te encuentran y empleados
- * digitales»; a la primera entrega, en banda marino con engranes de foto: «Puedes hacerlo mejor»). Lo que da el aura a
- * esas dos secciones es el grabado del siglo XIX, y el héroe no tenía ninguno. Ahora lleva el suyo: la máquina
- * diferencial de Babbage (`MotorHero`), en tinta sobre el lienzo, con su pie de lámina (de canto en escritorio). Desde 1024 px son dos columnas
- * como en «Empleados digitales»: el texto a la izquierda, alineado a la izquierda, y el grabado a la derecha, entero
- * y arriba del pliegue (alineado arriba con la ceja; cabe sobre el botón flotante de WhatsApp a 1440×900 y 1280×800). El h1 baja a `clamp(44px,4.3vw,62px)` y la primera frase se parte en dos renglones parejos
- * («Implementamos / inteligencia artificial», ~9.4 em ≈ 583 px a 62 px, dentro de la columna de ~640). Abajo de 1024 px
- * sigue la columna centrada de siempre y el grabado cierra el héroe. Mismas palabras y mismo orden.
+ * digitales»; a dos entregas dijo «Puedes hacerlo mejor» y mandó de referencia una portada toda en azul sobre papel gris
+ * claro, con titular condensado enorme, centrado, y el arte en franja ancha; guardada en
+ * `~/.hermes/omona/diseno/2026-12-07-heroe-cartel/ref-victor-3.jpg`). El héroe es una HOJA (`.hoja`, gris claro) puesta
+ * sobre el azul de las bandas, que asoma como marco y sigue sin corte hasta «Te encuentran.». En la hoja todo va en
+ * tinta azul: ceja, h1, cifras, ligas y botón en `electrico`; el texto corrido en el marino `--banda-boton-texto`.
+ * Una columna centrada, como el anuncio del faro. El h1 va en la letra de cartel de los anuncios (`--font-cartel`,
+ * Sofia Sans Extra Condensed, peso 500, interlínea 0.97), un renglón por frase desde 1024 px: `7.4vw` ≈ 106 px a 1440
+ * (la frase larga mide ~1200 px, dentro de la hoja). Al pie, el grabado de la máquina diferencial de Babbage en franja
+ * ancha (`MotorHero`) con su raya y su pie de lámina. Mismas palabras y mismo orden. La hoja sigue en `CasoFranja`.
  */
+const MARCO = 'px-[clamp(10px,2.4vw,36px)]';
+const TINTA_HOJA = 'text-[color:var(--banda-boton-texto)]';
+
 export function Hero() {
   return (
-    <header data-seccion="heroe" className="pb-[clamp(56px,5.5vw,80px)] pt-[clamp(22px,2.6vw,40px)]">
-      <Wrap>
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(340px,29.5vw,430px)] lg:items-start lg:gap-x-[clamp(40px,5vw,72px)]">
-          <div className="text-center lg:text-left">
-            <p className="sello font-medium text-obsidian !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
-            <h1 className="mt-[14px] text-[length:clamp(32px,5.4vw,56px)] !leading-[1.02] !tracking-[-0.05em] text-obsidian lg:mt-[18px] lg:text-[length:clamp(44px,4.3vw,62px)]">
-              {HERO_FRASES.map((f, i) => (
-                <Fragment key={f}>
-                  {i > 0 ? ' ' : null}
-                  <span className="block text-balance">{f}</span>
-                </Fragment>
-              ))}
-            </h1>
-            <p className="mx-auto mt-[clamp(14px,1.4vw,18px)] text-balance text-sub font-medium text-obsidian lg:mx-0">{HERO_GIROS_INTRO}</p>
-            {/* Orden del pitch: el dato va antes de «verlo» (el campo). El dato propio, en tinta, con las cifras en 600. */}
-            <p className="mx-auto mt-[clamp(20px,2vw,28px)] max-w-[62ch] text-pretty text-base leading-[1.5] text-obsidian lg:mx-0 lg:max-w-[56ch]">
-              {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
-                i % 2 ? (
-                  <strong key={i} className="whitespace-nowrap font-semibold text-obsidian">
-                    {s}
-                  </strong>
-                ) : (
-                  s
-                ),
-              )}{' '}
-              <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap text-base">
-                {HERO_DATO.fuente.label}
-              </Link>
-            </p>
-            {/* Se empieza desde el héroe: el campo del verificador de visibilidad, con el mismo botón de toda la página
-                (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
-            <div className="mx-auto mt-[clamp(18px,2.2vw,32px)] max-w-[600px] text-left lg:mx-0">
-              {/* Puente entre «implementa IA» y el campo: por dónde se empieza (misma idea que `HERO_DESC`). */}
-              <p className="mb-2.5 text-balance text-center text-base font-semibold text-obsidian lg:text-left">{HERO_CAMPO_INTRO}</p>
-              <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
-            </div>
-            {/* El precio va DESPUÉS de lo que se puede usar (orden del pitch) y manda a la sección de planes. */}
-            <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] max-w-[62ch] text-pretty text-base leading-[1.5] text-obsidian lg:mx-0 lg:max-w-[56ch]">
-              {HERO_OFERTA}{' '}
-              <a href="#planes" className="liga whitespace-nowrap">
-                Ver planes <Flecha abajo />
-              </a>
-            </p>
+    <header data-seccion="heroe" className={`bg-[var(--banda)] pt-[clamp(10px,2.4vw,36px)] ${MARCO}`}>
+      <div className={`hoja rounded-t-[2px] px-[clamp(14px,4vw,48px)] pt-[clamp(20px,2.6vw,40px)] text-center ${TINTA_HOJA}`}>
+        <div className="mx-auto max-w-[1184px]">
+          <p className="sello font-medium !text-electrico !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
+          <h1
+            style={{ fontFamily: 'var(--font-cartel), "Arial Narrow", sans-serif', fontWeight: 500 }}
+            className={`${cartel.variable} mt-[clamp(10px,1.2vw,16px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[0.97] !tracking-[0] text-electrico lg:text-[length:clamp(72px,7.4vw,112px)]`}
+          >
+            {HERO_FRASES.map((f, i) => (
+              <Fragment key={f}>
+                {i > 0 ? ' ' : null}
+                <span className="block text-balance lg:whitespace-nowrap">{f}</span>
+              </Fragment>
+            ))}
+          </h1>
+          <p className="mx-auto mt-[clamp(14px,1.4vw,18px)] text-balance text-sub font-medium text-electrico">{HERO_GIROS_INTRO}</p>
+          {/* Orden del pitch: el dato va antes de «verlo» (el campo). Las cifras en 600 y en azul pleno. */}
+          <p className="mx-auto mt-[clamp(14px,1.6vw,22px)] max-w-[760px] text-balance text-base leading-[1.5]">
+            {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
+              i % 2 ? (
+                <strong key={i} className="whitespace-nowrap font-semibold text-electrico">
+                  {s}
+                </strong>
+              ) : (
+                s
+              ),
+            )}{' '}
+            <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap text-base !text-electrico">
+              {HERO_DATO.fuente.label}
+            </Link>
+          </p>
+          {/* Se empieza desde el héroe: el campo del verificador de visibilidad, con el mismo botón de toda la página
+              (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
+          <div className="mx-auto mt-[clamp(14px,1.8vw,24px)] max-w-[600px] text-left">
+            {/* Puente entre «implementa IA» y el campo: por dónde se empieza (misma idea que `HERO_DESC`). */}
+            <p className="mb-2.5 text-balance text-center text-base font-semibold text-electrico">{HERO_CAMPO_INTRO}</p>
+            <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
           </div>
-          {/* El grabado: a la derecha en escritorio (arriba del pliegue); en celular cierra el héroe. */}
-          <figure className="relative mx-auto mt-12 w-[min(260px,70vw)] lg:mx-0 lg:mt-0 lg:w-full">
+          {/* El precio va DESPUÉS de lo que se puede usar (orden del pitch) y manda a la sección de planes. */}
+          <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] max-w-[760px] text-balance text-base leading-[1.5]">
+            {HERO_OFERTA}{' '}
+            <a href="#planes" className="liga whitespace-nowrap !text-electrico">
+              Ver planes <Flecha abajo />
+            </a>
+          </p>
+          {/* El grabado, en franja ancha, cierra el héroe: termina en una raya azul y su pie de lámina. */}
+          <figure className="mx-auto mt-[clamp(36px,4.4vw,64px)] max-w-[1184px]">
             <MotorHero />
-            {/* Pie de lámina. En escritorio va de canto, de abajo hacia arriba, en el margen que el grabado deja a la
-                izquierda bajo la manivela (ahí no lo pisa el botón flotante de WhatsApp). En celular, abajo y centrado. */}
-            <figcaption className="sello -mx-6 mt-4 whitespace-nowrap text-center lg:absolute lg:mx-0 lg:bottom-[1.4%] lg:left-[-1.5%] lg:mt-0 lg:rotate-180 lg:whitespace-nowrap lg:text-left lg:[writing-mode:vertical-rl]">
-              <span className="block lg:inline">{HERO_GRABADO_PIE.obra}</span>
-              <span className="lg:hidden">{HERO_GRABADO_PIE.fecha}</span>
-              <span className="hidden lg:inline"> · {HERO_GRABADO_PIE.anio}</span>
+            <figcaption className="sello border-t border-electrico pt-3 text-center !text-electrico sm:text-left">
+              <span className="block sm:inline">{HERO_GRABADO_PIE.obra}</span>
+              <span className="hidden sm:inline"> · </span>
+              <span>{HERO_GRABADO_PIE.fecha}</span>
             </figcaption>
           </figure>
         </div>
-      </Wrap>
+      </div>
     </header>
   );
 }
 
 /**
  * 2a · Franja del caso SuperLeads (encargo del 3-dic-2026): justo debajo del héroe y antes de la banda azul del faro.
- * Delgada, fondo blanco, línea de 1 px arriba y abajo; en computadora un solo renglón (ceja mono + frase + liga con
- * flecha), en celular dos o tres. No es tarjeta: sin imagen ni logo. Texto en `CASO_FRANJA` (lib/portada.ts). El
- * `pb` deja blanco antes de la banda (el héroe pide 72 px o más antes del azul).
+ * En computadora un solo renglón (ceja mono + frase + liga con flecha), en celular dos o tres. No es tarjeta: sin
+ * imagen ni logo. Texto en `CASO_FRANJA` (lib/portada.ts). Desde el 7-dic-2026 es el último renglón de la HOJA del
+ * héroe (mismo marco azul, mismo gris, misma tinta azul): cierra la hoja con sus esquinas de abajo, y el azul del
+ * marco sigue hasta «Te encuentran.» sin blanco en medio.
  */
 export function CasoFranja() {
   return (
-    <section data-seccion="caso" aria-label={CASO_FRANJA.ceja} className="pb-[clamp(56px,5.5vw,80px)]">
-      <Wrap>
-        <p className="flex flex-col gap-y-1.5 border-y border-linea py-4 text-base text-obsidian lg:flex-row lg:items-baseline lg:justify-center lg:gap-x-5">
-          <span className="sello">{CASO_FRANJA.ceja}</span>
+    <section data-seccion="caso" aria-label={CASO_FRANJA.ceja} className={`bg-[var(--banda)] ${MARCO}`}>
+      <div className={`hoja rounded-b-[2px] px-[clamp(14px,4vw,48px)] pb-[clamp(28px,3vw,44px)] pt-[clamp(20px,2vw,28px)] ${TINTA_HOJA}`}>
+        <p className="mx-auto flex max-w-[1184px] flex-col items-center gap-y-1.5 text-center text-base lg:flex-row lg:items-baseline lg:justify-start lg:gap-x-5 lg:text-left">
+          <span className="sello !text-electrico">{CASO_FRANJA.ceja}</span>
           <span className="text-pretty">{CASO_FRANJA.texto}</span>
-          <Link href={CASO_FRANJA.liga.href} className="liga inline-flex w-fit items-center gap-1.5 whitespace-nowrap font-medium">
+          <Link href={CASO_FRANJA.liga.href} className="liga inline-flex w-fit items-center gap-1.5 whitespace-nowrap font-medium !text-electrico lg:ml-auto">
             {CASO_FRANJA.liga.label} <Flecha />
           </Link>
         </p>
-      </Wrap>
+      </div>
     </section>
   );
 }

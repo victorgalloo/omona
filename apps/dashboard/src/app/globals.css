@@ -143,6 +143,8 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
     --azul-electrico: #1414E6;
     /* La banda: cambiar el color de TODAS las bandas es cambiar `--banda`. Blanco sobre #1414E6 = 9.2:1. */
     --banda: var(--azul-electrico);
+    /* La hoja del héroe (7-dic-2026): gris claro de papel sobre el azul de las bandas. Solo en `.hoja`. */
+    --hoja: #F1F1F4;
     --banda-texto: #FFFFFF;
     --banda-boton-texto: #0F0F78;
     --hierro: #171717;
@@ -1148,6 +1150,19 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 }
 .cierre-negro { border-radius: 6px; }
 .banda-aviso { --banda: var(--tinta); --banda-boton-texto: var(--tinta); }
+
+/* ── Hoja del héroe: papel gris claro sobre el azul, todo en tinta azul. El color de cada texto lo pone el
+   componente (`text-electrico` / `--banda-boton-texto`); aquí solo lo que vive dentro del formulario del
+   verificador: botón azul macizo (al pasar el cursor, marino) y campo blanco con contorno azul. El panel de
+   resultado queda fuera del <form> y conserva sus colores. ── */
+.hoja { background: var(--hoja); }
+/* El h1 de la hoja va en la letra de cartel, a 500 (`.md h1` fuerza 600 con !important; condensada a 600 se empasta). */
+.md .hoja h1, .hoja h1 { font-weight: 500 !important; letter-spacing: 0; }
+.hoja form .btn-fill,
+.hoja form .btn-fill:disabled { background: var(--azul-electrico); color: #FFFFFF; box-shadow: none; }
+.hoja form .btn-fill:not(:disabled):hover { background: var(--banda-boton-texto); color: #FFFFFF; box-shadow: none; }
+.hoja form .campo { border-color: var(--azul-electrico); }
+.hoja form .campo:focus-within { outline-color: var(--azul-electrico); border-color: var(--azul-electrico); }
 :is(.banda, .banda-tinta, .cierre-negro) :is(.sello, .eyebrow, .mono-label, .sello-tenue, .eyebrow-muted, .liga) { color: var(--banda-texto); }
 :is(.banda, .banda-tinta, .cierre-negro) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--banda-texto); }
 :is(.banda, .banda-tinta, .cierre-negro) .btn-fill,

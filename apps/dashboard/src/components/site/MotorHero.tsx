@@ -1,30 +1,35 @@
-import Image from 'next/image';
-
 /**
- * El grabado del héroe (7-dic-2026; Victor: «que tenga la misma aura que el de te encuentran y empleados digitales»):
- * la máquina diferencial de Charles Babbage, la primera máquina hecha para hacer cuentas sola. Grabado en madera de
- * 1853 sobre un dibujo de B. H. Babbage, frontispicio de «Passages from the Life of a Philosopher» (1864). Dominio
- * público; ver LOGOS-CREDITOS.md. Es de la misma familia que el faro y el buzo: grabado del siglo XIX, en tinta.
+ * El grabado del héroe (7-dic-2026): la máquina diferencial de Charles Babbage, la primera máquina hecha para hacer
+ * cuentas sola. Grabado en madera de 1853 sobre un dibujo de B. H. Babbage, frontispicio de «Passages from the Life
+ * of a Philosopher» (1864). Dominio público; ver LOGOS-CREDITOS.md. Decorativo: no lleva texto alternativo.
  *
- * - `/portada/motor-blanco.webp` (1040 × 1355) trae el papel en 255 y la tinta en #171717, con su raya de suelo y sin la firma.
- * - `mix-blend-multiply`: el blanco del papel desaparece contra el lienzo, igual que en el buzo.
- * - Va con `priority`: en escritorio está arriba del pliegue, junto al titular.
- * - Lo genera `web.py` del taller (`~/Recursos-Omona/anuncios/motor/`). En líneas blancas sobre la banda azul se
- *   probó y no sirve: el rayado fino se vuelve bruma y vibra.
+ * Va como franja ancha al pie de la hoja del héroe, casi a tamaño real: la manivela, los engranes, la placa
+ * «CALCULATION COMPLETE» y las primeras ruedas de cifras, que se leen. Tinta azul (`#1414E6`) horneada en el archivo
+ * sobre blanco 255; `mix-blend-multiply` deja pasar el gris claro de la hoja.
+ *
+ * - Desde 640 px: `/portada/motor-azul.webp`, 2200 × 1137 (se pinta a 1184 de ancho como máximo). El corte de abajo
+ *   cae bajo una placa horizontal de la máquina.
+ * - Celular: `/portada/motor-azul-movil.webp`, 760 × 660: recorte propio con la columna del centro (la de la placa) y
+ *   la de la derecha, hasta el pilar derecho. A lo ancho completo las ruedas de cifras quedarían de 4 px.
+ * - `<picture>` a mano (como el faro) y sin carga perezosa: baja un solo archivo y su borde de arriba ya asoma en
+ *   la primera pantalla.
+ * - Los genera `web.py` del taller (`~/Recursos-Omona/anuncios/motor/`).
  */
 export function MotorHero({ className = '' }: { className?: string }) {
   return (
-    <div aria-hidden className={`aspect-[1040/1355] ${className}`}>
-      <Image
-        src="/portada/motor-blanco.webp"
-        alt=""
-        width={1040}
-        height={1355}
-        priority
-        sizes="(min-width: 1024px) 430px, 260px"
-        className="h-full w-full select-none mix-blend-multiply"
-        draggable={false}
-      />
+    <div aria-hidden className={className}>
+      <picture>
+        <source media="(max-width: 639px)" srcSet="/portada/motor-azul-movil.webp" width={760} height={660} />
+        <img
+          src="/portada/motor-azul.webp"
+          alt=""
+          width={2200}
+          height={1137}
+          decoding="async"
+          className="block h-auto w-full select-none mix-blend-multiply"
+          draggable={false}
+        />
+      </picture>
     </div>
   );
 }
