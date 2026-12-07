@@ -11,7 +11,8 @@
  *
  * Cifras de construcción (medición 26 y 28-nov-2026, cámaras hispanas FWHCC TX +
  * SHCCNJ NJ): 75 portadas activas (embudo) y 71 con texto (precios); 69 con
- * correo y sitio (lectura tipo aseguradora, medicion_seguro_us.json).
+ * correo y sitio (lectura tipo aseguradora, medicion_seguro_us.json). Pago en línea
+ * y financiamiento: 7-dic-2026, mismos 75 (medicion_pago_contratistas.json).
  * Si se re-mide, se cambian aquí y en /llms*.txt.
  */
 
@@ -81,7 +82,7 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
     sub: 'Para plomeros, técnicos de HVAC, electricistas, roofers y remodeladores latinos que están en la obra cuando suena el teléfono: el cliente recibe respuesta en español o en inglés en menos de 60 segundos, el agente pregunta lo necesario para el estimado sin inventar precios y te pasa el trabajo con un resumen.',
     ctaTool: { href: '/verificador-embudo-bilingue', label: 'Mide tu sitio gratis →' },
     ctaMail: { href: MAIL_ES, label: 'Escribir a Victor →' },
-    dataEyebrow: 'Medición propia · 75 sitios de contratistas hispanos en EE. UU. (nov 2026)',
+    dataEyebrow: 'Medición propia · 75 sitios de contratistas hispanos en EE. UU. (nov–dic 2026)',
     dataSub:
       'Lectura pasiva de las portadas públicas de los miembros de construcción y oficios de las cámaras hispanas de Fort Worth (TX) y New Jersey, sin enviar formularios:',
     metrics: [
@@ -91,6 +92,9 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
       ['12 %', 'ofrece el sitio en español y en inglés (9 de 75); en toda la muestra, 25.5 %'],
       ['90.1 %', 'no publica ninguna fuente de precio (64 de 71 sitios con texto)'],
       ['38.0 %', 'pide cotización a la medida (27 de 71); ninguno promete quién ni cuándo contesta'],
+      ['2.7 %', 'tiene WhatsApp en su portada (2 de 75, 26-nov-2026); ninguno con el mensaje ya escrito'],
+      ['2.7 %', 'deja pagar una factura en línea desde su portada (2 de 75, 7-dic-2026)'],
+      ['14.7 %', 'ofrece financiamiento o pagos a plazos (11 de 75, 7-dic-2026)'],
     ],
     dataNota:
       'Los chats que se cargan solo con JavaScript no se ven en el HTML: las cifras de canal inmediato son un piso. Detalle por sitio privado; aquí solo agregados.',
@@ -229,7 +233,7 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
     sub: 'For plumbing, HVAC, electrical, roofing and remodeling contractors who are on a job when the phone rings: every lead gets a reply in English or Spanish in under 60 seconds, the agent asks what the estimate needs without inventing prices, and hands you the job with a summary.',
     ctaTool: { href: '/en/speed-to-lead-checker', label: 'Check your website free →' },
     ctaMail: { href: MAIL_EN, label: 'Email Victor →' },
-    dataEyebrow: 'Original data · 75 Hispanic contractor websites in the US (Nov 2026)',
+    dataEyebrow: 'Original data · 75 Hispanic contractor websites in the US (Nov–Dec 2026)',
     dataSub:
       'Passive read of the public homepages of construction and trades members of the Fort Worth (TX) and New Jersey Hispanic chambers, no forms submitted:',
     metrics: [
@@ -239,6 +243,9 @@ export const CONTRATISTAS: Record<GiroLang, GiroTexto> = {
       ['12%', 'offer the site in both Spanish and English (9 of 75); 25.5% across the full sample'],
       ['90.1%', 'publish no public price source (64 of 71 sites with text)'],
       ['38.0%', 'ask for a custom quote (27 of 71); none promise who answers or when'],
+      ['2.7%', 'have WhatsApp on their homepage (2 of 75, Nov 26, 2026); none with the message already written'],
+      ['2.7%', 'let customers pay an invoice online from their homepage (2 of 75, Dec 7, 2026)'],
+      ['14.7%', 'offer financing or payment plans (11 of 75, Dec 7, 2026)'],
     ],
     dataNota:
       'Chat widgets injected only by JavaScript are not visible in the HTML, so instant-channel figures are a floor. Per-site detail stays private; only aggregates are published.',
