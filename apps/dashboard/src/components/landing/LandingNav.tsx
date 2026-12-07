@@ -19,24 +19,26 @@ import { Logo } from '../shared/Logo';
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor, no un
  * producto. Sin Demo, sin Aplicar, sin «Cómo trabajo». v2: + Ahora (/now).
  * 24-nov-2026: + Seguridad (/seguridad, /en/security): servicio defensivo de la empresa.
+ * 7-dic-2026: + Showroom (/showroom, /en/showroom), primera. Con ella, ocho enlaces + «Agendar llamada» + el botón
+ * ya no cabían en los 1184 px útiles a 1280 (≈1234 px en español): sale Ahora/Now de la barra (sigue en el pie).
  */
 const LINKS = {
   es: [
+    { href: '/showroom', label: 'Showroom' },
     { href: '/comercial-ia', label: 'Comercial + IA' },
     { href: '/seguridad', label: 'Seguridad IA' },
     { href: '/#verificador', label: 'Diagnóstico' },
     { href: '/open-source', label: 'Open source' },
     { href: '/blog', label: 'Notas' },
-    { href: '/now', label: 'Ahora' },
     { href: '/about', label: 'About' },
   ],
   en: [
+    { href: '/en/showroom', label: 'Showroom' },
     { href: '/en/commercial-ai', label: 'Commercial + AI' },
     { href: '/en/security', label: 'AI Security' },
     { href: '/en/speed-to-lead-checker', label: 'Diagnostic' },
     { href: '/en/open-source', label: 'Open source' },
     { href: '/blog', label: 'Notes' },
-    { href: '/now', label: 'Now' },
     { href: '/about', label: 'About' },
   ],
 };

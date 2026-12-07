@@ -297,8 +297,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
-    // Caso SuperLeads y su índice (encargo del 3-dic-2026), cada pareja con hreflang recíproco.
+    // Caso SuperLeads y su índice (encargo del 3-dic-2026) y el Showroom (7-dic-2026), cada pareja con hreflang recíproco.
     ...[
+      ['/showroom', '/en/showroom', 0.9],
       ['/casos/superleads', '/en/case-studies/superleads', 0.9],
       ['/casos', '/en/case-studies', 0.7],
     ].flatMap(([es, en, priority]) =>
