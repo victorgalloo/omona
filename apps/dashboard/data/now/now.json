@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:00:23.132Z",
+  "generatedAt": "2026-12-07T14:00:28.126Z",
   "updated": "2026-12-06",
   "foco": [
     {
@@ -19,6 +19,38 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-06",
+      "kind": "nota",
+      "es": "\"Link de WhatsApp: cómo crearlo con mensaje y QR\"",
+      "en": "\"Link de WhatsApp: cómo crearlo con mensaje y QR\" (note in Spanish)",
+      "url": "https://omona.tech/blog/como-crear-link-de-whatsapp-con-mensaje",
+      "ref": "nota:como-crear-link-de-whatsapp-con-mensaje"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "nota",
+      "es": "\"How to create a WhatsApp QR code for business\"",
+      "en": "\"How to create a WhatsApp QR code for business\" (note in Spanish)",
+      "url": "https://omona.tech/blog/how-to-create-whatsapp-qr-code-for-business",
+      "ref": "nota:how-to-create-whatsapp-qr-code-for-business"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "nota",
+      "es": "No-Show and Cancellation Policy Templates",
+      "en": "No-Show and Cancellation Policy Templates (note in Spanish)",
+      "url": "https://omona.tech/blog/no-show-policy-template",
+      "ref": "nota:no-show-policy-template"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "nota",
+      "es": "\"Políticas de cancelación para tu negocio\"",
+      "en": "\"Políticas de cancelación para tu negocio\" (note in Spanish)",
+      "url": "https://omona.tech/blog/politicas-de-cancelacion-para-negocios",
+      "ref": "nota:politicas-de-cancelacion-para-negocios"
+    },
     {
       "date": "2026-12-06",
       "kind": "nota",
@@ -306,38 +338,6 @@
       "en": "Recepcionista bilingüe con IA en 60 segundos (note in Spanish)",
       "url": "https://omona.tech/blog/recepcionista-bilingue-ia-negocios-latinos",
       "ref": "nota:recepcionista-bilingue-ia-negocios-latinos"
-    },
-    {
-      "date": "2026-11-26",
-      "kind": "nota",
-      "es": "Wire fraud & ACH fraud: small business guide",
-      "en": "Wire fraud & ACH fraud: small business guide (note in Spanish)",
-      "url": "https://omona.tech/blog/wire-fraud-ach-fraud-small-business",
-      "ref": "nota:wire-fraud-ach-fraud-small-business"
-    },
-    {
-      "date": "2026-11-25",
-      "kind": "pr",
-      "es": "Abrí agentcore-samples#2413: fix(registry): call batch_get_discoverable_registry_record in the end-to-end sample",
-      "en": "Opened agentcore-samples#2413: fix(registry): call batch_get_discoverable_registry_record in the end-to-end sample",
-      "url": "https://github.com/awslabs/agentcore-samples/pull/2413",
-      "ref": "awslabs/agentcore-samples#2413"
-    },
-    {
-      "date": "2026-11-25",
-      "kind": "nota",
-      "es": "Cabeceras de seguridad web: medimos 304 sitios",
-      "en": "Cabeceras de seguridad web: medimos 304 sitios (note in Spanish)",
-      "url": "https://omona.tech/blog/cabeceras-seguridad-web-pymes-mexico",
-      "ref": "nota:cabeceras-seguridad-web-pymes-mexico"
-    },
-    {
-      "date": "2026-11-25",
-      "kind": "nota",
-      "es": "Ciberseguridad para negocios latinos en EE.UU.",
-      "en": "Ciberseguridad para negocios latinos en EE.UU. (note in Spanish)",
-      "url": "https://omona.tech/blog/ciberseguridad-negocios-latinos-estados-unidos",
-      "ref": "nota:ciberseguridad-negocios-latinos-estados-unidos"
     }
   ]
 }
