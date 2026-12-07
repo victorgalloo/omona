@@ -25,8 +25,10 @@ const IC3 = 'https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf';
 const ligaCls = 'text-azul underline underline-offset-4 transition-colors hover:text-azul-fuerte';
 const h2Cls = 'text-titular-chico font-semibold text-obsidian';
 
-// Negocio ficticio: así llega registros.txt para Google Workspace (generar.py lo arma con el DNS real del cliente).
-const MUESTRA_REGISTROS = `; techosrivera-ejemplo.com · Google Workspace
+// Negocio ficticio: salida tal cual de `generar.py --muestra` y `generar.py --muestra en` (entrega/p-002).
+// generar.py arma el mismo archivo con el DNS real del cliente; si cambias el formato allá, regenera aquí.
+const MUESTRA_REGISTROS = {
+  es: `; techosrivera-ejemplo.com · Google Workspace
 ; SPF: 1 de 10 consultas
 techosrivera-ejemplo.com.  TXT  "v=spf1 include:_spf.google.com ~all"
 
@@ -35,8 +37,20 @@ _dmarc.techosrivera-ejemplo.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@techo
 ; Paso 2 · a los 14 días  → p=quarantine
 ; Paso 3 · a los 45 días  → p=reject
 
-; DKIM: lo genera Google en tu consola (selector google);
-; el kit trae los clics exactos.`;
+; DKIM: lo genera Google en tu consola (selector google):
+; los clics exactos están en instalar.md.`,
+  en: `; techosrivera-ejemplo.com · Google Workspace
+; SPF: 1 of 10 lookups
+techosrivera-ejemplo.com.  TXT  "v=spf1 include:_spf.google.com ~all"
+
+; Step 1 · from today
+_dmarc.techosrivera-ejemplo.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@techosrivera-ejemplo.com; adkim=r; aspf=r; fo=1"
+; Step 2 · after 14 days  → p=quarantine
+; Step 3 · after 45 days  → p=reject
+
+; DKIM: Google creates it in your admin console (selector google):
+; the exact clicks are in install.md.`,
+};
 
 const T = {
   es: {
@@ -183,7 +197,7 @@ const T = {
       ['Urgency or secrecy = stop.', 'If anyone pushes ("today", "don\'t tell anyone", "I\'m in a meeting"), the payment stops and the owner is told.'],
       ['If the money already left:', 'call the bank right away and ask them to try to recall the wire, file at ic3.gov the same day and warn the real vendor through a known number.'],
     ],
-    registrosH: 'registros.txt (sample)',
+    registrosH: 'dns-records.txt (sample)',
     comoH: 'How it is delivered',
     como: [
       ['1', 'Request your kit', 'Fill in the form below with your domain and your email provider.'],
@@ -339,7 +353,7 @@ export function KitAntiDesvioPage({ lang }: { lang: Lang }) {
               </figure>
               <figure className="min-w-0 border-y border-hair">
                 <figcaption className="mono-label border-b border-hair py-2 text-graphite">{t.registrosH}</figcaption>
-                <pre className="overflow-x-auto py-3 font-mono text-base leading-[1.55] text-obsidian">{MUESTRA_REGISTROS}</pre>
+                <pre className="overflow-x-auto py-3 font-mono text-base leading-[1.55] text-obsidian">{MUESTRA_REGISTROS[lang]}</pre>
               </figure>
             </div>
           </div>
