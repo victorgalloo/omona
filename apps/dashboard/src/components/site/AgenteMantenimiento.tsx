@@ -419,6 +419,11 @@ export function AgenteMantenimientoPage({ lang }: { lang: Lang }) {
                 {t.citas.label} →
               </Link>
             </p>
+            <p className="mt-3 text-base text-stone">
+              <Link href={t.limpieza.href} className="liga">
+                {t.limpieza.label} →
+              </Link>
+            </p>
           </div>
         </section>
       </main>

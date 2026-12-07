@@ -1,0 +1,217 @@
+{
+ "fecha_recorte": "2026-12-06",
+ "lunes": "2026-12-07",
+ "lunes_txt": {
+  "es": "lunes 7 de diciembre",
+  "en": "Monday, December 7"
+ },
+ "rotulo": {
+  "es": "Avisos reales de SAM.gov del domingo 6 de diciembre de 2026; pueden ya estar cerrados.",
+  "en": "Real SAM.gov notices from Sunday, December 6, 2026; they may already be closed."
+ },
+ "ejemplos": [
+  {
+   "estado": "NE",
+   "por_que_estado": {
+    "es": "Usamos Nebraska porque ese día era el estado con más trabajos distintos de limpieza comercial (2). Texas tenía 0.",
+    "en": "We used Nebraska because that day it had the most distinct commercial cleaning jobs (2). Texas had 0."
+   },
+   "cliente": {
+    "negocio": "Limpieza Estrella",
+    "giro": "limpieza",
+    "estado": "NE",
+    "zona": "Nebraska",
+    "tamano": "6-20"
+   },
+   "correo": {
+    "asunto": {
+     "es": "Tus licitaciones de la semana · lunes 7 de diciembre",
+     "en": "Your bids this week · Monday, December 7"
+    },
+    "encabezado": {
+     "es": "Hola, Limpieza Estrella. Esto encontramos esta semana en Nebraska: 1 por decidir ya, 1 que te caben y 0 que dejamos fuera.",
+     "en": "Hi, Limpieza Estrella. Here's what we found in Nebraska this week: 1 to decide now, 1 that fit your size and 0 we left out."
+    },
+    "secciones": {
+     "urgentes": {
+      "es": "Cierran en 7 días o menos, o piden visita",
+      "en": "Closing within 7 days, or site visit required"
+     },
+     "caben": {
+      "es": "Te caben",
+      "en": "Fit your size"
+     },
+     "descartadas": {
+      "es": "Las dejamos fuera (y por qué)",
+      "en": "We left these out (and why)"
+     }
+    },
+    "urgentes": [
+     {
+      "id": "bea5c47dc93547f5a410da2609424d49",
+      "titulo": "Janitorial Services for the Hastings WFO",
+      "agencia": "NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION",
+      "lugar": "Hastings, NE",
+      "giro": "limpieza",
+      "cierre": "2026-12-14",
+      "cierre_es": "lunes 14 de diciembre",
+      "cierre_en": "Monday, December 14",
+      "liga": "https://sam.gov/workspace/contract/opp/bea5c47dc93547f5a410da2609424d49/view",
+      "renglon_es": "Cierra el lunes 14 de diciembre · Visita: no lo dice el aviso · Fianza: no lo dice el aviso · Salario prevaleciente: no lo dice el aviso · Solo para negocios chicos · Pies cuadrados: no lo dice el aviso (vienen en los anexos)",
+      "renglon_en": "Closes Monday, December 14 · Site visit: not in the notice · Bond: not in the notice · Prevailing wage: not in the notice · Small business set-aside · Square feet: not in the notice (see the attachments)"
+     }
+    ],
+    "caben": [
+     {
+      "id": "ddac24a334254775b2d839de3bf55759",
+      "titulo": "1305M327Q0066 Janitorial Services for the North Platte, NE Weather Forecast Office",
+      "agencia": "NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION",
+      "lugar": "North Platte, NE",
+      "giro": "limpieza",
+      "cierre": "2026-12-17",
+      "cierre_es": "jueves 17 de diciembre",
+      "cierre_en": "Thursday, December 17",
+      "liga": "https://sam.gov/workspace/contract/opp/ddac24a334254775b2d839de3bf55759/view",
+      "renglon_es": "Cierra el jueves 17 de diciembre · Visita: no lo dice el aviso · Fianza: no lo dice el aviso · Salario prevaleciente: no lo dice el aviso · Solo para negocios chicos · Pies cuadrados: no lo dice el aviso (vienen en los anexos)",
+      "renglon_en": "Closes Thursday, December 17 · Site visit: not in the notice · Bond: not in the notice · Prevailing wage: not in the notice · Small business set-aside · Square feet: not in the notice (see the attachments)"
+     }
+    ],
+    "descartadas": [],
+    "fuera_zona": 12,
+    "fuera_zona_txt": {
+     "es": "Hubo 12 avisos más de limpieza o jardinería en otros estados: no te los mandamos.",
+     "en": "There were 12 more cleaning or landscaping notices in other states: we didn't send them."
+    },
+    "vacio": null,
+    "carta": {
+     "es": "Carta de interés lista para «Janitorial Services for the Hastings WFO»\n\nA quien corresponda en National Oceanic and Atmospheric Administration:\n\nLimpieza Estrella tiene interés en la licitación «Janitorial Services for the Hastings WFO» (número 1305M327Q0054).\nSomos un negocio chico de limpieza en Nebraska.\nPedimos los anexos del trabajo y la fecha de la visita al sitio para enviar nuestra propuesta antes del lunes 14 de diciembre.\n\nAtentamente,\nLimpieza Estrella",
+     "en": "Letter of interest ready for “Janitorial Services for the Hastings WFO”\n\nTo whom it may concern at National Oceanic and Atmospheric Administration:\n\nLimpieza Estrella is interested in “Janitorial Services for the Hastings WFO” (solicitation 1305M327Q0054).\nWe are a small janitorial services business in Nebraska.\nPlease share the attachments and the site visit date so we can submit our proposal before Monday, December 14.\n\nSincerely,\nLimpieza Estrella"
+    },
+    "pie": {
+     "es": "Cada aviso lleva su liga oficial: confirma ahí fechas y requisitos. No presentamos ofertas por ti ni hablamos con la agencia. Dejamos fuera escuelas, distritos escolares, colegios y universidades.",
+     "en": "Each notice has its official link: confirm dates and requirements there. We don't submit bids for you or talk to the agency. We leave out schools, school districts, colleges and universities."
+    },
+    "filtrados": {
+     "vencidos": 422,
+     "tipo": 10,
+     "extranjero": 18,
+     "sin_estado": 27,
+     "duplicados": 11
+    }
+   }
+  },
+  {
+   "estado": "MA",
+   "por_que_estado": {
+    "es": "Usamos Massachusetts porque ese día era el estado con más trabajos distintos de jardinería (3). Texas tenía 0.",
+    "en": "We used Massachusetts because that day it had the most distinct landscaping jobs (3). Texas had 0."
+   },
+   "cliente": {
+    "negocio": "Jardines del Valle",
+    "giro": "jardineria",
+    "estado": "MA",
+    "zona": "Massachusetts",
+    "tamano": "6-20"
+   },
+   "correo": {
+    "asunto": {
+     "es": "Tus licitaciones de la semana · lunes 7 de diciembre",
+     "en": "Your bids this week · Monday, December 7"
+    },
+    "encabezado": {
+     "es": "Hola, Jardines del Valle. Esto encontramos esta semana en Massachusetts: 1 por decidir ya, 0 que te caben y 2 que dejamos fuera.",
+     "en": "Hi, Jardines del Valle. Here's what we found in Massachusetts this week: 1 to decide now, 0 that fit your size and 2 we left out."
+    },
+    "secciones": {
+     "urgentes": {
+      "es": "Cierran en 7 días o menos, o piden visita",
+      "en": "Closing within 7 days, or site visit required"
+     },
+     "caben": {
+      "es": "Te caben",
+      "en": "Fit your size"
+     },
+     "descartadas": {
+      "es": "Las dejamos fuera (y por qué)",
+      "en": "We left these out (and why)"
+     }
+    },
+    "urgentes": [
+     {
+      "id": "9d1be2bd0dd64b0c8cf8ee976cda5eb1",
+      "titulo": "USCG District Northeast Snow Plowing and Ice Management",
+      "agencia": "US COAST GUARD",
+      "lugar": "Boston, MA",
+      "giro": "jardineria",
+      "cierre": "2026-12-07",
+      "cierre_es": "lunes 7 de diciembre",
+      "cierre_en": "Monday, December 7",
+      "liga": "https://sam.gov/workspace/contract/opp/9d1be2bd0dd64b0c8cf8ee976cda5eb1/view",
+      "renglon_es": "Cierra el lunes 7 de diciembre · Visita al sitio: el aviso la menciona, revisa la fecha · Fianza: no lo dice el aviso · Salario prevaleciente: no lo dice el aviso · Abierta a cualquier negocio",
+      "marca_es": "Ojo: es de quitar nieve, no de jardín",
+      "renglon_en": "Closes Monday, December 7 · Site visit: the notice mentions one, check the date · Bond: not in the notice · Prevailing wage: not in the notice · Open to any business",
+      "marca_en": "Heads up: it's snow removal, not landscaping"
+     }
+    ],
+    "caben": [],
+    "descartadas": [
+     {
+      "id": "305c04cafc104691b1d24a66821ce940",
+      "titulo": "Snow Removal and Salting Annual Maintenance with 4 (1-year) Option periods at the Crescent House",
+      "agencia": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "lugar": "Lowell, MA",
+      "giro": "jardineria",
+      "cierre": "2026-12-11",
+      "cierre_es": "viernes 11 de diciembre",
+      "cierre_en": "Friday, December 11",
+      "liga": "https://sam.gov/workspace/contract/opp/305c04cafc104691b1d24a66821ce940/view",
+      "renglon_es": "Cierra el viernes 11 de diciembre · Visita: no lo dice el aviso · Fianza: no lo dice el aviso · Salario prevaleciente: no lo dice el aviso · Solo para negocios de veteranos con discapacidad (SDVOSB)",
+      "marca_es": "Ojo: es de quitar nieve, no de jardín",
+      "renglon_en": "Closes Friday, December 11 · Site visit: not in the notice · Bond: not in the notice · Prevailing wage: not in the notice · Set aside for service-disabled veteran-owned businesses (SDVOSB)",
+      "marca_en": "Heads up: it's snow removal, not landscaping",
+      "motivo_es": "Es solo para negocios de veteranos con discapacidad (SDVOSB)",
+      "motivo_en": "It's set aside for service-disabled veteran-owned businesses (SDVOSB)"
+     },
+     {
+      "id": "43ce9915174e47f180ce2bc0e703db25",
+      "titulo": "SOD Installation Services Massachusetts National Cemetery",
+      "agencia": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "lugar": "Bourne, MA",
+      "giro": "jardineria",
+      "cierre": "2027-01-04",
+      "cierre_es": "lunes 4 de enero",
+      "cierre_en": "Monday, January 4",
+      "liga": "https://sam.gov/workspace/contract/opp/43ce9915174e47f180ce2bc0e703db25/view",
+      "renglon_es": "Cierra el lunes 4 de enero · Visita: no lo dice el aviso · Fianza: no lo dice el aviso · Salario prevaleciente: no lo dice el aviso · Solo para negocios de veteranos con discapacidad (SDVOSB)",
+      "marca_es": "Es de un panteón",
+      "renglon_en": "Closes Monday, January 4 · Site visit: not in the notice · Bond: not in the notice · Prevailing wage: not in the notice · Set aside for service-disabled veteran-owned businesses (SDVOSB)",
+      "marca_en": "It's at a cemetery",
+      "motivo_es": "Es solo para negocios de veteranos con discapacidad (SDVOSB)",
+      "motivo_en": "It's set aside for service-disabled veteran-owned businesses (SDVOSB)"
+     }
+    ],
+    "fuera_zona": 14,
+    "fuera_zona_txt": {
+     "es": "Hubo 14 avisos más de limpieza o jardinería en otros estados: no te los mandamos.",
+     "en": "There were 14 more cleaning or landscaping notices in other states: we didn't send them."
+    },
+    "vacio": null,
+    "carta": {
+     "es": "Carta de interés lista para «USCG District Northeast Snow Plowing and Ice Management»\n\nA quien corresponda en US Coast Guard:\n\nJardines del Valle tiene interés en la licitación «USCG District Northeast Snow Plowing and Ice Management» (número 70ZL1427Q0000002).\nSomos un negocio chico de mantenimiento de jardines en Massachusetts.\nPedimos los anexos del trabajo y la fecha de la visita al sitio para enviar nuestra propuesta antes del lunes 7 de diciembre.\n\nAtentamente,\nJardines del Valle",
+     "en": "Letter of interest ready for “USCG District Northeast Snow Plowing and Ice Management”\n\nTo whom it may concern at US Coast Guard:\n\nJardines del Valle is interested in “USCG District Northeast Snow Plowing and Ice Management” (solicitation 70ZL1427Q0000002).\nWe are a small grounds maintenance business in Massachusetts.\nPlease share the attachments and the site visit date so we can submit our proposal before Monday, December 7.\n\nSincerely,\nJardines del Valle"
+    },
+    "pie": {
+     "es": "Cada aviso lleva su liga oficial: confirma ahí fechas y requisitos. No presentamos ofertas por ti ni hablamos con la agencia. Dejamos fuera escuelas, distritos escolares, colegios y universidades.",
+     "en": "Each notice has its official link: confirm dates and requirements there. We don't submit bids for you or talk to the agency. We leave out schools, school districts, colleges and universities."
+    },
+    "filtrados": {
+     "vencidos": 572,
+     "tipo": 9,
+     "extranjero": 4,
+     "sin_estado": 21,
+     "duplicados": 8
+    }
+   }
+  }
+ ]
+}

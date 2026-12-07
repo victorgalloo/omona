@@ -236,6 +236,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-contratos-de-limpieza', '/en/how-to-get-cleaning-contracts'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agente-contratos-de-limpieza`,
+          'es-US': `${baseUrl}/agente-contratos-de-limpieza`,
+          'en-US': `${baseUrl}/en/how-to-get-cleaning-contracts`,
+          en: `${baseUrl}/en/how-to-get-cleaning-contracts`,
+          'x-default': `${baseUrl}/agente-contratos-de-limpieza`,
+        },
+      },
+    })),
     ...['/agente-documentos-taxes', '/en/tax-organizer-agent'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

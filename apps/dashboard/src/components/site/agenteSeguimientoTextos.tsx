@@ -133,6 +133,7 @@ export const T = {
     otro: { href: EN_PATH, label: 'English version' },
     cobranza: { href: '/agente-recordatorio-de-pago', label: 'Agente de recordatorio de pago por WhatsApp' },
     mantenimiento: { href: '/agente-contratos-mantenimiento', label: 'Agente de contratos de mantenimiento' },
+    limpieza: { href: '/agente-contratos-de-limpieza', label: 'Agente de contratos de limpieza y jardinería' },
     taxes: { href: '/agente-documentos-taxes', label: 'Agente de documentos para hacer taxes' },
   },
   en: {
@@ -238,6 +239,7 @@ export const T = {
     otro: { href: ES_PATH, label: 'Versión en español' },
     cobranza: { href: '/en/invoice-reminder-agent', label: 'Invoice Reminder Agent' },
     mantenimiento: { href: '/en/hvac-maintenance-agreement', label: 'HVAC Maintenance Agreement Agent' },
+    limpieza: { href: '/en/how-to-get-cleaning-contracts', label: 'Cleaning Contracts Agent' },
     taxes: { href: '/en/tax-organizer-agent', label: 'Tax Organizer and Missing Documents Agent' },
   },
 };

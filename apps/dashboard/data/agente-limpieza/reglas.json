@@ -1,0 +1,850 @@
+{
+ "_nota": "p-015 «Agente de contratos de limpieza y jardinería». Reglas que leen IGUAL la herramienta gratis (src/lib/limpieza.ts) y la entrega (~/.hermes/omona/pmf/entrega/p-015/motor.py). Cambia una regla aquí, nunca en el TSX ni en el .py.",
+ "fuentes": {
+  "sam_archivo": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv?privacy=Public",
+  "sam_espejo": "https://falextracts.s3.amazonaws.com/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv",
+  "sam_pagina": "https://sam.gov/data-services/Contract%20Opportunities/datagov?privacy=Public",
+  "sam_terminos": "https://sam.gov/about/terms-of-use",
+  "tasa": "https://www.reddit.com/r/sweatystartup/comments/1qpbmih/",
+  "locales": [],
+  "locales_nota": "Páginas de compras de ciudad o condado: solo si su página pública no pide cuenta y sus términos no lo prohíben. Se agregan aquí, una por una, con su liga y la liga de sus términos, al dar de alta a un cliente de esa zona. Nunca agregadores (BidNet, DemandStar, Bid Banana, EasBid) ni las páginas de búsqueda de sam.gov."
+ },
+ "def": {
+  "tasa": 3500,
+  "costo_hora": "22.50",
+  "insumos": 5,
+  "margen": 85,
+  "noches": 5,
+  "personas": 2,
+  "turno": "4",
+  "horas_visita": "4",
+  "visitas_mes": 4
+ },
+ "semanas_mes_cent": 433,
+ "giros": [
+  {
+   "id": "limpieza",
+   "es": "Limpieza comercial",
+   "en": "Commercial cleaning",
+   "naics": "561720",
+   "servicio": {
+    "es": "limpieza",
+    "en": "janitorial services"
+   },
+   "unidad": {
+    "es": "noche",
+    "en": "night"
+   },
+   "unidades": {
+    "es": "noches",
+    "en": "nights"
+   },
+   "incluye": {
+    "es": [
+     "Vaciar botes de basura y cambiar bolsas",
+     "Barrer, trapear y aspirar pisos",
+     "Limpiar y surtir baños",
+     "Limpiar escritorios, mesas y áreas comunes",
+     "Limpiar cocinetas y quitar huellas de vidrios y puertas"
+    ],
+    "en": [
+     "Empty trash and replace liners",
+     "Sweep, mop and vacuum floors",
+     "Clean and restock restrooms",
+     "Wipe desks, tables and common areas",
+     "Clean break rooms and spot-clean glass and doors"
+    ]
+   }
+  },
+  {
+   "id": "jardineria",
+   "es": "Jardinería",
+   "en": "Landscaping",
+   "naics": "561730",
+   "servicio": {
+    "es": "mantenimiento de jardines",
+    "en": "grounds maintenance"
+   },
+   "unidad": {
+    "es": "visita",
+    "en": "visit"
+   },
+   "unidades": {
+    "es": "visitas",
+    "en": "visits"
+   },
+   "incluye": {
+    "es": [
+     "Cortar el pasto y orillar",
+     "Soplar y recoger hojas y basura del área",
+     "Recortar arbustos y setos",
+     "Quitar hierba mala de camellones y jardineras",
+     "Revisar el riego y avisar si algo falla"
+    ],
+    "en": [
+     "Mow and edge turf",
+     "Blow and pick up leaves and litter",
+     "Trim shrubs and hedges",
+     "Remove weeds from beds and medians",
+     "Check irrigation and report problems"
+    ]
+   }
+  }
+ ],
+ "opciones": {
+  "fianza": [
+   {
+    "id": "no",
+    "es": "No pide fianza",
+    "en": "No bond required"
+   },
+   {
+    "id": "tengo",
+    "es": "Pide fianza y ya la tengo",
+    "en": "Bond required, I have one"
+   },
+   {
+    "id": "falta",
+    "es": "Pide fianza y no la tengo",
+    "en": "Bond required, I don't have one"
+   },
+   {
+    "id": "nose",
+    "es": "No sé",
+    "en": "Not sure"
+   }
+  ],
+  "seguro": [
+   {
+    "id": "no",
+    "es": "No dice de seguro",
+    "en": "No insurance listed"
+   },
+   {
+    "id": "tengo",
+    "es": "Pide seguro y ya lo tengo",
+    "en": "Insurance required, I have it"
+   },
+   {
+    "id": "falta",
+    "es": "Pide seguro y no lo tengo",
+    "en": "Insurance required, I don't have it"
+   }
+  ],
+  "salario": [
+   {
+    "id": "no",
+    "es": "No pide salario prevaleciente",
+    "en": "No prevailing wage"
+   },
+   {
+    "id": "si",
+    "es": "Sí pide salario prevaleciente",
+    "en": "Prevailing wage required"
+   },
+   {
+    "id": "nose",
+    "es": "No sé",
+    "en": "Not sure"
+   }
+  ],
+  "registro": [
+   {
+    "id": "si",
+    "es": "Ya estoy registrado como proveedor",
+    "en": "I'm already registered as a vendor"
+   },
+   {
+    "id": "no",
+    "es": "Todavía no me registro",
+    "en": "Not registered yet"
+   }
+  ]
+ },
+ "ligas": {
+  "fianza": {
+   "url": "https://www.sba.gov/funding-programs/surety-bonds",
+   "es": "Fianzas para negocios chicos (SBA, la oficina del gobierno para negocios chicos)",
+   "en": "Surety bonds for small businesses (SBA)"
+  },
+  "salario": {
+   "url": "https://sam.gov/content/wage-determinations",
+   "es": "Tablas de salario que pide el gobierno, por condado (SAM.gov)",
+   "en": "Wage determinations by county (SAM.gov)"
+  },
+  "registro": {
+   "url": "https://sam.gov/content/entity-registration",
+   "es": "Registro gratis como proveedor del gobierno federal (SAM.gov)",
+   "en": "Free federal vendor registration (SAM.gov)"
+  },
+  "w9": {
+   "url": "https://www.irs.gov/forms-pubs/about-form-w-9",
+   "es": "Formulario W-9 del IRS (tus datos de contribuyente)",
+   "en": "IRS Form W-9"
+  },
+  "seguro": {
+   "url": "https://www.sba.gov/business-guide/launch-your-business/get-business-insurance",
+   "es": "Qué seguro necesita tu negocio (SBA)",
+   "en": "Get business insurance (SBA)"
+  }
+ },
+ "veredictos": {
+  "si": {
+   "es": "Sí le entraría: vale la pena leer el paquete completo.",
+   "en": "Worth a shot: read the full bid package."
+  },
+  "cuidado": {
+   "es": "Con cuidado: resuelve esto antes de entrarle.",
+   "en": "Careful: sort this out before you bid."
+  },
+  "no": {
+   "es": "Así no te conviene.",
+   "en": "Not worth it as it stands."
+  }
+ },
+ "motivos": {
+  "cierra_paso": {
+   "nivel": "no",
+   "es": "La fecha límite ya pasó.",
+   "en": "The deadline already passed."
+  },
+  "visita_paso": {
+   "nivel": "no",
+   "es": "La visita obligatoria ya pasó: sin ella no te reciben la oferta.",
+   "en": "The mandatory site visit already passed: without it your bid won't count."
+  },
+  "cuadrilla": {
+   "nivel": "no",
+   "es": "No te alcanza la gente: necesitas {necesitas} horas por {unidad} y tienes {tienes}.",
+   "en": "Your crew is short: you need {necesitas} hours per {unidad} and you have {tienes}."
+  },
+  "cierra_pronto": {
+   "nivel": "cuidado",
+   "es": "Cierra en {dias} días ({fecha}).",
+   "en": "It closes in {dias} days ({fecha})."
+  },
+  "visita_pronto": {
+   "nivel": "cuidado",
+   "es": "Aparta la visita obligatoria: es el {fecha}.",
+   "en": "Book the mandatory site visit: it's on {fecha}."
+  },
+  "fianza_falta": {
+   "nivel": "cuidado",
+   "es": "Pide fianza (bond: un seguro que respalda que cumplirás) y no la tienes.",
+   "en": "It asks for a bond and you don't have one."
+  },
+  "fianza_nose": {
+   "nivel": "cuidado",
+   "es": "Busca en el paquete si pide fianza (bond).",
+   "en": "Check the package for a bond requirement."
+  },
+  "seguro_falta": {
+   "nivel": "cuidado",
+   "es": "Pide seguro y no lo tienes.",
+   "en": "It asks for insurance and you don't have it."
+  },
+  "salario_si": {
+   "nivel": "cuidado",
+   "es": "Pide salario prevaleciente (un pago mínimo por hora que fija el gobierno): revisa que tu costo por hora lo cubra.",
+   "en": "Prevailing wage applies (a minimum hourly pay set by the government): make sure your hourly cost covers it."
+  },
+  "salario_nose": {
+   "nivel": "cuidado",
+   "es": "Busca en el paquete si pide salario prevaleciente.",
+   "en": "Check the package for prevailing wage."
+  },
+  "registro_no": {
+   "nivel": "cuidado",
+   "es": "Regístrate como proveedor antes de la fecha límite. Es gratis.",
+   "en": "Register as a vendor before the deadline. It's free."
+  }
+ },
+ "falta": {
+  "registro": {
+   "es": "Registrarte como proveedor (gratis)",
+   "en": "Register as a vendor (free)"
+  },
+  "w9": {
+   "es": "Tener lista tu W-9",
+   "en": "Have your W-9 ready"
+  },
+  "seguro": {
+   "es": "Conseguir el seguro que piden",
+   "en": "Get the insurance they ask for"
+  },
+  "fianza": {
+   "es": "Conseguir la fianza (bond)",
+   "en": "Get the bond"
+  },
+  "salario": {
+   "es": "Revisar la tabla de salarios de tu condado",
+   "en": "Check your county's wage determination"
+  }
+ },
+ "cuenta": {
+  "limpieza": {
+   "es": [
+    "{pies} pies cuadrados ÷ {tasa} por hora por persona = {hn} horas por noche",
+    "{hn} horas × {noches} noches × 4.33 semanas = {hm} horas al mes",
+    "{hm} horas × {costo} la hora = {mano} de mano de obra",
+    "Insumos {insumos} % = {ins}",
+    "Precio mínimo para no perder: {minimo} al mes",
+    "Con tu margen de {margen} %: {precio} al mes ({por_unidad} por noche, {por_pie} por pie cuadrado al mes)"
+   ],
+   "en": [
+    "{pies} sq ft ÷ {tasa} per hour per person = {hn} hours per night",
+    "{hn} hours × {noches} nights × 4.33 weeks = {hm} hours a month",
+    "{hm} hours × {costo} an hour = {mano} in labor",
+    "Supplies {insumos}% = {ins}",
+    "Lowest price that doesn't lose money: {minimo} a month",
+    "With your {margen}% markup: {precio} a month ({por_unidad} per night, {por_pie} per sq ft a month)"
+   ]
+  },
+  "jardineria": {
+   "es": [
+    "{hv} horas por visita × {visitas} visitas = {hm} horas al mes",
+    "{hm} horas × {costo} la hora = {mano} de mano de obra",
+    "Insumos y gasolina {insumos} % = {ins}",
+    "Precio mínimo para no perder: {minimo} al mes",
+    "Con tu margen de {margen} %: {precio} al mes ({por_unidad} por visita)"
+   ],
+   "en": [
+    "{hv} hours per visit × {visitas} visits = {hm} hours a month",
+    "{hm} hours × {costo} an hour = {mano} in labor",
+    "Supplies and fuel {insumos}% = {ins}",
+    "Lowest price that doesn't lose money: {minimo} a month",
+    "With your {margen}% markup: {precio} a month ({por_unidad} per visit)"
+   ]
+  }
+ },
+ "propuesta": {
+  "es": [
+   "PROPUESTA DE {servicio_mayus}",
+   "",
+   "Para: {agencia}",
+   "Trabajo: {titulo}",
+   "De: {negocio}",
+   "",
+   "Qué incluye, cada {unidad}:",
+   "{incluye}",
+   "",
+   "{periodo}: {frecuencia}.",
+   "Precio: {precio} al mes ({por_unidad} por {unidad}).",
+   "El precio incluye mano de obra e insumos.",
+   "",
+   "Pedimos visitar el lugar antes de firmar para confirmar medidas y horarios.",
+   "Adjuntamos nuestra W-9, nuestro seguro y nuestro registro como proveedor.",
+   "",
+   "Atentamente,",
+   "{negocio}"
+  ],
+  "en": [
+   "{servicio_mayus} PROPOSAL",
+   "",
+   "To: {agencia}",
+   "Job: {titulo}",
+   "From: {negocio}",
+   "",
+   "Scope, each {unidad}:",
+   "{incluye}",
+   "",
+   "{periodo}: {frecuencia}.",
+   "Price: {precio} a month ({por_unidad} per {unidad}).",
+   "Price includes labor and supplies.",
+   "",
+   "We ask to walk the site before signing to confirm measurements and hours.",
+   "Attached: our W-9, certificate of insurance and vendor registration.",
+   "",
+   "Sincerely,",
+   "{negocio}"
+  ]
+ },
+ "periodo": {
+  "limpieza": {
+   "es": "Noches por semana",
+   "en": "Nights per week"
+  },
+  "jardineria": {
+   "es": "Visitas al mes",
+   "en": "Visits per month"
+  }
+ },
+ "vacio": {
+  "agencia": {
+   "es": "[quién compra]",
+   "en": "[buyer]"
+  },
+  "titulo": {
+   "es": "[nombre de la licitación]",
+   "en": "[bid name]"
+  },
+  "negocio": {
+   "es": "[tu negocio]",
+   "en": "[your business]"
+  }
+ },
+ "meses": {
+  "es": [
+   "enero",
+   "febrero",
+   "marzo",
+   "abril",
+   "mayo",
+   "junio",
+   "julio",
+   "agosto",
+   "septiembre",
+   "octubre",
+   "noviembre",
+   "diciembre"
+  ],
+  "en": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ]
+ },
+ "dias_semana": {
+  "es": [
+   "lunes",
+   "martes",
+   "miércoles",
+   "jueves",
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "en": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday",
+   "Sunday"
+  ]
+ },
+ "agente": {
+  "naics": {
+   "561720": "limpieza",
+   "561730": "jardineria"
+  },
+  "tipos": [
+   "Solicitation",
+   "Combined Synopsis/Solicitation"
+  ],
+  "escuelas": [
+   "\\bschools?\\b",
+   "\\bisd\\b",
+   "\\busd\\b",
+   "\\bschool district\\b",
+   "\\bdistrict schools?\\b",
+   "\\bboard of education\\b",
+   "\\beducation(al)?\\b",
+   "\\buniversit(y|ies)\\b",
+   "\\bcolleges?\\b",
+   "\\bacadem(y|ies)\\b",
+   "\\bcampus\\b",
+   "\\bwest point\\b",
+   "\\bdodea\\b",
+   "\\bescuelas?\\b",
+   "\\buniversidad(es)?\\b",
+   "\\bcolegios?\\b",
+   "\\bpreparatoria\\b"
+  ],
+  "quitanieves": [
+   "\\bsnow\\b",
+   "\\bice\\b",
+   "\\bplow(ing)?\\b",
+   "\\bsalting\\b",
+   "\\bdeicing\\b"
+  ],
+  "panteon": [
+   "\\bcemeter(y|ies)\\b"
+  ],
+  "rfi": [
+   "^\\s*rfi\\b",
+   "\\brequest for information\\b",
+   "\\bsources? sought\\b"
+  ],
+  "visita": [
+   "\\bsite visits?\\b",
+   "\\bwalk[- ]?through\\b",
+   "\\bpre[- ]?bid\\b",
+   "\\bsite inspection\\b"
+  ],
+  "obligatoria": [
+   "\\bmandatory\\b",
+   "\\brequired\\b"
+  ],
+  "fianza": [
+   "\\bbond(s|ed|ing)?\\b"
+  ],
+  "salario": [
+   "\\bwage determination\\b",
+   "\\bservice contract act\\b",
+   "\\bprevailing wage\\b",
+   "\\bdavis[- ]bacon\\b"
+  ],
+  "pies": "(\\d{1,3}(?:,\\d{3})+|\\d{3,7})\\s*(?:sq\\.?\\s*ft|square\\s+feet|sf\\b|gsf\\b)",
+  "prefijos_titulo": [
+   "^\\s*[a-z]\\d{0,3}\\s*-+\\s*",
+   "^\\s*rfi\\s*-\\s*",
+   "^\\s*amendment\\s+\\d+\\s*",
+   "\\b[a-z0-9]*\\d[a-z0-9]{5,}\\b"
+  ],
+  "apartados": {
+   "abiertos": [
+    "",
+    "NONE",
+    "SBA",
+    "SBP"
+   ],
+   "nombres": {
+    "SDVOSBC": {
+     "es": "solo para negocios de veteranos con discapacidad (SDVOSB)",
+     "en": "set aside for service-disabled veteran-owned businesses (SDVOSB)"
+    },
+    "SDVOSBS": {
+     "es": "solo para negocios de veteranos con discapacidad (SDVOSB)",
+     "en": "set aside for service-disabled veteran-owned businesses (SDVOSB)"
+    },
+    "VSA": {
+     "es": "solo para negocios de veteranos",
+     "en": "set aside for veteran-owned businesses"
+    },
+    "VSS": {
+     "es": "solo para negocios de veteranos",
+     "en": "set aside for veteran-owned businesses"
+    },
+    "8A": {
+     "es": "solo para negocios del programa 8(a) de la SBA",
+     "en": "set aside for SBA 8(a) businesses"
+    },
+    "8AN": {
+     "es": "solo para negocios del programa 8(a) de la SBA",
+     "en": "set aside for SBA 8(a) businesses"
+    },
+    "HZC": {
+     "es": "solo para negocios en zonas HUBZone",
+     "en": "set aside for HUBZone businesses"
+    },
+    "HZS": {
+     "es": "solo para negocios en zonas HUBZone",
+     "en": "set aside for HUBZone businesses"
+    },
+    "WOSB": {
+     "es": "solo para negocios de mujeres certificados (WOSB)",
+     "en": "set aside for women-owned small businesses (WOSB)"
+    },
+    "WOSBSS": {
+     "es": "solo para negocios de mujeres certificados (WOSB)",
+     "en": "set aside for women-owned small businesses (WOSB)"
+    },
+    "EDWOSB": {
+     "es": "solo para negocios de mujeres certificados (EDWOSB)",
+     "en": "set aside for economically disadvantaged women-owned businesses (EDWOSB)"
+    },
+    "EDWOSBSS": {
+     "es": "solo para negocios de mujeres certificados (EDWOSB)",
+     "en": "set aside for economically disadvantaged women-owned businesses (EDWOSB)"
+    },
+    "ISBEE": {
+     "es": "solo para negocios indígenas (ISBEE)",
+     "en": "set aside for Indian small business economic enterprises (ISBEE)"
+    },
+    "IEE": {
+     "es": "solo para negocios indígenas (IEE)",
+     "en": "set aside for Indian economic enterprises (IEE)"
+    },
+    "_otro": {
+     "es": "apartada para un tipo de negocio certificado",
+     "en": "set aside for a certified business type"
+    }
+   }
+  },
+  "estados": [
+   "AL",
+   "AK",
+   "AZ",
+   "AR",
+   "CA",
+   "CO",
+   "CT",
+   "DE",
+   "DC",
+   "FL",
+   "GA",
+   "HI",
+   "ID",
+   "IL",
+   "IN",
+   "IA",
+   "KS",
+   "KY",
+   "LA",
+   "ME",
+   "MD",
+   "MA",
+   "MI",
+   "MN",
+   "MS",
+   "MO",
+   "MT",
+   "NE",
+   "NV",
+   "NH",
+   "NJ",
+   "NM",
+   "NY",
+   "NC",
+   "ND",
+   "OH",
+   "OK",
+   "OR",
+   "PA",
+   "RI",
+   "SC",
+   "SD",
+   "TN",
+   "TX",
+   "UT",
+   "VT",
+   "VA",
+   "WA",
+   "WV",
+   "WI",
+   "WY",
+   "PR",
+   "GU",
+   "VI"
+  ],
+  "pronto_dias": 7,
+  "visita_dias": 10,
+  "no_escuela": [
+   "\\bcollege (station|park|point|grove)\\b",
+   "\\bnaval academy road\\b"
+  ],
+  "contactos": [
+   "[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+",
+   "\\(?\\b\\d{3}\\)?[-. ]\\d{3}[-. ]\\d{4}\\b"
+  ]
+ },
+ "correo": {
+  "asunto": {
+   "es": "Tus licitaciones de la semana · {fecha}",
+   "en": "Your bids this week · {fecha}"
+  },
+  "encabezado": {
+   "es": "Hola, {negocio}. Esto encontramos esta semana en {estado}: {urg} por decidir ya, {cab} que te caben y {des} que dejamos fuera.",
+   "en": "Hi, {negocio}. Here's what we found in {estado} this week: {urg} to decide now, {cab} that fit your size and {des} we left out."
+  },
+  "secciones": {
+   "urgentes": {
+    "es": "Cierran en 7 días o menos, o piden visita",
+    "en": "Closing within 7 days, or site visit required"
+   },
+   "caben": {
+    "es": "Te caben",
+    "en": "Fit your size"
+   },
+   "descartadas": {
+    "es": "Las dejamos fuera (y por qué)",
+    "en": "We left these out (and why)"
+   }
+  },
+  "fuera_zona": {
+   "es": "Hubo {n} avisos más de limpieza o jardinería en otros estados: no te los mandamos.",
+   "en": "There were {n} more cleaning or landscaping notices in other states: we didn't send them."
+  },
+  "vacio": {
+   "es": "Esta semana no hay licitaciones abiertas para ti en {estado}. No te mandamos relleno.",
+   "en": "No open bids for you in {estado} this week. We won't send filler."
+  },
+  "pie": {
+   "es": "Cada aviso lleva su liga oficial: confirma ahí fechas y requisitos. No presentamos ofertas por ti ni hablamos con la agencia. Dejamos fuera escuelas, distritos escolares, colegios y universidades.",
+   "en": "Each notice has its official link: confirm dates and requirements there. We don't submit bids for you or talk to the agency. We leave out schools, school districts, colleges and universities."
+  },
+  "renglon": {
+   "cierra": {
+    "es": "Cierra el {fecha}",
+    "en": "Closes {fecha}"
+   },
+   "visita_si": {
+    "es": "Visita al sitio: el aviso la menciona, revisa la fecha",
+    "en": "Site visit: the notice mentions one, check the date"
+   },
+   "visita_obl": {
+    "es": "Visita al sitio obligatoria: el aviso la pide, revisa la fecha",
+    "en": "Mandatory site visit: the notice requires it, check the date"
+   },
+   "visita_no": {
+    "es": "Visita: no lo dice el aviso",
+    "en": "Site visit: not in the notice"
+   },
+   "fianza_si": {
+    "es": "Fianza (bond): el aviso la menciona",
+    "en": "Bond: the notice mentions it"
+   },
+   "fianza_no": {
+    "es": "Fianza: no lo dice el aviso",
+    "en": "Bond: not in the notice"
+   },
+   "salario_si": {
+    "es": "Salario prevaleciente: el aviso lo pide",
+    "en": "Prevailing wage: the notice requires it"
+   },
+   "salario_no": {
+    "es": "Salario prevaleciente: no lo dice el aviso",
+    "en": "Prevailing wage: not in the notice"
+   },
+   "apartado_chico": {
+    "es": "Solo para negocios chicos",
+    "en": "Small business set-aside"
+   },
+   "apartado_libre": {
+    "es": "Abierta a cualquier negocio",
+    "en": "Open to any business"
+   },
+   "pies_si": {
+    "es": "{pies} pies cuadrados: {hn} horas por noche con tu tasa; tu precio mínimo, {minimo} al mes",
+    "en": "{pies} sq ft: {hn} hours per night at your rate; your lowest price, {minimo} a month"
+   },
+   "pies_no": {
+    "es": "Pies cuadrados: no lo dice el aviso (vienen en los anexos)",
+    "en": "Square feet: not in the notice (see the attachments)"
+   }
+  },
+  "marcas": {
+   "quitanieves": {
+    "es": "Ojo: es de quitar nieve, no de jardín",
+    "en": "Heads up: it's snow removal, not landscaping"
+   },
+   "panteon": {
+    "es": "Es de un panteón",
+    "en": "It's at a cemetery"
+   }
+  },
+  "motivos": {
+   "escuela": {
+    "es": "Es de escuela o universidad: fuera",
+    "en": "It's a school or university: out"
+   },
+   "rfi": {
+    "es": "Solo piden información: todavía no reciben ofertas",
+    "en": "Information request only: not taking bids yet"
+   },
+   "apartado": {
+    "es": "Es {apartado}",
+    "en": "It's {apartado}"
+   },
+   "fianza": {
+    "es": "Pide fianza (bond) y nos dijiste que no tienes",
+    "en": "It asks for a bond and you told us you don't have one"
+   },
+   "salario": {
+    "es": "Pide salario prevaleciente y nos dijiste que no lo manejas",
+    "en": "It requires prevailing wage and you told us you don't do it"
+   },
+   "nieve": {
+    "es": "Es de quitar nieve y nos dijiste que no lo haces",
+    "en": "It's snow removal and you told us you don't do it"
+   },
+   "cuadrilla": {
+    "es": "No te alcanza la gente: son {hn} horas por noche",
+    "en": "Your crew is short: it's {hn} hours per night"
+   }
+  },
+  "carta": {
+   "titulo": {
+    "es": "Carta de interés lista para «{titulo}»",
+    "en": "Letter of interest ready for “{titulo}”"
+   },
+   "es": [
+    "A quien corresponda en {agencia}:",
+    "",
+    "{negocio} tiene interés en la licitación «{titulo}» (número {sol}).",
+    "Somos un negocio chico de {servicio} en {estado}.",
+    "Pedimos los anexos del trabajo y la fecha de la visita al sitio para enviar nuestra propuesta antes del {fecha}.",
+    "",
+    "Atentamente,",
+    "{negocio}"
+   ],
+   "en": [
+    "To whom it may concern at {agencia}:",
+    "",
+    "{negocio} is interested in “{titulo}” (solicitation {sol}).",
+    "We are a small {servicio} business in {estado}.",
+    "Please share the attachments and the site visit date so we can submit our proposal before {fecha}.",
+    "",
+    "Sincerely,",
+    "{negocio}"
+   ]
+  }
+ },
+ "estados_nombre": {
+  "AL": "Alabama",
+  "AK": "Alaska",
+  "AZ": "Arizona",
+  "AR": "Arkansas",
+  "CA": "California",
+  "CO": "Colorado",
+  "CT": "Connecticut",
+  "DE": "Delaware",
+  "DC": "Washington, D.C.",
+  "FL": "Florida",
+  "GA": "Georgia",
+  "HI": "Hawaii",
+  "ID": "Idaho",
+  "IL": "Illinois",
+  "IN": "Indiana",
+  "IA": "Iowa",
+  "KS": "Kansas",
+  "KY": "Kentucky",
+  "LA": "Louisiana",
+  "ME": "Maine",
+  "MD": "Maryland",
+  "MA": "Massachusetts",
+  "MI": "Michigan",
+  "MN": "Minnesota",
+  "MS": "Mississippi",
+  "MO": "Missouri",
+  "MT": "Montana",
+  "NE": "Nebraska",
+  "NV": "Nevada",
+  "NH": "New Hampshire",
+  "NJ": "New Jersey",
+  "NM": "New Mexico",
+  "NY": "New York",
+  "NC": "North Carolina",
+  "ND": "North Dakota",
+  "OH": "Ohio",
+  "OK": "Oklahoma",
+  "OR": "Oregon",
+  "PA": "Pennsylvania",
+  "RI": "Rhode Island",
+  "SC": "South Carolina",
+  "SD": "South Dakota",
+  "TN": "Tennessee",
+  "TX": "Texas",
+  "UT": "Utah",
+  "VT": "Vermont",
+  "VA": "Virginia",
+  "WA": "Washington",
+  "WV": "West Virginia",
+  "WI": "Wisconsin",
+  "WY": "Wyoming",
+  "PR": "Puerto Rico",
+  "GU": "Guam",
+  "VI": "U.S. Virgin Islands"
+ }
+}

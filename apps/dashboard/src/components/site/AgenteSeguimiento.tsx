@@ -394,6 +394,11 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
               </Link>
             </p>
             <p className="mt-3 text-base text-stone">
+              <Link href={t.limpieza.href} className="liga">
+                {t.limpieza.label} →
+              </Link>
+            </p>
+            <p className="mt-3 text-base text-stone">
               <Link href={t.taxes.href} className="liga">
                 {t.taxes.label} →
               </Link>

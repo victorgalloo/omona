@@ -133,6 +133,7 @@ export const T = {
     pedirSub: `${INCLUIDO_PLANES.es}. Tú no instalas ni configuras nada. Sin pago en esta página: te escribimos de victor@omona.tech para elegir tu plan y subir tu lista. Cupo: ${CUPO} negocios nuevos al mes.`,
     seguimiento: { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento por WhatsApp' },
     citas: { href: '/mensaje-confirmacion-cita', label: 'Mensajes para confirmar citas' },
+    limpieza: { href: '/agente-contratos-de-limpieza', label: 'Agente de contratos de limpieza y jardinería' },
     otro: { href: EN_PATH, label: 'English version' },
   },
   en: {
@@ -227,6 +228,7 @@ export const T = {
     pedirSub: `${INCLUIDO_PLANES.en}. You don’t install or set up anything. No payment on this page: we email you from victor@omona.tech to choose your plan and load your list. Spots: ${CUPO} new businesses a month.`,
     seguimiento: { href: '/en/quote-follow-up-agent', label: 'Quote Follow-Up Agent for WhatsApp' },
     citas: { href: '/en/appointment-reminder-template', label: 'Appointment reminder templates' },
+    limpieza: { href: '/en/how-to-get-cleaning-contracts', label: 'Cleaning Contracts Agent' },
     otro: { href: ES_PATH, label: 'Versión en español' },
   },
 };
