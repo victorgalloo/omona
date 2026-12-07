@@ -37,7 +37,8 @@ const T = {
     other: { href: '/en/commercial-ai', label: 'English (US)' },
     eyebrow: 'Negocios latinos en Estados Unidos · español e inglés',
     h1: 'Tu WhatsApp bilingüe le contesta a cada cliente en menos de un minuto, antes de que se vaya con otro.',
-    sub: 'De 593 negocios de grupos de comercio latinos que revisamos, casi 9 de cada 10 no te dejan escribirles y recibir respuesta al momento. Te ponemos un sistema que contesta a tus clientes por WhatsApp, por tu página o por mensaje de texto. Confirma citas, nunca inventa un precio y te pasa al cliente listo para cerrar. Te lo dejamos funcionando y tú no configuras nada. Después no nos vamos: lo vigilamos todos los días y cuidamos que dé resultado. Nuestro fuerte son las ventas, no la tecnología: lo armamos según cómo vendes tú.',
+    sub: 'De 593 negocios de grupos de comercio latinos que revisamos, casi 9 de cada 10 no te dejan escribirles y recibir respuesta al momento. Un chatbot te contesta y ya. Un agente tiene manos. Por su cuenta puede recordar citas, buscar clientes o cuadrar facturas. Los que te ponemos contestan por WhatsApp, tu página o texto, confirman citas, le vuelven a escribir al que dejó de contestar y te pasan al cliente listo para cerrar. Te lo dejamos funcionando y tú no configuras nada. No nos vamos: lo vigilamos todos los días y cuidamos que dé resultado. Nuestro fuerte son las ventas, no la tecnología.',
+    subSeguridad: { texto: 'Como un agente entra a tu WhatsApp y a tu correo, lo cuidamos:', liga: 'mira cómo.' },
     ctaPrimary: 'Escríbenos: revisamos cómo vendes y te damos precio →',
     ctaSecondary: 'Guía: contestar en español e inglés al momento →',
     ctaSecondaryHref: '/blog/recepcionista-bilingue-ia-negocios-latinos',
@@ -55,7 +56,7 @@ const T = {
     toolCta: 'Revisa tu página gratis en 2 segundos →',
     toolHref: '/verificador-embudo-bilingue',
     stagesH: 'Qué hace el sistema por ti, paso a paso',
-    stagesSub: 'Los programas trabajan solos, con las reglas de cómo vendes, y no se las pueden saltar.',
+    stagesSub: 'Los agentes trabajan solos, con las reglas de cómo vendes tú, y no se las pueden saltar.',
     stagesGuideLead: '¿Quieres ver cómo frenamos los precios inventados? Lo explicamos con otra revisión que hicimos, de 558 páginas:',
     stagesGuideCta: 'Cuándo el programa le pasa el cliente a una persona →',
     stagesGuideHref: '/blog/traspaso-ia-a-vendedor-humano-candados-precios',
@@ -82,8 +83,8 @@ const T = {
       },
       {
         k: '04',
-        h: 'Uno hace de encargado y revisa el trabajo de los demás',
-        p: 'Cada programa hace una parte, y uno revisa a los demás: que nadie se salte tus reglas. También cuidamos tu correo: así es más difícil que alguien se haga pasar por ti y les cobre a tus clientes.',
+        h: 'Cada agente hace una tarea y un encargado los revisa a todos',
+        p: 'Cada agente hace una parte del trabajo. Otro agente hace de encargado: revisa lo que hicieron los demás para que ninguno se salte tus reglas. Y nosotros lo vemos todos los días.',
       },
     ],
     contrastYesH: 'Lo que SÍ hacemos por ti',
@@ -95,14 +96,14 @@ const T = {
     ],
     contrastNoH: 'Lo que NO hacemos',
     contrastNo: [
-      'Un contestador automático que no sabe vender ni le pasa el cliente a nadie.',
+      'Un programa que nada más contesta, no confirma la cita y no le pasa el cliente a nadie.',
       'Dejar que un programa improvise precios, descuentos o compromisos.',
       'Mandar mensajes masivos que nadie pidió. Eso hace que te bloqueen el WhatsApp.',
       'Prometerte un número de ventas o el primer lugar en Google.',
     ],
     area2Eyebrow: 'También cuidamos tu correo',
     bridgeH: 'Por qué cuidamos tu correo mientras te contestamos el WhatsApp',
-    bridgeP: 'Cuando un programa entra a tu WhatsApp, a tu lista de clientes y a tu correo, es una puerta más que hay que cuidar. Por eso cuidamos que los datos de tus clientes no queden a la vista y que sea más difícil mandar facturas falsas a tu nombre.',
+    bridgeP: 'Un agente con manos entra a tu WhatsApp, a tu lista de clientes y a tu correo. Es una puerta más que hay que cuidar. En noviembre revisamos 604 negocios de grupos de comercio latinos: en 379, más de 6 de cada 10, se podía mandar un correo falso a su nombre. Por eso cuidamos que los datos de tus clientes no queden a la vista y que sea más difícil mandar facturas falsas a tu nombre.',
     bridgeBtnSecurity: 'Ve cómo cuidamos tu negocio →',
     bridgeBtnCheck: 'Revisa gratis si pueden usar tu correo →',
     whoH: 'Quién está detrás',
@@ -119,7 +120,8 @@ const T = {
     other: { href: '/comercial-ia', label: 'Español (EE. UU.)' },
     eyebrow: 'For Hispanic-owned businesses in the US · English and Spanish',
     h1: 'Every customer who texts you gets a bilingual reply in under a minute, before they go hire someone else.',
-    sub: 'We checked 593 businesses in local Hispanic business groups, and almost 9 in 10 give customers no way to text and get an answer right away. We put in a system that answers your customers on WhatsApp, by text, or on your website. It confirms appointments, never makes up a price, and hands you the customer ready to close. We set it up and leave it running. You don\'t configure a thing. We don\'t disappear: we check on it every day and keep pushing for results. Our strength is sales, not tech, so we build it around how you sell.',
+    sub: 'We checked 593 businesses in Hispanic business groups, and almost 9 in 10 give customers no way to text and get an answer right away. A chatbot answers, and that\'s it. An agent has hands. On its own, it can remind customers of appointments, find new leads, or reconcile invoices. Ours don\'t just talk, they do the work: they answer on WhatsApp, text, or your website, confirm appointments, follow up when people go quiet, and hand you the customer ready to buy. We set it up and leave it running. You don\'t configure a thing. We don\'t disappear: we check on it every day and keep pushing for results. Our strength is sales, not tech.',
+    subSeguridad: { texto: 'Since an agent gets into your WhatsApp and your email, we guard both:', liga: 'here\'s how.' },
     ctaPrimary: 'Email us for a sales review and a price →',
     ctaSecondary: 'Guide: answer in English and Spanish, right away →',
     ctaSecondaryHref: '/blog/bilingual-answering-service-ai-small-business',
@@ -137,7 +139,7 @@ const T = {
     toolCta: 'Check your website free in 2 seconds →',
     toolHref: '/en/speed-to-lead-checker',
     stagesH: 'What the system does for you, step by step',
-    stagesSub: 'These programs run on their own. We give them the rules of how you sell, and they can\'t skip them.',
+    stagesSub: 'The agents work on their own, by your rules for how you sell, and they can\'t skip them.',
     stagesGuideLead: 'Want to see how we stop made-up prices? We walk through it in another check we ran on 558 websites:',
     stagesGuideCta: 'When the program hands the customer to a person →',
     stagesGuideHref: '/blog/ai-to-human-handoff-sales-guardrails',
@@ -164,8 +166,8 @@ const T = {
       },
       {
         k: '04',
-        h: 'One program works as the manager and checks the others\' work',
-        p: 'Each program handles one part of the job, and one checks on the rest to make sure nobody skips your rules. We also guard your email, so it\'s harder for someone to pose as you and bill your customers.',
+        h: 'Each agent does one job, and one checks the rest',
+        p: 'Each agent handles one part of the job. One of them works like a foreman: it checks the others\' work so nobody breaks your rules. And we look it all over every day.',
       },
     ],
     contrastYesH: 'What we do for you',
@@ -177,14 +179,14 @@ const T = {
     ],
     contrastNoH: 'What we don\'t do',
     contrastNo: [
-      'A bot that just answers but can\'t sell or pass the customer to anyone.',
+      'A bot that only answers, never confirms the appointment, and never passes the customer to anyone.',
       'Let a program make up prices, discounts, or promises.',
       'Blast messages nobody asked for. That gets your WhatsApp blocked.',
       'Promise you a number of sales or the top spot on Google.',
     ],
     area2Eyebrow: 'We also help guard your email',
     bridgeH: 'Why we look after your email while we answer your WhatsApp',
-    bridgeP: 'When a program plugs into your WhatsApp, your customer list, and your email, that\'s one more door to lock. So we set it up to keep your customers\' info from getting out and to make fake invoices in your name harder to send.',
+    bridgeP: 'An agent with hands gets into your WhatsApp, your customer list, and your email. That\'s one more door to lock. In November we checked 604 businesses in Hispanic business groups: at 379 of them, more than 6 in 10, someone could send email pretending to be the business. So we set it up to keep your customers\' info from getting out and to make fake invoices in your name harder to send.',
     bridgeBtnSecurity: 'See how we protect your business →',
     bridgeBtnCheck: 'Check for free if someone can use your email →',
     whoH: 'Who\'s behind this',
@@ -269,7 +271,10 @@ export function ComercialIA({ lang = 'es' }: { lang?: Lang }) {
               </Link>
             </div>
             <h1 className="max-w-[26ch] text-heading-lg text-balance text-obsidian">{t.h1}</h1>
-            <p className="mt-6 max-w-[64ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
+            <p className="mt-6 max-w-[64ch] text-sub leading-[1.38] text-charcoal">
+              {t.sub} {t.subSeguridad.texto}{' '}
+              <Link href={en ? '/en/security' : '/seguridad'} className="liga">{t.subSeguridad.liga}</Link>
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={t.ctaMail} className="btn-fill">
                 {t.ctaPrimary}
