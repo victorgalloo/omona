@@ -138,6 +138,11 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: CSP },
         ],
       },
+      {
+        // Presentación para inversionistas: liga directa, sin enlazar desde el sitio y fuera de buscadores.
+        source: '/deck/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
     ];
   },
 };
