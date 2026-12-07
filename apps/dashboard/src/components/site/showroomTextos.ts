@@ -22,7 +22,7 @@ export const IMAGEN = { src: '/showroom/tablero.jpg', ancho: 1600, alto: 841 } a
  * encabezado queda como en la versión 2. `segundos` es la duración real del archivo: el pie la dice.
  */
 export type Video = { src: string; poster: string; ancho: number; alto: number; segundos: number };
-export const VIDEO: Video | null = { src: '/showroom/reel.mp4', poster: '/showroom/reel.jpg', ancho: 720, alto: 1280, segundos: 36 };
+export const VIDEO: Video | null = { src: '/showroom/reel.mp4', poster: '/showroom/reel.jpg', ancho: 720, alto: 1280, segundos: 37 };
 
 export type Liga = { label: string; href: string };
 /** Renglón con el arranque en negrita: «**Se les pide por WhatsApp.** Con un mensaje…». `t` vacío si es solo la negrita. */
