@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Cómo trabaja un agente en WhatsApp: tú le das órdenes en un chat privado (Ajustes, Agentes), él trabaja fuera del chat (recordar citas, investigar prospectos, preparar correos, revisar facturas), te reporta y te pide tu visto bueno antes de mandar algo a tu nombre. Ese chat no lleva cifrado de extremo a extremo.">
+<rect width="920" height="380" fill="#ffffff"/>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
+<text x="32" y="36" font-size="11" fill="#404040" letter-spacing="0.06em">CÓMO TRABAJA UN AGENTE EN WHATSAPP</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="150" width="96" height="44" fill="#ffffff" stroke="#171717"/>
+<text x="80" y="178" font-size="17" text-anchor="middle">Tú</text>
+<line x1="132" y1="164" x2="196" y2="164" stroke="#171717" marker-end="url(#f)"/>
+<line x1="196" y1="182" x2="132" y2="182" stroke="#171717" marker-end="url(#f)"/>
+<rect x="200" y="128" width="280" height="88" fill="#171717" stroke="#171717"/>
+<text x="340" y="164" font-size="17" text-anchor="middle" fill="#ffffff">Chat con tu agente</text>
+<text x="340" y="192" font-size="15" text-anchor="middle" fill="#ffffff">Ajustes › Agentes</text>
+<text x="166" y="118" font-size="13" text-anchor="middle">le pides</text>
+<text x="166" y="234" font-size="13" text-anchor="middle">te reporta</text>
+<text x="560" y="68" font-size="11" fill="#404040" letter-spacing="0.06em">TRABAJA FUERA DEL CHAT</text>
+<line x1="484" y1="172" x2="556" y2="96" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="78" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="102" font-size="17">Recordar citas</text>
+<line x1="484" y1="172" x2="556" y2="142" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="124" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="148" font-size="17">Investigar prospectos</text>
+<line x1="484" y1="172" x2="556" y2="188" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="170" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="194" font-size="17">Preparar correos</text>
+<line x1="484" y1="172" x2="556" y2="234" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="216" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="240" font-size="17">Revisar facturas</text>
+<line x1="32" y1="282" x2="888" y2="282" stroke="#171717" stroke-width="1"/>
+<text x="32" y="312" font-size="15">Antes de mandar algo a tu nombre, te pide tu visto bueno.</text>
+<text x="32" y="350" font-size="11" fill="#404040" letter-spacing="0.04em">FUENTE: AYUDA DE WHATSAPP, CONSULTADA EL 7-DIC-2026. ESE CHAT NO LLEVA CIFRADO DE EXTREMO A EXTREMO.</text>
+</g></svg>

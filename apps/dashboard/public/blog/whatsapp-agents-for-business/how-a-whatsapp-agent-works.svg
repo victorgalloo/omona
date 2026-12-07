@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="How an agent works in WhatsApp: you give it instructions in a private chat (Settings, Agents), it works outside the chat (appointment reminders, researching prospects, drafting emails, checking invoices), reports back and asks for your OK before sending anything in your name. That chat is not end-to-end encrypted.">
+<rect width="920" height="380" fill="#ffffff"/>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
+<text x="32" y="36" font-size="11" fill="#404040" letter-spacing="0.06em">HOW AN AGENT WORKS IN WHATSAPP</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#171717" stroke-width="1"/>
+<rect x="32" y="150" width="96" height="44" fill="#ffffff" stroke="#171717"/>
+<text x="80" y="178" font-size="17" text-anchor="middle">You</text>
+<line x1="132" y1="164" x2="196" y2="164" stroke="#171717" marker-end="url(#f)"/>
+<line x1="196" y1="182" x2="132" y2="182" stroke="#171717" marker-end="url(#f)"/>
+<rect x="200" y="128" width="280" height="88" fill="#171717" stroke="#171717"/>
+<text x="340" y="164" font-size="17" text-anchor="middle" fill="#ffffff">Chat with your agent</text>
+<text x="340" y="192" font-size="15" text-anchor="middle" fill="#ffffff">Settings › Agents</text>
+<text x="166" y="118" font-size="13" text-anchor="middle">you ask</text>
+<text x="166" y="234" font-size="13" text-anchor="middle">it reports</text>
+<text x="560" y="68" font-size="11" fill="#404040" letter-spacing="0.06em">IT WORKS OUTSIDE THE CHAT</text>
+<line x1="484" y1="172" x2="556" y2="96" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="78" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="102" font-size="17">Appointment reminders</text>
+<line x1="484" y1="172" x2="556" y2="142" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="124" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="148" font-size="17">Research prospects</text>
+<line x1="484" y1="172" x2="556" y2="188" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="170" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="194" font-size="17">Draft emails</text>
+<line x1="484" y1="172" x2="556" y2="234" stroke="#171717" marker-end="url(#f)"/>
+<rect x="560" y="216" width="328" height="36" fill="#ffffff" stroke="#171717"/>
+<text x="574" y="240" font-size="17">Check invoices</text>
+<line x1="32" y1="282" x2="888" y2="282" stroke="#171717" stroke-width="1"/>
+<text x="32" y="312" font-size="15">Before it sends anything in your name, it asks for your OK.</text>
+<text x="32" y="350" font-size="11" fill="#404040" letter-spacing="0.04em">SOURCE: WHATSAPP HELP CENTER, CHECKED DEC 7, 2026. THAT CHAT IS NOT END-TO-END ENCRYPTED.</text>
+</g></svg>

@@ -98,4 +98,4 @@ Want it all done? On the same page is the bilingual WhatsApp Business kit for yo
 
 And once customers are texting you, what happens when one asks for a price and goes quiet? Our [quote follow-up agent](/en/quote-follow-up-agent) tells you who to text and with what message. It's a program that works on its own. We set it up and watch it every day. [Included in the digital employee plans, from USD 250 a month](/#planes).
 
-Spanish version: [Link de WhatsApp: cómo crearlo con mensaje y QR](/blog/como-crear-link-de-whatsapp-con-mensaje). Related: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples). Contact: [victor@omona.tech](mailto:victor@omona.tech).
+Spanish version: [Link de WhatsApp: cómo crearlo con mensaje y QR](/blog/como-crear-link-de-whatsapp-con-mensaje). Related: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples) and [WhatsApp agents for business](/blog/whatsapp-agents-for-business). Contact: [victor@omona.tech](mailto:victor@omona.tech).

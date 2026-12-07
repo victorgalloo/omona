@@ -108,4 +108,4 @@ Usa el [generador gratis de link de WhatsApp y código QR](/kit-whatsapp-busines
 
 Y cuando ya te estén escribiendo, ¿qué pasa si un cliente pide precio y se queda callado? Nuestro [agente de seguimiento por WhatsApp](/agente-seguimiento-whatsapp) te recuerda a quién escribirle y con qué mensaje. Es un programa que trabaja solo. Lo dejamos funcionando y lo vigilamos todos los días. [Incluido en los planes de empleados digitales, desde USD 250 al mes](/#planes).
 
-Versión en inglés: [How to create a WhatsApp QR code for business](/blog/how-to-create-whatsapp-qr-code-for-business). Relacionado: [Mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [How to create a WhatsApp QR code for business](/blog/how-to-create-whatsapp-qr-code-for-business). Relacionado: [Mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) y [Agentes en WhatsApp: qué son](/blog/agentes-en-whatsapp-que-son). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
