@@ -49,10 +49,12 @@ export const HERO_OFERTA =
   'Contestan tu WhatsApp, confirman citas y frenan correos falsos que te piden pagar a otra cuenta. Para tu WhatsApp y tus citas no necesitas página web. Desde USD 250 al mes; nosotros los instalamos.';
 
 /**
- * Renglón sobre el campo del héroe: por dónde se empieza. Sale de `HERO_DESC` («Empiezan por que te encuentren»),
- * para que el campo de «Revisa tu página gratis» no quede suelto bajo un titular que habla de inteligencia artificial.
+ * Renglón sobre el campo del héroe y titular del cierre: la frase de Victor (7-dic-2026, 9:20 pm: «Para Omona es
+ * coloca tu dominio y te investigo que podría hacer por ti eso es wow»). Es frase suya: NO va a torneo ni se
+ * reescribe (mandato del 7-dic en ~/.hermes/omona/copy/CARTA.md). El campo corre el investigador (`/api/investigar`).
+ * Comprobar en vivo: curl -s https://omona.tech/ | grep -c "te investigo qué podría hacer por ti"
  */
-export const HERO_CAMPO_INTRO = '¿Tienes página web? Mira qué sale de ti en Google:';
+export const HERO_CAMPO_INTRO = 'Coloca tu dominio y te investigo qué podría hacer por ti.';
 
 
 /**
@@ -157,8 +159,12 @@ export const PRODUCTOS = [
  * cerrado. Las palabras de estas secciones son de Julia (gerencia de copy): cámbialas aquí, no en Home.tsx.
  */
 
-/** El único llamado de la portada: menú, héroe, pestañas, método, la idea y cierre llevan este mismo texto. */
-export const BOTON = 'Revisa tu página gratis';
+/**
+ * El único llamado de la portada: menú, héroe, pestañas, método, la idea y cierre llevan este mismo texto. Dice lo que
+ * pasa al pulsarlo: desde el 7-dic-2026 el campo investiga el sitio (antes «Revisa tu página gratis», que corría el
+ * verificador de visibilidad). El menú lo repite en `BOTON_PORTADA` de LandingNav.tsx.
+ */
+export const BOTON = 'Investiga mi sitio gratis';
 
 /**
  * Barra de aviso: lo último que se lanzó (producto o herramienta gratis). Se pinta solo los 14 días que siguen a
@@ -198,7 +204,8 @@ export const SECCIONES = {
       `Te encuentran, te escriben, les contestas, les das seguimiento y regresan. ${LEMA.es}`,
   },
   todo: 'Todo lo que ya funciona',
-  cierre: '¿Listo? Escribe tu sitio y velo en 2 segundos.',
+  /** La frase de Victor, igual que `HERO_CAMPO_INTRO` (no va a torneo). Antes: «¿Listo? Escribe tu sitio y velo en 2 segundos.» */
+  cierre: 'Coloca tu dominio y te investigo qué podría hacer por ti.',
 } as const;
 
 export type ProductoId = (typeof PRODUCTOS)[number]['id'];

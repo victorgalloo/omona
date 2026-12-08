@@ -56,7 +56,7 @@ import ossData from '../../../data/oss/oss.json';
 import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
-import { DiagnosticoVisibilidad } from './DiagnosticoVisibilidad';
+import { InvestigadorDominio } from './InvestigadorDominio';
 import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
 import { IcebergHero } from './IcebergHero';
@@ -847,7 +847,7 @@ export function Hero() {
           <div className="mx-auto mt-[clamp(14px,1.8vw,24px)] max-w-[600px] text-left">
             {/* Puente entre «implementa IA» y el campo: por dónde se empieza (misma idea que `HERO_DESC`). */}
             <p className="mb-2.5 text-balance text-center text-base font-semibold text-black">{HERO_CAMPO_INTRO}</p>
-            <DiagnosticoVisibilidad lang="es" campo id="verificador" boton={BOTON} />
+            <InvestigadorDominio lang="es" id="verificador" boton={BOTON} llamado={PLANES_LLAMADO} />
           </div>
           {/* El precio va DESPUÉS de lo que se puede usar (orden del pitch) y manda a la sección de planes. */}
           <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] max-w-[760px] text-balance text-base leading-[1.5]">
@@ -1454,7 +1454,7 @@ export function Cierre() {
             {SECCIONES.cierre}
           </h2>
           <div className="min-w-0">
-            <DiagnosticoVisibilidad lang="es" campo id="empieza" boton={BOTON} />
+            <InvestigadorDominio lang="es" id="empieza" boton={BOTON} llamado={PLANES_LLAMADO} />
           </div>
         </div>
       </Wrap>

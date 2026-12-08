@@ -6,7 +6,6 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { DiagnosticoEmbudo } from '@/components/site/DiagnosticoEmbudo';
 import { Planes, Wrap } from '@/components/site/Home';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
-import { BOTON } from '@/lib/portada';
 import { SERVICIO_ID, servicioIA } from '@/lib/servicioIA';
 import { EN_PATH, ES_PATH, T, type Lang } from '@/components/site/implementarTextos';
 
@@ -18,8 +17,8 @@ import { EN_PATH, ES_PATH, T, type Lang } from '@/components/site/implementarTex
  * Sistema «Contraste»: blanco, tinta, titulares 600, líneas de 1 px en tinta, sin componentes nuevos de adorno.
  */
 
-/** «Revisa tu página gratis» (`BOTON`, el único llamado de la portada) y su versión en inglés, ya usada en el sitio. */
-const BOTON_LANG: Record<Lang, string> = { es: BOTON, en: 'Check your website free' };
+/** Esta página corre el verificador de embudo: conserva «Revisa tu página gratis» (la portada cambió su `BOTON` el 7-dic-2026 al investigador). */
+const BOTON_LANG: Record<Lang, string> = { es: 'Revisa tu página gratis', en: 'Check your website free' };
 
 const h2Cls = 'max-w-[24em] text-balance text-titular text-obsidian';
 const respuestaCls = 'mt-4 max-w-[44em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]';
