@@ -812,12 +812,16 @@ const TINTA_HOJA = 'text-black';
 export function Hero() {
   return (
     <header data-seccion="heroe">
-      <div className={`hoja px-[clamp(24px,4vw,48px)] pt-[clamp(20px,2.6vw,40px)] text-center ${TINTA_HOJA}`}>
+      {/* Arriba, el espacio de siempre entre secciones (72 / 112 px): desde el 8-dic-2026 la hoja viene justo después de
+          la banda azul del faro, y con los 20–40 px que tenía bajo los logos la ceja quedaba pegada al azul. */}
+      <div className={`hoja px-[clamp(24px,4vw,48px)] pt-[var(--section-gap)] text-center ${TINTA_HOJA}`}>
         <div className="mx-auto max-w-[1184px]">
           <p className="sello font-medium !text-black !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
-          <h1
+          {/* h2 desde el 8-dic-2026 (el h1 de la página es «Te encuentran.», en la banda del faro, que va arriba):
+              se ve igual que cuando era h1 (`.titular-hoja` en globals.css lleva el peso 500 y el tracking 0). */}
+          <h2
             style={{ fontFamily: 'var(--font-cartel), "Arial Narrow", sans-serif', fontWeight: 500 }}
-            className={`${cartel.variable} mt-[clamp(10px,1.2vw,16px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[0.97] !tracking-[0] text-black lg:text-[length:clamp(72px,7.4vw,112px)]`}
+            className={`titular-hoja ${cartel.variable} mt-[clamp(10px,1.2vw,16px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[0.97] !tracking-[0] text-black lg:text-[length:clamp(72px,7.4vw,112px)]`}
           >
             {HERO_FRASES.map((f, i) => (
               <Fragment key={f}>
@@ -825,7 +829,7 @@ export function Hero() {
                 <span className="block text-balance lg:whitespace-nowrap">{f}</span>
               </Fragment>
             ))}
-          </h1>
+          </h2>
           <p className="mx-auto mt-[clamp(14px,1.4vw,18px)] text-balance text-sub font-medium text-black">{HERO_GIROS_INTRO}</p>
           {/* Orden del pitch: el dato va antes de «verlo» (el campo). Las cifras en 600. */}
           <p className="mx-auto mt-[clamp(14px,1.6vw,22px)] max-w-[760px] text-balance text-base leading-[1.5]">
@@ -889,6 +893,9 @@ export function CasoFranja() {
 }
 
 /**
+ * 1 · HEADER desde el 8-dic-2026 (Victor, con captura de esta banda: «pon ésto de header por favor»): va primero bajo
+ * la tira de logos y lleva el ÚNICO h1 de la portada («Te encuentran.»); la hoja «Implementamos…» va debajo con su
+ * titular en h2. Nada de la banda cambió: mismo texto, tamaños, botón, liga y faro. Antes:
  * 2b · «Te encuentran.»: la pieza del faro, que fue el héroe del 1-dic-2026 (Victor: «Me encanta, esto debe de ser el
  * header»; boceto y estilos medidos en `.encargo/faro/`), entera y con el mismo acomodo, tamaños y espaciados, justo
  * después del héroe. Ceja, h2 (el tamaño del h1 de entonces), la frase de Victor (`HERO_SUB`), el botón único de la
@@ -911,9 +918,9 @@ export function Encuentran() {
     >
       <Wrap className="text-center">
         <p className="sello font-medium !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
-        <h2 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-white">
+        <h1 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-white">
           {ENCUENTRAN_TITULAR}
-        </h2>
+        </h1>
         {/* La frase de Victor, tal cual (`producto('posicionamiento').linea`), en blanco pleno. */}
         <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] font-[450] leading-[1.36] text-white">
           {HERO_SUB}

@@ -49,7 +49,8 @@ export function FaroHero({ className = '', noche = false }: { className?: string
             alt=""
             width={1080}
             height={1054}
-            loading="lazy"
+            // Desde el 8-dic-2026 la banda del faro es el header: el faro sale en la primera pantalla y no se difiere.
+            loading="eager"
             decoding="async"
             className="block h-auto w-full select-none"
             draggable={false}

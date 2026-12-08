@@ -102,17 +102,20 @@ export default function LandingPage() {
   return (
     <div className="md min-h-screen bg-paper text-obsidian">
       <JsonLd data={jsonLdGraph} />
-      {/* Hito 9 (1-dic-2026): estructura de ClickFunnels. Aviso → menú con un botón → logos → héroe con el campo →
+      {/* Hito 9 (1-dic-2026): estructura de ClickFunnels. Aviso → menú con un botón → logos → banda del faro (header
+          desde el 8-dic-2026) → hoja con el campo →
           pestañas «Tu …» → planes (2-dic-2026) → prueba → para quién → método → la idea → todo lo que ya funciona → cierre → pie. */}
       <BarraAviso />
       <LandingNav portada />
       {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. */}
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
         <TiraMarcas />
-        <Hero />
-        {/* 3-dic-2026: la franja del caso SuperLeads, entre el héroe y la banda del faro. */}
-        <CasoFranja />
+        {/* 8-dic-2026, Victor con captura de la banda: «pon ésto de header por favor». La banda del faro es lo primero
+            bajo los logos y lleva el único h1 («Te encuentran.»); su botón baja a #verificador, el campo de la hoja. */}
         <Encuentran />
+        <Hero />
+        {/* 3-dic-2026: la franja del caso SuperLeads, último renglón de la hoja. */}
+        <CasoFranja />
         <Pestanas />
         <Planes />
         <Prueba />

@@ -1158,6 +1158,8 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 .hoja { background: var(--hoja); }
 /* El h1 de la hoja va en la letra de cartel, a 500 (`.md h1` fuerza 600 con !important; condensada a 600 se empasta). */
 .md .hoja h1, .hoja h1 { font-weight: 500 !important; letter-spacing: 0; }
+/* 8-dic-2026: el titular de la hoja pasó a h2 (el h1 es «Te encuentran.», arriba); se ve igual que cuando era h1. */
+.md .hoja h2.titular-hoja, .hoja h2.titular-hoja { font-weight: 500 !important; letter-spacing: 0; }
 .hoja form .btn-fill,
 .hoja form .btn-fill:disabled { background: #000000; color: #FFFFFF; box-shadow: none; }
 .hoja form .campo { border-color: #000000; }
