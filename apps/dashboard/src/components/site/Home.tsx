@@ -914,7 +914,7 @@ export function Encuentran() {
       data-seccion="encuentran"
       id="te-encuentran"
       aria-labelledby="te-encuentran-h"
-      className="banda overflow-hidden pb-0 pt-[clamp(56px,7vw,104px)]"
+      className="banda overflow-hidden pb-0 pt-[clamp(40px,3vw,48px)]"
     >
       <Wrap className="text-center">
         <p className="sello font-medium !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
@@ -934,7 +934,7 @@ export function Encuentran() {
           </a>
         </p>
         {/* El faro cierra la banda y sangra por abajo, como en un cartel: el archivo termina en el suelo del grabado. */}
-        <div className="mt-[clamp(28px,3.4vw,52px)]">
+        <div className="mt-[clamp(20px,1.6vw,24px)]">
           <FaroHero noche />
         </div>
       </Wrap>
