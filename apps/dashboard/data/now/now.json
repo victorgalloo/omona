@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T14:00:28.126Z",
-  "updated": "2026-12-06",
+  "generatedAt": "2026-12-08T14:00:28.337Z",
+  "updated": "2026-12-07",
   "foco": [
     {
-      "es": "11 pull requests esperando revisión en Hermes Agent y Strands Agents.",
-      "en": "11 pull requests awaiting review in Hermes Agent and Strands Agents.",
+      "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents · 2 merged.",
+      "en": "9 pull requests awaiting review in Hermes Agent and Strands Agents · 2 merged.",
       "url": "https://omona.tech/open-source"
     },
     {
@@ -19,6 +19,38 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-07",
+      "kind": "merged",
+      "es": "Merged en awslabs/agentcore-samples: #2451, fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "en": "Merged into awslabs/agentcore-samples: #2451, fix(browser): deploy the VPC browser template from S3 (over the 51,200-byte inline limit)",
+      "url": "https://github.com/awslabs/agentcore-samples/pull/2451",
+      "ref": "awslabs/agentcore-samples#2451"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "merged",
+      "es": "Merged en strands-agents/harness-sdk: #6468, fix(tools): report http_request timeouts with the tool's own message (TS)",
+      "en": "Merged into strands-agents/harness-sdk: #6468, fix(tools): report http_request timeouts with the tool's own message (TS)",
+      "url": "https://github.com/strands-agents/harness-sdk/pull/6468",
+      "ref": "strands-agents/harness-sdk#6468"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "nota",
+      "es": "\"Agentes en WhatsApp: qué son y para qué sirven\"",
+      "en": "\"Agentes en WhatsApp: qué son y para qué sirven\" (note in Spanish)",
+      "url": "https://omona.tech/blog/agentes-en-whatsapp-que-son",
+      "ref": "nota:agentes-en-whatsapp-que-son"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "nota",
+      "es": "\"WhatsApp agents for business: what they are\"",
+      "en": "\"WhatsApp agents for business: what they are\" (note in Spanish)",
+      "url": "https://omona.tech/blog/whatsapp-agents-for-business",
+      "ref": "nota:whatsapp-agents-for-business"
+    },
     {
       "date": "2026-12-06",
       "kind": "nota",
@@ -306,38 +338,6 @@
       "en": "\"Bilingual answering service: AI in 60 seconds\" (note in Spanish)",
       "url": "https://omona.tech/blog/bilingual-answering-service-ai-small-business",
       "ref": "nota:bilingual-answering-service-ai-small-business"
-    },
-    {
-      "date": "2026-11-26",
-      "kind": "nota",
-      "es": "Fraude ACH y wire: facturas y W-9 falsos",
-      "en": "Fraude ACH y wire: facturas y W-9 falsos (note in Spanish)",
-      "url": "https://omona.tech/blog/fraude-ach-wire-facturas-falsas-contratistas",
-      "ref": "nota:fraude-ach-wire-facturas-falsas-contratistas"
-    },
-    {
-      "date": "2026-11-26",
-      "kind": "nota",
-      "es": "IRS WISP & FTC Safeguards for tax preparers",
-      "en": "IRS WISP & FTC Safeguards for tax preparers (note in Spanish)",
-      "url": "https://omona.tech/blog/irs-wisp-ftc-safeguards-tax-preparers",
-      "ref": "nota:irs-wisp-ftc-safeguards-tax-preparers"
-    },
-    {
-      "date": "2026-11-26",
-      "kind": "nota",
-      "es": "Plan WISP y FTC Safeguards para tax preparers",
-      "en": "Plan WISP y FTC Safeguards para tax preparers (note in Spanish)",
-      "url": "https://omona.tech/blog/plan-wisp-irs-ftc-safeguards-preparadores-impuestos",
-      "ref": "nota:plan-wisp-irs-ftc-safeguards-preparadores-impuestos"
-    },
-    {
-      "date": "2026-11-26",
-      "kind": "nota",
-      "es": "Recepcionista bilingüe con IA en 60 segundos",
-      "en": "Recepcionista bilingüe con IA en 60 segundos (note in Spanish)",
-      "url": "https://omona.tech/blog/recepcionista-bilingue-ia-negocios-latinos",
-      "ref": "nota:recepcionista-bilingue-ia-negocios-latinos"
     }
   ]
 }
