@@ -228,6 +228,10 @@ const T = {
         <Link href="/quitar-resena-yelp" className={ligaCls}>
           Kit para quitar una reseña de Yelp
         </Link>{' '}
+        (USD 49). ¿Una reseña falsa en Google?{' '}
+        <Link href="/quitar-resena-falsa-google" className={ligaCls}>
+          Kit para quitar una reseña falsa de Google
+        </Link>{' '}
         (USD 49).
       </>
     ),
@@ -362,6 +366,10 @@ const T = {
         (USD 49). Fake review on Yelp?{' '}
         <Link href="/en/how-to-remove-yelp-review" className={ligaCls}>
           Yelp Review Removal Kit
+        </Link>{' '}
+        (USD 49). Fake review on Google?{' '}
+        <Link href="/en/how-to-remove-google-reviews" className={ligaCls}>
+          Fake Google Review Removal Kit
         </Link>{' '}
         (USD 49).
       </>

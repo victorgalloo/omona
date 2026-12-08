@@ -153,7 +153,11 @@ export const T = {
         <Link href="/perfil-google-suspendido" className={ligaCls}>
           expediente de apelación del Perfil de Google suspendido
         </Link>
-        .
+        . ¿Una reseña falsa en Google?{' '}
+        <Link href="/quitar-resena-falsa-google" className={ligaCls}>
+          Kit para quitar una reseña falsa de Google
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: EN_PATH, label: 'English version' },
@@ -280,7 +284,11 @@ export const T = {
         <Link href="/en/suspended-google-business-profile" className={ligaCls}>
           Suspended Google Business Profile Appeal Kit
         </Link>
-        .
+        . Fake review on Google?{' '}
+        <Link href="/en/how-to-remove-google-reviews" className={ligaCls}>
+          Fake Google Review Removal Kit
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: ES_PATH, label: 'Versión en español' },

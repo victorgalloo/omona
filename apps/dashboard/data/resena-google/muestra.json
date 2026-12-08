@@ -1,0 +1,154 @@
+{
+  "_nota": "Generado por ~/.hermes/omona/pmf/entrega/p-017/generar.py muestra --salida <este archivo>. No lo edites a mano.",
+  "casos": [
+    {
+      "negocio": "Salón Bella Rosa",
+      "ciudad": "Dallas, TX",
+      "giro": {
+        "es": "salón de belleza",
+        "en": "beauty salon"
+      },
+      "resenas_en_el_kit": 2,
+      "resena": {
+        "autor": "Kim L.",
+        "fecha": "2026-11-03",
+        "estrellas": 1,
+        "texto": "Worst salon in Dallas. Rude staff and they ruined my hair. Avoid."
+      },
+      "respuestas": {
+        "problema": "oleada",
+        "quien": "no_se",
+        "oleada": "si",
+        "tema": "tu_negocio",
+        "contenido": "nada",
+        "pago": "no",
+        "pediste": "no",
+        "apelacion": "nunca"
+      },
+      "situaciones": [
+        {
+          "id": "pico",
+          "fuente": "blog_2026",
+          "causa_es": "Llegaron varias de golpe: Google dice que en ese caso quita las falsas, pausa las reseñas nuevas, avisa al dueño y pone un aviso en el perfil.",
+          "causa_en": "Several arrived at once: Google says that in that case it removes the fake ones, pauses new reviews, alerts the owner and shows a notice on the profile.",
+          "regla_es": "Google escribió en abril de 2026: «If we do see a sudden spike in spam reviews, we'll quickly remove the fake content, pause new reviews on the profile, alert the Business Profile owner and display a notification banner».",
+          "regla_en": "Google wrote in April 2026: \"If we do see a sudden spike in spam reviews, we'll quickly remove the fake content, pause new reviews on the profile, alert the Business Profile owner and display a notification banner\"."
+        }
+      ],
+      "categoria": "oleada",
+      "categoria_es": "Varias falsas de golpe",
+      "categoria_en": "A wave of fake reviews",
+      "reportable": "con_evidencia",
+      "fuente": "politica",
+      "seccion_es": "Rating Manipulation / Fake engagement",
+      "seccion_en": "Rating Manipulation / Fake engagement",
+      "causa_es": "Si llegaron muchas en pocos días o de cuentas nuevas, rompen las reglas de Google; repórtalas todas y muestra el patrón.",
+      "causa_en": "If many arrived within a few days or from new accounts, they break Google's rules; report them all and show the pattern.",
+      "regla_es": "Google no permite manipular la calificación con «unusual volumes or patterns» de reseñas, ni reseñas «posted from multiple accounts by or at the request of one person».",
+      "regla_en": "Google does not allow rating manipulation through \"unusual volumes or patterns\" of reviews, or reviews \"posted from multiple accounts by or at the request of one person\".",
+      "que_hacer_es": "Reporta cada reseña, una por una, y guarda la lista con fechas. Si Google dice que no, apélalas juntas: caben hasta 10.",
+      "que_hacer_en": "Report each review, one by one, and keep the list with dates. If Google says no, appeal them together: up to 10 fit.",
+      "evidencia_es": [
+        "Lista de las reseñas que llegaron, con la fecha y la liga de cada una.",
+        "Captura del perfil de cada cuenta: sin foto, sin otras reseñas o creada hace poco.",
+        "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes)."
+      ],
+      "evidencia_en": [
+        "A list of the reviews that came in, with the date and link of each.",
+        "A screenshot of each account's profile: no photo, no other reviews or recently created.",
+        "Your customer, appointment or sales records for that date (without other customers' details)."
+      ],
+      "duenos": {
+        "fuente": "reddit_salon",
+        "es": "Un salón cuenta que le llegaron más de 30 reseñas falsas de 1 estrella de cuentas nuevas y que Google rechazó su caso.",
+        "en": "A salon owner says they got \"30+ fake 1-star reviews from new accounts\" and that \"Google rejected my case\"."
+      },
+      "reporte_en": "Since 2026-11-03, my Business Profile, Salón Bella Rosa, has been getting a wave of reviews from people who are not customers: it is one of 9 one-star reviews posted between November 3 and November 5, 2026, all from accounts with no photo and no other reviews, and none of the names match a client in our appointment book. The one by Kim L. is one of them. Google Maps' content policy does not allow \"unusual volumes or patterns\" of reviews or reviews \"posted from multiple accounts by or at the request of one person\". Please review the whole group.",
+      "reporte_es": "Desde el 2026-11-03 mi negocio, Salón Bella Rosa, recibe muchas reseñas de golpe que no son de clientes: es una de 9 reseñas de 1 estrella que llegaron entre el 3 y el 5 de noviembre de 2026, todas de cuentas sin foto ni otras reseñas, y ningún nombre está en nuestra agenda de citas. La de Kim L. es una de ellas. Las reglas de Google Maps no permiten «unusual volumes or patterns» de reseñas ni reseñas publicadas desde varias cuentas por una sola persona. Les pido que revisen el grupo completo.",
+      "pasos_es": [
+        "Entra a business.google.com y abre tu perfil → «Read reviews».",
+        "En la reseña, toca «Report».",
+        "Elige la razón que más se parece a la categoría de este expediente → «Send report».",
+        "Google dice que revisarlo «typically takes several days».",
+        "Mira el estado en la herramienta de reseñas (Reviews Management Tool). Si el paso de reportar no te deja escribir, guarda el texto del reporte: lo usas en la apelación."
+      ],
+      "pasos_en": [
+        "Go to business.google.com and open your profile → \"Read reviews\".",
+        "On the review, tap \"Report\".",
+        "Pick the reason closest to the category in this file → \"Send report\".",
+        "Google says the review \"typically takes several days\".",
+        "Check the status in the Reviews Management Tool. If the report step does not let you type, keep the report text: you use it in the appeal."
+      ],
+      "respuesta_es": "Hola, Kim L. Buscamos tu visita en nuestro registro y no la encontramos. Nos importa que cada cliente salga contento: escríbenos por mensaje con la fecha y lo que pasó, y lo revisamos. — Salón Bella Rosa",
+      "respuesta_en": "Hi Kim L. We looked for your visit in our records and couldn't find it. We care that every customer leaves happy: send us a message with the date and what happened, and we'll look into it. — Salón Bella Rosa"
+    },
+    {
+      "negocio": "Garza Auto Repair",
+      "ciudad": "San Antonio, TX",
+      "giro": {
+        "es": "taller mecánico",
+        "en": "auto repair shop"
+      },
+      "resenas_en_el_kit": 1,
+      "resena": {
+        "autor": "Tony M.",
+        "fecha": "2026-11-18",
+        "estrellas": 1,
+        "texto": "The owner overcharges everyone and treats his mechanics like garbage. Stay away from this shop."
+      },
+      "respuestas": {
+        "problema": "competidor",
+        "quien": "exempleado",
+        "oleada": "no",
+        "tema": "tu_negocio",
+        "contenido": "nada",
+        "pago": "no",
+        "pediste": "no",
+        "apelacion": "nunca"
+      },
+      "situaciones": [],
+      "categoria": "conflicto",
+      "categoria_es": "Competidor o exempleado",
+      "categoria_en": "Competitor or former employee",
+      "reportable": "con_evidencia",
+      "fuente": "politica",
+      "seccion_es": "Rating Manipulation / Misrepresentation",
+      "seccion_en": "Rating Manipulation / Misrepresentation",
+      "causa_es": "Si la escribió un competidor o alguien que trabajó contigo, rompe las reglas de Google, pero tienes que mostrarlo.",
+      "causa_en": "If a competitor or someone who worked for you wrote it, it breaks Google's rules, but you have to show it.",
+      "regla_es": "Google no permite reseñas con conflicto de interés, por trabajar o haber trabajado en el negocio, o por ser competencia. Tampoco «Post content on a competitor's place or business to undermine that business' reputation».",
+      "regla_en": "Google does not allow reviews with a conflict of interest, such as current or past employment or competitors, nor to \"Post content on a competitor's place or business to undermine that business' reputation\".",
+      "que_hacer_es": "Junta la prueba antes de reportar: sin prueba, casi nunca pasa. Contesta en público con calma, sin acusar a nadie con nombre.",
+      "que_hacer_en": "Gather the proof before you report: without it, it rarely works. Reply publicly and calmly, without accusing anyone by name.",
+      "evidencia_es": [
+        "Lo que liga a esa persona con el otro negocio o contigo: su perfil, una foto con el uniforme, la nómina donde trabajó.",
+        "La fecha en que dejó de trabajar contigo, si fue empleado.",
+        "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes)."
+      ],
+      "evidencia_en": [
+        "What ties that person to the other business or to you: their profile, a photo in uniform, the payroll they were on.",
+        "The date they stopped working for you, if they were an employee.",
+        "Your customer, appointment or sales records for that date (without other customers' details)."
+      ],
+      "duenos": null,
+      "reporte_en": "I believe the review by Tony M. posted on 2026-11-18 about Garza Auto Repair was written by someone with a conflict of interest: the reviewer worked for us as a mechanic until October 31, 2026, and posted this two weeks after leaving; we have no repair order under this name. I am attaching what shows it. Google Maps' content policy does not allow reviews with a conflict of interest, such as current or past employment or competitors. Please review it.",
+      "reporte_es": "Creo que la reseña de Tony M. del 2026-11-18 sobre Garza Auto Repair la escribió alguien con conflicto de interés: quien la escribió trabajó con nosotros de mecánico hasta el 31 de octubre de 2026 y la publicó dos semanas después de irse; no hay ninguna orden de reparación a su nombre. Adjunto lo que lo muestra. Las reglas de Google Maps no permiten reseñas por empleo actual o pasado ni de competidores. Les pido que la revisen.",
+      "pasos_es": [
+        "Entra a business.google.com y abre tu perfil → «Read reviews».",
+        "En la reseña, toca «Report».",
+        "Elige la razón que más se parece a la categoría de este expediente → «Send report».",
+        "Google dice que revisarlo «typically takes several days».",
+        "Mira el estado en la herramienta de reseñas (Reviews Management Tool). Si el paso de reportar no te deja escribir, guarda el texto del reporte: lo usas en la apelación."
+      ],
+      "pasos_en": [
+        "Go to business.google.com and open your profile → \"Read reviews\".",
+        "On the review, tap \"Report\".",
+        "Pick the reason closest to the category in this file → \"Send report\".",
+        "Google says the review \"typically takes several days\".",
+        "Check the status in the Reviews Management Tool. If the report step does not let you type, keep the report text: you use it in the appeal."
+      ],
+      "respuesta_es": "Hola, Tony M. Buscamos tu visita en nuestro registro y no la encontramos. Nos importa que cada cliente salga contento: escríbenos por mensaje con la fecha y lo que pasó, y lo revisamos. — Garza Auto Repair",
+      "respuesta_en": "Hi Tony M. We looked for your visit in our records and couldn't find it. We care that every customer leaves happy: send us a message with the date and what happened, and we'll look into it. — Garza Auto Repair"
+    }
+  ]
+}

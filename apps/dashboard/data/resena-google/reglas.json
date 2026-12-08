@@ -1,0 +1,975 @@
+{
+ "_nota": "Generado por ~/.hermes/omona/pmf/entrega/p-017/reglas_fuente.py. Cambia la regla ahí; lo leen igual lib/resenaGoogle.ts y generar.py.",
+ "fuentes": {
+  "politica": "https://support.google.com/contributionpolicy/answer/7400114",
+  "marcar": "https://support.google.com/contributionpolicy/answer/7445749",
+  "reportar": "https://support.google.com/business/answer/4596773",
+  "herramienta": "https://support.google.com/business/workflow/9945796",
+  "soporte": "https://support.google.com/business/gethelp",
+  "extorsion": "https://support.google.com/business/answer/16404809",
+  "formulario_extorsion": "https://support.google.com/business/contact/merchant_extortion",
+  "responder": "https://support.google.com/business/answer/3474050",
+  "legal": "https://support.google.com/legal/answer/3110420",
+  "blog_2026": "https://blog.google/products-and-platforms/products/maps/new-ways-were-protecting-businesses-on-maps/",
+  "transparencia": "https://transparencyreport.google.com/maps-content/enforcement",
+  "reviewtactic": "https://reviewtactic.com/resources/google-reviews/google-review-removal-cost/",
+  "rapidremove": "https://www.rapid-remove.com/en/magazine/google-review-removal-cost",
+  "renewlocal": "https://renewlocal.com/services/google-review-dispute",
+  "reddit_salon": "https://www.reddit.com/r/GoogleMyBusiness/comments/1o47631/small_business_please_help_competitor_bombing_my/",
+  "reddit_queja": "https://reddit.com/r/b2bmarketing/comments/1ubbz2g/my_competitor_is_faking_reviews_and_i_can_prove"
+ },
+ "dato": {
+  "fuente": "blog_2026",
+  "total_es": "más de 292 millones",
+  "total_en": "over 292 million",
+  "anio": 2025
+ },
+ "preguntas": [
+  {
+   "id": "problema",
+   "es": "¿Qué te pasa con una reseña de Google?",
+   "en": "What's going on with a Google review?",
+   "opciones": [
+    [
+     "no_cliente",
+     "Una reseña de alguien que nunca fue mi cliente",
+     "A review from someone who was never my customer"
+    ],
+    [
+     "competidor",
+     "Una reseña de un competidor o exempleado",
+     "A review from a competitor or former employee"
+    ],
+    [
+     "oleada",
+     "Me llegaron varias reseñas falsas de golpe",
+     "I got several fake reviews all at once"
+    ],
+    [
+     "dinero",
+     "Alguien me pide dinero por quitarlas",
+     "Someone is asking me for money to remove them"
+    ],
+    [
+     "otro",
+     "Otra cosa con una reseña",
+     "Something else with a review"
+    ]
+   ]
+  },
+  {
+   "id": "quien",
+   "mostrar_si": [
+    {
+     "problema": [
+      "no_cliente",
+      "competidor",
+      "oleada",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Quién crees que la escribió?",
+   "en": "Who do you think wrote it?",
+   "opciones": [
+    [
+     "cliente",
+     "Un cliente de verdad",
+     "A real customer"
+    ],
+    [
+     "no_cliente",
+     "Alguien que nunca fue mi cliente (no hay registro de que viniera)",
+     "Someone who was never my customer (no record of them)"
+    ],
+    [
+     "competidor",
+     "Un competidor o alguien de un negocio como el mío",
+     "A competitor or someone in my line of business"
+    ],
+    [
+     "exempleado",
+     "Un empleado o exempleado",
+     "An employee or former employee"
+    ],
+    [
+     "no_se",
+     "No sé quién",
+     "I don't know who"
+    ]
+   ]
+  },
+  {
+   "id": "oleada",
+   "mostrar_si": [
+    {
+     "problema": [
+      "no_cliente",
+      "competidor",
+      "oleada",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Llegó junto con otras en pocos días, o de cuentas nuevas, sin foto ni otras reseñas?",
+   "en": "Did it come with others within a few days, or from new accounts with no photo and no other reviews?",
+   "opciones": [
+    [
+     "si",
+     "Sí",
+     "Yes"
+    ],
+    [
+     "no",
+     "No, llegó sola",
+     "No, it came alone"
+    ],
+    [
+     "no_se",
+     "No sé",
+     "I don't know"
+    ]
+   ]
+  },
+  {
+   "id": "tema",
+   "mostrar_si": [
+    {
+     "problema": [
+      "no_cliente",
+      "competidor",
+      "oleada",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿De qué habla la reseña?",
+   "en": "What is the review about?",
+   "opciones": [
+    [
+     "tu_negocio",
+     "De lo que le pasó con mi negocio",
+     "What happened to them at my business"
+    ],
+    [
+     "otro_negocio",
+     "De otro negocio, otro lugar u otra persona",
+     "A different business, place or person"
+    ],
+    [
+     "general",
+     "De política, de algo general o es un desahogo",
+     "Politics, something general, or just a rant"
+    ],
+    [
+     "no_se",
+     "No sé",
+     "I don't know"
+    ]
+   ]
+  },
+  {
+   "id": "contenido",
+   "mostrar_si": [
+    {
+     "problema": [
+      "no_cliente",
+      "competidor",
+      "oleada",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Trae algo de esto?",
+   "en": "Does it include any of this?",
+   "opciones": [
+    [
+     "nada",
+     "Nada de esto",
+     "None of this"
+    ],
+    [
+     "datos",
+     "Datos de alguien: nombre completo, teléfono o dirección",
+     "Someone's details: full name, phone or address"
+    ],
+    [
+     "groserias",
+     "Groserías o insultos",
+     "Swearing or insults"
+    ],
+    [
+     "odio",
+     "Odio, burlas por raza u origen, o amenazas",
+     "Hate, slurs about race or origin, or threats"
+    ],
+    [
+     "anuncio",
+     "Un anuncio, un teléfono o ligas a otra página",
+     "An ad, a phone number or links to another site"
+    ],
+    [
+     "sin_sentido",
+     "Letras sin sentido o el mismo texto repetido",
+     "Random letters or the same text repeated"
+    ]
+   ]
+  },
+  {
+   "id": "pago",
+   "mostrar_si": [
+    {
+     "problema": [
+      "no_cliente",
+      "competidor",
+      "oleada",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Alguien te pidió dinero, productos o un servicio a cambio de quitarlas?",
+   "en": "Did anyone ask you for money, goods or a service in exchange for removing them?",
+   "opciones": [
+    [
+     "no",
+     "No",
+     "No"
+    ],
+    [
+     "si",
+     "Sí",
+     "Yes"
+    ]
+   ]
+  },
+  {
+   "id": "pediste",
+   "es": "¿Tú le ofreciste algo a quien la escribió (descuento, dinero, servicio gratis) para que la quite o la cambie?",
+   "en": "Did you offer the reviewer anything (a discount, money, a free service) to remove or change it?",
+   "opciones": [
+    [
+     "no",
+     "No",
+     "No"
+    ],
+    [
+     "si",
+     "Sí",
+     "Yes"
+    ]
+   ]
+  },
+  {
+   "id": "apelacion",
+   "mostrar_si": [
+    {
+     "problema": [
+      "no_cliente",
+      "competidor",
+      "oleada",
+      "otro"
+     ]
+    }
+   ],
+   "es": "¿Ya la reportaste a Google?",
+   "en": "Have you already reported it to Google?",
+   "opciones": [
+    [
+     "nunca",
+     "No, nunca",
+     "No, never"
+    ],
+    [
+     "reportada",
+     "Sí, y Google dijo que no rompe sus reglas («no policy violation»)",
+     "Yes, and Google said \"no policy violation\""
+    ],
+    [
+     "apelada",
+     "Sí, y ya usé la apelación",
+     "Yes, and I already used the appeal"
+    ]
+   ]
+  }
+ ],
+ "reglas": [
+  {
+   "id": "extorsion",
+   "si": [
+    {
+     "pago": [
+      "si"
+     ]
+    },
+    {
+     "problema": [
+      "dinero"
+     ]
+    }
+   ],
+   "fuente": "extorsion",
+   "seccion_es": "Extorsión con reseñas (formulario aparte)",
+   "seccion_en": "Review extortion (separate form)",
+   "categoria_es": "Te piden algo por quitarlas",
+   "categoria_en": "Demand to remove reviews",
+   "causa_es": "Te piden dinero o algo a cambio de quitar reseñas: eso se reporta en el formulario de extorsión de Google, no con el botón de siempre.",
+   "causa_en": "Someone wants money or something else to remove reviews: you report that in Google's extortion form, not with the usual button.",
+   "regla_es": "Google describe el caso así: llegan de golpe muchas reseñas de 1 y 2 estrellas y luego alguien pide dinero, productos o servicios por quitarlas. Pide que no contestes ni pagues, y avisa que reportarlo no asegura que se quiten.",
+   "regla_en": "Google describes it as a \"sudden increase in 1-star and 2-star reviews… followed by someone demanding money, goods, or services in exchange for removing\" them. It says \"Do not engage with or pay\", and that reporting it does not mean the reviews will come down.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Capturas de cada mensaje donde te piden algo, con fecha, hora y el contacto de quien lo pide (correo, WhatsApp, Telegram).",
+    "La liga de cada reseña.",
+    "Los nombres, usuarios o teléfonos de quien pide y de quien escribió las reseñas.",
+    "La fecha en que notaste el pico de reseñas y la fecha en que llegó lo que te piden."
+   ],
+   "evidencia_en": [
+    "Screenshots of every message with the demand, showing date, time and the contact of whoever is asking (email, WhatsApp, Telegram).",
+    "The link to each review.",
+    "The names, usernames or phone numbers of whoever is asking and of the reviewers.",
+    "The date you noticed the spike in reviews and the date the demand arrived."
+   ],
+   "reporte_en": "Someone is demanding {detalle} in exchange for removing reviews from my Business Profile, {negocio}. One of them is the review by {autor} posted on {fecha}. I have not paid or engaged. Attached are screenshots with date, time and the contact used by the person making the demand, plus the link to each review. Please investigate.",
+   "reporte_es": "Alguien me pide {detalle} a cambio de quitar reseñas de mi negocio, {negocio}. Una de ellas es la de {autor} del {fecha}. No he pagado ni he contestado. Adjunto capturas con fecha, hora y el contacto de quien lo pide, y la liga de cada reseña. Les pido que lo investiguen.",
+   "que_hacer_es": "No pagues ni contestes. Guarda todo y mándalo por el formulario de extorsión de Google. Aparte, reporta cada reseña.",
+   "que_hacer_en": "Don't pay or reply. Save everything and send it through Google's extortion form. Separately, report each review.",
+   "respuesta": "ninguna"
+  },
+  {
+   "id": "odio_amenaza",
+   "si": [
+    {
+     "contenido": [
+      "odio"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Harassment / Hate speech",
+   "seccion_en": "Harassment / Hate speech",
+   "categoria_es": "Odio o amenazas",
+   "categoria_en": "Hate or threats",
+   "causa_es": "Esta reseña rompe una regla clara de Google: el odio, el acoso y las amenazas no se permiten.",
+   "causa_en": "This review breaks a clear Google rule: hate, harassment and threats are not allowed.",
+   "regla_es": "Las reglas de contenido de Google Maps no permiten acoso (Harassment) ni lenguaje de odio (Hate speech) en las reseñas.",
+   "regla_en": "Google Maps' content policy does not allow harassment or hate speech in reviews.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña completa, con la fecha y el nombre de quien la escribió, y su liga.",
+    "Copia exacta de la frase que amenaza o insulta."
+   ],
+   "evidencia_en": [
+    "A screenshot of the full review, with the date and reviewer name, and its link.",
+    "The exact sentence with the threat or slur."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} about {negocio} contains {detalle}. Google Maps' content policy does not allow harassment or hate speech. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} sobre {negocio} trae {detalle}. Las reglas de contenido de Google Maps no permiten acoso ni lenguaje de odio. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala ya y no la contestes. Si la amenaza es contra alguien, avisa también a la policía.",
+   "que_hacer_en": "Report it now and don't reply to it. If the threat is against someone, also tell the police.",
+   "respuesta": "ninguna"
+  },
+  {
+   "id": "datos_personales",
+   "si": [
+    {
+     "contenido": [
+      "datos"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Personal information",
+   "seccion_en": "Personal information",
+   "categoria_es": "Datos de una persona",
+   "categoria_en": "Personal information",
+   "causa_es": "Esta reseña publica datos de una persona: eso rompe las reglas de Google.",
+   "causa_en": "This review publishes someone's personal information: that breaks Google's rules.",
+   "regla_es": "Google no permite publicar datos de una persona, como su nombre completo, su cara o datos de dinero o de salud. Sí permite el nombre de quien trabaja con su propio nombre, como un médico o un abogado.",
+   "regla_en": "Google does not allow posting personal information, such as a full name, a face, or financial or medical details. It does allow the name of a professional who works under their own name.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña donde se vea el dato."
+   ],
+   "evidencia_en": [
+    "A screenshot of the review showing the personal information."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} about {negocio} publishes personal information: {detalle}. Google Maps' content policy (Personal information) does not allow this. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} sobre {negocio} publica datos personales: {detalle}. Las reglas de contenido de Google Maps (Personal information) no lo permiten. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala y dile a la persona afectada que ya lo hiciste. No repitas el dato en tu respuesta.",
+   "que_hacer_en": "Report it and let the affected person know you did. Don't repeat the information in your reply.",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "groserias",
+   "si": [
+    {
+     "contenido": [
+      "groserias"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Obscenity & profanity / Offensive content",
+   "seccion_en": "Obscenity & profanity / Offensive content",
+   "categoria_es": "Groserías o insultos",
+   "categoria_en": "Profanity or insults",
+   "causa_es": "Las groserías y los insultos rompen las reglas de Google. Una queja dicha con respeto no.",
+   "causa_en": "Profanity and insults break Google's rules. A complaint said respectfully does not.",
+   "regla_es": "Google no permite groserías ni contenido ofensivo, y eso incluye acusar de algo ilegal o deshonesto sin pruebas. Pero aclara: «We do allow content that describes negative experiences in a respectful manner».",
+   "regla_en": "Google does not allow obscenity, profanity or offensive content, including \"Unsubstantiated allegations of unethical behavior or criminal wrongdoing\". But: \"We do allow content that describes negative experiences in a respectful manner\".",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña completa, con la fecha y el nombre de quien la escribió, y su liga.",
+    "Copia exacta de la grosería, el insulto o la acusación."
+   ],
+   "evidencia_en": [
+    "A screenshot of the full review, with the date and reviewer name, and its link.",
+    "The exact profanity, insult or accusation."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} about {negocio} contains {detalle}. Google Maps' content policy (Obscenity & profanity, Offensive content) does not allow this. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} sobre {negocio} trae {detalle}. Las reglas de contenido de Google Maps (Obscenity & profanity, Offensive content) no lo permiten. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala citando la frase exacta. Si además de groserías cuenta una queja, contesta la queja con calma.",
+   "que_hacer_en": "Report it quoting the exact words. If it also makes a complaint, answer the complaint calmly.",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "conflicto",
+   "si": [
+    {
+     "quien": [
+      "competidor",
+      "exempleado"
+     ]
+    },
+    {
+     "problema": [
+      "competidor"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Rating Manipulation / Misrepresentation",
+   "seccion_en": "Rating Manipulation / Misrepresentation",
+   "categoria_es": "Competidor o exempleado",
+   "categoria_en": "Competitor or former employee",
+   "causa_es": "Si la escribió un competidor o alguien que trabajó contigo, rompe las reglas de Google, pero tienes que mostrarlo.",
+   "causa_en": "If a competitor or someone who worked for you wrote it, it breaks Google's rules, but you have to show it.",
+   "regla_es": "Google no permite reseñas con conflicto de interés, por trabajar o haber trabajado en el negocio, o por ser competencia. Tampoco «Post content on a competitor's place or business to undermine that business' reputation».",
+   "regla_en": "Google does not allow reviews with a conflict of interest, such as current or past employment or competitors, nor to \"Post content on a competitor's place or business to undermine that business' reputation\".",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "Lo que liga a esa persona con el otro negocio o contigo: su perfil, una foto con el uniforme, la nómina donde trabajó.",
+    "La fecha en que dejó de trabajar contigo, si fue empleado.",
+    "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes)."
+   ],
+   "evidencia_en": [
+    "What ties that person to the other business or to you: their profile, a photo in uniform, the payroll they were on.",
+    "The date they stopped working for you, if they were an employee.",
+    "Your customer, appointment or sales records for that date (without other customers' details)."
+   ],
+   "reporte_en": "I believe the review by {autor} posted on {fecha} about {negocio} was written by someone with a conflict of interest: {detalle}. I am attaching what shows it. Google Maps' content policy does not allow reviews with a conflict of interest, such as current or past employment or competitors. Please review it.",
+   "reporte_es": "Creo que la reseña de {autor} del {fecha} sobre {negocio} la escribió alguien con conflicto de interés: {detalle}. Adjunto lo que lo muestra. Las reglas de Google Maps no permiten reseñas por empleo actual o pasado ni de competidores. Les pido que la revisen.",
+   "que_hacer_es": "Junta la prueba antes de reportar: sin prueba, casi nunca pasa. Contesta en público con calma, sin acusar a nadie con nombre.",
+   "que_hacer_en": "Gather the proof before you report: without it, it rarely works. Reply publicly and calmly, without accusing anyone by name.",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "oleada",
+   "si": [
+    {
+     "oleada": [
+      "si"
+     ]
+    },
+    {
+     "problema": [
+      "oleada"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Rating Manipulation / Fake engagement",
+   "seccion_en": "Rating Manipulation / Fake engagement",
+   "categoria_es": "Varias falsas de golpe",
+   "categoria_en": "A wave of fake reviews",
+   "causa_es": "Si llegaron muchas en pocos días o de cuentas nuevas, rompen las reglas de Google; repórtalas todas y muestra el patrón.",
+   "causa_en": "If many arrived within a few days or from new accounts, they break Google's rules; report them all and show the pattern.",
+   "regla_es": "Google no permite manipular la calificación con «unusual volumes or patterns» de reseñas, ni reseñas «posted from multiple accounts by or at the request of one person».",
+   "regla_en": "Google does not allow rating manipulation through \"unusual volumes or patterns\" of reviews, or reviews \"posted from multiple accounts by or at the request of one person\".",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "Lista de las reseñas que llegaron, con la fecha y la liga de cada una.",
+    "Captura del perfil de cada cuenta: sin foto, sin otras reseñas o creada hace poco.",
+    "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes)."
+   ],
+   "evidencia_en": [
+    "A list of the reviews that came in, with the date and link of each.",
+    "A screenshot of each account's profile: no photo, no other reviews or recently created.",
+    "Your customer, appointment or sales records for that date (without other customers' details)."
+   ],
+   "reporte_en": "Since {fecha}, my Business Profile, {negocio}, has been getting a wave of reviews from people who are not customers: {detalle}. The one by {autor} is one of them. Google Maps' content policy does not allow \"unusual volumes or patterns\" of reviews or reviews \"posted from multiple accounts by or at the request of one person\". Please review the whole group.",
+   "reporte_es": "Desde el {fecha} mi negocio, {negocio}, recibe muchas reseñas de golpe que no son de clientes: {detalle}. La de {autor} es una de ellas. Las reglas de Google Maps no permiten «unusual volumes or patterns» de reseñas ni reseñas publicadas desde varias cuentas por una sola persona. Les pido que revisen el grupo completo.",
+   "que_hacer_es": "Reporta cada reseña, una por una, y guarda la lista con fechas. Si Google dice que no, apélalas juntas: caben hasta 10.",
+   "que_hacer_en": "Report each review, one by one, and keep the list with dates. If Google says no, appeal them together: up to 10 fit.",
+   "respuesta": "no_registro",
+   "duenos": {
+    "fuente": "reddit_salon",
+    "es": "Un salón cuenta que le llegaron más de 30 reseñas falsas de 1 estrella de cuentas nuevas y que Google rechazó su caso.",
+    "en": "A salon owner says they got \"30+ fake 1-star reviews from new accounts\" and that \"Google rejected my case\"."
+   }
+  },
+  {
+   "id": "no_cliente",
+   "si": [
+    {
+     "quien": [
+      "no_cliente"
+     ]
+    },
+    {
+     "problema": [
+      "no_cliente"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Fake engagement",
+   "seccion_en": "Fake engagement",
+   "categoria_es": "Nunca fue tu cliente",
+   "categoria_en": "Never your customer",
+   "causa_es": "Que no esté en tu registro no basta: muestra que lo que cuenta no pudo pasar.",
+   "causa_en": "Not being in your records is not enough: show that what it describes could not have happened.",
+   "regla_es": "Google no permite reseñas «not based on a real experience», es decir, que no vienen de una experiencia real con el negocio.",
+   "regla_en": "Google does not allow reviews \"not based on a real experience\" with the business.",
+   "reportable": "con_evidencia",
+   "evidencia_es": [
+    "Tu registro de clientes, citas o tickets de esa fecha (sin datos de otros clientes).",
+    "Lo que no cuadra: un día que estabas cerrado, un servicio que no das, un empleado que no existe.",
+    "Captura de la reseña y del perfil de quien la escribió."
+   ],
+   "evidencia_en": [
+    "Your customer, appointment or sales records for that date (without other customers' details).",
+    "What doesn't add up: a day you were closed, a service you don't offer, an employee who doesn't exist.",
+    "A screenshot of the review and of the reviewer's profile."
+   ],
+   "reporte_en": "We have no record of {autor} as a customer of {negocio}, and what the review posted on {fecha} describes could not have happened: {detalle}. Google Maps' content policy does not allow reviews \"not based on a real experience\". Please review it.",
+   "reporte_es": "No hay registro de que {autor} haya sido cliente de {negocio}, y lo que cuenta en su reseña del {fecha} no pudo pasar: {detalle}. Las reglas de Google Maps no permiten reseñas que no vienen de una experiencia real. Les pido que la revisen.",
+   "que_hacer_es": "Busca lo que no cuadra antes de reportar. Contesta en público, amable: «no encontramos tu visita, escríbenos para arreglarlo».",
+   "que_hacer_en": "Find what doesn't add up before you report. Reply publicly and kindly: \"we can't find your visit, message us so we can make it right\".",
+   "respuesta": "no_registro"
+  },
+  {
+   "id": "fuera_de_tema",
+   "si": [
+    {
+     "tema": [
+      "otro_negocio",
+      "general"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Off-topic",
+   "seccion_en": "Off-topic",
+   "categoria_es": "Fuera de tema",
+   "categoria_en": "Off-topic",
+   "causa_es": "Si habla de otro negocio, de política o es solo un desahogo, no es sobre tu negocio: rompe las reglas de Google.",
+   "causa_en": "If it is about another business, politics or just a rant, it is not about your business: it breaks Google's rules.",
+   "regla_es": "Google no permite reseñas que no hablan de una experiencia en ese lugar: «We don't allow content which contains general, political, or social commentary or personal rants».",
+   "regla_en": "Google does not allow reviews that are not about an experience at that place: \"We don't allow content which contains general, political, or social commentary or personal rants\".",
+   "reportable": "si",
+   "evidencia_es": [
+    "La frase que muestra que no habla de tu negocio: otra dirección, otro nombre, un tema que no tiene que ver."
+   ],
+   "evidencia_en": [
+    "The sentence that shows it is not about your business: another address, another name, an unrelated topic."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} is not about an experience at {negocio}: {detalle}. Google Maps' content policy (Off-topic) does not allow general, political or social commentary or personal rants. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} no habla de una experiencia en {negocio}: {detalle}. Las reglas de contenido de Google Maps (Off-topic) no lo permiten. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala citando la frase. Contesta en público, amable: «creemos que esta reseña es de otro lugar».",
+   "que_hacer_en": "Report it quoting the sentence. Reply publicly and kindly: \"we believe this review is about another place\".",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "anuncio",
+   "si": [
+    {
+     "contenido": [
+      "anuncio"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Advertising & solicitation",
+   "seccion_en": "Advertising & solicitation",
+   "categoria_es": "Anuncio o ligas",
+   "categoria_en": "Ad or links",
+   "causa_es": "Si la reseña anuncia algo, trae un teléfono o manda a otra página, rompe las reglas de Google.",
+   "causa_en": "If the review advertises something, includes a phone number or sends people to another site, it breaks Google's rules.",
+   "regla_es": "Las reglas de contenido de Google Maps no permiten usar una reseña para anunciar o vender (Advertising & solicitation).",
+   "regla_en": "Google Maps' content policy does not allow using a review for advertising or solicitation.",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña donde se vea el anuncio, el teléfono o la liga."
+   ],
+   "evidencia_en": [
+    "A screenshot of the review showing the ad, phone number or link."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} about {negocio} is advertising: {detalle}. Google Maps' content policy (Advertising & solicitation) does not allow this. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} sobre {negocio} es un anuncio: {detalle}. Las reglas de contenido de Google Maps (Advertising & solicitation) no lo permiten. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala. No abras las ligas que trae.",
+   "que_hacer_en": "Report it. Don't open the links in it.",
+   "respuesta": "fuera"
+  },
+  {
+   "id": "sin_sentido",
+   "si": [
+    {
+     "contenido": [
+      "sin_sentido"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "seccion_es": "Unclear / Repetitive content",
+   "seccion_en": "Unclear / Repetitive content",
+   "categoria_es": "Sin sentido o repetida",
+   "categoria_en": "Unclear or repeated",
+   "causa_es": "Si son letras sin sentido o el mismo texto repetido, rompe las reglas de Google.",
+   "causa_en": "If it is random letters or the same text repeated, it breaks Google's rules.",
+   "regla_es": "Google no permite reseñas que son un «random group of characters», ni publicar «same content multiple times either from the same account or multiple accounts».",
+   "regla_en": "Google does not allow reviews that are a \"random group of characters\", or posting the \"same content multiple times either from the same account or multiple accounts\".",
+   "reportable": "si",
+   "evidencia_es": [
+    "Captura de la reseña completa, con la fecha y el nombre de quien la escribió, y su liga.",
+    "Si se repite, la liga de cada reseña con el mismo texto."
+   ],
+   "evidencia_en": [
+    "A screenshot of the full review, with the date and reviewer name, and its link.",
+    "If it is repeated, the link to each review with the same text."
+   ],
+   "reporte_en": "The review by {autor} posted on {fecha} about {negocio} is unclear or repeats the same content: {detalle}. Google Maps' content policy (Unclear, Repetitive content) does not allow this. Please review it and remove it.",
+   "reporte_es": "La reseña de {autor} del {fecha} sobre {negocio} no tiene sentido o repite el mismo texto: {detalle}. Las reglas de contenido de Google Maps (Unclear, Repetitive content) no lo permiten. Les pido que la revisen y la quiten.",
+   "que_hacer_es": "Repórtala. Si hay varias iguales, repórtalas todas y guarda sus ligas.",
+   "que_hacer_en": "Report it. If there are several alike, report them all and keep their links.",
+   "respuesta": "fuera"
+  }
+ ],
+ "sin_regla": {
+  "id": "honesta",
+  "si": [],
+  "fuente": "reportar",
+  "seccion_es": "Report reviews: only policy violations come down",
+  "seccion_en": "Report reviews: only policy violations come down",
+  "categoria_es": "Reseña mala pero honesta",
+  "categoria_en": "Negative but honest review",
+  "causa_es": "Con tus respuestas, parece una reseña mala pero de un cliente real: una reseña mala pero honesta no se quita.",
+  "causa_en": "From your answers, it looks like a bad review from a real customer: a bad but honest review does not come down.",
+  "regla_es": "Google dice: «You can report any review, but only those that violate Google policies are eligible for removal». Y: «Do not report a review just because you disagree with it or dislike it. Google doesn't get involved in conflict between businesses and customers».",
+  "regla_en": "Google says: \"You can report any review, but only those that violate Google policies are eligible for removal\". And: \"Do not report a review just because you disagree with it or dislike it. Google doesn't get involved in conflict between businesses and customers\".",
+  "reportable": "no",
+  "evidencia_es": [],
+  "evidencia_en": [],
+  "reporte_en": "",
+  "reporte_es": "",
+  "que_hacer_es": "No la reportes: contéstala en público, con calma y con lo que vas a cambiar. Y sigue pidiendo reseñas a tus clientes de verdad, sin darles nada a cambio.",
+  "que_hacer_en": "Don't report it: reply publicly, calmly, saying what you will change. And keep asking your real customers for reviews, without giving them anything in return.",
+  "respuesta": "honesta"
+ },
+ "situaciones": [
+  {
+   "id": "no_ofrezcas",
+   "si": [
+    {
+     "pediste": [
+      "si"
+     ]
+    }
+   ],
+   "fuente": "politica",
+   "causa_es": "Primero: ofrecer algo a cambio de quitar o cambiar una reseña rompe la misma regla. No lo hagas.",
+   "causa_en": "First: offering something to remove or change a review breaks the same rules. Don't do it.",
+   "regla_es": "Google no permite ofrecer pagos, descuentos, cosas o servicios gratis a cambio de publicar una reseña, cambiarla o quitar una mala («Offer incentives… in exchange for posting any review or revision or removal of a negative review»).",
+   "regla_en": "Google does not allow you to \"Offer incentives – such as payment, discounts, free goods and/or services - in exchange for posting any review or revision or removal of a negative review\"."
+  },
+  {
+   "id": "una_apelacion",
+   "si": [
+    {
+     "apelacion": [
+      "reportada"
+     ]
+    }
+   ],
+   "fuente": "herramienta",
+   "causa_es": "Te queda UNA apelación. Úsala con el expediente completo: puedes juntar hasta 10 reseñas.",
+   "causa_en": "You have ONE appeal left. Use it with the full file: you can group up to 10 reviews.",
+   "regla_es": "En la herramienta de reseñas de Google, una reseña con «Report reviewed - no policy violation» permite «submit a one-time appeal», y «You can select up to 10 reviews».",
+   "regla_en": "In Google's Reviews Management Tool, a review marked \"Report reviewed - no policy violation\" lets you \"submit a one-time appeal\", and \"You can select up to 10 reviews\"."
+  },
+  {
+   "id": "ya_apelaste",
+   "si": [
+    {
+     "apelacion": [
+      "apelada"
+     ]
+    }
+   ],
+   "fuente": "herramienta",
+   "causa_es": "La apelación es una sola vez: lo que sigue está en «Si Google dice que no».",
+   "causa_en": "The appeal is one time only: what comes next is in \"If Google says no\".",
+   "regla_es": "Google llama a la apelación «one-time appeal»: se manda una vez por reseña.",
+   "regla_en": "Google calls it a \"one-time appeal\": it is sent once per review."
+  },
+  {
+   "id": "pico",
+   "si": [
+    {
+     "oleada": [
+      "si"
+     ]
+    },
+    {
+     "problema": [
+      "oleada"
+     ]
+    }
+   ],
+   "fuente": "blog_2026",
+   "causa_es": "Llegaron varias de golpe: Google dice que en ese caso quita las falsas, pausa las reseñas nuevas, avisa al dueño y pone un aviso en el perfil.",
+   "causa_en": "Several arrived at once: Google says that in that case it removes the fake ones, pauses new reviews, alerts the owner and shows a notice on the profile.",
+   "regla_es": "Google escribió en abril de 2026: «If we do see a sudden spike in spam reviews, we'll quickly remove the fake content, pause new reviews on the profile, alert the Business Profile owner and display a notification banner».",
+   "regla_en": "Google wrote in April 2026: \"If we do see a sudden spike in spam reviews, we'll quickly remove the fake content, pause new reviews on the profile, alert the Business Profile owner and display a notification banner\"."
+  }
+ ],
+ "respuestas": {
+  "no_registro": {
+   "es": "Hola, {autor}. Buscamos tu visita en nuestro registro y no la encontramos. Nos importa que cada cliente salga contento: escríbenos por mensaje con la fecha y lo que pasó, y lo revisamos. — {negocio}",
+   "en": "Hi {autor}. We looked for your visit in our records and couldn't find it. We care that every customer leaves happy: send us a message with the date and what happened, and we'll look into it. — {negocio}"
+  },
+  "honesta": {
+   "es": "Hola, {autor}. Gracias por decirnos. Sentimos que tu experiencia no fue buena. Ya lo platicamos con el equipo para que no se repita. Si nos escribes por mensaje, queremos arreglarlo contigo. — {negocio}",
+   "en": "Hi {autor}. Thank you for telling us. We're sorry your experience wasn't good. We've talked it over with the team so it doesn't happen again. If you message us, we'd like to make it right. — {negocio}"
+  },
+  "fuera": {
+   "es": "Hola. Esta reseña no habla de una visita a nuestro negocio y ya la reportamos a Google. A quien nos lee: con gusto le contamos cómo trabajamos por mensaje. — {negocio}",
+   "en": "Hello. This review is not about a visit to our business, and we have reported it to Google. To anyone reading: we're happy to tell you how we work, just message us. — {negocio}"
+  },
+  "ninguna": null
+ },
+ "no_hacer": [
+  {
+   "fuente": "politica",
+   "es": "No le ofrezcas nada a quien escribió la reseña para que la quite o la cambie: rompe las reglas de Google.",
+   "en": "Don't offer the reviewer anything to remove or change the review: it breaks Google's rules."
+  },
+  {
+   "fuente": "extorsion",
+   "es": "No le pagues a quien te pide dinero por quitar reseñas, ni negocies: Google dice «Do not engage with or pay».",
+   "en": "Don't pay or negotiate with anyone who asks for money to remove reviews: Google says \"Do not engage with or pay\"."
+  },
+  {
+   "fuente": "reportar",
+   "es": "No reportes una reseña solo porque no te gusta: Google no se mete en pleitos entre negocio y cliente.",
+   "en": "Don't report a review just because you dislike it: Google doesn't get involved in conflict between businesses and customers."
+  },
+  {
+   "fuente": "politica",
+   "es": "No escribas reseñas en el negocio de tu competencia, ni pidas a nadie que lo haga.",
+   "en": "Don't post reviews on a competitor's business, or ask anyone to."
+  },
+  {
+   "fuente": "politica",
+   "es": "No regales nada a cambio de reseñas buenas: también rompe las reglas.",
+   "en": "Don't give anything in exchange for good reviews: that breaks the rules too."
+  },
+  {
+   "fuente": "reportar",
+   "es": "No le pagues a quien promete quitarla: Google no cobra por reportar ni por apelar, y nadie decide por Google.",
+   "en": "Don't pay anyone who promises to remove it: Google charges nothing to report or appeal, and no one decides for Google."
+  },
+  {
+   "fuente": "responder",
+   "es": "No contestes con enojo: tu respuesta la ve todo el que abre tu perfil.",
+   "en": "Don't reply angrily: everyone who opens your profile sees your reply."
+  }
+ ],
+ "si_dice_no": [
+  {
+   "fuente": "herramienta",
+   "es": "Revisa el estado en la herramienta de reseñas. «Decision pending» = sigue en revisión. «Escalated - check your email for updates» = revisa tu correo.",
+   "en": "Check the status in the Reviews Management Tool. \"Decision pending\" = still under review. \"Escalated - check your email for updates\" = check your email."
+  },
+  {
+   "fuente": "herramienta",
+   "es": "Si dice «Report reviewed - no policy violation», puedes mandar UNA apelación por reseña. Junta hasta 10 en la misma y pega el texto de apelacion-en.md.",
+   "en": "If it says \"Report reviewed - no policy violation\", you can send ONE appeal per review. Group up to 10 in it and paste the text from apelacion-en.md."
+  },
+  {
+   "fuente": "formulario_extorsion",
+   "es": "Si alguien te pide dinero o algo a cambio de quitarlas, esa es otra vía: el formulario de extorsión de Google, aparte del reporte.",
+   "en": "If someone asks for money or something else to remove them, that is a separate path: Google's extortion form, apart from the report."
+  },
+  {
+   "fuente": "legal",
+   "es": "Si crees que la reseña es ilegal, por ejemplo porque te difama, Google tiene una página aparte para pedir que quite contenido por razones legales.",
+   "en": "If you believe the review is unlawful, for example defamatory, Google has a separate page to ask it to remove content for legal reasons."
+  },
+  {
+   "fuente": "legal",
+   "es": "Si la reseña te acusa de algo falso y grave que te está costando clientes, un abogado de tu estado te dice si vale la pena. Esto no es consejo legal.",
+   "en": "If the review falsely accuses you of something serious that is costing you customers, a lawyer in your state can tell you if it is worth pursuing. This is not legal advice."
+  },
+  {
+   "fuente": "soporte",
+   "es": "Si Google quitó por error una reseña de un cliente de verdad, pide ayuda a soporte de Google Business Profile.",
+   "en": "If Google removed a real customer's review by mistake, contact Google Business Profile support."
+  },
+  {
+   "fuente": "reddit_queja",
+   "es": "Lo que reportan dueños, no regla de Google: uno cuenta que un competidor tenía 18 reseñas falsas y Google quitó 10; con una queja formal y capturas, tardó 2 semanas pero quitaron 12 más.",
+   "en": "What owners report, not a Google rule: one says a competitor \"had 18 reviews, all fake, and Google removed 10 of them\"; with a formal complaint and screenshots it \"took 2 weeks but they wiped 12 more fake ones\"."
+  },
+  {
+   "fuente": "responder",
+   "es": "La reseña que se queda se contesta en público: es lo que sí puedes controlar.",
+   "en": "A review that stays gets a public reply: that is the part you do control."
+  }
+ ],
+ "lista_pagina": [
+  {
+   "fuente": "responder",
+   "es": "Contesta en público cada reseña, también las buenas.",
+   "en": "Reply publicly to every review, good ones too."
+  },
+  {
+   "fuente": "politica",
+   "es": "Pide reseñas a tus clientes de verdad, sin darles nada a cambio.",
+   "en": "Ask your real customers for reviews, without giving them anything in return."
+  },
+  {
+   "fuente": "extorsion",
+   "es": "Si te llega una reseña rara, toma captura con fecha el mismo día y guarda su liga.",
+   "en": "If an odd review arrives, take a dated screenshot that same day and save its link."
+  },
+  {
+   "fuente": "herramienta",
+   "es": "Guarda la liga de la herramienta de reseñas: ahí ves el estado de cada reporte y apelas.",
+   "en": "Bookmark the Reviews Management Tool: that is where you see each report's status and appeal."
+  },
+  {
+   "fuente": "reportar",
+   "es": "Revisa tus reseñas en business.google.com al menos una vez por semana.",
+   "en": "Check your reviews at business.google.com at least once a week."
+  }
+ ],
+ "pasos": {
+  "reportar": {
+   "fuente": "reportar",
+   "es": [
+    "Entra a business.google.com y abre tu perfil → «Read reviews».",
+    "En la reseña, toca «Report».",
+    "Elige la razón que más se parece a la categoría de este expediente → «Send report».",
+    "Google dice que revisarlo «typically takes several days».",
+    "Mira el estado en la herramienta de reseñas (Reviews Management Tool). Si el paso de reportar no te deja escribir, guarda el texto del reporte: lo usas en la apelación."
+   ],
+   "en": [
+    "Go to business.google.com and open your profile → \"Read reviews\".",
+    "On the review, tap \"Report\".",
+    "Pick the reason closest to the category in this file → \"Send report\".",
+    "Google says the review \"typically takes several days\".",
+    "Check the status in the Reviews Management Tool. If the report step does not let you type, keep the report text: you use it in the appeal."
+   ]
+  },
+  "apelar": {
+   "fuente": "herramienta",
+   "es": [
+    "Abre la herramienta de reseñas (Reviews Management Tool).",
+    "Elige «Check the status of a review I reported previously and appeal options».",
+    "Elige «Appeal eligible reviews». Solo salen las que dicen «Report reviewed - no policy violation».",
+    "Marca las reseñas: «You can select up to 10 reviews».",
+    "Toca «Submit an appeal» y llena el formulario: pega el texto de la apelación."
+   ],
+   "en": [
+    "Open the Reviews Management Tool.",
+    "Choose \"Check the status of a review I reported previously and appeal options\".",
+    "Choose \"Appeal eligible reviews\". Only those marked \"Report reviewed - no policy violation\" show up.",
+    "Select the reviews: \"You can select up to 10 reviews\".",
+    "Tap \"Submit an appeal\" and fill in the form: paste the appeal text."
+   ]
+  },
+  "extorsion": {
+   "fuente": "formulario_extorsion",
+   "es": [
+    "No pagues ni contestes a quien te pide algo.",
+    "Junta la prueba de la lista de abajo.",
+    "Abre el formulario de extorsión de Google y llénalo con esa prueba y el texto del reporte.",
+    "Aparte, reporta cada reseña con el botón «Report» de tu perfil."
+   ],
+   "en": [
+    "Don't pay or reply to whoever is making the demand.",
+    "Gather the evidence in the list below.",
+    "Open Google's extortion form and fill it in with that evidence and the report text.",
+    "Separately, report each review with the \"Report\" button on your profile."
+   ]
+  }
+ },
+ "giros": {
+  "restaurante": {
+   "es": "restaurante",
+   "en": "restaurant"
+  },
+  "salon": {
+   "es": "salón de belleza",
+   "en": "beauty salon"
+  },
+  "taller": {
+   "es": "taller mecánico",
+   "en": "auto repair shop"
+  },
+  "contratista": {
+   "es": "contratista",
+   "en": "contractor"
+  },
+  "despacho": {
+   "es": "despacho u oficina",
+   "en": "office or firm"
+  },
+  "clinica": {
+   "es": "clínica",
+   "en": "clinic"
+  },
+  "tienda": {
+   "es": "tienda",
+   "en": "store"
+  },
+  "otro": {
+   "es": "negocio local",
+   "en": "local business"
+  }
+ },
+ "precios_mercado": [
+  {
+   "quien": "ReviewTactic",
+   "fuente": "reviewtactic",
+   "usd": 99,
+   "es": "USD 99 por reseña quitada",
+   "en": "USD 99 per review removed"
+  },
+  {
+   "quien": "RapidRemove",
+   "fuente": "rapidremove",
+   "usd": 199,
+   "es": "USD 199 por reseña quitada",
+   "en": "USD 199 per review removed"
+  },
+  {
+   "quien": "Renew Local",
+   "fuente": "renewlocal",
+   "usd": 425,
+   "es": "USD 425 por reseña",
+   "en": "USD 425 per review"
+  }
+ ]
+}

@@ -108,7 +108,7 @@ export const T = {
         Si Google te bloquea la ficha, no la desbloquea: para eso está el <a href="/perfil-google-suspendido" className={ligaCls}>diagnóstico de Perfil de Google suspendido</a>.
       </>,
       <>
-        ¿Google te pide verificar con video y te lo rechaza? <a href="/verificacion-google-mi-negocio" className={ligaCls}>Kit de verificación por video</a> (USD 39). ¿Te vas a mudar o cambias de nombre? <a href="/cambiar-direccion-negocio-google" className={ligaCls}>Kit para cambiar la dirección en Google</a> (USD 49). ¿Una reseña falsa en Yelp? <a href="/quitar-resena-yelp" className={ligaCls}>Kit para quitar una reseña de Yelp</a> (USD 49).
+        ¿Google te pide verificar con video y te lo rechaza? <a href="/verificacion-google-mi-negocio" className={ligaCls}>Kit de verificación por video</a> (USD 39). ¿Te vas a mudar o cambias de nombre? <a href="/cambiar-direccion-negocio-google" className={ligaCls}>Kit para cambiar la dirección en Google</a> (USD 49). ¿Una reseña falsa en Yelp? <a href="/quitar-resena-yelp" className={ligaCls}>Kit para quitar una reseña de Yelp</a> (USD 49). ¿Una reseña falsa en Google? <a href="/quitar-resena-falsa-google" className={ligaCls}>Kit para quitar una reseña falsa de Google</a> (USD 49).
       </>,
       'No borra reseñas ni le pide a nadie que cambie la suya.',
     ],
@@ -223,7 +223,7 @@ export const T = {
         If Google blocks your profile, it can’t unblock it: for that, use the <a href="/en/suspended-google-business-profile" className={ligaCls}>suspended Google Business Profile diagnosis</a>.
       </>,
       <>
-        Google keeps rejecting your verification video? <a href="/en/google-my-business-verification" className={ligaCls}>Video Verification Kit</a> (USD 39). Moving or changing your name? <a href="/en/change-business-address-on-google" className={ligaCls}>Google Business Address Change Kit</a> (USD 49). Fake review on Yelp? <a href="/en/how-to-remove-yelp-review" className={ligaCls}>Yelp Review Removal Kit</a> (USD 49).
+        Google keeps rejecting your verification video? <a href="/en/google-my-business-verification" className={ligaCls}>Video Verification Kit</a> (USD 39). Moving or changing your name? <a href="/en/change-business-address-on-google" className={ligaCls}>Google Business Address Change Kit</a> (USD 49). Fake review on Yelp? <a href="/en/how-to-remove-yelp-review" className={ligaCls}>Yelp Review Removal Kit</a> (USD 49). Fake review on Google? <a href="/en/how-to-remove-google-reviews" className={ligaCls}>Fake Google Review Removal Kit</a> (USD 49).
       </>,
       'It does not delete reviews or ask anyone to change theirs.',
     ],

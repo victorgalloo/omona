@@ -163,7 +163,11 @@ const T = {
         <Link href="/kit-fichas-bing-apple-yelp" className={ligaCls}>
           Kit de fichas en Bing Places, Apple Maps y Yelp
         </Link>{' '}
-        te deja la dirección nueva en los demás mapas.
+        te deja la dirección nueva en los demás mapas. ¿Una reseña falsa en Google?{' '}
+        <Link href="/quitar-resena-falsa-google" className={ligaCls}>
+          Kit para quitar una reseña falsa de Google
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: EN_PATH, label: 'English version' },
@@ -297,7 +301,11 @@ const T = {
         <Link href="/en/bing-places-listing-kit" className={ligaCls}>
           Bing Places, Apple Maps &amp; Yelp Listing Kit
         </Link>{' '}
-        puts your new address on the other maps.
+        puts your new address on the other maps. Fake review on Google?{' '}
+        <Link href="/en/how-to-remove-google-reviews" className={ligaCls}>
+          Fake Google Review Removal Kit
+        </Link>{' '}
+        (USD 49).
       </>
     ),
     otro: { href: ES_PATH, label: 'Versión en español' },

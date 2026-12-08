@@ -409,6 +409,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/quitar-resena-falsa-google', '/en/how-to-remove-google-reviews'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/quitar-resena-falsa-google`,
+          'es-MX': `${baseUrl}/quitar-resena-falsa-google`,
+          'en-US': `${baseUrl}/en/how-to-remove-google-reviews`,
+          en: `${baseUrl}/en/how-to-remove-google-reviews`,
+          'x-default': `${baseUrl}/quitar-resena-falsa-google`,
+        },
+      },
+    })),
     ...['/cambiar-direccion-negocio-google', '/en/change-business-address-on-google'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
