@@ -1,0 +1,904 @@
+{
+ "_nota": "p-023 «Agente de marketing y contenido». Reglas que leen IGUAL src/lib/planMarketing.ts (la página) y motor.py (el agente de cada lunes). Cambia una plantilla aquí, nunca en el código. Marcadores: {negocio} {servicio} (con mayúscula inicial) {servicio_min} (para media frase) {ciudad} {whatsapp} (liga wa.me) {fecha}. Cada plantilla dice en `requiere` qué dato necesita: si falta, no se usa (nunca se rellena un dato genérico). dia / dia_semana: 0 = lunes … 6 = domingo. Solo las fechas con `pub_es`/`pub_en` toman una publicación de su semana y van en el correo del mes; las demás (quincena, Buen Fin, Hot Sale) solo se avisan en la lista de fechas.",
+ "version": 1,
+ "sello": { "es": "Lista para tu visto bueno", "en": "Ready for your OK" },
+ "dias": {
+  "es": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
+  "en": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+ },
+ "meses": {
+  "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+ },
+ "redes_publicables": ["Facebook", "Instagram", "TikTok", "LinkedIn", "X", "Threads", "Pinterest"],
+ "nombres_red": { "Google": { "es": "Ficha de Google", "en": "Google Business Profile" } },
+ "cadencia": {
+  "base": [{ "dia": 0 }, { "dia": 2 }, { "dia": 4, "todas": true }],
+  "por_giro": {
+   "restaurante": [{ "dia": 1 }, { "dia": 3 }, { "dia": 4, "todas": true }],
+   "salon": [{ "dia": 1 }, { "dia": 3 }, { "dia": 5, "todas": true }]
+  },
+  "google": { "dia": 3, "cada_semanas": 2 }
+ },
+ "faltan": {
+  "es": {
+   "nombre": "No vi el nombre de tu negocio: escríbelo y armo tus piezas.",
+   "giro": "No supe tu giro: elígelo y uso ideas de tu tipo de negocio.",
+   "servicios": "No vi tus servicios: escribe hasta 3 y armo publicaciones sobre ellos.",
+   "ciudad": "No vi tu ciudad: escríbela para hablarle a la gente de tu zona.",
+   "redes": "No vi tus redes: dime cuáles usas. Mientras, el plan va en Facebook e Instagram.",
+   "whatsapp": "No vi tu WhatsApp en el sitio: por eso ninguna publicación lleva la liga para escribirte."
+  },
+  "en": {
+   "nombre": "I didn't see your business name: type it and I'll make your pieces.",
+   "giro": "I couldn't tell your type of business: pick it and I'll use ideas for it.",
+   "servicios": "I didn't see your services: type up to 3 and I'll write posts about them.",
+   "ciudad": "I didn't see your city: type it so the posts speak to people near you.",
+   "redes": "I didn't see your social accounts: tell me which ones you use. For now the plan uses Facebook and Instagram.",
+   "whatsapp": "I didn't see your WhatsApp on the site, so no post includes the link to message you."
+  }
+ },
+ "salio_de": {
+  "es": {
+   "nombre": "tu nombre en el sitio",
+   "servicio": "tus servicios en el sitio",
+   "servicios": "tus servicios en el sitio",
+   "ciudad": "tu ciudad en el sitio",
+   "whatsapp": "tu WhatsApp en el sitio",
+   "redes": "tus redes en el sitio",
+   "escrito": "lo que escribiste",
+   "fecha": "fecha"
+  },
+  "en": {
+   "nombre": "your name on the site",
+   "servicio": "your services on the site",
+   "servicios": "your services on the site",
+   "ciudad": "your city on the site",
+   "whatsapp": "your WhatsApp on the site",
+   "redes": "your social accounts on the site",
+   "escrito": "what you typed",
+   "fecha": "date"
+  }
+ },
+ "excluidos": {
+  "_nota": "Escuelas: no se genera nada. Cuenta si un tipo de JSON-LD coincide, si el nombre trae una clave, o si el texto trae 2 claves distintas o más (una sola, como «Colegio de Contadores», no basta).",
+  "tipos_ld": ["School", "EducationalOrganization", "CollegeOrUniversity", "Preschool", "ElementarySchool", "MiddleSchool", "HighSchool"],
+  "claves": ["escuela", "colegio", "universidad", "preparatoria", "kinder", "kindergarten", "jardin de ninos", "guarderia", "preescolar", "primaria", "secundaria", "bachillerato", "inscripciones", "school", "college", "university", "preschool", "high school", "daycare", "academia escolar"],
+  "mensaje": { "es": "No atendemos escuelas.", "en": "We don't work with schools." }
+ },
+ "giros": [
+  {
+   "id": "restaurante",
+   "es": "Restaurante, cafetería, taquería o panadería",
+   "en": "Restaurant, café, taquería or bakery",
+   "claves_es": ["restaurante", "cafeteria", "taqueria", "tacos", "panaderia", "pasteleria", "reposteria", "comida corrida", "cocina economica", "antojitos", "mariscos", "pizzeria", "birria", "pozole", "fonda", "cantina", "hamburguesas", "sushi", "desayunos"],
+   "claves_en": ["restaurant", "cafe", "coffee shop", "bakery", "taqueria", "tacos", "pizza", "catering", "brunch", "diner", "food truck"],
+   "tipos_ld": ["Restaurant", "FoodEstablishment", "CafeOrCoffeeShop", "Bakery", "BarOrPub", "FastFoodRestaurant", "IceCreamShop", "Brewery", "Winery"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "platillo", "requiere": ["servicio"],
+     "tema_es": "Presenta un platillo", "tema_en": "Feature a dish",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Lo preparamos el mismo día, como en casa. ¿Ya lo probaste? Cuéntanos qué te pareció.",
+     "en": "{servicio} at {negocio}. We make it fresh every day, the way it's done at home. Have you tried it? Tell us what you think."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Te esperamos en {ciudad}", "titular_en": "Come see us in {ciudad}",
+     "es": "Si andas por {ciudad} y te dio hambre, en {negocio} te esperamos. Guarda esta publicación para cuando no sepas dónde comer.",
+     "en": "If you're in {ciudad} and getting hungry, {negocio} is waiting for you. Save this post for the next time you can't decide where to eat."
+    },
+    {
+     "id": "cocina", "requiere": [],
+     "tema_es": "Detrás de la cocina", "tema_en": "Behind the kitchen",
+     "titular_es": "Así empieza el día en {negocio}", "titular_en": "How the day starts at {negocio}",
+     "es": "Antes de abrir ya estamos picando, moliendo y probando la sazón. Así empieza cada día en {negocio}. ¿Qué te gustaría ver de nuestra cocina?",
+     "en": "Before we open, we're already chopping, grinding and tasting. That's how every day starts at {negocio}. What would you like to see from our kitchen?"
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Pedidos por WhatsApp", "tema_en": "Order by WhatsApp",
+     "titular_es": "Pide por WhatsApp", "titular_en": "Order on WhatsApp",
+     "es": "¿Se te antojó y no tienes tiempo de venir? Escríbenos por WhatsApp y te decimos qué hay hoy en {negocio}: {whatsapp}",
+     "en": "Craving it but no time to stop by? Message us on WhatsApp and we'll tell you what's on today at {negocio}: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your customers",
+     "titular_es": "¿Tú qué pides?", "titular_en": "What's your order?",
+     "es": "Pregunta seria: cuando vienes a {negocio}, ¿qué es lo primero que pides? Te leemos en los comentarios.",
+     "en": "Serious question: when you come to {negocio}, what's the first thing you order? Tell us in the comments."
+    },
+    {
+     "id": "platillo_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un platillo para tu ciudad", "tema_en": "A dish for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} lo hacemos todos los días. Ven con hambre.",
+     "en": "Looking for {servicio_min} in {ciudad}? At {negocio} we make it every day. Come hungry."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Las manos detrás de {negocio}", "titular_en": "The hands behind {negocio}",
+     "es": "Detrás de cada plato hay alguien que llega temprano. Hoy te presentamos a parte del equipo de {negocio}. Salúdalos la próxima vez que vengas.",
+     "en": "Behind every plate there's someone who shows up early. Today we introduce part of the {negocio} team. Say hi next time you come in."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Cómo te fue con nosotros?", "titular_en": "How was your visit?",
+     "es": "Si ya comiste en {negocio}, nos ayuda mucho que dejes tu opinión en Google. Lo leemos todo, lo bueno y lo que podemos mejorar.",
+     "en": "If you've eaten at {negocio}, it helps us a lot when you leave a review on Google. We read every one, the good and what we can do better."
+    }
+   ]
+  },
+  {
+   "id": "salon",
+   "es": "Salón de belleza, barbería, uñas o spa",
+   "en": "Beauty salon, barbershop, nails or spa",
+   "claves_es": ["salon de belleza", "estetica", "barberia", "unas de gel", "unas acrilicas", "manicure", "pedicure", "spa", "peluqueria", "maquillaje", "pestanas", "cejas", "depilacion", "tinte", "corte de cabello", "alaciado", "faciales", "keratina", "mechas"],
+   "claves_en": ["beauty salon", "hair salon", "barbershop", "barber", "nail salon", "nails", "spa", "lashes", "brows", "waxing", "haircut", "makeup", "balayage"],
+   "tipos_ld": ["BeautySalon", "HairSalon", "NailSalon", "DaySpa", "HealthAndBeautyBusiness", "TattooParlor"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "servicio", "requiere": ["servicio"],
+     "tema_es": "Presenta un servicio", "tema_en": "Feature a service",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Antes de empezar platicamos qué quieres y qué le va a tu estilo. Sin prisas.",
+     "en": "{servicio} at {negocio}. Before we start, we talk about what you want and what fits your style. No rush."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Tu salón en {ciudad}", "titular_en": "Your salon in {ciudad}",
+     "es": "Estamos en {ciudad}. Si buscas un lugar de confianza para arreglarte, en {negocio} te recibimos con gusto.",
+     "en": "We're in {ciudad}. If you're looking for a place you can trust to get ready, {negocio} is happy to see you."
+    },
+    {
+     "id": "consejo", "requiere": [],
+     "tema_es": "Un consejo de cuidado", "tema_en": "A care tip",
+     "titular_es": "Un consejo de {negocio}", "titular_en": "A tip from {negocio}",
+     "es": "Consejo de la semana: protege tu cabello del calor de la plancha y la secadora. Un buen protector térmico hace mucha diferencia. ¿Tú lo usas?",
+     "en": "Tip of the week: protect your hair from the heat of flat irons and blow dryers. A good heat protectant makes a big difference. Do you use one?"
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Citas por WhatsApp", "tema_en": "Book on WhatsApp",
+     "titular_es": "Aparta tu cita por WhatsApp", "titular_en": "Book your spot on WhatsApp",
+     "es": "¿Quieres tu lugar para esta semana? Escríbenos por WhatsApp y te decimos qué horarios quedan en {negocio}: {whatsapp}",
+     "en": "Want a spot this week? Message us on WhatsApp and we'll tell you which times are left at {negocio}: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your clients",
+     "titular_es": "¿Qué te harías hoy?", "titular_en": "What would you get today?",
+     "es": "Si hoy tuvieras una hora libre en {negocio}, ¿qué te harías? Cuéntanos en los comentarios.",
+     "en": "If you had a free hour at {negocio} today, what would you get done? Tell us in the comments."
+    },
+    {
+     "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un servicio para tu ciudad", "tema_en": "A service for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} te atendemos con cita y con calma.",
+     "en": "Looking for {servicio_min} in {ciudad}? At {negocio} we see you by appointment and take our time."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Conoce a quien te atiende", "titular_en": "Meet the people who take care of you",
+     "es": "En {negocio} cada persona tiene su especialidad. Esta semana te presentamos a quien te atiende y lo que más le gusta hacer.",
+     "en": "At {negocio} everyone has their specialty. This week we introduce the people who take care of you and what they love doing most."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Te gustó cómo quedaste?", "titular_en": "Love how it turned out?",
+     "es": "Si te gustó cómo quedaste en {negocio}, déjanos tu opinión en Google. A otras personas les ayuda a decidirse.",
+     "en": "If you loved how you left {negocio}, leave us a review on Google. It helps other people decide."
+    }
+   ]
+  },
+  {
+   "id": "taller",
+   "es": "Taller mecánico u hojalatería",
+   "en": "Auto repair or body shop",
+   "claves_es": ["taller mecanico", "mecanico", "mecanica automotriz", "hojalateria", "pintura automotriz", "afinacion", "frenos", "suspension", "llantas", "autolavado", "alineacion", "balanceo", "transmisiones", "servicio automotriz"],
+   "claves_en": ["auto repair", "mechanic", "auto shop", "body shop", "collision", "brakes", "oil change", "tires", "transmission", "auto service", "car repair"],
+   "tipos_ld": ["AutoRepair", "AutomotiveBusiness", "AutoBodyShop", "AutoWash", "AutoPartsStore"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "servicio", "requiere": ["servicio"],
+     "tema_es": "Presenta un servicio", "tema_en": "Feature a service",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Antes de mover una pieza te decimos qué tiene tu carro y cuánto cuesta. Tú decides.",
+     "en": "{servicio} at {negocio}. Before we touch a part, we tell you what's wrong with your car and what it costs. You decide."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Tu taller en {ciudad}", "titular_en": "Your shop in {ciudad}",
+     "es": "Estamos en {ciudad}. Si tu carro hace un ruido raro, mejor revisarlo antes de que crezca. En {negocio} te lo checamos.",
+     "en": "We're in {ciudad}. If your car is making a weird noise, it's better to check it before it gets worse. At {negocio} we'll take a look."
+    },
+    {
+     "id": "consejo", "requiere": [],
+     "tema_es": "Un consejo para tu carro", "tema_en": "A car care tip",
+     "titular_es": "Revisa esto cada mes", "titular_en": "Check this every month",
+     "es": "Consejo rápido: revisa la presión de tus llantas una vez al mes, con las llantas frías. Ahorras gasolina y cuidas tus llantas. ¿Tú cada cuánto lo haces?",
+     "en": "Quick tip: check your tire pressure once a month, with the tires cold. It saves gas and makes your tires last. How often do you check yours?"
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Cotiza por WhatsApp", "tema_en": "Quotes on WhatsApp",
+     "titular_es": "Cotiza por WhatsApp", "titular_en": "Get a quote on WhatsApp",
+     "es": "Mándanos por WhatsApp el modelo y el año de tu carro, y qué le notas. Te decimos qué revisar en {negocio}: {whatsapp}",
+     "en": "Send us your car's make, model and year on WhatsApp, and what you're noticing. We'll tell you what to check at {negocio}: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your customers",
+     "titular_es": "¿Qué ruido hace tu carro?", "titular_en": "What noise is your car making?",
+     "es": "Pregunta para ti: ¿qué es lo que más te preocupa de tu carro ahorita? Te leemos en los comentarios y te decimos qué puede ser.",
+     "en": "Question for you: what's worrying you most about your car right now? Tell us in the comments and we'll tell you what it might be."
+    },
+    {
+     "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un servicio para tu ciudad", "tema_en": "A service for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} te explicamos el trabajo antes de hacerlo.",
+     "en": "Looking for {servicio_min} in {ciudad}? At {negocio} we explain the work before we do it."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Quién revisa tu carro", "titular_en": "Who works on your car",
+     "es": "Esta semana te presentamos a quien revisa tu carro en {negocio}. Años de práctica y cero prisas para hacerlo bien.",
+     "en": "This week, meet the people who work on your car at {negocio}. Years of practice and no rush to get it right."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Cómo te fue con tu carro?", "titular_en": "How's your car running?",
+     "es": "Si ya trajiste tu carro a {negocio}, déjanos tu opinión en Google. Así otros saben qué esperar.",
+     "en": "If you've brought your car to {negocio}, leave us a review on Google. It helps others know what to expect."
+    }
+   ]
+  },
+  {
+   "id": "consultorio",
+   "es": "Consultorio dental, médico, de fisioterapia, nutrición o veterinaria",
+   "en": "Dental, medical, physical therapy, nutrition or vet office",
+   "claves_es": ["consultorio", "dentista", "dental", "odontologia", "ortodoncia", "medico", "doctor", "doctora", "clinica", "fisioterapia", "nutriologa", "nutriologo", "nutricion", "psicologo", "psicologa", "veterinaria", "veterinario", "pediatra", "dermatologo", "optica"],
+   "claves_en": ["dentist", "dental", "orthodontics", "clinic", "doctor", "physician", "physical therapy", "chiropractor", "nutritionist", "therapist", "veterinary", "vet", "pediatrics", "optometrist"],
+   "tipos_ld": ["Dentist", "Physician", "MedicalClinic", "MedicalBusiness", "Optician", "VeterinaryCare", "Physiotherapy", "MedicalOrganization"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "servicio", "requiere": ["servicio"],
+     "tema_es": "Presenta un servicio", "tema_en": "Feature a service",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. En tu primera visita te explicamos qué vamos a hacer y resolvemos tus dudas con calma.",
+     "en": "{servicio} at {negocio}. On your first visit we explain what we'll do and answer your questions calmly."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Te atendemos en {ciudad}", "titular_en": "We see patients in {ciudad}",
+     "es": "Estamos en {ciudad}. Si llevas tiempo posponiendo tu consulta, en {negocio} te recibimos con cita.",
+     "en": "We're in {ciudad}. If you've been putting off your appointment, {negocio} can see you by appointment."
+    },
+    {
+     "id": "consejo", "requiere": [],
+     "tema_es": "Un consejo de salud", "tema_en": "A health tip",
+     "titular_es": "Un consejo de {negocio}", "titular_en": "A tip from {negocio}",
+     "es": "Consejo de la semana: anota tus dudas antes de tu consulta. Así no se te olvida nada y aprovechas mejor tu tiempo.",
+     "en": "Tip of the week: write down your questions before your appointment. That way you won't forget anything and you'll make the most of your time."
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Citas por WhatsApp", "tema_en": "Book on WhatsApp",
+     "titular_es": "Agenda por WhatsApp", "titular_en": "Book on WhatsApp",
+     "es": "¿Necesitas cita? Escríbenos por WhatsApp y te decimos qué horarios tenemos en {negocio}: {whatsapp}",
+     "en": "Need an appointment? Message us on WhatsApp and we'll tell you which times are open at {negocio}: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus pacientes", "tema_en": "Ask your patients",
+     "titular_es": "¿Qué te gustaría saber?", "titular_en": "What would you like to know?",
+     "es": "¿Qué duda te gustaría que contestáramos aquí? Déjala en los comentarios y la respondemos en una próxima publicación.",
+     "en": "What question would you like us to answer here? Leave it in the comments and we'll answer it in an upcoming post."
+    },
+    {
+     "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un servicio para tu ciudad", "tema_en": "A service for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} te atendemos con cita y te explicamos cada paso.",
+     "en": "Looking for {servicio_min} in {ciudad}? At {negocio} we see you by appointment and explain every step."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Quién te atiende", "titular_en": "Who takes care of you",
+     "es": "Te presentamos al equipo de {negocio}: quién te recibe, quién te atiende y cómo nos organizamos para que no esperes de más.",
+     "en": "Meet the {negocio} team: who greets you, who sees you and how we organize so you don't wait longer than needed."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Cómo te sentiste con nosotros?", "titular_en": "How was your visit?",
+     "es": "Si ya viniste a {negocio}, déjanos tu opinión en Google. A otras personas les ayuda a dar el paso.",
+     "en": "If you've visited {negocio}, leave us a review on Google. It helps other people take the step."
+    }
+   ]
+  },
+  {
+   "id": "despacho",
+   "es": "Despacho de contadores, abogados, impuestos o seguros",
+   "en": "Accounting, law, tax or insurance office",
+   "claves_es": ["despacho", "contador", "contadora", "contadores", "contabilidad", "impuestos", "declaracion anual", "sat", "abogado", "abogada", "abogados", "juridico", "notaria", "aseguradora", "agente de seguros", "seguros de auto", "seguros de vida", "asesoria fiscal", "nomina"],
+   "claves_en": ["accountant", "accounting", "cpa", "bookkeeping", "taxes", "tax preparation", "income tax", "attorney", "lawyer", "law firm", "insurance agency", "insurance agent", "notary", "immigration"],
+   "tipos_ld": ["AccountingService", "LegalService", "Attorney", "Notary", "InsuranceAgency", "FinancialService"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "servicio", "requiere": ["servicio"],
+     "tema_es": "Presenta un servicio", "tema_en": "Feature a service",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Te explicamos qué papeles necesitas y cuánto cuesta antes de empezar.",
+     "en": "{servicio} at {negocio}. We explain what paperwork you need and what it costs before we start."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Tu despacho en {ciudad}", "titular_en": "Your office in {ciudad}",
+     "es": "Estamos en {ciudad}. Si tienes un trámite pendiente, en {negocio} te decimos por dónde empezar.",
+     "en": "We're in {ciudad}. If you have paperwork pending, {negocio} will tell you where to start."
+    },
+    {
+     "id": "consejo", "requiere": [],
+     "tema_es": "Un consejo para tus trámites", "tema_en": "A paperwork tip",
+     "titular_es": "Guarda esto", "titular_en": "Keep this",
+     "es": "Consejo de la semana: guarda tus comprobantes en una sola carpeta, aunque sea en tu celular. Cuando llegue el trámite, todo está a la mano.",
+     "en": "Tip of the week: keep your receipts in one folder, even if it's on your phone. When paperwork time comes, everything is at hand."
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Dudas por WhatsApp", "tema_en": "Questions on WhatsApp",
+     "titular_es": "Pregunta por WhatsApp", "titular_en": "Ask on WhatsApp",
+     "es": "¿Tienes una duda rápida? Escríbenos por WhatsApp y te decimos si podemos ayudarte en {negocio}: {whatsapp}",
+     "en": "Got a quick question? Message us on WhatsApp and we'll tell you if {negocio} can help: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your clients",
+     "titular_es": "¿Qué trámite te cuesta más?", "titular_en": "Which paperwork is hardest for you?",
+     "es": "Pregunta para ti: ¿qué trámite te cuesta más trabajo entender? Déjalo en los comentarios y lo explicamos aquí.",
+     "en": "Question for you: which paperwork is hardest to understand? Leave it in the comments and we'll explain it here."
+    },
+    {
+     "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un servicio para tu ciudad", "tema_en": "A service for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} te atendemos con cita y sin rodeos.",
+     "en": "Looking for {servicio_min} in {ciudad}? At {negocio} we see you by appointment and keep it simple."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Quién lleva tus trámites", "titular_en": "Who handles your paperwork",
+     "es": "Te presentamos a quien lleva tus trámites en {negocio}. Te explica cada paso sin palabras raras.",
+     "en": "Meet the people who handle your paperwork at {negocio}. They explain each step in plain words."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Cómo te fue con tu trámite?", "titular_en": "How did your paperwork go?",
+     "es": "Si ya hiciste un trámite con {negocio}, déjanos tu opinión en Google. A otros les ayuda a confiar.",
+     "en": "If {negocio} helped with your paperwork, leave us a review on Google. It helps others trust us."
+    }
+   ]
+  },
+  {
+   "id": "oficios",
+   "es": "Plomería, electricidad, climas, limpieza, construcción o jardinería",
+   "en": "Plumbing, electrical, heating and cooling, cleaning, construction or landscaping",
+   "claves_es": ["plomeria", "plomero", "electricista", "instalaciones electricas", "aire acondicionado", "climas", "minisplit", "refrigeracion", "limpieza", "fumigacion", "construccion", "remodelacion", "albanileria", "impermeabilizacion", "jardineria", "carpinteria", "herreria", "cerrajeria", "mudanzas"],
+   "claves_en": ["plumbing", "plumber", "electrician", "electrical", "hvac", "air conditioning", "heating", "cleaning", "janitorial", "construction", "remodeling", "roofing", "landscaping", "lawn care", "handyman", "pest control", "contractor"],
+   "tipos_ld": ["Plumber", "Electrician", "HVACBusiness", "HomeAndConstructionBusiness", "GeneralContractor", "RoofingContractor", "HousePainter", "Locksmith", "MovingCompany"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "servicio", "requiere": ["servicio"],
+     "tema_es": "Presenta un servicio", "tema_en": "Feature a service",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Vamos, revisamos y te decimos cuánto cuesta antes de empezar el trabajo.",
+     "en": "{servicio} by {negocio}. We come, take a look and tell you the cost before we start the job."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde trabajamos", "tema_en": "Where we work",
+     "titular_es": "Trabajamos en {ciudad}", "titular_en": "Serving {ciudad}",
+     "es": "Trabajamos en {ciudad}. Si algo en tu casa o tu negocio necesita arreglo, en {negocio} te ayudamos.",
+     "en": "We work in {ciudad}. If something at your home or business needs fixing, {negocio} can help."
+    },
+    {
+     "id": "consejo", "requiere": [],
+     "tema_es": "Un consejo para tu casa", "tema_en": "A home tip",
+     "titular_es": "Revisa esto antes de que falle", "titular_en": "Check this before it fails",
+     "es": "Consejo de la semana: una fuga chica o un contacto flojo se arreglan rápido si los atiendes a tiempo. ¿Tienes algo así pendiente en casa?",
+     "en": "Tip of the week: a small leak or a loose outlet is a quick fix if you catch it early. Got something like that waiting at home?"
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Cotiza por WhatsApp", "tema_en": "Quotes on WhatsApp",
+     "titular_es": "Cotiza por WhatsApp", "titular_en": "Get a quote on WhatsApp",
+     "es": "Mándanos una foto por WhatsApp de lo que necesitas arreglar y te decimos cómo lo resolvemos en {negocio}: {whatsapp}",
+     "en": "Send us a photo on WhatsApp of what needs fixing and {negocio} will tell you how we'd handle it: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your customers",
+     "titular_es": "¿Qué tienes pendiente en casa?", "titular_en": "What's on your fix-it list?",
+     "es": "Pregunta para ti: ¿qué arreglo llevas meses posponiendo? Cuéntanos en los comentarios.",
+     "en": "Question for you: what repair have you been putting off for months? Tell us in the comments."
+    },
+    {
+     "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un servicio para tu ciudad", "tema_en": "A service for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} vamos a tu casa o negocio y te explicamos el trabajo antes de hacerlo.",
+     "en": "Looking for {servicio_min} in {ciudad}? {negocio} comes to your home or business and explains the job before doing it."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Quién llega a tu casa", "titular_en": "Who shows up at your door",
+     "es": "Te presentamos a quien va a tu casa cuando llamas a {negocio}. Puntual, con su herramienta y con ganas de dejarlo bien.",
+     "en": "Meet who shows up at your door when you call {negocio}. On time, with the right tools and ready to do it right."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Cómo quedó el trabajo?", "titular_en": "How did the job turn out?",
+     "es": "Si ya trabajamos en tu casa o negocio, déjanos tu opinión en Google. A tus vecinos les ayuda a decidir.",
+     "en": "If we've worked at your home or business, leave us a review on Google. It helps your neighbors decide."
+    }
+   ]
+  },
+  {
+   "id": "tienda",
+   "es": "Tienda física o en línea, boutique o ferretería",
+   "en": "Store or online shop, boutique or hardware store",
+   "claves_es": ["tienda", "tienda en linea", "boutique", "ferreteria", "papeleria", "abarrotes", "ropa", "zapateria", "joyeria", "floreria", "muebleria", "regalos", "catalogo", "envios", "carrito"],
+   "claves_en": ["store", "shop", "online store", "boutique", "hardware store", "clothing", "shoes", "jewelry", "florist", "furniture", "gifts", "shipping", "cart"],
+   "tipos_ld": ["Store", "OnlineStore", "ClothingStore", "HardwareStore", "Florist", "FurnitureStore", "JewelryStore", "ShoeStore", "PetStore", "BookStore", "GroceryStore", "ConvenienceStore", "ElectronicsStore", "HomeGoodsStore", "SportingGoodsStore", "ToyStore", "OutletStore", "LiquorStore", "MobilePhoneStore", "GardenStore"],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "producto", "requiere": ["servicio"],
+     "tema_es": "Presenta un producto", "tema_en": "Feature a product",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Pregúntanos por medidas, colores o lo que necesites saber antes de comprar.",
+     "en": "{servicio} at {negocio}. Ask us about sizes, colors or anything you need to know before you buy."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Estamos en {ciudad}", "titular_en": "We're in {ciudad}",
+     "es": "Estamos en {ciudad}. Pasa a ver la mercancía en persona o pregúntanos qué tenemos hoy en {negocio}.",
+     "en": "We're in {ciudad}. Stop by to see it in person, or ask us what's in stock today at {negocio}."
+    },
+    {
+     "id": "novedad", "requiere": [],
+     "tema_es": "Lo nuevo de la semana", "tema_en": "New this week",
+     "titular_es": "Llegó mercancía nueva", "titular_en": "New arrivals",
+     "es": "Esta semana llegó mercancía nueva a {negocio}. ¿Quieres que te mostremos algo en especial? Pregúntanos.",
+     "en": "New stock arrived at {negocio} this week. Want us to show you something in particular? Just ask."
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Pregunta por WhatsApp", "tema_en": "Ask on WhatsApp",
+     "titular_es": "Pregunta por WhatsApp", "titular_en": "Ask on WhatsApp",
+     "es": "¿Buscas algo y no sabes si lo tenemos? Escríbenos por WhatsApp y te contestamos desde {negocio}: {whatsapp}",
+     "en": "Looking for something and not sure we have it? Message us on WhatsApp and {negocio} will answer: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your customers",
+     "titular_es": "¿Qué te gustaría encontrar?", "titular_en": "What would you like to find?",
+     "es": "Ayúdanos a escoger: ¿qué te gustaría encontrar en {negocio} el próximo mes? Te leemos en los comentarios.",
+     "en": "Help us choose: what would you like to find at {negocio} next month? Tell us in the comments."
+    },
+    {
+     "id": "producto_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un producto para tu ciudad", "tema_en": "A product for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} lo tenemos y te ayudamos a escoger.",
+     "en": "Looking for {servicio_min} in {ciudad}? {negocio} has it and we'll help you choose."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Quién te atiende en {negocio}", "titular_en": "Who helps you at {negocio}",
+     "es": "Te presentamos a quien te atiende en {negocio}. Si tienes una duda, pregúntale con confianza.",
+     "en": "Meet the people who help you at {negocio}. If you have a question, just ask them."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Qué te pareció tu compra?", "titular_en": "How was your purchase?",
+     "es": "Si ya compraste en {negocio}, déjanos tu opinión en Google. Nos ayuda a que otros nos encuentren.",
+     "en": "If you've bought from {negocio}, leave us a review on Google. It helps others find us."
+    }
+   ]
+  },
+  {
+   "id": "otro",
+   "es": "Otro tipo de negocio",
+   "en": "Another type of business",
+   "claves_es": [],
+   "claves_en": [],
+   "tipos_ld": [],
+   "redes_sugeridas": ["Facebook", "Instagram"],
+   "temas": [
+    {
+     "id": "servicio", "requiere": ["servicio"],
+     "tema_es": "Presenta un servicio", "tema_en": "Feature a service",
+     "titular_es": "{servicio}", "titular_en": "{servicio}",
+     "es": "{servicio} en {negocio}. Pregúntanos lo que necesites saber antes de decidir.",
+     "en": "{servicio} at {negocio}. Ask us anything you need to know before you decide."
+    },
+    {
+     "id": "ciudad", "requiere": ["ciudad"],
+     "tema_es": "Dónde estamos", "tema_en": "Where to find us",
+     "titular_es": "Estamos en {ciudad}", "titular_en": "We're in {ciudad}",
+     "es": "Estamos en {ciudad}. Si buscas un negocio de aquí, en {negocio} te atendemos con gusto.",
+     "en": "We're in {ciudad}. If you're looking for a local business, {negocio} is happy to help."
+    },
+    {
+     "id": "historia", "requiere": [],
+     "tema_es": "Cuenta tu historia", "tema_en": "Tell your story",
+     "titular_es": "Así empezó {negocio}", "titular_en": "How {negocio} started",
+     "es": "¿Sabías cómo empezó {negocio}? Esta semana te contamos por qué abrimos y qué nos sigue motivando.",
+     "en": "Do you know how {negocio} started? This week we tell you why we opened and what keeps us going."
+    },
+    {
+     "id": "whatsapp", "requiere": ["whatsapp"],
+     "tema_es": "Escríbenos por WhatsApp", "tema_en": "Message us on WhatsApp",
+     "titular_es": "Escríbenos por WhatsApp", "titular_en": "Message us on WhatsApp",
+     "es": "¿Tienes una pregunta? Escríbenos por WhatsApp y te contestamos desde {negocio}: {whatsapp}",
+     "en": "Have a question? Message us on WhatsApp and {negocio} will answer: {whatsapp}"
+    },
+    {
+     "id": "pregunta", "requiere": [],
+     "tema_es": "Pregunta a tus clientes", "tema_en": "Ask your customers",
+     "titular_es": "Queremos saber", "titular_en": "We want to know",
+     "es": "Pregunta para ti: ¿qué te gustaría que {negocio} hiciera mejor? Te leemos en los comentarios.",
+     "en": "Question for you: what would you like {negocio} to do better? Tell us in the comments."
+    },
+    {
+     "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+     "tema_es": "Un servicio para tu ciudad", "tema_en": "A service for your city",
+     "titular_es": "{servicio} en {ciudad}", "titular_en": "{servicio} in {ciudad}",
+     "es": "¿Buscas {servicio_min} en {ciudad}? En {negocio} te atendemos y resolvemos tus dudas.",
+     "en": "Looking for {servicio_min} in {ciudad}? {negocio} will help you and answer your questions."
+    },
+    {
+     "id": "equipo", "requiere": [],
+     "tema_es": "Presenta a tu equipo", "tema_en": "Introduce your team",
+     "titular_es": "Quién está detrás de {negocio}", "titular_en": "Who's behind {negocio}",
+     "es": "Te presentamos a las personas detrás de {negocio}. Cada semana trabajan para atenderte bien.",
+     "en": "Meet the people behind {negocio}. Every week they work to take good care of you."
+    },
+    {
+     "id": "resena", "requiere": [],
+     "tema_es": "Pide una reseña", "tema_en": "Ask for a review",
+     "titular_es": "¿Cómo te fue con nosotros?", "titular_en": "How was your experience?",
+     "es": "Si ya nos conoces, déjanos tu opinión en Google. Le ayuda a otras personas a encontrar {negocio}.",
+     "en": "If you already know us, leave us a review on Google. It helps other people find {negocio}."
+    }
+   ]
+  }
+ ],
+ "correos": [
+  {
+   "id": "fecha", "requiere": ["fecha", "servicio"],
+   "asunto_es": "{negocio} · {fecha}",
+   "asunto_en": "{negocio} · {fecha}",
+   "cuerpo_es": ["Hola:", "", "Fecha que viene: {fecha}. En {negocio} ya lo tenemos en cuenta.", "Si estás pensando en {servicio_min}, es buen momento para preguntarnos qué días tenemos.", "", "Contesta este correo y te responde una persona del equipo.", "", "Gracias por seguir con nosotros,", "{negocio}"],
+   "cuerpo_en": ["Hi there,", "", "Coming up: {fecha}. {negocio} is getting ready.", "If you've been thinking about {servicio_min}, this is a good time to ask us which days we have open.", "", "Just reply to this email and someone from our team will answer.", "", "Thanks for sticking with us,", "{negocio}"]
+  },
+  {
+   "id": "servicio", "requiere": ["servicio"],
+   "asunto_es": "Este mes en {negocio}: {servicio}",
+   "asunto_en": "This month at {negocio}: {servicio}",
+   "cuerpo_es": ["Hola:", "", "Este mes en {negocio} te queremos platicar sobre esto: {servicio_min}.", "Si tienes dudas de cómo funciona o cuánto cuesta, contesta este correo y te explicamos.", "", "Gracias por seguir con nosotros,", "{negocio}"],
+   "cuerpo_en": ["Hi there,", "", "This month at {negocio} we want to tell you about this: {servicio_min}.", "If you have questions about how it works or what it costs, reply to this email and we'll explain.", "", "Thanks for sticking with us,", "{negocio}"]
+  },
+  {
+   "id": "saludo", "requiere": [],
+   "asunto_es": "Un saludo de {negocio}",
+   "asunto_en": "A quick hello from {negocio}",
+   "cuerpo_es": ["Hola:", "", "Te escribimos de {negocio} para darte las gracias por seguir con nosotros.", "Si hay algo en lo que te podamos ayudar este mes, contesta este correo.", "", "Un saludo,", "{negocio}"],
+   "cuerpo_en": ["Hi there,", "", "This is {negocio}, writing to thank you for sticking with us.", "If there's anything we can help you with this month, just reply to this email.", "", "All the best,", "{negocio}"]
+  }
+ ],
+ "notas": [
+  {
+   "id": "servicio_ciudad", "requiere": ["servicio", "ciudad"],
+   "titular_es": "{servicio} en {ciudad}: lo que conviene saber antes de ir",
+   "titular_en": "{servicio} in {ciudad}: what to know before you go",
+   "puntos_es": ["Qué incluye {servicio_min} en {negocio}, paso por paso.", "Cuánto tarda y qué conviene preparar antes.", "De qué depende el precio y cómo pedir tu cotización en {ciudad}."],
+   "puntos_en": ["What {servicio_min} includes at {negocio}, step by step.", "How long it takes and what to prepare beforehand.", "What the price depends on and how to get a quote in {ciudad}."]
+  },
+  {
+   "id": "servicio", "requiere": ["servicio"],
+   "titular_es": "{servicio}: las preguntas que más nos hacen",
+   "titular_en": "{servicio}: the questions we hear most",
+   "puntos_es": ["Las 3 dudas que más escuchamos sobre {servicio_min}, con su respuesta.", "Qué pasa antes, durante y después.", "Cómo apartar o pedir informes en {negocio}."],
+   "puntos_en": ["The 3 questions we hear most about {servicio_min}, with answers.", "What happens before, during and after.", "How to book or ask for details at {negocio}."]
+  },
+  {
+   "id": "negocio", "requiere": [],
+   "titular_es": "Cómo trabajamos en {negocio}",
+   "titular_en": "How we work at {negocio}",
+   "puntos_es": ["Cómo empezó {negocio} y a quién atendemos.", "Qué pasa desde que nos escribes hasta que terminamos.", "Las preguntas que más nos hacen, con su respuesta."],
+   "puntos_en": ["How {negocio} started and who we serve.", "What happens from your first message until we're done.", "The questions we hear most, with answers."]
+  }
+ ],
+ "fechas": [
+  {
+   "id": "ano_nuevo", "es": "Año Nuevo", "en": "New Year's Day", "pais": "ambos",
+   "regla": { "tipo": "fija", "mes": 1, "dia": 1 }, "aviso_dias": 7,
+   "idea_es": "Cuéntales cuándo abres de nuevo y dales las gracias por el año.",
+   "idea_en": "Tell them when you reopen and thank them for the year.",
+   "titular_es": "Feliz año nuevo", "titular_en": "Happy New Year",
+   "pub_es": "Feliz año nuevo de parte de {negocio}. Gracias por elegirnos; este año seguimos aquí para ti.",
+   "pub_en": "Happy New Year from {negocio}. Thank you for choosing us; this year we're still here for you."
+  },
+  {
+   "id": "reyes", "es": "Día de Reyes", "en": "Three Kings Day", "pais": "MX",
+   "regla": { "tipo": "fija", "mes": 1, "dia": 6 }, "aviso_dias": 7,
+   "idea_es": "Una felicitación para empezar el año; la rosca es buen pretexto para una foto del equipo.",
+   "idea_en": "A greeting to start the year; the rosca is a good excuse for a team photo.",
+   "titular_es": "Feliz Día de Reyes", "titular_en": "Happy Three Kings Day",
+   "pub_es": "Feliz Día de Reyes de parte de todos en {negocio}. Que este año empiece con algo rico y con los tuyos.",
+   "pub_en": "Happy Three Kings Day from everyone at {negocio}. May the year start sweet and with your loved ones."
+  },
+  {
+   "id": "san_valentin", "es": "Día del Amor y la Amistad", "en": "Valentine's Day", "pais": "ambos",
+   "regla": { "tipo": "fija", "mes": 2, "dia": 14 }, "aviso_dias": 10,
+   "idea_es": "Algo para regalar o para venir en pareja o con amigos.",
+   "idea_en": "A gift idea or something to enjoy as a couple or with friends.",
+   "titular_es": "Feliz 14 de febrero", "titular_en": "Happy Valentine's Day",
+   "pub_es": "Feliz Día del Amor y la Amistad de parte de {negocio}. Etiqueta a esa persona que siempre te acompaña.",
+   "pub_en": "Happy Valentine's Day from {negocio}. Tag the person who always has your back."
+  },
+  {
+   "id": "cinco_mayo", "es": "Cinco de Mayo", "en": "Cinco de Mayo", "pais": "US",
+   "regla": { "tipo": "fija", "mes": 5, "dia": 5 }, "aviso_dias": 7,
+   "idea_es": "Una publicación con orgullo latino; si das de comer, tu especial del día.",
+   "idea_en": "A post with Latino pride; if you serve food, your special of the day.",
+   "titular_es": "Feliz Cinco de Mayo", "titular_en": "Happy Cinco de Mayo",
+   "pub_es": "Feliz Cinco de Mayo de parte de {negocio}. Hoy celebramos con orgullo lo que somos.",
+   "pub_en": "Happy Cinco de Mayo from {negocio}. Today we celebrate who we are, with pride."
+  },
+  {
+   "id": "dia_madres", "es": "Día de las Madres", "en": "Mother's Day (Mexico)", "pais": "MX",
+   "regla": { "tipo": "fija", "mes": 5, "dia": 10 }, "aviso_dias": 14,
+   "idea_es": "Un regalo o una experiencia para mamá; avisa con dos semanas para que alcancen a apartar.",
+   "idea_en": "A gift or an experience for mom; announce it two weeks ahead so people can book.",
+   "titular_es": "Feliz Día de las Madres", "titular_en": "Happy Mother's Day",
+   "pub_es": "Para todas las mamás que nos visitan: feliz 10 de mayo de parte de {negocio}. Gracias por confiar en nosotros.",
+   "pub_en": "To all the moms who visit us: happy Mother's Day from {negocio}. Thank you for trusting us."
+  },
+  {
+   "id": "mothers_day", "es": "Día de las Madres (EE. UU.)", "en": "Mother's Day", "pais": "US",
+   "regla": { "tipo": "n_dia_semana", "mes": 5, "n": 2, "dia_semana": 6 }, "aviso_dias": 14,
+   "idea_es": "Un regalo o una experiencia para mamá; avisa con dos semanas para que alcancen a apartar.",
+   "idea_en": "A gift or an experience for mom; announce it two weeks ahead so people can book.",
+   "titular_es": "Feliz Día de las Madres", "titular_en": "Happy Mother's Day",
+   "pub_es": "Para todas las mamás que nos visitan: feliz Día de las Madres de parte de {negocio}. Gracias por confiar en nosotros.",
+   "pub_en": "To all the moms who visit us: happy Mother's Day from {negocio}. Thank you for trusting us."
+  },
+  {
+   "id": "hot_sale", "es": "Hot Sale", "en": "Hot Sale (Mexico)", "pais": "MX",
+   "regla": { "tipo": "mes", "meses": [5, 6] }, "aviso_dias": 0,
+   "cuando_es": "en mayo o junio; confirma las fechas en hotsale.com.mx",
+   "cuando_en": "in May or June; check the dates at hotsale.com.mx",
+   "idea_es": "Si vendes en línea, decide desde antes tu oferta y confirma las fechas en la página oficial.",
+   "idea_en": "If you sell online, decide your offer ahead of time and check the dates on the official site."
+  },
+  {
+   "id": "dia_padre", "es": "Día del Padre", "en": "Father's Day", "pais": "ambos",
+   "regla": { "tipo": "n_dia_semana", "mes": 6, "n": 3, "dia_semana": 6 }, "aviso_dias": 14,
+   "idea_es": "Algo para regalar a papá o una visita en familia.",
+   "idea_en": "A gift for dad or a family visit.",
+   "titular_es": "Feliz Día del Padre", "titular_en": "Happy Father's Day",
+   "pub_es": "Feliz Día del Padre de parte de {negocio}. Para los papás que siempre están, hoy les toca a ustedes.",
+   "pub_en": "Happy Father's Day from {negocio}. To the dads who always show up, today is yours."
+  },
+  {
+   "id": "july4", "es": "4 de julio", "en": "Fourth of July", "pais": "US",
+   "regla": { "tipo": "fija", "mes": 7, "dia": 4 }, "aviso_dias": 7,
+   "idea_es": "Avisa tu horario de ese día.",
+   "idea_en": "Post your hours for the day.",
+   "titular_es": "Feliz 4 de julio", "titular_en": "Happy Fourth of July",
+   "pub_es": "Feliz 4 de julio de parte de {negocio}. Revisa nuestro horario antes de venir.",
+   "pub_en": "Happy Fourth of July from {negocio}. Check our hours before you stop by."
+  },
+  {
+   "id": "labor_day", "es": "Día del Trabajo (EE. UU.)", "en": "Labor Day", "pais": "US",
+   "regla": { "tipo": "n_dia_semana", "mes": 9, "n": 1, "dia_semana": 0 }, "aviso_dias": 7,
+   "idea_es": "Un gracias a tu equipo y tu horario del lunes.",
+   "idea_en": "A thank-you to your team and your Monday hours.",
+   "titular_es": "Feliz Día del Trabajo", "titular_en": "Happy Labor Day",
+   "pub_es": "Feliz Día del Trabajo a todos los que no paran. Gracias de parte de {negocio}.",
+   "pub_en": "Happy Labor Day to everyone who keeps going. Thank you from {negocio}."
+  },
+  {
+   "id": "fiestas_patrias", "es": "Fiestas patrias", "en": "Mexican Independence Day", "pais": "MX",
+   "regla": { "tipo": "fija", "mes": 9, "dia": 15 }, "aviso_dias": 10,
+   "idea_es": "Una publicación con los colores de la fiesta y tu horario del 15 y 16 de septiembre.",
+   "idea_en": "A post with the colors of the holiday and your hours for September 15 and 16.",
+   "titular_es": "¡Viva México!", "titular_en": "¡Viva México!",
+   "pub_es": "¡Viva México! Todo el equipo de {negocio} te desea unas fiestas patrias con tu gente. Si sales esta semana, cuídate mucho.",
+   "pub_en": "¡Viva México! Everyone at {negocio} wishes you a happy Independence Day with your people. If you go out this week, stay safe."
+  },
+  {
+   "id": "herencia_hispana", "es": "Mes de la Herencia Hispana", "en": "Hispanic Heritage Month", "pais": "US",
+   "regla": { "tipo": "fija", "mes": 9, "dia": 15 }, "aviso_dias": 7,
+   "idea_es": "Cuenta tu historia o la de tu equipo; corre hasta el 15 de octubre.",
+   "idea_en": "Tell your story or your team's; it runs through October 15.",
+   "titular_es": "Mes de la Herencia Hispana", "titular_en": "Hispanic Heritage Month",
+   "pub_es": "Del 15 de septiembre al 15 de octubre es el Mes de la Herencia Hispana. En {negocio} lo celebramos con orgullo. ¿De dónde es tu familia?",
+   "pub_en": "From September 15 to October 15 it's Hispanic Heritage Month. At {negocio} we celebrate it with pride. Where is your family from?"
+  },
+  {
+   "id": "muertos", "es": "Día de Muertos", "en": "Day of the Dead", "pais": "ambos",
+   "regla": { "tipo": "fija", "mes": 11, "dia": 1 }, "aviso_dias": 10,
+   "idea_es": "Una foto de tu ofrenda o de tu equipo; en EE. UU. también conecta con tus clientes latinos.",
+   "idea_en": "A photo of your ofrenda or your team; in the US it also connects with your Latino customers.",
+   "titular_es": "Día de Muertos", "titular_en": "Day of the Dead",
+   "pub_es": "En {negocio} también ponemos ofrenda. ¿A quién recuerdas tú en estos días? Cuéntanos en los comentarios.",
+   "pub_en": "At {negocio} we set up an ofrenda too. Who do you remember these days? Tell us in the comments."
+  },
+  {
+   "id": "buen_fin", "es": "Buen Fin", "en": "Buen Fin (Mexico)", "pais": "MX",
+   "regla": { "tipo": "mes", "meses": [11] }, "aviso_dias": 0,
+   "cuando_es": "en noviembre; confirma las fechas en elbuenfin.org",
+   "cuando_en": "in November; check the dates at elbuenfin.org",
+   "idea_es": "Si vas a dar un descuento, decide desde antes cuál y por cuántos días.",
+   "idea_en": "If you'll offer a discount, decide ahead of time which one and for how many days."
+  },
+  {
+   "id": "thanksgiving", "es": "Día de Acción de Gracias", "en": "Thanksgiving", "pais": "US",
+   "regla": { "tipo": "n_dia_semana", "mes": 11, "n": 4, "dia_semana": 3 }, "aviso_dias": 14,
+   "idea_es": "Un gracias a tus clientes y tu horario del jueves y el viernes.",
+   "idea_en": "A thank-you to your customers and your Thursday and Friday hours.",
+   "titular_es": "Gracias", "titular_en": "Thank you",
+   "pub_es": "En este Día de Acción de Gracias, gracias a ti por apoyar a {negocio}. Que lo pases rico con tu familia.",
+   "pub_en": "This Thanksgiving, thank you for supporting {negocio}. Enjoy the day with your family."
+  },
+  {
+   "id": "black_friday", "es": "Black Friday", "en": "Black Friday", "pais": "US",
+   "regla": { "tipo": "n_dia_semana", "mes": 11, "n": 4, "dia_semana": 3, "mas_dias": 1 }, "aviso_dias": 14,
+   "idea_es": "Si vas a dar una oferta, decide desde antes cuál y por cuántos días.",
+   "idea_en": "If you'll run an offer, decide ahead of time which one and for how many days.",
+   "titular_es": "Black Friday en {negocio}", "titular_en": "Black Friday at {negocio}",
+   "pub_es": "Llegó el Black Friday. Pregúntanos qué tenemos este fin de semana en {negocio}.",
+   "pub_en": "Black Friday is here. Ask us what we have this weekend at {negocio}."
+  },
+  {
+   "id": "guadalupe", "es": "Día de la Virgen de Guadalupe", "en": "Our Lady of Guadalupe Day", "pais": "MX",
+   "regla": { "tipo": "fija", "mes": 12, "dia": 12 }, "aviso_dias": 3,
+   "idea_es": "Avisa tu horario de ese día.",
+   "idea_en": "Post your hours for the day.",
+   "titular_es": "12 de diciembre", "titular_en": "December 12",
+   "pub_es": "Este 12 de diciembre muchas familias salen temprano. Si piensas venir a {negocio}, escríbenos antes para confirmar el horario.",
+   "pub_en": "On December 12 many families head out early. If you plan to visit {negocio}, message us first to confirm our hours."
+  },
+  {
+   "id": "navidad", "es": "Navidad", "en": "Christmas", "pais": "ambos",
+   "regla": { "tipo": "fija", "mes": 12, "dia": 25 }, "aviso_dias": 21,
+   "idea_es": "Tu horario de fin de año y un gracias a tus clientes.",
+   "idea_en": "Your holiday hours and a thank-you to your customers.",
+   "titular_es": "Feliz Navidad", "titular_en": "Merry Christmas",
+   "pub_es": "Feliz Navidad de parte de todos en {negocio}. Gracias por un año más con nosotros.",
+   "pub_en": "Merry Christmas from everyone at {negocio}. Thank you for another year with us."
+  },
+  {
+   "id": "quincena", "es": "Quincena", "en": "Payday (quincena)", "pais": "MX",
+   "regla": { "tipo": "quincena" }, "aviso_dias": 0,
+   "idea_es": "El 15 y el último día del mes mucha gente cobra: buen día para recordarles que estás.",
+   "idea_en": "On the 15th and the last day of the month many people get paid: a good day to remind them you're there."
+  }
+ ],
+ "ciudades": [
+  { "nombre": "Ciudad de México", "pais": "MX", "claves": ["cdmx", "ciudad de mexico", "mexico city", "coyoacan", "polanco"] },
+  { "nombre": "Guadalajara", "pais": "MX", "claves": ["guadalajara"] },
+  { "nombre": "Zapopan", "pais": "MX", "claves": ["zapopan"] },
+  { "nombre": "Monterrey", "pais": "MX", "claves": ["monterrey"] },
+  { "nombre": "San Pedro Garza García", "pais": "MX", "claves": ["san pedro garza garcia"] },
+  { "nombre": "Puebla", "pais": "MX", "claves": ["puebla"] },
+  { "nombre": "Querétaro", "pais": "MX", "claves": ["queretaro"] },
+  { "nombre": "León", "pais": "MX", "claves": ["leon"], "excepto": ["nuevo leon"] },
+  { "nombre": "Tijuana", "pais": "MX", "claves": ["tijuana"] },
+  { "nombre": "Mérida", "pais": "MX", "claves": ["merida"] },
+  { "nombre": "Toluca", "pais": "MX", "claves": ["toluca"] },
+  { "nombre": "San Luis Potosí", "pais": "MX", "claves": ["san luis potosi", "slp"] },
+  { "nombre": "Aguascalientes", "pais": "MX", "claves": ["aguascalientes"] },
+  { "nombre": "Morelia", "pais": "MX", "claves": ["morelia"] },
+  { "nombre": "Cancún", "pais": "MX", "claves": ["cancun"] },
+  { "nombre": "Hermosillo", "pais": "MX", "claves": ["hermosillo"] },
+  { "nombre": "Chihuahua", "pais": "MX", "claves": ["chihuahua"] },
+  { "nombre": "Ciudad Juárez", "pais": "MX", "claves": ["ciudad juarez", "cd juarez"] },
+  { "nombre": "Saltillo", "pais": "MX", "claves": ["saltillo"] },
+  { "nombre": "Veracruz", "pais": "MX", "claves": ["veracruz"] },
+  { "nombre": "Xalapa", "pais": "MX", "claves": ["xalapa", "jalapa"] },
+  { "nombre": "Oaxaca", "pais": "MX", "claves": ["oaxaca"] },
+  { "nombre": "Culiacán", "pais": "MX", "claves": ["culiacan"] },
+  { "nombre": "Mazatlán", "pais": "MX", "claves": ["mazatlan"] },
+  { "nombre": "Mexicali", "pais": "MX", "claves": ["mexicali"] },
+  { "nombre": "Ensenada", "pais": "MX", "claves": ["ensenada"] },
+  { "nombre": "Torreón", "pais": "MX", "claves": ["torreon"] },
+  { "nombre": "Durango", "pais": "MX", "claves": ["durango"] },
+  { "nombre": "Cuernavaca", "pais": "MX", "claves": ["cuernavaca"] },
+  { "nombre": "Pachuca", "pais": "MX", "claves": ["pachuca"] },
+  { "nombre": "Acapulco", "pais": "MX", "claves": ["acapulco"] },
+  { "nombre": "Villahermosa", "pais": "MX", "claves": ["villahermosa"] },
+  { "nombre": "Tuxtla Gutiérrez", "pais": "MX", "claves": ["tuxtla gutierrez", "tuxtla"] },
+  { "nombre": "Tampico", "pais": "MX", "claves": ["tampico"] },
+  { "nombre": "Reynosa", "pais": "MX", "claves": ["reynosa"] },
+  { "nombre": "Celaya", "pais": "MX", "claves": ["celaya"] },
+  { "nombre": "Irapuato", "pais": "MX", "claves": ["irapuato"] },
+  { "nombre": "Zacatecas", "pais": "MX", "claves": ["zacatecas"] },
+  { "nombre": "Playa del Carmen", "pais": "MX", "claves": ["playa del carmen"] },
+  { "nombre": "Puerto Vallarta", "pais": "MX", "claves": ["puerto vallarta"] },
+  { "nombre": "Tepic", "pais": "MX", "claves": ["tepic"] },
+  { "nombre": "Colima", "pais": "MX", "claves": ["colima"] },
+  { "nombre": "Los Angeles", "pais": "US", "claves": ["los angeles"] },
+  { "nombre": "Houston", "pais": "US", "claves": ["houston"] },
+  { "nombre": "San Antonio", "pais": "US", "claves": ["san antonio"] },
+  { "nombre": "Dallas", "pais": "US", "claves": ["dallas"] },
+  { "nombre": "Fort Worth", "pais": "US", "claves": ["fort worth"] },
+  { "nombre": "Austin", "pais": "US", "claves": ["austin tx", "austin texas"] },
+  { "nombre": "El Paso", "pais": "US", "claves": ["el paso"] },
+  { "nombre": "Laredo", "pais": "US", "claves": ["laredo"] },
+  { "nombre": "McAllen", "pais": "US", "claves": ["mcallen"] },
+  { "nombre": "Brownsville", "pais": "US", "claves": ["brownsville"] },
+  { "nombre": "Corpus Christi", "pais": "US", "claves": ["corpus christi"] },
+  { "nombre": "Chicago", "pais": "US", "claves": ["chicago"] },
+  { "nombre": "Miami", "pais": "US", "claves": ["miami", "hialeah"] },
+  { "nombre": "Orlando", "pais": "US", "claves": ["orlando"] },
+  { "nombre": "Tampa", "pais": "US", "claves": ["tampa"] },
+  { "nombre": "Phoenix", "pais": "US", "claves": ["phoenix"] },
+  { "nombre": "Tucson", "pais": "US", "claves": ["tucson"] },
+  { "nombre": "San Diego", "pais": "US", "claves": ["san diego"] },
+  { "nombre": "San José", "pais": "US", "claves": ["san jose ca", "san jose california"] },
+  { "nombre": "Fresno", "pais": "US", "claves": ["fresno"] },
+  { "nombre": "Sacramento", "pais": "US", "claves": ["sacramento"] },
+  { "nombre": "Riverside", "pais": "US", "claves": ["riverside"] },
+  { "nombre": "Santa Ana", "pais": "US", "claves": ["santa ana ca", "santa ana california"] },
+  { "nombre": "Anaheim", "pais": "US", "claves": ["anaheim"] },
+  { "nombre": "Bakersfield", "pais": "US", "claves": ["bakersfield"] },
+  { "nombre": "Nueva York", "pais": "US", "claves": ["new york", "nueva york", "nyc", "brooklyn", "queens", "bronx"] },
+  { "nombre": "Newark", "pais": "US", "claves": ["newark"] },
+  { "nombre": "Denver", "pais": "US", "claves": ["denver"] },
+  { "nombre": "Las Vegas", "pais": "US", "claves": ["las vegas"] },
+  { "nombre": "Albuquerque", "pais": "US", "claves": ["albuquerque"] },
+  { "nombre": "Atlanta", "pais": "US", "claves": ["atlanta"] },
+  { "nombre": "Charlotte", "pais": "US", "claves": ["charlotte nc", "charlotte north carolina"] },
+  { "nombre": "Raleigh", "pais": "US", "claves": ["raleigh"] },
+  { "nombre": "Nashville", "pais": "US", "claves": ["nashville"] },
+  { "nombre": "Salt Lake City", "pais": "US", "claves": ["salt lake city"] },
+  { "nombre": "Oklahoma City", "pais": "US", "claves": ["oklahoma city"] },
+  { "nombre": "Kansas City", "pais": "US", "claves": ["kansas city"] },
+  { "nombre": "Seattle", "pais": "US", "claves": ["seattle"] },
+  { "nombre": "Filadelfia", "pais": "US", "claves": ["philadelphia", "filadelfia"] }
+ ]
+}

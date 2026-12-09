@@ -278,6 +278,7 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
                 </Link>
               ))}
             </div>
+            <p className="mt-6 max-w-[72ch] text-base">{en ? 'Want someone to prepare your posts every week?' : '¿Quieres que alguien te prepare tus publicaciones cada semana?'} <Link href={en ? '/en/small-business-marketing-plan' : '/plan-de-marketing'} className="liga">{en ? 'Marketing Plan and Content Agent' : 'Agente de marketing y contenido'}</Link></p>
           </div>
         </section>
       </main>

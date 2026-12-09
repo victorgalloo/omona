@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { RASTREADORES_IA } from '@/lib/visibilidad';
 import { detectar } from '@/lib/investigar/detectar';
+import { datosNegocio } from '@/lib/investigar/negocio';
 import { armarPlan, type Legibilidad } from '@/lib/investigar/plan';
 import { atributos, ligas, textoVisible, type Pagina } from '@/lib/investigar/senales';
 
@@ -19,7 +20,8 @@ const DOMINIO_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
 const BLOQUEADOS = /\.(?:local|internal|localhost|arpa|onion|gov|mil|edu|gob\.[a-z]{2,3}|edu\.[a-z]{2,3})$/i;
 const UA = 'Mozilla/5.0 (compatible; OmonaInvestigador/1.0; +https://omona.tech/)';
 const RE_RETO = /<title>\s*(?:Just a moment|Attention Required|Access denied|Un momento)|challenge-platform|cf-chl-|_Incapsula_Resource|captcha-delivery\.com/i;
-const MAX_HTML = 400_000;
+// 1.5 MB: los sitios de Wix y similares traen cientos de KB de estilos antes del <title> (8-dic-2026: El Cardenal, 445 KB).
+const MAX_HTML = 1_500_000;
 const MAX_TXT = 65_536;
 /** Dominio sin sitio: estacionado, en venta, en construcción o de ejemplo (solo se mira si la portada trae poco texto). */
 const RE_SIN_SITIO = /(?:domain|dominio)\s+(?:is\s+|est[aá]\s+)?(?:for sale|en venta)|this domain (?:is|may be) for sale|buy this domain|parked (?:free|domain|by)|en construcci[oó]n|under construction|coming soon|pr[oó]ximamente|example domain|index of \//i;
@@ -268,6 +270,7 @@ export async function POST(req: Request) {
       agentes: plan.agentes,
       senales,
       lectura,
+      datos: datosNegocio(paginas, senales),
     });
   } catch (e) {
     return NextResponse.json({ ok: false, motivo: 'error', error: String((e as Error)?.message || e) }, { status: 500 });

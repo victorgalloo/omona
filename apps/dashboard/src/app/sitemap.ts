@@ -236,6 +236,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/plan-de-marketing', '/en/small-business-marketing-plan'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/plan-de-marketing`,
+          'es-US': `${baseUrl}/plan-de-marketing`,
+          'en-US': `${baseUrl}/en/small-business-marketing-plan`,
+          en: `${baseUrl}/en/small-business-marketing-plan`,
+          'x-default': `${baseUrl}/plan-de-marketing`,
+        },
+      },
+    })),
     ...['/agente-contratos-mantenimiento', '/en/hvac-maintenance-agreement'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

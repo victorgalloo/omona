@@ -1,0 +1,639 @@
+{
+ "negocio": {
+  "nombre": "Estética Lupita",
+  "servicios": [
+   "Corte y peinado",
+   "Tinte y mechas",
+   "Uñas de gel"
+  ],
+  "ciudad": "Querétaro",
+  "pais": "MX",
+  "tipos": [
+   "BeautySalon"
+  ],
+  "texto": "Estética Lupita · Salón de belleza en Querétaro: corte y peinado, tinte y mechas, uñas de gel.",
+  "whatsapp": null,
+  "redes": [
+   "Facebook",
+   "Instagram"
+  ],
+  "blog": false,
+  "ultimaFecha": null
+ },
+ "giro": "salon",
+ "lunes": "2026-12-14",
+ "es": {
+  "asunto": "Tus publicaciones de la semana, listas para tu visto bueno",
+  "plan": {
+   "giro": "salon",
+   "lunes": "2026-12-14",
+   "semanas": [
+    {
+     "lunes": "2026-12-14",
+     "publicaciones": [
+      {
+       "fecha": "2026-12-15",
+       "dia": "martes",
+       "red": "Facebook",
+       "tema": "Presenta un servicio",
+       "idea": "servicio",
+       "titular": "Corte y peinado",
+       "texto": "Corte y peinado en Estética Lupita. Antes de empezar platicamos qué quieres y qué le va a tu estilo. Sin prisas.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "tus servicios en el sitio: Corte y peinado"
+       ]
+      },
+      {
+       "fecha": "2026-12-17",
+       "dia": "jueves",
+       "red": "Instagram",
+       "tema": "Dónde estamos",
+       "idea": "ciudad",
+       "titular": "Tu salón en Querétaro",
+       "texto": "Estamos en Querétaro. Si buscas un lugar de confianza para arreglarte, en Estética Lupita te recibimos con gusto.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "tu ciudad en el sitio: Querétaro"
+       ]
+      },
+      {
+       "fecha": "2026-12-17",
+       "dia": "jueves",
+       "red": "Ficha de Google",
+       "tema": "Un consejo de cuidado",
+       "idea": "consejo",
+       "titular": "Un consejo de Estética Lupita",
+       "texto": "Consejo de la semana: protege tu cabello del calor de la plancha y la secadora. Un buen protector térmico hace mucha diferencia. ¿Tú lo usas?",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2026-12-19",
+       "dia": "sábado",
+       "red": "Facebook + Instagram",
+       "tema": "Citas por WhatsApp",
+       "idea": "whatsapp",
+       "titular": "Aparta tu cita por WhatsApp",
+       "texto": "¿Quieres tu lugar para esta semana? Escríbenos por WhatsApp y te decimos qué horarios quedan en Estética Lupita: https://wa.me/",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "tu WhatsApp en el sitio"
+       ]
+      }
+     ]
+    },
+    {
+     "lunes": "2026-12-21",
+     "publicaciones": [
+      {
+       "fecha": "2026-12-22",
+       "dia": "martes",
+       "red": "Facebook",
+       "tema": "Pregunta a tus clientes",
+       "idea": "pregunta",
+       "titular": "¿Qué te harías hoy?",
+       "texto": "Si hoy tuvieras una hora libre en Estética Lupita, ¿qué te harías? Cuéntanos en los comentarios.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2026-12-24",
+       "dia": "jueves",
+       "red": "Instagram",
+       "tema": "Navidad",
+       "idea": "fecha:navidad",
+       "titular": "Feliz Navidad",
+       "texto": "Feliz Navidad de parte de todos en Estética Lupita. Gracias por un año más con nosotros.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "fecha: Navidad (25 de diciembre)"
+       ]
+      },
+      {
+       "fecha": "2026-12-26",
+       "dia": "sábado",
+       "red": "Facebook + Instagram",
+       "tema": "Presenta a tu equipo",
+       "idea": "equipo",
+       "titular": "Conoce a quien te atiende",
+       "texto": "En Estética Lupita cada persona tiene su especialidad. Esta semana te presentamos a quien te atiende y lo que más le gusta hacer.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita"
+       ]
+      }
+     ],
+     "extra": "nota"
+    },
+    {
+     "lunes": "2026-12-28",
+     "publicaciones": [
+      {
+       "fecha": "2026-12-29",
+       "dia": "martes",
+       "red": "Facebook",
+       "tema": "Pide una reseña",
+       "idea": "resena",
+       "titular": "¿Te gustó cómo quedaste?",
+       "texto": "Si te gustó cómo quedaste en Estética Lupita, déjanos tu opinión en Google. A otras personas les ayuda a decidirse.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2026-12-31",
+       "dia": "jueves",
+       "red": "Instagram",
+       "tema": "Presenta un servicio",
+       "idea": "servicio",
+       "titular": "Uñas de gel",
+       "texto": "Uñas de gel en Estética Lupita. Antes de empezar platicamos qué quieres y qué le va a tu estilo. Sin prisas.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "tus servicios en el sitio: Uñas de gel"
+       ]
+      },
+      {
+       "fecha": "2026-12-31",
+       "dia": "jueves",
+       "red": "Ficha de Google",
+       "tema": "Año Nuevo",
+       "idea": "fecha:ano_nuevo",
+       "titular": "Feliz año nuevo",
+       "texto": "Feliz año nuevo de parte de Estética Lupita. Gracias por elegirnos; este año seguimos aquí para ti.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "fecha: Año Nuevo (1 de enero)"
+       ]
+      },
+      {
+       "fecha": "2027-01-02",
+       "dia": "sábado",
+       "red": "Facebook + Instagram",
+       "tema": "Un consejo de cuidado",
+       "idea": "consejo",
+       "titular": "Un consejo de Estética Lupita",
+       "texto": "Consejo de la semana: protege tu cabello del calor de la plancha y la secadora. Un buen protector térmico hace mucha diferencia. ¿Tú lo usas?",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita"
+       ]
+      }
+     ]
+    },
+    {
+     "lunes": "2027-01-04",
+     "publicaciones": [
+      {
+       "fecha": "2027-01-05",
+       "dia": "martes",
+       "red": "Facebook",
+       "tema": "Día de Reyes",
+       "idea": "fecha:reyes",
+       "titular": "Feliz Día de Reyes",
+       "texto": "Feliz Día de Reyes de parte de todos en Estética Lupita. Que este año empiece con algo rico y con los tuyos.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "fecha: Día de Reyes (6 de enero)"
+       ]
+      },
+      {
+       "fecha": "2027-01-07",
+       "dia": "jueves",
+       "red": "Instagram",
+       "tema": "Pregunta a tus clientes",
+       "idea": "pregunta",
+       "titular": "¿Qué te harías hoy?",
+       "texto": "Si hoy tuvieras una hora libre en Estética Lupita, ¿qué te harías? Cuéntanos en los comentarios.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2027-01-09",
+       "dia": "sábado",
+       "red": "Facebook + Instagram",
+       "tema": "Un servicio para tu ciudad",
+       "idea": "servicio_ciudad",
+       "titular": "Corte y peinado en Querétaro",
+       "texto": "¿Buscas corte y peinado en Querétaro? En Estética Lupita te atendemos con cita y con calma.",
+       "salioDe": [
+        "tu nombre en el sitio: Estética Lupita",
+        "tus servicios en el sitio: Corte y peinado",
+        "tu ciudad en el sitio: Querétaro"
+       ]
+      }
+     ],
+     "extra": "correo"
+    }
+   ],
+   "fechas": [
+    {
+     "id": "quincena",
+     "fecha": "2026-12-15",
+     "nombre": "Quincena",
+     "cuando": "15 de diciembre",
+     "idea": "El 15 y el último día del mes mucha gente cobra: buen día para recordarles que estás.",
+     "avisar": "2026-12-15"
+    },
+    {
+     "id": "navidad",
+     "fecha": "2026-12-25",
+     "nombre": "Navidad",
+     "cuando": "25 de diciembre",
+     "idea": "Tu horario de fin de año y un gracias a tus clientes.",
+     "avisar": "2026-12-04"
+    },
+    {
+     "id": "quincena",
+     "fecha": "2026-12-31",
+     "nombre": "Quincena",
+     "cuando": "31 de diciembre",
+     "idea": "El 15 y el último día del mes mucha gente cobra: buen día para recordarles que estás.",
+     "avisar": "2026-12-31"
+    },
+    {
+     "id": "ano_nuevo",
+     "fecha": "2027-01-01",
+     "nombre": "Año Nuevo",
+     "cuando": "1 de enero",
+     "idea": "Cuéntales cuándo abres de nuevo y dales las gracias por el año.",
+     "avisar": "2026-12-25"
+    },
+    {
+     "id": "reyes",
+     "fecha": "2027-01-06",
+     "nombre": "Día de Reyes",
+     "cuando": "6 de enero",
+     "idea": "Una felicitación para empezar el año; la rosca es buen pretexto para una foto del equipo.",
+     "avisar": "2026-12-30"
+    }
+   ],
+   "faltan": [],
+   "salioDe": [
+    "tu nombre en el sitio: Estética Lupita",
+    "tus servicios en el sitio: Corte y peinado, Tinte y mechas, Uñas de gel",
+    "tu ciudad en el sitio: Querétaro",
+    "tu WhatsApp en el sitio",
+    "tus redes en el sitio: Facebook, Instagram"
+   ]
+  },
+  "piezas": {
+   "piezas": [
+    {
+     "tipo": "publicacion",
+     "red": "Facebook",
+     "titular": "Corte y peinado",
+     "texto": "Corte y peinado en Estética Lupita. Antes de empezar platicamos qué quieres y qué le va a tu estilo. Sin prisas.",
+     "salioDe": [
+      "tu nombre en el sitio: Estética Lupita",
+      "tus servicios en el sitio: Corte y peinado"
+     ],
+     "sello": "Lista para tu visto bueno"
+    },
+    {
+     "tipo": "publicacion",
+     "red": "Instagram",
+     "titular": "Tu salón en Querétaro",
+     "texto": "Estamos en Querétaro. Si buscas un lugar de confianza para arreglarte, en Estética Lupita te recibimos con gusto.",
+     "salioDe": [
+      "tu nombre en el sitio: Estética Lupita",
+      "tu ciudad en el sitio: Querétaro"
+     ],
+     "sello": "Lista para tu visto bueno"
+    },
+    {
+     "tipo": "correo",
+     "asunto": "Estética Lupita · Navidad (25 de diciembre)",
+     "texto": "Hola:\n\nFecha que viene: Navidad (25 de diciembre). En Estética Lupita ya lo tenemos en cuenta.\nSi estás pensando en corte y peinado, es buen momento para preguntarnos qué días tenemos.\n\nContesta este correo y te responde una persona del equipo.\n\nGracias por seguir con nosotros,\nEstética Lupita",
+     "salioDe": [
+      "tu nombre en el sitio: Estética Lupita",
+      "tus servicios en el sitio: Corte y peinado",
+      "fecha: Navidad (25 de diciembre)"
+     ],
+     "sello": "Lista para tu visto bueno"
+    }
+   ],
+   "nota": {
+    "tipo": "nota",
+    "titular": "Corte y peinado en Querétaro: lo que conviene saber antes de ir",
+    "texto": "• Qué incluye corte y peinado en Estética Lupita, paso por paso.\n• Cuánto tarda y qué conviene preparar antes.\n• De qué depende el precio y cómo pedir tu cotización en Querétaro.",
+    "salioDe": [
+     "tu nombre en el sitio: Estética Lupita",
+     "tus servicios en el sitio: Corte y peinado",
+     "tu ciudad en el sitio: Querétaro"
+    ],
+    "sello": "Lista para tu visto bueno"
+   },
+   "faltan": []
+  }
+ },
+ "en": {
+  "asunto": "Your posts for the week, ready for your OK",
+  "plan": {
+   "giro": "salon",
+   "lunes": "2026-12-14",
+   "semanas": [
+    {
+     "lunes": "2026-12-14",
+     "publicaciones": [
+      {
+       "fecha": "2026-12-15",
+       "dia": "Tuesday",
+       "red": "Facebook",
+       "tema": "Feature a service",
+       "idea": "servicio",
+       "titular": "Corte y peinado",
+       "texto": "Corte y peinado at Estética Lupita. Before we start, we talk about what you want and what fits your style. No rush.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "your services on the site: Corte y peinado"
+       ]
+      },
+      {
+       "fecha": "2026-12-17",
+       "dia": "Thursday",
+       "red": "Instagram",
+       "tema": "Where to find us",
+       "idea": "ciudad",
+       "titular": "Your salon in Querétaro",
+       "texto": "We're in Querétaro. If you're looking for a place you can trust to get ready, Estética Lupita is happy to see you.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "your city on the site: Querétaro"
+       ]
+      },
+      {
+       "fecha": "2026-12-17",
+       "dia": "Thursday",
+       "red": "Google Business Profile",
+       "tema": "A care tip",
+       "idea": "consejo",
+       "titular": "A tip from Estética Lupita",
+       "texto": "Tip of the week: protect your hair from the heat of flat irons and blow dryers. A good heat protectant makes a big difference. Do you use one?",
+       "salioDe": [
+        "your name on the site: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2026-12-19",
+       "dia": "Saturday",
+       "red": "Facebook + Instagram",
+       "tema": "Book on WhatsApp",
+       "idea": "whatsapp",
+       "titular": "Book your spot on WhatsApp",
+       "texto": "Want a spot this week? Message us on WhatsApp and we'll tell you which times are left at Estética Lupita: https://wa.me/",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "your WhatsApp on the site"
+       ]
+      }
+     ]
+    },
+    {
+     "lunes": "2026-12-21",
+     "publicaciones": [
+      {
+       "fecha": "2026-12-22",
+       "dia": "Tuesday",
+       "red": "Facebook",
+       "tema": "Ask your clients",
+       "idea": "pregunta",
+       "titular": "What would you get today?",
+       "texto": "If you had a free hour at Estética Lupita today, what would you get done? Tell us in the comments.",
+       "salioDe": [
+        "your name on the site: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2026-12-24",
+       "dia": "Thursday",
+       "red": "Instagram",
+       "tema": "Christmas",
+       "idea": "fecha:navidad",
+       "titular": "Merry Christmas",
+       "texto": "Merry Christmas from everyone at Estética Lupita. Thank you for another year with us.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "date: Christmas (December 25)"
+       ]
+      },
+      {
+       "fecha": "2026-12-26",
+       "dia": "Saturday",
+       "red": "Facebook + Instagram",
+       "tema": "Introduce your team",
+       "idea": "equipo",
+       "titular": "Meet the people who take care of you",
+       "texto": "At Estética Lupita everyone has their specialty. This week we introduce the people who take care of you and what they love doing most.",
+       "salioDe": [
+        "your name on the site: Estética Lupita"
+       ]
+      }
+     ],
+     "extra": "nota"
+    },
+    {
+     "lunes": "2026-12-28",
+     "publicaciones": [
+      {
+       "fecha": "2026-12-29",
+       "dia": "Tuesday",
+       "red": "Facebook",
+       "tema": "Ask for a review",
+       "idea": "resena",
+       "titular": "Love how it turned out?",
+       "texto": "If you loved how you left Estética Lupita, leave us a review on Google. It helps other people decide.",
+       "salioDe": [
+        "your name on the site: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2026-12-31",
+       "dia": "Thursday",
+       "red": "Instagram",
+       "tema": "Feature a service",
+       "idea": "servicio",
+       "titular": "Uñas de gel",
+       "texto": "Uñas de gel at Estética Lupita. Before we start, we talk about what you want and what fits your style. No rush.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "your services on the site: Uñas de gel"
+       ]
+      },
+      {
+       "fecha": "2026-12-31",
+       "dia": "Thursday",
+       "red": "Google Business Profile",
+       "tema": "New Year's Day",
+       "idea": "fecha:ano_nuevo",
+       "titular": "Happy New Year",
+       "texto": "Happy New Year from Estética Lupita. Thank you for choosing us; this year we're still here for you.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "date: New Year's Day (January 1)"
+       ]
+      },
+      {
+       "fecha": "2027-01-02",
+       "dia": "Saturday",
+       "red": "Facebook + Instagram",
+       "tema": "A care tip",
+       "idea": "consejo",
+       "titular": "A tip from Estética Lupita",
+       "texto": "Tip of the week: protect your hair from the heat of flat irons and blow dryers. A good heat protectant makes a big difference. Do you use one?",
+       "salioDe": [
+        "your name on the site: Estética Lupita"
+       ]
+      }
+     ]
+    },
+    {
+     "lunes": "2027-01-04",
+     "publicaciones": [
+      {
+       "fecha": "2027-01-05",
+       "dia": "Tuesday",
+       "red": "Facebook",
+       "tema": "Three Kings Day",
+       "idea": "fecha:reyes",
+       "titular": "Happy Three Kings Day",
+       "texto": "Happy Three Kings Day from everyone at Estética Lupita. May the year start sweet and with your loved ones.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "date: Three Kings Day (January 6)"
+       ]
+      },
+      {
+       "fecha": "2027-01-07",
+       "dia": "Thursday",
+       "red": "Instagram",
+       "tema": "Ask your clients",
+       "idea": "pregunta",
+       "titular": "What would you get today?",
+       "texto": "If you had a free hour at Estética Lupita today, what would you get done? Tell us in the comments.",
+       "salioDe": [
+        "your name on the site: Estética Lupita"
+       ]
+      },
+      {
+       "fecha": "2027-01-09",
+       "dia": "Saturday",
+       "red": "Facebook + Instagram",
+       "tema": "A service for your city",
+       "idea": "servicio_ciudad",
+       "titular": "Corte y peinado in Querétaro",
+       "texto": "Looking for corte y peinado in Querétaro? At Estética Lupita we see you by appointment and take our time.",
+       "salioDe": [
+        "your name on the site: Estética Lupita",
+        "your services on the site: Corte y peinado",
+        "your city on the site: Querétaro"
+       ]
+      }
+     ],
+     "extra": "correo"
+    }
+   ],
+   "fechas": [
+    {
+     "id": "quincena",
+     "fecha": "2026-12-15",
+     "nombre": "Payday (quincena)",
+     "cuando": "December 15",
+     "idea": "On the 15th and the last day of the month many people get paid: a good day to remind them you're there.",
+     "avisar": "2026-12-15"
+    },
+    {
+     "id": "navidad",
+     "fecha": "2026-12-25",
+     "nombre": "Christmas",
+     "cuando": "December 25",
+     "idea": "Your holiday hours and a thank-you to your customers.",
+     "avisar": "2026-12-04"
+    },
+    {
+     "id": "quincena",
+     "fecha": "2026-12-31",
+     "nombre": "Payday (quincena)",
+     "cuando": "December 31",
+     "idea": "On the 15th and the last day of the month many people get paid: a good day to remind them you're there.",
+     "avisar": "2026-12-31"
+    },
+    {
+     "id": "ano_nuevo",
+     "fecha": "2027-01-01",
+     "nombre": "New Year's Day",
+     "cuando": "January 1",
+     "idea": "Tell them when you reopen and thank them for the year.",
+     "avisar": "2026-12-25"
+    },
+    {
+     "id": "reyes",
+     "fecha": "2027-01-06",
+     "nombre": "Three Kings Day",
+     "cuando": "January 6",
+     "idea": "A greeting to start the year; the rosca is a good excuse for a team photo.",
+     "avisar": "2026-12-30"
+    }
+   ],
+   "faltan": [],
+   "salioDe": [
+    "your name on the site: Estética Lupita",
+    "your services on the site: Corte y peinado, Tinte y mechas, Uñas de gel",
+    "your city on the site: Querétaro",
+    "your WhatsApp on the site",
+    "your social accounts on the site: Facebook, Instagram"
+   ]
+  },
+  "piezas": {
+   "piezas": [
+    {
+     "tipo": "publicacion",
+     "red": "Facebook",
+     "titular": "Corte y peinado",
+     "texto": "Corte y peinado at Estética Lupita. Before we start, we talk about what you want and what fits your style. No rush.",
+     "salioDe": [
+      "your name on the site: Estética Lupita",
+      "your services on the site: Corte y peinado"
+     ],
+     "sello": "Ready for your OK"
+    },
+    {
+     "tipo": "publicacion",
+     "red": "Instagram",
+     "titular": "Your salon in Querétaro",
+     "texto": "We're in Querétaro. If you're looking for a place you can trust to get ready, Estética Lupita is happy to see you.",
+     "salioDe": [
+      "your name on the site: Estética Lupita",
+      "your city on the site: Querétaro"
+     ],
+     "sello": "Ready for your OK"
+    },
+    {
+     "tipo": "correo",
+     "asunto": "Estética Lupita · Christmas (December 25)",
+     "texto": "Hi there,\n\nComing up: Christmas (December 25). Estética Lupita is getting ready.\nIf you've been thinking about corte y peinado, this is a good time to ask us which days we have open.\n\nJust reply to this email and someone from our team will answer.\n\nThanks for sticking with us,\nEstética Lupita",
+     "salioDe": [
+      "your name on the site: Estética Lupita",
+      "your services on the site: Corte y peinado",
+      "date: Christmas (December 25)"
+     ],
+     "sello": "Ready for your OK"
+    }
+   ],
+   "nota": {
+    "tipo": "nota",
+    "titular": "Corte y peinado in Querétaro: what to know before you go",
+    "texto": "• What corte y peinado includes at Estética Lupita, step by step.\n• How long it takes and what to prepare beforehand.\n• What the price depends on and how to get a quote in Querétaro.",
+    "salioDe": [
+     "your name on the site: Estética Lupita",
+     "your services on the site: Corte y peinado",
+     "your city on the site: Querétaro"
+    ],
+    "sello": "Ready for your OK"
+   },
+   "faltan": []
+  }
+ }
+}

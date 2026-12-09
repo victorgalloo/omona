@@ -336,6 +336,7 @@ export function InformeAnunciosPage({ lang }: { lang: Lang }) {
             <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.formIntro}</p>
             <FormularioAnuncios lang={lang} />
             <p className="mt-6 max-w-[72ch] text-base">{en ? 'Want someone to review it every week?' : '¿Quieres que alguien lo revise cada semana?'} <Link href={en ? '/en/ai-marketing-agent' : '/agente-de-anuncios'} className="liga">{en ? 'AI Ads Agent' : 'Agente de anuncios'}</Link></p>
+            <p className="mt-3 max-w-[72ch] text-base">{en ? 'Want someone to prepare your posts every week?' : '¿Quieres que alguien te prepare tus publicaciones cada semana?'} <Link href={en ? '/en/small-business-marketing-plan' : '/plan-de-marketing'} className="liga">{en ? 'Marketing Plan and Content Agent' : 'Agente de marketing y contenido'}</Link></p>
           </div>
         </section>
 

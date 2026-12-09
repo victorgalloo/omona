@@ -6,6 +6,7 @@
  */
 import { detectar } from '../src/lib/investigar/detectar';
 import { armarPlan } from '../src/lib/investigar/plan';
+import { datosNegocio } from '../src/lib/investigar/negocio';
 import type { Senales } from '../src/lib/investigar/senales';
 
 const HOY = '2026-12-07';
@@ -116,5 +117,49 @@ ok(/GPTBot/.test(p1.agentes.find((a) => a.id === 'contenido')!.vi || ''), 'sitio
 ok(/1 de junio de 2025/.test(p1.agentes.find((a) => a.id === 'contenido')!.vi || ''), 'sitio completo: no da la fecha de la nota más reciente');
 ok(/PayPal/.test(p1.agentes.find((a) => a.id === 'finanzas')!.vi || ''), 'sitio completo: Finanzas no ve PayPal');
 
-console.log(errores.length ? `FALLA ${errores.length} de ${n}:\n- ${errores.join('\n- ')}` : `OK: ${n} comprobaciones (${CASOS.length} señales con y sin, más el plan en ES y EN)`);
+// ── p-023: datosNegocio (nombre, servicios, ciudad, país) sobre el mismo HTML ──
+{
+  const ld = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BeautySalon',
+    name: 'Estética Lupita',
+    address: { '@type': 'PostalAddress', addressLocality: 'Querétaro', addressCountry: 'MX' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios',
+      itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corte y peinado' } },
+        { '@type': 'OfferCatalog', name: 'Color', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tinte y mechas' } }] },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Uñas de gel' } },
+      ],
+    },
+  });
+  const p1 = pagina('<h1>Bienvenidas</h1><a href="https://wa.me/524420000000">WhatsApp</a>', `<script type="application/ld+json">${ld}</script>`, 'https://esteticalupita.mx/');
+  const d1 = datosNegocio([p1], detectar([p1], HOY));
+  ok(d1.nombre === 'Estética Lupita', `datosNegocio JSON-LD: nombre ${d1.nombre}`);
+  ok(JSON.stringify(d1.servicios) === JSON.stringify(['Corte y peinado', 'Tinte y mechas', 'Uñas de gel']), `datosNegocio JSON-LD: servicios ${JSON.stringify(d1.servicios)}`);
+  ok(d1.ciudad === 'Querétaro' && d1.pais === 'MX', `datosNegocio JSON-LD: ciudad ${d1.ciudad} / ${d1.pais}`);
+  ok(d1.tipos.includes('BeautySalon') && d1.whatsapp === '+524420000000', 'datosNegocio JSON-LD: tipos o WhatsApp');
+
+  const p2 = {
+    url: 'https://tallerramos.com/',
+    html:
+      '<!doctype html><html lang="es"><head><title>Inicio | Taller Ramos</title></head><body>' +
+      '<nav><a href="/">Inicio</a><a href="/contacto">Contacto</a></nav>' +
+      '<h1>Taller mecánico en Monterrey</h1><h2>Nuestros servicios</h2><h3>Afinación mayor</h3><h3>Frenos</h3><h3>Ver más</h3>' +
+      '<h2>Contacto</h2><h3>Horario</h3><p>Estamos en Monterrey, Nuevo León.</p></body></html>',
+  };
+  const d2 = datosNegocio([p2], detectar([p2], HOY));
+  ok(d2.nombre === 'Taller Ramos', `datosNegocio encabezados: nombre ${d2.nombre}`);
+  ok(JSON.stringify(d2.servicios) === JSON.stringify(['Afinación mayor', 'Frenos']), `datosNegocio encabezados: servicios ${JSON.stringify(d2.servicios)}`);
+  ok(d2.ciudad === 'Monterrey' && d2.pais === 'MX', `datosNegocio encabezados: ciudad ${d2.ciudad} / ${d2.pais}`);
+
+  const p3 = pagina('<h1>Hola</h1><p>Somos un negocio familiar.</p><a href="/contacto">Contacto</a><a href="/blog">Blog</a>');
+  const d3 = datosNegocio([p3], detectar([p3], HOY));
+  ok(Array.isArray(d3.servicios) && d3.servicios.length === 0, `datosNegocio sin servicios: ${JSON.stringify(d3.servicios)}`);
+  ok(d3.ciudad === null, `datosNegocio sin ciudad: ${d3.ciudad}`);
+  ok(d3.nombre === 'Ejemplo', `datosNegocio sin servicios: nombre ${d3.nombre}`);
+}
+
+console.log(errores.length ? `FALLA ${errores.length} de ${n}:\n- ${errores.join('\n- ')}` : `OK: ${n} comprobaciones (${CASOS.length} señales con y sin, más el plan en ES y EN y datosNegocio)`);
 process.exit(errores.length ? 1 : 0);
