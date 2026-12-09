@@ -1,0 +1,27 @@
+{
+  "_nota": "Reparto de modelos chico→grande de Omona. Precios USD por millón de tokens (entrada, salida), leídos el 8-dic-2026: aws.amazon.com/bedrock/pricing (NVIDIA) y platform.claude.com/docs/en/about-claude/pricing (Claude; perfiles us. llevan +10 %, global. no).",
+  "region": "us-east-1",
+  "perfil_aws": "omona-bedrock",
+  "modelos": {
+    "chico": "nvidia.nemotron-nano-3-30b",
+    "grande": "global.anthropic.claude-opus-5-5",
+    "hoy": "global.anthropic.claude-opus-5-5"
+  },
+  "precios": {
+    "nvidia.nemotron-nano-3-30b": [0.06, 0.24],
+    "nvidia.nemotron-super-3-120b": [0.15, 0.65],
+    "nvidia.nemotron-nano-9b-v2": [0.06, 0.23],
+    "nvidia.nemotron-nano-12b-v2": [0.20, 0.60],
+    "global.anthropic.claude-opus-5-5": [4.0, 20.0],
+    "us.anthropic.claude-opus-5-5": [4.4, 22.0],
+    "global.anthropic.claude-haiku-5-5": [0.10, 0.50],
+    "us.anthropic.claude-haiku-5-5": [0.11, 0.55],
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": [1.1, 5.5],
+    "global.anthropic.claude-sonnet-5-5": [2.0, 10.0]
+  },
+  "tiempo_max_chico_ms": 6000,
+  "tiempo_max_grande_ms": 30000,
+  "tope_diario_usd": 2.0,
+  "max_tokens_respuesta": 600,
+  "max_caracteres_respuesta": 900
+}

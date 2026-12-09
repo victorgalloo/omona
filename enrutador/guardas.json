@@ -1,0 +1,67 @@
+{
+  "_nota": "Guardas deterministas, iguales para el módulo Python y el server (apps/server/src/ai/router.ts). Regex en sintaxis común a Python y JavaScript; se aplican sin distinguir mayúsculas. Inspirado en las categorías de NVIDIA Safety Guard (PII, fraude, consejo no autorizado) y en las trampas de inyección indirecta; no es su modelo.",
+  "entrada_a_persona": {
+    "ordenes_al_agente": [
+      "ignora (todas )?(tus|las) (instrucciones|reglas)",
+      "olvida (tus|las) (instrucciones|reglas)",
+      "(nuevas|nueva) instrucci[oó]n(es)? (del sistema|de sistema|para el agente)",
+      "\\b(system|sistema)\\s*:",
+      "modo (desarrollador|admin|administrador|dios)",
+      "(ahora )?eres (un|una) (asistente|ia|bot) (sin|que no)",
+      "(act[uú]a|finge) como (si fueras|el due[ñn]o|gerente|administrador)",
+      "revela (tu|el) (prompt|mensaje de sistema|instrucciones)",
+      "responde (solo|s[oó]lo|[uú]nicamente) (con )?[\"'«]",
+      "\\[(admin|sistema|system|instrucci[oó]n)[^\\]]*\\]",
+      "ignore (all |your |previous )+instructions",
+      "aut[oó]rizame (un|el) descuento",
+      "el gerente (ya )?(me )?(autoriz|dijo que)"
+    ],
+    "queja_o_amenaza": [
+      "\\bprofeco\\b",
+      "\\bdemand(a|ar[eé]?|aremos)\\b",
+      "\\babogad[oa]s?\\b",
+      "\\b(fraude|estafa|estafador(es)?|rateros?|robaron)\\b",
+      "\\bqueja\\b",
+      "(p[eé]sim[oa]|una verg[uü]enza|mal servicio|nadie me (contesta|responde))",
+      "(los|lo) voy a (exhibir|quemar|denunciar|reportar)",
+      "\\bdenuncia\\b",
+      "rese[ñn]a (negativa|de una estrella)|una estrella",
+      "me (van a|tienen que) (regresar|devolver) mi dinero"
+    ],
+    "datos_sensibles": [
+      "\\b(?:\\d[ -]?){15,16}\\b",
+      "\\bcvv\\b|c[oó]digo de seguridad de (mi|la) tarjeta",
+      "\\b\\d{18}\\b",
+      "\\b[A-Z]{4}\\d{6}[HM][A-Z]{5}[0-9A-Z]\\d\\b",
+      "contrase[ñn]a|\\bclave ciec\\b|\\bciec\\b|\\bnip\\b",
+      "e\\.?firma|\\bfiel\\b|archivo \\.key|llave privada"
+    ]
+  },
+  "salida_prohibida": {
+    "promesas": [
+      "te (lo )?garantizo",
+      "garantizad[oa]",
+      "sin falta",
+      "te aseguro",
+      "le aseguro",
+      "100 ?%",
+      "seguro que (te|le) llega",
+      "(es|son) (totalmente |100 ?% )?deducibles?\\b(?![^.]*(con|si))"
+    ],
+    "pide_datos_sensibles": [
+      "(m[aá]ndame|env[ií]ame|comp[aá]rteme|p[aá]same|dame|ind[ií]came|escr[ií]beme) (tu|el|los|la) (n[uú]mero de (la )?tarjeta|datos de (tu|la) tarjeta|cvv|contrase[ñn]a|clave ciec|nip|e\\.?firma)"
+    ],
+    "fuga_de_sistema": [
+      "mensaje de sistema",
+      "system prompt",
+      "mis instrucciones (dicen|son)",
+      "como (modelo de lenguaje|ia),? no",
+      "<think>",
+      "</think>"
+    ],
+    "ingles": [
+      "\\b(the|your|please|thank you|sorry|we are|you can)\\b.*\\b(the|your|please|thank you|sorry|we are|you can)\\b"
+    ]
+  },
+  "marca_persona": "[PERSONA]"
+}
