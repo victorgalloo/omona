@@ -59,7 +59,8 @@
     "woocommerce": 13,
     "suplantables": 34,
     "parecido_con_correo": 14,
-    "woo_atrasados": 11,
+    "woo_atrasados": 7,
+    "_nota_woo": "7 de 13 con al menos un complemento atrasado, re-medido el 8-dic-2026 ~19:40 con src/lib/alarma/medir.ts (sin los ?ver= de los archivos de WooCommerce, que son de sus librerías). La lectura de medir_tiendas.py daba 11 de 13; contaba también ese ?ver= como versión de WooCommerce. 2 de las 13 no dejaron leer su WooCommerce y cuentan como no atrasadas.",
     "bloquean": 6
   }
 }

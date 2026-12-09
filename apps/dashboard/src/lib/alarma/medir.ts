@@ -74,11 +74,13 @@ async function woo(html: string): Promise<NonNullable<Medicion['woo']>> {
   const wp = /name=["']generator["'] content=["']WordPress ([\d.]+)/i.exec(html)?.[1] ?? null;
   const wc = /name=["']generator["'] content=["']WooCommerce ([\d.]+)/i.exec(html)?.[1] ?? null;
   const vistos = new Map<string, string>();
-  for (const m of html.matchAll(/wp-content\/plugins\/([a-z0-9_-]+)\/[^"'\s]*?\?ver=([\d.]+)/g)) if (!vistos.has(m[1])) vistos.set(m[1], m[2]);
+  // Los archivos de WooCommerce traen en ?ver= la versión de sus librerías (p. ej. 2.7.0), no la de WooCommerce: su
+  // versión solo se toma de la etiqueta generator; si no la enseña, no se compara.
+  for (const m of html.matchAll(/wp-content\/plugins\/([a-z0-9_-]+)\/[^"'\s]*?\?ver=([\d.]+)/g)) if (m[1] !== 'woocommerce' && !vistos.has(m[1])) vistos.set(m[1], m[2]);
   const slugs = Array.from(vistos.entries()).slice(0, REGLAS.max_complementos);
   const [wpUltima, wcUltima, ults] = await Promise.all([ultimaWordpress(), ultimaVersion('woocommerce'), enTandas(slugs, 8, ([s]) => ultimaVersion(s))]);
   const complementos: Complemento[] = slugs.map(([slug, version], i) => ({ slug, version, ultima: ults[i] }));
-  return { wp, wpUltima, wc: wc ?? vistos.get('woocommerce') ?? null, wcUltima, complementos };
+  return { wp, wpUltima, wc, wcUltima, complementos };
 }
 
 async function parecidos(consultar: ReturnType<typeof resolvedor>, d: string, nsPropios: string[]): Promise<Medicion['parecidos']> {
