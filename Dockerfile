@@ -15,6 +15,9 @@ ENV NODE_OPTIONS=--dns-result-order=ipv4first
 COPY package.json package-lock.json turbo.json tsconfig.base.json ./
 COPY packages/ ./packages/
 COPY apps/server/ ./apps/server/
+# Reglas del enrutador chico→grande (las lee apps/server/src/ai/router.ts)
+COPY enrutador/guardas.json enrutador/config.json ./enrutador/
+COPY enrutador/giros/ ./enrutador/giros/
 
 # Instalar + compilar tipos compartidos
 RUN npm ci --ignore-scripts

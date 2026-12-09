@@ -6,6 +6,7 @@ import { parseAIResponse } from './lead-extractor.js';
 import { getRecentMessages } from '../db/queries.js';
 import type { AgentConfig, AIResponse } from '@omona/shared';
 import { logger } from '../logger.js';
+import { routeMessage } from './router.js';
 
 const MAX_TOKENS = 1024;
 const HISTORY_LIMIT = 20;
@@ -55,6 +56,11 @@ export async function generateResponse(
       conversation_summary: 'Conversación iniciada.',
     };
   }
+
+  // Reparto chico→grande (apagado salvo ROUTER_ENABLED=true): lo simple al modelo chico, quejas/órdenes/datos
+  // sensibles a una persona sin contestar; todo lo demás sigue abajo con el modelo de hoy.
+  const routed = await routeMessage({ systemPrompt, messages: chatMessages, industry: agentConfig.industry });
+  if (routed.kind !== 'big') return routed.response;
 
   try {
     logger.info({ conversationId, messageCount: chatMessages.length, model: AI_MODEL }, 'Calling AI');
