@@ -116,6 +116,7 @@ export const T = {
     faqLiga: 'Fuente',
     faq: [
       { q: '¿Qué es el candado de correo (DMARC)?', a: 'Es un registro en la configuración de tu dominio. Les dice a Gmail, Outlook y los demás qué hacer con un correo que dice venir de tu tienda y no salió de tus servidores: entregarlo, mandarlo a spam o rechazarlo.' },
+      { q: '¿Qué es el spoofing de correo?', a: 'Es cuando alguien manda un correo que dice venir de tu tienda sin serlo: pone tu dirección como remitente. Se frena con el candado de correo (DMARC) en «rechazar». La alarma te dice si hoy se puede.' },
       { q: '¿Un dominio parecido al mío es un fraude?', a: 'No necesariamente. Muchas veces es otro negocio con una palabra parecida. Por eso decimos «de otro dueño aparente, puede recibir correo» y una persona lo revisa antes de decir nada más.' },
       { q: 'Mi tienda está en Shopify, ¿no me cuida Shopify?', a: 'Shopify cuida la página y el certificado. Tu correo, tu nombre y tus anuncios están fuera de Shopify: ahí es donde salieron casi todas las fallas de la muestra.' },
       { q: '¿Es legal correr la alarma?', a: 'Sí: solo lee lo que cualquiera ve en público, como lo haría un navegador. No abre rutas ocultas, no prueba puertos ni manda formularios. Aun así, córrela sobre tu tienda o con permiso de su dueño.', fuente: 'codigo_penal' },
@@ -194,6 +195,7 @@ export const T = {
     faqLiga: 'Source',
     faq: [
       { q: 'What is the email lock (DMARC)?', a: 'A record in your domain settings that tells Gmail, Outlook and the rest what to do with an email that claims to come from your store but did not leave your servers: deliver it, send it to spam or reject it.' },
+      { q: 'What is email spoofing?', a: 'It is when someone sends an email that claims to come from your store without being you: they put your address as the sender. It is stopped with the email lock (DMARC) on “reject”. The alarm tells you whether it can happen today.' },
       { q: 'Is a domain that looks like mine a fraud?', a: 'Not necessarily. Often it is another business with a similar word. That is why we say “another apparent owner, can receive email” and a person checks it before saying anything else.' },
       { q: 'My store is on Shopify. Doesn’t Shopify protect me?', a: 'Shopify takes care of the page and the certificate. Your email, your name and your ads live outside Shopify: that is where almost every issue in the sample showed up.' },
       { q: 'Is it legal to run the alarm?', a: 'Yes: it only reads what anyone can see in public, as a browser would. It does not open hidden paths, probe ports or submit forms. Even so, run it on your own store or with the owner’s permission.', fuente: 'codigo_penal' },
