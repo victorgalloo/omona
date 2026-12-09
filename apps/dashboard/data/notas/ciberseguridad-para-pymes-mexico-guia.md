@@ -12,6 +12,8 @@ imageAlt: Escalera de ciberseguridad para PyMEs en México en 4 etapas: correo y
 
 **En corto:** una PyME en México no necesita empezar comprando herramientas complejas de millones de pesos; necesita cerrar primero las tres puertas por donde entran el 90 % de los fraudes y robos de información: **la suplantación de su correo empresarial** (facturas o cambios de CLABE falsos enviados a nombre de tu dominio), **las páginas web con archivos o formularios desprotegidos**, y **las contraseñas o accesos compartidos de exempleados y proveedores**. Una vez que esos tres cimientos están en orden, tu empresa puede dar el cuarto paso —conectar chatbots de WhatsApp y agentes de inteligencia artificial— sin arriesgar la base de datos de tus clientes. Puedes revisar gratis los dos primeros niveles hoy mismo en el [diagnóstico en vivo de Omona](/#diagnostico).
 
+Antes de empezar, mira qué se busca de verdad sobre [ciberseguridad en México](/blog/ciberseguridad-en-mexico-que-se-busca): 14,800 búsquedas al mes para recuperar una cuenta de Facebook contra 320 para encontrar empresas de ciberseguridad. El aviso casi nunca llega buscando; hay que revisar antes.
+
 ![Escalera de ciberseguridad para PyMEs en México: de correo y página web a nube e IA](/blog/ciberseguridad-para-pymes-mexico-guia/escalera.svg)
 
 ## Etapa 1: Evitar que falsifiquen el correo de tu empresa (Día 1)
