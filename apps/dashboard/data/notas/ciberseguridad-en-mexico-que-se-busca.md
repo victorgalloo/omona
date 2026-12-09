@@ -29,7 +29,7 @@ Recupera la cuenta con la ayuda oficial de cada aplicación y avisa a tus client
 - **Facebook:** sigue [Recuperar tu cuenta de Facebook si te hackearon](https://es-la.facebook.com/help/203305893040179).
 - **Tus clientes:** diles que cualquier pedido de dinero o cambio de cuenta de esos días no fue tuyo.
 
-La versión de negocio casi no se busca: «recuperar pagina de facebook» trae 170 al mes; para «hackearon la pagina de facebook de mi negocio» y «hackearon mi whatsapp business», Google no reporta búsquedas.
+La versión de negocio casi no se busca: «recuperar pagina de facebook» trae 170 al mes. Para «hackearon la pagina de facebook de mi negocio» y «hackearon mi whatsapp business», Google no reporta búsquedas.
 
 ## ¿Cuánto se busca ciberseguridad en México?
 
@@ -47,13 +47,13 @@ Muy poco: «fraude por transferencia» trae 40 búsquedas al mes y «fraude del 
 
 ## ¿Cómo proteger mi WhatsApp y el correo del negocio?
 
-Antes de que pase, no después. «como proteger mi whatsapp» trae 590 búsquedas al mes y la respuesta cabe en una tarde: activa la [verificación en dos pasos](https://faq.whatsapp.com/1278661612895630/?cms_platform=web&locale=es_LA), revisa quién tiene acceso a tus cuentas, pon la regla de llamar antes de pagar a una cuenta nueva y revisa que tu dominio no deje mandar correos falsos a tu nombre.
+Antes de que pase, no después. «como proteger mi whatsapp» trae 590 búsquedas al mes, y la respuesta cabe en una tarde. Activa la [verificación en dos pasos](https://faq.whatsapp.com/1278661612895630/?cms_platform=web&locale=es_LA) y revisa quién tiene acceso a tus cuentas. Pon la regla de llamar antes de pagar a una cuenta nueva. Y revisa que tu dominio no deje mandar correos falsos a tu nombre.
 
 El orden completo está en la [guía de ciberseguridad para pymes en México](/blog/ciberseguridad-para-pymes-mexico-guia); cómo trabajamos la parte defensiva, en [/seguridad](/seguridad).
 
 ## Método
 
-Medimos 761 frases en dos días: 364 el 9 de diciembre de 2026 (Google México y Estados Unidos en español) y 397 el 8 de diciembre (sitio web y tienda en línea). Los volúmenes salen de Google Ads a través de OpenSEO y son promedios mensuales. Google reporta cero por debajo de unas 10 búsquedas al mes. Las tendencias comparan agosto a octubre de 2026 contra 2025. No sumamos variantes gemelas de una misma frase.
+Medimos 761 frases en dos días. El 9 de diciembre de 2026 fueron 364, en Google México y Estados Unidos en español. El 8 de diciembre fueron 397, sobre sitio web y tienda en línea. Los volúmenes salen de Google Ads a través de OpenSEO y son promedios mensuales. Google reporta cero por debajo de unas 10 búsquedas al mes. Las tendencias comparan agosto a octubre de 2026 contra 2025. No sumamos variantes gemelas de una misma frase.
 
 ## Preguntas frecuentes
 
@@ -61,6 +61,6 @@ Medimos 761 frases en dos días: 364 el 9 de diciembre de 2026 (Google México y
 
 **¿Y en Estados Unidos, en español?** Se busca lo mismo: «como recuperar mi cuenta de facebook» trae 2,900 al mes y «empresas de ciberseguridad», 210.
 
-**¿Puedo citar estos datos?** Sí, con una liga a esta página. Las [324 frases con dato](/datos/busquedas-ciberseguridad-mexico-2026.csv) están en un CSV con búsquedas al mes, dificultad y costo del clic.
+**¿Puedo citar estos datos?** Sí, con una liga a esta página. Las [324 frases con dato](/datos/busquedas-ciberseguridad-mexico-2026.csv) están en un archivo CSV (se abre en Excel) con búsquedas al mes, dificultad y costo del clic.
 
 **¿Qué reviso primero en mi negocio?** El correo de tu dominio: es por donde llegan las facturas falsas con tu nombre. [Revísalo gratis en el verificador de SPF y DMARC](/verificador-dmarc-spf).
