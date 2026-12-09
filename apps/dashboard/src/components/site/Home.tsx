@@ -1319,6 +1319,7 @@ const EN_PLANES: { href: string; label: string; linea: string }[] = [
   { href: '/agente-contratos-mantenimiento', label: 'Agente de planes de mantenimiento', linea: 'Te avisa cada visita y cada renovación.' },
   { href: '/agente-documentos-taxes', label: 'Agente de documentos para taxes', linea: 'Te dice qué papel le falta a cada cliente.' },
   { href: '/agente-contratos-de-limpieza', label: 'Agente de contratos de limpieza', linea: 'Cada lunes, las licitaciones que sí te convienen.' },
+  { href: '/agente-de-anuncios', label: 'Agente de anuncios', linea: 'Te dice en qué se fue el dinero y te deja cada cambio listo.' },
 ];
 /** Lo de pago único: una fila de 4 (como «Gratis»). */
 const CON_PRECIO: { href: string; label: string; precio: string; linea: string }[] = [

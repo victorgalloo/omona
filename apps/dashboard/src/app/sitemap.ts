@@ -221,6 +221,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/agente-de-anuncios', '/en/ai-marketing-agent'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agente-de-anuncios`,
+          'es-US': `${baseUrl}/agente-de-anuncios`,
+          'en-US': `${baseUrl}/en/ai-marketing-agent`,
+          en: `${baseUrl}/en/ai-marketing-agent`,
+          'x-default': `${baseUrl}/agente-de-anuncios`,
+        },
+      },
+    })),
     ...['/agente-contratos-mantenimiento', '/en/hvac-maintenance-agreement'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

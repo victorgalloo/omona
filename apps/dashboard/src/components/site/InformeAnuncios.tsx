@@ -335,6 +335,7 @@ export function InformeAnunciosPage({ lang }: { lang: Lang }) {
             <h3 className={`${h3Cls} mt-10`}>{t.formTitulo}</h3>
             <p className="mt-2 mb-6 max-w-[72ch] text-base text-charcoal">{t.formIntro}</p>
             <FormularioAnuncios lang={lang} />
+            <p className="mt-6 max-w-[72ch] text-base">{en ? 'Want someone to review it every week?' : '¿Quieres que alguien lo revise cada semana?'} <Link href={en ? '/en/ai-marketing-agent' : '/agente-de-anuncios'} className="liga">{en ? 'AI Ads Agent' : 'Agente de anuncios'}</Link></p>
           </div>
         </section>
 

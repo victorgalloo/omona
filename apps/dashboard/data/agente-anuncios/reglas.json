@@ -1,0 +1,196 @@
+{
+  "_nota": "Producto p-022 «Agente de anuncios» / «AI Ads Agent». Reglas del borrador de cambios que leen IGUAL la herramienta gratis de la página (src/lib/agenteAnuncios.ts, en el navegador, sobre lo que lee src/lib/informeAnuncios.ts de p-021) y la entrega (~/.hermes/omona/pmf/entrega/p-022/agente.py, sobre lector.py de p-021). Cambia una regla aquí, nunca en el TSX ni en el .py. Todo cambio sale «listo para tu visto bueno»: el agente no gasta, no pausa y no publica nada. «alertas», «chat» y «revision_mensual» solo los usa la entrega.",
+  "version": 1,
+  "gasto_minimo": 1,
+  "max_pausar": 5,
+  "max_negativas": 15,
+  "sello": { "es": "Listo para tu visto bueno", "en": "Ready for your OK" },
+  "orden_tipos": { "medir": 0, "negativas": 1, "pausar": 1, "mover": 2, "anuncio": 3 },
+  "textos": {
+    "medir": {
+      "es": "Tu archivo de {plataforma} muestra {monto} gastados, pero no dice cuántas llamadas, mensajes o ventas trajo. Antes de mover dinero hay que medir eso: te dejo los pasos.",
+      "en": "Your {plataforma} file shows {monto} spent, but it doesn't say how many calls, messages or sales it brought. Before moving money, that needs to be measured: steps included."
+    },
+    "pausar": {
+      "es": "Pausar «{nombre}»: gastó {monto} y no trajo ni un resultado.",
+      "en": "Pause «{nombre}»: it spent {monto} and brought zero results."
+    },
+    "negativas_una": {
+      "es": "Bloquear la búsqueda «{nombre}»: costó {monto} y no trajo ni un resultado.",
+      "en": "Block the search «{nombre}»: it cost {monto} and brought zero results."
+    },
+    "negativas": {
+      "es": "Bloquear {n} búsquedas que costaron {monto} y no trajeron ni un resultado. La lista va abajo, lista para pegar como palabras negativas.",
+      "en": "Block {n} searches that cost {monto} and brought zero results. The list is below, ready to paste as negative keywords."
+    },
+    "mover_campana": {
+      "es": "Pasar {monto} a la campaña «{destino}»: ahí la búsqueda «{mejor}» te trajo cada resultado a {cpr}.",
+      "en": "Move {monto} to the campaign «{destino}»: there the search «{mejor}» brought each result at {cpr}."
+    },
+    "mover_parte": {
+      "es": "Pasar {monto} a «{destino}»: ahí cada resultado te costó {cpr}.",
+      "en": "Move {monto} to «{destino}»: each result there cost {cpr}."
+    },
+    "anuncio": {
+      "es": "Probar un anuncio nuevo junto al que ya tienes, en español y en inglés. Revisa que cada frase sea cierta en tu negocio.",
+      "en": "Test a new ad next to the one you have, in English and Spanish. Check that every line is true for your business."
+    }
+  },
+  "limites_anuncio": { "titulo": 30, "descripcion": 90 },
+  "giros": [
+    {
+      "id": "plomeria", "es": "Plomería", "en": "Plumbing",
+      "anuncio": {
+        "es": { "titulos": ["Plomero en tu zona", "Fugas, destapes y boilers", "Mándanos un WhatsApp"], "descripciones": ["Fugas, destapes y calentadores. Cuéntanos qué pasa y te decimos cuándo podemos ir.", "Te contestamos en español o en inglés. Llama o manda mensaje desde aquí."] },
+        "en": { "titulos": ["Plumber in your area", "Leaks, drains, water heaters", "Text us your problem"], "descripciones": ["Leaks, clogged drains and water heaters. Tell us what's wrong and we'll set a time.", "We answer in English or Spanish. Call or send a message right from here."] }
+      }
+    },
+    {
+      "id": "climas", "es": "Aire acondicionado y calefacción", "en": "Air conditioning and heating",
+      "anuncio": {
+        "es": { "titulos": ["Reparación de minisplit", "Aire que no enfría", "Mándanos un WhatsApp"], "descripciones": ["Reparación, mantenimiento e instalación de aire acondicionado y calefacción.", "Cuéntanos qué equipo tienes y qué hace. Te decimos cuándo podemos ir."] },
+        "en": { "titulos": ["Air conditioning repair", "Air conditioner not cooling?", "Text us your problem"], "descripciones": ["Air conditioning and heating repair, maintenance and installation.", "Tell us what unit you have and what it's doing. We'll set a time to come."] }
+      }
+    },
+    {
+      "id": "electricista", "es": "Electricista", "en": "Electrician",
+      "anuncio": {
+        "es": { "titulos": ["Electricista en tu zona", "Apagones y contactos", "Mándanos un WhatsApp"], "descripciones": ["Contactos, apagadores, lámparas y tableros. Cuéntanos qué falla y te damos fecha.", "Te contestamos en español o en inglés. Llama o manda mensaje desde aquí."] },
+        "en": { "titulos": ["Electrician in your area", "Outlets, breakers, lights", "Text us your problem"], "descripciones": ["Outlets, switches, lights and panels. Tell us what's failing and we'll set a date.", "We answer in English or Spanish. Call or send a message right from here."] }
+      }
+    },
+    {
+      "id": "limpieza", "es": "Limpieza", "en": "Cleaning",
+      "anuncio": {
+        "es": { "titulos": ["Limpieza de casas y oficinas", "Limpieza profunda", "Pide tu cotización"], "descripciones": ["Limpieza de casas, oficinas y fin de obra. Dinos los metros y te mandamos precio.", "Equipo con experiencia. Escríbenos por WhatsApp y apartamos tu día."] },
+        "en": { "titulos": ["House and office cleaning", "Deep cleaning", "Get your quote"], "descripciones": ["Home, office and post-construction cleaning. Tell us the size and we'll send a price.", "Experienced crew. Text us and we'll book your day."] }
+      }
+    },
+    {
+      "id": "jardineria", "es": "Jardinería", "en": "Landscaping",
+      "anuncio": {
+        "es": { "titulos": ["Jardinería en tu zona", "Corte de pasto y poda", "Pide tu cotización"], "descripciones": ["Corte de pasto, poda, limpieza de patio y mantenimiento por semana o por mes.", "Mándanos fotos de tu jardín por WhatsApp y te decimos cuánto cuesta."] },
+        "en": { "titulos": ["Lawn care in your area", "Mowing and tree trimming", "Get your quote"], "descripciones": ["Mowing, trimming, yard cleanup and weekly or monthly maintenance.", "Text us photos of your yard and we'll tell you what it costs."] }
+      }
+    },
+    {
+      "id": "remodelacion", "es": "Remodelación y construcción", "en": "Remodeling and construction",
+      "anuncio": {
+        "es": { "titulos": ["Remodelación de baños", "Cocinas, pisos y pintura", "Pide tu cotización"], "descripciones": ["Baños, cocinas, pisos y pintura. Mándanos fotos y medidas y te damos presupuesto.", "Te explicamos cada paso en español o en inglés antes de empezar."] },
+        "en": { "titulos": ["Bathroom remodeling", "Kitchens, floors, painting", "Get your quote"], "descripciones": ["Bathrooms, kitchens, floors and painting. Send photos and sizes for an estimate.", "We explain every step in English or Spanish before we start."] }
+      }
+    },
+    {
+      "id": "techos", "es": "Techos", "en": "Roofing",
+      "anuncio": {
+        "es": { "titulos": ["Reparación de techos", "Goteras y tejas", "Pide tu revisión"], "descripciones": ["Goteras, tejas rotas y techos nuevos. Mándanos fotos y te decimos qué necesita.", "Te contestamos en español o en inglés. Llama o manda mensaje desde aquí."] },
+        "en": { "titulos": ["Roof repair in your area", "Leaks and missing shingles", "Book your roof check"], "descripciones": ["Leaks, broken shingles and new roofs. Send photos and we'll tell you what it needs.", "We answer in English or Spanish. Call or send a message right from here."] }
+      }
+    },
+    {
+      "id": "mecanico", "es": "Taller mecánico", "en": "Auto repair",
+      "anuncio": {
+        "es": { "titulos": ["Taller mecánico cerca", "Frenos, afinación y aceite", "Agenda tu cita"], "descripciones": ["Frenos, afinación, cambio de aceite y diagnóstico. Dinos tu carro y qué le pasa.", "Te damos el precio antes de empezar. Llama o manda mensaje desde aquí."] },
+        "en": { "titulos": ["Auto repair shop near you", "Brakes, tune-ups, oil", "Book your visit"], "descripciones": ["Brakes, tune-ups, oil changes and diagnostics. Tell us your car and what it does.", "You get the price before we start. Call or send a message right from here."] }
+      }
+    },
+    {
+      "id": "belleza", "es": "Salón de belleza o barbería", "en": "Beauty salon or barbershop",
+      "anuncio": {
+        "es": { "titulos": ["Salón de belleza cerca", "Corte, color y uñas", "Aparta tu cita"], "descripciones": ["Corte, color, peinado y uñas. Escríbenos por WhatsApp y apartamos tu hora.", "Mira nuestro trabajo y elige el día que te acomode."] },
+        "en": { "titulos": ["Beauty salon near you", "Cuts, color and nails", "Book your appointment"], "descripciones": ["Haircuts, color, styling and nails. Text us and we'll save your time.", "See our work and pick the day that works for you."] }
+      }
+    },
+    {
+      "id": "restaurante", "es": "Restaurante o comida", "en": "Restaurant or food",
+      "anuncio": {
+        "es": { "titulos": ["Comida casera cerca de ti", "Pide para llevar", "Mira el menú de hoy"], "descripciones": ["Mira el menú y pide para llevar o a domicilio. Escríbenos por WhatsApp.", "Hacemos pedidos para fiestas y oficinas. Pregunta por tu fecha."] },
+        "en": { "titulos": ["Homestyle food near you", "Order for pickup", "See today's menu"], "descripciones": ["See the menu and order for pickup or delivery. Text us your order.", "We take orders for parties and offices. Ask about your date."] }
+      }
+    },
+    {
+      "id": "tienda", "es": "Tienda en línea", "en": "Online store",
+      "anuncio": {
+        "es": { "titulos": ["Compra en nuestra tienda", "Envíos a todo el país", "Mira los más vendidos"], "descripciones": ["Mira los productos y precios. Si tienes una duda, escríbenos por WhatsApp.", "Pagas en línea y te avisamos cuándo sale tu pedido."] },
+        "en": { "titulos": ["Shop our online store", "We ship nationwide", "See our best sellers"], "descripciones": ["See products and prices. If you have a question, text us.", "Pay online and we'll let you know when your order ships."] }
+      }
+    },
+    {
+      "id": "otro", "es": "Otro giro", "en": "Other business",
+      "anuncio": {
+        "es": { "titulos": ["Te atendemos en tu zona", "Cuéntanos qué necesitas", "Mándanos un WhatsApp"], "descripciones": ["Dinos qué necesitas y te contestamos con precio y fecha.", "Te contestamos en español o en inglés. Llama o manda mensaje desde aquí."] },
+        "en": { "titulos": ["Serving your area", "Tell us what you need", "Text us today"], "descripciones": ["Tell us what you need and we'll reply with a price and a date.", "We answer in English or Spanish. Call or send a message right from here."] }
+      }
+    }
+  ],
+  "alertas": {
+    "sin_resultado_de_cada_100": 25,
+    "presupuesto_perdido_pct": 10,
+    "columnas_presupuesto": ["search lost is (budget)", "search lost is budget", "lost is (budget)", "search impr. share lost (budget)", "porc. de impr. perdidas en la red de busqueda (presupuesto)", "cuota de impr. perdidas de busqueda (presupuesto)", "cuota de impresiones perdidas en la red de busqueda (presupuesto)", "impr. perdidas de busqueda (presupuesto)"],
+    "textos": {
+      "sin_resultado": {
+        "es": "{plataforma}: {sin} de {gasto} no trajo ni una llamada, mensaje o venta.",
+        "en": "{plataforma}: {sin} of {gasto} brought zero calls, messages or sales."
+      },
+      "presupuesto": {
+        "es": "La campaña «{nombre}» dejó de salir {pct} de las veces por falta de presupuesto: se acaba antes de que termine el día.",
+        "en": "The campaign «{nombre}» stopped showing {pct} of the time for lack of budget: it runs out before the day ends."
+      }
+    },
+    "fuentes": {
+      "presupuesto": "https://support.google.com/google-ads/answer/2497703",
+      "ubicacion": "https://support.google.com/google-ads/answer/1722038"
+    }
+  },
+  "revision_mensual": {
+    "ubicacion": {
+      "es": "Ubicación: en cada campaña de Google entra a Configuración → Ubicaciones → Opciones de ubicación. Si dice «Presencia o interés», tus anuncios también le salen a gente que solo mostró interés en tu ciudad, aunque no esté ahí. «Presencia» se queda con la gente que está o suele estar ahí.",
+      "en": "Location: in each Google campaign go to Settings → Locations → Location options. If it says «Presence or interest», your ads also reach people who only showed interest in your city, even if they're not there. «Presence» keeps it to people who are or regularly are there."
+    },
+    "accesos": {
+      "es": "Accesos: revisa quién tiene acceso a tu cuenta de anuncios y quita a quien ya no trabaja contigo. El agente solo necesita «Solo lectura» o «Solo correo electrónico».",
+      "en": "Access: check who has access to your ad account and remove anyone who no longer works with you. The agent only needs «Read only» or «Email only»."
+    }
+  },
+  "chat": {
+    "intenciones": [
+      { "id": "cambios", "claves": ["que cambio", "que cambiarias", "que hago", "que me recomiendas", "cambios", "what should", "what would you change", "changes", "recommend"] },
+      { "id": "mejor", "claves": ["mejor", "funciona", "sirve", "best", "working", "works"] },
+      { "id": "dinero", "claves": ["dinero", "se fue", "gaste", "gasto", "gastado", "cuanto", "money", "spend", "spent", "where did"] }
+    ],
+    "textos": {
+      "dinero": {
+        "es": "Esta semana se fueron {gasto} en anuncios. {sin} no trajo ni una llamada, mensaje o venta. Lo que más gastó sin resultado fue «{fuga}» ({monto}). Te dejé {n} cambios listos para tu visto bueno.",
+        "en": "This week {gasto} went to ads. {sin} brought zero calls, messages or sales. The biggest spend with no result was «{fuga}» ({monto}). I left {n} changes ready for your OK."
+      },
+      "dinero_sin_fuga": {
+        "es": "Esta semana se fueron {gasto} en anuncios y todo lo que gastó trajo al menos un resultado. Te dejé {n} cambios listos para tu visto bueno.",
+        "en": "This week {gasto} went to ads and everything that spent brought at least one result. I left {n} changes ready for your OK."
+      },
+      "dinero_sin_medir": {
+        "es": "Esta semana se fueron {gasto} en anuncios, pero tu archivo no dice cuántas llamadas, mensajes o ventas trajeron. Te dejé los pasos para medirlo.",
+        "en": "This week {gasto} went to ads, but your file doesn't say how many calls, messages or sales they brought. I left you the steps to measure it."
+      },
+      "mejor": {
+        "es": "Lo que mejor te funcionó fue «{mejor}»: {resultados} resultados a {cpr} cada uno.",
+        "en": "What worked best was «{mejor}»: {resultados} results at {cpr} each."
+      },
+      "mejor_nada": {
+        "es": "En lo que me mandaste ninguna parte trajo resultados medidos, así que todavía no hay una que funcione mejor.",
+        "en": "In what you sent me nothing brought measured results, so there's no best performer yet."
+      },
+      "cambios": {
+        "es": "Esto es lo que te propongo, en orden. Nada se aplica hasta que me digas que sí:",
+        "en": "Here's what I suggest, in order. Nothing is applied until you say yes:"
+      },
+      "sin_semana": {
+        "es": "Todavía no me llega tu informe de esta semana. Mándamelo por aquí o programa el envío desde tu plataforma.",
+        "en": "I haven't received this week's report yet. Send it here or schedule it from your ad platform."
+      },
+      "ayuda": {
+        "es": "Te puedo decir en qué se fue el dinero, qué te funcionó mejor y qué cambiaría. Pregúntame, por ejemplo: «¿en qué se me fue el dinero esta semana?»",
+        "en": "I can tell you where the money went, what worked best and what I'd change. Ask me, for example: «where did my money go this week?»"
+      }
+    }
+  }
+}

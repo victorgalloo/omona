@@ -1,0 +1,186 @@
+{
+ "_nota": "Salida de ~/.hermes/omona/pmf/entrega/p-022/agente.py muestra (mismas reglas que la herramienta). Negocio inventado. Regenérala con ese comando; nunca a mano.",
+ "negocio": "Climas Ortega",
+ "ciudad": "San Antonio, Texas",
+ "giro": "climas",
+ "fecha": "2026-12-07",
+ "periodo": {
+  "es": "del 30 de noviembre al 6 de diciembre de 2026",
+  "en": "November 30 to December 6, 2026"
+ },
+ "archivos": [
+  {
+   "archivo": "ejemplo-google-terminos.csv",
+   "texto": "Search terms report\n\"November 30, 2026 - December 6, 2026\"\nSearch term,Match type,Added/Excluded,Campaign,Ad group,Clicks,Impr.,CTR,Currency code,Avg. CPC,Cost,Conv. rate,Conversions,Cost / conv.\nac repair san antonio,Phrase match,None,Climas – San Antonio,Reparación,34,410,8.29%,USD,5.80,197.20,17.65%,6.00,32.87\nac not cooling,Broad match,None,Climas – San Antonio,Reparación,21,330,6.36%,USD,4.20,88.20,9.52%,2.00,44.10\nhvac technician jobs,Broad match,None,Climas – San Antonio,Reparación,18,290,6.21%,USD,3.40,61.20,0.00%,0.00,0.00\nmini split installation cost,Broad match,None,Climas – San Antonio,Instalación,11,205,5.37%,USD,4.40,48.40,9.09%,1.00,48.40\nreparacion de minisplit,Phrase match,None,Climas – San Antonio,Reparación,12,140,8.57%,USD,3.90,46.80,25.00%,3.00,15.60\nac repair austin,Phrase match,None,Climas – San Antonio,Reparación,9,120,7.50%,USD,4.50,40.50,0.00%,0.00,0.00\nhow to recharge ac freon,Broad match,None,Climas – San Antonio,Reparación,15,260,5.77%,USD,2.60,39.00,0.00%,0.00,0.00\ncurso de refrigeracion,Broad match,None,Climas – San Antonio,Instalación,7,95,7.37%,USD,2.30,16.10,0.00%,0.00,0.00\nTotal: Search terms,,,,,127,1850,6.86%,USD,4.24,537.40,9.45%,12.00,44.78\n"
+  },
+  {
+   "archivo": "ejemplo-meta-conjuntos.csv",
+   "texto": "Inicio del informe,Fin del informe,Nombre de la campaña,Nombre del conjunto de anuncios,Entrega del conjunto de anuncios,Resultados,Indicador de resultado,Alcance,Impresiones,Costo por resultado,Importe gastado (USD),Clics en el enlace\n2026-11-30,2026-12-06,Mensajes – San Antonio,Minisplit · San Antonio 30-65,active,7,actions:onsite_conversion.messaging_conversation_started_7d,6100,14800,22.00,154.00,131\n2026-11-30,2026-12-06,Mensajes – San Antonio,Mantenimiento · intereses hogar,active,0,actions:onsite_conversion.messaging_conversation_started_7d,4200,9900,,96.50,64\n2026-11-30,2026-12-06,Video del equipo,Video · alcance San Antonio,active,9800,reach,9800,16400,0.01,70.00,22\n"
+  }
+ ],
+ "chat": {
+  "es": [
+   {
+    "pregunta": "¿En qué se me fue el dinero esta semana?",
+    "respuesta": "Esta semana se fueron USD 858 en anuncios. USD 323 no trajo ni una llamada, mensaje o venta. Lo que más gastó sin resultado fue «Mantenimiento · intereses hogar» (USD 96.50). Te dejé 5 cambios listos para tu visto bueno."
+   },
+   {
+    "pregunta": "¿Qué me recomiendas cambiar?",
+    "respuesta": "Esto es lo que te propongo, en orden. Nada se aplica hasta que me digas que sí:\n1. Bloquear 4 búsquedas que costaron USD 157 y no trajeron ni un resultado. La lista va abajo, lista para pegar como palabras negativas. (Listo para tu visto bueno)\n2. Pausar «Mantenimiento · intereses hogar»: gastó USD 96.50 y no trajo ni un resultado. (Listo para tu visto bueno)\n3. Pausar «Video · alcance San Antonio»: gastó USD 70.00 y no trajo ni un resultado. (Listo para tu visto bueno)"
+   }
+  ],
+  "en": [
+   {
+    "pregunta": "Where did my money go this week?",
+    "respuesta": "This week USD 858 went to ads. USD 323 brought zero calls, messages or sales. The biggest spend with no result was «Mantenimiento · intereses hogar» (USD 96.50). I left 5 changes ready for your OK."
+   },
+   {
+    "pregunta": "What would you change?",
+    "respuesta": "Here's what I suggest, in order. Nothing is applied until you say yes:\n1. Block 4 searches that cost USD 157 and brought zero results. The list is below, ready to paste as negative keywords. (Ready for your OK)\n2. Pause «Mantenimiento · intereses hogar»: it spent USD 96.50 and brought zero results. (Ready for your OK)\n3. Pause «Video · alcance San Antonio»: it spent USD 70.00 and brought zero results. (Ready for your OK)"
+   }
+  ]
+ },
+ "informe": {
+  "por_moneda": [
+   {
+    "moneda": "USD",
+    "gasto": 857.9,
+    "gasto_sin_resultado": 323.3,
+    "sin_resultado_de_cada_100": 38
+   }
+  ],
+  "alertas": [
+   {
+    "tipo": "sin_resultado",
+    "es": "Google Ads: USD 157 de USD 537 no trajo ni una llamada, mensaje o venta.",
+    "en": "Google Ads: USD 157 of USD 537 brought zero calls, messages or sales."
+   },
+   {
+    "tipo": "sin_resultado",
+    "es": "Facebook e Instagram: USD 167 de USD 321 no trajo ni una llamada, mensaje o venta.",
+    "en": "Facebook and Instagram: USD 167 of USD 321 brought zero calls, messages or sales."
+   }
+  ],
+  "borrador": {
+   "giro": "climas",
+   "cambios": [
+    {
+     "orden": 1,
+     "tipo": "negativas",
+     "plataforma": "google",
+     "nombre": "",
+     "monto": 156.8,
+     "moneda": "USD",
+     "lista": {
+      "es": [
+       "[curso de refrigeracion]"
+      ],
+      "en": [
+       "[hvac technician jobs]",
+       "[ac repair austin]",
+       "[how to recharge ac freon]"
+      ]
+     },
+     "es": "Bloquear 4 búsquedas que costaron USD 157 y no trajeron ni un resultado. La lista va abajo, lista para pegar como palabras negativas.",
+     "en": "Block 4 searches that cost USD 157 and brought zero results. The list is below, ready to paste as negative keywords.",
+     "estado": "pendiente de visto bueno"
+    },
+    {
+     "orden": 2,
+     "tipo": "pausar",
+     "plataforma": "meta",
+     "nombre": "Mantenimiento · intereses hogar",
+     "monto": 96.5,
+     "moneda": "USD",
+     "es": "Pausar «Mantenimiento · intereses hogar»: gastó USD 96.50 y no trajo ni un resultado.",
+     "en": "Pause «Mantenimiento · intereses hogar»: it spent USD 96.50 and brought zero results.",
+     "estado": "pendiente de visto bueno"
+    },
+    {
+     "orden": 3,
+     "tipo": "pausar",
+     "plataforma": "meta",
+     "nombre": "Video · alcance San Antonio",
+     "monto": 70.0,
+     "moneda": "USD",
+     "es": "Pausar «Video · alcance San Antonio»: gastó USD 70.00 y no trajo ni un resultado.",
+     "en": "Pause «Video · alcance San Antonio»: it spent USD 70.00 and brought zero results.",
+     "estado": "pendiente de visto bueno"
+    },
+    {
+     "orden": 4,
+     "tipo": "mover",
+     "plataforma": "meta",
+     "nombre": "Minisplit · San Antonio 30-65",
+     "monto": 166.5,
+     "moneda": "USD",
+     "es": "Pasar USD 167 a «Minisplit · San Antonio 30-65»: ahí cada resultado te costó USD 22.00.",
+     "en": "Move USD 167 to «Minisplit · San Antonio 30-65»: each result there cost USD 22.00.",
+     "estado": "pendiente de visto bueno"
+    },
+    {
+     "orden": 5,
+     "tipo": "mover",
+     "plataforma": "google",
+     "nombre": "Climas – San Antonio",
+     "monto": 156.8,
+     "moneda": "USD",
+     "es": "Pasar USD 157 a la campaña «Climas – San Antonio»: ahí la búsqueda «reparacion de minisplit» te trajo cada resultado a USD 15.60.",
+     "en": "Move USD 157 to the campaign «Climas – San Antonio»: there the search «reparacion de minisplit» brought each result at USD 15.60.",
+     "estado": "pendiente de visto bueno"
+    },
+    {
+     "orden": 6,
+     "tipo": "anuncio",
+     "plataforma": "",
+     "nombre": "climas",
+     "monto": null,
+     "moneda": null,
+     "es": "Probar un anuncio nuevo junto al que ya tienes, en español y en inglés. Revisa que cada frase sea cierta en tu negocio.",
+     "en": "Test a new ad next to the one you have, in English and Spanish. Check that every line is true for your business.",
+     "anuncio": {
+      "es": {
+       "titulos": [
+        "Reparación de minisplit",
+        "Aire que no enfría",
+        "Mándanos un WhatsApp"
+       ],
+       "descripciones": [
+        "Reparación, mantenimiento e instalación de aire acondicionado y calefacción.",
+        "Cuéntanos qué equipo tienes y qué hace. Te decimos cuándo podemos ir."
+       ]
+      },
+      "en": {
+       "titulos": [
+        "Air conditioning repair",
+        "Air conditioner not cooling?",
+        "Text us your problem"
+       ],
+       "descripciones": [
+        "Air conditioning and heating repair, maintenance and installation.",
+        "Tell us what unit you have and what it's doing. We'll set a time to come."
+       ]
+      }
+     },
+     "estado": "pendiente de visto bueno"
+    }
+   ],
+   "liberado": [
+    {
+     "moneda": "USD",
+     "monto": 323.3
+    }
+   ]
+  },
+  "revision": {
+   "ubicacion": {
+    "es": "Ubicación: en cada campaña de Google entra a Configuración → Ubicaciones → Opciones de ubicación. Si dice «Presencia o interés», tus anuncios también le salen a gente que solo mostró interés en tu ciudad, aunque no esté ahí. «Presencia» se queda con la gente que está o suele estar ahí.",
+    "en": "Location: in each Google campaign go to Settings → Locations → Location options. If it says «Presence or interest», your ads also reach people who only showed interest in your city, even if they're not there. «Presence» keeps it to people who are or regularly are there."
+   },
+   "accesos": {
+    "es": "Accesos: revisa quién tiene acceso a tu cuenta de anuncios y quita a quien ya no trabaja contigo. El agente solo necesita «Solo lectura» o «Solo correo electrónico».",
+    "en": "Access: check who has access to your ad account and remove anyone who no longer works with you. The agent only needs «Read only» or «Email only»."
+   }
+  }
+ }
+}
