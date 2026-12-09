@@ -105,16 +105,16 @@ function focoCorreo(m: Medicion, lang: Lang): Foco {
   } else if (c.dmarc === 'none') {
     titulo = en ? 'Anyone can send emails with your store name' : 'Cualquiera puede mandar correos con el nombre de tu tienda';
     detalle = en
-      ? `You have the email lock (DMARC) but it is on “just watch” (p=none): inboxes deliver fake emails “from ${d}” as if they were yours.`
-      : `Tienes el candado de correo (DMARC), pero en «solo mirar» (p=none): los buzones entregan los correos falsos «de ${d}» como si fueran tuyos.`;
+      ? `Today Gmail, Outlook and the rest deliver fake emails “from ${d}” to your customers as if they were yours. Your email lock (DMARC) is on “just watch” (p=none).`
+      : `Hoy Gmail, Outlook y los demás les entregan a tus clientes los correos falsos «de ${d}» como si fueran tuyos. Tu candado de correo (DMARC) está en «solo mirar» (p=none).`;
   } else if (c.dmarc === 'invalida') {
     titulo = en ? 'Anyone can send emails with your store name' : 'Cualquiera puede mandar correos con el nombre de tu tienda';
     detalle = en ? 'Your email lock (DMARC) is badly written, so inboxes ignore it.' : 'Tu candado de correo (DMARC) está mal escrito y los buzones lo ignoran.';
   } else {
     titulo = en ? 'Anyone can send emails with your store name' : 'Cualquiera puede mandar correos con el nombre de tu tienda';
     detalle = en
-      ? `${d} has no email lock (DMARC): inboxes have no way to tell that an email “from ${d}” is not yours.`
-      : `${d} no tiene el candado de correo (DMARC): los buzones no tienen cómo saber que un correo «de ${d}» no es tuyo.`;
+      ? `Today Gmail, Outlook and the rest have no way to tell that an email “from ${d}” is not yours: your domain has no email lock (DMARC).`
+      : `Hoy Gmail, Outlook y los demás no tienen cómo saber que un correo «de ${d}» no es tuyo: tu dominio no tiene candado de correo (DMARC).`;
   }
   const spf = {
     'sin-spf': en ? ' You also have no list of who may send email for you (SPF).' : ' Además, no tienes la lista de quién puede mandar correo por ti (SPF).',
@@ -257,8 +257,8 @@ function focoTienda(m: Medicion, lang: Lang): Foco {
     const falta = [!w.hsts ? (en ? 'always-padlock (HSTS)' : 'candado siempre (HSTS)') : null, !w.csp ? (en ? 'script allow-list (CSP)' : 'lista de scripts permitidos (CSP)') : null].filter(Boolean);
     partesTxt.push(
       en
-        ? `Security headers of your homepage: grade ${w.letra}${falta.length ? ` (missing ${falta.join(' and ')})` : ''}.`
-        : `Cabeceras de seguridad de tu portada: letra ${w.letra}${falta.length ? ` (falta ${falta.join(' y ')})` : ''}.`,
+        ? `The safety instructions your homepage gives the browser (security headers): grade ${w.letra}${falta.length ? `, missing ${falta.join(' and ')}` : ''}.`
+        : `Las instrucciones de seguridad que tu portada le da al navegador (cabeceras): letra ${w.letra}${falta.length ? `; falta ${falta.join(' y ')}` : ''}.`,
     );
   }
   const plat = w.plataforma
