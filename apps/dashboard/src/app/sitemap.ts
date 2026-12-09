@@ -409,6 +409,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/seguridad-tienda-en-linea', '/en/ecommerce-security'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/seguridad-tienda-en-linea`,
+          es: `${baseUrl}/seguridad-tienda-en-linea`,
+          en: `${baseUrl}/en/ecommerce-security`,
+          'x-default': `${baseUrl}/seguridad-tienda-en-linea`,
+        },
+      },
+    })),
     ...['/quitar-resena-falsa-google', '/en/how-to-remove-google-reviews'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

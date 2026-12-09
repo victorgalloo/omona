@@ -1,0 +1,65 @@
+{
+  "_nota": "Producto p-020 · Alarma de tu tienda (gratis) y Vigilancia de tu tienda. Reglas que leen IGUAL src/lib/alarma/*.ts (página y /api/alarma) y ~/.hermes/omona/pmf/entrega/p-020/generar.py (día 0 de la Vigilancia). Base: ~/.hermes/omona/modelo-negocio/giros/4-seguridad-tiendas/medir_tiendas.py. Cambia una regla aquí, nunca en el TSX ni en el .py.",
+  "terminaciones": ["com", "com.mx", "mx", "shop", "store", "online", "net"],
+  "homoglifos": [["rn", "m"], ["m", "rn"], ["l", "1"], ["i", "l"], ["o", "0"], ["vv", "w"]],
+  "max_variantes": 70,
+  "estacionado": ["sedoparking", "bodis", "parkingcrew", "afternic", "dan.com", "above.com", "hugedomains", "parklogic", "domainmarket", "namebrightdns", "dnsnameservice", "parked", "smartname", "brainydns"],
+  "proteccion_marca": ["cscdns", "markmonitor", "safenames", "comlaude", "brandshelter"],
+  "plataformas": {
+    "Shopify": "cdn\\.shopify\\.com|Shopify\\.shop\\b|myshopify\\.com",
+    "Tiendanube": "tiendanube|nuvemshop",
+    "WooCommerce": "woocommerce|wp-content/plugins/woocommerce"
+  },
+  "max_complementos": 25,
+  "cert_dias_aviso": 21,
+  "contracargo_promedio_mxn": 856,
+  "compra_promedio_mxn": 1299,
+  "fuentes": {
+    "contracargo": {
+      "url": "https://rankingslatam.com/es-la/blogs/industry-news/mexico-credit-and-debit-cards-online-purchases-2025-purchase-value-transactions-authorization-rates-and-chargebacks",
+      "es": "Banxico vía Rankings LatAm, diciembre de 2025",
+      "en": "Banxico via Rankings LatAm, December 2025"
+    },
+    "dmarc_mexico": {
+      "url": "https://dmarcdkim.com/dmarc-adoption/mexico/october-2025",
+      "es": "DmarcDkim.com, 825 dominios de México, octubre de 2025",
+      "en": "DmarcDkim.com, 825 Mexican domains, October 2025"
+    },
+    "woocommerce_pago": {
+      "url": "https://sansec.io/research/funnelkit-woocommerce-vulnerability-exploited",
+      "es": "Sansec, mayo de 2026",
+      "en": "Sansec, May 2026"
+    },
+    "tiendas_copiadas": {
+      "url": "https://latam.kaspersky.com/about/press-releases/kaspersky-alerta-sobre-masiva-campana-de-phishing-que-suplanta-tiendas-en-linea-en-america-latina",
+      "es": "Kaspersky, agosto de 2025",
+      "en": "Kaspersky, August 2025"
+    },
+    "hot_sale": {
+      "url": "https://blog.amvo.org.mx/blog/hot-sale-2027-24-de-mayo-al-1-de-junio-de-2027",
+      "es": "AMVO",
+      "en": "AMVO"
+    },
+    "codigo_penal": {
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf",
+      "es": "Código Penal Federal, artículo 211 bis 1",
+      "en": "Mexican Federal Criminal Code, article 211 bis 1"
+    },
+    "anuncios_meta": {
+      "url": "https://www.facebook.com/ads/library/",
+      "es": "Biblioteca de anuncios de Meta",
+      "en": "Meta Ad Library"
+    }
+  },
+  "medicion": {
+    "fecha": "2026-12-08",
+    "tiendas": 40,
+    "shopify": 14,
+    "tiendanube": 13,
+    "woocommerce": 13,
+    "suplantables": 34,
+    "parecido_con_correo": 14,
+    "woo_atrasados": 11,
+    "bloquean": 6
+  }
+}

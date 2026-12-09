@@ -1,0 +1,248 @@
+{
+ "_nota": "Salida de scripts/alarma-selftest.ts --muestra (tienda ficticia). No se edita a mano.",
+ "medicion": {
+  "dominio": "botasdemuestra.mx",
+  "fecha": "2026-12-08",
+  "marca": "Botas de Muestra",
+  "correo": {
+   "mx": true,
+   "proveedor": "Google",
+   "spf": "debil",
+   "dmarc": "none",
+   "pct": null,
+   "rua": false
+  },
+  "web": {
+   "abre": true,
+   "plataforma": "WooCommerce",
+   "letra": "D",
+   "hsts": false,
+   "csp": false,
+   "certDias": 64,
+   "certError": null
+  },
+  "woo": {
+   "wp": "6.8.3",
+   "wpUltima": "7.2",
+   "wc": "9.8.5",
+   "wcUltima": "11.3.1",
+   "complementos": [
+    {
+     "slug": "woocommerce-gateway-stripe",
+     "version": "9.4.1",
+     "ultima": "11.2.0"
+    },
+    {
+     "slug": "contact-form-7",
+     "version": "6.2.6",
+     "ultima": "6.2.6"
+    },
+    {
+     "slug": "elementor",
+     "version": "3.29.2",
+     "ultima": "4.4.3"
+    }
+   ]
+  },
+  "parecidos": {
+   "revisados": 49,
+   "dedoConCorreo": [
+    "b0tasdemuestra.mx",
+    "botasdernuestra.mx"
+   ],
+   "dedoSinCorreo": [
+    "botasdemuesra.mx"
+   ],
+   "terminacionConCorreo": [
+    "botasdemuestra.com"
+   ],
+   "terminacionSinCorreo": [
+    "botasdemuestra.shop"
+   ],
+   "propios": 1,
+   "estacionados": 2
+  }
+ },
+ "es": {
+  "dominio": "botasdemuestra.mx",
+  "fecha": "2026-12-08",
+  "plataforma": "WooCommerce",
+  "rojos": 3,
+  "amarillos": 1,
+  "focos": [
+   {
+    "id": "correo",
+    "nivel": "rojo",
+    "titulo": "Cualquiera puede mandar correos con el nombre de tu tienda",
+    "detalle": "Tienes el candado de correo (DMARC), pero en «solo mirar» (p=none): los buzones entregan los correos falsos «de botasdemuestra.mx» como si fueran tuyos. Tu lista de quién puede mandar correo por ti (SPF) deja pasar de más.",
+    "cuesta": "Si un cliente le paga a otra cuenta por un correo falso con tu nombre, pierdes la venta. Y el reclamo te llega a ti. Una compra con tarjeta en línea promedió $1,299 en México.",
+    "fuente": {
+     "texto": "Banxico vía Rankings LatAm, diciembre de 2025",
+     "url": "https://rankingslatam.com/es-la/blogs/industry-news/mexico-credit-and-debit-cards-online-purchases-2025-purchase-value-transactions-authorization-rates-and-chargebacks"
+    },
+    "siguiente": "Se cierra en tu DNS en tres pasos: «solo mirar» con reportes, «cuarentena» y «rechazar». En cada paso se cuida que tu correo de verdad siga llegando.",
+    "lista": [],
+    "liga": {
+     "texto": "Ver tu registro de correo a detalle",
+     "url": "/verificador-dmarc-spf"
+    }
+   },
+   {
+    "id": "parecidos",
+    "nivel": "rojo",
+    "titulo": "2 dominios casi iguales al tuyo son de otro dueño aparente y pueden recibir correo",
+    "detalle": "Revisé 49 nombres a un paso del tuyo en el DNS público, sin abrirlos. Son una letra de menos, doble o volteada, letras que se confunden y otras terminaciones como .mx, .com.mx y .shop. No sé quién los tiene ni para qué: puede ser un negocio legítimo. Lo que sí: pueden mandar y recibir correo con un nombre que tus clientes confunden con el tuyo.",
+    "cuesta": "Un pedido que se cobra con un nombre parecido al tuyo lo pierdes dos veces: la venta y la confianza del cliente. Una compra con tarjeta en línea promedió $1,299 en México.",
+    "fuente": {
+     "texto": "Banxico vía Rankings LatAm, diciembre de 2025",
+     "url": "https://rankingslatam.com/es-la/blogs/industry-news/mexico-credit-and-debit-cards-online-purchases-2025-purchase-value-transactions-authorization-rates-and-chargebacks"
+    },
+    "siguiente": "Una persona mira cada uno antes de decir nada. Si alguno copia tu tienda, los reportes para darlo de baja se preparan para que tú los apruebes.",
+    "lista": [
+     "b0tasdemuestra.mx · error de dedo, recibe correo",
+     "botasdernuestra.mx · error de dedo, recibe correo",
+     "botasdemuestra.com · otra terminación, recibe correo"
+    ],
+    "liga": null
+   },
+   {
+    "id": "complementos",
+    "nivel": "rojo",
+    "titulo": "Tu tienda enseña 4 piezas atrasadas (WordPress, WooCommerce o complementos)",
+    "detalle": "Tu portada enseña la versión de 3 complementos; comparé cada uno con la última de wordpress.org. Atrasado no quiere decir que tenga una falla conocida: quiere decir que hay una versión más nueva que no has instalado. La versión que se lee en la página puede no ser la real.",
+    "cuesta": "Si una falla deja meter código en tu página de pago, cada tarjeta robada puede regresar como contracargo. En México promediaron $856. En mayo de 2026 una falla así alcanzó a más de 40,000 tiendas WooCommerce.",
+    "fuente": {
+     "texto": "Sansec, mayo de 2026",
+     "url": "https://sansec.io/research/funnelkit-woocommerce-vulnerability-exploited"
+    },
+    "siguiente": "Se actualiza de uno en uno, con respaldo antes, y se revisa que el pago siga funcionando.",
+    "lista": [
+     "WordPress 6.8.3 → 7.2",
+     "WooCommerce 9.8.5 → 11.3.1",
+     "woocommerce-gateway-stripe 9.4.1 → 11.2.0",
+     "elementor 3.29.2 → 4.4.3"
+    ],
+    "liga": null
+   },
+   {
+    "id": "tienda",
+    "nivel": "amarillo",
+    "titulo": "Tu tienda: plataforma, candado y cabeceras",
+    "detalle": "Tu tienda está en WooCommerce: la página y sus actualizaciones te tocan a ti o a quien te la hizo. Tu certificado de seguridad vale 64 días más. Cabeceras de seguridad de tu portada: letra D (falta candado siempre (HSTS) y lista de scripts permitidos (CSP)).",
+    "cuesta": null,
+    "fuente": null,
+    "siguiente": null,
+    "lista": [],
+    "liga": {
+     "texto": "Ver tus cabeceras a detalle",
+     "url": "/verificador-cabeceras-seguridad"
+    }
+   },
+   {
+    "id": "anuncios",
+    "nivel": "info",
+    "titulo": "Quién anuncia hoy con «Botas de Muestra»",
+    "detalle": "Esto es para que lo veas tú: no lo revisé yo. La liga abre la Biblioteca de anuncios de Meta con tu nombre ya escrito. Fíjate si hay páginas que no son tuyas.",
+    "cuesta": null,
+    "fuente": null,
+    "siguiente": null,
+    "lista": [],
+    "liga": {
+     "texto": "Abrir la Biblioteca de anuncios de Meta",
+     "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=MX&q=Botas%20de%20Muestra&search_type=keyword_unordered&media_type=all"
+    }
+   }
+  ]
+ },
+ "en": {
+  "dominio": "botasdemuestra.mx",
+  "fecha": "2026-12-08",
+  "plataforma": "WooCommerce",
+  "rojos": 3,
+  "amarillos": 1,
+  "focos": [
+   {
+    "id": "correo",
+    "nivel": "rojo",
+    "titulo": "Anyone can send emails with your store name",
+    "detalle": "You have the email lock (DMARC) but it is on “just watch” (p=none): inboxes deliver fake emails “from botasdemuestra.mx” as if they were yours. Your list of allowed senders (SPF) lets too much through.",
+    "cuesta": "If a customer pays someone else because of a fake email in your name, you lose the sale. And the complaint lands on you. An approved online card purchase in Mexico averaged MXN 1,299.",
+    "fuente": {
+     "texto": "Banxico via Rankings LatAm, December 2025",
+     "url": "https://rankingslatam.com/es-la/blogs/industry-news/mexico-credit-and-debit-cards-online-purchases-2025-purchase-value-transactions-authorization-rates-and-chargebacks"
+    },
+    "siguiente": "It is closed in your DNS in three steps: “just watch” with reports, “quarantine” and “reject”. At each step we check that your real email still arrives.",
+    "lista": [],
+    "liga": {
+     "texto": "See your email record in detail",
+     "url": "/en/dmarc-spf-checker"
+    }
+   },
+   {
+    "id": "parecidos",
+    "nivel": "rojo",
+    "titulo": "2 domains almost like yours belong to another apparent owner and can receive email",
+    "detalle": "I checked 49 names one keystroke away from yours in public DNS, without opening them. They are a missing, doubled or swapped letter, letters that look alike and other endings like .mx, .com.mx and .shop. I do not know who owns them or why: it can be a legitimate business. What is true: they can send and receive email with a name your customers can confuse with yours.",
+    "cuesta": "An order paid under a name like yours is lost twice: the sale and the customer's trust. An approved online card purchase in Mexico averaged MXN 1,299.",
+    "fuente": {
+     "texto": "Banxico via Rankings LatAm, December 2025",
+     "url": "https://rankingslatam.com/es-la/blogs/industry-news/mexico-credit-and-debit-cards-online-purchases-2025-purchase-value-transactions-authorization-rates-and-chargebacks"
+    },
+    "siguiente": "A person looks at each one before saying anything. If one copies your store, the takedown reports are prepared for you to approve.",
+    "lista": [
+     "b0tasdemuestra.mx · typo, receives email",
+     "botasdernuestra.mx · typo, receives email",
+     "botasdemuestra.com · another ending, receives email"
+    ],
+    "liga": null
+   },
+   {
+    "id": "complementos",
+    "nivel": "rojo",
+    "titulo": "Your store shows 4 out-of-date pieces (WordPress, WooCommerce or plugins)",
+    "detalle": "Your homepage shows the version of 3 plugins; I compared each one with the latest on wordpress.org. Out of date does not mean it has a known flaw: it means a newer version exists that you have not installed. The version read from the page may not be the real one.",
+    "cuesta": "If a flaw lets someone put code on your checkout page, each stolen card can come back as a chargeback. In Mexico they averaged MXN 856. In May 2026 one such flaw hit more than 40,000 WooCommerce stores.",
+    "fuente": {
+     "texto": "Sansec, May 2026",
+     "url": "https://sansec.io/research/funnelkit-woocommerce-vulnerability-exploited"
+    },
+    "siguiente": "Update one at a time, after a backup, and check that checkout still works.",
+    "lista": [
+     "WordPress 6.8.3 → 7.2",
+     "WooCommerce 9.8.5 → 11.3.1",
+     "woocommerce-gateway-stripe 9.4.1 → 11.2.0",
+     "elementor 3.29.2 → 4.4.3"
+    ],
+    "liga": null
+   },
+   {
+    "id": "tienda",
+    "nivel": "amarillo",
+    "titulo": "Your store: platform, padlock and security headers",
+    "detalle": "Your store runs on WooCommerce: the page and its updates are on you or whoever built it. Your security certificate is valid for 64 more days. Security headers of your homepage: grade D (missing always-padlock (HSTS) and script allow-list (CSP)).",
+    "cuesta": null,
+    "fuente": null,
+    "siguiente": null,
+    "lista": [],
+    "liga": {
+     "texto": "See your headers in detail",
+     "url": "/en/security-headers-checker"
+    }
+   },
+   {
+    "id": "anuncios",
+    "nivel": "info",
+    "titulo": "Who is advertising today with “Botas de Muestra”",
+    "detalle": "This one is for you to look at: I did not check it. The link opens the Meta Ad Library with your name already typed in. Look for pages that are not yours.",
+    "cuesta": null,
+    "fuente": null,
+    "siguiente": null,
+    "lista": [],
+    "liga": {
+     "texto": "Open the Meta Ad Library",
+     "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=MX&q=Botas%20de%20Muestra&search_type=keyword_unordered&media_type=all"
+    }
+   }
+  ]
+ }
+}

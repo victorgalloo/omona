@@ -4,7 +4,9 @@ import { useState } from 'react';
 import type { IdAgente } from '@/lib/investigar/plan';
 
 type Agente = { id: IdAgente; nombre: string; vi: string | null; noVi: string | null; haria: string | null; fuera: string | null };
-type Resultado = { dominio: string; fecha: string; leidas: string[]; negocio: string; agentes: Agente[] };
+type Resultado = { dominio: string; fecha: string; leidas: string[]; negocio: string; agentes: Agente[]; senales?: { tienda?: string | null } };
+/** Tiendas en estas plataformas: se les ofrece la Alarma de tu tienda (p-020) con el dominio ya puesto. */
+const TIENDAS_ALARMA = ['Shopify', 'WooCommerce', 'Tiendanube'];
 type Llamado = { label: string; href: string };
 
 const COPY = {
@@ -22,6 +24,8 @@ const COPY = {
     despues: '¿Quieres estos agentes en tu negocio? Escríbeme: te contesto yo, Victor.',
     errorDespues: 'Si quieres, lo vemos juntos por WhatsApp: te contesto yo, Victor.',
     err: 'No pude conectarme para investigar el sitio. Intenta otra vez.',
+    tienda: (p: string) => `Vi que tu tienda está en ${p}. Revisa gratis si alguien puede mandar correos con su nombre:`,
+    tiendaLiga: 'Correr la alarma de tu tienda',
   },
   en: {
     placeholder: 'yourbusiness.com',
@@ -37,6 +41,8 @@ const COPY = {
     despues: 'Want these agents in your business? Write to me: Victor answers, not a bot.',
     errorDespues: 'If you like, we can look at it together on WhatsApp: Victor answers.',
     err: "I couldn't connect to research the site. Try again.",
+    tienda: (p: string) => `I saw your store runs on ${p}. Check for free whether anyone can send emails with its name:`,
+    tiendaLiga: 'Run your store alarm',
   },
 };
 
@@ -167,6 +173,14 @@ export function InvestigadorDominio({
             ))}
           </ol>
           <p className="mt-3 text-base">{t.leidas(res.leidas.length, fecha(res.fecha))}</p>
+          {res.senales?.tienda && TIENDAS_ALARMA.includes(res.senales.tienda) && (
+            <p data-investigador="alarma" className="mt-4 border-y border-hair py-3 text-base">
+              {t.tienda(res.senales.tienda)}{' '}
+              <a href={`${lang === 'en' ? '/en/ecommerce-security' : '/seguridad-tienda-en-linea'}?dominio=${encodeURIComponent(res.dominio)}#alarma`} className="font-semibold underline underline-offset-4">
+                {t.tiendaLiga} →
+              </a>
+            </p>
+          )}
           <Llamado texto={t.despues} />
         </div>
       )}

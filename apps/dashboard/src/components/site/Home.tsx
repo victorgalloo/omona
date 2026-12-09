@@ -1323,6 +1323,7 @@ const CON_PRECIO: { href: string; label: string; precio: string; linea: string }
   { href: '/quitar-resena-falsa-google', label: 'Reseña falsa en Google', precio: 'USD 49 una vez', linea: 'El reporte y la apelación, listos para mandarlos tú.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
+  { href: '/seguridad-tienda-en-linea', label: 'Alarma de tu tienda en línea, gratis' },
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
   { href: '/verificador-registro-spf', label: 'Registro SPF, gratis' },
   { href: '/verificador-cabeceras-seguridad', label: 'Cabeceras de seguridad, gratis' },
