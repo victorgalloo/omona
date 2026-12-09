@@ -583,6 +583,16 @@ function Posicionamiento() {
             tipo: 'hecho',
             texto: (
               <>
+                <Link href="/informe-de-anuncios" className={ligaNombreCls}>¿Pagas anuncios que no traen clientes?</Link> Revisión gratis de tu archivo de
+                Google, Facebook o TikTok y lista de qué cambiar primero
+              </>
+            ),
+            dato: 'USD 79 una vez',
+          },
+          {
+            tipo: 'hecho',
+            texto: (
+              <>
                 <Link href="/quitar-resena-falsa-google" className={ligaNombreCls}>¿Una reseña falsa en Google?</Link> Revisión gratis con las reglas de
                 Google y el texto del reporte y de la apelación en español e inglés
               </>
@@ -1321,6 +1331,7 @@ const CON_PRECIO: { href: string; label: string; precio: string; linea: string }
   { href: '/bookkeeping-en-espanol', label: 'Contabilidad mensual en español', precio: 'USD 250 al mes', linea: 'Cada mes sabes cuánto entró, salió y te quedó.' },
   { href: '/quitar-resena-yelp', label: 'Reseña falsa en Yelp', precio: 'USD 49 una vez', linea: 'El texto del reporte, listo para mandarlo tú.' },
   { href: '/quitar-resena-falsa-google', label: 'Reseña falsa en Google', precio: 'USD 49 una vez', linea: 'El reporte y la apelación, listos para mandarlos tú.' },
+  { href: '/informe-de-anuncios', label: 'Informe de tus anuncios', precio: 'USD 79 una vez', linea: 'Qué parte de tus anuncios no trajo clientes.' },
 ];
 const PAGOS: { href: string; label: string }[] = [
   { href: '/seguridad-tienda-en-linea', label: 'Alarma de tu tienda en línea, gratis' },

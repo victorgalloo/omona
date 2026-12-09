@@ -1,0 +1,410 @@
+{
+  "_nota": "Producto p-021 «Informe de tus anuncios» / «Ad Spend Report». Reglas que leen IGUAL la herramienta gratis de la página (src/lib/informeAnuncios.ts, en el navegador: el archivo nunca sale de ahí) y la entrega (~/.hermes/omona/pmf/entrega/p-021/generar.py). Cambia una regla aquí, nunca en el TSX ni en el .py. Encabezados: se comparan en minúsculas, sin acentos, sin espacios dobles y sin lo que va entre paréntesis (de ahí sale la moneda: «Importe gastado (MXN)»). El primer alias que aparece gana. Cifras: «1,234.56», «1.234,56», «$1,234», «--» = 0.",
+  "version": 1,
+  "max_archivos": 3,
+  "max_filas": 20000,
+  "max_bytes": 15000000,
+  "buscar_encabezado_en": 12,
+  "columnas": {
+    "gasto": [
+      "cost",
+      "costo",
+      "coste",
+      "amount spent",
+      "importe gastado",
+      "spend",
+      "gasto",
+      "total cost",
+      "costo total",
+      "cost (local currency)"
+    ],
+    "resultados": [
+      "conversions",
+      "conversiones",
+      "results",
+      "resultados",
+      "conversion",
+      "conversion results"
+    ],
+    "indicador": [
+      "result indicator",
+      "indicador de resultado",
+      "indicador de resultados",
+      "result type",
+      "tipo de resultado"
+    ],
+    "clics": [
+      "clicks",
+      "clics",
+      "link clicks",
+      "clics en el enlace",
+      "clicks (destination)",
+      "clics (destino)",
+      "clicks (all)",
+      "clics (todos)"
+    ],
+    "impresiones": [
+      "impressions",
+      "impresiones",
+      "impr.",
+      "impr"
+    ],
+    "moneda": [
+      "currency code",
+      "codigo de moneda",
+      "currency",
+      "moneda",
+      "divisa"
+    ],
+    "termino": [
+      "search term",
+      "termino de busqueda",
+      "search terms",
+      "terminos de busqueda",
+      "consulta de busqueda"
+    ],
+    "palabra": [
+      "keyword",
+      "palabra clave",
+      "search keyword",
+      "palabra clave de la red de busqueda",
+      "palabra clave de busqueda"
+    ],
+    "anuncio": [
+      "ad name",
+      "nombre del anuncio",
+      "ad",
+      "anuncio"
+    ],
+    "grupo": [
+      "ad group",
+      "grupo de anuncios",
+      "ad group name",
+      "nombre del grupo de anuncios",
+      "ad set name",
+      "nombre del conjunto de anuncios",
+      "conjunto de anuncios",
+      "ad set"
+    ],
+    "campana": [
+      "campaign",
+      "campana",
+      "campaign name",
+      "nombre de la campana"
+    ]
+  },
+  "niveles": [
+    "termino",
+    "palabra",
+    "anuncio",
+    "grupo",
+    "campana"
+  ],
+  "nombres_nivel": {
+    "termino": {
+      "es": "búsquedas",
+      "en": "search terms"
+    },
+    "palabra": {
+      "es": "palabras clave",
+      "en": "keywords"
+    },
+    "anuncio": {
+      "es": "anuncios",
+      "en": "ads"
+    },
+    "grupo": {
+      "es": "grupos de anuncios",
+      "en": "ad groups",
+      "meta_es": "conjuntos de anuncios",
+      "meta_en": "ad sets"
+    },
+    "campana": {
+      "es": "campañas",
+      "en": "campaigns"
+    }
+  },
+  "plataformas": [
+    {
+      "id": "meta",
+      "es": "Facebook e Instagram",
+      "en": "Facebook and Instagram",
+      "senales": [
+        "amount spent",
+        "importe gastado",
+        "ad set name",
+        "nombre del conjunto de anuncios",
+        "result indicator",
+        "indicador de resultado",
+        "indicador de resultados",
+        "reporting starts",
+        "inicio del informe",
+        "reach",
+        "alcance",
+        "cost per result",
+        "costo por resultado"
+      ]
+    },
+    {
+      "id": "tiktok",
+      "es": "TikTok",
+      "en": "TikTok",
+      "senales": [
+        "clicks (destination)",
+        "clics (destino)",
+        "cpc (destination)",
+        "cpc (destino)",
+        "ad group name",
+        "nombre del grupo de anuncios",
+        "cost per conversion",
+        "costo por conversion",
+        "video views at 100%"
+      ]
+    },
+    {
+      "id": "google",
+      "es": "Google Ads",
+      "en": "Google Ads",
+      "senales": [
+        "impr.",
+        "search term",
+        "termino de busqueda",
+        "ad group",
+        "grupo de anuncios",
+        "conv. rate",
+        "tasa de conv.",
+        "avg. cpc",
+        "cpc prom.",
+        "cost / conv.",
+        "costo/conv.",
+        "interactions",
+        "interacciones",
+        "match type",
+        "tipo de concordancia",
+        "currency code",
+        "codigo de moneda"
+      ]
+    }
+  ],
+  "otra_plataforma": {
+    "id": "otra",
+    "es": "tu plataforma de anuncios",
+    "en": "your ad platform"
+  },
+  "indicadores_sin_cliente": [
+    "reach",
+    "alcance",
+    "impression",
+    "impresion",
+    "thruplay",
+    "video_view",
+    "video view",
+    "reproducciones",
+    "post_engagement",
+    "page_engagement",
+    "interaccion",
+    "engagement",
+    "link_click",
+    "clics en el enlace",
+    "landing_page_view",
+    "visitas a la pagina",
+    "profile_visit",
+    "estimated_ad_recallers",
+    "recuerdo del anuncio",
+    "like",
+    "me gusta",
+    "followers",
+    "seguidores"
+  ],
+  "filas_total": {
+    "igual": [
+      "total",
+      "totales",
+      "--",
+      "grand total",
+      "total general"
+    ],
+    "empieza": [
+      "total:",
+      "totales:",
+      "total de ",
+      "total of ",
+      "total -"
+    ]
+  },
+  "monedas_conocidas": [
+    "USD",
+    "MXN",
+    "EUR",
+    "CAD",
+    "COP",
+    "GTQ",
+    "PEN",
+    "CLP",
+    "ARS",
+    "DOP"
+  ],
+  "gasto_minimo_fuga": 1,
+  "fugas_mostradas": 3,
+  "textos": {
+    "cambio": {
+      "termino": {
+        "es": "Agrega «{nombre}» como palabra negativa en Google Ads: costó {monto} y no trajo ni un resultado.",
+        "en": "Add «{nombre}» as a negative keyword in Google Ads: it cost {monto} and brought zero results."
+      },
+      "palabra": {
+        "es": "Pausa la palabra clave «{nombre}»: se llevó {monto} sin un solo resultado.",
+        "en": "Pause the keyword «{nombre}»: it took {monto} without a single result."
+      },
+      "anuncio": {
+        "es": "Apaga el anuncio «{nombre}»: gastó {monto} y no trajo nada; deja correr los que sí traen.",
+        "en": "Turn off the ad «{nombre}»: it spent {monto} and brought nothing; keep the ones that do bring results."
+      },
+      "grupo": {
+        "es": "Baja o pausa «{nombre}»: se llevó {monto} sin un solo resultado. Pasa ese dinero a lo que sí trajo clientes.",
+        "en": "Lower or pause «{nombre}»: it took {monto} without a single result. Move that money to what did bring customers."
+      },
+      "campana": {
+        "es": "Baja o pausa la campaña «{nombre}»: se llevó {monto} sin un solo resultado. Pasa ese dinero a lo que sí trajo clientes.",
+        "en": "Lower or pause the campaign «{nombre}»: it took {monto} without a single result. Move that money to what did bring customers."
+      },
+      "sin_medir": {
+        "es": "Antes de mover un peso, haz que tu cuenta cuente llamadas, mensajes y ventas. Sin eso nadie puede saber qué sirvió.",
+        "en": "Before you move a dollar, make your account count calls, messages and sales. Without that nobody can tell what worked."
+      },
+      "sin_fugas": {
+        "es": "En este archivo todo lo que gastó trajo al menos un resultado. Lo siguiente es ver cuánto te cuesta cada cliente en cada parte.",
+        "en": "In this file everything that spent money brought at least one result. Next is seeing what each customer costs you in each part."
+      }
+    },
+    "sin_resultados": {
+      "es": "Tu cuenta no está midiendo llamadas ni mensajes; sin eso nadie puede saber qué sirvió.",
+      "en": "Your account is not measuring calls or messages; without that nobody can tell what worked."
+    },
+    "resultados_no_clientes": {
+      "es": "Parte de tus «resultados» son personas alcanzadas, vistas o clics, no clientes: aquí no cuentan como resultado.",
+      "en": "Some of your «results» are people reached, views or clicks, not customers: here they don't count as results."
+    },
+    "errores": {
+      "vacio": {
+        "es": "El archivo está vacío.",
+        "en": "The file is empty."
+      },
+      "grande": {
+        "es": "El archivo pasa de 15 MB. Exporta menos fechas o menos columnas.",
+        "en": "The file is over 15 MB. Export fewer dates or fewer columns."
+      },
+      "formato": {
+        "es": "No reconozco este archivo. Sube el CSV que exporta Google Ads, el Administrador de anuncios de Meta o TikTok Ads Manager. Si lo tienes en Excel (.xlsx), ábrelo y guárdalo como CSV.",
+        "en": "I don't recognize this file. Upload the CSV exported by Google Ads, Meta Ads Manager or TikTok Ads Manager. If it's an Excel file (.xlsx), open it and save it as CSV."
+      },
+      "sin_gasto": {
+        "es": "No encuentro la columna de gasto (Costo, Importe gastado o Cost). Vuelve a exportar con esa columna.",
+        "en": "I can't find the spend column (Cost or Amount spent). Export again with that column."
+      },
+      "sin_nombre": {
+        "es": "No encuentro el nombre de la campaña, el grupo, el anuncio o la búsqueda. Vuelve a exportar con esa columna.",
+        "en": "I can't find the campaign, ad group, ad or search term name. Export again with that column."
+      },
+      "sin_filas": {
+        "es": "El archivo no trae filas con gasto.",
+        "en": "The file has no rows with spend."
+      }
+    }
+  },
+  "fuentes": {
+    "meta_precio": "https://es-la.facebook.com/business/ads/pricing",
+    "meta_exportar": "https://en-gb.facebook.com/business/help/393890194130036",
+    "google_terminos": "https://support.google.com/google-ads/answer/2472708",
+    "google_negativas": "https://support.google.com/google-ads/answer/2453972",
+    "google_acceso": "https://support.google.com/google-ads/answer/9978556",
+    "google_conversiones": "https://support.google.com/google-ads/answer/1722022",
+    "tiktok_exportar": "https://ads.tiktok.com/help/article/how-to-export-ads-manager-data"
+  },
+  "espanol": {
+    "letras": "ñáéíóúü¿¡",
+    "palabras": [
+      "de",
+      "del",
+      "la",
+      "el",
+      "los",
+      "las",
+      "cerca",
+      "como",
+      "para",
+      "un",
+      "una",
+      "mi",
+      "precio",
+      "barato",
+      "gratis",
+      "trabajo",
+      "que",
+      "en",
+      "con",
+      "casa",
+      "hacer",
+      "cuanto",
+      "donde"
+    ]
+  },
+  "cuenta": [
+    {
+      "es": "¿Entras a Google Ads con tu propio correo y tu acceso dice «Administrador»?",
+      "en": "Do you log into Google Ads with your own email, and does your access say «Admin»?",
+      "liga": "google_acceso"
+    },
+    {
+      "es": "¿La tarjeta o cuenta con la que se paga es tuya y las facturas salen a nombre de tu negocio?",
+      "en": "Is the card or account that pays yours, and are the invoices in your business name?",
+      "liga": null
+    },
+    {
+      "es": "Si tienes agencia, ¿aparece como un usuario más en tu cuenta, y no como la única dueña?",
+      "en": "If you have an agency, does it show up as one more user in your account, not as the only owner?",
+      "liga": "google_acceso"
+    },
+    {
+      "es": "En Meta, ¿tu negocio es el dueño de la cuenta publicitaria y no solo un «socio»?",
+      "en": "In Meta, is your business the owner of the ad account and not just a «partner»?",
+      "liga": null
+    },
+    {
+      "es": "¿Eres administrador de tu página de Facebook y de tu cuenta de Instagram?",
+      "en": "Are you an admin of your Facebook page and your Instagram account?",
+      "liga": null
+    },
+    {
+      "es": "¿Tienes acceso al código de anuncios de tu página (la etiqueta de Google y el píxel de Meta)?",
+      "en": "Do you have access to the ad code on your website (the Google tag and the Meta pixel)?",
+      "liga": null
+    }
+  ],
+  "carta_acceso": {
+    "es": "Hola, {agencia}:\n\nPara tener en orden la cuenta de anuncios de {negocio}, les pido que me den acceso de administrador (dueño) con mi correo {correo} en:\n\n- Google Ads (cuenta {cuenta_google})\n- La cuenta publicitaria de Meta y nuestra página de Facebook e Instagram\n- TikTok Ads Manager, si lo usamos\n\nNo cambia nada de su trabajo: ustedes siguen como usuarios. Solo necesito que la cuenta quede a nombre del negocio, con mi acceso de dueño y con la forma de pago a nuestro nombre.\n\nGracias,\n{firma}",
+    "en": "Hi {agencia},\n\nTo keep {negocio}'s ad accounts in order, please give me admin (owner) access with my email {correo} on:\n\n- Google Ads (account {cuenta_google})\n- Our Meta ad account and our Facebook and Instagram page\n- TikTok Ads Manager, if we use it\n\nNothing changes in your work: you stay on as users. I just need the account to be in the business's name, with my owner access and the payment method in our name.\n\nThanks,\n{firma}"
+  },
+  "carta_vacios": {
+    "agencia": [
+      "[nombre de tu agencia]",
+      "[your agency name]"
+    ],
+    "negocio": [
+      "[tu negocio]",
+      "[your business]"
+    ],
+    "correo": [
+      "[tu correo]",
+      "[your email]"
+    ],
+    "cuenta_google": [
+      "[número de cuenta, 123-456-7890]",
+      "[account number, 123-456-7890]"
+    ],
+    "firma": [
+      "[tu nombre]",
+      "[your name]"
+    ]
+  }
+}

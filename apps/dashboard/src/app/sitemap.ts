@@ -409,6 +409,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/informe-de-anuncios', '/en/google-ads-audit'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/informe-de-anuncios`,
+          'es-MX': `${baseUrl}/informe-de-anuncios`,
+          es: `${baseUrl}/informe-de-anuncios`,
+          en: `${baseUrl}/en/google-ads-audit`,
+          'x-default': `${baseUrl}/informe-de-anuncios`,
+        },
+      },
+    })),
     ...['/seguridad-tienda-en-linea', '/en/ecommerce-security'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

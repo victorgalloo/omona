@@ -1,0 +1,216 @@
+{
+ "_nota": "Salida de ~/.hermes/omona/pmf/entrega/p-021/generar.py muestra (mismas reglas que la herramienta). Negocio inventado. Regenérala con ese comando; nunca a mano.",
+ "negocio": "Plomería Del Río",
+ "ciudad": "Houston, Texas",
+ "periodo": {
+  "es": "noviembre de 2026",
+  "en": "November 2026"
+ },
+ "archivos": [
+  {
+   "archivo": "ejemplo-google-terminos.csv",
+   "texto": "Search terms report\n\"November 1, 2026 - November 30, 2026\"\nSearch term,Match type,Added/Excluded,Campaign,Ad group,Clicks,Impr.,CTR,Currency code,Avg. CPC,Cost,Conv. rate,Conversions,Cost / conv.\nplumber near me,Phrase match,None,Plomería – Houston,Plomeros,96,\"1,210\",7.93%,USD,4.85,465.60,11.46%,11.00,42.33\nemergency plumber houston,Exact match,None,Plomería – Houston,Urgencias,41,388,10.57%,USD,5.70,233.70,14.63%,6.00,38.95\nwater heater repair houston,Phrase match,None,Plomería – Houston,Calentadores,28,301,9.30%,USD,5.40,151.20,10.71%,3.00,50.40\nplumbing jobs houston,Broad match,None,Plomería – Houston,Plomeros,38,512,7.42%,USD,3.75,142.50,0.00%,0.00,0.00\nhow to unclog a toilet,Broad match,None,Plomería – Houston,Destapes,52,940,5.53%,USD,1.90,98.80,0.00%,0.00,0.00\ndrain cleaning near me,Phrase match,None,Plomería – Houston,Destapes,17,210,8.10%,USD,5.20,88.40,11.76%,2.00,44.20\nplomero cerca de mi,Phrase match,None,Plomería – Houston,Plomeros,22,190,11.58%,USD,3.60,79.20,18.18%,4.00,19.80\nwater heater installation cost,Broad match,None,Plomería – Houston,Calentadores,14,260,5.38%,USD,5.20,72.80,7.14%,1.00,72.80\nplumber salary texas,Broad match,None,Plomería – Houston,Plomeros,19,330,5.76%,USD,3.25,61.75,0.00%,0.00,0.00\nfree plumbing estimate,Broad match,None,Plomería – Houston,Plomeros,12,144,8.33%,USD,4.80,57.60,0.00%,0.00,0.00\ncomo destapar un baño,Broad match,None,Plomería – Houston,Destapes,31,402,7.71%,USD,1.80,55.80,0.00%,0.00,0.00\nleak detection houston,Phrase match,None,Plomería – Houston,Fugas,9,95,9.47%,USD,6.10,54.90,11.11%,1.00,54.90\ndiy drain cleaner,Broad match,None,Plomería – Houston,Destapes,24,388,6.19%,USD,1.98,47.40,0.00%,0.00,0.00\nTotal: Search terms,--,--,--,--,403,\"5,370\",7.50%,USD,3.88,\"1,609.65\",7.94%,28.00,57.49\nTotal: Account,--,--,--,--,403,\"5,370\",7.50%,USD,3.88,\"1,609.65\",7.94%,28.00,57.49\n"
+  },
+  {
+   "archivo": "ejemplo-meta-conjuntos.csv",
+   "texto": "Inicio del informe,Fin del informe,Nombre de la campaña,Nombre del conjunto de anuncios,Entrega del conjunto de anuncios,Resultados,Indicador de resultado,Alcance,Impresiones,Costo por resultado,Importe gastado (USD),Clics en el enlace\n2026-11-01,2026-11-30,Mensajes – Houston,Calentadores · Houston 25-60,active,9,actions:onsite_conversion.messaging_conversation_started_7d,8420,21350,26.40,237.60,212\n2026-11-01,2026-11-30,Remodelación de baños,Baños · intereses remodelación,active,0,actions:offsite_conversion.fb_pixel_lead,9900,24100,,310.40,188\n2026-11-01,2026-11-30,Video de la cuadrilla,Video · alcance Houston,inactive,18240,reach,18240,30500,0.01,190.00,61\n2026-11-01,2026-11-30,Mensajes – Houston,Destapes · intereses hogar,active,2,actions:onsite_conversion.messaging_conversation_started_7d,5100,12800,82.00,164.00,97\n2026-11-01,2026-11-30,Remodelación de baños,Baños · público parecido,active,1,actions:offsite_conversion.fb_pixel_lead,4300,9800,132.80,132.80,74\n"
+  }
+ ],
+ "informe": {
+  "junto": {
+   "archivos": 2,
+   "por_moneda": [
+    {
+     "moneda": "USD",
+     "gasto": 2644.45,
+     "gasto_sin_resultado": 964.25,
+     "sin_resultado_de_cada_100": 36
+    }
+   ],
+   "fugas": [
+    {
+     "nombre": "Baños · intereses remodelación",
+     "contexto": "Remodelación de baños",
+     "gasto": 310.4,
+     "clics": 188.0,
+     "plataforma": "meta",
+     "nivel": "grupo",
+     "moneda": "USD"
+    },
+    {
+     "nombre": "Video · alcance Houston",
+     "contexto": "Video de la cuadrilla",
+     "gasto": 190.0,
+     "clics": 61.0,
+     "plataforma": "meta",
+     "nivel": "grupo",
+     "moneda": "USD"
+    },
+    {
+     "nombre": "plumbing jobs houston",
+     "contexto": "Plomería – Houston",
+     "gasto": 142.5,
+     "clics": 38.0,
+     "plataforma": "google",
+     "nivel": "termino",
+     "moneda": "USD"
+    }
+   ],
+   "algun_sin_medir": false,
+   "cambio": {
+    "es": "Baja o pausa «Baños · intereses remodelación»: se llevó USD 310 sin un solo resultado. Pasa ese dinero a lo que sí trajo clientes.",
+    "en": "Lower or pause «Baños · intereses remodelación»: it took USD 310 without a single result. Move that money to what did bring customers."
+   }
+  },
+  "por_plataforma": [
+   {
+    "plataforma": "google",
+    "moneda": "USD",
+    "nivel": "termino",
+    "gasto": 1609.65,
+    "gasto_sin_resultado": 463.85,
+    "sin_resultado_de_cada_100": 29,
+    "partes": 13,
+    "partes_sin_resultado": 6,
+    "resultados_no_clientes": false,
+    "tiene_resultados": true,
+    "mejor": {
+     "nombre": "plomero cerca de mi",
+     "contexto": "Plomería – Houston",
+     "gasto": 79.2,
+     "resultados": 4.0,
+     "costo_por_resultado": 19.8
+    }
+   },
+   {
+    "plataforma": "meta",
+    "moneda": "USD",
+    "nivel": "grupo",
+    "gasto": 1034.8,
+    "gasto_sin_resultado": 500.4,
+    "sin_resultado_de_cada_100": 48,
+    "partes": 5,
+    "partes_sin_resultado": 2,
+    "resultados_no_clientes": true,
+    "tiene_resultados": true,
+    "mejor": {
+     "nombre": "Calentadores · Houston 25-60",
+     "contexto": "Mensajes – Houston",
+     "gasto": 237.6,
+     "resultados": 9.0,
+     "costo_por_resultado": 26.4
+    }
+   }
+  ],
+  "cambios": [
+   {
+    "plataforma": "meta",
+    "nivel": "grupo",
+    "nombre": "Baños · intereses remodelación",
+    "contexto": "Remodelación de baños",
+    "gasto": 310.4,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Baja o pausa «Baños · intereses remodelación»: se llevó USD 310 sin un solo resultado. Pasa ese dinero a lo que sí trajo clientes.",
+    "en": "Lower or pause «Baños · intereses remodelación»: it took USD 310 without a single result. Move that money to what did bring customers.",
+    "orden": 1
+   },
+   {
+    "plataforma": "meta",
+    "nivel": "grupo",
+    "nombre": "Video · alcance Houston",
+    "contexto": "Video de la cuadrilla",
+    "gasto": 190.0,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Baja o pausa «Video · alcance Houston»: se llevó USD 190 sin un solo resultado. Pasa ese dinero a lo que sí trajo clientes.",
+    "en": "Lower or pause «Video · alcance Houston»: it took USD 190 without a single result. Move that money to what did bring customers.",
+    "orden": 2
+   },
+   {
+    "plataforma": "google",
+    "nivel": "termino",
+    "nombre": "plumbing jobs houston",
+    "contexto": "Plomería – Houston",
+    "gasto": 142.5,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Agrega «plumbing jobs houston» como palabra negativa en Google Ads: costó USD 143 y no trajo ni un resultado.",
+    "en": "Add «plumbing jobs houston» as a negative keyword in Google Ads: it cost USD 143 and brought zero results.",
+    "orden": 3
+   },
+   {
+    "plataforma": "google",
+    "nivel": "termino",
+    "nombre": "how to unclog a toilet",
+    "contexto": "Plomería – Houston",
+    "gasto": 98.8,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Agrega «how to unclog a toilet» como palabra negativa en Google Ads: costó USD 98.80 y no trajo ni un resultado.",
+    "en": "Add «how to unclog a toilet» as a negative keyword in Google Ads: it cost USD 98.80 and brought zero results.",
+    "orden": 4
+   },
+   {
+    "plataforma": "google",
+    "nivel": "termino",
+    "nombre": "plumber salary texas",
+    "contexto": "Plomería – Houston",
+    "gasto": 61.75,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Agrega «plumber salary texas» como palabra negativa en Google Ads: costó USD 61.75 y no trajo ni un resultado.",
+    "en": "Add «plumber salary texas» as a negative keyword in Google Ads: it cost USD 61.75 and brought zero results.",
+    "orden": 5
+   },
+   {
+    "plataforma": "google",
+    "nivel": "termino",
+    "nombre": "free plumbing estimate",
+    "contexto": "Plomería – Houston",
+    "gasto": 57.6,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Agrega «free plumbing estimate» como palabra negativa en Google Ads: costó USD 57.60 y no trajo ni un resultado.",
+    "en": "Add «free plumbing estimate» as a negative keyword in Google Ads: it cost USD 57.60 and brought zero results.",
+    "orden": 6
+   },
+   {
+    "plataforma": "google",
+    "nivel": "termino",
+    "nombre": "como destapar un baño",
+    "contexto": "Plomería – Houston",
+    "gasto": 55.8,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Agrega «como destapar un baño» como palabra negativa en Google Ads: costó USD 55.80 y no trajo ni un resultado.",
+    "en": "Add «como destapar un baño» as a negative keyword in Google Ads: it cost USD 55.80 and brought zero results.",
+    "orden": 7
+   },
+   {
+    "plataforma": "google",
+    "nivel": "termino",
+    "nombre": "diy drain cleaner",
+    "contexto": "Plomería – Houston",
+    "gasto": 47.4,
+    "moneda": "USD",
+    "medir": false,
+    "es": "Agrega «diy drain cleaner» como palabra negativa en Google Ads: costó USD 47.40 y no trajo ni un resultado.",
+    "en": "Add «diy drain cleaner» as a negative keyword in Google Ads: it cost USD 47.40 and brought zero results.",
+    "orden": 8
+   }
+  ],
+  "negativas": {
+   "es": [
+    "[como destapar un baño]"
+   ],
+   "en": [
+    "[plumbing jobs houston]",
+    "[how to unclog a toilet]",
+    "[plumber salary texas]",
+    "[free plumbing estimate]",
+    "[diy drain cleaner]"
+   ]
+  }
+ }
+}
