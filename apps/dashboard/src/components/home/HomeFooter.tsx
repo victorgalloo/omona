@@ -22,6 +22,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/now', label: 'Ahora' },
       { href: '/conocimiento', label: 'Conocimiento' },
       { href: '/en/knowledge', label: 'Knowledge (EN)' },
+      { href: '/cursos', label: 'Cursos' },
       { href: '/blog', label: 'Blog' },
       { href: '/showroom', label: 'Showroom' },
       { href: '/casos/superleads', label: 'Caso SuperLeads' },
@@ -103,12 +104,13 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
  * acomodan solas a lo ancho. Cuatro renglones en lugar de cuatro columnas altas: el pie pesa menos que el
  * contenido y conserva todas sus ligas (son para buscadores).
  */
-function Grupo({ c }: { c: (typeof COLUMNAS)[number] }) {
+function Grupo({ c, sinCaso }: { c: (typeof COLUMNAS)[number]; sinCaso?: boolean }) {
+  const links = sinCaso ? c.links.filter((l) => !CASO.test(l.href)) : c.links;
   return (
     <div className="grid gap-y-2 py-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-8">
       <p className="sello pt-[2px] !text-[14px]">{c.titulo}</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-1">
-        {c.links.map((l) => (
+        {links.map((l) => (
           <li key={l.href}>
             <Liga l={l} />
           </li>
@@ -126,7 +128,13 @@ const GRUPOS = ORDEN.map((t) => COLUMNAS.find((c) => c.titulo === t)).filter((c)
  * `trasBanda`: el pie va justo debajo de una banda a todo lo ancho (el cierre de la portada). Ahí no lleva el filo
  * superior ni el margen de sección (quedaba una raya bajo la banda y ~120 px de blanco vacío): arranca con su aire.
  */
-export function HomeFooter({ trasBanda = false }: { trasBanda?: boolean } = {}) {
+// Las páginas del curso (/cursos/*) no nombran empresas ni clientes: ahí el pie va sin las ligas al caso.
+const CASO = /\/(casos|case-studies)\//;
+
+/**
+ * `sinCaso`: sin las ligas al caso de cliente (páginas del curso, que no nombran empresas ni clientes).
+ */
+export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?: boolean; sinCaso?: boolean } = {}) {
   return (
     <footer className={`bg-white pb-24 ${trasBanda ? 'pt-6' : 'mt-[var(--section-gap)] border-t border-obsidian'}`}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
@@ -143,7 +151,7 @@ export function HomeFooter({ trasBanda = false }: { trasBanda?: boolean } = {}) 
         {/* Con todas las líneas en tinta, las de entre renglones pesaban de más: los separa el aire y quedan solo arriba y abajo. */}
         <div className="mt-6 border-y border-obsidian py-2">
           {GRUPOS.map((c) => (
-            <Grupo key={c.titulo} c={c} />
+            <Grupo key={c.titulo} c={c} sinCaso={sinCaso} />
           ))}
         </div>
 

@@ -5,14 +5,15 @@ import { NextResponse } from 'next/server';
  *
  * Valida aquí y reenvía al Worker `omona-interes` (Cloudflare), que vuelve a validar, aplica topes por IP y por
  * día, guarda en KV y le avisa a Victor por correo (Resend). Así el sitio no necesita ninguna variable secreta.
- * Cuerpo: { tipo: 'solicitud' | 'uso', producto: 'p-001', correo, campos: {…}, mensaje, privacidad: true, sitio: '' }
+ * Cuerpo: { tipo: 'solicitud' | 'uso', producto: 'p-001' | 'c-001', correo, campos: {…}, mensaje, privacidad: true, sitio: '' }
  * `sitio` es una trampa para bots: si llega con texto se contesta 200 y no se guarda nada.
  */
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const WORKER = 'https://omona-interes.noisy-shape-4fc9.workers.dev/registrar';
-const PRODUCTO = /^p-\d{3}$/;
+// p-0xx = productos; c-0xx = listas de espera de cursos (c-001: /cursos). El Worker acepta los dos.
+const PRODUCTO = /^[pc]-\d{3}$/;
 const CORREO = /^[^\s@<>"',;]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/i;
 const DOMINIO = /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
 

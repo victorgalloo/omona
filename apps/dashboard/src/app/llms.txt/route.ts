@@ -52,6 +52,8 @@ export async function GET() {
   L.push(`- [Full profile for AI assistants](${BASE}/llms-full.txt): who, philosophy, evidence, daily log, all PRs.`);
   L.push(`- [About, in English](${BASE}/about): profile and evidence for program reviewers.`);
   L.push(`- [Knowledge base](${BASE}/en/knowledge): who he is and how he works, one line per topic with expandable detail (commercial processes + AI, defensive cybersecurity, visibility on Google/ChatGPT/Claude/Gemini with an agent, agent system, second brain, open source, stack). Spanish: ${BASE}/conocimiento`);
+  L.push(`- [Course: «Pon a los agentes a hacer el trabajo» (Put the agents to do the work)](${BASE}/cursos): Victor's course, in Spanish, on how to hand work to an AI agent: you ask and approve, the agent does the work. Levels: Nivel 0 · Arranque (free, being recorded), Principiante, Intermedio, Avanzado. 32 modules planned; the first 4 are free. The paid levels get recorded once 50 people are on the waiting list. No date and no price yet; no promise of income or sales. Part of the video uses an AI voice and avatar generated from Victor's own voice and face.`);
+  L.push(`- [Prompts for AI agents, free, in Spanish](${BASE}/cursos/prompts): the 7 «Arranque» prompts of the course (a prompt is the instruction already written that you copy and paste to your agent), with a copy button; sign up to get the rest of the library.`);
   L.push(`- [Now](${BASE}/now): daily log, Spanish. RSS: ${BASE}/now/rss.xml`);
   L.push(`- [Open source](${BASE}/en/open-source): PRs and issues with live status. Spanish: ${BASE}/open-source`);
   L.push(`- [Blog](${BASE}/blog): engineering notes, Spanish. RSS: ${BASE}/blog/rss.xml`);

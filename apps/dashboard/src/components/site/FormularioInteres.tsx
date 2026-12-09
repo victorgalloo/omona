@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 /**
  * Formulario de solicitud de un producto → POST /api/interes (Worker `omona-interes`, aviso a Victor).
@@ -12,7 +12,16 @@ import { useEffect, useState } from 'react';
 
 type Lang = 'es' | 'en';
 export type Campo =
-  | { name: string; label: string; tipo: 'texto'; placeholder?: string; requerido?: boolean; mono?: boolean }
+  | {
+      name: string;
+      label: string;
+      tipo: 'texto';
+      placeholder?: string;
+      requerido?: boolean;
+      mono?: boolean;
+      autoComplete?: string;
+      inputMode?: 'text' | 'tel' | 'email';
+    }
   | { name: string; label: string; tipo: 'opcion'; opciones: { v: string; l: string }[]; requerido?: boolean };
 
 const TXT = {
@@ -88,6 +97,10 @@ export function FormularioInteres({
   casilla,
   extra,
   pago,
+  correoTras,
+  sinMensaje,
+  listo,
+  nota,
 }: {
   lang: Lang;
   producto: string;
@@ -100,6 +113,14 @@ export function FormularioInteres({
   extra?: Record<string, string>;
   /** Kit de pago único: precio en dólares que ya publica la página. El botón solo sale si el cobro está activo. */
   pago?: { usd: number };
+  /** El campo de correo va justo después de este campo (por omisión, después de todos). */
+  correoTras?: string;
+  /** Sin la caja libre «Algo que debamos saber» (p. ej. listas de espera, que ya traen su propia pregunta). */
+  sinMensaje?: boolean;
+  /** Lo que se enseña al enviar, en lugar del «Recibido…» de los productos. */
+  listo?: ReactNode;
+  /** Una línea bajo el botón. */
+  nota?: ReactNode;
 }) {
   const t = TXT[lang];
   const [vals, setVals] = useState<Record<string, string>>({});
@@ -228,15 +249,23 @@ export function FormularioInteres({
 
   if (estado === 'ok') {
     return (
-      <p role="status" className="ring-card px-5 py-6 text-body leading-[1.5] text-obsidian sm:px-6">
-        ✓ {t.listo}
-      </p>
+      <div role="status" className="ring-card px-5 py-6 text-body leading-[1.5] text-obsidian sm:px-6">
+        {listo ?? <>✓ {t.listo}</>}
+      </div>
     );
   }
 
+  const campoCorreo = (
+    <label key="__correo" className="block text-base font-semibold text-grafito">
+      {t.correo}
+      <input name="correo" type="email" required autoComplete="email" maxLength={254} className={inputCls} />
+    </label>
+  );
+  const iCorreo = correoTras ? campos.findIndex((c) => c.name === correoTras) : -1;
+
   return (
     <form onSubmit={enviar} className="ring-card grid gap-4 px-5 py-6 sm:grid-cols-2 sm:px-6" noValidate>
-      {campos.map((c) => (
+      {campos.map((c, i) => [
         <label key={c.name} className="block text-base font-semibold text-grafito">
           {c.label}
           {c.tipo === 'texto' ? (
@@ -247,6 +276,8 @@ export function FormularioInteres({
               value={vals[c.name] ?? ''}
               onChange={(e) => poner(c.name, e.target.value)}
               maxLength={200}
+              autoComplete={c.autoComplete}
+              inputMode={c.inputMode}
               className={`${inputCls} ${c.mono ? 'font-mono' : ''}`}
             />
           ) : (
@@ -264,16 +295,16 @@ export function FormularioInteres({
               ))}
             </select>
           )}
+        </label>,
+        i === iCorreo ? campoCorreo : null,
+      ])}
+      {iCorreo < 0 && campoCorreo}
+      {!sinMensaje && (
+        <label className="block text-base font-semibold text-grafito sm:col-span-2">
+          {t.mensaje}
+          <textarea name="mensaje" rows={3} maxLength={2000} className={`${inputCls} py-3`} />
         </label>
-      ))}
-      <label className="block text-base font-semibold text-grafito">
-        {t.correo}
-        <input name="correo" type="email" required autoComplete="email" maxLength={254} className={inputCls} />
-      </label>
-      <label className="block text-base font-semibold text-grafito sm:col-span-2">
-        {t.mensaje}
-        <textarea name="mensaje" rows={3} maxLength={2000} className={`${inputCls} py-3`} />
-      </label>
+      )}
       {/* Trampa para bots: invisible para personas. */}
       <input name="sitio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {casilla && (
@@ -305,6 +336,7 @@ export function FormularioInteres({
             {estado === 'enviando' ? t.enviando : boton}
           </button>
         )}
+        {nota && <p className="mt-3 text-base text-charcoal">{nota}</p>}
         {error && <p className="mt-3 border-l-2 border-obsidian pl-3 text-base text-obsidian">× {error}</p>}
       </div>
     </form>
