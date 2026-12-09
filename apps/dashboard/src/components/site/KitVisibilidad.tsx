@@ -159,7 +159,7 @@ const T = {
       'You get the corrected files and copy for your website, in Spanish and English, ready to upload, so Google and AI assistants read who you are, what you do and where.',
     precioLbl: 'one time',
     pedir: 'Get my kit',
-    gratis: 'First, check your site for free →',
+    gratis: 'First, run the free AI visibility audit →',
     incluyeH: 'What is included',
     incluye: [
       ['Bilingual llms.txt', 'The summary of your business that AI assistants read, in Spanish and English.'],
@@ -181,7 +181,7 @@ const T = {
           <>
         We measured {b.n} websites of Hispanic-owned US businesses with the{' '}
         <Link href="/en/ai-visibility-checker" className={ligaCls}>
-          free checker
+          free AI visibility audit
         </Link>{' '}
         ({b.fecha}): {b.pasa.llms_txt}% have an llms.txt, {b.pasa.description}% a description of the right length and {b.pasa.h1}% a single H1.{' '}
           </>

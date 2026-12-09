@@ -75,12 +75,12 @@ const T = {
   },
   en: {
     path: EN_PATH,
-    title: 'AI Visibility Checker: Google and ChatGPT | Omona',
-    desc: 'Free check: can Google, ChatGPT, Claude, Perplexity and Gemini read your site? robots.txt, llms.txt, sitemap, title and structured data.',
-    eyebrow: 'Free tool · SEO + GEO visibility · Passive read · 0 LLM tokens',
-    h1: 'Can Google and AI assistants find you?',
-    sub: 'Ten checks on what Google and the ChatGPT, Claude, Perplexity and Gemini crawlers see of your website, each with its fix.',
-    listaH: 'What it checks',
+    title: 'Free AI Visibility Audit and GEO Audit | Omona',
+    desc: 'Free AI visibility checker and GEO audit: see if Google, ChatGPT, Claude, Perplexity and Gemini can read your website, and what to fix first.',
+    eyebrow: 'Free AI visibility checker · Passive read · No sign-up',
+    h1: 'Free AI visibility audit: can Google and AI read your site?',
+    sub: 'Ten checks on what Google and AI crawlers see of your site, each with its fix.',
+    listaH: 'AI visibility checker: the 10 checks',
     pesoLbl: 'pts',
     faqH: 'Questions',
     faqs: [
@@ -113,6 +113,57 @@ const T = {
         q: 'Does llms.txt guarantee anything?',
         a: <>No. It is a proposed convention and not every assistant reads it; that is why it weighs little (7 of 100).</>,
       },
+      {
+        q: 'How do I measure my AI visibility?',
+        a: (
+          <>
+            In two steps. First, check that AI assistants can read your site: that is this free audit. Then ask ChatGPT, Gemini and Perplexity the
+            questions your customers ask and note whether your business is named or linked. This tool only covers the first step.
+          </>
+        ),
+      },
+      {
+        q: 'How can I check my AI visibility score?',
+        a: (
+          <>
+            Type your website address above, for example yourbusiness.com. You get a score from 0 to 100 built from 10 checks on how readable your site is for Google and AI crawlers. It is
+            not a score of how often AI assistants mention you.
+          </>
+        ),
+      },
+      {
+        q: 'Is GEO replacing SEO?',
+        a: (
+          <>
+            No. They share the same base: public pages that crawlers can read. SEO is showing up on Google; GEO is getting cited in AI answers. A site
+            that blocks crawlers or hides its text behind JavaScript loses on both.
+          </>
+        ),
+      },
+    ],
+    explicaH: 'AI visibility audit and GEO audit, in short',
+    explica: [
+      {
+        id: 'que-es-auditoria',
+        q: 'What is an AI visibility audit?',
+        uno: 'An AI visibility audit checks whether Google and AI assistants like ChatGPT, Claude, Perplexity and Gemini can read your website.',
+        resto:
+          'This one reads four public files of your site: homepage, robots.txt, llms.txt and sitemap. It runs 10 checks worth 100 points and tells you what passes, what fails and how to fix each one.',
+      },
+      {
+        id: 'que-es-geo',
+        q: 'What is a GEO audit?',
+        uno: 'A GEO audit checks how ready your site is for generative engine optimization (GEO): getting cited in AI answers, the way SEO is showing up on Google.',
+        resto:
+          'Both start with the same basics, the ones checked here: crawlers allowed, a clear title, structured data and text that loads without JavaScript. That is what lets ChatGPT and Gemini read you.',
+      },
+      {
+        id: 'que-revisa',
+        q: 'What this audit checks, and what it does not',
+        uno: 'It checks whether Google and AI crawlers can read your site. It does not measure whether ChatGPT mentions or recommends your business.',
+        resto:
+          'It reads robots.txt, llms.txt, your sitemap, title, description, main heading, structured data and the text your server sends. It does not ask AI assistants about you or track mentions, and the score is about readability, not rankings.',
+      },
     ],
     linksLabel: 'Other checkers:',
     links: [
@@ -122,6 +173,7 @@ const T = {
       { href: ES_PATH, label: 'Versión en español (EE. UU.)' },
     ],
     mas: 'Show answer',
+    masExplica: 'Show more',
     menos: 'Hide',
   },
 };
@@ -180,7 +232,7 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
       {
         '@type': 'WebApplication',
         '@id': `${url}#app`,
-        name: en ? 'AI Visibility Checker: Google and AI assistants' : 'Verificador de visibilidad en Google y asistentes de IA',
+        name: en ? 'Free AI Visibility Audit and GEO Audit' : 'Verificador de visibilidad en Google y asistentes de IA',
         url,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
@@ -204,15 +256,42 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
             <h1 className="mt-3 max-w-[26ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">
               {t.h1}
             </h1>
-            <p className="mt-4 max-w-[68ch] text-pretty text-sub leading-[1.38] text-charcoal">{t.sub}</p>
+            <p className="mt-4 max-w-[68ch] text-pretty text-sub leading-[1.38] text-charcoal">
+              {t.sub}
+              {en && b ? ` Of ${b.n} Hispanic-owned business sites we measured, ${b.pasa.llms_txt}% have an llms.txt.` : null}
+            </p>
           </div>
         </section>
 
         <section className="py-4 sm:py-6">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
-            <DiagnosticoVisibilidad lang={lang} />
+            <DiagnosticoVisibilidad lang={lang} informe={en} />
           </div>
         </section>
+
+        {'explica' in t ? (
+          <section className="pt-12 sm:pt-16" aria-labelledby="explica-visibilidad">
+            <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">
+              <p id="explica-visibilidad" className="mono-label text-graphite">
+                {t.explicaH}
+              </p>
+              <div className="mt-4 divide-y divide-hair border-y border-hair">
+                {t.explica.map((x) => (
+                  <details key={x.id} id={x.id} className={`${GRUPO[0]} scroll-mt-20`}>
+                    <summary className={`${sumCls} block py-4`}>
+                      <h2 className="text-sub font-semibold leading-[1.3] text-obsidian">{x.q}</h2>
+                      <span className="mt-1.5 block max-w-[68ch] text-pretty text-base leading-[1.58] text-charcoal">
+                        {x.uno}
+                        <VerMas nivel={0} mas={t.masExplica} menos={t.menos} />
+                      </span>
+                    </summary>
+                    <p className="max-w-[68ch] pb-5 text-pretty text-base leading-[1.58] text-charcoal">{x.resto}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section className="py-12 sm:py-16" aria-labelledby="lista-visibilidad">
           <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-12">

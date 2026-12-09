@@ -125,11 +125,14 @@ export function DiagnosticoVisibilidad({
   campo = false,
   id = 'verificador',
   boton,
+  informe = false,
 }: {
   lang?: 'es' | 'en';
   campo?: boolean;
   id?: string;
   boton?: string;
+  /** /en/ai-visibility-checker: resumen tipo informe de auditoría (qué pasa, qué falla, siguiente paso). Mismos 10 controles. */
+  informe?: boolean;
 }) {
   const t = COPY[lang];
   const en = lang === 'en';
@@ -196,6 +199,7 @@ export function DiagnosticoVisibilidad({
 
   const nombre = (id: IdControl) => CONTROLES_VISIBILIDAD.find((c) => c.id === id)?.nombre[lang] ?? id;
   const pasan = res ? res.controles.filter((c) => c.pasa).length : 0;
+  const fallan = res ? res.controles.filter((c) => !c.pasa).sort((a, b) => b.peso - a.peso) : [];
 
   return (
     <section id={id} aria-labelledby={campo ? undefined : `${id}-heading`} aria-label={campo ? t.title : undefined} className={campo ? 'scroll-mt-24' : undefined}>
@@ -282,6 +286,45 @@ export function DiagnosticoVisibilidad({
               {copiado ? t.copiedBtn : t.copyBtn}
             </button>
           </div>
+
+          {/* 1b. Informe de auditoría (solo en /en/ai-visibility-checker): no cambia lo que se mide. */}
+          {informe && !campo && (
+            <div className="mt-8" aria-labelledby={`${id}-informe`}>
+              <h3 id={`${id}-informe`} className="titulo-seccion">
+                Audit report
+              </h3>
+              <div className="mt-3 grid gap-6 sm:grid-cols-2">
+                <div>
+                  <p className="text-body font-semibold text-obsidian">What works ({pasan})</p>
+                  <ul className="mt-1.5 space-y-1 text-base text-charcoal">
+                    {res.controles.filter((c) => c.pasa).map((c) => (
+                      <li key={c.id}>✓ {nombre(c.id)}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="text-body font-semibold text-obsidian">What fails ({fallan.length})</p>
+                  <ul className="mt-1.5 space-y-1 text-base text-charcoal">
+                    {fallan.length ? (
+                      fallan.map((c) => (
+                        <li key={c.id}>
+                          × {nombre(c.id)} <span className="text-stone">· {c.peso} pts</span>
+                        </li>
+                      ))
+                    ) : (
+                      <li>Nothing failed.</li>
+                    )}
+                  </ul>
+                </div>
+              </div>
+              <p className="mt-4 max-w-[68ch] text-base text-charcoal">
+                <span className="font-semibold text-obsidian">Next step: </span>
+                {fallan.length
+                  ? `fix «${nombre(fallan[0].id)}» first (${fallan[0].peso} pts): ${fallan[0].arreglo}`
+                  : 'all 10 checks pass. Run the audit again after every change to your site.'}
+              </p>
+            </div>
+          )}
 
           {/* 2. Así te ves en Google */}
           <div className="mt-8">
