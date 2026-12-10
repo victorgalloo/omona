@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { frenar } from '@/lib/freno';
 import { BASE_CABECERAS, PUNTOS, RECOMENDADA, SEIS_MESES, calificar, type Calificacion, type Estado, type IdCabecera } from '@/lib/cabeceras';
 
 export const runtime = 'nodejs';
@@ -268,6 +269,8 @@ function markdown(dominio: string, fecha: string, c: Calificacion, filas: { id: 
 }
 
 export async function POST(req: Request) {
+  const frenado = frenar(req, 'cabeceras', 20);
+  if (frenado) return frenado;
   const body = (await req.json().catch(() => ({}))) as { dominio?: string; lang?: 'es' | 'en' };
   const en = body.lang === 'en';
   const dominio = limpiarDominio(body.dominio || '');

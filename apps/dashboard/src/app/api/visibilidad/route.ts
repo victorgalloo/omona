@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { frenar } from '@/lib/freno';
 import { BASE_VISIBILIDAD, CONTROLES_VISIBILIDAD, RASTREADORES_IA, type IdControl } from '@/lib/visibilidad';
 
 export const runtime = 'nodejs';
@@ -233,6 +234,8 @@ const bloqueaRaiz = (reglas: Regla[]) =>
 const esHtml = (l: Lectura) => l.ctype.includes('html') || /^\s*(?:<!doctype html|<html)/i.test(l.texto.slice(0, 500));
 
 export async function POST(req: Request) {
+  const frenado = frenar(req, 'visibilidad', 20);
+  if (frenado) return frenado;
   try {
     const body = (await req.json().catch(() => ({}))) as { dominio?: string; lang?: 'es' | 'en' };
     const en = body.lang === 'en';

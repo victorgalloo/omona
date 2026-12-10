@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { frenar } from '@/lib/freno';
 import {
   BASE_SPF,
   INCLUDE_PROVEEDOR,
@@ -223,6 +224,8 @@ function markdown(r: ResultadoSpf, fecha: string, fs: ReturnType<typeof filas>, 
 }
 
 export async function POST(req: Request) {
+  const frenado = frenar(req, 'spf', 20);
+  if (frenado) return frenado;
   const body = (await req.json().catch(() => ({}))) as { dominio?: string; lang?: 'es' | 'en' };
   const en = body.lang === 'en';
   const L: L = (es, eng) => (en ? eng : es);
