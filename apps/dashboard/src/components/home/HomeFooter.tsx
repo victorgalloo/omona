@@ -47,6 +47,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/verificador-cabeceras-seguridad', label: 'Verificador de cabeceras de seguridad' },
       { href: '/verificador-visibilidad-ia', label: 'Verificador de visibilidad en IA' },
       { href: '/blog/como-saber-si-chatgpt-recomienda-tu-negocio', label: 'Cómo saber si ChatGPT recomienda tu negocio' },
+      { href: '/blog/como-aparecer-en-chatgpt-contratistas', label: 'Cómo aparecer en ChatGPT si eres contratista' },
     ],
   },
   {
@@ -65,6 +66,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
       { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
       { href: '/en/ai-visibility-checker', label: 'AI Visibility Checker (EN)' },
+      { href: '/blog/how-contractors-show-up-on-chatgpt', label: 'Contractor business on ChatGPT (EN)' },
       { href: '/en/showroom', label: 'Showroom (EN)' },
       { href: '/en/case-studies/superleads', label: 'SuperLeads case' },
     ],

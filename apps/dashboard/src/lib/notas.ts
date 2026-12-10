@@ -96,15 +96,15 @@ function parse(file: string): Nota {
   };
 }
 
-/** Lee «## Preguntas frecuentes»: cada párrafo «**¿…?** respuesta» es una pregunta. */
+/** Lee «## Preguntas frecuentes» (o «## Frequently asked questions» en notas en inglés): cada párrafo «**¿…?** respuesta» es una pregunta. */
 function leerFaq(body: string): { q: string; a: string }[] {
-  const m = /^## Preguntas frecuentes\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(body);
+  const m = /^## (?:Preguntas frecuentes|Frequently asked questions)\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(body);
   if (!m) return [];
   const limpio = (s: string) =>
     s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
   return m[1]
     .split(/\n\s*\n/)
-    .map((p) => /^\*\*(¿[^*]+\?)\*\*\s*([\s\S]+)$/.exec(p.trim()))
+    .map((p) => /^\*\*(¿?[^*]+\?)\*\*\s*([\s\S]+)$/.exec(p.trim()))
     .filter((x): x is RegExpExecArray => !!x)
     .map((x) => ({ q: limpio(x[1]), a: limpio(x[2]) }));
 }

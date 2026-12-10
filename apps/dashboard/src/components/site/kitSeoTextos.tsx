@@ -116,6 +116,7 @@ export const T = {
     ] as [string, string][],
     relacionadas: [
       { href: '/blog/seo-para-contratistas-paginas-por-ciudad', label: 'Guía: la lista de SEO para techeros y contratistas, página por página' },
+      { href: '/blog/como-aparecer-en-chatgpt-contratistas', label: 'Cómo aparecer en ChatGPT si eres contratista' },
       { href: '/kit-fichas-bing-apple-yelp', label: 'Kit de fichas en Bing, Apple y Yelp' },
       { href: '/verificador-visibilidad-ia', label: '¿Te encuentra ChatGPT? Revisión gratis' },
       { href: '/comercial-ia/contratistas', label: 'Contestadora bilingüe para contratistas' },
@@ -211,6 +212,7 @@ export const T = {
     ] as [string, string][],
     relacionadas: [
       { href: '/blog/roofing-seo-service-and-city-pages', label: 'Roofing SEO checklist: service and city pages, page by page' },
+      { href: '/blog/how-contractors-show-up-on-chatgpt', label: 'How to get your contractor business on ChatGPT' },
       { href: '/en/bing-places-listing-kit', label: 'Bing Places, Apple Maps & Yelp Listing Kit' },
       { href: '/en/ai-visibility-checker', label: 'Does ChatGPT find you? Free check' },
       { href: '/en/commercial-ai/contractors', label: 'Bilingual answering service for contractors' },

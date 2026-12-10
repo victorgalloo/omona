@@ -102,4 +102,4 @@ Usa el [generador gratis del Kit de SEO para contratistas](/kit-seo-contratistas
 
 ¿Quieres todas las páginas hechas? El [Kit de SEO para contratistas](/kit-seo-contratistas) te da una página por servicio (hasta 10) y una por ciudad (hasta 15), en los dos idiomas. Van listas para pegar en WordPress, Wix o Squarespace. USD 149 una vez, sin mensualidad. No publicamos en tu sitio ni prometemos lugares en Google.
 
-Versión en inglés: [Roofing SEO Checklist: Service and City Pages](/blog/roofing-seo-service-and-city-pages). Relacionadas: [Kit de fichas en Bing Places, Apple Maps y Yelp](/kit-fichas-bing-apple-yelp), [¿Te encuentra ChatGPT? Revisión gratis](/verificador-visibilidad-ia). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [Roofing SEO Checklist: Service and City Pages](/blog/roofing-seo-service-and-city-pages). Relacionadas: [cómo aparecer en ChatGPT si eres contratista](/blog/como-aparecer-en-chatgpt-contratistas), [Kit de fichas en Bing Places, Apple Maps y Yelp](/kit-fichas-bing-apple-yelp), [¿Te encuentra ChatGPT? Revisión gratis](/verificador-visibilidad-ia). Contacto: [victor@omona.tech](mailto:victor@omona.tech).

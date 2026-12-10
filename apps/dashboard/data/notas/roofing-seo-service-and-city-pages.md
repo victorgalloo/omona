@@ -102,4 +102,4 @@ Use the [free page builder in the Roofing SEO Kit](/en/roofing-seo-kit). Type on
 
 Want every page done? The [Roofing SEO Kit](/en/roofing-seo-kit) gives you one page per service (up to 10) and one per city (up to 15), in both languages. They are ready to paste into WordPress, Wix or Squarespace. USD 149 one time, no monthly fee. We do not publish on your website or promise rankings.
 
-Spanish version: [SEO para techeros y contratistas: la lista](/blog/seo-para-contratistas-paginas-por-ciudad). Related: [Bing Places, Apple Maps and Yelp listing kit](/en/bing-places-listing-kit), [Does ChatGPT find you? Free check](/en/ai-visibility-checker). Contact: [victor@omona.tech](mailto:victor@omona.tech).
+Spanish version: [SEO para techeros y contratistas: la lista](/blog/seo-para-contratistas-paginas-por-ciudad). Related: [how to get your contractor business on ChatGPT](/blog/how-contractors-show-up-on-chatgpt), [Bing Places, Apple Maps and Yelp listing kit](/en/bing-places-listing-kit), [Does ChatGPT find you? Free check](/en/ai-visibility-checker). Contact: [victor@omona.tech](mailto:victor@omona.tech).
