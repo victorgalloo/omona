@@ -20,6 +20,7 @@ import { lineasLlmsCaso } from '@/components/site/casoSuperLeadsTextos';
 import { DATO as DATO_ANUNCIOS } from '@/components/site/informeAnunciosTextos';
 import ossData from '../../../data/oss/oss.json';
 import nowData from '../../../data/now/now.json';
+import { lineasLlmsAgentes } from '@/lib/agentes';
 
 export const dynamic = 'force-static';
 
@@ -142,6 +143,7 @@ export async function GET() {
   L.push(`- Third product — Visibility on Google and in AI assistants (${BASE}/#posicionamiento): visibility on Google and in AI assistants (ChatGPT, Claude, Gemini), a product run with an agent; contact victor@omona.tech.`);
   L.push(...lineasLlmsPosicionamiento());
   L.push(`- Third product free tool — AI Visibility Audit and GEO Audit, the AI visibility checker (${BASE}/en/ai-visibility-checker, ES-US: ${BASE}/verificador-visibilidad-ia): zero-token passive read (at most 4 GETs: homepage, robots.txt, llms.txt, sitemap.xml) with 10 weighted checks summing to 100 (indexable homepage, Googlebot not blocked, 8 AI crawlers from OpenAI, Anthropic, Perplexity and Google not blocked, sitemap, llms.txt, title length, meta description length, single H1, JSON-LD with @type, 150+ words of server-rendered text), a Google result preview, a per-crawler allow/block table and a downloadable .md fix list. Own baseline (2026-11-27, same 10 checks, 595 websites of Hispanic-owned US businesses from public chamber directories, passive read): 95% do not block any of the 8 AI crawlers, 91% expose a sitemap, 68% ship JSON-LD, 65% have a title of 15-60 characters, 54% a single H1, 44% a meta description of 70-160 characters and 28% an llms.txt; median score 78/100.`);
+  L.push(...lineasLlmsAgentes());
 
   h('Original research (passive measurements: commercial funnels, DNS, and homepage headers)');
   L.push(
