@@ -68,7 +68,7 @@ Se paga por millón de fragmentos de texto: aparte lo que entra y lo que sale. A
 
 Fuentes: [Claude](https://claude.com/pricing), [OpenAI](https://platform.openai.com/docs/pricing) y [Gemini](https://aistudio.google.com/docs/pricing), 9 de diciembre de 2026. En pesos: no lo pude confirmar; cobran en dólares. Claude Haiku 5.5 sube a 0.50 y 2.50 cuando lo que entra pasa de 100 mil fragmentos.
 
-**Lo que no dice la tabla:** el mismo mensaje de cliente contó 219 fragmentos en Claude y 130 en OpenAI. Y para una respuesta de unas 50 palabras, Claude reportó de 735 a 940 fragmentos de salida; OpenAI, de 57 a 77. Por eso Sonnet y GPT-6.2 Sol cuestan lo mismo por millón, pero contestar mil clientes nos salió en 8.71 dólares con Sonnet y en 0.83 con Sol. El precio de lista no basta: mide con tu propio encargo.
+**Lo que no dice la tabla:** el mismo mensaje de cliente contó 219 fragmentos en Claude y 130 en OpenAI. Y para una respuesta de unas 50 palabras, Claude reportó de 735 a 940 fragmentos de salida; OpenAI, de 57 a 77. Por eso Sonnet y GPT-6.2 Sol cuestan lo mismo por millón, pero contestar mil clientes nos salió en 8.71 dólares con Sonnet y en 0.83 con Sol. El precio de lista no basta: mide con tu propio encargo. Un aviso sobre este dato: corrimos todos los modelos con sus ajustes de fábrica y Claude cobró muchos más fragmentos de salida que el texto que entregó. No revisamos de dónde salen ni probamos otros ajustes; con otra configuración el costo de Claude puede ser distinto.
 
 ## ¿Cuánto cuesta contestar mil mensajes de clientes?
 
