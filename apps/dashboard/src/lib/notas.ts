@@ -16,6 +16,8 @@
  *   lang: es | en       (opcional, default es; en = nota en inglés en-US)
  *   alternate: <slug>   (opcional, la misma nota en el otro idioma → hreflang recíproco)
  *   dataset: /datos/x.csv (opcional, estudio con datos agregados → nodo Dataset en JSON-LD)
+ *   faq: si             (opcional: la sección «## Preguntas frecuentes», con párrafos
+ *                        «**¿Pregunta?** Respuesta», se emite también como FAQPage)
  *   ---
  *
  * Reglas (skill omona-tech): capa de experiencia completa, nunca «merged» si
@@ -40,6 +42,8 @@ export interface Nota {
   alternate: string | null;
   /** CSV público de agregados (frontmatter `dataset`): la nota es un estudio citable → nodo Dataset en JSON-LD. */
   dataset: string | null;
+  /** Preguntas frecuentes visibles (solo con `faq: si`) → nodo FAQPage en JSON-LD. */
+  faq: { q: string; a: string }[];
   /** Markdown sin frontmatter ni el H1. */
   body: string;
   h1: string;
@@ -85,10 +89,24 @@ function parse(file: string): Nota {
     lang: meta.lang === 'en' ? 'en' : 'es',
     alternate: meta.alternate || null,
     dataset: meta.dataset || null,
+    faq: meta.faq === 'si' ? leerFaq(body) : [],
     body,
     h1,
     palabras: body.split(/\s+/).filter(Boolean).length,
   };
+}
+
+/** Lee «## Preguntas frecuentes»: cada párrafo «**¿…?** respuesta» es una pregunta. */
+function leerFaq(body: string): { q: string; a: string }[] {
+  const m = /^## Preguntas frecuentes\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(body);
+  if (!m) return [];
+  const limpio = (s: string) =>
+    s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
+  return m[1]
+    .split(/\n\s*\n/)
+    .map((p) => /^\*\*(¿[^*]+\?)\*\*\s*([\s\S]+)$/.exec(p.trim()))
+    .filter((x): x is RegExpExecArray => !!x)
+    .map((x) => ({ q: limpio(x[1]), a: limpio(x[2]) }));
 }
 
 let cache: Nota[] | null = null;

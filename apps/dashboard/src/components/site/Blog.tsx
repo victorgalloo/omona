@@ -127,6 +127,21 @@ export function notaJsonLd(n: Nota): string {
             },
           ]
         : []),
+      ...(n.faq.length >= 2
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${url}#faq`,
+              inLanguage: n.lang === 'en' ? 'en-US' : 'es-MX',
+              isPartOf: { '@id': `${url}#post` },
+              mainEntity: n.faq.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ]
+        : []),
       PERSON,
       ORG,
       {
