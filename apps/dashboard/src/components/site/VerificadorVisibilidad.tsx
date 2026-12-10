@@ -7,6 +7,7 @@ import { GRUPO, VerMas, sumCls } from '@/components/site/VerMas';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { CONTROLES_VISIBILIDAD, BASE_VISIBILIDAD } from '@/lib/visibilidad';
+import { POSICIONAMIENTO } from '@/lib/servicioPosicionamiento';
 
 /**
  * Producto «Posicionamiento SEO + GEO» · herramienta gratuita e indexable de 0 tokens.
@@ -362,6 +363,8 @@ export function VerificadorVisibilidadPage({ lang }: { lang: Lang }) {
               ))}
             </div>
             <p className="mt-6 max-w-[72ch] text-base">{en ? 'Want someone to prepare your posts every week?' : '¿Quieres que alguien te prepare tus publicaciones cada semana?'} <Link href={en ? '/en/small-business-marketing-plan' : '/plan-de-marketing'} className="liga">{en ? 'Marketing Plan and Content Agent' : 'Agente de marketing y contenido'}</Link></p>
+            {/* Página de servicio del carril (vigía del 10-dic-2026): liga con el texto de la búsqueda. */}
+            <p className="mt-3 max-w-[72ch] text-base">{en ? 'Want us to do it for you? ' : '¿Quieres que lo hagamos por ti? '}<Link href={POSICIONAMIENTO[en ? 'en' : 'es'].href} className="liga">{POSICIONAMIENTO[en ? 'en' : 'es'].label}</Link>{en ? ': what we do, step by step, and what it costs.' : ': qué hacemos, paso a paso, y cuánto cuesta.'}</p>
           </div>
         </section>
       </main>

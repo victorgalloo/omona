@@ -17,9 +17,9 @@ import { FUENTES } from '@/lib/perfilSuspendido';
  */
 
 type Lang = 'es' | 'en';
-const ES_PATH = '/perfil-google-suspendido';
-const EN_PATH = '/en/suspended-google-business-profile';
-const PRECIO = 49;
+export const ES_PATH = '/perfil-google-suspendido';
+export const EN_PATH = '/en/suspended-google-business-profile';
+export const PRECIO = 49;
 // Precios publicados de quien ya lo hace (revisados por Investigación, 28 y 30-nov-2026: pmf/investigacion/p-003.md §3).
 const GREEN_THUMB = 'https://www.greenthumblocal.com/gmb-reinstatement';
 const WHITESPARK = 'https://whitespark.ca/gbp-reinstatement-service';
@@ -97,7 +97,7 @@ Fotos de apoyo:
 
 Plomería Rivera es un negocio real que atiende a sus clientes en sus casas y obras. Gracias por su revisión.`;
 
-const T = {
+export const T = {
   es: {
     path: ES_PATH,
     nombre: 'Expediente de apelación del Perfil de Google suspendido',

@@ -114,7 +114,7 @@ Después revisa el resto de tu sitio con el [verificador gratuito de visibilidad
 
 Hazle a ChatGPT, con búsqueda activada, las dos o tres preguntas que haría un cliente, en español y en inglés («plomero bilingüe en Fort Worth que abra el sábado»). Anota a quién nombra y qué páginas liga. Repite cada mes con las mismas preguntas: BrightLocal vio que la lista cambia entre corridas, pero un negocio que aparece una vez vuelve más o menos la mitad de las veces. Mide frecuencia, no un lugar fijo. Las preguntas exactas y la hoja para anotarlas: [cómo saber si ChatGPT recomienda tu negocio](/blog/como-saber-si-chatgpt-recomienda-tu-negocio).
 
-Si prefieres recibir los archivos escritos para tu negocio, el [Kit de visibilidad en IA bilingüe](/kit-visibilidad-ia) (USD 149 una vez) trae los datos estructurados, títulos, preguntas frecuentes y llms.txt en español e inglés.
+Si prefieres recibir los archivos escritos para tu negocio, el [Kit de visibilidad en IA bilingüe](/kit-visibilidad-ia) (USD 149 una vez) trae los datos estructurados, títulos, preguntas frecuentes y llms.txt en español e inglés. Y si quieres ver todo el servicio, paso a paso y con precios, está en [posicionamiento en IA y Google para tu negocio](/posicionamiento-en-ia).
 
 ## 7. Límites de esta medición
 

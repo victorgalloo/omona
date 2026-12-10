@@ -114,7 +114,7 @@ Then check the rest of your site with the [free AI visibility checker](/en/ai-vi
 
 Ask ChatGPT, with search on, the two or three questions a customer would ask, in Spanish and in English ("bilingual plumber in Fort Worth open Saturday"). Write down who it names and which pages it links. Repeat monthly with the same questions: BrightLocal found the list changes between runs, but a business that appears once comes back about half the time. Measure frequency, not a fixed rank.
 
-If you would rather receive the files written for your business, the [Bilingual AI Visibility Fix Kit](/en/ai-visibility-fix-kit) (AI search optimization, USD 149 one time) brings the structured data, titles, FAQs and llms.txt in Spanish and English.
+If you would rather receive the files written for your business, the [Bilingual AI Visibility Fix Kit](/en/ai-visibility-fix-kit) (AI search optimization, USD 149 one time) brings the structured data, titles, FAQs and llms.txt in Spanish and English. To see the whole service, step by step and with prices, see our [AI SEO agency for Hispanic-owned businesses](/en/ai-seo-agency) page.
 
 ## 7. Limits of this measurement
 

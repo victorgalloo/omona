@@ -6,6 +6,7 @@ import { FormularioInteres, type Campo } from '@/components/site/FormularioInter
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { BASE_VISIBILIDAD } from '@/lib/visibilidad';
+import { POSICIONAMIENTO } from '@/lib/servicioPosicionamiento';
 
 /**
  * Producto p-001 «Kit de visibilidad en IA bilingüe» (gerencia de producto, carril posicionamiento).
@@ -15,10 +16,10 @@ import { BASE_VISIBILIDAD } from '@/lib/visibilidad';
  */
 
 type Lang = 'es' | 'en';
-const ES_PATH = '/kit-visibilidad-ia';
-const EN_PATH = '/en/ai-visibility-fix-kit';
+export const ES_PATH = '/kit-visibilidad-ia';
+export const EN_PATH = '/en/ai-visibility-fix-kit';
 const PRODUCTO = 'p-001';
-const PRECIO = 149;
+export const PRECIO = 149;
 
 const ligaCls = 'text-azul underline underline-offset-4 transition-colors hover:text-azul-fuerte';
 const h2Cls = 'text-titular-chico font-semibold text-obsidian';
@@ -68,7 +69,7 @@ const MUESTRA_JSONLD = `{
   "areaServed": "Houston, TX"
 }`;
 
-const T = {
+export const T = {
   es: {
     path: ES_PATH,
     nombre: 'Kit de visibilidad en IA bilingüe',
@@ -312,6 +313,14 @@ export function KitVisibilidadPage({ lang }: { lang: Lang }) {
                   ? 'Next step: your Bing Places, Apple Maps and Yelp listings, so ChatGPT can find you too (USD 79).'
                   : 'Siguiente paso: tus fichas en Bing Places, Apple Maps y Yelp, para que ChatGPT también te encuentre (USD 79).'}
               </Link>
+            </p>
+            {/* Página de servicio del carril (vigía del 10-dic-2026): liga con el texto de la búsqueda. */}
+            <p className="mt-2 max-w-[64ch] text-pretty text-base leading-[1.5] text-charcoal">
+              {en ? 'The whole service, step by step, with prices: ' : 'Todo el servicio, paso a paso y con precios: '}
+              <Link href={POSICIONAMIENTO[en ? 'en' : 'es'].href} className="liga text-base">
+                {POSICIONAMIENTO[en ? 'en' : 'es'].label}
+              </Link>
+              .
             </p>
           </div>
         </section>

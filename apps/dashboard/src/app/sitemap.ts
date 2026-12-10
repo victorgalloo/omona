@@ -327,6 +327,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    // Página de servicio del carril «Posicionamiento en Google e IA» (vigía del 10-dic-2026), pareja con hreflang recíproco.
+    ...['/posicionamiento-en-ia', '/en/ai-seo-agency'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.95,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/posicionamiento-en-ia`,
+          'es-US': `${baseUrl}/posicionamiento-en-ia`,
+          'en-US': `${baseUrl}/en/ai-seo-agency`,
+          en: `${baseUrl}/en/ai-seo-agency`,
+          'x-default': `${baseUrl}/posicionamiento-en-ia`,
+        },
+      },
+    })),
     // Caso SuperLeads y su índice (encargo del 3-dic-2026) y el Showroom (7-dic-2026), cada pareja con hreflang recíproco.
     ...[
       ['/showroom', '/en/showroom', 0.9],

@@ -20,9 +20,9 @@ import { EVIDENCIA, FUENTES, MUESTRA, RIESGO_EN, type Muestra } from '@/lib/camb
  */
 
 type Lang = 'es' | 'en';
-const ES_PATH = '/cambiar-direccion-negocio-google';
-const EN_PATH = '/en/change-business-address-on-google';
-const PRECIO = 49;
+export const ES_PATH = '/cambiar-direccion-negocio-google';
+export const EN_PATH = '/en/change-business-address-on-google';
+export const PRECIO = 49;
 // Precios publicados de quien lo arregla después del daño (encargo p-012, 5-dic-2026).
 const DESIGNRIGHT = 'https://designright4u.com/products/google-business-profile-duplicate-profile-removal';
 const CLICKSPIRE = 'https://clickspire.com/blog/google-business-profile-reinstatement-cost-and-timeline';
@@ -32,7 +32,7 @@ const h2Cls = 'text-titular-chico font-semibold text-obsidian';
 
 type Faq = { q: string; a: string; fuentes?: string[] };
 
-const T = {
+export const T = {
   es: {
     path: ES_PATH,
     nombre: 'Kit para cambiar la dirección de tu negocio en Google sin perder reseñas',

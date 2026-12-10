@@ -20,9 +20,9 @@ import { FUENTES, MUESTRA, REQUISITOS } from '@/lib/verificacionGoogle';
  */
 
 type Lang = 'es' | 'en';
-const ES_PATH = '/verificacion-google-mi-negocio';
-const EN_PATH = '/en/google-my-business-verification';
-const PRECIO = 39;
+export const ES_PATH = '/verificacion-google-mi-negocio';
+export const EN_PATH = '/en/google-my-business-verification';
+export const PRECIO = 39;
 // Precios publicados de quien lo hace por ti (encargo p-008, 3-dic-2026).
 const VERIFICACION_MAPS = 'https://verificacionmaps.com/guides/verificacion-google-business-profile';
 const RENEWLOCAL = 'https://renewlocal.com/services/verification';
@@ -32,7 +32,7 @@ const h2Cls = 'text-titular-chico font-semibold text-obsidian';
 
 type Faq = { q: string; a: string; fuente?: string };
 
-const T = {
+export const T = {
   es: {
     path: ES_PATH,
     nombre: 'Kit de verificación por video de Google Mi Negocio',

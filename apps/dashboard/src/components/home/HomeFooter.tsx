@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 import { IMPLEMENTAR, LEMA } from '@/lib/portada';
+import { POSICIONAMIENTO } from '@/lib/servicioPosicionamiento';
 
 /**
  * El pie (DESIGN_SYSTEM.md §5, sistema «Contraste»). Componente de servidor:
@@ -33,6 +34,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
     titulo: 'Herramientas',
     links: [
       { href: IMPLEMENTAR.es.href, label: IMPLEMENTAR.es.label },
+      { href: POSICIONAMIENTO.es.href, label: POSICIONAMIENTO.es.label },
       { href: '/comercial-ia', label: 'Procesos comerciales + IA' },
       { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe para contratistas' },
       { href: '/comercial-ia/seguros-e-impuestos', label: 'Recepcionista para seguros e impuestos' },
@@ -51,6 +53,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
     titulo: 'In English',
     links: [
       { href: IMPLEMENTAR.en.href, label: 'AI Implementation Services (EN)' },
+      { href: POSICIONAMIENTO.en.href, label: 'AI SEO Agency (EN)' },
       { href: '/en/commercial-ai', label: 'Commercial + AI (EN)' },
       { href: '/en/commercial-ai/contractors', label: 'Contractor Answering Service (EN)' },
       { href: '/en/commercial-ai/insurance-agencies', label: 'Insurance Agent Answering Service (EN)' },
