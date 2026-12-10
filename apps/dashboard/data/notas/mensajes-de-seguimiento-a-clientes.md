@@ -19,7 +19,7 @@ faq: si
 
 Si no contesta, a los 3 días mandas el segundo, a los 7 el tercero y a los 14 te despides. Abajo están los 15, ordenados por lo que pasó con ese cliente.
 
-**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensajes de seguimiento a clientes» se buscó **2,600 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **310**: **8.4 veces más** en un año. Abrimos las páginas que Google México muestra primero. De las 9 que se dejan leer, **ninguna** trae un mensaje para el cliente que te dijo «lo voy a pensar». Solo 3 dicen qué día mandar cada uno. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
+**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensajes de seguimiento a clientes» se buscó **2,600 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **310**: **8.4 veces más** en un año. Y «mensaje para recuperar clientes» pasó de 40 a 1,790. Abrimos las páginas que Google México muestra primero. De las 9 que se dejan leer, **ninguna** trae un mensaje para el cliente que te dijo «lo voy a pensar». Solo 3 dicen qué día mandar cada uno. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
 
 ![Búsquedas de «mensajes de seguimiento a clientes» en Google México: 310 de julio a septiembre de 2025 y 2,600 en los mismos meses de 2026](/blog/mensajes-de-seguimiento-a-clientes/calendario-de-seguimiento.svg)
 
@@ -98,7 +98,7 @@ Contesta sin presión y pregunta qué le falta para decidir: casi siempre es la 
 
 Úsalo como último intento antes de despedirte. No lo uses dos veces.
 
-## Mensaje para recuperar a un cliente que ya te compró
+## Mensaje para recuperar clientes que ya te compraron
 
 Escríbele por algo que le sirve a él: una revisión, un mantenimiento o lo que le toca después. No le mandes solo una promoción.
 
@@ -163,11 +163,13 @@ Igual que el mensaje, pero con asunto claro y una sola pregunta. El asunto dice 
 
 **¿A qué hora conviene mandar un mensaje de seguimiento?** Entre semana, de 9 de la mañana a 8 de la noche, cuando el cliente puede contestar. Si el día 3 o el día 7 cae en domingo, pásalo al lunes. Evita mandar varios mensajes seguidos: uno por cliente al día basta, con su nombre y lo que pidió.
 
+**¿Cómo hacer que tus clientes regresen?** Escríbeles por algo que les toca, no por una promoción. Una revisión, un mantenimiento, el cambio de temporada o lo que sigue después de lo que compraron. Un mensaje con su nombre, lo que compró y un día libre: «ya le toca [revisión], tengo lugar el [día], ¿te lo aparto?». Uno cada tantos meses basta.
+
 **¿Qué mensajes puedo usar para atraer clientes nuevos?** El seguimiento no sirve para eso: es para quien ya te escribió. Para atraer clientes nuevos funciona mejor que te encuentren cuando te buscan (tu ficha de Google, tu link de WhatsApp) y contestar rápido. Escribirle de la nada a quien no te conoce se siente como spam.
 
 ## Qué medimos y sus límites
 
-- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 170, 70 y 70 (310). Los mismos meses de 2026: 720, 880 y 1,000 (2,600). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 1,300. Hoy promedia 720 al mes. Google redondea y no reporta por debajo de unas 10 búsquedas al mes.
+- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 170, 70 y 70 (310). Los mismos meses de 2026: 720, 880 y 1,000 (2,600). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 1,300. Hoy promedia 720 al mes. «Mensajes de seguimiento», sin «a clientes», pasó de 60 a 3,180 y promedia 880. «Mensaje para recuperar clientes»: 10, 20 y 10 (40) contra 480, 590 y 720 (1,790); promedia 390. Google redondea y no reporta por debajo de unas 10 búsquedas al mes.
 - **Las 10 primeras páginas.** Las de Google México para «mensajes de seguimiento a clientes» el 9 de diciembre de 2026. Una es una publicación sin página propia, así que leímos 9. Buscamos en cada texto un mensaje para «lo voy a pensar» y un calendario por día, y revisamos a mano cada hallazgo. Ninguna trae ese mensaje (una solo liga a otro artículo); 3 dicen qué día mandar cada uno. Tres de las cinco primeras no son de seguimiento por WhatsApp: son frases para clientes en general, mensajes de venta y plantillas de correo. Google cambia sus resultados cada día: es una foto de ese día.
 
 ## Siguiente paso: tus mensajes con el nombre de tu cliente
@@ -176,4 +178,4 @@ Usa la [herramienta gratis de mensajes de seguimiento a clientes](/agente-seguim
 
 ¿No quieres llevar la cuenta tú? En la misma página está el [agente de seguimiento por WhatsApp](/agente-seguimiento-whatsapp). Es un programa que trabaja solo: cada mañana te dice a quién le toca hoy, con su mensaje listo. Tú das el toque desde tu número. Incluido en los planes de empleados digitales, desde USD 250 al mes.
 
-Versión en inglés: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples). Relacionado: [mensaje de confirmación de cita](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita) · [mensaje para cobrar una deuda](/blog/recordatorio-de-pago-mensajes-de-cobranza). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples). Relacionado: [mensaje de confirmación de cita](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita) · [mensaje de recordatorio de pago](/blog/recordatorio-de-pago-mensajes-de-cobranza). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
