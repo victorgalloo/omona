@@ -24,6 +24,8 @@ Es una dirección que abre un chat contigo, aunque el cliente no tenga tu númer
 
 Si el link trae un mensaje, ese texto ya aparece escrito en el chat del cliente. Él solo aprieta «enviar». Tú recibes algo como «Hola, quiero un precio» en lugar de un «hola» suelto.
 
+Y hay otra razón: que el cliente te escriba primero es lo que recomienda WhatsApp para no terminar con el [WhatsApp bloqueado por spam](/blog/whatsapp-bloqueado-por-spam).
+
 ## 2. Cómo crear tu link de WhatsApp en 3 pasos
 
 1. **Escribe tu número en formato internacional.** Primero la lada del país y luego tu número, todo junto. En México es 52 y tus 10 dígitos. En Estados Unidos es 1 y tus 10 dígitos. Sin el signo +, sin espacios, sin guiones y sin paréntesis.

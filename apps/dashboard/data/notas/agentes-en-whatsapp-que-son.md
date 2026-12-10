@@ -73,6 +73,8 @@ Fíjate en lo último: el agente te pregunta antes de mandar algo a otra persona
 
 Ese chat no va cifrado de extremo a extremo: ahí no mandes contraseñas ni datos de tarjeta. Un agente con manos toca tu correo y tus pagos, y por eso [lo cuidamos](/seguridad). En EE. UU., el 62.7 % de 604 negocios hispanos que medimos el 26 de noviembre de 2026 tiene un correo que otros pueden suplantar.
 
+Antes de que un programa le escriba a muchos clientes por ti, revisa por qué sale el aviso de [WhatsApp bloqueado por spam](/blog/whatsapp-bloqueado-por-spam) y qué pide WhatsApp para no llegar ahí. Y si estás eligiendo qué inteligencia artificial poner a trabajar, compara [ChatGPT vs Claude](/blog/chatgpt-vs-claude) por tarea y por costo.
+
 ## 6. Cómo agregar un agente, según WhatsApp
 
 Si ya te aparece la opción, estos son los pasos de la [ayuda de WhatsApp](https://faq.whatsapp.com/1022679690578731/?locale=es_LA):

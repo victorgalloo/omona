@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" role="img" aria-label="Los tres avisos de WhatsApp por spam: qué significa cada uno, qué hacer y cuánto tarda según WhatsApp">
+<rect width="920" height="540" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d1d1f">
+<text x="32" y="36" font-size="10.5" fill="#666666" letter-spacing="0.04em">WHATSAPP BLOQUEADO POR SPAM · LO QUE DICE EL CENTRO DE AYUDA DE WHATSAPP · 9 DIC 2026</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="80" font-size="10.5" fill="#666666" letter-spacing="0.04em">AVISO QUE VES</text>
+<text x="372" y="80" font-size="10.5" fill="#666666" letter-spacing="0.04em">QUÉ HACES</text>
+<text x="652" y="80" font-size="10.5" fill="#666666" letter-spacing="0.04em">CUÁNTO TARDA</text>
+<rect x="32" y="100" width="856" height="96" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="52" y="140" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">«Tu cuenta está restringida»</text>
+<text x="52" y="166" font-size="12.5" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#555555">Parece envío masivo o automático</text>
+<line x1="352" y1="116" x2="352" y2="180" stroke="#e5e5e5"/>
+<text x="372" y="152" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Nada: se quita sola</text>
+<line x1="632" y1="116" x2="632" y2="180" stroke="#e5e5e5"/>
+<rect x="652" y="130" width="216" height="34" rx="4" fill="#1d1d1f"/>
+<text x="760" y="152" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="#ffffff">Al pasar el tiempo fijado</text>
+<rect x="32" y="212" width="856" height="96" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="52" y="252" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">«Cuenta suspendida temporalmente»</text>
+<text x="52" y="278" font-size="12.5" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#555555">App no oficial o sacar datos</text>
+<line x1="352" y1="228" x2="352" y2="292" stroke="#e5e5e5"/>
+<text x="372" y="264" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Usa la app oficial</text>
+<line x1="632" y1="228" x2="632" y2="292" stroke="#e5e5e5"/>
+<rect x="652" y="242" width="216" height="34" rx="4" fill="#1d1d1f"/>
+<text x="760" y="264" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="#ffffff">No publica plazo</text>
+<rect x="32" y="324" width="856" height="96" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="52" y="364" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">«Este número no puede usar WhatsApp»</text>
+<text x="52" y="390" font-size="12.5" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#555555">Bloqueo por spam o fraude</text>
+<line x1="352" y1="340" x2="352" y2="404" stroke="#e5e5e5"/>
+<text x="372" y="376" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Toca Solicitar revisión</text>
+<line x1="632" y1="340" x2="632" y2="404" stroke="#e5e5e5"/>
+<rect x="652" y="354" width="216" height="34" rx="4" fill="#1d1d1f"/>
+<text x="760" y="376" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="#ffffff">La mayoría, en 24 horas</text>
+<line x1="32" y1="448" x2="888" y2="448" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="478" font-size="13" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Sin botón «Solicitar revisión» = bloqueo definitivo. Solo WhatsApp desbloquea.</text>
+<text x="32" y="508" font-size="10.5" fill="#666666" letter-spacing="0.04em">FUENTE: FAQ.WHATSAPP.COM (CUENTAS RESTRINGIDAS, SUSPENDIDAS Y BLOQUEADAS) · OMONA.TECH</text>
+</g></svg>
