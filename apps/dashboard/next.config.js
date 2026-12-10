@@ -79,11 +79,24 @@ const nextConfig = {
   // barra final en TODO el sitio, incluidas las landings de /soluciones y el
   // trabajo de GEO. Sin ella queda un salto 308 extra por lote de eventos, que
   // es inofensivo porque un 308 preserva método y cuerpo.
+  //
+  // Markdown para agentes (10-dic-2026): una página pedida con `Accept: text/markdown` se
+  // reescribe a app/md/ (que convierte el HTML de esa misma página, o lee data/notas en el
+  // blog). Sin esa cabecera sale el HTML de siempre. Va en `beforeFiles` para ganarle a la
+  // página; se excluyen archivos (con punto), /_next, /api, /ingest y la propia /md.
+  // Sin middleware: las páginas siguen siendo estáticas.
   async rewrites() {
-    return [
-      { source: '/ingest/static/:path*', destination: 'https://us-assets.i.posthog.com/static/:path*' },
-      { source: '/ingest/:path*', destination: 'https://us.i.posthog.com/:path*' },
-    ];
+    const pideMarkdown = [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }];
+    return {
+      beforeFiles: [
+        { source: '/', has: pideMarkdown, destination: '/md' },
+        { source: '/:ruta((?!_next/|api/|ingest/|md/|md$)[^.]+)', has: pideMarkdown, destination: '/md/:ruta' },
+      ],
+      afterFiles: [
+        { source: '/ingest/static/:path*', destination: 'https://us-assets.i.posthog.com/static/:path*' },
+        { source: '/ingest/:path*', destination: 'https://us.i.posthog.com/:path*' },
+      ],
+    };
   },
   // /pricing existía cuando la oferta era autoservicio con dos planes visibles.
   // La página ya no publica cifras, así que la URL mentía sobre su contenido.
@@ -137,6 +150,12 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Content-Security-Policy', value: CSP },
         ],
+      },
+      {
+        // Páginas: la misma URL da HTML o Markdown según `Accept` (ver rewrites). Se repiten las
+        // cabeceras que Next ya pone en Vary para no pisarlas.
+        source: '/:ruta((?!_next/|api/|ingest/)[^.]*)',
+        headers: [{ key: 'Vary', value: 'RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept' }],
       },
       {
         // Presentación para inversionistas: liga directa, sin enlazar desde el sitio y fuera de buscadores.
