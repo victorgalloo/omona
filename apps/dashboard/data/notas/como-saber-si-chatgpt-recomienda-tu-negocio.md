@@ -74,7 +74,7 @@ GEO (optimización para motores generativos) es preparar tu negocio para que Cha
 
 ## ¿Cómo reviso gratis si mi sitio se deja leer?
 
-Usa el [verificador gratuito de visibilidad en IA](/verificador-visibilidad-ia). En unos segundos revisa 10 controles. Entre ellos: si tu robots.txt bloquea a los robots de IA, tu título, tu descripción, tus datos estructurados y si el texto se ve sin código. **No mide si ChatGPT te menciona ni te recomienda.** Eso lo sabes con la hoja de arriba.
+Usa el [verificador gratuito de visibilidad en IA](/verificador-visibilidad-ia). En unos segundos revisa 10 controles. Entre ellos: si tu robots.txt bloquea a los robots de IA, tu título, tu descripción, tus datos estructurados y si el texto se ve sin código. **No mide si ChatGPT te menciona ni te recomienda.** Eso lo sabes con la hoja de arriba. Si prefieres que alguien lo trabaje contigo, esto es lo que hacemos: [posicionamiento en IA y Google](/posicionamiento-en-ia).
 
 ## ¿Cómo medimos estos datos y qué no dicen?
 
