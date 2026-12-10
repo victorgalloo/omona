@@ -1,88 +1,168 @@
 ---
-title: Recordatorio y mensaje de confirmación de cita
-description: ¿Tus clientes no llegan? Mensaje de confirmación de cita y recordatorio por WhatsApp o SMS, con el momento de cada uno y tu regla si no llegan.
+title: Mensaje de confirmación de cita: 12 ejemplos
+description: 12 mensajes de confirmación de cita por WhatsApp para copiar: al agendar, un día antes, 2 horas antes y si no llegó. Por giro, de tú o de usted.
 date: 2026-12-02
-updated: 2026-12-02
-tags: mensaje de confirmacion de cita, recordatorio de cita, recordatorio de citas por whatsapp, politica de cancelacion, clientes que no llegan
+updated: 2026-12-09
+tags: mensaje de confirmacion de cita, mensaje de confirmacion de cita medica, mensaje para recordar una cita, recordatorio de citas por whatsapp, politica de cancelacion de citas
 image: /blog/recordatorio-y-mensaje-de-confirmacion-de-cita/calendario-de-recordatorios.svg
-imageAlt: Calendario de recordatorios de cita por WhatsApp o SMS: confirmación al agendar, recordatorio un día antes, último aviso 2 horas antes y mensaje el mismo día si no llegó. De 17 páginas que Google México muestra primero, solo 4 dicen cómo avisar la regla de cancelación
+imageAlt: En Google México, «mensaje de confirmacion de cita» pasó de 80 búsquedas de julio a septiembre de 2025 a 2,060 en esos meses de 2026. De las 6 páginas del top 10 que se dejan leer, solo 1 dice que tu regla de cancelación va en la confirmación
 lang: es
 alternate: appointment-reminder-text-templates
+faq: si
 ---
 
-# ¿Tus clientes no llegan? Mensaje de confirmación de cita y recordatorio, con el momento de cada uno
+# Mensaje de confirmación de cita por WhatsApp: 12 ejemplos para copiar, con el momento de cada uno
 
-**Respuesta corta:** el cliente no falta por grosero. Se le olvida, o nadie le dijo qué pasa si no llega. Solo el 24 % de las guías (4 de 17) te dice cómo avisar esa regla. Son las que Google México muestra primero para «mensaje de confirmación de cita» y «recordatorio de cita». Aquí va completo. Manda cuatro mensajes: al agendar, un día antes, 2 horas antes y, si no llegó, ese mismo día. Tu regla va en el primero, no después de que falte.
+**El mensaje que vienes a buscar.** Mándalo en cuanto el cliente aparta su cita:
 
-Por qué sirve: una revisión Cochrane juntó 7 estudios con 5,841 pacientes. Con recordatorio por mensaje llegó el **78.6 %**. Sin recordatorio, el **67.8 %** ([Gurol-Urganci y otros, Cochrane, 2013](https://pubmed.ncbi.nlm.nih.gov/24310741)). Es más o menos un cliente más de cada diez que sí llega. Y casi todos los negocios lo hacen a mano. Revisamos 593 negocios hispanos en Estados Unidos el 26 de noviembre de 2026. Solo el **4.7 %** (28 de 593) deja apartar cita en línea, que es lo que manda el recordatorio solo ([ver la medición](/verificador-embudo-bilingue)).
+> Hola [nombre], tu cita quedó para el [día y fecha] a las [hora] en [dirección]. Contéstame con un 1 para confirmar o con un 2 si necesitas cambiarla. Si no puedes venir, avísame con 24 horas.
 
-![Calendario de recordatorios: confirmación al agendar, un día antes, 2 horas antes y mensaje el mismo día si no llegó](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita/calendario-de-recordatorios.svg)
+Un día antes mandas el recordatorio y 2 horas antes, el último aviso. Si no llegó, ese mismo día le ofreces otro horario. Abajo están los 12, por momento y por giro.
 
-## 1. Cuándo mandar cada mensaje
+**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensaje de confirmacion de cita» se buscó **2,060 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **80**: **casi 26 veces más** en un año. Abrimos las páginas que Google México muestra primero. De las 6 que se dejan leer, **solo 1** dice que tu regla de cancelación va en la confirmación. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
+
+![Búsquedas de «mensaje de confirmacion de cita» en Google México: 80 de julio a septiembre de 2025 y 2,060 en los mismos meses de 2026](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita/calendario-de-recordatorios.svg)
+
+## ¿Cuándo mandar el mensaje de confirmación y el recordatorio de cita?
+
+La confirmación va al agendar; el recordatorio, un día antes; el último aviso, 2 horas antes. Si no llegó, escribe ese mismo día para ofrecer otro horario, sin regaños.
 
 | Cuándo | Qué mandas | Para qué |
 |---|---|---|
-| Al agendar | Mensaje de confirmación de cita + tu regla si no llega | Que tenga por escrito la fecha, la hora y el lugar, y conozca la regla antes de faltar |
-| Un día antes | Recordatorio de cita: que conteste 1 o 2 | Que confirme o cambie a tiempo, y puedas dar el horario a otra persona |
-| 2 horas antes | Último aviso | Que salga a tiempo y no se le olvide |
-| El mismo día, si no llegó | Otro horario | Recuperar la cita sin regañar a nadie |
+| Al agendar | Confirmación + tu regla si no llega | Que tenga por escrito fecha, hora y lugar, y sepa la regla antes de faltar |
+| Un día antes | Recordatorio: que conteste 1 o 2 | Que confirme o cambie a tiempo, y puedas dar el lugar a otra persona |
+| 2 horas antes | Último aviso | Que salga a tiempo |
+| Si no llegó | Otro horario | Recuperar la cita |
 
-Dos reglas: **solo a quien agendó contigo** y **solo de 9 de la mañana a 8 de la noche**.
+Solo a quien agendó contigo y de 9 de la mañana a 8 de la noche.
 
-## 2. Mensajes listos para copiar
+## Mensaje de confirmación de cita formal (de usted)
 
-Estos mensajes salen tal cual de nuestra [herramienta gratis de mensajes de confirmación](/mensaje-confirmacion-cita), sin editar. Los negocios son de ejemplo: una estética (Estética Laura) y una clínica dental. La clienta es Ana. Cambia el nombre, la fecha y la dirección, y mándalo.
+Si tu cliente te habla de usted, confírmale igual. Es el mismo mensaje de arriba, más formal.
 
-**Estética, por WhatsApp** (de «tú»)
+> Buenos días, [nombre]. Le confirmo su cita el [día y fecha] a las [hora] en [dirección]. Respóndame con un 1 para confirmar o con un 2 si necesita cambiarla. Si no puede asistir, le pido avisar con 24 horas.
 
-| Cuándo | Mensaje |
-|---|---|
-| Al agendar | Hola, Ana. Te escribimos de Estética Laura. Tu cita quedó apartada el martes 9 de diciembre a las 10:00. Dirección: 100 Main St, Houston, TX. Te pedimos llegar 5 minutos antes. Respóndenos con un 1 para confirmar o un 2 para cambiar. ¿Dudas? Llámanos al 713-555-0100. |
-| Un día antes | Hola, Ana. Te escribimos de Estética Laura. Te recordamos que tu cita es el martes 9 de diciembre a las 10:00. Dirección: 100 Main St, Houston, TX. Te pedimos llegar 5 minutos antes. Respóndenos con un 1 para confirmar o un 2 para cambiar. ¿Dudas? Llámanos al 713-555-0100. |
-| 2 horas antes | Hola, Ana. Te escribimos de Estética Laura. Te esperamos el martes 9 de diciembre a las 10:00. Dirección: 100 Main St, Houston, TX. Si se te complica, avísanos por aquí y te damos otro horario. |
-| Si no llegó | Hola, Ana. Te escribimos de Estética Laura. Te esperamos el martes 9 de diciembre a las 10:00 y no pudimos verte. ¿Te busco otro horario? ¿Dudas? Llámanos al 713-555-0100. |
+Úsalo en consultorios, despachos o con clientes mayores. No lo uses si el cliente ya te tutea: suena frío.
 
-**Clínica dental, por WhatsApp** (de «usted»)
+## Mensaje para recordar una cita un día antes
 
-| Cuándo | Mensaje |
-|---|---|
-| Al agendar | Hola, Ana. Le escribimos de Clínica Dental Sonrisa. Su cita quedó apartada el martes 9 de diciembre a las 10:00. Dirección: 100 Main St, Houston, TX. Traiga su identificación y su tarjeta del seguro. Respóndanos con un 1 para confirmar o un 2 para cambiar. ¿Dudas? Llámenos al 713-555-0100. |
-| Un día antes | Hola, Ana. Le escribimos de Clínica Dental Sonrisa. Le recordamos que su cita es el martes 9 de diciembre a las 10:00. Dirección: 100 Main St, Houston, TX. Traiga su identificación y su tarjeta del seguro. Respóndanos con un 1 para confirmar o un 2 para cambiar. ¿Dudas? Llámenos al 713-555-0100. |
-| 2 horas antes | Hola, Ana. Le escribimos de Clínica Dental Sonrisa. Le esperamos el martes 9 de diciembre a las 10:00. Dirección: 100 Main St, Houston, TX. Si se le complica, avísenos por aquí y le damos otro horario. |
-| Si no llegó | Hola, Ana. Le escribimos de Clínica Dental Sonrisa. Le esperamos el martes 9 de diciembre a las 10:00 y no pudimos verle. ¿Le busco otro horario? ¿Dudas? Llámenos al 713-555-0100. |
+Un día antes, recuérdale fecha y hora y pídele que conteste con un número. Así sabes a tiempo si viene.
 
-Fíjate en lo que no dice: nada de «URGENTE», nada de «se te olvidó», nada de regaños. El mensaje del mismo día ofrece otro horario.
+> Hola [nombre], te recuerdo tu cita de mañana [día] a las [hora] en [dirección]. ¿Vienes? Contéstame 1 = sí, ahí estaré · 2 = necesito cambiarla.
 
-## 3. Tu regla si no llega: el mensaje para avisarla
+Úsalo siempre que la cita se apartó con más de un día. No lo uses si la cita es para hoy mismo: manda solo el de 2 horas.
 
-Cobrar por no llegar solo funciona si el cliente lo sabe **antes** de faltar. Va en la confirmación, con palabras claras, las horas de aviso y el monto:
+## Último aviso 2 horas antes
 
-> Hola, Ana. Te escribimos de Estética Laura. Si no puedes venir, avísanos con 24 horas de anticipación. Si no llegas y no avisas, se cobra una cuota de $25.
+Corto, con la hora y cómo llegar. Ya no pidas confirmación.
 
-Tres reglas:
+> Hola [nombre], te esperamos hoy a las [hora] en [dirección]. Si se te complica, avísame por aquí y te doy otro horario.
 
-1. **Di las horas y el monto.** «24 horas» y «$25», no «puede aplicar un cargo».
-2. **Avísala al agendar, no después.** Una cuota que el cliente conoce hasta que faltó se siente como trampa.
-3. **Cobra solo lo que de verdad puedes cobrar.** Si no guardas tarjeta ni pides anticipo, mejor di «la próxima vez te pedimos un anticipo».
+Úsalo cuando el cliente tiene que trasladarse. No lo uses en citas en línea: ahí manda la liga 10 minutos antes.
 
-## 4. Tres detalles para que contesten (y te cueste menos)
+## Si el cliente no contestó el recordatorio
 
-- **Que conteste con 1 o 2, no con «SÍ».** Un número se contesta en un segundo desde cualquier teléfono. Y en SMS, la «Í» con acento no cabe en el alfabeto básico de los mensajes de texto.
-- **Si mandas SMS, cuida los acentos.** Nuestra herramienta los cuenta: el recordatorio de la estética por SMS mide 294 letras. Con acentos se va como **5 mensajes**; sin acentos, como **2** ([Twilio, alfabeto GSM-7](https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding)). Pagas más del doble por el mismo aviso. La herramienta te los quita si quieres.
-- **¿Clientes en Estados Unidos por SMS? Termina con «Responde STOP para darte de baja».** Así se dan de baja solos. Las compañías de teléfono de allá piden esa salida ([CTIA](https://www.ctia.org/the-wireless-industry/industry-commitments/messaging-interoperability-sms-mms)). Por WhatsApp no hace falta.
+Escríbele una vez más, la mañana de la cita, con una pregunta que se conteste en un segundo.
 
-## 5. Si tu cliente te escribe en inglés
+> Hola [nombre], no me llegó tu confirmación para hoy a las [hora]. ¿Sigue en pie? Con un sí o un no me basta, para no apartarte el lugar si ya no puedes.
 
-Contéstale en inglés. Los mismos mensajes, ya traducidos y con el mismo calendario, están en la [versión en inglés de esta guía](/blog/appointment-reminder-text-templates). El de un día antes dice: «Hi Ana, this is Estética Laura. Reminder: your appointment is Tuesday, Dec 9 at 10:00.»
+Úsalo si el recordatorio de un día antes no tuvo respuesta. No lo uses para cancelar la cita por tu cuenta sin avisar.
+
+## Si el cliente no llegó: mensaje para ofrecer otro horario
+
+El mismo día, sin reclamo: le dices que lo esperaste y le ofreces otra fecha.
+
+> Hola [nombre], hoy te esperamos a las [hora] y no pudimos verte. ¿Te busco otro horario esta semana? Tengo [dos opciones de día y hora].
+
+Úsalo dentro de las 2 horas siguientes a la cita. No lo uses para cobrar la cuota de no llegar si no la avisaste antes.
+
+## Si el cliente pide cambiar la cita
+
+Dale dos opciones concretas. Preguntar «¿cuándo puedes?» alarga la plática.
+
+> Claro, [nombre]. Te puedo mover al [opción 1] o al [opción 2]. ¿Cuál te queda mejor?
+
+Úsalo en cuanto conteste con un 2. No lo uses con horarios que no tienes libres.
+
+## Mensaje de confirmación de cita médica
+
+En consultorio o dental, de usted y con lo que debe traer. Pide confirmación con un número.
+
+> Buenos días, [nombre]. Le confirmamos su consulta con [doctor o doctora] el [día y fecha] a las [hora] en [dirección]. Le pedimos llegar 10 minutos antes y traer [identificación, estudios o receta]. Responda 1 para confirmar o 2 para cambiar.
+
+Úsalo en consultas, terapia y dental. No pongas en el mensaje el motivo de la consulta ni datos de salud: solo fecha, hora y lugar.
+
+## Mensaje de confirmación de cita de uñas, estética o barbería
+
+De tú, corto, con el servicio y el anticipo si lo pides.
+
+> Hola [nombre], tu cita de [servicio] quedó el [día] a las [hora]. Tu lugar queda apartado con el anticipo de [monto]. Si no puedes venir, avísame con 24 horas y lo movemos sin costo.
+
+Úsalo cuando pides anticipo o la cita dura más de una hora. No lo uses si no pides anticipo: quita esa frase.
+
+## Confirmación de cita en taller o servicio a domicilio
+
+Da una ventana de hora, no una hora exacta, y di qué necesitas que tenga listo.
+
+> Hola [nombre], quedamos para el [día] entre las [hora] y las [hora] en [dirección]. Te escribo cuando vaya en camino. Te pido tener a la mano [lo que haga falta: acceso, el equipo, la factura].
+
+Úsalo en plomería, climas, limpieza o talleres. No lo uses si no puedes avisar cuando vas en camino.
+
+## ¿Cómo avisar tu regla de cancelación sin sonar grosero?
+
+Ponla en la confirmación, con las horas y el monto exactos. Una regla que el cliente conoce hasta que faltó se siente como trampa.
+
+> Hola [nombre], para que lo tengas en cuenta: si no puedes venir, avísame con 24 horas de anticipación. Si no llegas y no avisas, se cobra [monto o el anticipo].
+
+Úsalo solo si de verdad puedes cobrarlo (anticipo o tarjeta). Si no, di «la próxima vez te pedimos un anticipo».
+
+## ¿Cómo redactar un correo de confirmación de cita?
+
+Con asunto claro: qué es, el día y la hora. En el cuerpo, los mismos datos y cómo cambiarla.
+
+> Asunto: Confirmación de su cita del [día] a las [hora]
+>
+> Hola, [nombre]. Le confirmo su cita el [día y fecha] a las [hora] en [dirección]. Si necesita cambiarla, responda este correo o escríbanos al [teléfono]. Le pedimos avisar con 24 horas si no puede asistir.
+
+Úsalo con empresas o clientes que agendaron por correo. No lo uses como único aviso si el cliente te escribió por WhatsApp.
+
+## ¿Cómo hacer un mensaje de confirmación en WhatsApp?
+
+Escríbelo una vez, guárdalo y cámbiale solo el nombre, la fecha y la hora.
+
+1. Copia la plantilla de tu momento (al agendar, un día antes, 2 horas antes o si no llegó).
+2. Cambia los corchetes: nombre, día, hora y dirección.
+3. Pide respuesta con un número (1 o 2): se contesta en un segundo.
+4. En WhatsApp Business puedes guardarlo como respuesta rápida para no escribirlo cada vez.
+5. Manda cada aviso a su hora. Si tienes muchas citas, usa una herramienta que te lo arme.
+
+## Lo que no debes escribir
+
+- **«URGENTE», «se te olvidó», «otra vez».** Suenan a regaño y el cliente deja de contestar.
+- **Datos de salud o el motivo de la consulta.** Solo fecha, hora y lugar.
+- **Una cuota que no avisaste.** Si no la dijiste al agendar, no la cobres.
+- **Mensajes a quien no agendó contigo.**
+
+## Preguntas frecuentes
+
+**¿Cuál es la diferencia entre confirmación y recordatorio de cita?** La confirmación se manda al agendar: deja por escrito fecha, hora, lugar y tu regla si no llega. El recordatorio se manda un día antes y pide una respuesta (1 = sí, 2 = cambiar). La confirmación evita malentendidos; el recordatorio evita que se le olvide y te deja tiempo de dar el lugar a otro.
+
+**¿Con cuánta anticipación se manda el recordatorio de cita?** Un día antes, entre 9 de la mañana y 8 de la noche. Luego, un último aviso 2 horas antes. Si la cita se apartó para el mismo día, basta el de 2 horas. Si el cliente no contesta el de un día antes, escríbele una vez más la mañana de la cita.
+
+**¿Qué poner en una tarjeta o mensaje de confirmación?** Nombre del cliente, servicio, día y fecha, hora y dirección. Luego, qué debe traer y tu regla si no llega, con horas y monto. Al final, cómo confirmar o cambiar: «responde 1 o 2». Con eso el cliente no tiene que preguntar nada y tú sabes si viene.
+
+**¿De verdad sirve mandar recordatorio de cita?** Sí. Una revisión Cochrane de 7 estudios con 5,841 pacientes encontró que con recordatorio por mensaje llegó el 78.6 %, contra 67.8 % sin recordatorio ([Gurol-Urganci y otros, 2013](https://pubmed.ncbi.nlm.nih.gov/24310741)). Es de citas médicas, pero la idea aplica a cualquier negocio con agenda.
+
+**¿Qué hago si el cliente no contesta la confirmación?** Escríbele una vez más la mañana de la cita con una pregunta de sí o no. Si tampoco contesta, deja la cita apartada pero ten a alguien en lista de espera. No canceles por tu cuenta sin avisar: si llega y no hay lugar, pierdes al cliente.
 
 ## Qué medimos y sus límites
 
-El 2 de diciembre de 2026 buscamos en Google México «mensaje de confirmacion de cita» y «recordatorio de cita». Abrimos las 10 páginas que salen primero en cada una: 20 en total, sin repetidas. Tres eran videos sin texto, así que leímos 17. Solo 4 dicen cómo avisar la regla de cancelación o de no llegar. 14 hablan de WhatsApp. Google cambia sus resultados cada día: es una foto de ese día.
+- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 30, 30 y 20 (80). Los mismos meses de 2026: 590, 590 y 880 (2,060). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 880. Hoy promedia 480 al mes. En 2023 hubo otro alza que llegó a 480 en un mes y bajó en 2024. Google redondea y no reporta por debajo de unas 10 búsquedas al mes.
+- **Las 10 primeras páginas.** Las de Google México para «mensaje de confirmacion de cita» el 9 de diciembre de 2026. Se dejaron leer 6: una no tiene página propia, una no muestra texto sin programa y dos no se pudieron identificar. Solo 1 de las 6 dice que la regla de cancelación va en la confirmación. Revisamos a mano cada hallazgo. Google cambia sus resultados cada día: es una foto de ese día.
+- **El 78.6 % contra 67.8 %** no es nuestro: es de la revisión Cochrane enlazada arriba, abierta el 9 de diciembre de 2026.
 
-El 78.6 % contra 67.8 % viene de una revisión Cochrane de citas médicas, no es nuestro. El 4.7 % sí es nuestro: leímos las portadas públicas de 593 miembros de dos cámaras hispanas (Fort Worth, Texas, y Nueva Jersey) el 26 de noviembre de 2026.
+## Siguiente paso: tu mensaje con tu giro, en un minuto
 
-## Siguiente paso: tus mensajes con tu nombre, en un minuto
+Usa la [herramienta gratis de mensaje de confirmación de cita](/mensaje-confirmacion-cita). Eliges tu giro y el momento: confirmación, un día antes, 2 horas antes, no llegó o tu regla. Escribes fecha y hora, y sale el mensaje listo para copiar o abrir en WhatsApp. Nada sale de tu navegador.
 
-Usa la [herramienta gratis de mensajes de confirmación y recordatorio de cita](/mensaje-confirmacion-cita). Eliges tu giro y el momento, escribes el nombre de tu cliente, la fecha y la dirección. Te sale el mensaje en español, inglés o los dos, con la cuenta de mensajes si es SMS y un botón que lo abre en tu WhatsApp ya escrito. No sale nada de tu navegador.
-
-Versión en inglés: [Appointment Reminder Texts That Cut No-Shows](/blog/appointment-reminder-text-templates). Relacionado: [Mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) · [Políticas de cancelación para tu negocio](/blog/politicas-de-cancelacion-para-negocios). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [Appointment Reminder Texts That Cut No-Shows](/blog/appointment-reminder-text-templates). Relacionado: [mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) · [mensaje para cobrar una deuda](/blog/recordatorio-de-pago-mensajes-de-cobranza) · [políticas de cancelación para tu negocio](/blog/politicas-de-cancelacion-para-negocios). Contacto: [victor@omona.tech](mailto:victor@omona.tech).

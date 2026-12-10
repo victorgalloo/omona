@@ -86,4 +86,4 @@ The 78.6 % vs 67.8 % comes from a Cochrane review of health care appointments, n
 
 Use the [free appointment reminder generator](/en/appointment-reminder-template). Pick your type of business and the moment, type the client's name, date and address. You get the text in English, Spanish or both, with the message count for SMS and a button that opens it in your WhatsApp, ready to send. Nothing leaves your browser.
 
-Spanish version: [Recordatorio y mensaje de confirmación de cita](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita). Related: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples) · [No-show and cancellation policy templates](/blog/no-show-policy-template). Contact: [victor@omona.tech](mailto:victor@omona.tech).
+Spanish version: [Mensaje de confirmación de cita: 12 ejemplos](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita). Related: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples) · [No-show and cancellation policy templates](/blog/no-show-policy-template). Contact: [victor@omona.tech](mailto:victor@omona.tech).
