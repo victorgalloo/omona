@@ -57,11 +57,14 @@ export function InvestigadorDominio({
   id = 'verificador',
   boton,
   llamado,
+  herramienta = true,
 }: {
   lang?: 'es' | 'en';
   id?: string;
   boton?: string;
   llamado: Llamado;
+  /** Expone el formulario como herramienta WebMCP. Solo uno por página: los nombres no se repiten. */
+  herramienta?: boolean;
 }) {
   const t = COPY[lang];
   const [dominio, setDominio] = useState('');
@@ -106,6 +109,12 @@ export function InvestigadorDominio({
   return (
     <section id={id} aria-label={boton ?? t.btnRun} className="scroll-mt-24">
       <form
+        toolname={herramienta ? 'investigate_website' : undefined}
+        tooldescription={
+          herramienta
+            ? "Reads a business website (homepage, robots.txt and up to two linked pages, read-only, no AI) and shows what Omona's digital employees could do for that business. Free."
+            : undefined
+        }
         onSubmit={(e) => {
           e.preventDefault();
           void correr(dominio);
@@ -117,6 +126,8 @@ export function InvestigadorDominio({
             <span className="select-none text-body text-graphite">https://</span>
             <input
               type="text"
+              name="domain"
+              toolparamdescription={herramienta ? 'Website domain of the business, e.g. example.com' : undefined}
               required
               value={dominio}
               onChange={(e) => setDominio(e.target.value)}

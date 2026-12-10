@@ -157,6 +157,8 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
       </div>
 
       <form
+        toolname="check_security_headers"
+        tooldescription="Grades the security headers of a website's homepage (HTTPS, HSTS, CSP, clickjacking, nosniff, Referrer-Policy, Permissions-Policy, software version) from A to F with the fix for each. Read-only, free."
         onSubmit={(e) => {
           e.preventDefault();
           void correr(dominio);
@@ -168,6 +170,8 @@ export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <span className="select-none text-body text-graphite">https://</span>
             <input
               type="text"
+              name="domain"
+              toolparamdescription="Domain to check, e.g. example.com"
               required
               value={dominio}
               onChange={(e) => setDominio(e.target.value)}

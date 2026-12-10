@@ -1475,7 +1475,7 @@ export function Cierre() {
             {SECCIONES.cierre}
           </h2>
           <div className="min-w-0">
-            <InvestigadorDominio lang="es" id="empieza" boton={BOTON} llamado={PLANES_LLAMADO} />
+            <InvestigadorDominio lang="es" id="empieza" boton={BOTON} llamado={PLANES_LLAMADO} herramienta={false} />
           </div>
         </div>
       </Wrap>

@@ -228,6 +228,8 @@ export function DiagnosticoVisibilidad({
       )}
 
       <form
+        toolname="check_ai_visibility"
+        tooldescription="Checks whether Google and AI crawlers can read a website (robots.txt rules for 8 AI crawlers, sitemap, llms.txt, title, description, H1, JSON-LD, server-rendered text) and shows a 0-100 score with fixes. Read-only, free."
         onSubmit={(e) => {
           e.preventDefault();
           void correr(dominio);
@@ -239,6 +241,8 @@ export function DiagnosticoVisibilidad({
             <span className="select-none text-body text-graphite">https://</span>
             <input
               type="text"
+              name="domain"
+              toolparamdescription="Domain to check, e.g. example.com"
               required
               value={dominio}
               onChange={(e) => setDominio(e.target.value)}

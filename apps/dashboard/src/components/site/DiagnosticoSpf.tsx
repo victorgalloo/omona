@@ -178,6 +178,8 @@ export function DiagnosticoSpf({ lang = 'es' }: { lang?: 'es' | 'en' }) {
       </div>
 
       <form
+        toolname="check_spf_record"
+        tooldescription="Checks the SPF record of an email domain over public DNS (10-lookup limit, broken includes, the all ending, provider authorized) and shows the report with a proposed record. Read-only, free."
         onSubmit={(e) => {
           e.preventDefault();
           void correr(dominio);
@@ -189,6 +191,8 @@ export function DiagnosticoSpf({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <span className="select-none text-body text-graphite">@</span>
             <input
               type="text"
+              name="domain"
+              toolparamdescription="Email domain to check, e.g. example.com (the part after the @)"
               required
               value={dominio}
               onChange={(e) => setDominio(e.target.value)}
