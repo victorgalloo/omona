@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="Costo en dólares por mil juegos de cuatro encargos de negocio, cinco modelos de Claude y OpenAI, 9 de diciembre de 2026">
+<rect width="920" height="470" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d1d1f">
+<text x="32" y="36" font-size="10.5" fill="#666666" letter-spacing="0.04em">PRUEBA DE OMONA · 9 DIC 2026 · 4 ENCARGOS DE NEGOCIO · 5 MODELOS</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="82" font-size="15" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">Los cinco acertaron los cuatro encargos. Lo que cambió fue el costo.</text>
+<text x="32" y="112" font-size="10.5" fill="#666666" letter-spacing="0.04em">USD POR CADA 1,000 JUEGOS DE 4 ENCARGOS (PRECIO DE LISTA × FRAGMENTOS QUE REPORTÓ CADA MODELO)</text>
+<text x="32" y="157" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Claude Haiku 5.5</text>
+<rect x="250" y="140" width="520" height="26" rx="3" fill="#f0f0f0"/>
+<rect x="250" y="140" width="17" height="26" rx="3" fill="#1d1d1f"/>
+<text x="277" y="158" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#1d1d1f">USD 1.32</text>
+<text x="32" y="207" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">GPT-6.2 Sol</text>
+<rect x="250" y="190" width="520" height="26" rx="3" fill="#f0f0f0"/>
+<rect x="250" y="190" width="73" height="26" rx="3" fill="#1d1d1f"/>
+<text x="333" y="208" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#1d1d1f">USD 5.77</text>
+<text x="32" y="257" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Claude Sonnet 5.5</text>
+<rect x="250" y="240" width="520" height="26" rx="3" fill="#f0f0f0"/>
+<rect x="250" y="240" width="250" height="26" rx="3" fill="#1d1d1f"/>
+<text x="490" y="258" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="end" fill="#ffffff">USD 19.90</text>
+<text x="32" y="307" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">GPT-6.2 Astra</text>
+<rect x="250" y="290" width="520" height="26" rx="3" fill="#f0f0f0"/>
+<rect x="250" y="290" width="323" height="26" rx="3" fill="#1d1d1f"/>
+<text x="563" y="308" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="end" fill="#ffffff">USD 25.68</text>
+<text x="32" y="357" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Claude Opus 5.5</text>
+<rect x="250" y="340" width="520" height="26" rx="3" fill="#f0f0f0"/>
+<rect x="250" y="340" width="520" height="26" rx="3" fill="#1d1d1f"/>
+<text x="760" y="358" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="end" fill="#ffffff">USD 41.38</text>
+<line x1="32" y1="400" x2="888" y2="400" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="424" font-size="10.5" fill="#666666" letter-spacing="0.04em">ENCARGOS: CONTESTAR A UN CLIENTE · HACER CUENTAS · LEER UN CONTRATO · CLASIFICAR MENSAJES</text>
+<text x="32" y="444" font-size="10.5" fill="#666666" letter-spacing="0.04em">UNA VUELTA POR ENCARGO · MODELOS POR USO, NO LAS APPS · GEMINI NO SE PROBÓ · OMONA.TECH</text>
+</g></svg>

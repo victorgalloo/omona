@@ -138,4 +138,6 @@ Si prefieres recibir los archivos escritos para tu negocio, el [Kit de visibilid
 
 **¿Qué es el SEO para ChatGPT?** Lo básico de Google, más ser consistente en los lugares que ChatGPT lee. SEO es Google; GEO son los asistentes de IA. Relacionado: [qué páginas cita ChatGPT cuando un dueño pregunta quién lo posiciona](/blog/seo-negocios-hispanos-que-cita-chatgpt).
 
+**¿ChatGPT, Claude o Gemini para trabajar en mi negocio?** Es otra pregunta: cuál conviene por tarea y cuánto cuesta. La contestamos en [ChatGPT vs Claude](/blog/chatgpt-vs-claude) y en [Claude vs Gemini](/blog/claude-vs-gemini).
+
 Más sobre [posicionamiento SEO + GEO en Omona](/#posicionamiento). Contacto: [victor@omona.tech](mailto:victor@omona.tech). Versión en inglés: [How to get your business on ChatGPT](/blog/how-to-get-your-business-on-chatgpt).
