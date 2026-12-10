@@ -6,6 +6,7 @@ updated: 2026-12-09
 tags: chatgpt vs claude, claude vs chatgpt, claude o chatgpt, claude precio, cuanto cuesta chatgpt plus, claude es gratis
 image: /blog/chatgpt-vs-claude/costo-por-tarea.svg
 imageAlt: Costo por mil encargos de negocio en cinco modelos de Claude y de OpenAI, prueba de Omona del 9 de diciembre de 2026
+faq: si
 ---
 
 # ChatGPT vs Claude: ¿cuál le conviene a tu negocio y cuánto cuesta?

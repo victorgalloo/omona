@@ -6,6 +6,7 @@ updated: 2026-12-09
 tags: whatsapp bloqueado por spam, cuanto dura el bloqueo de whatsapp, whatsapp business bloqueado, esta cuenta no puede usar whatsapp, whatsapp restringido
 image: /blog/whatsapp-bloqueado-por-spam/avisos-whatsapp.svg
 imageAlt: Los tres avisos de WhatsApp por spam, qué significa cada uno, qué hacer y cuánto tarda según el centro de ayuda de WhatsApp
+faq: si
 ---
 
 # WhatsApp bloqueado por spam: qué hacer hoy y cuánto tarda

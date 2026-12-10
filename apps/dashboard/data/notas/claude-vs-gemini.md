@@ -6,6 +6,7 @@ updated: 2026-12-09
 tags: claude vs gemini, gemini vs claude, cuanto cuesta gemini pro, claude precio, chatgpt vs claude vs gemini
 image: /blog/claude-vs-gemini/pesos-vs-dolares.svg
 imageAlt: Precio al mes de Claude en dólares y de Gemini en pesos, plan básico y plan alto, 9 de diciembre de 2026
+faq: si
 ---
 
 # Claude vs Gemini: ¿cuál conviene a tu negocio y cuánto cuesta?
