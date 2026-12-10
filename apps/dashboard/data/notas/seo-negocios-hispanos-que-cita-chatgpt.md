@@ -26,7 +26,7 @@ Tres preguntas a ChatGPT con búsqueda en la web activada, una sola vez cada una
 | «Tengo un negocio hispano en Estados Unidos. ¿Quién me puede posicionar en Google y en ChatGPT, en español y en inglés?» | 6 páginas de agencias bilingües y 2 páginas de ayuda de Google |
 | La misma idea en inglés, pidiendo la mejor herramienta o servicio | Ninguna agencia: solo documentación de Google y de OpenAI, y nombró herramientas conocidas de SEO |
 
-Omona no salió en ninguna de las tres. Por eso medimos.
+Omona no salió en ninguna de las tres. Por eso medimos. Si quieres hacer la misma prueba con tu negocio: [cómo saber si ChatGPT recomienda tu negocio](/blog/como-saber-si-chatgpt-recomienda-tu-negocio).
 
 Un detalle útil: la respuesta deja ver qué buscó ChatGPT antes de contestar. Para cada pregunta en español hizo **una o dos búsquedas de agencias**, con palabras llanas (en la de Estados Unidos: «bilingual Hispanic SEO agency United States local SEO Spanish English»), y dedicó las demás a documentación oficial. Las páginas citadas son las que responden a esa búsqueda llana desde el título.
 

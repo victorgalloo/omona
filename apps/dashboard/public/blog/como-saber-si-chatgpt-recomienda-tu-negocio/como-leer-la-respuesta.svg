@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" role="img" aria-label="Las tres respuestas posibles al preguntarle a ChatGPT por tu servicio y tu ciudad, qué significa cada una y qué arreglar primero">
+<rect width="920" height="540" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d1d1f">
+<text x="32" y="36" font-size="10.5" fill="#666666" letter-spacing="0.04em">PREGUNTA: «¿QUÉ [SERVICIO] ME RECOMIENDAS EN [CIUDAD]?» · SESIÓN LIMPIA · CHATGPT, GEMINI Y MODO IA</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="80" font-size="10.5" fill="#666666" letter-spacing="0.04em">LO QUE VES</text>
+<text x="312" y="80" font-size="10.5" fill="#666666" letter-spacing="0.04em">QUÉ SIGNIFICA</text>
+<text x="612" y="80" font-size="10.5" fill="#666666" letter-spacing="0.04em">QUÉ ARREGLAR PRIMERO</text>
+<rect x="32" y="100" width="856" height="96" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="52" y="154" font-size="15" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f" font-weight="600">Te nombra</text>
+<line x1="292" y1="116" x2="292" y2="180" stroke="#e5e5e5"/>
+<text x="312" y="144" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">Sales en la lista.</text>
+<text x="312" y="166" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">Es la meta.</text>
+<line x1="592" y1="116" x2="592" y2="180" stroke="#e5e5e5"/>
+<text x="612" y="144" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">Abre sus ligas: ahí ves de</text>
+<text x="612" y="166" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">dónde te sacó. Repite cada mes.</text>
+<rect x="32" y="212" width="856" height="96" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="52" y="266" font-size="15" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f" font-weight="600">Te liga, no te nombra</text>
+<line x1="292" y1="228" x2="292" y2="292" stroke="#e5e5e5"/>
+<text x="312" y="256" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">Te leyó, pero no le quedó</text>
+<text x="312" y="278" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">claro qué haces o dónde.</text>
+<line x1="592" y1="228" x2="592" y2="292" stroke="#e5e5e5"/>
+<text x="612" y="256" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">Título y página con tu</text>
+<text x="612" y="278" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">servicio y tu ciudad.</text>
+<rect x="32" y="324" width="856" height="96" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="52" y="378" font-size="15" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f" font-weight="600">Solo liga directorios</text>
+<line x1="292" y1="340" x2="292" y2="404" stroke="#e5e5e5"/>
+<text x="312" y="368" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">La respuesta sale de Yelp o</text>
+<text x="312" y="390" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">de listas de «los mejores».</text>
+<line x1="592" y1="340" x2="592" y2="404" stroke="#e5e5e5"/>
+<text x="612" y="368" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">Ficha en Yelp y Bing Places,</text>
+<text x="612" y="390" font-size="13.5" font-family="system-ui, -apple-system, sans-serif" fill="#1d1d1f">mismos datos que tu sitio.</text>
+<text x="32" y="450" font-size="12.5" font-family="system-ui, -apple-system, sans-serif" fill="#555555">Prueba propia, 27 nov 2026: 3 preguntas de dueño a ChatGPT con búsqueda, 16 fuentes ligadas; en inglés, solo 2 páginas oficiales.</text>
+<text x="32" y="472" font-size="12.5" font-family="system-ui, -apple-system, sans-serif" fill="#555555">596 portadas de negocios hispanos en EE. UU., 30 nov 2026: el 82.4 % no liga a ninguna ficha; solo el 2.3 % liga a Yelp.</text>
+<text x="32" y="498" font-size="10.5" fill="#666666" letter-spacing="0.04em">OMONA.TECH · FUENTES: OPENAI, BRIGHTLOCAL Y MEDICIONES PROPIAS</text>
+</g></svg>

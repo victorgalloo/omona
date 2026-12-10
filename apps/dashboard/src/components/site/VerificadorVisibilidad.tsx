@@ -42,7 +42,11 @@ const T = {
         a: (
           <>
             Leen páginas públicas con sus rastreadores. Si robots.txt los bloquea o el texto solo aparece con JavaScript, no te pueden citar. SEO es
-            Google; GEO son los asistentes de IA.
+            Google; GEO son los asistentes de IA. Para ver si ya te nombran:{' '}
+            <Link href="/blog/como-saber-si-chatgpt-recomienda-tu-negocio" className={ligaCls}>
+              cómo saber si ChatGPT recomienda tu negocio
+            </Link>
+            .
           </>
         ),
       },

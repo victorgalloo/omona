@@ -112,7 +112,7 @@ Después revisa el resto de tu sitio con el [verificador gratuito de visibilidad
 
 ## 6. Luego revisa qué dice ChatGPT de ti
 
-Hazle a ChatGPT, con búsqueda activada, las dos o tres preguntas que haría un cliente, en español y en inglés («plomero bilingüe en Fort Worth que abra el sábado»). Anota a quién nombra y qué páginas liga. Repite cada mes con las mismas preguntas: BrightLocal vio que la lista cambia entre corridas, pero un negocio que aparece una vez vuelve más o menos la mitad de las veces. Mide frecuencia, no un lugar fijo.
+Hazle a ChatGPT, con búsqueda activada, las dos o tres preguntas que haría un cliente, en español y en inglés («plomero bilingüe en Fort Worth que abra el sábado»). Anota a quién nombra y qué páginas liga. Repite cada mes con las mismas preguntas: BrightLocal vio que la lista cambia entre corridas, pero un negocio que aparece una vez vuelve más o menos la mitad de las veces. Mide frecuencia, no un lugar fijo. Las preguntas exactas y la hoja para anotarlas: [cómo saber si ChatGPT recomienda tu negocio](/blog/como-saber-si-chatgpt-recomienda-tu-negocio).
 
 Si prefieres recibir los archivos escritos para tu negocio, el [Kit de visibilidad en IA bilingüe](/kit-visibilidad-ia) (USD 149 una vez) trae los datos estructurados, títulos, preguntas frecuentes y llms.txt en español e inglés.
 

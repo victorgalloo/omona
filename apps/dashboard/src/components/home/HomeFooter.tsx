@@ -44,6 +44,7 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/verificador-registro-spf', label: 'Verificador de registro SPF' },
       { href: '/verificador-cabeceras-seguridad', label: 'Verificador de cabeceras de seguridad' },
       { href: '/verificador-visibilidad-ia', label: 'Verificador de visibilidad en IA' },
+      { href: '/blog/como-saber-si-chatgpt-recomienda-tu-negocio', label: 'Cómo saber si ChatGPT recomienda tu negocio' },
     ],
   },
   {
