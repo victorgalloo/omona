@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T14:00:24.624Z",
-  "updated": "2026-12-07",
+  "generatedAt": "2026-12-10T14:00:26.458Z",
+  "updated": "2026-12-09",
   "foco": [
     {
       "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents · 2 merged.",
@@ -19,6 +19,38 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-09",
+      "kind": "nota",
+      "es": "\"ChatGPT vs Claude: cuál conviene a tu negocio\"",
+      "en": "\"ChatGPT vs Claude: cuál conviene a tu negocio\" (note in Spanish)",
+      "url": "https://omona.tech/blog/chatgpt-vs-claude",
+      "ref": "nota:chatgpt-vs-claude"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "nota",
+      "es": "Ciberseguridad en México: qué se busca en 2026",
+      "en": "Ciberseguridad en México: qué se busca en 2026 (note in Spanish)",
+      "url": "https://omona.tech/blog/ciberseguridad-en-mexico-que-se-busca",
+      "ref": "nota:ciberseguridad-en-mexico-que-se-busca"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "nota",
+      "es": "\"Claude vs Gemini: cuál conviene y cuánto cuesta\"",
+      "en": "\"Claude vs Gemini: cuál conviene y cuánto cuesta\" (note in Spanish)",
+      "url": "https://omona.tech/blog/claude-vs-gemini",
+      "ref": "nota:claude-vs-gemini"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "nota",
+      "es": "\"WhatsApp bloqueado por spam: qué hacer hoy\"",
+      "en": "\"WhatsApp bloqueado por spam: qué hacer hoy\" (note in Spanish)",
+      "url": "https://omona.tech/blog/whatsapp-bloqueado-por-spam",
+      "ref": "nota:whatsapp-bloqueado-por-spam"
+    },
     {
       "date": "2026-12-07",
       "kind": "merged",
@@ -118,8 +150,8 @@
     {
       "date": "2026-12-05",
       "kind": "nota",
-      "es": "\"Recordatorio de pago: 6 mensajes para cobrar\"",
-      "en": "\"Recordatorio de pago: 6 mensajes para cobrar\" (note in Spanish)",
+      "es": "Mensaje de recordatorio de pago: 10 ejemplos",
+      "en": "Mensaje de recordatorio de pago: 10 ejemplos (note in Spanish)",
       "url": "https://omona.tech/blog/recordatorio-de-pago-mensajes-de-cobranza",
       "ref": "nota:recordatorio-de-pago-mensajes-de-cobranza"
     },
@@ -182,8 +214,8 @@
     {
       "date": "2026-12-02",
       "kind": "nota",
-      "es": "Mensajes de seguimiento a clientes: 20 ejemplos",
-      "en": "Mensajes de seguimiento a clientes: 20 ejemplos (note in Spanish)",
+      "es": "Mensajes de seguimiento a clientes: 15 ejemplos",
+      "en": "Mensajes de seguimiento a clientes: 15 ejemplos (note in Spanish)",
       "url": "https://omona.tech/blog/mensajes-de-seguimiento-a-clientes",
       "ref": "nota:mensajes-de-seguimiento-a-clientes"
     },
@@ -198,8 +230,8 @@
     {
       "date": "2026-12-02",
       "kind": "nota",
-      "es": "Recordatorio y mensaje de confirmación de cita",
-      "en": "Recordatorio y mensaje de confirmación de cita (note in Spanish)",
+      "es": "Mensaje de confirmación de cita: 13 ejemplos",
+      "en": "Mensaje de confirmación de cita: 13 ejemplos (note in Spanish)",
       "url": "https://omona.tech/blog/recordatorio-y-mensaje-de-confirmacion-de-cita",
       "ref": "nota:recordatorio-y-mensaje-de-confirmacion-de-cita"
     },
@@ -306,38 +338,6 @@
       "en": "Cyber insurance for small business: checklist (note in Spanish)",
       "url": "https://omona.tech/blog/cyber-insurance-small-business-checklist",
       "ref": "nota:cyber-insurance-small-business-checklist"
-    },
-    {
-      "date": "2026-11-27",
-      "kind": "nota",
-      "es": "Seguro cibernético para pequeñas empresas",
-      "en": "Seguro cibernético para pequeñas empresas (note in Spanish)",
-      "url": "https://omona.tech/blog/seguro-cibernetico-pequenas-empresas",
-      "ref": "nota:seguro-cibernetico-pequenas-empresas"
-    },
-    {
-      "date": "2026-11-27",
-      "kind": "nota",
-      "es": "SEO for Hispanic Businesses: What ChatGPT Cites",
-      "en": "SEO for Hispanic Businesses: What ChatGPT Cites (note in Spanish)",
-      "url": "https://omona.tech/blog/seo-hispanic-businesses-what-chatgpt-cites",
-      "ref": "nota:seo-hispanic-businesses-what-chatgpt-cites"
-    },
-    {
-      "date": "2026-11-27",
-      "kind": "nota",
-      "es": "SEO para negocios hispanos: qué cita ChatGPT",
-      "en": "SEO para negocios hispanos: qué cita ChatGPT (note in Spanish)",
-      "url": "https://omona.tech/blog/seo-negocios-hispanos-que-cita-chatgpt",
-      "ref": "nota:seo-negocios-hispanos-que-cita-chatgpt"
-    },
-    {
-      "date": "2026-11-26",
-      "kind": "nota",
-      "es": "\"Bilingual answering service: AI in 60 seconds\"",
-      "en": "\"Bilingual answering service: AI in 60 seconds\" (note in Spanish)",
-      "url": "https://omona.tech/blog/bilingual-answering-service-ai-small-business",
-      "ref": "nota:bilingual-answering-service-ai-small-business"
     }
   ]
 }
