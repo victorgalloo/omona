@@ -46,6 +46,12 @@ export const T = {
     herrH: 'Generador de link de WhatsApp y código QR, gratis',
     herrSub: 'Escribe tu número y el mensaje que quieres recibir. Te damos el link y su QR. No se guarda nada: todo pasa en tu navegador.',
     guia: { href: '/blog/como-crear-link-de-whatsapp-con-mensaje', label: 'Guía: cómo crear un link de WhatsApp con mensaje y su QR, con 5 ejemplos listos' },
+    plantillasH: 'Mensajes listos para pegar en tu WhatsApp:',
+    plantillas: [
+      { href: '/blog/mensajes-de-seguimiento-a-clientes', label: 'Mensajes de seguimiento a clientes' },
+      { href: '/blog/recordatorio-y-mensaje-de-confirmacion-de-cita', label: 'Mensaje de confirmación de cita' },
+      { href: '/blog/recordatorio-de-pago-mensajes-de-cobranza', label: 'Mensaje para cobrar una deuda' },
+    ],
     escala:
       'De esas 593 páginas, 35 de cada 100 solo ofrecen el teléfono, y apenas 4 tienen un link con el mensaje ya escrito. Si tu cliente te escribe con un toque, te gana el que contesta primero: tú.',
     traeH: 'Qué trae el kit',
@@ -122,6 +128,12 @@ export const T = {
     herrH: 'Free WhatsApp link and QR code generator',
     herrSub: 'Type your number and the message you want to receive. You get the link and its QR code. Nothing is saved: it all happens in your browser.',
     guia: { href: '/blog/how-to-create-whatsapp-qr-code-for-business', label: 'Guide: how to create a WhatsApp QR code for your business, with 5 ready links' },
+    plantillasH: 'Ready-to-paste WhatsApp messages:',
+    plantillas: [
+      { href: '/blog/quote-follow-up-text-examples', label: 'Quote follow-up text examples' },
+      { href: '/blog/appointment-reminder-text-templates', label: 'Appointment reminder text templates' },
+      { href: '/blog/past-due-invoice-email-collection-letter-template', label: 'Past due invoice messages and collection letter' },
+    ],
     escala:
       'Of those 593 sites, 35 in 100 only offer a phone number, and just 4 have a link with the message already written. When customers can text you in one tap, you get the first word.',
     traeH: 'What the kit includes',

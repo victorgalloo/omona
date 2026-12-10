@@ -225,6 +225,17 @@ export function KitWhatsAppPage({ lang }: { lang: Lang }) {
                 {t.guia.label}
               </Link>
             </p>
+            <p className="mt-3 max-w-[72ch] text-base text-charcoal">
+              {t.plantillasH}{' '}
+              {t.plantillas.map((p, i) => (
+                <span key={p.href}>
+                  {i > 0 ? ' · ' : ''}
+                  <Link href={p.href} className="liga">
+                    {p.label}
+                  </Link>
+                </span>
+              ))}
+            </p>
             <p className="mt-6 max-w-[72ch] text-body leading-[1.5] text-charcoal">{t.escala}</p>
 
             <div className="pt-14">
