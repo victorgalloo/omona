@@ -114,4 +114,4 @@ Use the [free follow-up message generator](/en/quote-follow-up-agent). Pick what
 
 Don't want to keep track yourself? The same page has our follow-up agent, a program that works on its own. Every morning it sends to your WhatsApp who is due today, with their text ready. You send it from your own number. [Included in the digital employee plans, from USD 250 a month](/#planes).
 
-Spanish version: [Mensajes de seguimiento a clientes: 20 ejemplos](/blog/mensajes-de-seguimiento-a-clientes). Related: [Appointment reminder text templates](/en/appointment-reminder-template). Contact: [victor@omona.tech](mailto:victor@omona.tech).
+Spanish version: [Mensajes de seguimiento a clientes: 15 ejemplos](/blog/mensajes-de-seguimiento-a-clientes). Related: [Appointment reminder text templates](/en/appointment-reminder-template). Contact: [victor@omona.tech](mailto:victor@omona.tech).

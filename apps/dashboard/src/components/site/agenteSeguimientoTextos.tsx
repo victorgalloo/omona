@@ -45,7 +45,7 @@ export const T = {
     muestraHeroCap: 'Muestra real · lo que te llega cada mañana',
     muestraHeroMas: (n: number) => `y ${n} más en la lista de hoy ↓`,
     pedir: 'Pedir mi agente',
-    guia: { href: '/blog/mensajes-de-seguimiento-a-clientes', label: '¿Te dejaron en visto? Guía con los 20 mensajes y el día de cada uno' },
+    guia: { href: '/blog/mensajes-de-seguimiento-a-clientes', label: 'Mensajes de seguimiento a clientes: 15 ejemplos según lo que pasó, con el día de cada uno' },
     herrLiga: 'Escribe tus mensajes gratis ↓',
     herrH: 'Gratis: escribe tus mensajes de seguimiento a clientes',
     herrSub:
