@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="6.2 veces más búsquedas en un año. De 8 páginas del top 10 que se dejan leer, ninguna trae un mensaje para cobrarle a un amigo. Calendario de esta guía: 3 días antes, el día que vence, día 7, día 15 y último aviso con carta el día 30.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="«Mensaje de recordatorio de pago»: 10.7 veces más búsquedas en un año, de 230 a 2,470. De las 10 primeras páginas de Google México, ninguna trae un mensaje para la promesa de pago incumplida. Calendario de esta guía: 3 días antes, el día que vence, día 7, día 15 y último aviso con carta el día 30.">
 <rect width="920" height="330" fill="#ffffff"/>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#171717">
-<text x="32" y="36" font-size="11" fill="#666666" letter-spacing="0.06em">BÚSQUEDAS EN GOOGLE MÉXICO · «MENSAJE PARA COBRAR UNA DEUDA»</text>
+<text x="32" y="36" font-size="11" fill="#666666" letter-spacing="0.06em">BÚSQUEDAS EN GOOGLE MÉXICO · «MENSAJE DE RECORDATORIO DE PAGO»</text>
 <line x1="32" y1="50" x2="888" y2="50" stroke="#ebebeb" stroke-width="1"/>
-<text x="32" y="88" font-size="24" font-weight="600" font-family="system-ui, -apple-system, sans-serif">6.2 veces más búsquedas en un año</text>
+<text x="32" y="88" font-size="24" font-weight="600" font-family="system-ui, -apple-system, sans-serif">10.7 veces más búsquedas en un año</text>
 <text x="32" y="134" font-size="12" fill="#666666">JUL A SEP 2025</text>
-<rect x="190" y="120" width="84" height="20" fill="#c9c9c9"/>
-<text x="284" y="135" font-size="14" font-family="system-ui, -apple-system, sans-serif">90</text>
+<rect x="190" y="120" width="48" height="20" fill="#c9c9c9"/>
+<text x="248" y="135" font-size="14" font-family="system-ui, -apple-system, sans-serif">230</text>
 <text x="32" y="174" font-size="12" fill="#666666">JUL A SEP 2026</text>
 <rect x="190" y="160" width="520" height="20" fill="#171717"/>
-<text x="720" y="175" font-size="14" font-weight="600" font-family="system-ui, -apple-system, sans-serif">560</text>
+<text x="720" y="175" font-size="14" font-weight="600" font-family="system-ui, -apple-system, sans-serif">2,470</text>
 <line x1="32" y1="206" x2="888" y2="206" stroke="#ebebeb" stroke-width="1"/>
-<text x="32" y="236" font-size="14" font-family="system-ui, -apple-system, sans-serif">De 8 páginas del top 10 que se dejan leer, ninguna trae un mensaje para cobrarle a un amigo.</text>
+<text x="32" y="236" font-size="14" font-family="system-ui, -apple-system, sans-serif">De las 10 primeras páginas, ninguna trae un mensaje para quien prometió una fecha y no pagó.</text>
 <text x="32" y="260" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#4d4d4d">Calendario de esta guía: 3 días antes, el día que vence, día 7, día 15 y último aviso con carta el día 30.</text>
 <text x="32" y="306" font-size="11" fill="#666666">Fuente: Google Ads vía OpenSEO y top 10 de Google México, leídos el 9-dic-2026. omona.tech</text>
 </g></svg>

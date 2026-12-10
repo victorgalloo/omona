@@ -102,7 +102,7 @@ If your customer writes in Spanish, collect in Spanish. This is the same schedul
 | 15 días después | Hola Rosa Martínez, la factura INV-2017 por $2,450.00 lleva 15 días vencida. Si pagarla completa ahora se te complica, la podemos dividir en dos pagos: $1,225.00 esta semana y $1,225.00 en 15 días. ¿Te funciona? |
 | 30 días después | Hola Rosa Martínez, este es mi último aviso sobre la factura INV-2017 por $2,450.00, vencida desde el martes 17 de noviembre. Te mando la carta de cobranza con el detalle. Te pido que me contestes antes del jueves 24 de diciembre para acordar cómo la resolvemos. |
 
-The full Spanish guide, with the broken-promise message and the letter in Spanish, is here: [Mensaje para cobrar una deuda: 10 ejemplos](/blog/recordatorio-de-pago-mensajes-de-cobranza).
+The full Spanish guide, with the broken-promise message and the letter in Spanish, is here: [Mensaje de recordatorio de pago: 10 ejemplos](/blog/recordatorio-de-pago-mensajes-de-cobranza).
 
 ## 7. What never to write
 
@@ -126,4 +126,4 @@ Use the [free invoice reminder tool](/en/invoice-reminder-agent). Type your cust
 
 Don't want to keep track yourself? On the same page is our invoice reminder agent, a program that works on its own. Every morning it sends to your WhatsApp who to remind today, with the message ready; you tap send from your own number. You don't install anything: we set it up and watch it every day. [Included in the digital employee plans, from USD 250 a month](/#planes).
 
-Spanish version: [Mensaje para cobrar una deuda: 10 ejemplos](/blog/recordatorio-de-pago-mensajes-de-cobranza). Related: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples). Contact: [victor@omona.tech](mailto:victor@omona.tech).
+Spanish version: [Mensaje de recordatorio de pago: 10 ejemplos](/blog/recordatorio-de-pago-mensajes-de-cobranza). Related: [Quote follow up: 20 text examples](/blog/quote-follow-up-text-examples). Contact: [victor@omona.tech](mailto:victor@omona.tech).

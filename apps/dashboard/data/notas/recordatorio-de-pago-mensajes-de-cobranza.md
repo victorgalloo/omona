@@ -1,17 +1,17 @@
 ---
-title: Mensaje para cobrar una deuda: 10 ejemplos
-description: 10 mensajes para cobrar una deuda por WhatsApp, listos para copiar: amable, formal, a un amigo, promesa incumplida y último aviso con carta de cobranza.
+title: Mensaje de recordatorio de pago: 10 ejemplos
+description: 10 mensajes de recordatorio de pago por WhatsApp para copiar: antes de que venza, para cobrar una deuda, formal, a un amigo y último aviso con carta.
 date: 2026-12-05
 updated: 2026-12-09
-tags: mensaje para cobrar una deuda, mensaje formal para cobrar una deuda, cobrar una deuda a un amigo, recordatorio de pago por whatsapp, carta de cobranza ejemplo
+tags: mensaje de recordatorio de pago, recordatorio de pago, mensaje para cobrar una deuda, mensaje formal para cobrar una deuda, cobrar una deuda a un amigo, recordatorio de pago por whatsapp, carta de cobranza ejemplo
 image: /blog/recordatorio-de-pago-mensajes-de-cobranza/calendario-de-cobranza.svg
-imageAlt: En Google México, «mensaje para cobrar una deuda» pasó de 90 búsquedas de julio a septiembre de 2025 a 560 en esos meses de 2026. De las 8 páginas del top 10 que se dejan leer, ninguna trae un mensaje para cobrarle a un amigo o familiar
+imageAlt: En Google México, «mensaje de recordatorio de pago» pasó de 230 búsquedas de julio a septiembre de 2025 a 2,470 en esos meses de 2026. De las 10 páginas que Google México muestra primero, ninguna trae un mensaje para el cliente que prometió una fecha y no pagó
 lang: es
 alternate: past-due-invoice-email-collection-letter-template
 faq: si
 ---
 
-# Mensaje para cobrar una deuda por WhatsApp: 10 ejemplos amables y formales, día por día
+# Mensaje de recordatorio de pago y para cobrar una deuda por WhatsApp: 10 ejemplos, día por día
 
 **El mensaje que vienes a buscar.** Mándalo el día que vence, si todavía no te pagan:
 
@@ -19,13 +19,13 @@ faq: si
 
 Si a los 7 días no paga, le pides una fecha. A los 15, le ofreces dos pagos. A los 30, el último aviso con una carta. Abajo están los 10, por situación.
 
-**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensaje para cobrar una deuda» se buscó **560 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **90**: **6.2 veces más** en un año. Abrimos las páginas que Google México muestra primero. De las 8 que se dejan leer, **ninguna** trae un mensaje para cobrarle a un amigo o familiar, y Google lo sugiere al escribir la búsqueda. Solo 2 traen uno para el cliente que prometió una fecha y no pagó. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
+**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensaje de recordatorio de pago» se buscó **2,470 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **230**: **10.7 veces más** en un año. «Mensaje para cobrar una deuda» pasó de 90 a 560. Abrimos las 10 páginas que Google México muestra primero para «mensaje de recordatorio de pago». **Ninguna** trae un mensaje para el cliente que prometió una fecha y no pagó, ni uno para cobrarle a un amigo. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
 
 Y no es raro que te deban. En México, el **27.5 %** de las empresas tiene facturas atrasadas. El atraso promedio es de **57 días** ([Asociación de Emprendedores de México, Radiografía del Emprendimiento 2026](https://asem.mx/wp-content/uploads/2026/11/REM2026_infografia_completa_v9.pdf)).
 
-![Búsquedas de «mensaje para cobrar una deuda» en Google México: 90 de julio a septiembre de 2025 y 560 en los mismos meses de 2026](/blog/recordatorio-de-pago-mensajes-de-cobranza/calendario-de-cobranza.svg)
+![Búsquedas de «mensaje de recordatorio de pago» en Google México: 230 de julio a septiembre de 2025 y 2,470 en los mismos meses de 2026](/blog/recordatorio-de-pago-mensajes-de-cobranza/calendario-de-cobranza.svg)
 
-## ¿Cuándo mandar cada mensaje de cobranza?
+## ¿Cuándo mandar cada recordatorio de pago?
 
 Cobra en cinco pasos y sin amenazas: 3 días antes, el día que vence, a los 7, a los 15 y a los 30 días. Un solo mensaje por deuda al día, nunca en domingo y de 8 de la mañana a 8 de la noche.
 
@@ -40,9 +40,9 @@ Cobra en cinco pasos y sin amenazas: 3 días antes, el día que vence, a los 7, 
 
 En cuanto pague, pida hablar contigo o te diga que ya no le escribas, paras.
 
-## Recordatorio de pago amable antes de que venza
+## ¿Cómo recordar un pago amablemente? Antes de que venza
 
-Tres días antes, sin sonar a cobro: suena a buen servicio.
+Tres días antes, con la fecha y el monto, sin sonar a cobro: suena a buen servicio.
 
 > Hola [nombre], te recuerdo que el pago de [concepto o factura] por [monto] vence el [día y fecha]. Si ya lo tienes programado, ignora este mensaje. ¡Gracias!
 
@@ -136,7 +136,7 @@ La cobranza agresiva es la que presiona con miedo o vergüenza en vez de pedir u
 
 **¿Cómo cobrar amablemente a un cliente?** Avisa antes de que venza y pide una fecha, no una disculpa. Cada mensaje dice qué se debe, cuánto y desde cuándo, y ofrece los datos para pagar. Si se complica, ofrécele dividirlo en dos pagos. Amable no es suave: es claro, a su hora y sin amenazas.
 
-**¿Cómo hacer un mensaje para cobrar?** Usa cuatro partes. Saludo con su nombre. Qué se debe (concepto o factura), cuánto y desde cuándo. Y una pregunta fácil de contestar: «¿me confirmas en qué fecha lo pagas?». Firma con tu nombre y tu negocio. Sin culpas, sin mayúsculas y sin amenazas. Un mensaje por deuda al día.
+**¿Cómo escribir un mensaje de recordatorio de pago?** Usa cuatro partes. Saludo con su nombre. Qué se debe (concepto o factura), cuánto y desde cuándo. Y una pregunta fácil de contestar: «¿me confirmas en qué fecha lo pagas?». Firma con tu nombre y tu negocio. Sin culpas, sin mayúsculas y sin amenazas. Un mensaje por deuda al día.
 
 **¿Cómo redactar un documento para cobrar una deuda?** Es una carta de cobranza. Lleva lugar y fecha, asunto, a quién va, qué se debe y desde cuándo. Luego, qué le pides (pagar o contestar) y un plazo de 7 días. Cierra con que si ya pagó, mande el comprobante. Arriba hay una carta lista para copiar. Mándala en PDF y guarda la conversación.
 
@@ -146,8 +146,8 @@ La cobranza agresiva es la que presiona con miedo o vergüenza en vez de pedir u
 
 ## Qué medimos y sus límites
 
-- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 20, 40 y 30 (90). Los mismos meses de 2026: 140, 210 y 210 (560). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 210. Hoy promedia 140 al mes. Google redondea y no reporta por debajo de unas 10 búsquedas al mes. «Mensaje para cobrar una deuda a un amigo» sale en el autocompletado de Google; su volumen aparte no lo medimos.
-- **Las 10 primeras páginas.** Las de Google México para «mensaje para cobrar una deuda» el 9 de diciembre de 2026. Se dejaron leer 8: una no tiene página propia y otra es la ficha de un libro que no pudimos identificar. Ninguna trae un mensaje para cobrarle a un amigo o familiar; 2 traen uno para la promesa de pago incumplida. Revisamos a mano cada hallazgo. Google cambia sus resultados cada día: es una foto de ese día.
+- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. «Mensaje de recordatorio de pago»: julio, agosto y septiembre de 2025, 90, 70 y 70 (230). Los mismos meses de 2026: 590, 880 y 1,000 (2,470). Octubre de 2026 marcó 1,000. Hoy promedia 590 al mes. «Recordatorio de pago», sola, promedia 720 y no subió (2,030 contra 1,900). «Mensaje para cobrar una deuda»: 20, 40 y 30 (90) contra 140, 210 y 210 (560); promedia 140 al mes. Google redondea y no reporta por debajo de unas 10 búsquedas al mes. «Mensaje para cobrar una deuda a un amigo» sale en el autocompletado de Google; su volumen aparte no lo medimos.
+- **Las 10 primeras páginas.** Las de Google México para «mensaje de recordatorio de pago» el 9 de diciembre de 2026: se dejaron leer las 10. Ninguna trae un mensaje para la promesa de pago incumplida ni para cobrarle a un amigo o familiar, y ninguna trae una carta de cobranza. Para «mensaje para cobrar una deuda» se dejaron leer 8 de 10: ninguna trae el del amigo y 2 traen el de la promesa. Revisamos a mano cada hallazgo. Google cambia sus resultados cada día: es una foto de ese día.
 - **El 27.5 % y los 57 días** no son nuestros. Son de la encuesta de la Asociación de Emprendedores de México a 3,985 personas que emprenden (junio a agosto de 2026). La abrimos el 9 de diciembre de 2026.
 
 ## Siguiente paso: tus recordatorios con el nombre de tu cliente

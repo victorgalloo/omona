@@ -50,7 +50,7 @@ export const T = {
     plantillas: [
       { href: '/blog/mensajes-de-seguimiento-a-clientes', label: 'Mensajes de seguimiento a clientes' },
       { href: '/blog/recordatorio-y-mensaje-de-confirmacion-de-cita', label: 'Mensaje de confirmación de cita' },
-      { href: '/blog/recordatorio-de-pago-mensajes-de-cobranza', label: 'Mensaje para cobrar una deuda' },
+      { href: '/blog/recordatorio-de-pago-mensajes-de-cobranza', label: 'Mensaje de recordatorio de pago' },
     ],
     escala:
       'De esas 593 páginas, 35 de cada 100 solo ofrecen el teléfono, y apenas 4 tienen un link con el mensaje ya escrito. Si tu cliente te escribe con un toque, te gana el que contesta primero: tú.',
