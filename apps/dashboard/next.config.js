@@ -90,7 +90,7 @@ const nextConfig = {
     return {
       beforeFiles: [
         { source: '/', has: pideMarkdown, destination: '/md' },
-        { source: '/:ruta((?!_next/|api/|ingest/|md/|md$)[^.]+)', has: pideMarkdown, destination: '/md/:ruta' },
+        { source: '/:ruta((?!_next/|api/|ingest/|mcp(?:/|$)|md/|md$)[^.]+)', has: pideMarkdown, destination: '/md/:ruta' },
       ],
       afterFiles: [
         { source: '/ingest/static/:path*', destination: 'https://us-assets.i.posthog.com/static/:path*' },
@@ -152,10 +152,21 @@ const nextConfig = {
         ],
       },
       {
-        // Páginas: la misma URL da HTML o Markdown según `Accept` (ver rewrites). Se repiten las
-        // cabeceras que Next ya pone en Vary para no pisarlas.
-        source: '/:ruta((?!_next/|api/|ingest/)[^.]*)',
-        headers: [{ key: 'Vary', value: 'RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept' }],
+        // Descubrimiento para agentes (RFC 8288 + RFC 9727 §3): la portada apunta al catálogo de
+        // API, la descripción OpenAPI, la guía de uso, el manifiesto ARD y /llms.txt. Todo existe.
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: [
+              '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+              '</openapi.json>; rel="service-desc"; type="application/json"',
+              '</.well-known/agent-skills/omona-checkers/SKILL.md>; rel="service-doc"; type="text/markdown"',
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+              '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+            ].join(', '),
+          },
+        ],
       },
       {
         // Presentación para inversionistas: liga directa, sin enlazar desde el sitio y fuera de buscadores.
