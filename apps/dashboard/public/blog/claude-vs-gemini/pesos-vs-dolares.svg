@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="Precio al mes de Claude en dólares y de Gemini en pesos, del plan gratis al plan alto, según sus páginas del 9 de diciembre de 2026">
+<rect width="920" height="500" fill="#ffffff"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d1d1f">
+<text x="32" y="36" font-size="10.5" fill="#666666" letter-spacing="0.04em">CLAUDE VS GEMINI · PRECIO AL MES PUBLICADO · 9 DIC 2026</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="82" font-size="15" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">Gemini publica en pesos. Claude, en dólares y sin impuestos.</text>
+<text x="250" y="120" font-size="10.5" fill="#666666" letter-spacing="0.04em">GEMINI (GOOGLE) · MXN</text>
+<text x="590" y="120" font-size="10.5" fill="#666666" letter-spacing="0.04em">CLAUDE (ANTHROPIC) · USD</text>
+<text x="32" y="178" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">Gratis</text>
+<rect x="250" y="152" width="320" height="42" rx="4" fill="#f0f0f0"/>
+<text x="266" y="178" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#1d1d1f">MXN 0</text>
+<rect x="590" y="152" width="298" height="42" rx="4" fill="#1d1d1f"/>
+<text x="606" y="178" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#ffffff">USD 0</text>
+<text x="32" y="260" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">Paga, básico</text>
+<rect x="250" y="234" width="320" height="42" rx="4" fill="#f0f0f0"/>
+<text x="266" y="260" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#1d1d1f">AI Plus MXN 99 · AI Pro MXN 395</text>
+<rect x="590" y="234" width="298" height="42" rx="4" fill="#1d1d1f"/>
+<text x="606" y="260" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#ffffff">Pro USD 20 (17 con pago anual)</text>
+<text x="32" y="342" font-size="14" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f" font-weight="600">Paga, alto</text>
+<rect x="250" y="316" width="320" height="42" rx="4" fill="#f0f0f0"/>
+<text x="266" y="342" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#1d1d1f">AI Ultra desde MXN 1,999</text>
+<rect x="590" y="316" width="298" height="42" rx="4" fill="#1d1d1f"/>
+<text x="606" y="342" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="start" fill="#ffffff">Max USD 100 · Ultra USD 200</text>
+<line x1="32" y1="400" x2="888" y2="400" stroke="#d6d6d6" stroke-width="1"/>
+<text x="32" y="432" font-size="13" font-family="system-ui, -apple-system, sans-serif" text-anchor="start" fill="#1d1d1f">Gemini en dólares y Claude en pesos: sus páginas no lo muestran.</text>
+<text x="32" y="466" font-size="10.5" fill="#666666" letter-spacing="0.04em">FUENTES: GEMINI.GOOGLE/SUBSCRIPTIONS (MÉXICO) · CLAUDE.COM/PRICING · OMONA.TECH</text>
+</g></svg>

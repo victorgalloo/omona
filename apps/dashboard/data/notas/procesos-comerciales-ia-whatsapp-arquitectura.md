@@ -74,4 +74,6 @@ La IA no reemplaza el criterio comercial en cierres consultivos: **le quita al v
 - [ ] **Enlace de WhatsApp con contexto:** que cada botón de tu sitio indique desde dónde escribe la persona.
 - [ ] **Ficha cerrada de hechos:** qué datos sí puede afirmar el asistente y cuáles requieren cotización humana.
 - [ ] **Regla de 1 pregunta por mensaje** y pase inmediato cuando el cliente pide a una persona.
+- [ ] **Permiso antes de escribir:** que el cliente aceptó tus mensajes y puede darse de baja fácil; si no, terminas con el [WhatsApp bloqueado por spam](/blog/whatsapp-bloqueado-por-spam).
+- [ ] **Modelo elegido por tarea y costo:** compara [ChatGPT vs Claude](/blog/chatgpt-vs-claude) y [Claude vs Gemini](/blog/claude-vs-gemini) con tu encargo más repetido.
 - [ ] **Dominio y agente blindados:** correo empresarial con SPF/DMARC activo (puedes revisarlo en 2 segundos en nuestro [diagnóstico gratuito de dominio](/#diagnostico)) y credenciales fuera del código.
