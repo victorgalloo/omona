@@ -1,119 +1,159 @@
 ---
-title: "Recordatorio de pago: 6 mensajes para cobrar"
-description: "¿Te deben y te da pena cobrar? Recordatorio de pago por WhatsApp: 6 mensajes de cobranza listos, con el día de cada uno y la carta del día 30."
+title: Mensaje para cobrar una deuda: 10 ejemplos
+description: 10 mensajes para cobrar una deuda por WhatsApp, listos para copiar: amable, formal, a un amigo, promesa incumplida y último aviso con carta de cobranza.
 date: 2026-12-05
-updated: 2026-12-05
-tags: recordatorio de pago, mensaje de cobranza, mensajes de cobranza por whatsapp, como cobrar a un cliente que no paga, carta de cobranza
+updated: 2026-12-09
+tags: mensaje para cobrar una deuda, mensaje formal para cobrar una deuda, cobrar una deuda a un amigo, recordatorio de pago por whatsapp, carta de cobranza ejemplo
 image: /blog/recordatorio-de-pago-mensajes-de-cobranza/calendario-de-cobranza.svg
-imageAlt: "Calendario de cobranza por WhatsApp: aviso amable 3 días antes, aviso el día que vence, a los 7 días pides fecha, a los 15 ofreces dos pagos y a los 30 último aviso con carta. De 16 guías de cobranza de Google México, solo 1 trae un mensaje para cuando el cliente prometió una fecha y no pagó"
+imageAlt: En Google México, «mensaje para cobrar una deuda» pasó de 90 búsquedas de julio a septiembre de 2025 a 560 en esos meses de 2026. De las 8 páginas del top 10 que se dejan leer, ninguna trae un mensaje para cobrarle a un amigo o familiar
 lang: es
 alternate: past-due-invoice-email-collection-letter-template
+faq: si
 ---
 
-# Te deben y te da pena cobrar: recordatorio de pago y mensajes de cobranza por WhatsApp, día por día
+# Mensaje para cobrar una deuda por WhatsApp: 10 ejemplos amables y formales, día por día
 
-**Respuesta corta:** te da pena cobrar y el cliente deja pasar la fecha. Solo 1 de cada 16 guías de cobranza que Google México muestra primero trae un mensaje para cuando te dijo «el viernes te pago» y no pagó. Aquí va completo, con ese caso incluido. Cobra en cinco pasos y sin amenazas. Manda un aviso amable 3 días antes y otro el día que vence. A los 7 días, pídele una fecha. A los 15, ofrécele dos pagos. A los 30, mándale el último aviso con una carta. Abajo están los 6 mensajes listos, con el día de cada uno.
+**El mensaje que vienes a buscar.** Mándalo el día que vence, si todavía no te pagan:
 
-Por qué urge: en México, el **27.5 %** de las empresas tiene facturas atrasadas. El atraso promedio es de **57 días** ([Asociación de Emprendedores de México, Radiografía del Emprendimiento 2026](https://asem.mx/wp-content/uploads/2026/11/REM2026_infografia_completa_v9.pdf)). Casi dos meses con tu dinero en otra bolsa.
+> Hola [nombre], hoy vence el pago de [concepto o factura] por [monto]. Si te sirve, te paso otra vez los datos para pagar. ¿Te los mando?
 
-![Calendario de cobranza: 3 días antes, el día que vence, día 7, día 15 y día 30](/blog/recordatorio-de-pago-mensajes-de-cobranza/calendario-de-cobranza.svg)
+Si a los 7 días no paga, le pides una fecha. A los 15, le ofreces dos pagos. A los 30, el último aviso con una carta. Abajo están los 10, por situación.
 
-## 1. Cómo cobrar a un cliente que no paga sin perderlo
+**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensaje para cobrar una deuda» se buscó **560 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **90**: **6.2 veces más** en un año. Abrimos las páginas que Google México muestra primero. De las 8 que se dejan leer, **ninguna** trae un mensaje para cobrarle a un amigo o familiar, y Google lo sugiere al escribir la búsqueda. Solo 2 traen uno para el cliente que prometió una fecha y no pagó. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
 
-1. **No es personal.** Casi siempre al cliente se le pasó, está esperando que le paguen a él o no tiene a la mano los datos para pagarte.
-2. **Avisa antes de que venza.** Un mensaje amable 3 días antes evita muchos atrasos. No suena a cobro: suena a buen servicio.
-3. **Pide una fecha, no una disculpa.** «¿Me confirmas en qué fecha la vas a pagar?» se contesta fácil. «¿Por qué no me has pagado?» no.
-4. **Ofrece dividirlo.** A los 15 días, dos pagos de la mitad cobran más que esperar el total que no llega.
-5. **Nunca amenaces.** Ni buró, ni abogado, ni «última oportunidad». Las amenazas no cobran más rápido y sí te hacen perder al cliente.
-6. **Deja todo por escrito.** Cada mensaje dice la factura, el monto y la fecha. Si un día hay que aclarar algo, ahí está.
+Y no es raro que te deban. En México, el **27.5 %** de las empresas tiene facturas atrasadas. El atraso promedio es de **57 días** ([Asociación de Emprendedores de México, Radiografía del Emprendimiento 2026](https://asem.mx/wp-content/uploads/2026/11/REM2026_infografia_completa_v9.pdf)).
 
-## 2. El calendario: cuándo mandar cada recordatorio de pago
+![Búsquedas de «mensaje para cobrar una deuda» en Google México: 90 de julio a septiembre de 2025 y 560 en los mismos meses de 2026](/blog/recordatorio-de-pago-mensajes-de-cobranza/calendario-de-cobranza.svg)
+
+## ¿Cuándo mandar cada mensaje de cobranza?
+
+Cobra en cinco pasos y sin amenazas: 3 días antes, el día que vence, a los 7, a los 15 y a los 30 días. Un solo mensaje por deuda al día, nunca en domingo y de 8 de la mañana a 8 de la noche.
 
 | Cuándo | Qué mandas | Para qué |
 |---|---|---|
-| 3 días antes | Aviso amable | Que la tenga en su agenda |
-| El día que vence | Aviso del día | Le ofreces otra vez los datos para pagar |
+| 3 días antes | Aviso amable | Que lo tenga en su agenda |
+| El día que vence | Aviso del día | Le das otra vez los datos para pagar |
 | 7 días después | Mensaje firme | Le pides una fecha de pago |
-| 15 días después | Propuesta de pagos | Le ofreces dividirla en dos pagos |
-| 30 días después | Último aviso y carta de cobranza | Le pides que te conteste en 7 días |
-| Si prometió una fecha y no pagó | Aviso de la promesa | Le recuerdas lo que quedaron, al día hábil siguiente |
+| 15 días después | Propuesta de pagos | Le ofreces dividirlo en dos |
+| 30 días después | Último aviso y carta | Le pides que conteste en 7 días |
+| Si prometió fecha y no pagó | Aviso de la promesa | Le recuerdas lo que quedaron |
 
-Tres reglas más: **nunca en domingo** (pásalo al lunes), **solo entre las 8 de la mañana y las 8 de la noche**, y **un solo mensaje por factura al día**. En cuanto pague, pida hablar contigo o te diga que ya no le escribas, paras.
+En cuanto pague, pida hablar contigo o te diga que ya no le escribas, paras.
 
-## 3. Seis mensajes de cobranza por WhatsApp, listos para copiar
+## Recordatorio de pago amable antes de que venza
 
-Estos mensajes salen tal cual de nuestra [herramienta gratis de recordatorio de pago](/agente-recordatorio-de-pago), sin retoques. El negocio es ficticio: Refaccionaria Los Treviño, en Monterrey. El cliente es Talleres Peña, con la factura F-1120 por $7,640.50 que vencía el lunes 2 de noviembre. Cada mensaje termina con la firma: «— Rogelio, Refaccionaria Los Treviño». Cambia los nombres, el folio y el monto, y listo.
+Tres días antes, sin sonar a cobro: suena a buen servicio.
 
-| Cuándo | Mensaje |
-|---|---|
-| 3 días antes (viernes 30 de octubre) | Hola Talleres Peña, te recuerdo que la factura F-1120 por $7,640.50 vence el lunes 2 de noviembre. Si ya la tienes programada, ignora este mensaje. ¡Gracias! |
-| El día que vence (lunes 2 de noviembre) | Hola Talleres Peña, hoy vence la factura F-1120 por $7,640.50. Si te sirve, te paso otra vez los datos para pagar. ¿Te los mando? |
-| 7 días después (lunes 9 de noviembre) | Hola Talleres Peña, la factura F-1120 por $7,640.50 venció el lunes 2 de noviembre y lleva 7 días sin pago. ¿Me confirmas en qué fecha la vas a pagar? |
-| 15 días después (martes 17 de noviembre) | Hola Talleres Peña, la factura F-1120 por $7,640.50 lleva 15 días vencida. Si pagarla completa ahora se te complica, la podemos dividir en dos pagos: $3,820.25 esta semana y $3,820.25 en 15 días. ¿Te funciona? |
-| 30 días después (miércoles 2 de diciembre) | Hola Talleres Peña, este es mi último aviso sobre la factura F-1120 por $7,640.50, vencida desde el lunes 2 de noviembre. Te mando la carta de cobranza con el detalle. Te pido que me contestes antes del miércoles 9 de diciembre para acordar cómo la resolvemos. |
+> Hola [nombre], te recuerdo que el pago de [concepto o factura] por [monto] vence el [día y fecha]. Si ya lo tienes programado, ignora este mensaje. ¡Gracias!
 
-Y el sexto, para el cliente que te prometió una fecha y no cumplió (otro cliente del mismo negocio, que quedó en pagar el martes 1 de diciembre):
+Úsalo con todos los clientes a crédito. No lo uses si ya pagó por adelantado una parte: menciónala.
 
-| Cuándo | Mensaje |
-|---|---|
-| Al día hábil siguiente de la promesa | Hola Grupo Muñoz Transportes, quedamos en que el martes 1 de diciembre pagabas la factura F-1151 por $18,900.00 y todavía no la veo. ¿Me confirmas si ya salió el pago? |
+## Mensaje para cobrar una deuda vencida: pide una fecha
 
-## 4. Si te prometió una fecha y no pagó
+A los 7 días, pide una fecha, no una disculpa. «¿Me confirmas en qué fecha?» se contesta fácil; «¿por qué no has pagado?», no.
 
-Es el caso que más molesta y el que casi ninguna guía resuelve. Haz esto:
+> Hola [nombre], el pago de [concepto o factura] por [monto] venció el [fecha] y lleva 7 días pendiente. ¿Me confirmas en qué fecha lo vas a pagar?
 
-1. **Cuando te dé la fecha, anótala.** «Quedamos en que el martes 1 de diciembre» es tu mejor herramienta.
-2. **Hasta esa fecha, no le escribas.** Ya te dio su palabra: dale chance.
-3. **Al día hábil siguiente, un solo mensaje.** Le recuerdas lo que quedaron y le preguntas si ya salió el pago. Sin reclamo: a veces el pago sí salió y no lo has visto.
-4. **Si no contesta, sigue el calendario.** Le toca el siguiente paso que le faltaba (el de 15 o el de 30 días).
+Úsalo cuando el aviso del día no tuvo respuesta. No lo uses el mismo día que vence: todavía es pronto.
 
-## 5. La carta de cobranza del día 30
+## ¿Cómo cobrar a un cliente que no quiere pagar? Ofrécele dividirlo
 
-El último aviso va con una carta. No es amenaza: es un resumen claro de lo que debe, desde cuándo y qué le pides. Esta es la que sale de la herramienta para el mismo ejemplo:
+A los 15 días, ofrécele pagar en dos partes. Dos pagos de la mitad cobran más que esperar un total que no llega.
 
-> 2 de diciembre de 2026
+> Hola [nombre], el pago de [concepto o factura] por [monto] lleva 15 días vencido. Si pagarlo completo ahora se te complica, lo podemos dividir en dos: [mitad] esta semana y [mitad] en 15 días. ¿Te funciona?
+
+Úsalo con clientes que sí contestan pero no pagan. No lo uses si ya aceptó un plan y no lo cumplió: ahí va el de la promesa.
+
+## Si te prometió una fecha y no pagó
+
+Al día hábil siguiente de la fecha que te dio, un solo mensaje. Le recuerdas lo que quedaron, sin reclamo: a veces el pago sí salió y no lo has visto.
+
+> Hola [nombre], quedamos en que el [día y fecha] pagabas [concepto o factura] por [monto] y todavía no lo veo. ¿Me confirmas si ya salió el pago?
+
+Úsalo cuando anotaste la fecha que te dio. No le escribas antes de esa fecha: ya te dio su palabra.
+
+## Mensaje formal para cobrar una deuda (de usted)
+
+Con empresas o con clientes que te hablan de usted: los mismos datos, en tono de oficio.
+
+> Buenos días, [nombre]. Le escribo por [factura o concepto] por [monto], con vencimiento el [fecha]. A la fecha no tenemos registrado su pago. ¿Me podría indicar en qué fecha lo tiene programado? Si ya lo realizó, le agradezco que me comparta el comprobante.
+
+Úsalo con quien paga por áreas de compras o de cuentas por pagar. No lo uses con un cliente de confianza: suena a pleito.
+
+## Mensaje para cobrar una deuda a un amigo o familiar
+
+Corto, con el monto, sin culpas y con una salida fácil. La amistad pesa más que la deuda: pídele una fecha, no una explicación.
+
+> Hola [nombre], ¿cómo estás? Te escribo por los [monto] que te presté el [fecha]. Sé que a veces se complica. ¿Me dices para cuándo puedes, aunque sea en dos partes?
+
+Úsalo una vez, y si no contesta, una más a la semana. No lo mandes en un grupo ni le cuentes a otros: la deuda es solo entre ustedes.
+
+## Cliente que siempre paga tarde
+
+No esperes a que se atrase: avísale antes y quédate con su fecha real de pago.
+
+> Hola [nombre], para organizarme: ¿qué día de la semana sueles programar tus pagos? Así te mando el aviso un día antes y no te escribo de más.
+
+Úsalo con quien paga bien pero siempre tarde. No lo uses con quien ya debe más de 30 días: sigue el calendario.
+
+## Último aviso y carta de cobranza (día 30)
+
+A los 30 días, último aviso por mensaje y una carta con el resumen. No es amenaza: dice qué debe, desde cuándo y qué le pides.
+
+**Mensaje del día 30:**
+
+> Hola [nombre], este es mi último aviso por [concepto o factura] por [monto], vencido desde el [fecha]. Te mando la carta de cobranza con el detalle. Te pido que me contestes antes del [fecha + 7 días] para acordar cómo lo resolvemos.
+
+**Carta de cobranza (ejemplo para copiar):**
+
+> [Ciudad], [fecha]
 >
-> Asunto: Carta de cobranza · factura F-1120
+> Asunto: Carta de cobranza · [factura o concepto]
 >
-> Estimado(a) Talleres Peña:
+> Estimado(a) [nombre]:
 >
-> Le escribo por la factura F-1120 por $7,640.50, que venció el 2 de noviembre de 2026. A la fecha de esta carta lleva 30 días vencida y no tenemos registrado su pago.
+> Le escribo por [factura o concepto] por [monto], que venció el [fecha]. A la fecha de esta carta lleva 30 días vencida y no tenemos registrado su pago.
 >
-> Le pido una de estas dos cosas antes del 9 de diciembre de 2026:
-> 1. Pagar el total de $7,640.50, o
-> 2. Contestarme para acordar una fecha de pago o dividirlo en pagos.
+> Le pido una de estas dos cosas antes del [fecha + 7 días]. Pagar el total de [monto]. O contestarme para acordar una fecha o dividirlo en pagos.
 >
 > Si ya hizo el pago, le agradezco que me mande el comprobante y dé por atendida esta carta.
 >
-> Atentamente,
-> Rogelio, Refaccionaria Los Treviño
+> Atentamente, [tu nombre y tu negocio]
 
-Mándala por correo o como PDF en el mismo chat. Si no contesta en esos 7 días, ya no es tema de mensajes: es momento de que tú le llames o de pedir consejo a quien lleve tus cuentas.
+Mándala en PDF por el mismo chat o por correo. Si no contesta en esos 7 días, ya no es tema de mensajes: llámale tú o pide consejo a quien lleve tus cuentas.
 
-## 6. Lo que nunca debes escribir
+## ¿Qué es la cobranza agresiva y qué no debes escribir?
 
-- **Amenazas:** buró de crédito, demanda, abogado, embargo, juicio, «despacho de cobranza».
-- **«Última oportunidad»** o cualquier frase que suene a ultimátum.
-- **Nada de su familia** ni de su trabajo, ni escribirle a otras personas sobre su deuda.
-- **Promesas que no puedes cumplir**, como descuentos que no vas a dar.
-- **Mensajes de noche o en domingo.** Cobrar a las 11 de la noche se siente como acoso.
+La cobranza agresiva es la que presiona con miedo o vergüenza en vez de pedir una fecha. No cobra más rápido y sí te hace perder al cliente. Evita:
 
-Nuestra herramienta no deja pasar un mensaje con esas palabras.
+- **Amenazas:** buró de crédito, demanda, abogado, embargo, «despacho de cobranza».
+- **«Última oportunidad»** o cualquier ultimátum que no vas a cumplir.
+- **Escribirle a su familia o su trabajo**, o exhibir la deuda en un grupo o en redes.
+- **Mensajes de noche o en domingo**, o varios al día.
+- **Insultos o sarcasmo**, aunque te deba desde hace meses.
 
-## 7. Si tu cliente habla inglés
+## Preguntas frecuentes
 
-Si tu cliente escribe en inglés, cóbrale en inglés. Los mismos 5 avisos, la carta y el de la promesa están en la [versión en inglés de esta guía](/blog/past-due-invoice-email-collection-letter-template). El del día 7 dice: «Hi Mike Johnson, invoice INV-2033 for $1,200.00 was due on Tuesday, November 10 and is now 7 days past due. Can you confirm the date you'll pay it?»
+**¿Cómo cobrar amablemente a un cliente?** Avisa antes de que venza y pide una fecha, no una disculpa. Cada mensaje dice qué se debe, cuánto y desde cuándo, y ofrece los datos para pagar. Si se complica, ofrécele dividirlo en dos pagos. Amable no es suave: es claro, a su hora y sin amenazas.
+
+**¿Cómo hacer un mensaje para cobrar?** Usa cuatro partes. Saludo con su nombre. Qué se debe (concepto o factura), cuánto y desde cuándo. Y una pregunta fácil de contestar: «¿me confirmas en qué fecha lo pagas?». Firma con tu nombre y tu negocio. Sin culpas, sin mayúsculas y sin amenazas. Un mensaje por deuda al día.
+
+**¿Cómo redactar un documento para cobrar una deuda?** Es una carta de cobranza. Lleva lugar y fecha, asunto, a quién va, qué se debe y desde cuándo. Luego, qué le pides (pagar o contestar) y un plazo de 7 días. Cierra con que si ya pagó, mande el comprobante. Arriba hay una carta lista para copiar. Mándala en PDF y guarda la conversación.
+
+**¿Cuántas veces puedo escribirle a quien me debe?** Un mensaje por deuda al día como máximo. Y solo en las fechas del calendario: 3 días antes, el día que vence, a los 7, a los 15 y a los 30. Entre esas fechas no escribas. Si te dio una fecha de pago, espera a que pase antes de volver a escribir.
+
+**¿Qué hago si después de 30 días no me paga?** Manda el último aviso con la carta y dale 7 días para contestar. Si no contesta, deja los mensajes: llámale tú o pide consejo a quien lleve tus cuentas sobre el siguiente paso. Guarda los mensajes y la carta. Sirven si un día hay que aclarar qué se acordó.
 
 ## Qué medimos y sus límites
 
-El 5 de diciembre de 2026 buscamos en Google México «recordatorio de pago» y «mensaje de cobranza». Abrimos las 10 páginas que salen primero en cada búsqueda: 20 en total. De esas, 16 se dejaron leer (las demás no abrieron o son tableros de imágenes). Solo 1 de 16 trae un mensaje listo para cuando el cliente prometió una fecha y no pagó. Solo 4 de 16 proponen dividir la deuda en pagos. Las demás traen frases sueltas, avisos de antes del vencimiento o consejos sin mensajes. Contamos con un programa que busca palabras y confirmamos a mano cada página que salió positiva. Google cambia sus resultados cada día: es una foto de ese día.
+- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 20, 40 y 30 (90). Los mismos meses de 2026: 140, 210 y 210 (560). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 210. Hoy promedia 140 al mes. Google redondea y no reporta por debajo de unas 10 búsquedas al mes. «Mensaje para cobrar una deuda a un amigo» sale en el autocompletado de Google; su volumen aparte no lo medimos.
+- **Las 10 primeras páginas.** Las de Google México para «mensaje para cobrar una deuda» el 9 de diciembre de 2026. Se dejaron leer 8: una no tiene página propia y otra es la ficha de un libro que no pudimos identificar. Ninguna trae un mensaje para cobrarle a un amigo o familiar; 2 traen uno para la promesa de pago incumplida. Revisamos a mano cada hallazgo. Google cambia sus resultados cada día: es una foto de ese día.
+- **El 27.5 % y los 57 días** no son nuestros. Son de la encuesta de la Asociación de Emprendedores de México a 3,985 personas que emprenden (junio a agosto de 2026). La abrimos el 9 de diciembre de 2026.
 
-El dato del 27.5 % no es nuestro. Viene del reporte de la Asociación de Emprendedores de México, que publica su método.
+## Siguiente paso: tus recordatorios con el nombre de tu cliente
 
-## Siguiente paso: tus recordatorios con el nombre de tu cliente, en un minuto
+Usa la [herramienta gratis de recordatorio de pago](/agente-recordatorio-de-pago). Pones la factura y salen los 5 mensajes con su día, de 3 días antes a 30 días después. También sale la carta del día 30, en español o en inglés. Sirve para facturas de tu negocio, no para préstamos personales.
 
-Usa la [herramienta gratis de recordatorio de pago](/agente-recordatorio-de-pago). Escribes el nombre de tu cliente, el folio, el monto y la fecha en que vence. Te salen los 5 avisos con su día y la carta del día 30, en español o en inglés. Cada uno trae su botón para abrirlo en tu WhatsApp ya escrito. No sale nada de tu navegador.
+¿No quieres llevar la cuenta tú? En la misma página está el [agente de recordatorio de pago por WhatsApp](/agente-recordatorio-de-pago). Es un programa que trabaja solo: cada mañana te llega a quién cobrarle hoy, con el mensaje escrito. Tú das el toque desde tu número. Lo dejamos funcionando y lo vigilamos. Incluido en los planes de empleados digitales, desde USD 250 al mes.
 
-¿No quieres llevar la cuenta tú? En la misma página está nuestro agente de recordatorio de pago, un programa que trabaja solo. Cada mañana te manda a tu WhatsApp a quién cobrarle hoy, con su mensaje listo; tú das el toque desde tu número. No instalas nada: lo dejamos funcionando y lo vigilamos todos los días. [Incluido en los planes de empleados digitales, desde USD 250 al mes](/#planes).
-
-Versión en inglés: [Collection letter template + past due emails](/blog/past-due-invoice-email-collection-letter-template). Relacionado: [Mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [Collection letter template + past due emails](/blog/past-due-invoice-email-collection-letter-template). Relacionado: [mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) · [mensaje de confirmación de cita](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita). Contacto: [victor@omona.tech](mailto:victor@omona.tech).

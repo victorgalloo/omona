@@ -119,7 +119,7 @@ export const T = {
     ] as [string, string][],
     pedirH: 'Pedir mi agente',
     pedirSub: `${INCLUIDO_PLANES.es}. Lo dejamos funcionando. Lo vigilamos todos los días. Cuidamos que dé resultado. Eso es llave en mano: tú no instalas ni aprendes nada. Nuestro fuerte son las ventas, no la tecnología. Llénalo y te escribimos de victor@omona.tech para elegir tu plan.`,
-    guia: { href: '/blog/recordatorio-de-pago-mensajes-de-cobranza', label: '¿Te prometió una fecha y no pagó? Guía con los 6 mensajes de cobranza y el día de cada uno' },
+    guia: { href: '/blog/recordatorio-de-pago-mensajes-de-cobranza', label: 'Mensaje para cobrar una deuda: 10 ejemplos, del aviso amable a la carta de cobranza' },
     seguimiento: { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento por WhatsApp' },
     taxes: { href: '/agente-documentos-taxes', label: 'Agente de documentos para hacer taxes' },
     bookkeeping: { href: '/bookkeeping-en-espanol', label: 'Contabilidad mensual en español para tu negocio' },
