@@ -1,6 +1,6 @@
 ---
-title: Mensaje de confirmación de cita: 12 ejemplos
-description: 12 mensajes de confirmación de cita por WhatsApp para copiar: al agendar, un día antes, 2 horas antes y si no llegó. Por giro, de tú o de usted.
+title: Mensaje de confirmación de cita: 13 ejemplos
+description: 13 mensajes de confirmación de cita por WhatsApp para copiar: al agendar, un día antes, 2 horas antes y si no llegó. Por giro, de tú o de usted.
 date: 2026-12-02
 updated: 2026-12-09
 tags: mensaje de confirmacion de cita, mensaje de confirmacion de cita medica, mensaje para recordar una cita, recordatorio de citas por whatsapp, politica de cancelacion de citas
@@ -11,15 +11,15 @@ alternate: appointment-reminder-text-templates
 faq: si
 ---
 
-# Mensaje de confirmación de cita por WhatsApp: 12 ejemplos para copiar, con el momento de cada uno
+# Mensaje de confirmación de cita por WhatsApp: 13 ejemplos para copiar, con el momento de cada uno
 
 **El mensaje que vienes a buscar.** Mándalo en cuanto el cliente aparta su cita:
 
 > Hola [nombre], tu cita quedó para el [día y fecha] a las [hora] en [dirección]. Contéstame con un 1 para confirmar o con un 2 si necesitas cambiarla. Si no puedes venir, avísame con 24 horas.
 
-Un día antes mandas el recordatorio y 2 horas antes, el último aviso. Si no llegó, ese mismo día le ofreces otro horario. Abajo están los 12, por momento y por giro.
+Un día antes mandas el recordatorio y 2 horas antes, el último aviso. Si no llegó, ese mismo día le ofreces otro horario. Abajo están los 13, por momento y por giro.
 
-**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensaje de confirmacion de cita» se buscó **2,060 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **80**: **casi 26 veces más** en un año. Abrimos las páginas que Google México muestra primero. De las 6 que se dejan leer, **solo 1** dice que tu regla de cancelación va en la confirmación. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
+**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensaje de confirmacion de cita» se buscó **2,060 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **80**: **casi 26 veces más** en un año. «Mensaje de recordatorio de cita» y «mensaje para agendar una cita» llegaron a 780 cada una, de 90 y de 40. Abrimos las páginas que Google México muestra primero. De las 6 que se dejan leer, **solo 1** dice que tu regla de cancelación va en la confirmación. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
 
 ![Búsquedas de «mensaje de confirmacion de cita» en Google México: 80 de julio a septiembre de 2025 y 2,060 en los mismos meses de 2026](/blog/recordatorio-y-mensaje-de-confirmacion-de-cita/calendario-de-recordatorios.svg)
 
@@ -36,6 +36,14 @@ La confirmación va al agendar; el recordatorio, un día antes; el último aviso
 
 Solo a quien agendó contigo y de 9 de la mañana a 8 de la noche.
 
+## Mensaje para agendar una cita
+
+Cuando alguien te pide una cita, contesta con dos horarios concretos. «¿Cuándo puedes?» alarga la plática; dos opciones la cierran.
+
+> Hola [nombre], gracias por escribir. Para [servicio] tengo lugar el [opción 1] o el [opción 2]. ¿Cuál te aparto?
+
+Úsalo en cuanto te escriban para pedir cita. No ofrezcas horarios sin ver tu agenda: si luego lo cambias, empiezas mal.
+
 ## Mensaje de confirmación de cita formal (de usted)
 
 Si tu cliente te habla de usted, confírmale igual. Es el mismo mensaje de arriba, más formal.
@@ -44,7 +52,7 @@ Si tu cliente te habla de usted, confírmale igual. Es el mismo mensaje de arrib
 
 Úsalo en consultorios, despachos o con clientes mayores. No lo uses si el cliente ya te tutea: suena frío.
 
-## Mensaje para recordar una cita un día antes
+## Mensaje de recordatorio de cita un día antes
 
 Un día antes, recuérdale fecha y hora y pídele que conteste con un número. Así sabes a tiempo si viene.
 
@@ -153,11 +161,13 @@ Escríbelo una vez, guárdalo y cámbiale solo el nombre, la fecha y la hora.
 
 **¿De verdad sirve mandar recordatorio de cita?** Sí. Una revisión Cochrane de 7 estudios con 5,841 pacientes encontró que con recordatorio por mensaje llegó el 78.6 %, contra 67.8 % sin recordatorio ([Gurol-Urganci y otros, 2013](https://pubmed.ncbi.nlm.nih.gov/24310741)). Es de citas médicas, pero la idea aplica a cualquier negocio con agenda.
 
+**¿Qué decirle a alguien que te cancela una cita?** Agradécele el aviso y ofrécele dos horarios nuevos en el mismo mensaje: «Gracias por avisarme, [nombre]. Te puedo dar el [opción 1] o el [opción 2]. ¿Cuál te queda?». Sin reclamos: quien avisa te deja dar el lugar a otra persona. Tu regla de cancelación recuérdala solo si avisó tarde.
+
 **¿Qué hago si el cliente no contesta la confirmación?** Escríbele una vez más la mañana de la cita con una pregunta de sí o no. Si tampoco contesta, deja la cita apartada pero ten a alguien en lista de espera. No canceles por tu cuenta sin avisar: si llega y no hay lugar, pierdes al cliente.
 
 ## Qué medimos y sus límites
 
-- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 30, 30 y 20 (80). Los mismos meses de 2026: 590, 590 y 880 (2,060). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 880. Hoy promedia 480 al mes. En 2023 hubo otro alza que llegó a 480 en un mes y bajó en 2024. Google redondea y no reporta por debajo de unas 10 búsquedas al mes.
+- **Búsquedas.** Google Ads, leído con OpenSEO el 9 de diciembre de 2026, Google México en español. Julio, agosto y septiembre de 2025: 30, 30 y 20 (80). Los mismos meses de 2026: 590, 590 y 880 (2,060). La subida empezó en enero de 2026 y siguió: octubre de 2026 marcó 880. Hoy promedia 480 al mes. «Mensaje de recordatorio de cita»: 30, 40 y 20 (90) contra 260, 260 y 260 (780); promedia 170. «Mensaje para agendar una cita»: 10, 10 y 20 (40) contra 780; promedia 170. En 2023 hubo otro alza que llegó a 480 en un mes y bajó en 2024. Google redondea y no reporta por debajo de unas 10 búsquedas al mes.
 - **Las 10 primeras páginas.** Las de Google México para «mensaje de confirmacion de cita» el 9 de diciembre de 2026. Se dejaron leer 6: una no tiene página propia, una no muestra texto sin programa y dos no se pudieron identificar. Solo 1 de las 6 dice que la regla de cancelación va en la confirmación. Revisamos a mano cada hallazgo. Google cambia sus resultados cada día: es una foto de ese día.
 - **El 78.6 % contra 67.8 %** no es nuestro: es de la revisión Cochrane enlazada arriba, abierta el 9 de diciembre de 2026.
 
@@ -165,4 +175,4 @@ Escríbelo una vez, guárdalo y cámbiale solo el nombre, la fecha y la hora.
 
 Usa la [herramienta gratis de mensaje de confirmación de cita](/mensaje-confirmacion-cita). Eliges tu giro y el momento: confirmación, un día antes, 2 horas antes, no llegó o tu regla. Escribes fecha y hora, y sale el mensaje listo para copiar o abrir en WhatsApp. Nada sale de tu navegador.
 
-Versión en inglés: [Appointment Reminder Texts That Cut No-Shows](/blog/appointment-reminder-text-templates). Relacionado: [mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) · [mensaje para cobrar una deuda](/blog/recordatorio-de-pago-mensajes-de-cobranza) · [políticas de cancelación para tu negocio](/blog/politicas-de-cancelacion-para-negocios). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
+Versión en inglés: [Appointment Reminder Texts That Cut No-Shows](/blog/appointment-reminder-text-templates). Relacionado: [mensajes de seguimiento a clientes](/blog/mensajes-de-seguimiento-a-clientes) · [mensaje de recordatorio de pago](/blog/recordatorio-de-pago-mensajes-de-cobranza) · [políticas de cancelación para tu negocio](/blog/politicas-de-cancelacion-para-negocios). Contacto: [victor@omona.tech](mailto:victor@omona.tech).
