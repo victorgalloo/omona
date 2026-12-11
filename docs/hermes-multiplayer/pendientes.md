@@ -17,7 +17,7 @@
    (`organizations.plan`, 001:9)?
 4. **Qué pasa al llegar al tope.** ¿El agente de WhatsApp pasa la conversación a una persona, contesta con el
    modelo chico, o solo avisa? Hoy el enrutador ya pasa a persona cuando se acaba el gasto del día
-   (`apps/server/src/ai/router.ts:177`).
+   (`apps/server/src/ai/router.ts:176`).
 5. **¿El consumo de un cliente cuenta también contra el tope de su empresa?** 012 hace lo mismo que el evento:
    cada organización contra su propio tope.
 6. **¿La admin de una empresa ve las conversaciones y leads de sus clientes?** Hoy no (las políticas de 008–011
