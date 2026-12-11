@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T14:00:26.458Z",
-  "updated": "2026-12-09",
+  "generatedAt": "2026-12-11T14:01:07.201Z",
+  "updated": "2026-12-10",
   "foco": [
     {
       "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents · 2 merged.",
@@ -19,6 +19,30 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-10",
+      "kind": "nota",
+      "es": "Cómo aparecer en ChatGPT si eres contratista",
+      "en": "Cómo aparecer en ChatGPT si eres contratista (note in Spanish)",
+      "url": "https://omona.tech/blog/como-aparecer-en-chatgpt-contratistas",
+      "ref": "nota:como-aparecer-en-chatgpt-contratistas"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "nota",
+      "es": "Cómo saber si ChatGPT recomienda tu negocio",
+      "en": "Cómo saber si ChatGPT recomienda tu negocio (note in Spanish)",
+      "url": "https://omona.tech/blog/como-saber-si-chatgpt-recomienda-tu-negocio",
+      "ref": "nota:como-saber-si-chatgpt-recomienda-tu-negocio"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "nota",
+      "es": "How to Get Your Contractor Business on ChatGPT",
+      "en": "How to Get Your Contractor Business on ChatGPT (note in Spanish)",
+      "url": "https://omona.tech/blog/how-contractors-show-up-on-chatgpt",
+      "ref": "nota:how-contractors-show-up-on-chatgpt"
+    },
     {
       "date": "2026-12-09",
       "kind": "nota",
@@ -314,30 +338,6 @@
       "en": "\"AI-to-human handoff: warm transfer + guardrails\" (note in Spanish)",
       "url": "https://omona.tech/blog/ai-to-human-handoff-sales-guardrails",
       "ref": "nota:ai-to-human-handoff-sales-guardrails"
-    },
-    {
-      "date": "2026-11-28",
-      "kind": "nota",
-      "es": "\"Traspaso de IA a humano sin inventar precios\"",
-      "en": "\"Traspaso de IA a humano sin inventar precios\" (note in Spanish)",
-      "url": "https://omona.tech/blog/traspaso-ia-a-vendedor-humano-candados-precios",
-      "ref": "nota:traspaso-ia-a-vendedor-humano-candados-precios"
-    },
-    {
-      "date": "2026-11-27",
-      "kind": "pr",
-      "es": "Abrí agentcore-samples#2414: fix(harness/travel-agent): create the harness with memory disabled",
-      "en": "Opened agentcore-samples#2414: fix(harness/travel-agent): create the harness with memory disabled",
-      "url": "https://github.com/awslabs/agentcore-samples/pull/2414",
-      "ref": "awslabs/agentcore-samples#2414"
-    },
-    {
-      "date": "2026-11-27",
-      "kind": "nota",
-      "es": "Cyber insurance for small business: checklist",
-      "en": "Cyber insurance for small business: checklist (note in Spanish)",
-      "url": "https://omona.tech/blog/cyber-insurance-small-business-checklist",
-      "ref": "nota:cyber-insurance-small-business-checklist"
     }
   ]
 }
