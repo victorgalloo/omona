@@ -33,7 +33,7 @@ export function GET() {
       {
         identifier: `urn:air:omona.tech:skill:${SKILL_NOMBRE}`,
         displayName: 'How to use the Omona free checkers (Agent Skill)',
-        description: 'Agent Skill (SKILL.md) that explains when and how to call the three checkers over MCP or HTTP, their limits and how to read the results.',
+        description: 'Agent Skill (SKILL.md) that explains when and how to call the checkers over MCP or HTTP, their limits and how to read the results.',
         type: 'text/markdown',
         url: SKILL_URL,
         representativeQueries: ['how do I check an SPF record with an MCP tool', 'free API to grade security headers', 'check if AI crawlers can read my website'],
