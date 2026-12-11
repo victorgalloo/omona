@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { ayudaGet, conOido } from '@/lib/puertaApi';
 import { frenar } from '@/lib/freno';
 import { BASE_VISIBILIDAD, CONTROLES_VISIBILIDAD, RASTREADORES_IA, type IdControl } from '@/lib/visibilidad';
 
@@ -233,7 +234,7 @@ const bloqueaRaiz = (reglas: Regla[]) =>
 
 const esHtml = (l: Lectura) => l.ctype.includes('html') || /^\s*(?:<!doctype html|<html)/i.test(l.texto.slice(0, 500));
 
-export async function POST(req: Request) {
+async function atender(req: Request) {
   const frenado = frenar(req, 'visibilidad', 20);
   if (frenado) return frenado;
   try {
@@ -586,3 +587,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: String((e as Error)?.message || e) }, { status: 500 });
   }
 }
+
+/** Puerta para agentes: acepta `domain` o `dominio`, candado de educación y oído (lib/puertaApi.ts). */
+export const POST = conOido('/api/visibilidad', atender);
+export const GET = ayudaGet('/api/visibilidad');

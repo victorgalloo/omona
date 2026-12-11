@@ -3,8 +3,8 @@ import { BASE } from '@/lib/entidad';
 
 /**
  * Descripción OpenAPI 3.1 de la API pública de los verificadores (10-dic-2026). Sale de
- * `lib/agentes.ts`, la misma fuente que el servidor MCP. Las rutas reciben `dominio` (no
- * `domain`): es el nombre que ya usan los formularios del sitio.
+ * `lib/agentes.ts`, la misma fuente que el servidor MCP. Las rutas reciben `dominio` (el nombre
+ * que usan los formularios del sitio) o `domain` (11-dic-2026, lib/puertaApi.ts).
  */
 export const dynamic = 'force-static';
 
@@ -20,7 +20,7 @@ function documento() {
       post: {
         operationId: h.nombre,
         summary: h.titulo,
-        description: `${h.descripcion} Web page: ${h.pagina.en} (Spanish: ${h.pagina.es}).`,
+        description: `${h.descripcion} ES: ${h.descripcionEs} Web page: ${h.pagina.en} (Spanish: ${h.pagina.es}).`,
         tags: ['checkers'],
         requestBody: {
           required: true,
@@ -43,12 +43,13 @@ function documento() {
     openapi: '3.1.0',
     info: {
       title: 'Omona free checkers API',
-      version: '1.0.0',
+      version: '1.1.0',
       description:
-        'Free, read-only checkers from Omona (omona.tech): deterministic code, zero AI tokens, public data only (public DNS over HTTPS or the public homepage). No account and no key. Government, education and internal domains are rejected. The same three checkers are available as MCP tools at ' +
+        'Free, read-only checkers from Omona (omona.tech): deterministic code, zero AI tokens, public data only (public DNS over HTTPS or the public homepage). No account and no key. Government, education and internal domains are rejected. The same checkers are available as MCP tools (short pass/warn/fail answers for agents) at ' +
         MCP_URL +
         '. Usage guide for agents: ' +
-        SKILL_URL,
+        SKILL_URL +
+        '. Body: {"domain": "example.com"} or {"dominio": "empresa.mx"}.',
       contact: { name: 'Omona', url: BASE, email: 'victor@omona.tech' },
     },
     externalDocs: { description: 'Agent skill: how to use these checkers', url: SKILL_URL },
@@ -59,11 +60,13 @@ function documento() {
       schemas: {
         Entrada: {
           type: 'object',
+          description: 'Send `domain` or `dominio` (same meaning). Envía `domain` o `dominio`.',
           properties: {
-            dominio: { type: 'string', description: ESQUEMA_ENTRADA.properties.domain.description, example: 'example.com' },
+            domain: { type: 'string', description: ESQUEMA_ENTRADA.properties.domain.description, example: 'example.com' },
+            dominio: { type: 'string', description: ESQUEMA_ENTRADA.properties.dominio.description, example: 'empresa.mx' },
             lang: ESQUEMA_ENTRADA.properties.lang,
           },
-          required: ['dominio'],
+          anyOf: [{ required: ['domain'] }, { required: ['dominio'] }],
         },
         Reporte: {
           type: 'object',
@@ -73,7 +76,7 @@ function documento() {
             fecha: { type: 'string', format: 'date', description: 'Date of the check (UTC).' },
             puntaje: { type: 'integer', minimum: 0, maximum: 100, description: 'Score out of 100 (security headers and AI visibility checkers).' },
             letra: { type: 'string', enum: ['A', 'B', 'C', 'D', 'F'], description: 'Letter grade (security headers checker).' },
-            veredicto: { type: 'string', description: 'Overall verdict (SPF checker).' },
+            veredicto: { type: 'string', description: 'Overall verdict (SPF checker: valido, debil, roto, sin-spf; email spoofing: protegido, parcial, suplantable).' },
             controles: {
               type: 'array',
               description:
