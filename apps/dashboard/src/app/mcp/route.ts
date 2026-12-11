@@ -78,7 +78,8 @@ async function llamar(req: Request, nombre: string, args: Record<string, unknown
     return res;
   }
   const { markdown, ...resto } = datos;
-  const decision = decidir(nombre, resto, lang, def.pagina[lang]);
+  // `ref=agente`: la persona que llega desde la respuesta de un agente se puede contar (hipótesis H4).
+  const decision = decidir(nombre, resto, lang, `${def.pagina[lang]}?ref=agente`);
   const completo = args.detail === 'full';
   return {
     resultado: {
