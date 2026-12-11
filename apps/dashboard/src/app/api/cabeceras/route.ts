@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { ayudaGet, conOido } from '@/lib/puertaApi';
 import { frenar } from '@/lib/freno';
 import { BASE_CABECERAS, PUNTOS, RECOMENDADA, SEIS_MESES, calificar, type Calificacion, type Estado, type IdCabecera } from '@/lib/cabeceras';
 
@@ -268,7 +269,7 @@ function markdown(dominio: string, fecha: string, c: Calificacion, filas: { id: 
   return out.join('\n');
 }
 
-export async function POST(req: Request) {
+async function atender(req: Request) {
   const frenado = frenar(req, 'cabeceras', 20);
   if (frenado) return frenado;
   const body = (await req.json().catch(() => ({}))) as { dominio?: string; lang?: 'es' | 'en' };
@@ -339,3 +340,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: String((e as Error)?.message || e) }, { status: 500 });
   }
 }
+
+/** Puerta para agentes: acepta `domain` o `dominio`, candado de educación y oído (lib/puertaApi.ts). */
+export const POST = conOido('/api/cabeceras', atender);
+export const GET = ayudaGet('/api/cabeceras');
