@@ -343,6 +343,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    // «Omona para agentes» (11-dic-2026): cómo conectar el servidor MCP, pareja con hreflang recíproco.
+    ...['/agentes', '/en/agents'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/agentes`,
+          'es-US': `${baseUrl}/agentes`,
+          'en-US': `${baseUrl}/en/agents`,
+          en: `${baseUrl}/en/agents`,
+          'x-default': `${baseUrl}/agentes`,
+        },
+      },
+    })),
     // Caso SuperLeads y su índice (encargo del 3-dic-2026) y el Showroom (7-dic-2026), cada pareja con hreflang recíproco.
     ...[
       ['/showroom', '/en/showroom', 0.9],
