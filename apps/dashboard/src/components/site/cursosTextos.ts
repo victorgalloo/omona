@@ -6,8 +6,8 @@
  * Cambios contra el borrador (reglas del sitio): el h1 dice «un agente» (no «un agente de IA»: abrir con «agentes de
  * IA» es hablar del producto, paso 1 del pitch); la cifra de arriba lleva su proporción («1 de cada 8»); el formulario
  * pide correo (obligatorio) y WhatsApp (opcional) en vez de «Correo o WhatsApp (uno de los dos)».
- * 11-dic-2026: el Nivel 0 ya se publica lección por lección en /cursos/nivel-0 (textos N0, abajo). Sin fecha para la
- * lección que falta.
+ * 11-dic-2026: el Nivel 0 ya se publica lección por lección en /cursos/nivel-0 (textos N0, abajo).
+ * 12-dic-2026: ya están las 8 lecciones del Nivel 0.
  */
 
 export const LEMA_CURSO = 'Omona te hace ganar más dinero. Omona te ahorra tiempo. Omona potencia tu conocimiento.';
@@ -21,7 +21,7 @@ export const C = {
     'Un chatbot te contesta y ya. Un agente tiene manos. Es un programa que abre el navegador, llena el formulario y arma el expediente. Tú encargas y apruebas. Aquí aprendes a encargárselo, en español y a tu nivel.',
   dato: '32 módulos planeados. Los primeros 4 son gratis (1 de cada 8).',
   boton: 'Apuntarme y recibir lo gratis',
-  nivel0: { href: '/cursos/nivel-0', label: 'Ya puedes ver el Nivel 0, gratis: 7 lecciones en video', sub: 'La octava viene en camino.' },
+  nivel0: { href: '/cursos/nivel-0', label: 'Ya puedes ver el Nivel 0, gratis: las 8 lecciones en video', sub: 'Unos 4 minutos cada una.' },
 
   hoyH: 'Qué te llevas hoy',
   hoy: [
@@ -32,7 +32,7 @@ export const C = {
     },
     {
       b: 'El Nivel 0 en video, gratis.',
-      t: 'Son 4 módulos de 2 lecciones. Ya están 7 de las 8; la que falta viene en camino.',
+      t: 'Son 4 módulos de 2 lecciones. Ya están las 8 en video.',
       liga: { href: '/cursos/nivel-0', label: 'Ver las lecciones' },
     },
     { b: 'Tu lugar en la lista de espera.', t: 'Los niveles de pago los grabo cuando haya 50 personas apuntadas.' },
@@ -132,7 +132,7 @@ export const C = {
     ],
     [
       '¿Cuándo sale?',
-      'El Nivel 0 ya salió: 7 de sus 8 lecciones están en video, gratis, y la que falta viene en camino. Los niveles de pago no tienen fecha: los grabo cuando haya 50 personas en la lista de espera; por eso apuntarte sí cambia algo. Mientras tanto te llevas la biblioteca de prompts para empezar a encargar trabajo.',
+      'El Nivel 0 ya salió completo: sus 8 lecciones están en video, gratis. Los niveles de pago no tienen fecha: los grabo cuando haya 50 personas en la lista de espera; por eso apuntarte sí cambia algo. Mientras tanto te llevas la biblioteca de prompts para empezar a encargar trabajo.',
     ],
     [
       '¿Necesito saber programar?',
@@ -184,7 +184,7 @@ export const B = {
   } as Record<string, string>,
 };
 
-/** /cursos/nivel-0: las lecciones publicadas del Nivel 0, en video y en orden. Sin fecha para la que falta. */
+/** /cursos/nivel-0: las lecciones publicadas del Nivel 0, en video y en orden. Sin fecha si alguna faltara. */
 export const N0 = {
   title: 'Curso gratis de agentes de IA: Nivel 0 en video',
   desc: 'El Nivel 0 del curso, gratis y en español: encargarle bien a un agente, revisar lo que entrega, darle un navegador y skills. Cada lección trae su prompt.',
@@ -195,13 +195,13 @@ export const N0 = {
   queEs: 'Cada lección trae su prompt: la instrucción ya escrita que copias y pegas a tu agente.',
   cuenta: (hay: number, total: number, faltan: number) =>
     faltan > 0
-      ? `${hay} de ${total} lecciones, de unos 4 minutos cada una. La que falta viene en camino.`
+      ? `${hay} de ${total} lecciones, de unos 4 minutos cada una. Faltan ${faltan}.`
       : `Las ${total} lecciones, de unos 4 minutos cada una.`,
   ia: 'La voz y la cara de Victor en estos videos se generaron con IA a partir de las suyas, con su autorización.',
   copiar: 'El prompt de esta lección, para pegarlo a tu agente:',
   verPrompt: 'Ver el prompt',
   transcripcion: 'Leer la transcripción',
-  falta: (n: number) => (n === 1 ? 'Falta una lección del módulo M01 y viene en camino.' : `Faltan ${n} lecciones y vienen en camino.`),
+  falta: (n: number) => (n === 1 ? 'Falta una lección.' : `Faltan ${n} lecciones.`),
   sigueH: 'Para seguir',
   sigue: 'Los prompts del Arranque, listos para copiar, y la lista de espera para los demás niveles:',
   ligaPrompts: 'ver los prompts',
