@@ -590,7 +590,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
     // Curso de Victor (solo español). /cursos/biblioteca va con noindex y NO entra aquí.
-    ...['/cursos', '/cursos/prompts'].map((p) => ({
+    ...['/cursos', '/cursos/nivel-0', '/cursos/prompts'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,

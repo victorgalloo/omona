@@ -85,6 +85,11 @@ export function PromptsPage() {
               </Link>
             </div>
             <p className="mt-4 text-base text-charcoal">{P.corchetes}</p>
+            <p className="mt-2 text-base">
+              <Link href={P.nivel0.href} className={ligaCls} data-liga="nivel-0">
+                {P.nivel0.label} →
+              </Link>
+            </p>
           </div>
         </section>
 

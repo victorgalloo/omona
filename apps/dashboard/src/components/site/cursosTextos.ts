@@ -6,6 +6,8 @@
  * Cambios contra el borrador (reglas del sitio): el h1 dice «un agente» (no «un agente de IA»: abrir con «agentes de
  * IA» es hablar del producto, paso 1 del pitch); la cifra de arriba lleva su proporción («1 de cada 8»); el formulario
  * pide correo (obligatorio) y WhatsApp (opcional) en vez de «Correo o WhatsApp (uno de los dos)».
+ * 11-dic-2026: el Nivel 0 ya se publica lección por lección en /cursos/nivel-0 (textos N0, abajo). Sin fecha para la
+ * lección que falta.
  */
 
 export const LEMA_CURSO = 'Omona te hace ganar más dinero. Omona te ahorra tiempo. Omona potencia tu conocimiento.';
@@ -19,6 +21,7 @@ export const C = {
     'Un chatbot te contesta y ya. Un agente tiene manos. Es un programa que abre el navegador, llena el formulario y arma el expediente. Tú encargas y apruebas. Aquí aprendes a encargárselo, en español y a tu nivel.',
   dato: '32 módulos planeados. Los primeros 4 son gratis (1 de cada 8).',
   boton: 'Apuntarme y recibir lo gratis',
+  nivel0: { href: '/cursos/nivel-0', label: 'Ya puedes ver el Nivel 0, gratis: 7 lecciones en video', sub: 'La octava viene en camino.' },
 
   hoyH: 'Qué te llevas hoy',
   hoy: [
@@ -27,7 +30,11 @@ export const C = {
       t: 'Un prompt es la instrucción ya escrita que copias y pegas a tu agente. Hay uno por lección.',
       liga: { href: '/cursos/prompts', label: 'Mira los 7 del Arranque' },
     },
-    { b: 'El aviso de cada módulo del Nivel 0.', t: 'Estoy grabándolo. Son 4 módulos gratis.' },
+    {
+      b: 'El Nivel 0 en video, gratis.',
+      t: 'Son 4 módulos de 2 lecciones. Ya están 7 de las 8; la que falta viene en camino.',
+      liga: { href: '/cursos/nivel-0', label: 'Ver las lecciones' },
+    },
     { b: 'Tu lugar en la lista de espera.', t: 'Los niveles de pago los grabo cuando haya 50 personas apuntadas.' },
   ],
   pruebaH: 'Prueba uno ahora:',
@@ -39,7 +46,7 @@ export const C = {
   escaleraSub: 'Entras en el escalón que te sirve.',
   escalera: [
     {
-      n: 'Nivel 0 · Arranque (gratis, grabándose):',
+      n: 'Nivel 0 · Arranque (gratis, ya en video):',
       l: 'dejas listo a tu agente y aprendes a encargarle.',
       m: [
         'Encárgalo bien: el agente trabaja y tú apruebas',
@@ -125,7 +132,7 @@ export const C = {
     ],
     [
       '¿Cuándo sale?',
-      'Todavía no hay fecha. El Nivel 0 lo estoy grabando y te aviso cuando salga cada módulo. Los niveles de pago los grabo cuando haya 50 personas en la lista de espera; por eso apuntarte sí cambia algo. Mientras tanto te llevas la biblioteca de prompts para empezar a encargar trabajo.',
+      'El Nivel 0 ya salió: 7 de sus 8 lecciones están en video, gratis, y la que falta viene en camino. Los niveles de pago no tienen fecha: los grabo cuando haya 50 personas en la lista de espera; por eso apuntarte sí cambia algo. Mientras tanto te llevas la biblioteca de prompts para empezar a encargar trabajo.',
     ],
     [
       '¿Necesito saber programar?',
@@ -156,6 +163,7 @@ export const P = {
   corchetes: 'Llena los [corchetes] con tus datos antes de pegarlo.',
   formH: 'Apúntate y recibe los otros 61',
   volver: { href: '/cursos', label: 'El curso completo, nivel por nivel' },
+  nivel0: { href: '/cursos/nivel-0', label: 'Mira cada prompt en acción: el Nivel 0 en video, gratis' },
 };
 
 /** /cursos/biblioteca: los 68, noindex; se llega desde el mensaje de éxito del formulario. */
@@ -174,4 +182,29 @@ export const B = {
     Avanzado: 'infraestructura y equipo',
     Cereza: 'diriges todo desde el celular',
   } as Record<string, string>,
+};
+
+/** /cursos/nivel-0: las lecciones publicadas del Nivel 0, en video y en orden. Sin fecha para la que falta. */
+export const N0 = {
+  title: 'Curso gratis de agentes de IA: Nivel 0 en video',
+  desc: 'El Nivel 0 del curso, gratis y en español: encargarle bien a un agente, revisar lo que entrega, darle un navegador y skills. Cada lección trae su prompt.',
+  rotulo: 'Curso · Nivel 0 · Arranque · gratis',
+  h1: 'Tu agente regresa con preguntas porque nadie te enseñó a encargarle',
+  bajada:
+    'Si le pides algo en un renglón, adivina o te pregunta todo, y terminas haciéndolo tú. Un agente es un programa de IA que hace el trabajo por ti: abre páginas, compara y llena formularios. Aquí lo ves trabajar en pantalla. Tú encargas y apruebas.',
+  queEs: 'Cada lección trae su prompt: la instrucción ya escrita que copias y pegas a tu agente.',
+  cuenta: (hay: number, total: number, faltan: number) =>
+    faltan > 0
+      ? `${hay} de ${total} lecciones, de unos 4 minutos cada una. La que falta viene en camino.`
+      : `Las ${total} lecciones, de unos 4 minutos cada una.`,
+  ia: 'La voz y la cara de Victor en estos videos se generaron con IA a partir de las suyas, con su autorización.',
+  copiar: 'El prompt de esta lección, para pegarlo a tu agente:',
+  verPrompt: 'Ver el prompt',
+  transcripcion: 'Leer la transcripción',
+  falta: (n: number) => (n === 1 ? 'Falta una lección del módulo M01 y viene en camino.' : `Faltan ${n} lecciones y vienen en camino.`),
+  sigueH: 'Para seguir',
+  sigue: 'Los prompts del Arranque, listos para copiar, y la lista de espera para los demás niveles:',
+  ligaPrompts: 'ver los prompts',
+  ligaCurso: 'apuntarme',
+  cierre: 'Este curso es la tercera.',
 };

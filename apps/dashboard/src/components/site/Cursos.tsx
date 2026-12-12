@@ -92,6 +92,12 @@ export function CursosPage() {
           <div className={contCls}>
             <p className="mono-label text-graphite">{C.rotulo}</p>
             <h1 className="mt-2 max-w-[24ch] text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">{C.h1}</h1>
+            <p className="mt-3 max-w-[64ch] text-pretty text-body leading-[1.5] text-obsidian">
+              <Link href={C.nivel0.href} className={`${ligaCls} font-semibold`} data-liga="nivel-0">
+                {C.nivel0.label} →
+              </Link>{' '}
+              <span className="text-charcoal">{C.nivel0.sub}</span>
+            </p>
             <p className="mt-3 max-w-[64ch] text-pretty text-body leading-[1.5] text-charcoal">{C.bajada}</p>
             <p className="mt-3 max-w-[64ch] text-base leading-[1.5] text-obsidian tabular-nums">{C.dato}</p>
             <div className="mt-5">
