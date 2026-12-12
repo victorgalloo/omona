@@ -175,8 +175,20 @@ Dos familias, las dos del paquete `geist` (OFL), self-hosted por `next/font` y *
   decorativos. Los glifos `›` y `✓` se quedan solo como marcadores del panel de registro.
 - Clases de «pasar el cursor» heredadas: `hover:text-azul` y `group-hover:text-azul` subrayan (el azul
   ya es tinta).
-- Animaciones: solo transiciones cortas de color, contorno y la flecha que avanza 4 px; todas con
-  `motion-reduce`. Nunca `transition-all`. El HTML del servidor nunca en `opacity: 0`.
+- Animaciones (regla nueva, pedida por Victor el 12-dic-2026: «con el estilo de nous research justo para las
+  animaciones»): la manera de moverse de nousresearch.com, con código propio y la librería `motion` o CSS (ninguna
+  otra salvo vgpu, y esa solo como adorno con respaldo fijo).
+  - Arriba del pliegue nada entra animado: el HTML del servidor se ve completo y quieto desde el primer cuadro.
+  - Lo que está abajo del pliegue aparece una vez al llegar: sube 8 px y pasa a opaco en 480 ms con
+    `cubic-bezier(0,0,.2,1)`, escalonado de 45 ms entre hermanos (135 ms máx.); solo se marca por JS si al cargar
+    queda abajo de la ventana.
+  - Un solo ciclo vivo por pantalla y lento (≥ 7 s por turno, como los tres productos del héroe): el avance es una
+    raya que se llena de izquierda a derecha; lo que sale se va en 140 ms con `cubic-bezier(.4,0,1,1)` y lo que entra empieza a los 150 ms (nunca dos encimados, sin hueco en blanco). Se pausa con el
+    cursor encima, con foco de teclado o con la pestaña oculta. Nada de carruseles nerviosos ni parpadeos.
+  - Arte: puede correrse ±14 px al bajar (paralaje) o crecer 3 % muy despacio; nunca el texto.
+  - Transiciones de interfaz: color, contorno y la flecha que avanza 4 px, cortas.
+  - Todo con `prefers-reduced-motion` queda quieto y completo. Nunca `transition-all`. El HTML del servidor nunca en
+    `opacity: 0`; nada que haga saltar el acomodo o tape el texto.
 - **Las clases de `globals.css` no están en capa**: le ganan a cualquier utilidad de Tailwind. Para variar
   un tamaño por ancho de pantalla usa solo utilidades (`sm:text-[…]`) o una clase propia (`.pestanas`,
   `.btn-campo`), no `clase-del-sistema + sm:utilidad`. Lo mismo vale para `.md h1/h2/h3`, que fijan peso,

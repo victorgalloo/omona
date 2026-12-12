@@ -1164,6 +1164,152 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 .hoja form .btn-fill:disabled { background: #000000; color: #FFFFFF; box-shadow: none; }
 .hoja form .campo { border-color: #000000; }
 .hoja form .campo:focus-within { outline-color: #000000; border-color: #000000; }
+
+/* ── Los tres productos del héroe (12-dic-2026, Victor: «los 3 mejores productos en el header… con el estilo de nous
+   research para las animaciones»). Una pieza: renglones (número, nombre, precio) y el panel del elegido (línea, liga,
+   muestra). Blanco y negro plenos como la hoja; sin tarjetas: rayas de 1 px y aire.
+   Movimiento leído de nousresearch.com (diseno/2026-12-12-header-productos/ref-nous.md): nada entra animado al
+   cargar; un ciclo lento de 7 s por producto dibujado como una raya que se llena; la muestra nueva sube 8 px en
+   480 ms con cubic-bezier(0,0,.2,1), paso por paso; la vieja se va en 140 ms y la nueva empieza a los 150 ms. `prefers-reduced-motion` lo apaga. ── */
+.hp { --hp-llega: cubic-bezier(0, 0, .2, 1); --hp-sale: cubic-bezier(.4, 0, 1, 1); --hp-turno: 7s;
+  display: grid; text-align: left; color: #000; border-top: 1px solid #000; }
+@media (min-width: 1024px) {
+  .hp { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .hp-nombre { white-space: nowrap; }
+  .hp-filas { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .hp-fila { border-right: 1px solid #000; }
+  .hp-fila:has(input:checked) { border-right-color: transparent; }
+  /* A la derecha queda aire: el botón flotante de WhatsApp vive abajo a la derecha. */
+  .hp-paneles { padding: 22px 48px 0 36px; }
+  /* En escritorio el precio va en el renglón; junto al botón sobraba. */
+  .hp-precio-panel { display: none; }
+  /* Marco cerrado: raya abajo de toda la pieza (antes solo la columna de renglones la tenía: una «L»). */
+  .hp { border-bottom: 1px solid #000; }
+  .hp-fila:last-child { border-bottom: 0; }
+}
+.hp-fila { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center;
+  column-gap: 8px; padding: 13px 16px 13px 0; border-bottom: 1px solid #000; cursor: pointer; }
+.hp-num { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: .06em; }
+.hp-nombre { font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+/* El precio corto va bajo el nombre solo en escritorio; en celular el renglón lleva solo el nombre (arriba del pliegue). */
+.hp-precio-fila { display: none; }
+@media (min-width: 1024px) { .hp-precio-fila { display: block; margin-top: 4px; font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 16px; font-weight: 400; letter-spacing: 0; } }
+@media (max-width: 1023px) { .hp-fila { padding-block: 11px; } }
+
+/* El elegido: su número va relleno (tinta con letra blanca) y su raya de abajo engorda a 2 px. Sin invertir el renglón
+   entero (un bloque negro que salta cada 7 s se lee como parpadeo). */
+.hp-num { justify-self: start; padding: 1px 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px #000; }
+.hp-fila:has(input:checked) .hp-num { background: #000; color: #fff; }
+.hp-fila:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
+.hp-fila:hover .hp-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hp-flecha { font-size: 20px; font-weight: 600; padding-left: 8px; opacity: 0; transition: opacity .14s cubic-bezier(0, 0, .2, 1), translate .14s cubic-bezier(0, 0, .2, 1); translate: -4px 0; }
+.hp-fila:hover .hp-flecha, .hp-fila:has(input:checked) .hp-flecha { opacity: 1; translate: 0 0; }
+/* En celular la flecha caería bajo el botón flotante de WhatsApp. */
+@media (max-width: 1023px) { .hp-flecha { display: none; } }
+.hp-avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none;
+  background: linear-gradient(#000, #000) no-repeat 0 0 / 0% 100%; }
+.hp[data-auto] .hp-fila:has(input:checked) .hp-avance { animation: hp-llena var(--hp-turno) linear forwards; }
+.hp[data-auto][data-pausa] .hp-fila:has(input:checked) .hp-avance { animation-play-state: paused; }
+@keyframes hp-llena { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+
+/* Paneles apilados en la misma celda: la pieza mide lo del más alto y nada se mueve al cambiar. */
+.hp-paneles { display: grid; padding-top: 14px; }
+.hp-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.hp:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"],
+.hp:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"],
+.hp:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] { visibility: visible; opacity: 1; }
+/* Navegador sin `:has`: los tres paneles uno debajo del otro, completos. */
+@supports not selector(:has(*)) {
+  .hp-panel { grid-area: auto; visibility: visible; opacity: 1; margin-bottom: 16px; }
+}
+.hp-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
+.hp-texto { min-width: 0; padding-bottom: 4px; }
+.hp .hp-ceja { color: #000; font-weight: 500; letter-spacing: .1em; }
+.hp-titular { margin-top: 4px; font-family: var(--font-cartel), "Arial Narrow", sans-serif; font-weight: 500;
+  font-size: clamp(54px, 5vw, 72px); line-height: .92; letter-spacing: 0; white-space: nowrap; }
+.hp-linea { margin-top: 12px; font-size: 17px; font-weight: 500; line-height: 1.42; text-wrap: pretty; max-width: 60ch; }
+.hp-accion { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.hp .hp-boton { background: #000; color: #fff; }
+.hp .hp-boton:hover { background: #000; text-decoration: underline; text-underline-offset: 3px; }
+.hp-precio-panel { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 16px; font-weight: 500; }
+.hp-arte { height: clamp(190px, 16.8vw, 242px); overflow: hidden; display: flex; justify-content: flex-end; }
+.hp-arte img { display: block; width: auto; height: 100%; max-width: 330px; object-fit: contain; object-position: 100% 100%;
+  mix-blend-mode: multiply; transform-origin: 50% 100%; }
+@media (max-width: 1023px) {
+  .hp-panel { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+  .hp-arte { justify-self: center; height: 220px; }
+  .hp-titular { white-space: normal; }
+  .hp-titular { font-size: clamp(42px, 12vw, 56px); }
+}
+/* Escritorio, después de las reglas base del cartel (aquí ganan): el botón baja al pie del cartel con 26 px de aire,
+   igual que arriba, y el grabado se apoya en la raya de abajo. */
+@media (min-width: 1024px) {
+  .hp-panel { align-items: stretch; }
+  .hp-texto { display: flex; flex-direction: column; padding-bottom: 26px; }
+  .hp-accion { margin-top: auto; padding-top: 16px; }
+  /* El archivo del faro trae ~6 px de papel bajo el suelo: se compensa para que la lámina asiente en la raya. */
+  .hp-arte { align-self: end; margin-bottom: -6px; }
+}
+/* Solo después del primer cambio (`data-movido`): la muestra que llega sube 8 px y aparece, renglón por renglón. */
+.hp[data-movido] .hp-panel { transition: opacity .14s var(--hp-sale), visibility 0s linear .14s; }
+.hp[data-movido]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"],
+.hp[data-movido]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"],
+.hp[data-movido]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] { transition: none; }
+.hp[data-movido]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"] .hp-texto > *,
+.hp[data-movido]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"] .hp-texto > *,
+.hp[data-movido]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] .hp-texto > * {
+  animation: hp-sube .48s var(--hp-llega) var(--hp-retraso, 150ms) both; }
+/* El retraso va por variable: el atajo `animation` de arriba (más específico por el :has) lo borraría. */
+.hp-texto > :nth-child(1) { --hp-retraso: 150ms; }
+.hp-texto > :nth-child(2) { --hp-retraso: 195ms; }
+.hp-texto > :nth-child(3) { --hp-retraso: 240ms; }
+.hp-texto > :nth-child(n+4) { --hp-retraso: 285ms; }
+.hp[data-movido]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"] .hp-arte,
+.hp[data-movido]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"] .hp-arte,
+.hp[data-movido]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] .hp-arte {
+  animation: hp-arte .9s var(--hp-llega) 150ms both; }
+@keyframes hp-arte { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+/* Mientras dura su turno, el grabado crece 3 % muy despacio (se reinicia al volver; con el cursor encima se detiene). */
+.hp[data-auto]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"] .hp-arte img,
+.hp[data-auto]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"] .hp-arte img,
+.hp[data-auto]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] .hp-arte img {
+  animation: hp-respira var(--hp-turno) linear both; }
+.hp[data-auto][data-pausa] .hp-arte img { animation-play-state: paused; }
+@keyframes hp-respira { from { scale: 1; } to { scale: 1.03; } }
+@keyframes hp-sube { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+
+/* Lo del héroe que queda abajo del pliegue (el dato, el iceberg, el caso): `HeroProductos` → `RevelarAbajo` marca
+   `data-pendiente` SOLO si al cargar está debajo de la ventana; el HTML del servidor nunca lo trae. */
+[data-revelar] { transition: opacity .48s cubic-bezier(0, 0, .2, 1), translate .48s cubic-bezier(0, 0, .2, 1); }
+[data-revelar][data-pendiente] { opacity: 0; translate: 0 8px; }
+[data-paralaje] { translate: 0 var(--hp-corre, 0px); }
+
+/* Vuelta 11 (12-dic-2026). Celular: los tres nombres en UNA fila de pestañas (como el rótulo de los anuncios), para que
+   quepan arriba del pliegue a 390×844 y el botón flotante de WhatsApp no caiga encima de ningún renglón. Escritorio:
+   el cartel mide menos y sube, para que su raya de abajo termine antes del botón flotante. */
+@media (max-width: 1023px) {
+  .hp-filas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #000; }
+  .hp-fila { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 5px; padding: 8px 8px 9px; border-bottom: 0; }
+  .hp-fila:first-child { padding-left: 0; }
+  .hp-fila:not(:last-child) { border-right: 1px solid #000; }
+  .hp-nombre { font-size: 15px; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+}
+@media (min-width: 1024px) {
+  .hp-arte { height: clamp(176px, 14.6vw, 210px); }
+  .hp-fila { padding-block: 9px; }
+  /* El grabado llega a la orilla de la pieza (con la pieza arriba del botón flotante ya no hace falta el aire). */
+  .hp-paneles { padding-right: 0; padding-top: 16px; }
+  /* El cartel mide 233 px a 1440: su raya de abajo termina antes del botón flotante (828 px a 1440×900). */
+  .hp-texto { padding-bottom: 18px; }
+  .hp-accion { padding-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp .hp-avance, .hp .hp-panel, .hp .hp-texto > *, .hp .hp-arte, .hp .hp-arte img, .hp .hp-flecha { animation: none !important; transition: none !important; }
+  [data-revelar] { transition: none; opacity: 1; translate: none; }
+  [data-paralaje] { translate: none; }
+}
 :is(.banda, .banda-tinta, .cierre-negro) :is(.sello, .eyebrow, .mono-label, .sello-tenue, .eyebrow-muted, .liga) { color: var(--banda-texto); }
 :is(.banda, .banda-tinta, .cierre-negro) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--banda-texto); }
 :is(.banda, .banda-tinta, .cierre-negro) .btn-fill,

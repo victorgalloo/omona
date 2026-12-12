@@ -111,13 +111,15 @@ export default function LandingPage() {
       {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. */}
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
         <TiraMarcas />
-        {/* 8-dic-2026, Victor con captura de la banda: «pon ésto de header por favor». La banda del faro es lo primero
-            bajo los logos y lleva el único h1 («Te encuentran.»); su botón baja a #verificador, el campo de la hoja. */}
-        <Encuentran />
-        <BandaEquipo />
+        {/* 12-dic-2026, Victor: «Coloca los 3 mejores productos en el header de Omona». El héroe (h1 «Implementamos
+            inteligencia artificial…», el campo y los tres productos) vuelve a ser lo primero bajo los logos. La banda del
+            faro («Te encuentran.», header del 8-dic) baja UN lugar, entera, con su titular en h2 sin cambiar cómo se ve. */}
         <Hero />
         {/* 3-dic-2026: la franja del caso SuperLeads, último renglón de la hoja. */}
         <CasoFranja />
+        {/* La banda «Detrás de Omona» (12-dic-2026) sigue justo bajo el encabezado: ahora el héroe y su franja del caso. */}
+        <BandaEquipo />
+        <Encuentran />
         <Pestanas />
         <Planes />
         <Prueba />

@@ -268,6 +268,48 @@ export const PLANES = [
     uso: 'Unas 6,000 conversaciones al mes (150 millones de tokens)' },
 ] as const;
 /**
+ * Los tres productos del héroe (Victor, 12-dic-2026, 12:00: «Coloca los 3 mejores productos en el header de Omona muy
+ * profesional»). Sin datos de visitantes que alcancen para elegir (fuente_interesados.py: 1 uso, 0 contactos, 0 pagos),
+ * van los tres de siempre, en el orden de la historia de Laura: la encuentran, le contestan, el pago llega a la cuenta
+ * correcta. NINGÚN texto es nuevo: cada campo se arma con constantes ya publicadas (las frases de Victor no se copian,
+ * se referencian). `precio` solo donde el sitio ya lo dice (planes y los dos kits de pago único).
+ * La pinta `HeroProductos` (components/site/); Home.tsx le suma la muestra de cada uno.
+ */
+export const HERO_PRODUCTOS = [
+  {
+    id: 'posicionamiento',
+    nombre: producto('posicionamiento').promesa,
+    // Su frase es el dato propio (`HERO_DATO`, con su fuente): el cartel dice el problema y el titular la promesa. La
+    // frase de Victor (`producto('posicionamiento').linea`) va justo abajo, en la banda «Te encuentran.»: aquí no se repite.
+    linea: HERO_DATO.texto,
+    // El kit de visibilidad en IA (p-001): su precio publicado en /kit-visibilidad-ia y en «Todo lo que ya funciona».
+    precio: 'USD 149 una vez',
+    precioCorto: 'USD 149 una vez',
+    liga: { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA bilingüe' },
+  },
+  {
+    id: 'agentes',
+    // «Empleados digitales», el nombre con que se presentan (`SECCIONES.pestanas`).
+    nombre: SECCIONES.pestanas.split(' que ')[0],
+    // «Un chatbot te contesta y ya. Un agente tiene manos.»: las dos frases literales de Victor dentro de `HERO_DESC`.
+    linea: HERO_DESC.split(/(?<=\.)\s+/).slice(1, 3).join(' '),
+    // «USD 250 · 500 · 1,000 al mes»: los tres precios de `PLANES`, la moneda una sola vez.
+    precio: `${PLANES.map((p, i) => p.precio.replace(' al mes', '').replace(i ? 'USD ' : '', '')).join(' · ')} al mes`,
+    // En el renglón, «Desde USD 250 al mes» (como en `HERO_OFERTA`).
+    precioCorto: `Desde ${PLANES[0].precio}`,
+    liga: { href: '#planes', label: 'Ver planes' },
+  },
+  {
+    id: 'defensa',
+    nombre: producto('defensa').promesa,
+    linea: producto('defensa').linea,
+    // El kit anti-desvío (p-002): su precio publicado en /kit-anti-desvio-pagos y en «Todo lo que ya funciona».
+    precio: 'USD 199 una vez',
+    precioCorto: 'USD 199 una vez',
+    liga: { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos' },
+  },
+] as const;
+/**
  * `PLANES_INTRO` y `PLANES_INCLUYE`: mandato de Victor del 4-dic-2026, 16:10 («llave en mano… nosotros nos encargamos
  * de todo. Monitoreo y resultados»). Ganó el torneo `planes` de la gerencia de copy (8.67 contra 7.33, 3 lectores por
  * versión): con el texto anterior 0 de 3 sabían que después de instalar los seguimos cuidando; con este, 3 de 3.

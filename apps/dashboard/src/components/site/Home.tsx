@@ -30,6 +30,7 @@ import {
   HERO_GIROS_INTRO,
   HERO_LIGA,
   HERO_OFERTA,
+  HERO_PRODUCTOS,
   HERO_SUB,
   IMPLEMENTAR,
   INCLUIDO_PLANES,
@@ -60,6 +61,7 @@ import { InvestigadorDominio } from './InvestigadorDominio';
 import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
 import { IcebergHero } from './IcebergHero';
+import { HeroProductos, RevelarAbajo, type ProductoHero } from './HeroProductos';
 import { cartel } from '@/lib/fuentes';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
@@ -721,11 +723,6 @@ function PieTramo({ id }: { id: string }) {
 /** Ceja del héroe desde el 2-dic-2026 (encargo «Implementa inteligencia artificial en tu negocio»). */
 const CEJA_HERO = 'Programas que hacen tareas de tu negocio';
 
-/**
- * Ceja de la sección del faro, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»); hasta el 2-dic-2026
- * era la del héroe. La frase larga `HERO_TENSION` sigue en portada.ts para el pitch.
- */
-const CEJA_ENCUENTRAN = 'Que te vean';
 
 /**
  * La conversación de Laura con el agente, hasta que queda agendada. Hasta el 1-dic-2026 era la escena del héroe;
@@ -819,62 +816,106 @@ function BusquedaLaura() {
  */
 const TINTA_HOJA = 'text-black';
 
+/**
+ * Ceja de la sección del faro, la del anuncio que Victor aprobó (1-dic-2026: «Uf súper cool»); hasta el 2-dic-2026
+ * era la del héroe. La frase larga `HERO_TENSION` sigue en portada.ts para el pitch.
+ */
+const CEJA_ENCUENTRAN = 'Que te vean';
+
+/**
+ * 3 · Pestañas «Tu …»: una por tramo vivo (`TRAMOS`), leídas como niveles de profundidad de los empleados digitales
+ * (cada título lleva su «01» … «07»). Cada una es un <details name="tu"> (acordeón exclusivo, sin
+ * JS, todo en el HTML del servidor). La primera llega abierta con su muestra. Hasta 1023 px son un acordeón de una
+ * columna; desde 1024 px son pestañas: los siete títulos en fila (dos renglones de 4 + 3 hasta 1279 px, uno solo
+ * desde 1280), la abierta en tinta, y su panel a todo lo ancho debajo (`.pestanas` en globals.css, con
+ * `::details-content`). Panel: frase, botón y pasos a la izquierda; la muestra a la derecha; las guías al pie.
+ * Arriba, el zoom out (`HERO_DESC`) con el buzo del anuncio «A fondo» (`BuzoSeccion`).
+ */
+const CEJA_EMPLEADOS = 'A fondo';
+
+/**
+ * Ceja y grabado de cada producto del héroe, como las piezas de la serie de anuncios (12-dic-2026). Cejas ya publicadas:
+ * la del faro («Que te vean»), la del buzo («A fondo») y la liga «Seguridad» del menú. Grabados: el faro y el buzo de sus
+ * secciones, y la cerradura Bramah (lámina de 1814, Lowry sculp., dominio público; taller `~/Recursos-Omona/anuncios/candado/`).
+ */
+const CARTEL_PRODUCTO: Record<string, { ceja: string; arte: { src: string; ancho: number; alto: number } }> = {
+  posicionamiento: { ceja: CEJA_ENCUENTRAN, arte: { src: '/portada/faro-blanco.webp', ancho: 907, alto: 1220 } },
+  agentes: { ceja: CEJA_EMPLEADOS, arte: { src: '/portada/buzo-blanco.webp', ancho: 950, alto: 1084 } },
+  defensa: { ceja: 'Seguridad', arte: { src: '/portada/candado-blanco.webp', ancho: 1000, alto: 656 } },
+};
+
 export function Hero() {
+  const dato = (
+    <>
+      {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
+        i % 2 ? (
+          <strong key={i} className="whitespace-nowrap font-semibold">
+            {s}
+          </strong>
+        ) : (
+          s
+        ),
+      )}{' '}
+      <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap font-mono !text-[16px] !font-normal !text-grafito">
+        {HERO_DATO.fuente.label}
+      </Link>
+    </>
+  );
+  const productos: ProductoHero[] = HERO_PRODUCTOS.map((p) => ({
+    ...p,
+    frase: p.id === 'posicionamiento' ? dato : p.linea,
+    ...CARTEL_PRODUCTO[p.id],
+  }));
   return (
     <header data-seccion="heroe">
-      {/* Arriba, el espacio de siempre entre secciones (72 / 112 px): desde el 8-dic-2026 la hoja viene justo después de
-          la banda azul del faro, y con los 20–40 px que tenía bajo los logos la ceja quedaba pegada al azul. */}
-      <div className={`hoja px-[clamp(24px,4vw,48px)] pt-[var(--section-gap)] text-center ${TINTA_HOJA}`}>
+      <RevelarAbajo />
+      {/* 12-dic-2026: el héroe vuelve a ser lo primero bajo los logos y lleva el único h1 (la banda «Te encuentran.» va
+          justo después). Arriba, 20–36 px de aire bajo la tira de logos, como antes del 8-dic. */}
+      <div className={`hoja px-[clamp(20px,4vw,48px)] pt-[clamp(14px,1.1vw,16px)] text-center ${TINTA_HOJA}`}>
         <div className="mx-auto max-w-[1184px]">
-          <p className="sello font-medium !text-black !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_HERO}</p>
-          {/* h2 desde el 8-dic-2026 (el h1 de la página es «Te encuentran.», en la banda del faro, que va arriba):
-              se ve igual que cuando era h1 (`.titular-hoja` en globals.css lleva el peso 500 y el tracking 0). */}
-          <h2
+          <p className="sello font-medium !text-black !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em] max-sm:!tracking-[0.04em]">{CEJA_HERO}</p>
+          {/* El h1 de la portada (`HERO_FRASES`, frase de Victor, ni una letra distinta). En la letra de cartel, centrado.
+              Desde 1024 px va en DOS renglones (la primera frase sola; «en tu negocio, en cualquier proceso.» juntas) para
+              que el campo y los tres productos quepan arriba del pliegue a 1440×900; en celular, como siempre. */}
+          <h1
             style={{ fontFamily: 'var(--font-cartel), "Arial Narrow", sans-serif', fontWeight: 500 }}
-            className={`titular-hoja ${cartel.variable} mt-[clamp(10px,1.2vw,16px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[0.97] !tracking-[0] text-black lg:text-[length:clamp(72px,7.4vw,112px)]`}
+            className={`titular-hoja ${cartel.variable} mt-[clamp(8px,1vw,14px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[0.97] !tracking-[0] text-black lg:text-[length:clamp(56px,5.55vw,84px)]`}
           >
-            {HERO_FRASES.map((f, i) => (
-              <Fragment key={f}>
-                {i > 0 ? ' ' : null}
-                <span className="block text-balance lg:whitespace-nowrap">{f}</span>
-              </Fragment>
-            ))}
-          </h2>
-          <p className="mx-auto mt-[clamp(14px,1.4vw,18px)] text-balance text-sub font-medium text-black">{HERO_GIROS_INTRO}</p>
-          {/* Orden del pitch: el dato va antes de «verlo» (el campo). Las cifras en 600. */}
-          <p className="mx-auto mt-[clamp(14px,1.6vw,22px)] max-w-[760px] text-balance text-base leading-[1.5]">
-            {HERO_DATO.texto.split(/(\d[\d.,]*(?: de cada \d+)?)/).map((s, i) =>
-              i % 2 ? (
-                <strong key={i} className="whitespace-nowrap font-semibold text-black">
-                  {s}
-                </strong>
-              ) : (
-                s
-              ),
-            )}{' '}
-            <Link href={HERO_DATO.fuente.href} className="liga whitespace-nowrap text-base !text-black">
-              {HERO_DATO.fuente.label}
-            </Link>
-          </p>
-          {/* Se empieza desde el héroe: el campo del verificador de visibilidad, con el mismo botón de toda la página
-              (ancla #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
-          <div className="mx-auto mt-[clamp(14px,1.8vw,24px)] max-w-[600px] text-left">
-            {/* Puente entre «implementa IA» y el campo: por dónde se empieza (misma idea que `HERO_DESC`). */}
-            <p className="mb-2.5 text-balance text-center text-base font-semibold text-black">{HERO_CAMPO_INTRO}</p>
+            <span className="block text-balance lg:whitespace-nowrap">{HERO_FRASES[0]}</span>{' '}
+            <span className="block text-balance lg:whitespace-nowrap">
+              {HERO_FRASES[1]} {HERO_FRASES[2]}
+            </span>
+          </h1>
+          <p className="mx-auto mt-[clamp(8px,1vw,14px)] text-balance text-sub font-medium text-black">{HERO_GIROS_INTRO}</p>
+          {/* Se empieza desde el héroe: el campo del investigador, con el mismo botón de toda la página (ancla
+              #verificador). Alineado a la izquierda dentro de sus 600 px, igual que su resultado. */}
+          <div className="mx-auto mt-[clamp(12px,1.4vw,20px)] max-w-[600px] text-left">
+            <p className="mb-2 text-balance text-center text-base font-semibold text-black">{HERO_CAMPO_INTRO}</p>
             <InvestigadorDominio lang="es" id="verificador" boton={BOTON} llamado={PLANES_LLAMADO} />
           </div>
-          {/* El precio va DESPUÉS de lo que se puede usar (orden del pitch) y manda a la sección de planes. */}
-          <p className="mx-auto mt-[clamp(24px,2.2vw,32px)] max-w-[760px] text-balance text-base leading-[1.5]">
-            {HERO_OFERTA}{' '}
-            <a href="#planes" className="liga whitespace-nowrap !text-black">
-              Ver planes <Flecha abajo />
-            </a>
-          </p>
+          {/* Los tres productos como una pieza: renglones con número, nombre y precio; el elegido enseña su línea, su liga
+              y cómo trabaja. Rota solo, despacio (ver HeroProductos). Después del campo: el precio va después de lo que
+              se puede usar. */}
+          <div className={`${cartel.variable} mx-auto mt-[clamp(14px,2.6vw,40px)] max-w-[1184px]`}>
+            <HeroProductos productos={productos} rotulo="Productos" />
+          </div>
+          {/* La oferta, como antes, ya debajo del pliegue (el dato pasó al panel de posicionamiento). */}
+          <div data-revelar="" className="mx-auto mt-[clamp(40px,4vw,64px)] max-w-[760px]">
+            <p className="text-balance text-base leading-[1.5]">
+              {HERO_OFERTA}{' '}
+              <a href="#planes" className="liga whitespace-nowrap !text-black">
+                Ver planes <Flecha abajo />
+              </a>
+            </p>
+          </div>
         </div>
       </div>
-      {/* El iceberg cierra el héroe: el blanco de la hoja es su cielo y el mar negro va a sangre. */}
-      <div className="hoja pt-[clamp(20px,2.4vw,36px)]">
-        <IcebergHero />
+      {/* El iceberg cierra el héroe: el blanco de la hoja es su cielo y el mar negro va a sangre. Aparece al llegar y
+          se corre unos px al bajar, como el arte de la referencia. */}
+      <div data-revelar="" className="hoja pt-[clamp(20px,2.4vw,36px)]">
+        <div data-paralaje="">
+          <IcebergHero />
+        </div>
       </div>
     </header>
   );
@@ -888,7 +929,7 @@ export function Hero() {
  */
 export function CasoFranja() {
   return (
-    <section data-seccion="caso" aria-label={CASO_FRANJA.ceja}>
+    <section data-seccion="caso" data-revelar="" aria-label={CASO_FRANJA.ceja}>
       <div className={`hoja px-[clamp(24px,4vw,48px)] pb-[clamp(36px,4vw,56px)] pt-[clamp(28px,3vw,44px)] ${TINTA_HOJA}`}>
         <p className="mx-auto flex max-w-[1184px] flex-col items-center gap-y-1.5 text-center text-base lg:flex-row lg:items-baseline lg:justify-start lg:gap-x-5 lg:text-left">
           <span className="sello !text-black">{CASO_FRANJA.ceja}</span>
@@ -928,9 +969,10 @@ export function Encuentran() {
     >
       <Wrap className="text-center">
         <p className="sello font-medium !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
-        <h1 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-white">
+        {/* h2 desde el 12-dic-2026 (el h1 volvió al héroe, que va arriba): se ve igual que cuando era h1. */}
+        <h2 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-white">
           {ENCUENTRAN_TITULAR}
-        </h1>
+        </h2>
         {/* La frase de Victor, tal cual (`producto('posicionamiento').linea`), en blanco pleno. */}
         <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] font-[450] leading-[1.36] text-white">
           {HERO_SUB}
@@ -952,16 +994,6 @@ export function Encuentran() {
   );
 }
 
-/**
- * 3 · Pestañas «Tu …»: una por tramo vivo (`TRAMOS`), leídas como niveles de profundidad de los empleados digitales
- * (cada título lleva su «01» … «07»). Cada una es un <details name="tu"> (acordeón exclusivo, sin
- * JS, todo en el HTML del servidor). La primera llega abierta con su muestra. Hasta 1023 px son un acordeón de una
- * columna; desde 1024 px son pestañas: los siete títulos en fila (dos renglones de 4 + 3 hasta 1279 px, uno solo
- * desde 1280), la abierta en tinta, y su panel a todo lo ancho debajo (`.pestanas` en globals.css, con
- * `::details-content`). Panel: frase, botón y pasos a la izquierda; la muestra a la derecha; las guías al pie.
- * Arriba, el zoom out (`HERO_DESC`) con el buzo del anuncio «A fondo» (`BuzoSeccion`).
- */
-const CEJA_EMPLEADOS = 'A fondo';
 
 export function Pestanas() {
   const [idea, ...resto] = HERO_DESC.split(/(?<=\.)\s+/);
