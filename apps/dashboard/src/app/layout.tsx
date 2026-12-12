@@ -7,12 +7,13 @@ import { PostHogPageView } from '@/components/providers/PostHogPageView';
 import { GoogleAnalytics } from '@/components/providers/GoogleAnalytics';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
+import { cartel } from '@/lib/fuentes';
 import './globals.css';
 
-// Sistema «Papel»: Geist Sans para leer (--font-geist-sans) y Geist Mono para
-// rótulos, cejas, metadatos y paneles (--font-geist-mono). Las dos salen del
-// paquete `geist` (OFL), self-hosted por next/font: variables, así que el
-// peso 450 de los titulares existe de verdad.
+// Sistema «Trama»: Geist Sans para leer (--font-geist-sans), Geist Mono para
+// rótulos, cejas, metadatos y paneles (--font-geist-mono) y la condensada de
+// cartel (Sofia Sans Extra Condensed, OFL, --font-cartel) para h1 y h2 del
+// marketing. Las tres son variables y self-hosted por next/font.
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://omona.tech';
 
@@ -80,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="es" data-theme="light" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${cartel.variable}`}>
       <body className="font-sans antialiased">
         <ThemeScript />
         <GoogleAnalytics />

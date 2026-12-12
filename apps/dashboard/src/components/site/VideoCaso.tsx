@@ -31,7 +31,7 @@ export function VideoCaso({
   const liga = `https://www.youtube.com/shorts/${youtube}`;
   return (
     <div className={className}>
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[6px] border border-linea bg-white">
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[3px] border border-linea bg-white">
         {abierto ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0&cc_load_policy=1`}
@@ -56,7 +56,7 @@ export function VideoCaso({
             <img src={poster} alt="" width={720} height={1280} fetchPriority="high" decoding="async" className="block h-full w-full object-cover" />
             {/* Botón abajo, sobre la foto: no tapa el titular del póster. */}
             <span className="absolute inset-0 flex items-end justify-center pb-[12%]">
-              <span className="btn-fill pointer-events-none min-h-[52px] gap-2 px-6 text-[17px] group-hover:bg-black">
+              <span className="btn-fill pointer-events-none min-h-[52px] gap-2 px-6 text-[17px] group-hover:bg-noche">
                 <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 fill-current">
                   <path d="M4 2.5v11l9-5.5z" />
                 </svg>

@@ -280,7 +280,7 @@ export function CasoSuperLeadsPage({ lang }: { lang: Lang }) {
                 width={FOTO_VICTOR.ancho}
                 height={FOTO_VICTOR.alto}
                 sizes="(min-width: 1024px) 280px, 100vw"
-                className="block h-auto w-full max-w-[420px] rounded-[4px] lg:sticky lg:top-24 lg:max-w-none"
+                className="block h-auto w-full max-w-[420px] rounded-[3px] lg:sticky lg:top-24 lg:max-w-none"
               />
               <div>
                 <p className="text-balance text-[length:clamp(28px,2.8vw,34px)] font-semibold leading-[1.15] tracking-[-0.03em] text-obsidian">

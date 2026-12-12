@@ -153,7 +153,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
                     width={VIDEO.ancho}
                     height={VIDEO.alto}
                     aria-label={t.videoAria}
-                    className="block aspect-[9/16] h-auto w-full rounded-[6px] border border-linea bg-white"
+                    className="block aspect-[9/16] h-auto w-full rounded-[3px] border border-linea bg-white"
                   >
                     <source src={VIDEO.src} type="video/mp4" />
                   </video>
@@ -205,7 +205,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
               <p className={`${parrafoCls} !mt-2`}>{s1.entrada}</p>
               {/* Lo que escribe la clienta: burbuja del sistema (blanca con contorno negro, a la izquierda). */}
               <div className="mt-6 flex justify-start">
-                <p className="max-w-[36rem] rounded-[6px] bg-white px-4 py-3 text-pretty text-[18px] leading-[1.5] text-obsidian shadow-anillo [overflow-wrap:anywhere]">
+                <p className="max-w-[36rem] rounded-[3px] bg-white px-4 py-3 text-pretty text-[18px] leading-[1.5] text-obsidian shadow-anillo [overflow-wrap:anywhere]">
                   {s1.mensaje}
                 </p>
               </div>
@@ -266,7 +266,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
                 width={IMAGEN.ancho}
                 height={IMAGEN.alto}
                 sizes="(min-width: 1280px) 1184px, (min-width: 1024px) calc(100vw - 96px), calc(100vw - 48px)"
-                className="block h-auto w-full rounded-[6px] border border-linea"
+                className="block h-auto w-full rounded-[3px] border border-linea"
               />
               <figcaption className="mt-3 max-w-[44em] text-pretty text-base text-grafito">{s2.imagenPie}</figcaption>
             </figure>

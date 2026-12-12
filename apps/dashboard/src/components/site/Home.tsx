@@ -20,6 +20,10 @@ import {
   AVISO,
   BOTON,
   CASO_FRANJA,
+  CIERRE_SEG,
+  CIFRAS,
+  HERO_SEG,
+  OPERAMOS,
   ENCUENTRAN_TITULAR,
   GIROS,
   HERO_CAMPO_INTRO,
@@ -377,10 +381,14 @@ function Guias({ a, className = 'mt-8' }: { a: AreaHero; className?: string }) {
 // negocio (pestaña 01 «Tu posicionamiento»; el héroe es el faro desde el 1-dic-2026), le escribe y el agente le contesta (pestaña «Tu primera respuesta»), le llega su seguimiento (pestaña «Tu seguimiento», muestra real de muestra.json) y
 // recorre las cinco etapas del método. Un solo eje a la izquierda. Nada inventado: lo que es ejemplo lo dice.
 
-/** El llamado de la portada: siempre al campo del héroe y con el mismo texto. */
+/**
+ * El llamado «Investiga mi sitio gratis» (`BOTON`): siempre al campo del investigador y con el mismo texto. Desde el
+ * 12-dic-2026 ese campo vive en «Lo que ya operamos» (`#investigar`); `#verificador` es ahora la revisión de seguridad
+ * del héroe.
+ */
 function Boton({ className = '' }: { className?: string }) {
   return (
-    <a href="#verificador" className={`btn-fill ${className}`}>
+    <a href="#investigar" className={`btn-fill ${className}`}>
       {BOTON}
     </a>
   );
@@ -430,7 +438,7 @@ function Burbuja({ quien, lado = 'sale', children }: { quien: string; lado?: 'en
   const sale = lado === 'sale';
   return (
     <div className={`flex ${sale ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[36rem] rounded-[6px] px-4 py-3 ${sale ? 'bg-obsidian text-white' : 'bg-white text-obsidian shadow-anillo'}`}>
+      <div className={`max-w-[36rem] rounded-[3px] px-4 py-3 ${sale ? 'bg-obsidian text-white' : 'bg-white text-obsidian shadow-anillo'}`}>
         <p className="flex items-center gap-1.5 text-base font-medium">
           {sale ? <Check aria-hidden strokeWidth={2.25} className="inline-block h-4 w-4 shrink-0 text-white" /> : null}
           <span>{quien}</span>
@@ -844,6 +852,178 @@ const CARTEL_PRODUCTO: Record<string, { ceja: string; arte: { src: string; ancho
   defensa: { ceja: 'Seguridad', arte: { src: '/portada/candado-blanco.webp', ancho: 1000, alto: 656 } },
 };
 
+/**
+ * a · HÉROE de la portada de ciberseguridad (12-dic-2026, sistema «Trama»). Único h1. Desde 1024 px dos columnas: a la
+ * izquierda el rótulo «// Seguridad», el h1 enorme en la condensada, la frase del campo, el campo (la revisión pública
+ * de /seguridad: `DiagnosticoSaaS` con `campo`, ancla `#verificador`) y el pie chico; a la derecha un panel lavanda con
+ * marco eléctrico de 1 px y el grabado del candado en trama (`/marca/candado-azul.png`, 1330 × 900, pintado a ≤ 560 px).
+ * Todo arriba del pliegue a 1440 × 900: el panel termina antes de y ≈ 828 (el botón de WhatsApp). En celular va
+ * apilado: el campo arriba del pliegue a 390 × 844 y el arte después. El resultado del campo sale debajo, en un panel
+ * blanco. Textos literales en `HERO_SEG` (lib/portada.ts).
+ */
+export function Heroe() {
+  return (
+    // Pasada 3 (12-dic-2026): el héroe es un cartel de anuncio a sangre, en eléctrico (`.banda`, botón en noche por
+    // `.banda-cierre` para que no se confunda con el campo blanco). El grabado va en puntos blancos sobre el azul.
+    <header data-seccion="heroe" id="heroe" className="banda banda-cierre">
+      <Wrap className="pb-[clamp(40px,5vw,72px)] pt-[clamp(32px,4vw,64px)]">
+        <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
+          <div className="min-w-0">
+            <p className="sello rotulo-blanco">{HERO_SEG.rotulo}</p>
+            <h1 className="mt-3 text-balance text-[length:clamp(64px,8.6vw,136px)] !leading-[0.9] text-white">{HERO_SEG.titular}</h1>
+            <div className="mt-[clamp(18px,2vw,28px)] max-w-[600px]">
+              <DiagnosticoSaaS lang="es" id="verificador" campo frase={HERO_SEG.frase} boton={HERO_SEG.boton} pie={HERO_SEG.pie} />
+            </div>
+          </div>
+          <ArteCandado tono="banda" />
+        </div>
+      </Wrap>
+    </header>
+  );
+}
+
+/**
+ * Panel lavanda con el grabado del candado (héroe de la portada y de /seguridad · /en/security). Desde 1024 px se
+ * estira al alto de la columna de texto (las dos columnas terminan parejas) y el grabado va al centro sin deformarse
+ * (`object-contain`). En celular va después del campo, a su proporción.
+ */
+export function ArteCandado({ className = '', tono = 'papel' }: { className?: string; tono?: 'papel' | 'banda' }) {
+  if (tono === 'banda') {
+    // Sobre la banda eléctrica: semitono de puntos blancos (el rayado fino vibra sobre azul), sin panel ni marco.
+    return (
+      <figure className={`m-0 w-full max-w-[600px] justify-self-center lg:justify-self-end ${className}`}>
+        <img
+          src="/marca/candado-banda.png"
+          width={1330}
+          height={900}
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          className="block h-auto w-full"
+        />
+      </figure>
+    );
+  }
+  return (
+    <figure
+      className={`panel-arte m-0 w-full max-w-[560px] justify-self-center overflow-hidden lg:flex lg:h-full lg:items-center lg:justify-center lg:justify-self-end ${className}`}
+    >
+      {/* Trama de 1 bit al doble del tamaño en que se pinta: <img> normal (reescalar con next/image da moaré). */}
+      <img
+        src="/marca/candado-azul.png"
+        width={1330}
+        height={900}
+        alt=""
+        decoding="async"
+        fetchPriority="high"
+        style={{ imageRendering: 'auto' }}
+        className="block h-auto w-full object-contain lg:max-h-full"
+      />
+    </figure>
+  );
+}
+
+/**
+ * e · Por qué ciberseguridad: panel noche a todo lo ancho. Cuatro cifras en rejilla (2 × 2 en escritorio): la cifra
+ * enorme en la condensada en blanco, la frase debajo y al pie su fuente como liga lavanda. La nota de «ransomware»
+ * cierra en lavanda-meta. Textos y URL en `CIFRAS` (lib/portada.ts).
+ */
+export function Cifras() {
+  return (
+    <section data-seccion="cifras" id="cifras" aria-labelledby="cifras-h" className="panel-noche py-[calc(var(--section-gap)/2)]">
+      <Wrap>
+        <p className="sello">{CIFRAS.rotulo}</p>
+        <h2 id="cifras-h" className="mt-3 max-w-[20ch] text-balance text-titular">
+          {CIFRAS.titular}
+        </h2>
+        <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
+          {CIFRAS.cifras.map((c) => {
+            // La cifra grande es solo el número con «%»; lo que va antes («Cerca del») sale en un renglón chico encima.
+            // El renglón existe en las cuatro (vacío en las demás): las cuatro cifras quedan a la misma altura.
+            const corte = c.cifra.search(/[\d.,]+\s?%$/);
+            const antes = corte > 0 ? c.cifra.slice(0, corte).trim() : '';
+            const numero = corte >= 0 ? c.cifra.slice(corte) : c.cifra;
+            return (
+              <li key={c.frase} className="flex flex-col border-t border-dotted border-lavanda py-7">
+                <p className="titular-cartel text-white tabular-nums">
+                  <span
+                    aria-hidden={antes ? undefined : true}
+                    className="block min-h-[1.4em] font-sans text-[20px] font-medium leading-[1.4] tracking-normal"
+                  >
+                    {antes}
+                  </span>
+                  <span className="mt-1 block text-[length:clamp(64px,8vw,120px)]">{numero}</span>
+                </p>
+                <p className="mt-3 max-w-[40ch] text-pretty text-[18px] leading-[1.5]">{c.frase}</p>
+                <p className="mt-auto pt-4">
+                  <a href={c.fuente.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[16px] !text-lavanda">
+                    {c.fuente.label}
+                  </a>
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="meta-noche mt-6 max-w-[64ch] text-pretty text-[16px] leading-[1.5]">{CIFRAS.nota}</p>
+      </Wrap>
+    </section>
+  );
+}
+
+/**
+ * f · Lo que ya operamos (papel): rótulo, h2 y frase; debajo, en este orden, los planes (`#planes`), «Todo lo que ya
+ * funciona» (`#todo`), el investigador con la frase literal de Victor (`HERO_CAMPO_INTRO`, ancla `#investigar`, el
+ * `BOTON` de siempre) y un plegado «Cómo trabajan, paso a paso» con las secciones de la portada anterior, en su orden
+ * (sus anclas siguen en el HTML: el navegador abre el plegado al llegar a una).
+ */
+export function Operamos() {
+  return (
+    <section
+      data-seccion="operamos"
+      id="operamos"
+      aria-labelledby="operamos-h"
+      className="scroll-mt-24 pt-[calc(var(--section-gap)/2)]"
+    >
+      <Wrap className="pb-12">
+        <p className="sello">{OPERAMOS.rotulo}</p>
+        <h2 id="operamos-h" className="mt-3 text-balance text-titular">
+          {OPERAMOS.titular}
+        </h2>
+        <p className="mt-4 max-w-[52ch] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">{OPERAMOS.frase}</p>
+      </Wrap>
+      <Planes sub />
+      <Todo sub />
+      <Wrap className="pb-12">
+        <div className="max-w-[600px]">
+          <p className="mb-2 text-pretty text-base font-semibold text-obsidian">{HERO_CAMPO_INTRO}</p>
+          <InvestigadorDominio lang="es" id="investigar" boton={BOTON} llamado={PLANES_LLAMADO} />
+        </div>
+      </Wrap>
+      <details className="group/plegado border-y border-dotted border-linea">
+        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+          <Wrap className="flex min-h-[72px] items-center justify-between gap-4 py-5">
+            <span className="titular-cartel text-[length:clamp(32px,3.4vw,44px)] text-electrico">{OPERAMOS.plegado}</span>
+            <ChevronDown
+              aria-hidden
+              strokeWidth={2}
+              className="h-6 w-6 shrink-0 text-electrico transition-transform duration-200 motion-reduce:transition-none group-open/plegado:rotate-180"
+            />
+          </Wrap>
+        </summary>
+        <div className="pb-[var(--section-gap)]">
+          <CasoFranja />
+          <Encuentran />
+          <Pestanas />
+          <Prueba />
+          <ParaQuien />
+          <Metodo />
+          <LaIdea />
+        </div>
+      </details>
+    </section>
+  );
+}
+
 export function Hero() {
   const dato = (
     <>
@@ -873,7 +1053,7 @@ export function Hero() {
           justo después). Arriba, 20–36 px de aire bajo la tira de logos, como antes del 8-dic. */}
       <div className={`hoja px-[clamp(20px,4vw,48px)] pt-[clamp(14px,1.1vw,16px)] text-center ${TINTA_HOJA}`}>
         <div className="mx-auto max-w-[1184px]">
-          <p className="sello font-medium !text-black !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em] max-sm:!tracking-[0.04em]">{CEJA_HERO}</p>
+          <p className="sello font-medium !text-[length:clamp(14px,1.15vw,16px)] !tracking-[0.1em] max-sm:!tracking-[0.04em]">{CEJA_HERO}</p>
           {/* El h1 de la portada (`HERO_FRASES`, frase de Victor, ni una letra distinta). En la letra de cartel, centrado.
               Desde 1024 px va en DOS renglones (la primera frase sola; «en tu negocio, en cualquier proceso.» juntas) para
               que el campo y los tres productos quepan arriba del pliegue a 1440×900; en celular, como siempre. */}
@@ -968,7 +1148,7 @@ export function Encuentran() {
       className="banda overflow-hidden pb-0 pt-[clamp(40px,3vw,48px)]"
     >
       <Wrap className="text-center">
-        <p className="sello font-medium !text-[length:clamp(13px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
+        <p className="sello font-medium !text-[length:clamp(14px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
         {/* h2 desde el 12-dic-2026 (el h1 volvió al héroe, que va arriba): se ve igual que cuando era h1. */}
         <h2 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-white">
           {ENCUENTRAN_TITULAR}
@@ -1025,7 +1205,7 @@ export function Pestanas() {
                 {/* El nivel de profundidad delante del título, en mono chico y en tinta (`.nivel`: en la pestaña abierta,
                     sobre tinta, va en blanco en globals.css). */}
                 <h3 className="whitespace-nowrap text-body font-semibold text-obsidian">
-                  <span className="nivel mr-1.5 font-mono text-[13px] font-medium tabular-nums text-obsidian">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="nivel mr-1.5 font-mono text-[14px] font-medium tabular-nums text-electrico">{String(i + 1).padStart(2, '0')}</span>
                   {t.tu}
                 </h3>
                 <ChevronDown
@@ -1083,15 +1263,23 @@ export function Planes({
   titulo,
   intro,
   ligaServicio = true,
-}: { lang?: 'es' | 'en'; titulo?: string; intro?: string; ligaServicio?: boolean } = {}) {
+  sub = false,
+}: { lang?: 'es' | 'en'; titulo?: string; intro?: string; ligaServicio?: boolean; sub?: boolean } = {}) {
   const en = lang === 'en';
   const planes = en ? PLANES_EN : PLANES;
   const incluye = en ? PLANES_EN_INCLUYE : PLANES_INCLUYE;
   const llamado = en ? PLANES_EN_LLAMADO : PLANES_LLAMADO;
   return (
-    <section data-seccion="planes" id="planes" aria-labelledby="planes-h" className="scroll-mt-24 pb-[var(--section-gap)]">
+    <section
+      data-seccion="planes"
+      id="planes"
+      aria-labelledby="planes-h"
+      className={`scroll-mt-24 ${sub ? 'pb-12' : 'pb-[var(--section-gap)]'}`}
+    >
       <Wrap>
-        <h2 id="planes-h" className="max-w-[20em] text-balance text-titular text-obsidian">
+        {/* `sub`: subsección de «Lo que ya operamos»; su título baja un paso (`text-heading`, en tinta) para no leerse
+            como un segundo titular de sección. Mismo id y mismo texto. */}
+        <h2 id="planes-h" className={`max-w-[20em] text-balance ${sub ? 'text-heading !text-electrico' : 'text-titular text-obsidian'}`}>
           {titulo ?? PLANES_TITULAR}
         </h2>
         <p className="mt-4 max-w-[40em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">
@@ -1142,7 +1330,7 @@ export function Planes({
             href={llamado.href}
             target="_blank"
             rel="noopener"
-            className="liga inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[18px] font-semibold sm:text-[20px]"
+            className="btn-fill shrink-0 self-start md:self-auto"
           >
             {llamado.label} <Flecha />
           </a>
@@ -1175,7 +1363,7 @@ export function Prueba() {
         <h2 id="prueba" className="text-titular text-obsidian">
           {SECCIONES.prueba}
         </h2>
-        <dl className="mt-8 grid overflow-hidden rounded-[6px] bg-white shadow-anillo md:grid-cols-3">
+        <dl className="mt-8 grid overflow-hidden rounded-[3px] bg-white shadow-anillo md:grid-cols-3">
           {filas.map((f) => (
             <div key={f.cifra} className="flex flex-col gap-3 border-b border-linea p-5 last:border-b-0 sm:p-6 md:border-b-0 md:border-r md:last:border-r-0">
               {/* Las tres al mismo tamaño, uno donde la palabra «GitHub» convive con las cifras sin parecer una. */}
@@ -1278,7 +1466,7 @@ export function Metodo() {
           {ETAPAS.map((e, i) => (
             <li key={e.etapa} className="relative border-l border-obsidian pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pt-6">
               <span aria-hidden className="absolute -left-[5.5px] top-[4px] h-2.5 w-2.5 rounded-none bg-obsidian md:-top-[5.5px] md:left-0" />
-              <p className="font-mono text-[13px] font-semibold leading-[1.4] text-obsidian tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+              <p className="font-mono text-[14px] font-semibold leading-[1.4] text-electrico tabular-nums">{String(i + 1).padStart(2, '0')}</p>
               <p className="mt-2 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em]">
                 <Link href={e.href} className={ligaNombreCls}>
                   {e.etapa}
@@ -1306,16 +1494,17 @@ export function LaIdea() {
       <Wrap>
         {/* La masa oscura de la mitad de la página (pasada 2): tarjeta invertida en TINTA, no en azul (no es banda). */}
         <div className="tarjeta-negra grid gap-8 overflow-hidden sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-stretch md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
-          {/* El retrato en blanco y negro de contraste alto, separado del texto por un filo blanco. */}
-          <figure className="m-0 flex flex-col border-b border-white sm:border-b-0 sm:border-r">
+          {/* El retrato en trama a dos tintas (sin filtros), separado del texto por un filo lavanda. */}
+          <figure className="m-0 flex flex-col border-b border-lavanda sm:border-b-0 sm:border-r">
             <img
-              src="/victor/victor-gallo-412.webp"
+              src="/equipo/victor-trama.png"
               width={412}
               height={512}
               alt="Victor Gallo"
               loading="lazy"
               decoding="async"
-              className="block h-72 w-full border-b border-white object-cover object-top contrast-125 grayscale sm:aspect-[412/512] sm:h-auto sm:min-h-0 sm:flex-1"
+              style={{ imageRendering: 'auto' }}
+              className="block h-72 w-full border-b border-lavanda object-cover object-top sm:aspect-[412/512] sm:h-auto sm:min-h-0 sm:flex-1"
             />
             <figcaption className="px-5 py-3 text-base text-white sm:px-6">Victor Gallo · quien lo construye</figcaption>
           </figure>
@@ -1323,7 +1512,7 @@ export function LaIdea() {
             <h2 id="idea" className="text-balance text-titular text-white">
               {SECCIONES.idea.h}
             </h2>
-            <blockquote className="mt-6 border-l border-white pl-5">
+            <blockquote className="mt-6 border-l border-lavanda pl-5">
               <p className="text-pretty text-[20px] leading-[1.45] tracking-[-0.01em] text-white sm:text-[22px]">«{cita}»</p>
             </blockquote>
           </div>
@@ -1357,10 +1546,10 @@ const EN_PLANES: { href: string; label: string; linea: string }[] = [
 /** Lo de pago único: una fila de 4 (como «Gratis»). */
 const CON_PRECIO: { href: string; label: string; precio: string; linea: string }[] = [
   { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149 una vez', linea: 'Los archivos corregidos de tu sitio.' },
-  { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49 una vez', linea: 'Expediente de apelación en español e inglés.' },
+  { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49 una vez', linea: 'La carta para pedirle a Google que te regrese tu ficha, en español e inglés.' },
   { href: '/kit-whatsapp-business', label: 'Kit de WhatsApp Business', precio: 'USD 49 una vez', linea: 'Tu WhatsApp listo en dos idiomas, con link y QR.' },
   { href: '/kit-fichas-bing-apple-yelp', label: 'Kit de fichas en Bing, Apple y Yelp', precio: 'USD 79 una vez', linea: 'Para que ChatGPT también te encuentre.' },
-  { href: '/kit-seo-contratistas', label: 'Kit de SEO para contratistas', precio: 'USD 149 una vez', linea: 'Tus páginas por servicio y ciudad, en dos idiomas.' },
+  { href: '/kit-seo-contratistas', label: 'Kit de SEO para contratistas', precio: 'USD 149 una vez', linea: 'Tus páginas por servicio y ciudad, para aparecer en Google, en dos idiomas.' },
   { href: '/cambiar-direccion-negocio-google', label: 'Cambio de dirección en Google', precio: 'USD 49 una vez', linea: 'Plan para mudarte o cambiar de nombre en Google.' },
   { href: '/bookkeeping-en-espanol', label: 'Contabilidad mensual en español', precio: 'USD 250 al mes', linea: 'Cada mes sabes cuánto entró, salió y te quedó.' },
   { href: '/quitar-resena-yelp', label: 'Reseña falsa en Yelp', precio: 'USD 49 una vez', linea: 'El texto del reporte, listo para mandarlo tú.' },
@@ -1411,11 +1600,12 @@ function GrupoTodo({ sello, children }: { sello: React.ReactNode; children: Reac
   );
 }
 
-export function Todo() {
+export function Todo({ sub = false }: { sub?: boolean } = {}) {
   return (
-    <section data-seccion="todo" aria-labelledby="todo" className="pb-[var(--section-gap)]">
+    <section data-seccion="todo" aria-labelledby="todo" className={sub ? 'pb-12' : 'pb-[var(--section-gap)]'}>
       <Wrap>
-        <h2 id="todo" className="scroll-mt-24 text-titular text-obsidian">
+        {/* `sub`: subsección de «Lo que ya operamos» (título un paso abajo, en tinta; mismo id y texto). */}
+        <h2 id="todo" className={`scroll-mt-24 ${sub ? 'text-heading !text-electrico' : 'text-titular text-obsidian'}`}>
           {SECCIONES.todo}
         </h2>
         {/* «Gratis» (fila de 4), «En los planes» (los dos agentes, sin precio, con la línea que manda a #planes) y
@@ -1442,7 +1632,7 @@ export function Todo() {
               ))}
               {/* La tercera ficha no es un producto: es la puerta a los planes. Invertida, para que se lea distinta. */}
               <li className="min-w-0 sm:col-span-2 lg:col-span-1">
-                <a href="#planes" className="group flex h-full flex-col gap-2 rounded-[6px] bg-obsidian p-5 !text-white transition-colors hover:bg-black">
+                <a href="#planes" className="group flex h-full flex-col gap-2 rounded-[3px] bg-obsidian p-5 !text-white transition-colors hover:bg-noche">
                   <span className="flex items-start justify-between gap-3">
                     <span className="text-body font-semibold">Ver los planes</span>
                     <ArrowRight aria-hidden strokeWidth={2} className="mt-[3px] h-4 w-4 shrink-0" />
@@ -1492,13 +1682,37 @@ export function Todo() {
 }
 
 /**
- * 9 · Cierre: el mismo campo y el mismo botón del héroe (ancla #empieza), en la segunda y última banda azul de la
- * portada, a todo lo ancho (`.banda` en globals.css: campo blanco con contorno blanco, foco en blanco). Aquí el botón va
- * en TINTA (`.banda-cierre`): blanco junto a un campo blanco no se distinguían. Dos columnas parejas en escritorio
- * (titular | campo), sin el hueco de ~200 px que dejaba el titular angosto; apilado en celular. El resultado del
- * verificador, si se corre aquí, sale en un panel blanco dentro de la banda. Debajo va el pie en blanco, sin raya.
+ * g · Cierre de la portada de ciberseguridad (12-dic-2026): banda eléctrica a todo lo ancho con el rótulo «// Omona»,
+ * el lema literal (`LEMA.es`, vía `CIERRE_SEG`) como h2 blanco en la condensada y UN botón (blanco con texto noche, la
+ * regla de `.banda`) que sube al campo del héroe (`#verificador`). Sin campo. Debajo va el pie en papel.
+ * Cartel centrado: rótulo en blanco, el lema a todo lo ancho útil (máx. ~18ch por renglón, `text-balance`) y el botón
+ * debajo, al centro.
  */
 export function Cierre() {
+  return (
+    <section data-seccion="cierre" id="cierre-seg" aria-labelledby="cierre-h" className="banda py-[var(--section-gap)]">
+      <Wrap className="flex flex-col items-center text-center">
+        <p className="sello rotulo-blanco">{CIERRE_SEG.rotulo}</p>
+        <h2 id="cierre-h" className="mx-auto mt-4 max-w-[18ch] text-balance text-[length:clamp(48px,7.4vw,112px)] text-white">
+          {CIERRE_SEG.titular}
+        </h2>
+        <p className="mt-10">
+          <a href={CIERRE_SEG.boton.href} className="btn-fill">
+            {CIERRE_SEG.boton.label}
+          </a>
+        </p>
+      </Wrap>
+    </section>
+  );
+}
+
+/**
+ * Cierre anterior (hasta el 12-dic-2026; ya no se monta): el mismo campo y el mismo botón del héroe de entonces (ancla
+ * #empieza), en una banda a todo lo ancho (`.banda` en globals.css: campo blanco con contorno blanco, foco en blanco).
+ * El botón va en noche (`.banda-cierre`): blanco junto a un campo blanco no se distinguían. Dos columnas parejas en
+ * escritorio (titular | campo); apilado en celular. El resultado del investigador sale en un panel blanco.
+ */
+export function CierreCampo() {
   return (
     <section data-seccion="cierre" aria-labelledby="cierre" className="banda banda-cierre py-[clamp(56px,7vw,112px)]">
       <Wrap>
@@ -1567,24 +1781,30 @@ const LUGAR_TIRA = [
   'col-span-3 justify-self-center',
 ];
 
-export function TiraMarcas() {
+/**
+ * Desde el 12-dic-2026 la tira baja de arriba del héroe a después de las credenciales, separada por cambio de fondo
+ * (papel), con su rótulo de siempre («Trabajamos con») y su aviso (`AVISO_LOGOS`). Ningún texto de seguridad dentro
+ * de la tira ni pegado a ella. Ritmo: media separación arriba (el cambio de fondo ya separa) y nada abajo: la sección
+ * siguiente (`Pasos`) pone la separación entera.
+ */
+export function TiraMarcas({ rotulo = 'Trabajamos con', aviso = false }: { rotulo?: string; aviso?: boolean } = {}) {
   return (
-    <section aria-label="Trabajamos con">
+    <section data-seccion="marcas" aria-label={rotulo} className={aviso ? 'pt-[calc(var(--section-gap)/2)]' : ''}>
       <Wrap>
         <div className="flex flex-col gap-y-3 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-x-10 lg:py-5">
-          <p className="sello shrink-0 whitespace-nowrap !leading-6">Trabajamos con</p>
+          <p className="sello shrink-0 whitespace-nowrap !leading-6">{rotulo}</p>
           {/* La altura de cada logo va en em: en pantallas chicas la fila entera baja de tamaño sin deformar ninguno.
               Celular: dos renglones (3 + 2). Tableta: un renglón. Escritorio: el <ul> se disuelve
               (`contents`) y el rótulo y los cinco logos se reparten con el mismo espacio entre todos. */}
           <ul
             data-marcas
-            className="grid min-w-0 grid-cols-6 items-center gap-y-3 text-[13px] sm:flex sm:justify-between sm:text-[14px] md:text-[16px] lg:contents"
+            className="grid min-w-0 grid-cols-6 items-center gap-y-3 text-[14px] sm:flex sm:justify-between sm:text-[14px] md:text-[16px] lg:contents"
           >
             {TIRA_MARCAS.map((m, i) => (
               <li key={m.id} className={`shrink-0 ${LUGAR_TIRA[i] ?? ''}`}>
                 <a
                   href={m.href}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-[6px] hover:underline hover:decoration-obsidian hover:underline-offset-[3px]"
+                  className="flex items-center gap-2 whitespace-nowrap rounded-[3px] hover:underline hover:decoration-obsidian hover:underline-offset-[3px]"
                 >
                   <img
                     src={m.src}
@@ -1596,13 +1816,14 @@ export function TiraMarcas() {
                     decoding="async"
                   />
                   {m.rotulo ? (
-                    <span className="text-[1em] font-semibold tracking-[-0.02em] text-obsidian">{m.rotulo}</span>
+                    <span className="text-[length:max(16px,1em)] font-semibold tracking-[-0.02em] text-obsidian">{m.rotulo}</span>
                   ) : null}
                 </a>
               </li>
             ))}
           </ul>
         </div>
+        {aviso ? <p className="max-w-[72ch] text-pretty text-base text-grafito">{AVISO_LOGOS.es}</p> : null}
       </Wrap>
     </section>
   );

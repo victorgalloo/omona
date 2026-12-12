@@ -28,21 +28,21 @@
   animation: marquee 40s linear infinite;
 }
 
-/* Foco y selección del sistema «Contraste»: en tinta (en blanco dentro de la banda de tinta, más abajo). */
+/* Foco y selección del sistema «Trama»: en eléctrico (en blanco dentro de noche y de la banda eléctrica, más abajo). */
 :focus-visible,
 :where(a, button, summary, input, select, textarea):focus-visible {
-  outline: 2px solid #171717;
+  outline: 2px solid #1414E6;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #171717;
+  background: #1414E6;
   color: #ffffff;
 }
 
-/* El cursor de escritura y las casillas, también en tinta. */
-input, textarea { caret-color: #171717; }
-input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
+/* El cursor de escritura en tinta; las casillas en eléctrico. */
+input, textarea { caret-color: #14146B; }
+input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
@@ -114,147 +114,161 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
 
 @layer base {
   /* ─────────────────────────────────────────────────────────────
-     SISTEMA «CONTRASTE» (2-dic-2026; «Papel» queda en el historial de git)
+     SISTEMA «TRAMA» (12-dic-2026; «Contraste» y «Papel» quedan resumidos en
+     DESIGN_SYSTEM.md y en el historial de git)
 
-     Spec completa: DESIGN_SYSTEM.md (raíz del repo). Lienzo #ffffff,
-     tinta #171717 para titulares, cuerpo, ligas, botones y TODA línea
-     (1 px), secundario #404040 solo para metadatos. Superficies: blanca
-     con contorno negro, tarjeta invertida en tinta, o banda azul #1414E6
-     (`--banda`) a todo lo ancho con letra blanca. Cero gris de relleno; el
-     azul vive solo en las bandas. Verde #297a3a para ✓ (y rojo/ámbar de
-     estado en los verificadores).
+     Spec completa: DESIGN_SYSTEM.md (raíz del repo). Una sola familia de
+     azul sobre papel gris claro #F2F2F5: tinta azul marino #14146B para
+     h1 y cuerpo, eléctrico #1414E6 para el acento (botones, h2 de sección,
+     ligas, rótulos «//», marco y TODA línea de 1 px), metadatos #2E2E9E.
+     Superficies: papel, blanco (campos y tarjetas), lavanda clara #E6E6FA
+     (sección alterna), lavanda #D6D6F5 (paneles de arte), eléctrico
+     (`.banda`) y noche #07074A (`.panel-noche`). Sobre noche nunca va
+     eléctrico (2.0:1). Sin verdes, rojos ni ámbar de estado: el texto de
+     la píldora dice el estado.
 
      Los nombres viejos (azul, bruma, ink, bone, neon-*, electric, paper,
-     hair…) se quedan como ALIAS del sistema para que el panel privado y
-     las páginas que aún los usan hereden el aspecto sin tocarlas.
+     hair, verde…) se quedan como ALIAS del sistema para que el panel
+     privado y las páginas que aún los usan hereden el aspecto sin tocarlas.
      ───────────────────────────────────────────────────────────── */
 
   :root,
   [data-theme='light'],
   [data-theme='dark'] {
-    /* Paleta base. «azul» es un alias: ya no es azul, es la tinta. */
-    --azul: #171717;
-    --azul-fuerte: #171717;
-    --azul-boton: #171717;
-    --azul-boton-hover: #000000;
-    --tinta: #171717;
-    /* El ÚNICO color de superficie (2-dic-2026): azul eléctrico, solo para las bandas a todo lo ancho. Nunca para
-       texto sobre blanco, ligas, bordes ni íconos. Ojo: «azul», «azul-boton» y «azul-fuerte» de arriba son tinta. */
-    --azul-electrico: #1414E6;
+    /* Paleta base (contrastes WCAG en DESIGN_SYSTEM.md). */
+    --papel: #F2F2F5;
+    --superficie: #FFFFFF;
+    --lavanda-clara: #E6E6FA;
+    --lavanda: #D6D6F5;
+    --electrico: #1414E6;
+    --noche: #07074A;
+    --tinta: #14146B;
+    --meta: #2E2E9E;
+    --lavanda-meta: #B4B4EE;
+
+    /* Alias: «azul», «azul-boton» y «azul-fuerte» son la tinta; el botón lleno lo pinta `.btn-fill` en eléctrico. */
+    --azul: var(--tinta);
+    --azul-fuerte: var(--tinta);
+    --azul-boton: var(--electrico);
+    --azul-boton-hover: var(--noche);
+    --azul-electrico: var(--electrico);
     /* La banda: cambiar el color de TODAS las bandas es cambiar `--banda`. Blanco sobre #1414E6 = 9.2:1. */
-    --banda: var(--azul-electrico);
-    /* La hoja del héroe (7-dic-2026): blanco pleno. Solo en `.hoja`. */
-    --hoja: #FFFFFF;
+    --banda: var(--electrico);
+    /* La hoja (nombre viejo de una superficie): ahora es el papel. */
+    --hoja: var(--papel);
     --banda-texto: #FFFFFF;
-    --banda-boton-texto: #0F0F78;
-    --hierro: #171717;
-    --grafito: #404040;
-    /* Acero y ceniza ya no pintan nada visible: solo la barra de desplazamiento. */
-    --acero: #c9c9c9;
-    --ceniza: #c9c9c9;
-    --linea: #171717;
-    --control: #171717;
-    --bruma: #ffffff;
-    --escarcha: #ffffff;
-    --lienzo: #ffffff;
-    --hover: #ffffff;
-    --foco: #171717;
-    --anillo: 0 0 0 1px #171717;
-    --anillo-fuerte: 0 0 0 2px #171717;
-    --verde: #297a3a;
-    --verde-fondo: #eaf4ec;
-    --rojo: #b3261e;
-    --rojo-fondo: #fdecea;
-    --ambar: #9a4a00;
-    --ambar-fondo: #fff2dc;
+    --banda-rotulo: var(--lavanda);
+    --banda-boton-texto: var(--noche);
+    --hierro: var(--tinta);
+    --grafito: var(--meta);
+    /* Acero y ceniza solo pintan la barra de desplazamiento. */
+    --acero: var(--lavanda-meta);
+    --ceniza: var(--lavanda-meta);
+    --linea: var(--electrico);
+    --control: var(--electrico);
+    --bruma: var(--lavanda-clara);
+    --escarcha: var(--lavanda-clara);
+    --lienzo: var(--papel);
+    --hover: var(--lavanda-clara);
+    --foco: var(--electrico);
+    --anillo: 0 0 0 1px var(--linea);
+    --anillo-fuerte: 0 0 0 2px var(--linea);
+    /* Estados de los verificadores, sin colores cálidos ni verdes: «bien» = eléctrico, «aviso» = lavanda + tinta,
+       «falla» = noche + blanco. */
+    --verde: var(--electrico);
+    --verde-fondo: transparent;
+    --rojo: var(--noche);
+    --rojo-fondo: var(--noche);
+    --ambar: var(--tinta);
+    --ambar-fondo: var(--lavanda);
 
     /* Escalas de letra y radios. */
     --t-rotulo: 16px;
     --t-cuerpo: 16px;
     --t-subtitulo: 20px;
     --t-titular-chico: 24px;
-    --t-titular: clamp(30px, 3.6vw, 40px);
-    --t-titular-grande: 48px;
-    --t-display: 72px;
-    --r-bloque: 6px;
-    --r-tarjeta: 6px;
-    --r-campo: 6px;
-    --r-chico: 6px;
+    --t-titular: clamp(44px, 6vw, 84px);
+    --t-titular-grande: 64px;
+    --t-display: 96px;
+    --r-bloque: 3px;
+    --r-tarjeta: 3px;
+    --r-campo: 2px;
+    --r-chico: 2px;
     --r-pildora: 9999px;
     --section-gap: clamp(64px, 10vw, 120px);
     --card-padding: clamp(16px, 2vw, 24px);
 
     /* Alias de compatibilidad (nombres viejos → sistema nuevo). */
-    --ink: #171717;
+    --ink: #14146B;
     --bone: #FFFFFF;
     --neon-lime: #FFFFFF;
     --neon-yellow: #FFFFFF;
     --neon-cyan: #FFFFFF;
     --neon-magenta: #FFFFFF;
     --neon-orange: #FFFFFF;
-    --electric-blue: #171717;
-    --ink-rgb: 23 23 23;
+    --electric-blue: #1414E6;
+    --ink-rgb: 11 11 77;
     --bone-rgb: 255 255 255;
     --neon-lime-rgb: 255 255 255;
     --neon-yellow-rgb: 255 255 255;
     --neon-cyan-rgb: 255 255 255;
     --neon-magenta-rgb: 255 255 255;
     --neon-orange-rgb: 255 255 255;
-    --electric-blue-rgb: 23 23 23;
+    --electric-blue-rgb: 20 20 230;
 
-    --paper: #ffffff;
+    --paper: var(--papel);
     --pure: #FFFFFF;
-    --hair: #171717;
-    --ash: #c9c9c9;
-    --smoke: #404040;
-    --graphite: #404040;
-    --slate: #404040;
-    --stone: #404040;
-    --charcoal: #171717;
-    --obsidian: #171717;
-    --carbon: #000000;
-    --terminal-green: #297a3a;
-    --ring-card: 0 0 0 1px #171717;
-    --ring-ghost: 0 0 0 1px #171717;
+    --hair: var(--linea);
+    --ash: var(--lavanda-meta);
+    --smoke: var(--meta);
+    --graphite: var(--meta);
+    --slate: var(--meta);
+    --stone: var(--meta);
+    --charcoal: var(--tinta);
+    --obsidian: var(--tinta);
+    --carbon: var(--tinta);
+    --terminal-green: var(--electrico);
+    --ring-card: 0 0 0 1px var(--linea);
+    --ring-ghost: 0 0 0 1px var(--linea);
   }
 
   /* ── Tema claro (único en el marketing) ───────────────────────── */
   :root,
   [data-theme='light'] {
-    --background: #ffffff;
-    --foreground: #171717;
-    --background-rgb: 255 255 255;
-    --foreground-rgb: 23 23 23;
+    --background: #F2F2F5;
+    --foreground: #14146B;
+    --background-rgb: 242 242 245;
+    --foreground-rgb: 11 11 77;
     --surface: #FFFFFF;
-    --surface-2: #ffffff;
+    --surface-2: #E6E6FA;
     --surface-elevated: #FFFFFF;
-    /* --muted: secundario, solo metadatos (#404040, 10:1 sobre blanco);
+    /* --muted: secundario, solo metadatos (#2E2E9E, 9.4:1 sobre papel);
        --muted-foreground: cuerpo, en tinta. */
-    --muted: #404040;
-    --muted-foreground: #171717;
+    --muted: #2E2E9E;
+    --muted-foreground: #14146B;
 
-    /* Toda línea que se ve es tinta de 1 px. */
-    --border: #171717;
-    --border-hover: #000000;
-    --border-strong: #171717;
-    --hairline: #171717;
-    --md-syntax: #404040;
+    /* Toda línea que se ve es eléctrico de 1 px. */
+    --border: #1414E6;
+    --border-hover: #07074A;
+    --border-strong: #1414E6;
+    --hairline: #1414E6;
+    --md-syntax: #2E2E9E;
 
-    --accent-green: #297a3a;
-    --accent-link: #171717;
+    --accent-green: #1414E6;
+    --accent-link: #1414E6;
 
-    --info: #171717;
-    --info-muted: #FFFFFF;
-    --warning: #9a4a00;
-    --warning-muted: #fff2dc;
-    --success: #297a3a;
-    --success-muted: #eaf4ec;
-    --error: #b3261e;
-    --error-muted: #fdecea;
+    --info: #1414E6;
+    --info-muted: #E6E6FA;
+    --warning: #14146B;
+    --warning-muted: #D6D6F5;
+    --success: #1414E6;
+    --success-muted: #E6E6FA;
+    --error: #07074A;
+    --error-muted: #D6D6F5;
 
     --shadow-color: transparent;
-    --focus-ring: #171717;
-    --focus-ring-alpha: rgba(23, 23, 23, 0.16);
+    --focus-ring: #1414E6;
+    --focus-ring-alpha: rgba(20, 20, 230, 0.16);
   }
 
   /* ── Modo oscuro ────────────────────────────────────────────── */
@@ -318,15 +332,15 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #c9c9c9;
-  border-radius: 6px;
+  background: #B4B4EE;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #c9c9c9 var(--background);
+  scrollbar-color: #B4B4EE var(--background);
 }
 
 /* Utility classes */
@@ -346,14 +360,15 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
 }
 
 /* ── Blog GEO (prosa de artículos) ── */
-/* Sistema «Contraste»: cuerpo 17 px / 400 en tinta; h2 28 px / 600; h3 20 px /
-   600; ligas en tinta subrayadas; tablas 16 px con contorno negro y
-   encabezado en tinta con texto blanco; código en Geist Mono sobre blanco
-   con contorno negro y radio 6. */
+/* Sistema «Trama»: cuerpo 17 px / 400 en tinta; h2 40 px en la condensada, en
+   eléctrico; h3 20 px / 600 en Geist; ligas en eléctrico subrayadas; tablas
+   16 px con contorno eléctrico, filas con filete punteado y encabezado en noche
+   con texto blanco; código en Geist Mono sobre blanco con contorno y radio 2. */
 .geo-prose { max-width: 68ch; font-size: 17px; line-height: 1.65; letter-spacing: 0; color: var(--hierro); }
 .geo-prose h2 {
-  font-size: 28px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1;
-  margin: 48px 0 14px; color: var(--tinta);
+  font-family: var(--font-cartel), "Arial Narrow", sans-serif;
+  font-size: 40px; font-weight: 500; letter-spacing: -0.01em; line-height: 1;
+  margin: 48px 0 14px; color: var(--electrico);
 }
 /* 20px y no 16px: con el cuerpo en 17px un h3 de 16 era MAS PEQUENO que el
    parrafo que encabezaba, y la jerarquia del articulo se leia al reves. */
@@ -364,10 +379,10 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
 .geo-prose ul { list-style: disc; }
 .geo-prose ol { list-style: decimal; }
 .geo-prose li::marker { color: var(--tinta); }
-/* En prosa la liga va en tinta y subrayada siempre, con un subrayado de
-   1 px en tinta que engorda a 2 px al pasar el cursor. */
+/* En prosa la liga va en eléctrico y subrayada siempre, con un subrayado de
+   1 px que engorda a 2 px al pasar el cursor. */
 .geo-prose a {
-  color: var(--tinta);
+  color: var(--electrico);
   font-weight: 400;
   text-decoration: underline;
   text-decoration-color: currentColor;
@@ -378,13 +393,13 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
 .geo-prose a:hover { text-decoration-thickness: 2px; }
 .geo-prose strong { font-weight: 600; color: var(--tinta); }
 .geo-prose blockquote {
-  border-left: 1px solid var(--tinta);
+  border-left: 1px solid var(--linea);
   background: transparent;
   padding: 4px 0 4px 18px; border-radius: 0;
   margin: 20px 0; color: var(--hierro);
 }
 .geo-prose blockquote p { margin: 0; color: inherit; }
-.geo-prose hr { border: none; border-top: 1px solid var(--linea); margin: 32px 0; }
+.geo-prose hr { border: none; border-top: 1px dotted var(--linea); margin: 32px 0; }
 .geo-prose code {
   /* `var(--font-mono)` y no el nombre de familia: next/font genera un nombre
      con hash y solo lo expone por esa variable. En em para que siga al
@@ -392,13 +407,13 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
   font-family: var(--font-mono), 'SF Mono', Menlo, monospace;
   font-size: 0.88em; background: #FFFFFF;
   border: 0; box-shadow: var(--anillo);
-  padding: 1px 5px; border-radius: 4px;
+  padding: 1px 5px; border-radius: 2px;
   overflow-wrap: anywhere;
 }
 .geo-prose pre {
   background: #FFFFFF;
   border: 0; box-shadow: var(--anillo);
-  border-radius: 6px; padding: 16px 20px; overflow-x: auto; margin: 20px 0;
+  border-radius: 3px; padding: 16px 20px; overflow-x: auto; margin: 20px 0;
   font-size: 14px; line-height: 1.6;
 }
 .geo-prose pre code { background: none; border: none; box-shadow: none; padding: 0; color: var(--tinta); font-size: 14px; border-radius: 0; overflow-wrap: normal; }
@@ -406,19 +421,19 @@ input[type='checkbox'], input[type='radio'] { accent-color: #171717; }
 .geo-prose .cite { color: var(--grafito); font-size: 14px; vertical-align: super; }
 .geo-prose .table-wrap {
   overflow-x: auto; margin: 20px 0;
-  border: 0; box-shadow: var(--anillo); border-radius: 6px;
-  background: #FFFFFF;
+  border: 0; box-shadow: var(--anillo); border-radius: 3px;
+  background: transparent;
 }
 .geo-prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
-/* Encabezado de tabla invertido (tinta con texto blanco); filas con línea negra de 1 px. */
+/* Encabezado de tabla en noche con texto blanco; filas con filete punteado eléctrico de 1 px. */
 .geo-prose th {
-  text-align: left; font-weight: 600; color: #FFFFFF; background: var(--tinta);
+  text-align: left; font-weight: 600; color: #FFFFFF; background: var(--noche);
   font-size: 16px; letter-spacing: 0;
   padding: 12px 16px; border-bottom: 0;
 }
-.geo-prose td { padding: 12px 16px; border-bottom: 1px solid var(--linea); vertical-align: top; color: var(--tinta); }
+.geo-prose td { padding: 12px 16px; border-bottom: 1px dotted var(--linea); vertical-align: top; color: var(--tinta); }
 .geo-prose tbody tr:last-child td { border-bottom: none; }
-.geo-prose tbody th { background: transparent; color: var(--tinta); border-bottom: 1px solid var(--linea); }
+.geo-prose tbody th { background: transparent; color: var(--tinta); border-bottom: 1px dotted var(--linea); }
 
 /* ═════════════════════════════════════════════════════════════
    HOME — SUPERFICIE TÉCNICA
@@ -809,20 +824,23 @@ article[id] {
 
 
 /* ═════════════════════════════════════════════════════════════
-   SISTEMA «CONTRASTE» — utilidades del sitio
-   Spec: DESIGN_SYSTEM.md. Lienzo blanco #ffffff, tinta #171717. Una
-   superficie es blanca con contorno negro de 1 px (radio 6), tarjeta
-   invertida en tinta, o una banda azul a todo lo ancho con letra blanca
-   (`.banda`, color en `--banda`). Geist Sans para leer, Geist Mono para
-   sellar (rótulos, cejas, metadatos, pasos, paneles). Titulares en 600,
-   apretados; nada que se lea por debajo de 16 px. Cero gris de relleno;
-   el azul solo en bandas; el verde #297a3a de ✓ y confirmaciones.
+   SISTEMA «TRAMA» — utilidades del sitio
+   Spec: DESIGN_SYSTEM.md. Papel #F2F2F5, tinta azul marino #14146B,
+   acento eléctrico #1414E6. Los paneles se separan por cambio de fondo
+   (papel, lavanda clara, lavanda, eléctrico, noche), planos, radio 3,
+   contorno eléctrico de 1 px. Titulares h1/h2 en la condensada de cartel
+   (500, −0.01em, interlínea ~0.95); Geist Sans para leer, Geist Mono para
+   sellar. Rótulos chicos con «// », pasos con «#1, #2…», botones
+   rectangulares en MAYÚSCULAS, filetes punteados entre renglones, y un
+   marco eléctrico fijo alrededor de la ventana. Nada que se lea por
+   debajo de 16 px. Sin sombras, sin degradados, sin gris, sin verde.
    ═════════════════════════════════════════════════════════════ */
 
 :root {
   /* --font-mono la leen el CSS del corpus y los paneles de código. */
   --font-mono: var(--font-geist-mono);
   --font-sistema: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-titular: var(--font-cartel), "Arial Narrow", Impact, sans-serif;
 }
 
 body {
@@ -832,34 +850,76 @@ body {
   font-size: 16px;
 }
 
+/* ── Marco: borde eléctrico fijo alrededor de la ventana (3 px; 2 px bajo 640). No recibe clics; queda encima del
+   contenido, de la barra y del botón de WhatsApp (z 50; el botón vive a 16–24 px de la orilla, el marco no lo toca).
+   Debajo de los diálogos: los que van a z 50 dejarían el marco encima, así que con un diálogo abierto el marco se
+   quita; la paleta de comandos (z 100) ya va encima. ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  border: 3px solid var(--electrico);
+}
+@media (max-width: 639px) {
+  body::after { border-width: 2px; }
+}
+body:has([role='dialog'], [role='alertdialog'], [aria-modal='true'])::after { display: none; }
+@media print {
+  body::after { display: none; }
+}
+
 /* Cifras de tabla parejas en todo el sitio público. */
 .md :is(table, dl, .tabular-nums) { font-variant-numeric: tabular-nums; }
 
-/* Titulares en 600. Se fuerza en el marketing (.md) porque el corpus de
-   guías y las páginas viejas traen otros pesos en línea. El h1 aprieta a
-   -0.05em con interlínea 1.02; los h2 a -0.045em con 1.05. */
-.md h1, .md h2, .md h3 { font-weight: 600 !important; }
-.md h1 { letter-spacing: -0.05em; line-height: 1.02; }
-.md h2 { letter-spacing: -0.045em; line-height: 1.05; }
-.md h3 { letter-spacing: -0.02em; }
+/* Titulares del marketing (.md): h1 y h2 en la condensada a 500 (el corpus de guías y las páginas viejas traen otros
+   pesos en línea; por eso el !important). h1 en tinta; h2 de sección en eléctrico (sobre noche y eléctrico, en
+   blanco). h3 sigue en Geist 600. */
+.md h1, .md h2 {
+  font-family: var(--font-titular);
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  line-height: 0.97;
+}
+.md h3 { font-weight: 600 !important; letter-spacing: -0.02em; }
+/* Titular de cartel que no es h1/h2 (nombre de un protagonista, titular de un paso, una cifra): la condensada a 500. */
+.titular-cartel,
+.md .titular-cartel {
+  font-family: var(--font-titular);
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+.md h2 { color: var(--electrico); }
+.md :is(.banda, .banda-tinta, .cierre-negro, .panel-noche, .tarjeta-negra) h2,
+.md h2.text-white { color: #FFFFFF; }
 .md a, .md p, .md li, .md h1, .md h2, .md h3 { overflow-wrap: break-word; }
 
-/* Sello: Geist Mono 13 px / 500, MAYÚSCULAS, tracking 0.1em, en tinta.
-   Solo sellos cortos (de 1 a 4 palabras: «EJEMPLO», «GRATIS», «01»); una
-   frase nunca va aquí. */
+/* Sello: Geist Mono 13 px / 500, MAYÚSCULAS, tracking 0.1em, en eléctrico, con «// » delante.
+   Solo sellos cortos (de 1 a 4 palabras: «EJEMPLO», «GRATIS», «#1»); una frase nunca va aquí.
+   `/ ''` deja el texto alternativo del «// » vacío (el lector de pantalla no lee «barra barra»). */
 .sello {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
-  color: var(--tinta);
+  color: var(--electrico);
 }
 .sello-tenue { color: var(--grafito); }
+.sello::before,
+.eyebrow::before {
+  content: '//\00a0';
+  content: '//\00a0' / '';
+}
+/* Sin «//» (números de paso, sellos que ya son un índice). */
+.sello.sin-barras::before,
+.eyebrow.sin-barras::before { content: none; }
 
 /* Ceja de las páginas interiores: Geist Mono a 16 px / 500, MAYÚSCULAS,
-   tracking 0.1em, en tinta. Va a 16 y no a 13 porque en ~30 páginas lleva
+   tracking 0.1em, en eléctrico. Va a 16 y no a 13 porque en ~30 páginas lleva
    frases completas («Herramienta gratuita · Área 01 · …»), y nada que sea
    frase baja de 16. */
 .eyebrow {
@@ -869,9 +929,27 @@ body {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
-  color: var(--tinta);
+  color: var(--electrico);
 }
 .eyebrow-muted { color: var(--grafito); }
+
+/* Numeración «#1», «#2»… de los pasos, en Geist Mono. */
+.paso-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Filetes punteados: los divisores ENTRE renglones de listas, índices, tablas y menús. Los contornos de paneles,
+   tarjetas y campos siguen sólidos (son box-shadow, no border). ── */
+.md :is(.divide-y, .divide-x) > :not([hidden]) ~ :not([hidden]),
+.md :is(ul, ol, dl) > :is(li, div),
+.filete-lista > * { border-style: dotted; }
+.filete { border-style: dotted; }
 
 .mono-label {
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -882,23 +960,46 @@ body {
 }
 
 /* ── Superficies ──────────────────────────────────────────────
-   Nivel 0 lienzo #ffffff, nivel 1 tarjeta blanca con contorno negro de
-   1 px, nivel 2 tinta #171717 con letra blanca (la tarjeta invertida) y
-   la banda azul a todo lo ancho (`.banda`, más abajo). */
+   Papel (la página), blanco (campos y tarjetas, con contorno eléctrico de 1 px), lavanda clara (`.panel-lavanda`,
+   sección alterna), lavanda (`.panel-arte`, paneles de arte), eléctrico (`.banda`, más abajo) y noche
+   (`.panel-noche`). El cambio entre secciones es en seco, sin raya; nunca dos bandas oscuras seguidas. */
 .banda-bruma { background: transparent; }
 
-/* Tarjeta: blanca, radio 6, contorno negro de 1 px. */
+.panel-lavanda { background: var(--lavanda-clara); color: var(--tinta); }
+.panel-arte { background: var(--lavanda); box-shadow: var(--anillo); border-radius: 3px; }
+
+/* Noche: texto blanco; rótulos, bordes y metadatos en lavanda; ligas blancas subrayadas; foco blanco; botón lavanda
+   con texto noche. El eléctrico NUNCA va sobre noche (2.0:1). */
+.panel-noche { background: var(--noche); color: #FFFFFF; }
+.panel-noche :is(.sello, .eyebrow, .mono-label, .paso-num) { color: var(--lavanda); }
+.panel-noche :is(.sello-tenue, .eyebrow-muted, .meta-noche) { color: var(--lavanda-meta); }
+.panel-noche :is(p, li, dt, dd, span, h3, strong) { color: inherit; }
+.panel-noche a:not(.btn-fill):not(.btn-ghost),
+.panel-noche .liga { color: #FFFFFF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.panel-noche a:not(.btn-fill):not(.btn-ghost):hover { text-decoration-thickness: 2px; }
+.panel-noche :is(.border-linea, .border-hair, .border-obsidian, .border-lavanda) { border-color: var(--lavanda); }
+.panel-noche :focus-visible { outline-color: #FFFFFF; }
+.panel-noche ::selection { background: #FFFFFF; color: var(--noche); }
+.panel-noche .btn-fill,
+.panel-noche .btn-fill:disabled { background: var(--lavanda); color: var(--noche); }
+.panel-noche .btn-fill:not(:disabled):hover { background: #FFFFFF; color: var(--noche); }
+.panel-noche .btn-ghost { background: transparent; color: #FFFFFF; box-shadow: 0 0 0 1px var(--lavanda); }
+.panel-noche .btn-ghost:hover { box-shadow: 0 0 0 2px var(--lavanda); }
+
+/* Tarjeta: blanca, radio 3, contorno eléctrico de 1 px. */
 .ring-card,
 .tarjeta-blanca,
 .tarjeta-escena,
 .escenario,
 .bloque-cifra {
-  background: #FFFFFF;
+  /* Sin relleno propio: la tarjeta toma el fondo de su sección (papel o lavanda) y se separa por el marco
+     eléctrico. El blanco queda solo para campos de texto (pasada 2, 12-dic-2026). */
+  background: transparent;
   border: 0;
-  border-radius: 6px;
+  border-radius: 3px;
   box-shadow: var(--anillo);
 }
-.ring-ghost { border: 0; border-radius: 6px; box-shadow: 0 0 0 1px var(--linea); }
+.ring-ghost { border: 0; border-radius: 3px; box-shadow: 0 0 0 1px var(--linea); }
 /* REGLA DE HOVER DEL SITIO: una tarjeta que es liga engorda su contorno
    de 1 a 2 px (`--anillo-fuerte`). No se invierte. La misma regla vale
    para las fichas, las pestañas cerradas y el botón secundario. */
@@ -917,53 +1018,57 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 .bloque-cifra { color: var(--tinta); padding: var(--card-padding); }
 .tarjeta-escena { padding: clamp(20px, 3vw, 40px); }
 
-/* Tarjeta invertida: tinta con letra blanca. */
+/* Tarjeta invertida: noche con letra blanca (mismas reglas que `.panel-noche`). */
 .tarjeta-negra {
-  background: var(--tinta);
+  background: var(--noche);
   color: #FFFFFF;
-  border-radius: 6px;
+  border-radius: 3px;
 }
+.tarjeta-negra :is(.sello, .eyebrow) { color: var(--lavanda); }
+.tarjeta-negra .liga { color: #FFFFFF; }
 .tarjeta-negra :is(h2, h3, p, li, dt, dd, span) { color: inherit; }
 
 /* Una tarjeta dentro de otra sigue blanca con su contorno negro: no hay
    superficie hundida gris. */
 :is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) :is(.escenario, .bloque-cifra, .ring-card) {
-  background: #FFFFFF;
+  background: transparent;
 }
 :is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) .cli { background: #FFFFFF; }
 
-/* ── Título de sección: 24 px / 600 sobre una línea negra. ── */
+/* ── Título de sección: 32 px en la condensada sobre una línea eléctrica. ── */
 .titulo-seccion {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--linea);
-  font-size: 24px; line-height: 1.15; letter-spacing: -0.035em; font-weight: 600;
-  color: var(--tinta);
+  font-family: var(--font-titular);
+  font-size: 32px; line-height: 1; letter-spacing: -0.01em; font-weight: 500;
+  color: var(--electrico);
 }
 
-/* ── Etiqueta: corta, de estado o de filtro. Radio 6. ── */
+/* ── Etiqueta: corta, de estado o de filtro. Radio 2. Estados de los verificadores (el texto ya dice el estado):
+   «bien» = contorno + texto eléctrico; «aviso» = lavanda + tinta; «falla» = noche + blanco. ── */
 .pildora {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 28px; padding: 2px 10px;
-  border: 0; border-radius: 6px;
+  border: 0; border-radius: 2px;
   box-shadow: 0 0 0 1px var(--linea);
   background: #FFFFFF; color: var(--tinta);
   font-size: 16px; line-height: 1.35; letter-spacing: 0; font-weight: 500;
   white-space: nowrap;
 }
-.pildora-verde { background: var(--verde-fondo); box-shadow: none; color: var(--verde); }
-.pildora-rojo { background: var(--rojo-fondo); box-shadow: none; color: var(--rojo); }
-.pildora-ambar { background: var(--ambar-fondo); box-shadow: none; color: var(--ambar); }
+.pildora-verde { background: transparent; box-shadow: 0 0 0 1px var(--electrico); color: var(--electrico); }
+.pildora-rojo { background: var(--noche); box-shadow: none; color: #FFFFFF; }
+.pildora-ambar { background: var(--lavanda); box-shadow: none; color: var(--tinta); }
 .pildora-azul,
-.pildora-negra { background: var(--tinta); box-shadow: none; color: #FFFFFF; }
+.pildora-negra { background: var(--electrico); box-shadow: none; color: #FFFFFF; }
 
 /* Punto de estado de 10 px. */
-.punto { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 9999px; background: var(--tinta); }
+.punto { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 9999px; background: var(--electrico); }
 
-/* Liga del sistema: tinta con subrayado de 1 px en el color del texto; al
+/* Liga del sistema: eléctrico con subrayado de 1 px en el color del texto; al
    pasar el cursor el subrayado engorda a 2 px (sin gris en ningún estado). */
 .liga {
-  color: var(--tinta);
+  color: var(--electrico);
   font-weight: 400;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -972,12 +1077,13 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 }
 .liga:hover { text-decoration-thickness: 2px; }
 
-/* ── Botones: radio 6, alto 44, 16 px / 600. ── */
+/* ── Botones: rectangulares, radio 2, alto 48, Geist Sans 600 16 px en MAYÚSCULAS con tracking 0.06em. ── */
 .btn-fill,
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 0 18px; border-radius: 6px;
-  font-size: 16px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em;
+  min-height: 48px; padding: 0 20px; border-radius: 2px;
+  font-family: var(--font-sistema);
+  font-size: 16px; line-height: 1.2; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
   text-align: center; text-decoration: none;
   transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
@@ -985,43 +1091,43 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
   .btn-fill,
   .btn-ghost { transition: none; }
 }
-/* Principal: tinta llena con texto blanco; hover #000. */
+/* Principal: eléctrico lleno con texto blanco (9.2:1); hover en noche. */
 .btn-fill {
-  background: var(--azul-boton); color: #FFFFFF; border: 0;
+  background: var(--electrico); color: #FFFFFF; border: 0;
 }
-.btn-fill:hover { background: var(--azul-boton-hover); }
+.btn-fill:hover { background: var(--noche); }
 /* Deshabilitado (mientras corre un verificador): el mismo botón, sin gris;
    el texto ya dice qué está pasando («Leyendo el sitio…»). */
 .btn-fill:disabled,
-.btn-fill:disabled:hover { background: var(--tinta); color: #FFFFFF; cursor: progress; }
-/* Secundario: blanco con contorno negro; al pasar el cursor engorda a 2 px. */
+.btn-fill:disabled:hover { background: var(--electrico); color: #FFFFFF; cursor: progress; }
+/* Secundario: transparente con contorno eléctrico de 1 px; al pasar el cursor engorda a 2 px. */
 .btn-ghost {
-  background: #FFFFFF; color: var(--tinta); border: 0;
-  box-shadow: 0 0 0 1px var(--tinta);
+  background: transparent; color: var(--electrico); border: 0;
+  box-shadow: 0 0 0 1px var(--electrico);
 }
 .btn-ghost:hover { box-shadow: var(--anillo-fuerte); }
-/* Estado elegido (filtro activo): tinta llena. */
-.btn-elegido { background: var(--tinta); color: #FFFFFF; border: 0; box-shadow: none; }
+/* Estado elegido (filtro activo): eléctrico lleno. */
+.btn-elegido { background: var(--electrico); color: #FFFFFF; border: 0; box-shadow: none; }
 /* Junto a un campo: su mismo alto. (Una utilidad min-h-* no le gana a .btn-fill.) */
 .btn-campo { min-height: 48px; }
-/* Variante para la barra: el mismo alto mínimo de 44, menos relleno. */
+/* Variante para la barra: alto 44, menos relleno. */
 .btn-chico { min-height: 44px; padding: 0 14px; font-size: 16px; }
 
-/* ── Campo: alto 48, radio 6, contorno negro de 1 px, texto 16 px. ── */
+/* ── Campo: alto 48, blanco, radio 2, contorno eléctrico de 1 px, texto 16 px. ── */
 .campo {
   min-height: 48px;
-  border: 1px solid var(--tinta);
-  border-radius: 6px;
+  border: 1px solid var(--electrico);
+  border-radius: 2px;
   background: #FFFFFF;
   font-size: 16px;
 }
-.campo:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; border-color: var(--tinta); }
+.campo:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; border-color: var(--electrico); }
 .campo ::placeholder { color: var(--grafito); opacity: 1; }
 
-/* ── Panel de registro: blanco, contorno negro, radio 6, Geist Mono 14 px.
-   `›` en tinta para lo que entra; `✓` en verde para lo que hizo el agente. ── */
+/* ── Panel de registro: blanco, contorno eléctrico, radio 3, Geist Mono 14 px.
+   `›` en tinta para lo que entra; `✓` en eléctrico para lo que hizo el agente. ── */
 .cli {
-  background: #FFFFFF; border-radius: 6px; border: 0; box-shadow: var(--anillo);
+  background: #FFFFFF; border-radius: 3px; border: 0; box-shadow: var(--anillo);
   padding: 16px 20px; font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 14px; line-height: 1.7; color: var(--tinta);
   min-width: 0; overflow-wrap: anywhere;
@@ -1052,7 +1158,7 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 .pestanas > details {
   min-width: 0;
   background: #FFFFFF;
-  border-radius: 6px;
+  border-radius: 3px;
   box-shadow: var(--anillo);
 }
 .pestanas > details > summary {
@@ -1062,15 +1168,15 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
   gap: 10px;
   min-height: 56px;
   padding: 12px 14px;
-  border-radius: 6px;
+  border-radius: 3px;
   transition: background-color .15s ease, box-shadow .15s ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .pestanas > details > summary { transition: none; }
 }
 /* Hover de la pestaña cerrada: la regla del sitio, el contorno engorda a 2 px (el de adentro se suma al del <details>). */
-.pestanas > details:not([open]) > summary:hover { box-shadow: inset 0 0 0 1px var(--tinta); }
-.pestanas > details[open] > summary { border-bottom: 1px solid var(--linea); border-radius: 6px 6px 0 0; }
+.pestanas > details:not([open]) > summary:hover { box-shadow: inset 0 0 0 1px var(--linea); }
+.pestanas > details[open] > summary { border-bottom: 1px dotted var(--linea); border-radius: 3px 3px 0 0; }
 /* Solo donde está probado (Chromium): `interpolate-size` acota la regla. Safari y Firefox reconocen
    `::details-content` pero no se comprobó que disuelvan el <details>; ahí queda el acordeón, que sirve en todos. */
 @supports selector(::details-content) and (interpolate-size: allow-keywords) {
@@ -1081,26 +1187,26 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
       min-height: 48px;
       background: #FFFFFF;
       box-shadow: var(--anillo);
-      border-radius: 6px;
+      border-radius: 3px;
     }
     .pestanas > details > summary > svg { display: none; }
     .pestanas > details:not([open]) > summary:hover { box-shadow: var(--anillo-fuerte); }
     .pestanas > details[open] > summary,
     .pestanas > details[open] > summary:hover {
-      background: var(--tinta);
+      background: var(--electrico);
       box-shadow: var(--anillo);
       border-bottom: 0;
-      border-radius: 6px;
+      border-radius: 3px;
     }
     .pestanas > details[open] > summary h3 { color: #FFFFFF; }
-    /* El número de nivel («01» … «07») va en tinta; sobre la tinta de la abierta, en blanco. */
+    /* El número de nivel («01» … «07») va en tinta; sobre el eléctrico de la abierta, en blanco. */
     .pestanas > details[open] > summary h3 .nivel { color: #FFFFFF; }
-    .pestanas > details[open] > summary:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+    .pestanas > details[open] > summary:focus-visible { outline: 2px solid var(--electrico); outline-offset: 2px; }
     .pestanas > details::details-content { grid-column: 1 / -1; grid-row: 3; min-width: 0; }
     .pestanas > details > .panel-tu {
       margin-top: 8px;
       background: #FFFFFF;
-      border-radius: 6px;
+      border-radius: 3px;
       box-shadow: var(--anillo);
     }
   }
@@ -1115,8 +1221,8 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 
 /* Alias de «pasar el cursor»: en ~30 páginas el título de una tarjeta o una
    liga se ponía azul al pasar el cursor (`hover:text-azul`,
-   `group-hover:text-azul`). El azul ahora es tinta, así que el aviso pasa a
-   ser un subrayado fino. */
+   `group-hover:text-azul`). `azul` es la tinta, así que el aviso es un
+   subrayado fino. */
 .hover\:text-azul:hover,
 .group:hover .group-hover\:text-azul {
   text-decoration-line: underline;
@@ -1124,22 +1230,21 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
   text-underline-offset: 3px;
 }
 
-/* El foco dentro de la tarjeta invertida va en blanco: en tinta no se vería. */
+/* El foco dentro de la tarjeta invertida va en blanco: en eléctrico no se vería sobre noche. */
 .tarjeta-negra :focus-visible { outline-color: #FFFFFF; }
 
 /* ── Banda ────────────────────────────────────────────────────
-   Sección a TODO lo ancho, fondo `--banda` (azul #1414E6 desde el
-   2-dic-2026) y letra `--banda-texto` (#ffffff, 9.2:1). Cambiar el color de
-   todas las bandas es cambiar `--banda` en :root: aquí no hay ningún color
-   escrito a mano. Dentro quedan resueltos el botón (blanco con texto
-   `--banda-boton-texto`), el secundario, la liga, el sello, el campo, la
-   casilla, la etiqueta, los contornos interiores y el foco: todo en
-   blanco pleno. `.banda-tinta` y `.cierre-negro` son nombres viejos: alias.
-   `.banda-aviso` es la barra delgada de arriba, que se queda en tinta (solo
-   cambia la variable). `.banda-cierre` lleva el botón en tinta para que no
-   se confunda con el campo blanco.
-   Ritmo: blanco → banda → blanco …; nunca dos bandas seguidas, el cambio
-   es en seco. Ninguna otra sección lleva fondo azul.
+   Sección a TODO lo ancho, fondo `--banda` (eléctrico #1414E6) y letra
+   `--banda-texto` (#ffffff, 9.2:1). Cambiar el color de todas las bandas es
+   cambiar `--banda` en :root: aquí no hay ningún color escrito a mano. Dentro
+   quedan resueltos el botón (blanco con texto noche), el secundario, la liga,
+   el rótulo (lavanda, 6.5:1), el campo, la casilla, la etiqueta, los
+   contornos interiores y el foco (blanco). `.banda-tinta` y `.cierre-negro`
+   son nombres viejos: alias. `.banda-aviso` es la barra delgada de arriba,
+   en noche (solo cambia la variable). `.banda-cierre` lleva el botón en noche
+   para que no se confunda con el campo blanco.
+   Ritmo: papel → banda → papel …; nunca dos bandas oscuras seguidas, el
+   cambio es en seco.
    Si un verificador corre aquí, su resultado sale en un panel blanco con
    los colores de siempre (abajo: se restablece todo dentro de él). */
 .banda,
@@ -1148,48 +1253,37 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
   background: var(--banda);
   color: var(--banda-texto);
 }
-.cierre-negro { border-radius: 6px; }
-.banda-aviso { --banda: var(--tinta); --banda-boton-texto: var(--tinta); }
+.cierre-negro { border-radius: 3px; }
+.banda-aviso { --banda: var(--noche); --banda-boton-texto: var(--noche); }
 
-/* ── Hoja del héroe (7-dic-2026, Victor: «negro brillante y fondo blanco brillante»): blanco pleno y negro pleno,
-   sin el `#171717` de la tinta del resto del sitio. El color de cada texto lo pone el componente (`text-black`);
-   aquí solo lo que vive dentro del formulario del verificador. El panel de resultado queda fuera del <form> y
-   conserva sus colores. ── */
+/* ── Hoja (nombre viejo de la superficie del héroe del 7-dic-2026): ahora es el papel, con los colores del sistema.
+   La condensada a 500 ya la ponen `.md h1, .md h2`. ── */
 .hoja { background: var(--hoja); }
-/* El h1 de la hoja va en la letra de cartel, a 500 (`.md h1` fuerza 600 con !important; condensada a 600 se empasta). */
-.md .hoja h1, .hoja h1 { font-weight: 500 !important; letter-spacing: 0; }
-/* 8-dic-2026: el titular de la hoja pasó a h2 (el h1 es «Te encuentran.», arriba); se ve igual que cuando era h1. */
-.md .hoja h2.titular-hoja, .hoja h2.titular-hoja { font-weight: 500 !important; letter-spacing: 0; }
-.hoja form .btn-fill,
-.hoja form .btn-fill:disabled { background: #000000; color: #FFFFFF; box-shadow: none; }
-.hoja form .campo { border-color: #000000; }
-.hoja form .campo:focus-within { outline-color: #000000; border-color: #000000; }
 
-/* ── Los tres productos del héroe (12-dic-2026, Victor: «los 3 mejores productos en el header… con el estilo de nous
-   research para las animaciones»). Una pieza: renglones (número, nombre, precio) y el panel del elegido (línea, liga,
-   muestra). Blanco y negro plenos como la hoja; sin tarjetas: rayas de 1 px y aire.
-   Movimiento leído de nousresearch.com (diseno/2026-12-12-header-productos/ref-nous.md): nada entra animado al
+/* ── Los tres productos en renglones con su panel (`HeroProductos`; desde el 12-dic-2026 ya no se monta en la
+   portada, el archivo se queda). Rayas eléctricas de 1 px y aire, sin tarjetas. Movimiento: nada entra animado al
    cargar; un ciclo lento de 7 s por producto dibujado como una raya que se llena; la muestra nueva sube 8 px en
-   480 ms con cubic-bezier(0,0,.2,1), paso por paso; la vieja se va en 140 ms y la nueva empieza a los 150 ms. `prefers-reduced-motion` lo apaga. ── */
+   480 ms con cubic-bezier(0,0,.2,1), paso por paso; la vieja se va en 140 ms y la nueva empieza a los 150 ms.
+   `prefers-reduced-motion` lo apaga. ── */
 .hp { --hp-llega: cubic-bezier(0, 0, .2, 1); --hp-sale: cubic-bezier(.4, 0, 1, 1); --hp-turno: 7s;
-  display: grid; text-align: left; color: #000; border-top: 1px solid #000; }
+  display: grid; text-align: left; color: var(--tinta); border-top: 1px solid var(--linea); }
 @media (min-width: 1024px) {
   .hp { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
   .hp-nombre { white-space: nowrap; }
   .hp-filas { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  .hp-fila { border-right: 1px solid #000; }
+  .hp-fila { border-right: 1px solid var(--linea); }
   .hp-fila:has(input:checked) { border-right-color: transparent; }
   /* A la derecha queda aire: el botón flotante de WhatsApp vive abajo a la derecha. */
   .hp-paneles { padding: 22px 48px 0 36px; }
   /* En escritorio el precio va en el renglón; junto al botón sobraba. */
   .hp-precio-panel { display: none; }
   /* Marco cerrado: raya abajo de toda la pieza (antes solo la columna de renglones la tenía: una «L»). */
-  .hp { border-bottom: 1px solid #000; }
+  .hp { border-bottom: 1px solid var(--linea); }
   .hp-fila:last-child { border-bottom: 0; }
 }
 .hp-fila { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center;
-  column-gap: 8px; padding: 13px 16px 13px 0; border-bottom: 1px solid #000; cursor: pointer; }
-.hp-num { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: .06em; }
+  column-gap: 8px; padding: 13px 16px 13px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
+.hp-num { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 14px; font-weight: 500; letter-spacing: .06em; }
 .hp-nombre { font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 /* El precio corto va bajo el nombre solo en escritorio; en celular el renglón lleva solo el nombre (arriba del pliegue). */
 .hp-precio-fila { display: none; }
@@ -1199,16 +1293,16 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 
 /* El elegido: su número va relleno (tinta con letra blanca) y su raya de abajo engorda a 2 px. Sin invertir el renglón
    entero (un bloque negro que salta cada 7 s se lee como parpadeo). */
-.hp-num { justify-self: start; padding: 1px 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px #000; }
-.hp-fila:has(input:checked) .hp-num { background: #000; color: #fff; }
-.hp-fila:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
+.hp-num { justify-self: start; padding: 1px 4px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--linea); }
+.hp-fila:has(input:checked) .hp-num { background: var(--electrico); color: #fff; }
+.hp-fila:has(input:focus-visible) { outline: 2px solid var(--electrico); outline-offset: 2px; }
 .hp-fila:hover .hp-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hp-flecha { font-size: 20px; font-weight: 600; padding-left: 8px; opacity: 0; transition: opacity .14s cubic-bezier(0, 0, .2, 1), translate .14s cubic-bezier(0, 0, .2, 1); translate: -4px 0; }
 .hp-fila:hover .hp-flecha, .hp-fila:has(input:checked) .hp-flecha { opacity: 1; translate: 0 0; }
 /* En celular la flecha caería bajo el botón flotante de WhatsApp. */
 @media (max-width: 1023px) { .hp-flecha { display: none; } }
 .hp-avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none;
-  background: linear-gradient(#000, #000) no-repeat 0 0 / 0% 100%; }
+  background: linear-gradient(var(--electrico), var(--electrico)) no-repeat 0 0 / 0% 100%; }
 .hp[data-auto] .hp-fila:has(input:checked) .hp-avance { animation: hp-llena var(--hp-turno) linear forwards; }
 .hp[data-auto][data-pausa] .hp-fila:has(input:checked) .hp-avance { animation-play-state: paused; }
 @keyframes hp-llena { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
@@ -1225,13 +1319,13 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 }
 .hp-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
 .hp-texto { min-width: 0; padding-bottom: 4px; }
-.hp .hp-ceja { color: #000; font-weight: 500; letter-spacing: .1em; }
+.hp .hp-ceja { color: var(--electrico); font-weight: 500; letter-spacing: .1em; }
 .hp-titular { margin-top: 4px; font-family: var(--font-cartel), "Arial Narrow", sans-serif; font-weight: 500;
   font-size: clamp(54px, 5vw, 72px); line-height: .92; letter-spacing: 0; white-space: nowrap; }
 .hp-linea { margin-top: 12px; font-size: 17px; font-weight: 500; line-height: 1.42; text-wrap: pretty; max-width: 60ch; }
 .hp-accion { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-.hp .hp-boton { background: #000; color: #fff; }
-.hp .hp-boton:hover { background: #000; text-decoration: underline; text-underline-offset: 3px; }
+.hp .hp-boton { background: var(--electrico); color: #fff; }
+.hp .hp-boton:hover { background: var(--noche); }
 .hp-precio-panel { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 16px; font-weight: 500; }
 .hp-arte { height: clamp(190px, 16.8vw, 242px); overflow: hidden; display: flex; justify-content: flex-end; }
 .hp-arte img { display: block; width: auto; height: 100%; max-width: 330px; object-fit: contain; object-position: 100% 100%;
@@ -1289,10 +1383,10 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
    quepan arriba del pliegue a 390×844 y el botón flotante de WhatsApp no caiga encima de ningún renglón. Escritorio:
    el cartel mide menos y sube, para que su raya de abajo termine antes del botón flotante. */
 @media (max-width: 1023px) {
-  .hp-filas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #000; }
+  .hp-filas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linea); }
   .hp-fila { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 5px; padding: 8px 8px 9px; border-bottom: 0; }
   .hp-fila:first-child { padding-left: 0; }
-  .hp-fila:not(:last-child) { border-right: 1px solid #000; }
+  .hp-fila:not(:last-child) { border-right: 1px solid var(--linea); }
   .hp-nombre { font-size: 15px; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
 }
 @media (min-width: 1024px) {
@@ -1310,8 +1404,10 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
   [data-revelar] { transition: none; opacity: 1; translate: none; }
   [data-paralaje] { translate: none; }
 }
-:is(.banda, .banda-tinta, .cierre-negro) :is(.sello, .eyebrow, .mono-label, .sello-tenue, .eyebrow-muted, .liga) { color: var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--banda-texto); }
+/* Sobre la banda eléctrica: rótulos en lavanda (6.5:1), ligas y metadatos en blanco, líneas en lavanda. */
+:is(.banda, .banda-tinta, .cierre-negro) :is(.sello, .eyebrow, .paso-num) { color: var(--banda-rotulo); }
+:is(.banda, .banda-tinta, .cierre-negro) :is(.mono-label, .sello-tenue, .eyebrow-muted, .liga) { color: var(--banda-texto); }
+:is(.banda, .banda-tinta, .cierre-negro) :is(.border-linea, .border-hair, .border-obsidian, .border-lavanda) { border-color: var(--banda-rotulo); }
 :is(.banda, .banda-tinta, .cierre-negro) .btn-fill,
 :is(.banda, .banda-tinta, .cierre-negro) .btn-fill:disabled { background: var(--banda-texto); color: var(--banda-boton-texto); }
 /* Hover del botón sobre la banda: se vacía (contorno blanco, texto blanco). */
@@ -1327,43 +1423,135 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 :is(.banda, .banda-tinta, .cierre-negro) ::selection { background: var(--banda-texto); color: var(--banda-boton-texto); }
 /* El campo es blanco: el cursor de texto va en tinta. */
 :is(.banda, .banda-tinta, .cierre-negro) :is(input, textarea) { caret-color: var(--tinta); }
-/* Cierre: campo blanco y botón en TINTA (dos rectángulos blancos juntos no se distinguían). Solo aquí. */
+/* Cierre: campo blanco y botón en NOCHE (dos rectángulos blancos juntos no se distinguían). Solo aquí. */
 .banda-cierre .btn-fill,
-.banda-cierre .btn-fill:disabled { background: var(--tinta); color: #FFFFFF; box-shadow: none; }
-.banda-cierre .btn-fill:not(:disabled):hover { background: #000000; color: #FFFFFF; box-shadow: none; }
+.banda-cierre .btn-fill:disabled { background: var(--noche); color: #FFFFFF; box-shadow: none; }
+.banda-cierre .btn-fill:not(:disabled):hover { background: var(--noche); color: #FFFFFF; box-shadow: inset 0 0 0 2px #FFFFFF; }
 
-/* El resultado del verificador dentro de la banda: panel blanco, todo vuelve a la tinta. */
+/* El resultado del verificador dentro de la banda: panel blanco, todo vuelve a los colores de siempre. */
 :is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) {
   margin-top: 24px;
   padding: 20px;
   background: #FFFFFF;
   color: var(--tinta);
-  border-radius: 6px;
+  border-radius: 3px;
 }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :focus-visible { outline-color: var(--tinta); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.sello, .eyebrow, .mono-label, .liga) { color: var(--tinta); }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :focus-visible { outline-color: var(--electrico); }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.sello, .eyebrow, .liga, .paso-num) { color: var(--electrico); }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .mono-label { color: var(--tinta); }
 :is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.sello-tenue, .eyebrow-muted) { color: var(--grafito); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--tinta); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-fill { background: var(--tinta); color: #FFFFFF; box-shadow: none; }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-fill:not(:disabled):hover { background: #000000; color: #FFFFFF; box-shadow: none; }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-ghost { background: #FFFFFF; color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--linea); }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-fill { background: var(--electrico); color: #FFFFFF; box-shadow: none; }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-fill:not(:disabled):hover { background: var(--noche); color: #FFFFFF; box-shadow: none; }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-ghost { background: transparent; color: var(--electrico); box-shadow: 0 0 0 1px var(--electrico); }
 :is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-ghost:hover { box-shadow: var(--anillo-fuerte); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) ::selection { background: var(--tinta); color: #FFFFFF; }
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) ::selection { background: var(--electrico); color: #FFFFFF; }
 
-/* ── Escala de titulares (peso 600, tracking cerrado). ── */
+/* ── Escala de titulares: la condensada de cartel a 500, −0.01em, interlínea 0.95–1. Un paso más grandes que en
+   Geist (la condensada ocupa ~60 % del ancho). ── */
+.text-display,
+.text-heading-lg,
+.text-heading,
+.text-titular { font-family: var(--font-titular); font-weight: 500; letter-spacing: -0.01em; }
 .text-display {
-  font-size: clamp(40px, 6vw, 72px); line-height: 1.0; letter-spacing: -0.05em; font-weight: 600;
+  font-size: clamp(52px, 7.6vw, 96px); line-height: 0.95;
 }
 .text-heading-lg {
-  font-size: clamp(34px, 4.6vw, 48px); line-height: 1.04; letter-spacing: -0.05em; font-weight: 600;
+  font-size: clamp(44px, 5.8vw, 64px); line-height: 0.97;
 }
 .text-heading {
-  font-size: 28px; line-height: 1.08; letter-spacing: -0.04em; font-weight: 600;
+  font-size: 38px; line-height: 1;
 }
 .text-titular {
-  font-size: clamp(30px, 3.6vw, 40px); line-height: 1.05; letter-spacing: -0.045em; font-weight: 600;
+  font-size: clamp(44px, 6vw, 84px); line-height: 0.95;
 }
 /* Subtítulo: 20 px / 450, en tinta. */
 .text-subtitulo {
   font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 450; color: var(--tinta);
 }
+
+/* ── Pasada 2 (12-dic-2026): controles nativos, fondo bajo el pie, código y tablas que no desbordan ── */
+html { background-color: var(--papel, #F2F2F5); }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--electrico); }
+input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1; }
+.md pre, .cli pre, pre.cli { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Las tablas de nota se desplazan dentro de `.table-wrap` (no la tabla misma: así llenan el ancho del marco). */
+.geo-prose > table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* ── Pasada 3 (12-dic-2026) ── */
+/* Rótulo en blanco sobre eléctrico o noche (carteles de protagonistas, «// Omona» del cierre): el lavanda se lee justo
+   a tamaño de sello. Misma especificidad que la regla de la banda y va después: gana. */
+:is(.banda, .banda-tinta, .cierre-negro, .panel-noche) .rotulo-blanco { color: #FFFFFF; }
+/* Un h3 que es rótulo de bloque («Lo que Victor ya tiene probado», «Guías»): manda el sello, no el 600 de `.md h3`. */
+/* Cejas de las páginas interiores (producto, agentes, verificadores) que usan `.mono-label` en vez de `.eyebrow`: la
+   etiqueta mono que ENCABEZA un bloque (un `figcaption`, o el primer `<p>` / `<span class="block">` de su caja) sale como
+   ceja del sistema: MAYÚSCULAS, tracking 0.1em, eléctrico y «// » delante. Un solo cambio aquí, no página por página.
+   La especificidad se queda en UNA clase (`.mono-label` + `:where()`), y va después de las utilidades: le gana al
+   `text-graphite` de la página, pero dentro de la banda y del panel noche mandan sus reglas (blanco / lavanda), y un
+   `!text-…` o `.sin-barras` en el elemento la apaga. Los mono-label de en medio (fechas, conteos, datos) no cambian. */
+:where(.md) .mono-label:where(figcaption, p:first-child, span.block:first-child) {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  color: var(--electrico);
+}
+:where(.md) .mono-label:where(figcaption, p:first-child, span.block:first-child):not(.sin-barras)::before {
+  content: '//\00a0';
+  content: '//\00a0' / '';
+}
+/* Numerales «01–06» de las listas (el primer `span.mono-label` de cada renglón): en eléctrico. */
+:where(.md) .mono-label:where(li > span:first-child) { color: var(--electrico); }
+/* Sobre fondos oscuros sueltos (tarjeta noche, fichas invertidas) el eléctrico no se lee (2.0:1): el color del texto. */
+:is(.tarjeta-negra, .bg-obsidian, .bg-noche, .bg-electrico, .bg-tinta) .mono-label { color: inherit; }
+/* Filetes punteados: todos en el color de línea (eléctrico), salvo dentro de la banda y del panel noche, que tienen
+   los suyos. El punteado de 1 px deja ver el papel entre punto y punto: el color es el mismo de la línea sólida. */
+:where(.md) :where(.divide-y, .divide-x) > :not([hidden]) ~ :not([hidden]),
+:where(.md) :where(.border-dotted, .filete, .divide-dotted > *) { border-color: var(--linea); }
+.md :is(h2, h3).sello { font-family: var(--font-mono), ui-monospace, monospace; font-weight: 500 !important; letter-spacing: 0.1em; font-size: 14px; line-height: 1.4; }
+
+/* Pasada 3: un verificador con «campo» dentro de una banda (héroe de la portada y de /seguridad). Su frase, su pie y
+   su error van en el texto de la banda; el resultado sigue en el panel blanco de arriba. */
+:is(.banda, .banda-tinta, .cierre-negro) section > p { color: var(--banda-texto); }
+
+/* ── Pasada 4 (12-dic-2026, corrida 2) ──────────────────────────────────────────────────────────────────────────────
+   Casillas y listas propias del sistema: cuadro de 18 px con marco eléctrico y radio 2; marcada = eléctrico con
+   palomita blanca. Con :where() (especificidad 0) para que `sr-only`, `hidden` o un tamaño propio sigan mandando. */
+:where(input[type='checkbox']) {
+  -webkit-appearance: none; appearance: none; flex: none; display: inline-grid; place-content: center;
+  width: 18px; height: 18px; margin: 0; border-radius: 2px; cursor: pointer; vertical-align: -3px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1.5px var(--electrico);
+}
+:where(input[type='checkbox']):checked {
+  background: var(--electrico) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+}
+:where(input[type='checkbox']):focus-visible { outline: 2px solid var(--electrico); outline-offset: 2px; }
+:where(input[type='checkbox']):disabled { opacity: .5; cursor: not-allowed; }
+:where(.banda, .banda-tinta, .cierre-negro) :where(input[type='checkbox']) { box-shadow: inset 0 0 0 1.5px #FFFFFF; }
+:where(.banda, .banda-tinta, .cierre-negro) :where(input[type='checkbox']):checked {
+  background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%231414E6' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+}
+/* Resultado del verificador dentro de la banda: su casilla vuelve a eléctrico. */
+:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :where(input[type='checkbox']) { box-shadow: inset 0 0 0 1.5px var(--electrico); }
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none; appearance: none; padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231414E6' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+}
+/* Los tres pasos dentro de una banda eléctrica (/seguridad, /en/security): no son «resultado del verificador»; sin
+   panel blanco envolvente. Cada paso es un cartel en papel, sin marco, con su número en eléctrico. */
+:is(.banda, .banda-tinta, .cierre-negro) section[data-seccion='pasos'] > div:not([aria-live]) {
+  margin-top: 0; padding: 0; background: transparent; color: inherit; border-radius: 0;
+}
+:is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .tarjeta-blanca { background: var(--papel); color: var(--tinta); box-shadow: none; }
+:is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .paso-num { color: var(--electrico); }
+
+/* ── Corrida 4 (12-dic-2026) ──────────────────────────────────────────────────────────────────────────────────────
+   Casilla sobre la banda eléctrica: sin relleno (marco blanco de 1.5 px sobre eléctrico); marcada = blanca con
+   palomita eléctrica (regla de arriba). Antes era un cuadro blanco con marco blanco: se leía como hueco. */
+:where(.banda, .banda-tinta, .cierre-negro) :where(input[type='checkbox']):not(:checked) { background: transparent; box-shadow: inset 0 0 0 2px #FFFFFF; }
+/* Los tres pasos son paneles del sistema, no cajas: lavanda pálido plano (sin marco) sobre papel, radio 2, y bajo el
+   «#1 · Gratis» un filete punteado eléctrico de 1 px a todo el ancho del panel, como los índices de los carteles.
+   Dentro de la banda eléctrica (/seguridad) el panel es papel (regla de arriba, misma especificidad, va antes). */
+[data-seccion='pasos'] .tarjeta-blanca { background: var(--lavanda-clara); box-shadow: none; border-radius: 2px; }
+:is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .tarjeta-blanca { background: var(--papel); }
+[data-seccion='pasos'] .paso-num { padding-bottom: 12px; border-bottom: 1px dotted var(--electrico); }

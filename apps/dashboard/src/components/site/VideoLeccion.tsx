@@ -53,7 +53,7 @@ export function VideoLeccion({
             decoding="async"
             className="block aspect-video h-auto w-full object-cover"
           />
-          <span className="absolute bottom-3 right-3 rounded-[6px] bg-paper px-3 py-1.5 text-base font-semibold text-obsidian shadow-sm transition-transform group-hover:scale-105">
+          <span className="absolute bottom-3 right-3 rounded-[3px] bg-paper px-3 py-1.5 text-base font-semibold text-obsidian shadow-sm transition-transform group-hover:scale-105">
             ▶ Ver aquí · {minutos}
           </span>
         </a>

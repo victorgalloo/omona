@@ -14,7 +14,7 @@ const GIRO = ['group-open/n0:rotate-90', 'group-open/n1:rotate-90', 'group-open/
 export const BV = 4;
 
 /** Clases del <summary>: sin marcador nativo; el foco visible sale de globals.css. */
-export const sumCls = 'group/sum cursor-pointer list-none rounded-[6px] [&::-webkit-details-marker]:hidden';
+export const sumCls = 'group/sum cursor-pointer list-none rounded-[3px] [&::-webkit-details-marker]:hidden';
 
 /** «Ver más ›» es una liga en tinta de 16 px en 400, con el galón al final; «Ver menos» igual. */
 export function VerMas({ nivel, mas = 'Ver más', menos = 'Ver menos' }: { nivel: number; mas?: string; menos?: string }) {

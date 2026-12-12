@@ -4,10 +4,11 @@ import { IMPLEMENTAR, LEMA } from '@/lib/portada';
 import { POSICIONAMIENTO } from '@/lib/servicioPosicionamiento';
 
 /**
- * El pie (DESIGN_SYSTEM.md §5, sistema «Contraste»). Componente de servidor:
- * sin estado. Blanco, con filo superior en tinta; un renglón por grupo de ligas
- * (sello del grupo en mono y en tinta) con líneas negras entre ellos, ligas en
- * tinta de 16 px. Si encima va una banda de tinta, el pie sigue en blanco.
+ * El pie (DESIGN_SYSTEM.md, sistema «Trama»). Componente de servidor: sin
+ * estado. En papel, con raya superior eléctrica; un renglón por grupo de ligas
+ * (rótulo «//» del grupo en mono y en eléctrico) con filetes punteados entre
+ * ellos, ligas en eléctrico de 16 px. «Seguridad» va primero (12-dic-2026). Si
+ * encima va una banda, el pie sigue en papel y sin raya.
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor Gallo, sin
  * producto. Aquí solo van el laboratorio (open source, blog, about) y los
@@ -15,6 +16,21 @@ import { POSICIONAMIENTO } from '@/lib/servicioPosicionamiento';
  * final; el rel="author" va en el recuadro de autor de cada nota.
  */
 const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: boolean }[] }[] = [
+  {
+    // Las ligas de seguridad que vivían en «Herramientas» e «In English», con sus mismas etiquetas, más el kit.
+    titulo: 'Seguridad',
+    links: [
+      { href: '/seguridad', label: 'Ciberseguridad e IA' },
+      { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos' },
+      { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },
+      { href: '/verificador-registro-spf', label: 'Verificador de registro SPF' },
+      { href: '/verificador-cabeceras-seguridad', label: 'Verificador de cabeceras de seguridad' },
+      { href: '/en/security', label: 'Security (EN)' },
+      { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC Checker (EN)' },
+      { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
+      { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
+    ],
+  },
   {
     titulo: 'Laboratorio',
     links: [
@@ -41,10 +57,6 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón' },
       { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita' },
-      { href: '/seguridad', label: 'Ciberseguridad e IA' },
-      { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },
-      { href: '/verificador-registro-spf', label: 'Verificador de registro SPF' },
-      { href: '/verificador-cabeceras-seguridad', label: 'Verificador de cabeceras de seguridad' },
       { href: '/verificador-visibilidad-ia', label: 'Verificador de visibilidad en IA' },
       { href: '/blog/como-saber-si-chatgpt-recomienda-tu-negocio', label: 'Cómo saber si ChatGPT recomienda tu negocio' },
       { href: '/blog/como-aparecer-en-chatgpt-contratistas', label: 'Cómo aparecer en ChatGPT si eres contratista' },
@@ -61,10 +73,6 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
       { href: '/en/speed-to-lead-checker', label: 'Speed-to-Lead Checker (EN)' },
       { href: '/en/voicemail-greeting-generator', label: 'Voicemail Greeting Generator (EN)' },
       { href: '/en/appointment-reminder-template', label: 'Appointment reminders (EN)' },
-      { href: '/en/security', label: 'Security (EN)' },
-      { href: '/en/dmarc-spf-checker', label: 'SPF/DMARC Checker (EN)' },
-      { href: '/en/spf-record-checker', label: 'SPF Record Checker (EN)' },
-      { href: '/en/security-headers-checker', label: 'Security Headers Checker (EN)' },
       { href: '/en/ai-visibility-checker', label: 'AI Visibility Checker (EN)' },
       { href: '/blog/how-contractors-show-up-on-chatgpt', label: 'Contractor business on ChatGPT (EN)' },
       { href: '/en/showroom', label: 'Showroom (EN)' },
@@ -113,8 +121,9 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
 function Grupo({ c, sinCaso }: { c: (typeof COLUMNAS)[number]; sinCaso?: boolean }) {
   const links = sinCaso ? c.links.filter((l) => !CASO.test(l.href)) : c.links;
   return (
-    <div className="grid gap-y-2 py-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-8">
-      <p className="sello pt-[2px] !text-[14px]">{c.titulo}</p>
+    <div className="grid gap-y-2 border-b border-dotted !border-electrico py-4 last:border-b-0 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
+      {/* Rótulo de un renglón (nunca se parte: «// HERRAMIENTAS» cabe en 12rem) y siempre en eléctrico. */}
+      <p className="sello whitespace-nowrap pt-[2px] !text-[14px] !text-electrico">{c.titulo}</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-1">
         {links.map((l) => (
           <li key={l.href}>
@@ -127,7 +136,7 @@ function Grupo({ c, sinCaso }: { c: (typeof COLUMNAS)[number]; sinCaso?: boolean
 }
 
 // Orden de los renglones: lo que más se busca primero.
-const ORDEN = ['Herramientas', 'In English', 'Laboratorio', 'Victor', 'Feeds'];
+const ORDEN = ['Seguridad', 'Herramientas', 'In English', 'Laboratorio', 'Victor', 'Feeds'];
 const GRUPOS = ORDEN.map((t) => COLUMNAS.find((c) => c.titulo === t)).filter((c): c is (typeof COLUMNAS)[number] => Boolean(c));
 
 /**
@@ -142,20 +151,27 @@ const CASO = /\/(casos|case-studies)\//;
  */
 export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?: boolean; sinCaso?: boolean } = {}) {
   return (
-    <footer className={`bg-white pb-24 ${trasBanda ? 'pt-6' : 'mt-[var(--section-gap)] border-t border-obsidian'}`}>
+    <footer className={`bg-paper pb-24 ${trasBanda ? 'pt-6' : 'mt-[var(--section-gap)]'}`}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
-        <div className="flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
-          <Link href="/" className="flex w-fit items-center gap-2 rounded-[6px]" aria-label="Omona — inicio">
-            <Logo size={18} className="text-obsidian" />
-            <span className="text-body font-medium tracking-[-0.03em] text-obsidian">omona</span>
+        {/* El filo superior va dentro de la caja (no a sangre), como los demás filetes del pie. */}
+        <div className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
+          <Link href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
+            <Logo size={18} className="text-electrico" />
+            <span className="text-body font-medium tracking-[-0.03em] text-electrico">omona</span>
           </Link>
-          <p className="max-w-[60ch] text-base text-obsidian sm:text-right">
-            {LEMA.es}
+          <p className="max-w-[60ch] text-balance text-base font-medium text-obsidian sm:text-right">
+            {/* El lema se parte solo entre sus tres frases, nunca a media frase. */}
+            {LEMA.es.split(/(?<=\.)\s+/).map((f, i) => [
+              i ? ' ' : null,
+              <span key={i} className="whitespace-nowrap">
+                {f}
+              </span>,
+            ])}
           </p>
         </div>
 
-        {/* Con todas las líneas en tinta, las de entre renglones pesaban de más: los separa el aire y quedan solo arriba y abajo. */}
-        <div className="mt-6 border-y border-obsidian py-2">
+        {/* Raya eléctrica arriba y abajo; entre renglones, filete punteado. */}
+        <div className="mt-6 border-y border-linea py-2">
           {GRUPOS.map((c) => (
             <Grupo key={c.titulo} c={c} sinCaso={sinCaso} />
           ))}
@@ -192,8 +208,8 @@ export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?:
           .
         </p>
 
-        {/* Copyright y aviso legal en tinta (antes en #404040). */}
-        <div className="mt-4 flex flex-col gap-2 text-base text-obsidian sm:flex-row sm:items-center sm:justify-between">
+        {/* Copyright y aviso legal: metadatos, en el azul de metadatos (#2E2E9E, 8.8:1 sobre papel). */}
+        <div className="mt-4 flex flex-col gap-2 text-base text-grafito sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Omona · León, México</p>
           <p className="sm:text-right">
             Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}

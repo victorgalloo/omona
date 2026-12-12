@@ -5,7 +5,7 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow, Marcas, now, TIPO_EN } from '@/components/site/Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import { fechaCorta } from '@/lib/notas';
-import { AVISO_PROGRAMAS, EVIDENCIA, FILOSOFIA, FOTO, LAB, LOGO_PROGRAMAS, NOMBRE_LEGAL, ORIGEN, POSICION, PROGRAMAS_SL, REDES, SUPERLEADS } from '@/lib/perfil';
+import { AVISO_PROGRAMAS, EVIDENCIA, FILOSOFIA, LAB, LOGO_PROGRAMAS, NOMBRE_LEGAL, ORIGEN, POSICION, PROGRAMAS_SL, REDES, SUPERLEADS } from '@/lib/perfil';
 import ossData from '../../../data/oss/oss.json';
 
 /**
@@ -124,7 +124,15 @@ export default function AboutPage() {
               </div>
               <figure className="order-1 w-full max-w-[168px] sm:max-w-[280px] lg:order-2 lg:ml-auto lg:max-w-[340px]">
                 <div className="ring-card overflow-hidden p-1.5">
-                  <img src={FOTO} width={824} height={1024} alt="Victor Gallo, black and white portrait" className="block h-auto w-full rounded-[4px]" />
+                  {/* Retrato en trama a dos tintas (824 × 1024, pintado a ≤ 412 × 512): <img> normal, sin filtros. */}
+                  <img
+                    src="/equipo/victor-trama.png"
+                    width={412}
+                    height={512}
+                    alt="Victor Gallo, two-tone halftone portrait"
+                    style={{ imageRendering: 'auto' }}
+                    className="block h-auto w-full rounded-[2px]"
+                  />
                 </div>
               </figure>
             </div>

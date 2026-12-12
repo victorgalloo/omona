@@ -40,8 +40,9 @@ export function VideoNota({
         </div>
       ) : (
         <div className="flex items-center gap-5">
-          <a href={liga} onClick={(e) => { e.preventDefault(); setAbierto(true); }} className="shrink-0" aria-label={en ? `Play video: ${title}` : `Reproducir video: ${title}`}>
-            <img src={poster} alt="" width={90} height={160} loading="lazy" className="block h-[160px] w-[90px] rounded-md border border-hair object-cover" />
+          <a href={liga} onClick={(e) => { e.preventDefault(); setAbierto(true); }} className="isolate block shrink-0 overflow-hidden rounded-[3px] bg-electrico" aria-label={en ? `Play video: ${title}` : `Reproducir video: ${title}`}>
+            {/* Dos tintas sin tocar el archivo: la foto en grises «pantalla» sobre eléctrico (negro → eléctrico, blanco → blanco). */}
+            <img src={poster} alt="" width={90} height={160} loading="lazy" className="block h-[160px] w-[90px] object-cover grayscale mix-blend-screen" />
           </a>
           <div className="min-w-0">
             <p className="mono-label text-graphite">{en ? `Video · ${seconds} s · subtitled` : `Video · ${seconds} s · con subtítulos`}</p>

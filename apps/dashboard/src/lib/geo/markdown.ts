@@ -27,11 +27,13 @@ export function markdownToHtml(md: string): string {
     const head = rows[0].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
     const bodyRows = rows.slice(2).map((r) =>
       r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
-    let h = '<div class="table-wrap"><table><thead><tr>';
+    // En celular (`.table-stack`, globals.css) cada fila pasa a tarjeta y cada celda lleva delante su encabezado.
+    const etiqueta = (c: string) => c.replace(/<[^>]+>/g, "").replace(/[`*_]/g, "").replace(/"/g, "&quot;");
+    let h = '<div class="table-wrap"><table class="table-stack"><thead><tr>';
     h += head.map((c) => `<th>${inline(c)}</th>`).join("");
     h += "</tr></thead><tbody>";
     for (const cells of bodyRows) {
-      h += "<tr>" + cells.map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>";
+      h += "<tr>" + cells.map((c, k) => `<td data-label="${etiqueta(head[k] ?? "")}">${inline(c)}</td>`).join("") + "</tr>";
     }
     return h + "</tbody></table></div>";
   };

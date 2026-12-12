@@ -4,13 +4,12 @@ import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 /**
- * Los tres productos del héroe como UNA pieza (Victor, 12-dic-2026: «Coloca los 3 mejores productos en el header…
- * con el estilo de nous research justo para las animaciones»; 12:33: «Recuerda mucho con el estilo de las ads de
- * Facebook de nous research»). Renglones a la izquierda (número, nombre, precio) y, a la derecha en escritorio o debajo
- * en celular, el elegido como una pieza de la serie de anuncios: ceja, titular condensado, su frase, UN botón (su liga)
- * con el precio al lado y su grabado.
+ * Los tres productos del héroe como UNA pieza (Victor, 12-dic-2026: «Coloca los 3 mejores productos en el header…»).
+ * Desde el 12-dic-2026 (portada de ciberseguridad) ya no se monta en la portada; el archivo se queda. Renglones a la
+ * izquierda (número, nombre, precio) y, a la derecha en escritorio o debajo en celular, el elegido como una pieza de la
+ * serie de anuncios: ceja, titular condensado, su frase, UN botón (su liga) con el precio al lado y su grabado.
  *
- * Movimiento (leído de nousresearch.com, `~/.hermes/omona/diseno/2026-12-12-header-productos/ref-nous.md`):
+ * Movimiento (`~/.hermes/omona/diseno/2026-12-12-header-productos/`):
  * - Nada entra animado al cargar: el HTML del servidor trae el primer producto completo y visible.
  * - Un solo ciclo lento: cada producto se queda 7 s; el avance es una raya de 1 px que se llena de izquierda a derecha
  *   (`.hp-avance`, `background-size`). Cuando termina, pasa al siguiente (`animationend`, sin temporizadores).

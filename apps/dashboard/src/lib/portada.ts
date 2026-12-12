@@ -171,9 +171,12 @@ export const BOTON = 'Investiga mi sitio gratis';
  * `fecha`; el constructor de producto la cambia al lanzar algo nuevo.
  */
 export const AVISO = {
-  fecha: '2026-12-01',
-  texto: 'Nuevo: el agente que le escribe a quien te dejó en visto.',
-  liga: { href: '/agente-seguimiento-whatsapp', label: 'Míralo' },
+  // 12-dic-2026 (giro a ciberseguridad): la barra de la portada liga a algo de seguridad YA publicado (la autorización
+  // en línea de la revisión profunda), sin promesa ni cifra nueva. El aviso anterior (1-dic) era el agente de
+  // seguimiento: «Nuevo: el agente que le escribe a quien te dejó en visto.» → /agente-seguimiento-whatsapp.
+  fecha: '2026-12-12',
+  texto: 'Nuevo: la autorización de la revisión profunda ya se firma en línea.',
+  liga: { href: '/seguridad/autorizacion', label: 'Léela' },
 };
 
 /**
@@ -351,8 +354,124 @@ export const CASO_FRANJA = {
   liga: { label: 'Ver el caso en video (1 min)', href: '/casos/superleads' },
 } as const;
 
+/**
+ * ══ Portada de ciberseguridad (12-dic-2026, sistema «Trama») ══════════════════════════════════════════════════════
+ * Victor: «Necesito el giro a ciberseguridad Pepe y yo de protagonistas junto con las credenciales». Textos LITERALES
+ * de `.encargo/textos.md` (no se reescriben aquí: si cambian, cambian allá primero). Candados: «revisión defensiva»,
+ * «lo que cualquiera ve desde fuera»; nada de promesas absolutas ni de trabajo ofensivo; sin precios ni plazos nuevos
+ * (el único precio, «USD 199 una vez», es el publicado del kit anti-desvío).
+ * Las constantes viejas de arriba se quedan: otras páginas y `redes/portadas/generar.py` las leen.
+ */
+
+/** a) Héroe: rótulo, h1, frase sobre el campo, botón y pie chico bajo el campo. */
+export const HERO_SEG = {
+  rotulo: 'Seguridad',
+  titular: 'Ciberseguridad para tu negocio.',
+  frase:
+    'Escribe la dirección de tu página web (por ejemplo, tunegocio.com) y revisamos gratis 9 candados que cualquiera ve desde fuera.',
+  boton: 'Revisa mi negocio gratis',
+  pie: 'Revisión defensiva: solo leemos lo público, no tocamos tus sistemas.',
+} as const;
+
+/** El mismo héroe en inglés (/en/security; `.encargo/seguridad-textos.md`). */
+export const HERO_SEG_EN = {
+  frase:
+    'Enter your website address (for example, yourbusiness.com) and we check, free, 9 locks anyone can see from the outside.',
+  boton: 'Check my business free',
+} as const;
+
+/** d) Qué hacemos, en tres pasos. El #2 lleva el único precio (el publicado del kit). */
+export type Paso = { rotulo: string; titular: string; frase: string; precio?: string; boton: { label: string; href: string } };
+export const PASOS: { es: { rotulo: string; titular: string; pasos: Paso[] }; en: { pasos: Paso[] } } = {
+  es: {
+    rotulo: 'Pasos',
+    titular: 'Qué hacemos, en tres pasos.',
+    pasos: [
+      {
+        rotulo: '#1 · Gratis',
+        titular: 'Revisión gratis de tu página y tu correo',
+        frase: '9 candados que cualquiera ve desde fuera, en segundos.',
+        boton: { label: 'Revisa mi negocio', href: '#verificador' },
+      },
+      {
+        rotulo: '#2 · Kit',
+        titular: 'Tus pagos seguros',
+        frase: 'Frena el correo falso que se hace pasar por ti o tu proveedor para desviar un pago.',
+        precio: 'USD 199 una vez',
+        boton: { label: 'Ver el kit', href: '/kit-anti-desvio-pagos' },
+      },
+      {
+        rotulo: '#3 · A fondo',
+        titular: 'Revisión profunda con tu firma',
+        frase: 'Firmas en línea qué sistemas revisamos y en qué fechas. Sin tu firma no empieza.',
+        boton: { label: 'Ver cómo se firma', href: '/seguridad/autorizacion' },
+      },
+    ],
+  },
+  en: {
+    pasos: [
+      {
+        rotulo: '#1 · Free',
+        titular: 'Free check of your website and email',
+        frase: '9 locks anyone can see from the outside, in seconds.',
+        boton: { label: 'Check my business', href: '#diagnostico' },
+      },
+      {
+        rotulo: '#2 · Kit',
+        titular: 'Wire Fraud Protection Kit',
+        frase: 'Stop the fake email that poses as you or your vendor to redirect a payment.',
+        precio: 'USD 199 once',
+        boton: { label: 'See the kit', href: '/en/wire-fraud-protection-kit' },
+      },
+      {
+        rotulo: '#3 · In depth',
+        titular: 'Deep review with your signature',
+        frase: 'You sign online which systems we review and on which dates. Without your signature, nothing starts.',
+        boton: { label: 'See how to sign', href: '/en/security/authorization' },
+      },
+    ],
+  },
+};
+
+/** e) Por qué ciberseguridad: cuatro cifras con su fuente y la nota de «ransomware». */
+const SOPHOS_2026 =
+  'https://www.sophos.com/en-us/press/press-releases/2026/07/79-percent-ransomware-attacks-originate-from-compromised-identities';
+const VERIZON_DBIR_2026 = 'https://www.verizon.com/business/resources/T5c4/reports/2026-dbir-data-breach-investigations-report.pdf';
+export const CIFRAS = {
+  rotulo: 'Por qué',
+  titular: 'Por qué ciberseguridad, y por qué ahora.',
+  cifras: [
+    { cifra: '79%', frase: 'El 79% del ransomware empieza con una cuenta robada o engañada.', fuente: { label: 'Sophos · 2026', href: SOPHOS_2026 } },
+    { cifra: 'Cerca del 96%', frase: 'Cerca del 96% de las víctimas de ransomware tienen menos de 1,000 empleados.', fuente: { label: 'Verizon · DBIR 2026', href: VERIZON_DBIR_2026 } },
+    { cifra: '45%', frase: 'El 45% de los empleados usa IA con frecuencia en dispositivos de la empresa.', fuente: { label: 'Verizon · DBIR 2026', href: VERIZON_DBIR_2026 } },
+    { cifra: '23%', frase: 'Solo el 23% de los proveedores corrigió todas las fallas de verificación en varios pasos en sus cuentas en la nube.', fuente: { label: 'Verizon · DBIR 2026', href: VERIZON_DBIR_2026 } },
+  ],
+  nota: 'Ransomware: el programa que secuestra tus archivos y pide dinero por regresarlos.',
+} as const;
+
+/** f) Lo que ya operamos (debajo: planes, todo lo que ya funciona, el investigador y el plegado). */
+export const OPERAMOS = {
+  rotulo: 'Operamos',
+  titular: 'Lo que ya operamos.',
+  frase: 'Empleados digitales y kits que ya trabajan todos los días. Son la prueba de que sabemos operar lo que vendemos.',
+  /** El título del plegado con las secciones de antes, en su orden. */
+  plegado: 'Cómo trabajan, paso a paso',
+} as const;
+
+/** g) Cierre: el lema literal (`LEMA.es`) como titular y un solo botón al campo del héroe. */
+export const CIERRE_SEG = {
+  rotulo: 'Omona',
+  titular: LEMA.es,
+  boton: { label: 'Revisa mi negocio gratis', href: '#verificador' },
+} as const;
+
+/** Metadatos de la portada (`app/page.tsx`). */
+export const PORTADA_TITLE = 'Ciberseguridad para tu negocio: revisión defensiva gratis';
+export const PORTADA_DESC =
+  'Omona hace ciberseguridad para negocios: revisión defensiva gratis de tu dominio, kit contra pagos desviados y revisión profunda con tu firma.';
+
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
-export const ALT_IMAGEN = `Omona: ${HERO_TITULO} ${HERO_GIROS_INTRO} ${HERO_PLANES}`;
+export const ALT_IMAGEN = `Omona: ${HERO_SEG.rotulo}. ${HERO_SEG.titular} ${HERO_SEG.pie}`;
 
 /**
  * Versión de la imagen compartida: va en su URL (`/opengraph-image/<versión>`).
@@ -361,9 +480,12 @@ export const ALT_IMAGEN = `Omona: ${HERO_TITULO} ${HERO_GIROS_INTRO} ${HERO_PLAN
  * (el commit), así que también se renueva cuando solo cambia el dibujo. `DIBUJO_IMAGEN` nombra el sistema visual
  * de `lib/og.tsx`: si cambia el dibujo, cambia la URL aunque no haya commit nuevo en la variable.
  */
-const DIBUJO_IMAGEN = 'contraste-azul-2026-12-02';
+const DIBUJO_IMAGEN = 'trama-candado-2026-12-12';
 export function versionImagen(): string {
-  const base = JSON.stringify([DIBUJO_IMAGEN, HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, HERO_PLANES, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '']);
+  const base = JSON.stringify([
+    DIBUJO_IMAGEN, HERO_SEG, PASOS, CIFRAS, OPERAMOS, CIERRE_SEG, PORTADA_TITLE, PORTADA_DESC,
+    HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, HERO_PLANES, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '',
+  ]);
   let h = 0x811c9dc5; // FNV-1a de 32 bits: sin dependencias, igual en Node y en edge
   for (let i = 0; i < base.length; i++) {
     h ^= base.charCodeAt(i);

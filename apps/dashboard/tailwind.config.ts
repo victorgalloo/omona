@@ -56,45 +56,55 @@ const config: Config = {
           muted: 'var(--band-muted)',
           accent: 'var(--band-accent)',
         },
-        // El verde es el único color: ✓ y confirmaciones.
+        // Sistema «Trama» (DESIGN_SYSTEM.md, 12-dic-2026): una sola familia de azul sobre papel gris claro. Los
+        // nombres viejos quedan como ALIAS para que nada cambie de clase: `azul`, `obsidian`, `charcoal`… son la
+        // tinta azul marino; `linea`/`hair` son el eléctrico de 1 px; `grafito`/`stone`… son el azul de metadatos.
+        // Sin verdes de estado: `verde` y `terminal.green` son el eléctrico; `naranja` es la tinta.
         terminal: {
-          red: '#171717',
-          yellow: '#171717',
-          green: '#297a3a',
+          red: '#07074A',
+          yellow: '#14146B',
+          green: '#1414E6',
         },
-        // Sistema «Contraste» (DESIGN_SYSTEM.md §2). Los nombres viejos quedan
-        // como alias para que nada cambie de clase: `azul` y `azul-boton` ya
-        // no son azules, son la tinta (ligas y botón lleno). Cuerpo y líneas
-        // en tinta; secundario #404040 solo para metadatos; lienzo blanco.
-        azul: '#171717',
-        'azul-fuerte': '#171717',
-        'azul-boton': '#171717',
-        tinta: '#171717',
-        // El único color de superficie (2-dic-2026): azul eléctrico, SOLO para las bandas (`.banda`, `--banda`).
-        // Nunca para texto sobre blanco, ligas, bordes ni íconos.
+        // Ni negro puro: `text-black` / `bg-black` también son la tinta.
+        black: '#14146B',
+        tinta: '#14146B',
+        azul: '#14146B',
+        'azul-fuerte': '#14146B',
+        'azul-boton': '#14146B',
+        hierro: '#14146B',
+        cuerpo: '#14146B',
+        charcoal: '#14146B',
+        obsidian: '#14146B',
+        // El acento: botones, h2 de sección, ligas, rótulos «//», marco y líneas (8.3:1 sobre papel).
         electrico: '#1414E6',
-        hierro: '#171717',
-        cuerpo: '#171717',
-        grafito: '#404040',
-        // Acero y ceniza solo pintan la barra de desplazamiento.
-        acero: '#c9c9c9',
-        ceniza: '#c9c9c9',
-        linea: '#171717',
-        control: '#171717',
-        bruma: '#ffffff',
-        escarcha: '#ffffff',
-        lienzo: '#ffffff',
-        verde: '#297a3a',
-        naranja: '#9a4a00',
-        paper: '#ffffff',
-        hair: '#171717',
-        ash: '#c9c9c9',
-        smoke: '#404040',
-        graphite: '#404040',
-        slate: '#404040',
-        stone: '#404040',
-        charcoal: '#171717',
-        obsidian: '#171717',
+        // Paneles oscuros. Sobre noche NUNCA va eléctrico (2.0:1): rótulos y bordes en lavanda o blanco.
+        noche: '#07074A',
+        // Paneles de arte, píldora «aviso», rótulos y bordes sobre noche.
+        lavanda: '#D6D6F5',
+        // Metadatos sobre noche.
+        'lavanda-meta': '#B4B4EE',
+        // Solo metadatos (fecha, fuente, pie legal): 8.8:1 sobre papel.
+        grafito: '#2E2E9E',
+        graphite: '#2E2E9E',
+        slate: '#2E2E9E',
+        stone: '#2E2E9E',
+        smoke: '#2E2E9E',
+        // Acero, ceniza y ash solo pintan la barra de desplazamiento.
+        acero: '#B4B4EE',
+        ceniza: '#B4B4EE',
+        ash: '#B4B4EE',
+        // Toda línea de 1 px.
+        linea: '#1414E6',
+        control: '#1414E6',
+        hair: '#1414E6',
+        // Paneles de medio tono (sección alterna).
+        bruma: '#E6E6FA',
+        escarcha: '#E6E6FA',
+        // El papel: fondo de toda página.
+        lienzo: '#F2F2F5',
+        paper: '#F2F2F5',
+        verde: '#1414E6',
+        naranja: '#14146B',
         info: {
           DEFAULT: 'var(--info)',
           muted: 'var(--info-muted)',
@@ -135,30 +145,31 @@ const config: Config = {
         'border-strong': 'var(--border-strong)',
         ring: 'var(--info)',
       },
-      // Radio 6 en tarjetas, botones, campos y paneles; 4 en piezas chicas;
-      // `rounded-full` solo para puntos de estado.
+      // Radio 3 en tarjetas, botones, campos y paneles; 2 en piezas chicas (`sm`);
+      // `rounded-full` solo para puntos de estado y el botón de WhatsApp.
       borderRadius: {
-        DEFAULT: '6px',
-        sm: '4px',
-        md: '6px',
-        lg: '6px',
-        xl: '6px',
-        '2xl': '6px',
-        '3xl': '6px',
-        nav: '6px',
-        campo: '6px',
-        bloque: '6px',
+        DEFAULT: '3px',
+        sm: '2px',
+        md: '3px',
+        lg: '3px',
+        xl: '3px',
+        '2xl': '3px',
+        '3xl': '3px',
+        nav: '3px',
+        campo: '3px',
+        bloque: '3px',
       },
       // Geist Sans para leer; Geist Mono para sellar (rótulos, cejas,
-      // metadatos, pasos numerados y paneles).
+      // metadatos, pasos numerados y paneles); la condensada de cartel para h1 y h2.
       fontFamily: {
+        cartel: ['var(--font-cartel)', '"Arial Narrow"', 'Impact', 'sans-serif'],
         sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
       },
-      // Titulares en 600 (los fuerza globals.css en .md); `font-medium` vale
+      // Titulares en la condensada a 500 (los fija globals.css en .md); `font-medium` vale
       // 500 (énfasis, enlaces de la barra) y `font-semibold` 600 (títulos de tarjeta).
       fontWeight: {
-        titular: '600',
+        titular: '500',
         medium: '500',
         semibold: '600',
       },
@@ -170,14 +181,15 @@ const config: Config = {
         // Subtítulo / frase bajo un titular: 450, en tinta (el color lo pone quien lo usa).
         sub: ['20px', { lineHeight: '1.4', letterSpacing: '-0.01em', fontWeight: '450' }],
         'titular-chico': ['24px', { lineHeight: '1.15', letterSpacing: '-0.035em', fontWeight: '600' }],
-        titular: ['clamp(30px, 3.6vw, 40px)', { lineHeight: '1.05', letterSpacing: '-0.045em', fontWeight: '600' }],
-        'display-sm': ['clamp(34px, 4.6vw, 48px)', { lineHeight: '1.04', letterSpacing: '-0.05em', fontWeight: '600' }],
-        'display': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '600' }],
-        'display-lg': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '600' }],
-        'display-hero': ['clamp(40px, 6vw, 72px)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '600' }],
+        // Titulares en la condensada (globals.css les pone la familia): un paso más grandes que en Geist, 500, −0.01em.
+        titular: ['clamp(44px, 6vw, 84px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'display-sm': ['clamp(44px, 5.8vw, 64px)', { lineHeight: '0.98', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'display': ['clamp(52px, 7.6vw, 96px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'display-lg': ['clamp(52px, 7.6vw, 96px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'display-hero': ['clamp(56px, 8.4vw, 112px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
       },
-      // Sin sombras de elevación. Queda el contorno negro de 1 px (tarjetas),
-      // que engorda a 2 px al pasar el cursor, y el anillo de foco en tinta.
+      // Sin sombras de elevación. Queda el contorno eléctrico de 1 px (tarjetas),
+      // que engorda a 2 px al pasar el cursor, y el anillo de foco en eléctrico.
       boxShadow: {
         DEFAULT: 'none',
         sm: 'none',
@@ -186,16 +198,16 @@ const config: Config = {
         xl: 'none',
         '2xl': 'none',
         inner: 'none',
-        subtle: '0 0 0 1px #171717',
-        card: '0 0 0 1px #171717',
-        'card-hover': '0 0 0 2px #171717',
-        anillo: '0 0 0 1px #171717',
-        'anillo-fuerte': '0 0 0 2px #171717',
+        subtle: '0 0 0 1px #1414E6',
+        card: '0 0 0 1px #1414E6',
+        'card-hover': '0 0 0 2px #1414E6',
+        anillo: '0 0 0 1px #1414E6',
+        'anillo-fuerte': '0 0 0 2px #1414E6',
         elevated: 'none',
-        ring: '0 0 0 1px #171717',
-        ghost: '0 0 0 1px #171717',
-        'focus-green': '0 0 0 2px #171717',
-        foco: '0 0 0 2px #171717',
+        ring: '0 0 0 1px #1414E6',
+        ghost: '0 0 0 1px #1414E6',
+        'focus-green': '0 0 0 2px #1414E6',
+        foco: '0 0 0 2px #1414E6',
       },
       keyframes: {
         blink: {

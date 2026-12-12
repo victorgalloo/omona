@@ -33,8 +33,8 @@ const PROVEEDOR: Record<string, string> = {
 const COPY = {
   es: {
     title: '¿Tu dominio en EE. UU. está protegido contra facturas falsas (BEC) y brechas web?',
-    sub: 'Escribe el dominio de tu negocio (ej. tuempresa.com). En 2 segundos revisamos 9 candados públicos —sin tocar ni alterar tus sistemas— para saber si pueden suplantar tu correo en pagos ACH/wire, si tu web cumple higiene básica de FTC Safeguards / cyber insurance y si hay archivos expuestos.',
-    placeholder: 'tuempresa.com',
+    sub: 'Escribe el dominio de tu negocio (ej. tunegocio.com). En 2 segundos revisamos 9 candados públicos —sin tocar ni alterar tus sistemas— para saber si pueden suplantar tu correo en pagos ACH/wire, si tu web cumple higiene básica de FTC Safeguards / cyber insurance y si hay archivos expuestos.',
+    placeholder: 'tunegocio.com',
     quickLabel: 'Probar ejemplo:',
     authLabel: 'Confirmo que soy propietario o tengo permiso para revisar la seguridad pública de este dominio.',
     btnRun: 'Revisar mi dominio →',
@@ -57,7 +57,7 @@ const COPY = {
     eyebrow: 'Passive architecture diagnostic · 0 tokens · Live',
     title: 'Inspect your US business domain posture in two seconds',
     sub: 'Passive read-only inspection covering DNS anti-spoofing (SPF, DMARC, CAA against BEC/wire invoice fraud), TLS/HSTS, HTTP security headers for FTC Safeguards & cyber insurance readiness, accidental file exposure, and AI governance (security.txt & llms.txt). Zero intrusive traffic.',
-    placeholder: 'yourcompany.com',
+    placeholder: 'yourbusiness.com',
     authLabel: 'I confirm I own or am authorized to inspect the public posture of this domain.',
     btnRun: 'Analyze architecture →',
     btnRunning: 'Inspecting DNS & headers…',
@@ -77,8 +77,34 @@ const COPY = {
   },
 };
 
-export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 'es' | 'en'; showScopeLink?: boolean }) {
+/**
+ * Props opcionales (12-dic-2026, portada de ciberseguridad); apagadas, el verificador se ve igual que siempre:
+ * - `id`: ancla de la sección (por defecto `diagnostico`; en la portada `verificador`).
+ * - `boton`: texto del botón en lugar de `btnRun`.
+ * - `campo`: solo el campo y el resultado, sin su titular, su párrafo ni el ejemplo (la frase la pone quien lo usa);
+ *   el resultado sale en un panel blanco.
+ * - `frase` (con `campo`): el renglón que nombra al campo, encima de él.
+ * - `pie`: renglón chico bajo el campo, antes del resultado.
+ */
+export function DiagnosticoSaaS({
+  lang = 'es',
+  showScopeLink = true,
+  id = 'diagnostico',
+  boton,
+  campo = false,
+  frase,
+  pie,
+}: {
+  lang?: 'es' | 'en';
+  showScopeLink?: boolean;
+  id?: string;
+  boton?: string;
+  campo?: boolean;
+  frase?: string;
+  pie?: string;
+}) {
   const t = COPY[lang];
+  const headingId = `${id}-heading`;
   const [dominio, setDominio] = useState('');
   // Desmarcada de fábrica: la API la usa como permiso para leer /.env y /.git/HEAD del dominio (12-dic-2026).
   const [autorizado, setAutorizado] = useState(false);
@@ -143,10 +169,20 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
       )}`;
 
   return (
-    <section id="diagnostico" aria-labelledby="diagnostico-heading" className="border-t border-hair pt-6">
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+    <section
+      id={id}
+      aria-labelledby={campo ? (frase ? headingId : undefined) : headingId}
+      aria-label={campo && !frase ? t.placeholder : undefined}
+      className={campo ? 'scroll-mt-24' : 'border-t border-hair pt-6'}
+    >
+      {campo && frase ? (
+        <p id={headingId} className="max-w-[52ch] text-pretty text-[18px] font-medium leading-[1.45] text-obsidian sm:text-[20px]">
+          {frase}
+        </p>
+      ) : null}
+      <div className={campo ? 'hidden' : 'flex flex-col justify-between gap-4 lg:flex-row lg:items-end'}>
         <div>
-          <h2 id="diagnostico-heading" className="text-heading text-obsidian">
+          <h2 id={campo ? undefined : headingId} className="text-heading text-obsidian">
             {t.title}
           </h2>
           <p className="mt-2 max-w-[68ch] text-body text-charcoal">{t.sub}</p>
@@ -183,10 +219,10 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
         </div>
       </div>
 
-      <form onSubmit={ejecutar} className="mt-6">
+      <form onSubmit={ejecutar} className={campo ? (frase ? 'mt-4' : '') : 'mt-6'}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="campo flex min-w-0 flex-1 items-center px-5">
-            <span className="select-none text-body text-graphite">https://</span>
+            {campo ? null : <span className="select-none text-body text-graphite">https://</span>}
             <input
               type="text"
               required
@@ -198,7 +234,7 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
             />
           </div>
           <button type="submit" disabled={cargando} className="btn-fill btn-campo shrink-0">
-            {cargando ? t.btnRunning : t.btnRun}
+            {cargando ? t.btnRunning : boton ?? t.btnRun}
           </button>
         </div>
         <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-base text-stone">
@@ -212,6 +248,8 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
         </label>
       </form>
 
+      {pie ? <p className="mt-2 text-base font-medium text-obsidian">{pie}</p> : null}
+
       {error && (
         <p className="mt-4 text-base">
           <span className="pildora pildora-rojo">× {error}</span>
@@ -219,7 +257,7 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
       )}
 
       {res && (
-        <div className="mt-8 tabular-nums">
+        <div className={campo ? 'tarjeta-blanca mt-6 p-5 tabular-nums sm:p-6' : 'mt-8 tabular-nums'}>
           <div className="bloque-cifra flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <p className="text-display font-semibold leading-none">
               {res.puntaje}

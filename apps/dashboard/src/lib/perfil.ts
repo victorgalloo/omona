@@ -287,7 +287,9 @@ export const EQUIPO: Persona[] = [
       es: 'Construye programas de IA que hacen trabajo comercial de verdad.',
       en: 'Builds AI programs that do real commercial work.',
     },
-    foto: { src: '/victor/victor-gallo-412.webp', ancho: 412, alto: 512 },
+    // Retrato en trama a dos tintas (sistema «Trama», 12-dic-2026): archivo de 824 × 1024, se pinta a 412 × 512, sin
+    // filtros. El JSON-LD sigue con el JPG (`FOTO_JPG`).
+    foto: { src: '/equipo/victor-trama.png', ancho: 412, alto: 512 },
     perfil: { href: REDES.linkedin, es: 'LinkedIn', en: 'LinkedIn' },
     // Textos en palabras de dueño de negocio (claridad.py en 0): la marca la dice el logo oficial; el texto, qué es.
     credenciales: [
@@ -383,6 +385,79 @@ export const RENGLON_TALENTO = {
       "These brands and companies don't pay us, don't endorse us and aren't Omona clients or partners. They belong to their owners: we show what we build on and where our team comes from.",
   },
 };
+
+/**
+ * ══ Protagonistas de la portada de ciberseguridad (12-dic-2026) ══════════════════════════════════════════════════
+ * Victor: «el giro a ciberseguridad Pepe y yo de protagonistas junto con las credenciales». Textos LITERALES de
+ * `.encargo/textos.md`. De Pepe (Juan José Cardona) SOLO se sabe: ingeniero · inteligencia artificial y datos · viene de
+ * Grupo Bimbo · especialidad Databricks. Sin cargo en Omona, años, títulos, certificados ni foto. Lo pinta
+ * `components/site/Protagonistas.tsx`.
+ */
+
+/**
+ * Interruptor de una línea: con `true`, cada cartel lleva arriba su retrato en trama (412 × 512) — pero SOLO si las dos
+ * personas tienen `foto`; si a una le falta, ninguno la lleva.
+ */
+export const PROTAGONISTAS_CON_RETRATO = false;
+
+export type Protagonista = {
+  id: string;
+  rotulo: string;
+  nombre: string;
+  /** El oficio. En el de Pepe arranca con su apodo («“Pepe”. Ingeniero. …»): los dos carteles, misma estructura. */
+  oficio: string;
+  trayectoria: string;
+  especialidad: string;
+  foto?: { src: string; ancho: number; alto: number };
+};
+
+export const PROTAGONISTAS = {
+  rotulo: 'Equipo',
+  titular: 'Quién está detrás de tu revisión.',
+  filas: { trayectoria: 'Trayectoria', especialidad: 'Especialidad' },
+  personas: [
+    {
+      id: 'victor',
+      rotulo: '#1 · Fundador',
+      nombre: NOMBRE,
+      oficio: 'Fundador de Omona. Construye y opera agentes de IA: programas que ya trabajan solos, todos los días.',
+      trayectoria: 'Globant · BanBajío · GBM (asesor afiliado independiente)',
+      especialidad: 'Agentes de IA y procesos de venta',
+      foto: { src: '/equipo/victor-trama.png', ancho: 412, alto: 512 },
+    },
+    {
+      id: 'pepe',
+      rotulo: '#2 · Ingeniero',
+      nombre: 'Juan José Cardona',
+      oficio: '“Pepe”. Ingeniero, con amplia experiencia en inteligencia artificial y datos: programas que trabajan solos con la información de un negocio.',
+      trayectoria: 'Grupo Bimbo',
+      especialidad: 'Databricks',
+      // Sin foto: cuando exista `public/equipo/pepe-trama.png` (412 × 512 pintado), va aquí.
+    },
+  ] as Protagonista[],
+};
+
+/**
+ * Rótulo y h2 de la banda de credenciales y el rótulo del bloque «probado». La tira de logos lleva su rótulo de
+ * siempre, «Trabajamos con» (el valor por defecto de `TiraMarcas`).
+ */
+export const CREDENCIALES = {
+  rotulo: 'Credenciales',
+  titular: 'Cada credencial lleva a su prueba.',
+  probado: 'Lo que Victor ya tiene probado',
+} as const;
+
+/** «Lo que Victor ya tiene probado»: cinco renglones, cada uno liga a su prueba. N = `stats.prs` de oss.json. */
+export const PROBADO: { texto: string; href: string }[] = [
+  { texto: 'Revisión gratis de correo falso (DMARC y SPF)', href: '/verificador-dmarc-spf' },
+  { texto: 'Revisión gratis de lo que tu página enseña (cabeceras)', href: '/verificador-cabeceras-seguridad' },
+  { texto: 'Informe 2026: 0 de 534 negocios hispanos cumple los 5 básicos digitales', href: '/blog/informe-negocios-hispanos-estados-unidos-2026' },
+  { texto: 'Autorización en línea con firma y huella que nadie edita', href: '/seguridad/autorizacion' },
+  {
+    texto: `${oss.stats.prs} aportes a Hermes Agent y Strands Agents: herramientas gratis para armar estos programas, que cualquiera puede revisar y mejorar`,
+    href: '/open-source',
+  },
+];
 
 /** Origen (Victor, 24-nov-2026). Fechas de Globant = las de su LinkedIn; sin roles ni clientes de proyectos. */
 export const ORIGEN = {

@@ -1,38 +1,47 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { ALT_IMAGEN, HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, HERO_PLANES, versionImagen } from '@/lib/portada';
+import { ALT_IMAGEN, HERO_SEG, versionImagen } from '@/lib/portada';
 
 /**
- * Tarjeta Open Graph del sistema «Contraste» (DESIGN_SYSTEM.md): la imagen entera es una banda azul #1414E6 (el
- * `--banda` del sitio, 2-dic-2026), como la pieza de referencia. Titular blanco en 600 con tracking cerrado, ceja en
- * MAYÚSCULAS con tracking abierto en blanco, el glyph en blanco y líneas blancas de 1 px. Sin tarjeta, sin gris.
- * 1200×630. (La imagen se dibuja con la letra por defecto de ImageResponse; si esa letra no trae el 600, Satori usa el
- * peso más cercano que tenga.) Si cambia el color de las bandas en globals.css, cambia `BANDA` aquí y `DIBUJO_IMAGEN`
- * en portada.ts.
+ * Tarjetas Open Graph del sistema «Trama» (DESIGN_SYSTEM.md, 12-dic-2026): papel #F2F2F5 con marco eléctrico, tinta
+ * azul marino #14146B para el titular, rótulo «// …» en eléctrico #1414E6, el glyph y «omona» en eléctrico. Sin
+ * degradados ni sombras. 1200×630. (Se dibujan con la letra por defecto de ImageResponse: Satori no lee woff2, así que
+ * la condensada del sitio no entra; el titular va en negritas.) Si cambia la paleta en globals.css, cambia aquí y
+ * `DIBUJO_IMAGEN` en portada.ts.
  */
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const GLYPH = 'M4.876 26.063A15 15 0 1 1 5.937 27.124L10.966 22.095A7.905 7.905 0 1 0 9.905 21.034Z';
 
-const BANDA = '#1414E6';
-const BLANCO = '#FFFFFF';
+const PAPEL = '#F2F2F5';
+const ELECTRICO = '#1414E6';
+const TINTA = '#14146B';
+const META = '#2E2E9E';
+const LAVANDA = '#D6D6F5';
 
-function Marca() {
+function Marca({ tam = 40 }: { tam?: number }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-      <svg width="40" height="40" viewBox="0 0 32 32" fill={BLANCO}>
+      <svg width={tam} height={tam} viewBox="0 0 32 32" fill={ELECTRICO}>
         <path d={GLYPH} />
       </svg>
-      <span style={{ fontSize: 32, fontWeight: 500, color: BLANCO, letterSpacing: '-1px' }}>omona</span>
+      <span style={{ fontSize: tam * 0.8, fontWeight: 500, color: ELECTRICO, letterSpacing: '-1px' }}>omona</span>
     </div>
   );
 }
 
-/** Rótulo corto: mayúsculas con tracking abierto (0.1em), como los sellos del sitio, en blanco. */
-function Sello({ children }: { children: string }) {
+/** Rótulo corto: «// » y MAYÚSCULAS con tracking abierto (0.1em), como los sellos del sitio, en eléctrico. */
+function Sello({ children, tam = 22 }: { children: string; tam?: number }) {
   return (
-    <span style={{ fontSize: 20, fontWeight: 500, color: BLANCO, letterSpacing: '2px', textTransform: 'uppercase' }}>{children}</span>
+    <span style={{ fontSize: tam, fontWeight: 600, color: ELECTRICO, letterSpacing: `${tam * 0.1}px`, textTransform: 'uppercase' }}>
+      {`// ${children}`}
+    </span>
   );
 }
+
+/** El marco eléctrico del sitio, dibujado como borde de la tarjeta. */
+const MARCO = { border: `8px solid ${ELECTRICO}` } as const;
 
 export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: string; footer?: string }) {
   const size = title.length > 70 ? 54 : title.length > 44 ? 64 : 74;
@@ -45,15 +54,16 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: BANDA,
-          padding: '72px 88px 60px',
+          background: PAPEL,
+          padding: '64px 80px 52px',
           fontFamily: 'sans-serif',
+          ...MARCO,
         }}
       >
         <Marca />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <Sello>{eyebrow}</Sello>
-          <span style={{ fontSize: size, fontWeight: 600, lineHeight: 1.04, color: BLANCO, letterSpacing: `${-size * 0.05}px`, maxWidth: 1000 }}>
+          <span style={{ fontSize: size, fontWeight: 700, lineHeight: 1.04, color: TINTA, letterSpacing: `${-size * 0.03}px`, maxWidth: 1000 }}>
             {title}
           </span>
         </div>
@@ -62,14 +72,14 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: `1px solid ${BLANCO}`,
+            borderTop: `2px dashed ${ELECTRICO}`,
             paddingTop: 18,
             fontSize: 22,
-            color: BLANCO,
+            color: META,
           }}
         >
           <span>{footer ?? 'omona.tech'}</span>
-          <span style={{ display: 'flex', alignItems: 'center' }}>omona.tech →</span>
+          <span style={{ display: 'flex', alignItems: 'center', color: ELECTRICO }}>omona.tech →</span>
         </div>
       </div>
     ),
@@ -77,13 +87,25 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
   );
 }
 
+/** El grabado del candado en trama (`public/marca/candado-azul.png`, 1330 × 900), como data URL; `null` si no está. */
+function candado(): string | null {
+  try {
+    const png = readFileSync(join(process.cwd(), 'public', 'marca', 'candado-azul.png'));
+    return `data:image/png;base64,${png.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Imagen que sale al compartir omona.tech (y cualquier página sin imagen propia).
- * No lleva texto propio: dibuja el héroe de la portada con `lib/portada.ts`
- * (el h1, `HERO_GIROS_INTRO` y `HERO_PLANES`), así que cambia sola cuando cambia la portada. En WhatsApp se ve chica
- * (~330 px de ancho, 0.275 ×): el h1 va a 64 px (~18 px reducido) y los dos renglones de abajo a 36 px (~10 px).
+ * Imagen que sale al compartir omona.tech (y cualquier página sin imagen propia). No lleva texto propio: dibuja el
+ * héroe de la portada con `lib/portada.ts` (`HERO_SEG`), así que cambia sola cuando cambia la portada. Papel con marco
+ * eléctrico; arriba «// SEGURIDAD»; el h1 en tinta lo más grande que cabe a la izquierda (en WhatsApp se ve a ~330 px
+ * de ancho, 0.275 ×: 92 px de letra quedan en ~25 px); el candado en trama a la derecha, en su panel lavanda con
+ * contorno eléctrico; abajo el glyph y «omona».
  */
 export function ogPortada() {
+  const arte = candado();
   return new ImageResponse(
     (
       <div
@@ -93,32 +115,26 @@ export function ogPortada() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: BANDA,
-          padding: '56px 88px 52px',
+          background: PAPEL,
+          padding: '48px 56px 44px 64px',
           fontFamily: 'sans-serif',
+          ...MARCO,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Marca />
-          <span style={{ fontSize: 22, color: BLANCO }}>omona.tech</span>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <Sello>{HERO_EYEBROW}</Sello>
-          {/* El h1, una frase por renglón. La más larga, «Implementamos inteligencia artificial», mide ~15.2 em en 600
-              con este tracking; sin tarjeta quedan 1024 px de ancho (1200 − 2×88): 64 px (~975 px) cabe. */}
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {HERO_FRASES.map((f) => (
-              <span key={f} style={{ fontSize: 64, fontWeight: 600, lineHeight: 1.04, color: BLANCO, letterSpacing: '-3.2px', whiteSpace: 'nowrap' }}>
-                {f}
-              </span>
-            ))}
+        <Sello tam={26}>{HERO_SEG.rotulo}</Sello>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 36 }}>
+          {/* «Ciberseguridad» es la palabra más larga (~7.9 em en negritas): a 92 px mide ~560 px y cabe en 580. */}
+          <div style={{ display: 'flex', flexDirection: 'column', width: 580 }}>
+            <span style={{ fontSize: 92, fontWeight: 700, lineHeight: 1, color: TINTA, letterSpacing: '-2.8px' }}>{HERO_SEG.titular}</span>
           </div>
+          {arte ? (
+            <div style={{ display: 'flex', background: LAVANDA, border: `2px solid ${ELECTRICO}`, borderRadius: 3 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+              <img src={arte} width={470} height={318} style={{ display: 'block' }} />
+            </div>
+          ) : null}
         </div>
-        {/* Bajo el h1, como en la portada: «En cualquier industria.» y la oferta (`HERO_PLANES`), sobre una línea blanca. */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, borderTop: `1px solid ${BLANCO}`, paddingTop: 18, fontSize: 36, lineHeight: 1.2, letterSpacing: '-0.8px', color: BLANCO }}>
-          <span style={{ fontWeight: 600 }}>{HERO_GIROS_INTRO}</span>
-          <span>{HERO_PLANES}</span>
-        </div>
+        <Marca tam={44} />
       </div>
     ),
     { ...OG_SIZE },

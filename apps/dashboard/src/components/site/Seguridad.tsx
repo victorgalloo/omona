@@ -1,28 +1,30 @@
 /**
- * /seguridad y /en/security: «Seguridad para agentes de IA», el servicio
- * DEFENSIVO que la empresa ofrece bajo la marca Omona (pedido de Victor,
- * 24-nov-2026, para la solicitud al Cyber Verification Program de Anthropic,
- * nivel Defense). Tiene que cuadrar con ~/.hermes/personal/cvp/borrador-respuestas.md.
+ * /seguridad y /en/security: ciberseguridad para negocios, el servicio DEFENSIVO que la empresa ofrece bajo la marca
+ * Omona. Desde el 12-dic-2026 (sistema «Trama», portada de ciberseguridad) dice lo mismo que la portada: arriba el
+ * rótulo, el h1, el sub, el estado, el campo de la revisión pública (`DiagnosticoSaaS` con `campo`, ancla
+ * `#diagnostico`) y los tres pasos (`Pasos`, el mismo componente de la portada); debajo, lo que ya tenía la página en su
+ * orden: qué revisamos, lo que no hacemos, cómo trabajamos, responsable, guías, aviso y contacto. Textos de
+ * `.encargo/seguridad-textos.md`.
  *
  * Reglas (skill omona-tech):
- * - Solo trabajo defensivo. Nada de pentest ofensivo ni red team contra terceros.
- * - Sin clientes, sin cifras de proyectos de SuperLeads, sin años de experiencia
- *   en seguridad ni certificaciones de seguridad: no existen. Estado honesto:
- *   todavía no hay proyectos con clientes.
- * - Credenciales de Victor: solo las verificables del CV (~/Documents/CV/build_cv.py).
- *   NVIDIA Inception es de SuperLeads, no de Omona ni de Victor.
- * - PRs: «contribuciones abiertas»; el conteo y el estado salen de oss.json.
- * - Sin RFC publicado.
+ * - Solo trabajo defensivo («revisión defensiva»), sobre sistemas del cliente y con permiso por escrito.
+ * - Sin clientes, sin cifras de proyectos de SuperLeads, sin años de experiencia en seguridad ni certificaciones de
+ *   seguridad: no existen. Estado honesto: todavía no hay proyectos con clientes.
+ * - Credenciales de Victor: solo las verificables del CV. NVIDIA Inception es de SuperLeads, no de Omona ni de Victor.
+ * - Ninguna marca de proveedor de modelos junto a lo que hace el servicio.
+ * - PRs: «aportes abiertos»; el conteo y el estado salen de oss.json.
  */
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
-import { Wrap, Eyebrow } from './Home';
+import { Wrap, Eyebrow, ArteCandado } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
-import { CARGO_SL, NOMBRE_LEGAL, REDES } from '@/lib/perfil';
+import { NOMBRE_LEGAL, REDES } from '@/lib/perfil';
+import { HERO_SEG, HERO_SEG_EN } from '@/lib/portada';
 import ossData from '../../../data/oss/oss.json';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
+import { Pasos } from './Pasos';
 
 type Lang = 'es' | 'en';
 
@@ -36,11 +38,11 @@ const T = {
   es: {
     path: '/seguridad',
     other: { href: '/en/security', label: 'English (US)' },
-    eyebrow: 'Ciberseguridad para Negocios Latinos en EE. UU. e IA · Solo defensiva',
-    h1: 'Ciberseguridad para tu negocio en EE. UU.: del fraude ACH a la IA',
-    sub: 'Ayudamos a dueños de negocios latinos e hispanos en Estados Unidos (contratistas, firmas de impuestos sujetas a FTC Safeguards / IRS WISP, transporte, clínicas y servicios B2B) a blindar Google Workspace o Microsoft 365 contra facturas falsas BEC, cumplir requisitos de cyber insurance y asegurar sus agentes de IA bilingües en AWS. Solo trabajo defensivo, sobre sistemas propios del cliente y con autorización por escrito.',
-    status:
-      'Servicio nuevo: todavía no hay proyectos con clientes. Algunos servicios dependen de que los proveedores de modelos aprueben nuestra participación en sus programas.',
+    eyebrow: 'Seguridad · Revisión defensiva',
+    h1: 'Ciberseguridad para tu negocio, en tres pasos.',
+    sub: 'Revisamos tu correo, tu dominio, tus cuentas y tus agentes de IA (cada uno, un programa que hace tareas por ti), y te decimos qué cerrar primero. Solo trabajo defensivo, sobre lo que es tuyo y con tu permiso por escrito.',
+    status: 'Servicio nuevo: todavía no hay proyectos con clientes.',
+    campo: { frase: HERO_SEG.frase, boton: HERO_SEG.boton },
     pillarLabel: 'Leer guía pilar para negocios latinos en EE. UU. (ACH, FTC Safeguards, Cyber Insurance e IA) →',
     wispLabel: 'Plan WISP del IRS y FTC Safeguards para preparadores de impuestos (con medición de 604 dominios hispanos) →',
     wispHref: '/blog/plan-wisp-irs-ftc-safeguards-preparadores-impuestos',
@@ -51,36 +53,38 @@ const T = {
     informeLabel: 'Informe 2026 de negocios hispanos en EE. UU.: 0 de 534 cumple los 5 básicos digitales (con CSV) →',
     informeHref: '/blog/informe-negocios-hispanos-estados-unidos-2026',
     contactCta: 'Escribir a',
-    servicesH: 'Cómo acompañamos a tu negocio en EE. UU. (paso a paso)',
-    servicesSub: 'Cuatro etapas que puedes contratar desde lo más básico o en conjunto, siempre con alcance firmado.',
+    servicesH: 'Qué revisamos',
+    servicesSub: 'Puedes empezar por lo más básico o pedir todo junto. Siempre con alcance firmado.',
     services: [
       {
         k: '01',
-        h: 'Correo empresarial (SPF/DKIM/DMARC), nube AWS Bedrock, IAM y Secrets Store',
-        p: 'Freno técnico a suplantación de facturas y desvíos ACH/wire (BEC) en Google Workspace y Microsoft 365, permisos IAM de mínimo privilegio, roles STS efímeros en lugar de llaves fijas, bóveda Secrets Store fuera del código y bitácoras alineadas a FTC Safeguards / WISP y cyber insurance.',
+        h: 'Tu correo y tu dominio',
+        p: 'Que nadie mande correos con tu nombre: revisamos y dejamos bien los registros que dicen quién puede escribir desde tu dominio (SPF, DKIM y DMARC).',
       },
       {
         k: '02',
-        h: 'Pruebas y guardrails contra indirect prompt injection y jailbreak',
-        p: 'Probamos tus propios asistentes bilingües (español + inglés) con una batería de casos contra indirect prompt injection y exfiltración de PII/SSN/ITIN registrada antes de correrla, con criterios de aprobado o fallido fijados de antemano. Solo contra tu entorno de pruebas o los endpoints que autorices.',
+        h: 'Tus cuentas y tu nube',
+        p: 'Quién entra a qué: permisos de tus cuentas de negocio y de tu nube, bajas de quien ya no trabaja contigo y llaves guardadas fuera del código.',
       },
       {
         k: '03',
-        h: 'Seguridad en servidores MCP (Model Context Protocol), web y código',
-        p: 'Leemos tus repositorios y configuraciones MCP para detectar tool poisoning, falta de aislamiento de tokens OAuth, secretos expuestos, dependencias riesgosas y postura pública Content-Security-Policy, HSTS, DMARC y DNS CAA.',
+        h: 'Tu página y tu código',
+        p: 'Lo que tu página enseña a cualquiera desde fuera y los repositorios de código que nos autorices revisar.',
       },
       {
         k: '04',
-        h: 'Recomendaciones de hardening y evidencia para cumplimiento',
-        p: 'Un reporte en español o inglés con cada hallazgo, su severidad, la evidencia técnica y los pasos para corregirlo (útil para tu expediente WISP o cuestionarios de cyber insurance en EE. UU.). Si se acuerda, volvemos a probar después de que lo arregles.',
+        h: 'Tus agentes de IA',
+        p: 'Probamos tus asistentes en un entorno de prueba para que no suelten datos de tus clientes ni obedezcan instrucciones escondidas en lo que leen.',
       },
     ],
+    servicesCierre:
+      'Recibes un reporte en español o inglés con cada hallazgo, qué tan grave es y cómo arreglarlo. Si lo acordamos, revisamos otra vez cuando lo corrijas.',
     notH: 'Lo que NO hacemos',
     not: [
-      'Pentest ofensivo ni red team contra terceros.',
-      'Pruebas sobre sistemas que no son del cliente o sin autorización de su dueño.',
-      'Desarrollo de exploits, denegación de servicio ni acciones destructivas.',
-      'Pruebas en producción sin acuerdo explícito por escrito.',
+      'Revisar sistemas que no son tuyos o sin permiso de su dueño.',
+      'Aprovechar fallas, probar contraseñas ni tirar tu servicio.',
+      'Engañar a tu gente para probarla.',
+      'Tocar producción sin un acuerdo por escrito.',
     ],
     howH: 'Cómo trabajamos',
     howSub: 'Las reglas van en el contrato. Si una no se cumple, no se empieza.',
@@ -97,37 +101,37 @@ const T = {
     whoSub: 'Solo listamos credenciales que se pueden verificar.',
     creds: [
       ['Formación', 'Licenciatura en Contaduría y Finanzas, Escuela Bancaria y Comercial (EBC), 2015–2019.'],
-      ['Certificaciones', 'Asesor en Estrategias de Inversión, Figura III, AMIB (2019). Databricks Partner Training: Advantages of the Lakehouse (2026).'],
-      ['Cursos', 'CS50: Introduction to Computer Science, Harvard Online (certificado de conclusión).'],
-      ['Agentes en producción', `Construye y opera sistemas de agentes de IA en producción en SuperLeads, donde es «${CARGO_SL}»: agentes conversacionales conectados al CRM y un equipo de agentes siempre encendido en AWS EC2 con Claude en Amazon Bedrock. Ese trabajo usa la membresía NVIDIA Inception y los créditos de AWS de SuperLeads.`],
-      ['Open source', `Contribuciones abiertas a Hermes Agent (Nous Research) y Strands Agents (AWS): ${s.prs} PR y ${s.issues} reportes${s.merged === 0 ? ', en revisión de los maintainers' : ` (${s.merged} merged)`}.`],
+      ['Certificaciones', 'Asesor en Estrategias de Inversión, Figura III, AMIB (2019).'],
+      ['Cursos', 'CS50: Introduction to Computer Science, Harvard Online (certificado de conclusión). Curso de Databricks «Advantages of the Lakehouse» (2026).'],
+      ['Agentes en producción', `Construye y opera agentes de IA que trabajan todos los días en SuperLeads: programas conectados a su sistema de clientes y un equipo de agentes siempre encendido en la nube de Amazon. Ese trabajo usa el programa de NVIDIA para empresas nuevas y los créditos de la nube de Amazon que tiene SuperLeads.`],
+      ['Código abierto', `Programas que cualquiera puede revisar y mejorar. Aportes abiertos a Hermes Agent (Nous Research) y Strands Agents (AWS), herramientas gratis para armar agentes: ${s.prs} aportes y ${s.issues} reportes${s.merged === 0 ? ', en revisión de quienes los mantienen' : ` (${s.merged} aceptados)`}.`],
     ] as [string, string][],
-    ossLink: 'Ver los PR con su estado en GitHub',
+    ossLink: 'Ver los aportes y su estado en GitHub, un sitio donde el código es público',
     discH: 'Aviso legal',
     disc: [
-      `Los servicios se representan y prestan a través de ${PERSONA_MORAL_ES}, bajo la marca Omona, con domicilio en León, Guanajuato, México.`,
+      `Los servicios se representan y prestan a través de ${PERSONA_MORAL_ES} (una empresa registrada), bajo la marca Omona, con domicilio en León, Guanajuato, México.`,
       'Cada proyecto se hace solo con contrato por escrito y alcance firmado.',
       'Ninguna revisión garantiza seguridad absoluta. Los hallazgos son recomendaciones; decidir y aplicar los cambios le corresponde al cliente.',
       'No probamos ningún sistema sin la autorización de su dueño.',
-      'El uso de modelos de IA (por ejemplo, Claude de Anthropic) sigue las políticas de uso de cada proveedor.',
-      'No estamos afiliados ni respaldados por Anthropic, AWS ni NVIDIA. Las marcas son de sus dueños.',
+      'El uso de modelos de IA sigue las políticas de uso de cada proveedor.',
+      'No estamos afiliados ni respaldados por los proveedores de modelos, nube o chips que usamos. Las marcas son de sus dueños.',
       'La disponibilidad de algunos servicios depende de que los programas de los proveedores nos aprueben.',
     ],
     contactH: 'Contacto de seguridad',
     contactP: 'Para cotizar un alcance en EE. UU. o México, o reportar un problema de seguridad en este sitio.',
-    title: 'Ciberseguridad Negocios Latinos EE. UU. e IA',
-    desc: 'Ciberseguridad defensiva para negocios latinos en EE. UU.: freno a fraude ACH/facturas, correo SPF/DMARC, regla FTC, seguro cyber e IA en AWS.',
+    title: 'Ciberseguridad para negocios: revisión defensiva',
+    desc: 'Ciberseguridad para tu negocio en tres pasos: revisión gratis de tu correo y tu página, kit contra pagos desviados y revisión profunda con tu firma.',
     locale: 'es_US',
   },
   en: {
     path: '/en/security',
     other: { href: '/seguridad', label: 'Español (EE. UU.)' },
-    eyebrow: 'Hispanic & Bilingual US SMB Security · Defensive only',
-    h1: 'Security for AI agents & bilingual US businesses',
-    sub: 'We help Hispanic-owned and bilingual small businesses in the United States harden email and cloud posture (BEC/wire fraud prevention, Google Workspace & Microsoft 365, FTC Safeguards / IRS WISP technical controls, cyber insurance readiness) and review production AI agents on AWS so they never leak data or take orders from untrusted inputs. Defensive work only, only on systems you own, always with written authorization.',
-    status:
-      'New service: there are no customer engagements yet. Some services depend on model providers approving our participation in their programs.',
-    pillarLabel: 'Read our US Hispanic Small Business Cybersecurity & Bilingual AI Guide (Spanish) →',
+    eyebrow: 'Security · Defensive review',
+    h1: 'Cybersecurity for your business, in three steps.',
+    sub: 'We review your email, your domain, your accounts and your AI agents (each one a program that does tasks for you), and tell you what to lock down first. Defensive work only, on systems you own, with your written permission.',
+    status: 'New service: there are no customer engagements yet.',
+    campo: { frase: HERO_SEG_EN.frase, boton: HERO_SEG_EN.boton },
+    pillarLabel: 'Read our cybersecurity guide for US Hispanic small businesses (in Spanish) →',
     wispLabel: 'IRS WISP & FTC Safeguards Rule for tax preparers (with data on 604 Hispanic business domains) →',
     wispHref: '/blog/irs-wisp-ftc-safeguards-tax-preparers',
     pagosLabel: 'Wire fraud & ACH fraud playbook (Microsoft 365 vs. Google Workspace across 604 domains) →',
@@ -137,36 +141,38 @@ const T = {
     informeLabel: '2026 report on US Hispanic-owned businesses: 0 of 534 pass all 5 digital basics (with CSV) →',
     informeHref: '/blog/hispanic-owned-business-digital-report-2026',
     contactCta: 'Write to',
-    servicesH: 'What we do',
-    servicesSub: 'Four pieces, hired together or separately, always with a signed scope.',
+    servicesH: 'What we review',
+    servicesSub: 'Start with the basics or ask for everything at once. Always with a signed scope.',
     services: [
       {
         k: '01',
-        h: 'Email anti-spoofing (SPF/DKIM/DMARC), AWS Bedrock, IAM & Secrets Store review',
-        p: 'Technical controls against invoice/ACH wire fraud (BEC) across Google Workspace and Microsoft 365, least-privilege IAM, short-lived STS workload roles instead of long-lived keys, Secrets Store isolation kept out of code and config, and logging aligned with FTC Safeguards / WISP & US cyber insurance checklists.',
+        h: 'Your email and your domain',
+        p: 'Nobody sends email in your name: we review and fix the records that say who can send from your domain (SPF, DKIM and DMARC).',
       },
       {
         k: '02',
-        h: 'Indirect prompt-injection, guardrails and jailbreak testing',
-        p: 'We test your own bilingual (English + Spanish) assistants against indirect prompt injection and PII/SSN/ITIN exfiltration with a written battery of cases registered before the run, with pass/fail criteria fixed in advance. Only against your staging environment or the endpoints you authorize.',
+        h: 'Your accounts and your cloud',
+        p: 'Who gets into what: permissions on your business and cloud accounts, removing people who no longer work with you, and keys kept out of the code.',
       },
       {
         k: '03',
-        h: 'MCP server security (Model Context Protocol) & secure code review',
-        p: 'We read your repositories and MCP server configurations for tool poisoning, OAuth token isolation gaps, unsafe handling of personal data, exposed secrets, risky dependencies, and Content-Security-Policy, HSTS, DMARC & DNS CAA posture.',
+        h: 'Your website and your code',
+        p: 'What your website shows anyone from the outside, and the code repositories you authorize us to review.',
       },
       {
         k: '04',
-        h: 'Hardening recommendations & compliance evidence',
-        p: 'A bilingual-ready report with every finding, its severity, the evidence and step-by-step remediation. If agreed, a retest after you fix it.',
+        h: 'Your AI agents',
+        p: "We test your assistants in a test environment so they don't leak customer data or follow instructions hidden in what they read.",
       },
     ],
+    servicesCierre:
+      'You get a report in English or Spanish with each finding, how serious it is and how to fix it. If we agree on it, we check again after you fix it.',
     notH: 'What we do NOT do',
     not: [
-      'Offensive penetration testing or red teaming against third parties.',
-      'Testing systems the customer doesn’t own, or without the owner’s authorization.',
-      'Exploit development, denial of service or destructive actions.',
-      'Testing in production without explicit written agreement.',
+      "Review systems you don't own or without the owner's permission.",
+      'Exploit flaws, try passwords or take your service down.',
+      'Trick your people to test them.',
+      'Touch production without a written agreement.',
     ],
     howH: 'How we work',
     howSub: 'These rules go into the contract. If one isn’t met, the work doesn’t start.',
@@ -175,7 +181,7 @@ const T = {
       ['Customer-owned systems only', 'Nothing outside the listed scope. If something belongs to a third party, we don’t touch it.'],
       ['Human review', 'A person reviews every finding before it goes into the report. Nothing runs against customer systems without an explicit action by the person responsible.'],
       ['Minimal data', 'We work in staging or on copies where possible, mask personal data before it reaches a model, never use customer data to train models, and delete working copies when the engagement closes.'],
-      ['Logs', 'A dated record per engagement of scope, prompts and actions, kept for the contract period.'],
+      ['Logs', 'A dated record per engagement of scope, instructions given to the AI and actions, kept for the contract period.'],
       ['Responsible disclosure', 'Findings go only to the customer’s designated contact. If a flaw belongs to a third-party vendor, it is reported to that vendor with the customer’s consent.'],
     ] as [string, string][],
     whoH: 'Responsible person',
@@ -183,26 +189,26 @@ const T = {
     whoSub: 'We only list credentials that can be verified.',
     creds: [
       ['Education', 'B.A. in Accounting and Finance, Escuela Bancaria y Comercial (EBC), 2015–2019.'],
-      ['Certifications', 'Investment Strategies Advisor, Figure III, AMIB (Mexican Association of Securities Firms), 2019. Databricks Partner Training: Advantages of the Lakehouse (2026).'],
-      ['Courses', 'CS50: Introduction to Computer Science, Harvard Online (certificate of completion).'],
-      ['Agents in production', 'Builds and operates AI-agent systems in production at SuperLeads, where he is an Account Executive (public title: “Expert in educational sales processes + AI”): CRM-integrated conversational agents and an always-on agent team on AWS EC2 using Claude on Amazon Bedrock. That work runs on SuperLeads’ NVIDIA Inception membership and AWS credits.'],
-      ['Open source', `Open contributions to Hermes Agent (Nous Research) and Strands Agents (AWS): ${s.prs} pull requests and ${s.issues} issue reports${s.merged === 0 ? ', under maintainer review' : ` (${s.merged} merged)`}.`],
+      ['Certifications', 'Investment Strategies Advisor, Figure III, AMIB (Mexican Association of Securities Firms), 2019.'],
+      ['Courses', 'CS50: Introduction to Computer Science, Harvard Online (certificate of completion). Databricks course “Advantages of the Lakehouse” (2026).'],
+      ['Agents in production', 'Builds and operates AI agents that work every day at SuperLeads, where he is an Account Executive: programs connected to its customer system and an always-on agent team on Amazon’s cloud. That work runs on SuperLeads’ membership in NVIDIA’s startup program and its AWS credits.'],
+      ['Open source', `Code anyone can review and improve. Open contributions to Hermes Agent (Nous Research) and Strands Agents (AWS), free tools for building agents: ${s.prs} contributions and ${s.issues} reports${s.merged === 0 ? ', under maintainer review' : ` (${s.merged} merged)`}.`],
     ] as [string, string][],
-    ossLink: 'See the PRs with their GitHub status',
+    ossLink: 'See the contributions and their status on GitHub, a site where the code is public',
     discH: 'Disclaimer',
     disc: [
-      `Services are represented and provided by ${PERSONA_MORAL_EN}, under the brand Omona, based in León, Guanajuato, Mexico.`,
+      `Services are represented and provided by ${PERSONA_MORAL_EN} (a registered company), under the brand Omona, based in León, Guanajuato, Mexico.`,
       'Every engagement happens only under a written contract and a signed scope.',
       'No review guarantees absolute security. Findings are recommendations; deciding on and applying changes is the customer’s responsibility.',
       'We don’t test any system without its owner’s authorization.',
-      'Use of AI models (for example, Anthropic’s Claude) follows each provider’s usage policies.',
-      'We are not affiliated with or endorsed by Anthropic, AWS or NVIDIA. Trademarks belong to their owners.',
+      'Use of AI models follows each provider’s usage policies.',
+      'We are not affiliated with or endorsed by the model, cloud or chip providers we use. Trademarks belong to their owners.',
       'Availability of some services is subject to approval by the providers’ programs.',
     ],
     contactH: 'Security contact',
     contactP: 'To scope an engagement for your US or cross-border team, or report a security issue on this site.',
-    title: 'Hispanic SMB & AI Agent Security in the US',
-    desc: 'Defensive cybersecurity for Hispanic & bilingual US businesses: wire/BEC fraud prevention, FTC Safeguards, AWS Bedrock IAM & MCP security.',
+    title: 'Cybersecurity for small business: defensive review',
+    desc: 'Cybersecurity for your business in three steps: a free check of your email and website, a payment fraud kit and a deep review you sign.',
     locale: 'en_US',
   },
 };
@@ -238,15 +244,15 @@ export function seguridadMetadata(lang: Lang): Metadata {
 function Head({ id, h, sub }: { id?: string; h: string; sub?: string }) {
   return (
     <div className="mb-6">
-      <h2 id={id} className="text-heading text-obsidian">
+      <h2 id={id} className="text-heading">
         {h}
       </h2>
-      {sub && <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">{sub}</p>}
+      {sub && <p className="mt-3 max-w-[60ch] text-base leading-[1.5] text-stone">{sub}</p>}
     </div>
   );
 }
 
-const linkCls = 'liga underline underline-offset-4';
+const linkCls = 'liga';
 
 export function SeguridadPage({ lang }: { lang: Lang }) {
   const t = T[lang];
@@ -268,104 +274,69 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
       ORG,
     ],
   };
+  const guias = [
+    { href: '/blog/ciberseguridad-negocios-latinos-estados-unidos', label: t.pillarLabel },
+    { href: t.wispHref, label: t.wispLabel },
+    { href: t.pagosHref, label: t.pagosLabel },
+    { href: t.seguroHref, label: t.seguroLabel },
+    { href: t.informeHref, label: t.informeLabel },
+  ];
 
   return (
     <div lang={lang === 'es' ? 'es-US' : 'en-US'} className="md min-h-screen bg-paper text-obsidian">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <LandingNav lang={lang} />
       <main>
-        <header className="pb-10 pt-16 sm:pt-24">
+        {/* Arriba: rótulo, h1, sub, estado, el campo de la revisión pública y los tres pasos. Desde 1024 px, la misma
+            composición del héroe de la portada: texto a la izquierda y, a la derecha, el panel lavanda con el candado,
+            estirado al alto de la columna de texto. En celular el panel va después del campo. */}
+        <header className="banda banda-cierre pb-[clamp(40px,5vw,72px)] pt-[clamp(32px,4vw,64px)]">
           <Wrap>
-            <div className="flex items-baseline justify-between gap-6">
-              <Eyebrow>{t.eyebrow}</Eyebrow>
-              <Link href={t.other.href} hrefLang={lang === 'es' ? 'en-US' : 'es-US'} className="mono-label text-charcoal hover:text-obsidian">
-                {t.other.label} →
-              </Link>
-            </div>
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
-              <div>
-                <h1 className="text-heading-lg max-w-[20ch] text-balance text-obsidian">{t.h1}</h1>
-                <p className="mt-6 max-w-[58ch] text-sub leading-[1.38] text-charcoal">{t.sub}</p>
-                <p className="mt-4 max-w-[58ch] text-pretty text-base leading-[1.5] text-stone">{t.status}</p>
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  <a href="#diagnostico" className="btn-fill">
-                    {lang === 'es' ? 'Evaluar mi dominio ahora →' : 'Analyze my domain now →'}
-                  </a>
-                  <a href={`mailto:${CORREO_SEGURIDAD}?subject=${encodeURIComponent(lang === 'es' ? 'Agendar revisión de seguridad para agentes IA — Omona' : 'Schedule an AI Agent Security Review — Omona')}`} className="btn-ghost">
-                    {lang === 'es' ? 'Agendar llamada de alcance' : 'Book scope call'}
-                  </a>
+            <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <Eyebrow>{t.eyebrow}</Eyebrow>
+                  <Link href={t.other.href} hrefLang={lang === 'es' ? 'en-US' : 'es-US'} className="liga text-base">
+                    {t.other.label} →
+                  </Link>
                 </div>
-                <p className="mt-4">
-                  <Link href={lang === 'es' ? '/seguridad/autorizacion' : '/en/security/authorization'} className="liga font-semibold">
-                    {lang === 'es' ? 'Autoriza en línea una revisión profunda: firmas con tu nombre y confirmas desde tu correo →' : 'Authorize an in-depth review online: sign with your name and confirm from your email →'}
-                  </Link>
-                </p>
-                <p className="mt-2">
-                  <Link href="/blog/ciberseguridad-negocios-latinos-estados-unidos" className="liga">
-                    {t.pillarLabel}
-                  </Link>
-                </p>
-                <p className="mt-2">
-                  <Link href={t.wispHref} className="liga">
-                    {t.wispLabel}
-                  </Link>
-                </p>
-                <p className="mt-2">
-                  <Link href={t.pagosHref} className="liga">
-                    {t.pagosLabel}
-                  </Link>
-                </p>
-                <p className="mt-2">
-                  <Link href={t.seguroHref} className="liga">
-                    {t.seguroLabel}
-                  </Link>
-                </p>
-                <p className="mt-2">
-                  <Link href={t.informeHref} className="liga">
-                    {t.informeLabel}
-                  </Link>
-                </p>
+                <h1 className="mt-2 max-w-[16ch] text-balance text-[length:clamp(56px,7.4vw,112px)] !leading-[0.92] text-white">{t.h1}</h1>
+                <p className="mt-6 max-w-[58ch] text-pretty text-sub leading-[1.4] text-white">{t.sub}</p>
+                <p className="mt-4 max-w-[58ch] text-pretty text-base leading-[1.5] text-white">{t.status}</p>
+                <div className="mt-8 max-w-[640px]">
+                  <DiagnosticoSaaS lang={lang} showScopeLink={false} campo frase={t.campo.frase} boton={t.campo.boton} />
+                </div>
               </div>
-              <div className="cli text-base">
-                <p>
-                  <span className="dim">$</span> scope --signed --owner=client
-                </p>
-                <p className="mt-1">
-                  <span className="ok">✓</span> {lang === 'es' ? 'autorización por escrito' : 'written authorization'}
-                </p>
-                <p className="mt-1">
-                  <span className="ok">✓</span> {lang === 'es' ? 'solo sistemas del cliente' : 'customer-owned systems only'}
-                </p>
-                <p className="mt-1">
-                  <span className="ok">✓</span> {lang === 'es' ? 'revisión humana de cada hallazgo' : 'human review of every finding'}
-                </p>
-                <p className="dim mt-1">{lang === 'es' ? '× sin pentest ofensivo' : '× no offensive pentest'}</p>
-                <p className="dim">{lang === 'es' ? '× sin red team a terceros' : '× no third-party red team'}</p>
-              </div>
+              <ArteCandado tono="banda" />
             </div>
-            <div className="mt-10">
-              <DiagnosticoSaaS lang={lang} showScopeLink={false} />
+            <div className="mt-[clamp(40px,5vw,64px)]">
+              <Pasos lang={lang} encabezado={false} anclaCampo="#diagnostico" />
             </div>
           </Wrap>
         </header>
 
-        <section className="py-10 sm:py-14" aria-labelledby="servicios">
+        <section className="panel-lavanda py-[clamp(48px,6vw,88px)]" aria-labelledby="servicios">
           <Wrap>
             <Head id="servicios" h={t.servicesH} sub={t.servicesSub} />
-            <ul className="divide-y divide-hair border-y border-hair">
-              {t.services.map((x) => (
-                <li key={x.k} className="grid gap-2 py-5 md:grid-cols-[28ch_minmax(0,1fr)] md:items-baseline md:gap-8">
+            <ol className="border-y border-dotted border-linea">
+              {t.services.map((x, i) => (
+                <li
+                  key={x.k}
+                  className="grid gap-2 border-b border-dotted border-linea py-5 last:border-b-0 md:grid-cols-[3rem_26ch_minmax(0,1fr)] md:items-baseline md:gap-8"
+                >
+                  <span className="paso-num text-electrico">#{i + 1}</span>
                   <h3 className="text-sub font-semibold text-obsidian">{x.h}</h3>
-                  <p className="text-base leading-[1.5] text-charcoal">{x.p}</p>
+                  <p className="text-base leading-[1.5] text-obsidian">{x.p}</p>
                 </li>
               ))}
-            </ul>
-            <div className="mt-8 border-b border-hair pb-6">
+            </ol>
+            <p className="mt-5 max-w-[72ch] text-pretty text-base font-medium leading-[1.5] text-obsidian">{t.servicesCierre}</p>
+            <div className="mt-10">
               <h3 className="text-sub font-semibold text-obsidian">{t.notH}</h3>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              <ul className="mt-3 grid border-t border-dotted border-linea sm:grid-cols-2 sm:gap-x-8">
                 {t.not.map((x) => (
-                  <li key={x} className="flex gap-3 text-base leading-[1.5] text-charcoal">
-                    <span aria-hidden className="text-stone">
+                  <li key={x} className="flex gap-3 border-b border-dotted border-linea py-3 text-base leading-[1.5] text-obsidian">
+                    <span aria-hidden className="font-mono text-electrico">
                       ×
                     </span>
                     <span>{x}</span>
@@ -376,17 +347,20 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
           </Wrap>
         </section>
 
-        <section className="py-10 sm:py-14" aria-labelledby="como">
+        <section className="py-[clamp(48px,6vw,88px)]" aria-labelledby="como">
           <Wrap>
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
-              <Head id="como" h={t.howH} sub={t.howSub} />
-              <ol className="divide-y divide-hair border-y border-hair">
+              {/* El titular acompaña a la lista #1–#6 al bajar (pegado a 96 px del borde en escritorio). */}
+              <div className="lg:sticky lg:top-24 lg:self-start">
+                <Head id="como" h={t.howH} sub={t.howSub} />
+              </div>
+              <ol className="border-y border-dotted border-linea">
                 {t.how.map(([h, p], i) => (
-                  <li key={h} className="grid grid-cols-[3ch_minmax(0,1fr)] gap-4 py-4">
-                    <span className="mono-label pt-1 text-graphite">{String(i + 1).padStart(2, '0')}</span>
+                  <li key={h} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-dotted border-linea py-4 last:border-b-0">
+                    <span className="paso-num pt-1 text-electrico">#{i + 1}</span>
                     <div>
                       <p className="text-body font-semibold text-obsidian">{h}</p>
-                      <p className="mt-1 text-pretty text-base leading-[1.5] text-charcoal">{p}</p>
+                      <p className="mt-1 text-pretty text-base leading-[1.5] text-obsidian">{p}</p>
                     </div>
                   </li>
                 ))}
@@ -395,66 +369,87 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
           </Wrap>
         </section>
 
-        <section className="py-10 sm:py-14" aria-labelledby="responsable">
+        <section className="panel-lavanda py-[clamp(48px,6vw,88px)]" aria-labelledby="responsable">
           <Wrap>
-            <Eyebrow muted>{t.whoH}</Eyebrow>
-            <h2 id="responsable" className="text-heading text-obsidian">
+            <Eyebrow>{t.whoH}</Eyebrow>
+            <h2 id="responsable" className="text-heading">
               {NOMBRE_LEGAL}
             </h2>
-            <p className="mt-2 max-w-[60ch] text-body leading-[1.5] text-charcoal">{t.whoRole}</p>
+            <p className="mt-3 max-w-[60ch] text-body leading-[1.5] text-obsidian">{t.whoRole}</p>
             <p className="mt-1 max-w-[60ch] text-base leading-[1.5] text-stone">{t.whoSub}</p>
-            <dl className="mt-8 divide-y divide-hair border-y border-hair">
+            <dl className="mt-8 border-y border-dotted border-linea">
               {t.creds.map(([k, v]) => (
-                <div key={k} className="grid gap-1 py-3.5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
-                  <dt className="mono-label pt-0.5 text-graphite">{k}</dt>
-                  <dd className="text-pretty text-base leading-[1.5] text-charcoal">{v}</dd>
+                <div key={k} className="grid gap-1 border-b border-dotted border-linea py-3.5 last:border-b-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
+                  <dt className="paso-num pt-[3px] text-electrico">{k}</dt>
+                  <dd className="text-pretty text-base leading-[1.5] text-obsidian">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mono-label mt-4 flex flex-wrap gap-x-5 gap-y-2 text-stone">
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base">
               <Link href={lang === 'es' ? '/open-source' : '/en/open-source'} className={linkCls}>
                 {t.ossLink} →
               </Link>
-              <a href={REDES.linkedin} className="hover:text-obsidian" rel="noopener noreferrer">
+              <a href={REDES.linkedin} className={linkCls} rel="noopener noreferrer">
                 LinkedIn ↗
               </a>
-              <a href={REDES.github} className="hover:text-obsidian" rel="noopener noreferrer">
+              <a href={REDES.github} className={linkCls} rel="noopener noreferrer">
                 GitHub ↗
               </a>
-              <a href={REDES.web} rel="author" className="hover:text-obsidian">
+              <a href={REDES.web} rel="author" className={linkCls}>
                 victorgallo.com ↗
               </a>
             </p>
           </Wrap>
         </section>
 
-        <section className="py-10 sm:py-14" aria-labelledby="aviso">
+        {/* Guías: las cinco ligas que antes iban en el encabezado, como índice con filete punteado. */}
+        <section className="pt-[clamp(48px,6vw,88px)]" aria-labelledby="guias">
           <Wrap>
-            <div className="grid gap-10 border-y border-hair py-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]">
+            <h2 id="guias" className="sello">
+              {lang === 'es' ? 'Guías' : 'Guides'}
+            </h2>
+            <ul className="mt-3 border-y border-dotted border-linea">
+              {guias.map((g) => (
+                <li key={g.href} className="border-b border-dotted border-linea last:border-b-0">
+                  <Link href={g.href} className="liga flex min-h-[52px] items-center py-3 text-base">
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Wrap>
+        </section>
+
+        {/* Sin padding abajo: el pie ya pone su separación (antes sumaban ~200 px vacíos). */}
+        <section className="pt-[clamp(48px,6vw,88px)]" aria-labelledby="aviso">
+          <Wrap>
+            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]">
               <div>
-                <h2 id="aviso" className="text-sub font-semibold text-obsidian">
+                <h2 id="aviso" className="text-heading">
                   {t.discH}
                 </h2>
-                <ul className="mt-4 grid gap-2">
+                <ul className="mt-4 border-t border-dotted border-linea">
                   {t.disc.map((x) => (
-                    <li key={x} className="text-pretty text-base leading-[1.55] text-charcoal">
+                    <li key={x} className="border-b border-dotted border-linea py-2.5 text-pretty text-base leading-[1.55] text-obsidian">
                       {x}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="self-start lg:border-l lg:border-hair lg:pl-8">
-                <h2 className="text-sub font-semibold text-obsidian">{t.contactH}</h2>
-                <p className="mt-2 text-base leading-[1.5] text-stone">{t.contactP}</p>
-                <p className="mt-4 text-base leading-[1.5] text-charcoal">
+              {/* Caja de contacto arriba, alineada con «Aviso legal»: en escritorio sube lo que mide su relleno, así su
+                  titular queda en el mismo renglón que el de «Aviso legal». Texto en tinta (no metadatos). */}
+              <div className="tarjeta-blanca self-start p-6 lg:-mt-6">
+                <h2 className="text-heading">{t.contactH}</h2>
+                <p className="mt-3 text-base leading-[1.5] text-obsidian">{t.contactP}</p>
+                <p className="mt-4 text-base leading-[1.5] text-obsidian">
                   {NOMBRE_LEGAL}
                   <br />
                   <a href={`mailto:${CORREO_SEGURIDAD}`} className={linkCls}>
                     {CORREO_SEGURIDAD}
                   </a>
                 </p>
-                <p className="mono-label mt-4 text-stone">
-                  <a href="/.well-known/security.txt" className="hover:text-obsidian">
+                <p className="mt-4 text-base">
+                  <a href="/.well-known/security.txt" className={linkCls}>
                     security.txt ↗
                   </a>
                 </p>

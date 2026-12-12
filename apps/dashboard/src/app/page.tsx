@@ -1,27 +1,23 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { BarraAviso, TiraMarcas, Hero, CasoFranja, Encuentran, Pestanas, Planes, Prueba, ParaQuien, Metodo, LaIdea, Todo, Cierre } from '@/components/site/Home';
-import { HERO_FRASES, PLANES } from '@/lib/portada';
+import { BarraAviso, TiraMarcas, Heroe, Cifras, Operamos, Cierre } from '@/components/site/Home';
+import { PORTADA_DESC, PORTADA_TITLE } from '@/lib/portada';
 import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { BandaEquipo } from '@/components/site/BandaEquipo';
+import { Protagonistas } from '@/components/site/Protagonistas';
+import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import ossData from '../../data/oss/oss.json';
 import nowData from '../../data/now/now.json';
 
 /**
- * El título de la portada sale de su h1 (`HERO_FRASES`, la frase de Victor del 2-dic-2026): no se copia, se deriva.
- * Encargo del 2-dic-2026 («posicionarme profundamente en este header»): ≤ 58 caracteres, así que van las dos primeras
- * frases sin la coma ni la marca: «Implementamos inteligencia artificial en tu negocio» (51). La marca va en `siteName`
- * y en el JSON-LD. El h1 no cambia.
+ * Título y descripción de la portada de ciberseguridad (12-dic-2026): los literales de `.encargo/textos.md`, como
+ * constantes en lib/portada.ts. La marca va en `siteName` y en el JSON-LD.
  */
-const TITLE = `${HERO_FRASES[0]} ${HERO_FRASES[1].replace(/,$/, '')}`;
-/**
- * 120–155 caracteres (141): la frase del encabezado, «en cualquier proceso y en cualquier industria», «empleados
- * digitales» y el precio de entrada, que sale de `PLANES`. Sin ciberseguridad aquí (encargo del 2-dic-2026).
- */
-const DESC = `${TITLE}, en cualquier proceso y en cualquier industria: empleados digitales desde ${PLANES[0].precio}.`;
+const TITLE = PORTADA_TITLE;
+const DESC = PORTADA_DESC;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -47,8 +43,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * JSON-LD de la portada. La organización incluye areaServed US + MX y comparte
- * @id con victorgallo.com sin exponer razón social.
+ * JSON-LD de la portada. La organización incluye areaServed US + MX y comparte @id con victorgallo.com sin exponer
+ * razón social. Dos servicios: la revisión defensiva de seguridad (lo que nombra el h1; sin Offer: no hay precio
+ * nuevo) y el de implementación de IA con sus planes (`servicioIA()`, mismo `@id` que su página de servicio).
  */
 const prs = (ossData as { prs: { title: string; url: string }[] }).prs;
 const jsonLdGraph = {
@@ -56,7 +53,19 @@ const jsonLdGraph = {
   '@graph': [
     { ...ORG, description: ORG_DESC_ES },
     PERSON,
-    // El servicio que nombra el h1, con los tres planes de `PLANES` (mismo `@id` en la página de servicio).
+    {
+      '@type': 'Service',
+      '@id': `${BASE}/seguridad#servicio`,
+      name: 'Revisión defensiva de seguridad',
+      serviceType: 'Revisión defensiva de seguridad',
+      provider: { '@id': ORG_ID },
+      areaServed: [
+        { '@type': 'Country', name: 'United States', identifier: 'US' },
+        { '@type': 'Country', name: 'Mexico', identifier: 'MX' },
+      ],
+      url: `${BASE}/seguridad`,
+      inLanguage: 'es-US',
+    },
     servicioIA(),
     { '@type': 'WebSite', '@id': `${BASE}/#website`, name: 'Omona', url: BASE, inLanguage: 'es-US', publisher: { '@id': ORG_ID } },
     {
@@ -82,51 +91,39 @@ const jsonLdGraph = {
 
 /**
  * ══ LA PORTADA ══════════════════════════════════════════════════
- * v6, 27-nov-2026. Victor: «Replantea la landing de omona en base a lo aprendido
- * en mi base de conocimiento y el nuevo producto también de posicionamiento seo
- * geo chatgpt, claude, gemini». Lo aprendido («Poco texto, pero potente»): arriba
- * solo la idea; el detalle existe pero no estorba, detrás de «ver más».
- * Orden:
- *   1. héroe         en el orden del pitch (Hito 6, 30-nov-2026): tensión →
- *                    dato propio (593 portadas) → h1 de tres frases → zoom out
- *                    → un botón; a la derecha los tres productos plegados, con
- *                    agentes primero (el eje). El diagnóstico de dominio
- *                    (#diagnostico) vive dentro del «ver más» de #defensa.
- *   2. verificador   embudo / speed-to-lead del proceso comercial (#verificador)
- *   3. marcas        contribuyo a / construyo sobre (logos nominativos con evidencia)
- *   4. lo demás      cómo pienso, open source, notas, ahora y quién: una línea
- *                    cada uno, todo el contenido plegado en el HTML del servidor
- * La matriz «Sub héroe» y la ficha «Flujo comercial / Capas de defensa» viven
- * ahora dentro de los productos (v5 en el historial de git).
+ * v10, 12-dic-2026 (sistema «Trama»). Victor: «Necesito el giro a ciberseguridad Pepe y yo de protagonistas junto con
+ * las credenciales» · «Quita el branding actual y migrarlo a esto nuevo». Orden (cada sección con `data-seccion`):
+ *   aviso → menú →
+ *   a. heroe          único h1, el campo de la revisión pública (#verificador) y el candado en trama
+ *   b. protagonistas  Victor y Pepe, dos carteles eléctricos
+ *   c. credenciales   la ficha de Victor, sus credenciales, de dónde viene el equipo y lo ya probado (lavanda)
+ *      marcas         la tira de logos con su aviso, aparte, en papel
+ *   d. pasos          tres carteles: gratis, kit y revisión con firma (#pasos)
+ *   e. cifras         por qué ahora, en noche
+ *   f. operamos       planes (#planes), todo lo que ya funciona (#todo), el investigador (#investigar) y el plegado
+ *                     «Cómo trabajan, paso a paso» con la portada anterior (caso, faro, pestañas, prueba, para quién,
+ *                     método y la idea)
+ *   g. cierre         el lema en la banda eléctrica y un botón al campo
+ *   → pie
+ * (El héroe de IA, `Hero()`, y los tres productos `HeroProductos` siguen en el repo; ya no se montan aquí.)
  */
 export default function LandingPage() {
   return (
     <div className="md min-h-screen bg-paper text-obsidian">
       <JsonLd data={jsonLdGraph} />
-      {/* Hito 9 (1-dic-2026): estructura de ClickFunnels. Aviso → menú con un botón → logos → banda del faro (header
-          desde el 8-dic-2026) → hoja con el campo →
-          pestañas «Tu …» → planes (2-dic-2026) → prueba → para quién → método → la idea → todo lo que ya funciona → cierre → pie. */}
       <BarraAviso />
       <LandingNav portada />
-      {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. */}
+      {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. Entre dos secciones del
+          mismo fondo, la de abajo pone la separación entera; donde cambia el fondo, cada lado pone la mitad
+          (`calc(var(--section-gap)/2)`): el contenido de una sección queda siempre a una separación del de la otra. */}
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
-        <TiraMarcas />
-        {/* 12-dic-2026, Victor: «Coloca los 3 mejores productos en el header de Omona». El héroe (h1 «Implementamos
-            inteligencia artificial…», el campo y los tres productos) vuelve a ser lo primero bajo los logos. La banda del
-            faro («Te encuentran.», header del 8-dic) baja UN lugar, entera, con su titular en h2 sin cambiar cómo se ve. */}
-        <Hero />
-        {/* 3-dic-2026: la franja del caso SuperLeads, último renglón de la hoja. */}
-        <CasoFranja />
-        {/* La banda «Detrás de Omona» (12-dic-2026) sigue justo bajo el encabezado: ahora el héroe y su franja del caso. */}
+        <Heroe />
+        <Protagonistas />
         <BandaEquipo />
-        <Encuentran />
-        <Pestanas />
-        <Planes />
-        <Prueba />
-        <ParaQuien />
-        <Metodo />
-        <LaIdea />
-        <Todo />
+        <TiraMarcas aviso />
+        <Pasos />
+        <Cifras />
+        <Operamos />
         <Cierre />
       </main>
       <HomeFooter trasBanda />

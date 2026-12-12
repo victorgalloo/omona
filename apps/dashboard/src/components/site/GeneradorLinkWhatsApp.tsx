@@ -90,7 +90,7 @@ function QrSvg({ link, titulo }: { link: string; titulo: string }) {
   return (
     <svg viewBox={`0 0 ${n} ${n}`} width={240} height={240} role="img" aria-label={titulo} shapeRendering="crispEdges" className="block h-[240px] w-[240px]">
       <rect width={n} height={n} fill="#ffffff" />
-      <path d={d} fill="#000000" />
+      <path d={d} fill="#14146B" />
     </svg>
   );
 }

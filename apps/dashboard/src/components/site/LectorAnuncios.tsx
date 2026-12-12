@@ -120,7 +120,7 @@ export function LectorAnuncios({ lang }: { lang: Lang }) {
             multiple
             accept=".csv,.tsv,.txt,text/csv"
             onChange={(e) => elegir(e.currentTarget.files)}
-            className="mt-1.5 block w-full text-base font-normal text-obsidian file:mr-4 file:min-h-[44px] file:cursor-pointer file:rounded-[6px] file:border-0 file:bg-obsidian file:px-[18px] file:font-semibold file:text-white"
+            className="mt-1.5 block w-full text-base font-normal text-obsidian file:mr-4 file:min-h-[44px] file:cursor-pointer file:rounded-[3px] file:border-0 file:bg-obsidian file:px-[18px] file:font-semibold file:text-white"
           />
         </label>
         <div className="flex flex-wrap items-center gap-3">

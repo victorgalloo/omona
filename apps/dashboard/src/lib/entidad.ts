@@ -77,8 +77,12 @@ export const ORG = {
   email: 'victor@omona.tech',
 };
 
+/**
+ * Desde el 12-dic-2026 (portada de ciberseguridad) empieza por la ciberseguridad para negocios (revisión defensiva);
+ * después, lo demás que ya decía, con las mismas palabras.
+ */
 export const ORG_DESC_ES =
-  'Agentes de IA que operan el proceso comercial de negocios latinos en Estados Unidos, en español e inglés: posicionamiento en Google y asistentes de IA, primera respuesta en menos de 60 segundos, seguimiento y traspaso a humano con candados en código. Además, ciberseguridad defensiva (fraude ACH/BEC, FTC Safeguards Rule), operada como persona moral formalmente establecida en México, y contribuciones verificables a código abierto.';
+  'Ciberseguridad para negocios (revisión defensiva: fraude ACH/BEC, FTC Safeguards Rule), operada como persona moral formalmente establecida en México. Además, agentes de IA que operan el proceso comercial de negocios latinos en Estados Unidos, en español e inglés: posicionamiento en Google y asistentes de IA, primera respuesta en menos de 60 segundos, seguimiento y traspaso a humano con candados en código, y contribuciones verificables a código abierto.';
 
 export const AUTOR = {
   nombre: 'Victor Gallo',
