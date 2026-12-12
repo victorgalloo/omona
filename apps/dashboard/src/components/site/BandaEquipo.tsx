@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { BANDA_EQUIPO, EQUIPO, type Persona } from '@/lib/perfil';
+import { BANDA_EQUIPO, ESPECIALIDAD_EQUIPO, EQUIPO, RENGLON_TALENTO, TALENTO, type Persona } from '@/lib/perfil';
 
 /**
  * Banda «El equipo» (Victor, 12-dic-2026): va justo debajo del encabezado de la portada. Una ficha por persona de
@@ -29,9 +29,55 @@ export function BandaEquipo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <Ficha key={p.id} p={p} lang={lang} solo={solo} orden={i} />
           ))}
         </div>
-        <p className="mt-3 text-base text-black">{t.aviso}</p>
+        <Talento lang={lang} solo={solo} />
+        <p className="mt-4 text-base text-black">
+          {/* Con el renglón «El equipo viene de» el aviso de logos se queda corto: va el que cubre las dos cosas. */}
+          {TALENTO.length ? RENGLON_TALENTO[lang].aviso : t.aviso}
+        </p>
       </div>
     </section>
+  );
+}
+
+/**
+ * Renglón «El equipo viene de» + «Especialidad del equipo» (`TALENTO`, `ESPECIALIDAD_EQUIPO` en perfil.ts), como pie
+ * de las fichas: rótulo mono en mayúsculas y los nombres en texto de tinta al tamaño del cuerpo. No son logos a color
+ * como la tira «Trabajamos con» ni van grandes: así no se leen como muro de clientes, y la nota de abajo lo dice. Los
+ * dos grupos llevan el mismo trato. Con una sola ficha, desde 1024 px el divisor cae en la misma línea que separa las
+ * credenciales de la ficha. En celular los nombres van 2 + 2, sin puntos (ningún punto ni nombre suelto al partir).
+ */
+function Talento({ lang, solo }: { lang: 'es' | 'en'; solo: boolean }) {
+  const r = RENGLON_TALENTO[lang];
+  const grupos = [
+    { id: 'talento', rotulo: r.talento, nombres: TALENTO },
+    { id: 'especialidad', rotulo: r.especialidad, nombres: ESPECIALIDAD_EQUIPO },
+  ];
+  return (
+    <div
+      data-renglon="talento"
+      className={`${SUBIDA} mt-6 flex flex-col gap-5 lg:gap-0 ${
+        solo ? 'lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1.6fr)]' : 'lg:flex-row lg:items-baseline'
+      }`}
+      style={{ animationDelay: '260ms' }}
+    >
+      {grupos.map((g, i) => (
+        <div
+          key={g.id}
+          className={`flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 lg:flex-col lg:items-start lg:gap-1 ${
+            i === 0 ? (solo ? 'lg:col-span-2 lg:pr-6' : 'lg:pr-8') : solo ? 'lg:border-l lg:border-obsidian lg:pl-6' : 'lg:border-l lg:border-obsidian lg:pl-8'
+          }`}
+        >
+          <p className="sello !text-[16px] !text-black">{g.rotulo}</p>
+          <ul className="grid grid-cols-2 gap-x-4 text-base font-medium !leading-[1.45] text-black sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-0">
+            {g.nombres.map((n) => (
+              <li key={n.id} className="whitespace-nowrap sm:after:mx-2 sm:after:content-['·'] sm:last:after:content-none">
+                {n.nombre}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 

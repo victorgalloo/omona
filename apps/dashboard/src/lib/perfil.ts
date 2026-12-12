@@ -340,6 +340,50 @@ export const BANDA_EQUIPO = {
   },
 };
 
+/**
+ * Renglón «El equipo viene de» de la banda del equipo (Victor, 12-dic-2026: «el talento de estas empresas…
+ * básicamente nuestro currículum, pero que sí real que estamos ahí»). Lo pinta `BandaEquipo.tsx` debajo de las fichas.
+ * Reglas:
+ * - Solo empresas donde alguien del equipo trabajó y está comprobado: las de Victor salen de
+ *   `~/.hermes/personal/credenciales/perfil-victor.md`; Grupo Bimbo es de Pepe (Victor, 12-dic-2026: «Sí, Bimbo es de
+ *   Pepe»). Sin puestos, fechas ni cifras. Amazon y «las financieras» esperan los datos de Pepe: no se ponen sin ellos.
+ * - Van en texto, no en logo: GBM reserva sus logotipos en su aviso legal y las demás no publican arte para este uso.
+ * - El rótulo no dice «respaldados por» ni «trabajamos con» (ese es de la tira de programas): en GBM Victor fue asesor
+ *   afiliado independiente, por eso «viene de» y no «trabajó en». El aviso de la banda dice que no son clientes ni socias.
+ * - Sumar una empresa = un renglón aquí.
+ */
+export type EmpresaTalento = { id: string; nombre: string; /** De quién es en el equipo (no se pinta). */ de: string };
+
+export const TALENTO: EmpresaTalento[] = [
+  { id: 'bimbo', nombre: 'Grupo Bimbo', de: 'pepe' },
+  { id: 'gbm', nombre: 'GBM', de: 'victor' },
+  { id: 'globant', nombre: 'Globant', de: 'victor' },
+  { id: 'banbajio', nombre: 'BanBajío', de: 'victor' },
+];
+
+/**
+ * Especialidad del equipo, junto al renglón y con el mismo peso (Victor, 12-dic-2026: «Bimbo y databricks… Pepe
+ * también es especialista en databricks»). Nadie del equipo trabajó en Databricks: por eso va aparte. Sin «Partner» ni
+ * insignia de socio mientras no se compruebe que Omona está dada de alta como socia en el directorio de Databricks.
+ */
+export const ESPECIALIDAD_EQUIPO: { id: string; nombre: string }[] = [{ id: 'databricks', nombre: 'Databricks' }];
+
+export const RENGLON_TALENTO = {
+  es: {
+    talento: 'El equipo viene de',
+    especialidad: 'Especialidad del equipo',
+    /** Reemplaza en la banda al AVISO_LOGOS: ese solo habla de logos («con qué construimos») y no cubre este renglón. */
+    aviso:
+      'Estas marcas y empresas no nos pagan, no nos respaldan y no son clientes ni socias de Omona. Son de sus dueños: mostramos con qué construimos y de dónde viene el equipo.',
+  },
+  en: {
+    talento: 'Our team comes from',
+    especialidad: 'Team specialty',
+    aviso:
+      "These brands and companies don't pay us, don't endorse us and aren't Omona clients or partners. They belong to their owners: we show what we build on and where our team comes from.",
+  },
+};
+
 /** Origen (Victor, 24-nov-2026). Fechas de Globant = las de su LinkedIn; sin roles ni clientes de proyectos. */
 export const ORIGEN = {
   historia: 'https://victorgallo.com/inicios/',
