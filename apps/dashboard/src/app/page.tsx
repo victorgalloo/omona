@@ -5,6 +5,7 @@ import { HERO_FRASES, PLANES } from '@/lib/portada';
 import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
+import { BandaEquipo } from '@/components/site/BandaEquipo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import ossData from '../../data/oss/oss.json';
 import nowData from '../../data/now/now.json';
@@ -113,6 +114,7 @@ export default function LandingPage() {
         {/* 8-dic-2026, Victor con captura de la banda: «pon ésto de header por favor». La banda del faro es lo primero
             bajo los logos y lleva el único h1 («Te encuentran.»); su botón baja a #verificador, el campo de la hoja. */}
         <Encuentran />
+        <BandaEquipo />
         <Hero />
         {/* 3-dic-2026: la franja del caso SuperLeads, último renglón de la hoja. */}
         <CasoFranja />

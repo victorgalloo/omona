@@ -236,6 +236,110 @@ export const AVISO_LOGOS = {
   en: 'Logos belong to their owners and appear only to show what I build on; no sponsorship or endorsement implied.',
 };
 
+/**
+ * Banda «El equipo», justo debajo del encabezado de la portada (Victor, 12-dic-2026: «Coloca el perfil de Pepe y mío
+ * en el subheader para transmitir confianza igual con las fotos en blanco y negro y las credenciales…»). La pinta
+ * `components/site/BandaEquipo.tsx`, una ficha por renglón de `EQUIPO`.
+ * Reglas (skill omona-tech):
+ * - Solo lo que ya está publicado en este archivo y en oss.json, con el mismo arte oficial (byte por byte, sin
+ *   recolorear), las mismas ligas de evidencia y los mismos verbos («construyo sobre», «contribuyo a»), en tercera
+ *   persona. Nada de «certificado por», «partner», «embajador» ni «avalado por».
+ * - NVIDIA Inception es de SuperLeads, no de Victor: se dice como en /about («SuperLeads, where I work, is part of»)
+ *   y como en CONSTRUYO_SOBRE («Inception (SuperLeads)»): la empresa donde trabaja es la que es parte del programa.
+ * - Retrato en blanco y negro de contraste alto, 412 × 512 (mismo recorte que `public/victor/victor-gallo-412.webp`).
+ * - Agregar a alguien = un renglón aquí + su retrato en `public/equipo/` (o `public/victor/`). Sus credenciales salen
+ *   solo de lo que esa persona dio; cada logo nuevo se anota con su fuente y sha256 en LOGOS-CREDITOS.md.
+ */
+export type Credencial = {
+  id: string;
+  /** Arte oficial del dueño. `alto` = altura en px a 16 px de letra (se pinta en em). */
+  logo: { src: string; ancho: number; alto: number; alt: string };
+  /** Solo si el arte oficial es un símbolo sin nombre (Hermes Agent): el nombre va al lado, como en TIRA_MARCAS. */
+  rotulo?: string;
+  href: string;
+  /** Dos renglones: qué hace (`dice`) y la prueba que se abre (`prueba`, en negritas, con la flecha). */
+  es: { dice: string; prueba: string };
+  en: { dice: string; prueba: string };
+};
+export type Persona = {
+  id: string;
+  nombre: string;
+  cargo: { es: string; en: string };
+  /** Una línea de qué hace, en tercera persona, sacada de lo que ya está publicado de esa persona. */
+  bio: { es: string; en: string };
+  foto: { src: string; ancho: number; alto: number };
+  perfil: { href: string; es: string; en: string };
+  credenciales: Credencial[];
+};
+
+const marca = (id: string) => TIRA_MARCAS.find((m) => m.id === id)!;
+const hermesEs = CONTRIBUYO.find((m) => m.id === 'hermes')!;
+/** Nombres y cifras que no se parten en dos renglones («Amazon Bedrock», «5 PR · 2 reportes»). */
+const junto = (t: string) => t.replace(/ /g, '\u00a0');
+
+export const EQUIPO: Persona[] = [
+  {
+    id: 'victor',
+    nombre: NOMBRE,
+    cargo: { es: 'Fundador de Omona', en: 'Founder of Omona' },
+    // POSICION en tercera persona, sin jerga («agentes» → «programas»: claridad.py los pide explicados).
+    bio: {
+      es: 'Construye programas de IA que hacen trabajo comercial de verdad.',
+      en: 'Builds AI programs that do real commercial work.',
+    },
+    foto: { src: '/victor/victor-gallo-412.webp', ancho: 412, alto: 512 },
+    perfil: { href: REDES.linkedin, es: 'LinkedIn', en: 'LinkedIn' },
+    // Textos en palabras de dueño de negocio (claridad.py en 0): la marca la dice el logo oficial; el texto, qué es.
+    credenciales: [
+      {
+        id: 'aws',
+        // PNG oficial de 200 × 72 a la mitad: 100 × 36.
+        logo: { src: marca('aws').src, ancho: 100, alto: 36, alt: 'Powered by AWS' },
+        href: marca('aws').href,
+        es: { dice: 'Construye sobre', prueba: junto('la nube de Amazon') },
+        en: { dice: 'Builds on', prueba: junto("Amazon's cloud") },
+      },
+      {
+        id: 'nvidia',
+        // Insignia oficial (120 × 52 de origen) a 56 px de alto: el «Inception Program» de adentro se lee.
+        logo: { src: marca('nvidia').src, ancho: 129, alto: 56, alt: 'NVIDIA Inception' },
+        href: marca('nvidia').href,
+        es: { dice: `Trabaja en SuperLeads, ${junto('parte del')}`, prueba: 'programa de NVIDIA para empresas nuevas' },
+        en: { dice: `Works at SuperLeads, ${junto('part of')}`, prueba: "NVIDIA's program for new companies" },
+      },
+      {
+        id: 'hermes',
+        // El ícono no trae nombre: «Hermes Agent» va al lado, en el texto. Conteos de oss.json (los de CONTRIBUYO).
+        logo: { src: marca('hermes').src, ancho: 44, alto: 44, alt: 'Hermes Agent' },
+        href: hermesEs.href,
+        es: {
+          dice: `Contribuye a ${junto('Hermes Agent')}: herramientas gratis para armar estos programas`,
+          prueba: junto(`${plural(hermes.prs, 'aporte', 'aportes')} · ${plural(hermes.issues, 'reporte', 'reportes')}`),
+        },
+        en: {
+          dice: `Contributes to ${junto('Hermes Agent')}: free tools for building these programs`,
+          prueba: junto(`${plural(hermes.prs, 'contribution', 'contributions')} · ${plural(hermes.issues, 'report', 'reports')}`),
+        },
+      },
+    ],
+  },
+];
+
+export const BANDA_EQUIPO = {
+  es: {
+    ceja: 'Detrás de Omona',
+    titular: 'Quién responde por los programas que trabajan para ti.',
+    sub: 'Cada credencial lleva a su prueba.',
+    aviso: AVISO_LOGOS.es,
+  },
+  en: {
+    ceja: 'Behind Omona',
+    titular: 'Who answers for the programs that work for you.',
+    sub: 'Each credential links to its proof.',
+    aviso: AVISO_LOGOS.en,
+  },
+};
+
 /** Origen (Victor, 24-nov-2026). Fechas de Globant = las de su LinkedIn; sin roles ni clientes de proyectos. */
 export const ORIGEN = {
   historia: 'https://victorgallo.com/inicios/',
