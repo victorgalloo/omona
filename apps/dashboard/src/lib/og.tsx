@@ -4,8 +4,8 @@ import { ImageResponse } from 'next/og';
 import { ALT_IMAGEN, HERO_SEG, versionImagen } from '@/lib/portada';
 
 /**
- * Tarjetas Open Graph del sistema «Trama» (DESIGN_SYSTEM.md, 12-dic-2026): papel #F2F2F5 con marco eléctrico, tinta
- * azul marino #14146B para el titular, rótulo «// …» en eléctrico #1414E6, el glyph y «omona» en eléctrico. Sin
+ * Tarjetas Open Graph del sistema «Trama» (DESIGN_SYSTEM.md, 12-dic-2026; corrida 6: blanco, negro y azul puros):
+ * blanco #FFFFFF con marco eléctrico, negro #000000 para el titular, rótulo «// …» en eléctrico #1414E6, el glyph y «omona» en eléctrico. Sin
  * degradados ni sombras. 1200×630. (Se dibujan con la letra por defecto de ImageResponse: Satori no lee woff2, así que
  * la condensada del sitio no entra; el titular va en negritas.) Si cambia la paleta en globals.css, cambia aquí y
  * `DIBUJO_IMAGEN` en portada.ts.
@@ -14,11 +14,10 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const GLYPH = 'M4.876 26.063A15 15 0 1 1 5.937 27.124L10.966 22.095A7.905 7.905 0 1 0 9.905 21.034Z';
 
-const PAPEL = '#F2F2F5';
+const PAPEL = '#FFFFFF';
 const ELECTRICO = '#1414E6';
-const TINTA = '#14146B';
-const META = '#2E2E9E';
-const LAVANDA = '#D6D6F5';
+const TINTA = '#000000';
+const META = '#000000';
 
 function Marca({ tam = 40 }: { tam?: number }) {
   return (
@@ -87,10 +86,11 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
   );
 }
 
-/** El grabado del candado en trama (`public/marca/candado-azul.png`, 1330 × 900), como data URL; `null` si no está. */
+/** El candado en puntos blancos sobre eléctrico (`public/marca/candado-banda.png`, 1330 × 900, el del héroe), como data
+ * URL; `null` si no está. */
 function candado(): string | null {
   try {
-    const png = readFileSync(join(process.cwd(), 'public', 'marca', 'candado-azul.png'));
+    const png = readFileSync(join(process.cwd(), 'public', 'marca', 'candado-banda.png'));
     return `data:image/png;base64,${png.toString('base64')}`;
   } catch {
     return null;
@@ -105,6 +105,8 @@ function candado(): string | null {
  * contorno eléctrico; abajo el glyph y «omona».
  */
 export function ogPortada() {
+  // Corrida 6: el cartel del héroe tal cual, a sangre en eléctrico: rótulo, titular y marca en blanco (9.2:1) y el
+  // candado en puntos blancos sobre el mismo azul.
   const arte = candado();
   return new ImageResponse(
     (
@@ -115,26 +117,32 @@ export function ogPortada() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: PAPEL,
+          background: ELECTRICO,
           padding: '48px 56px 44px 64px',
           fontFamily: 'sans-serif',
-          ...MARCO,
         }}
       >
-        <Sello tam={26}>{HERO_SEG.rotulo}</Sello>
+        <span style={{ fontSize: 26, fontWeight: 600, color: '#FFFFFF', letterSpacing: '2.6px', textTransform: 'uppercase' }}>
+          {`// ${HERO_SEG.rotulo}`}
+        </span>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 36 }}>
           {/* «Ciberseguridad» es la palabra más larga (~7.9 em en negritas): a 92 px mide ~560 px y cabe en 580. */}
           <div style={{ display: 'flex', flexDirection: 'column', width: 580 }}>
-            <span style={{ fontSize: 92, fontWeight: 700, lineHeight: 1, color: TINTA, letterSpacing: '-2.8px' }}>{HERO_SEG.titular}</span>
+            <span style={{ fontSize: 92, fontWeight: 700, lineHeight: 1, color: '#FFFFFF', letterSpacing: '-2.8px' }}>{HERO_SEG.titular}</span>
           </div>
           {arte ? (
-            <div style={{ display: 'flex', background: LAVANDA, border: `2px solid ${ELECTRICO}`, borderRadius: 3 }}>
+            <div style={{ display: 'flex' }}>
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
               <img src={arte} width={470} height={318} style={{ display: 'block' }} />
             </div>
           ) : null}
         </div>
-        <Marca tam={44} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <svg width={44} height={44} viewBox="0 0 32 32" fill="#FFFFFF">
+            <path d={GLYPH} />
+          </svg>
+          <span style={{ fontSize: 35, fontWeight: 500, color: '#FFFFFF', letterSpacing: '-1px' }}>omona</span>
+        </div>
       </div>
     ),
     { ...OG_SIZE },

@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="8.4 veces más búsquedas en un año. De 9 páginas del top 10 que se dejan leer, ninguna trae un mensaje para «lo voy a pensar». Solo 3 dicen qué día mandar cada mensaje. Calendario de esta guía: día 1, día 3, día 7 y despedida el día 14.">
-<rect width="920" height="330" fill="#F2F2F5"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#14146B">
-<text x="32" y="36" font-size="11" fill="#2E2E9E" letter-spacing="0.06em">BÚSQUEDAS EN GOOGLE MÉXICO · «MENSAJES DE SEGUIMIENTO A CLIENTES»</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#D6D6F5" stroke-width="1"/>
+<rect width="920" height="330" fill="#FFFFFF"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#000000">
+<text x="32" y="36" font-size="11" fill="#000000" letter-spacing="0.06em">BÚSQUEDAS EN GOOGLE MÉXICO · «MENSAJES DE SEGUIMIENTO A CLIENTES»</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#1414E6" stroke-width="1"/>
 <text x="32" y="88" font-size="24" font-weight="600" font-family="system-ui, -apple-system, sans-serif">8.4 veces más búsquedas en un año</text>
-<text x="32" y="134" font-size="12" fill="#2E2E9E">JUL A SEP 2025</text>
-<rect x="190" y="120" width="62" height="20" fill="#B4B4EE"/>
+<text x="32" y="134" font-size="12" fill="#000000">JUL A SEP 2025</text>
+<rect x="190" y="120" width="62" height="20" fill="#FFFFFF"/>
 <text x="262" y="135" font-size="14" font-family="system-ui, -apple-system, sans-serif">310</text>
-<text x="32" y="174" font-size="12" fill="#2E2E9E">JUL A SEP 2026</text>
-<rect x="190" y="160" width="520" height="20" fill="#14146B"/>
+<text x="32" y="174" font-size="12" fill="#000000">JUL A SEP 2026</text>
+<rect x="190" y="160" width="520" height="20" fill="#000000"/>
 <text x="720" y="175" font-size="14" font-weight="600" font-family="system-ui, -apple-system, sans-serif">2,600</text>
-<line x1="32" y1="206" x2="888" y2="206" stroke="#D6D6F5" stroke-width="1"/>
+<line x1="32" y1="206" x2="888" y2="206" stroke="#1414E6" stroke-width="1"/>
 <text x="32" y="236" font-size="14" font-family="system-ui, -apple-system, sans-serif">De 9 páginas del top 10 que se dejan leer, ninguna trae un mensaje para «lo voy a pensar».</text>
-<text x="32" y="260" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#2E2E9E">Solo 3 dicen qué día mandar cada mensaje. Calendario de esta guía: día 1, día 3, día 7 y despedida el día 14.</text>
-<text x="32" y="306" font-size="11" fill="#2E2E9E">Fuente: Google Ads vía OpenSEO y top 10 de Google México, leídos el 9-dic-2026. omona.tech</text>
+<text x="32" y="260" font-size="13" font-family="system-ui, -apple-system, sans-serif" fill="#000000">Solo 3 dicen qué día mandar cada mensaje. Calendario de esta guía: día 1, día 3, día 7 y despedida el día 14.</text>
+<text x="32" y="306" font-size="11" fill="#000000">Fuente: Google Ads vía OpenSEO y top 10 de Google México, leídos el 9-dic-2026. omona.tech</text>
 </g></svg>

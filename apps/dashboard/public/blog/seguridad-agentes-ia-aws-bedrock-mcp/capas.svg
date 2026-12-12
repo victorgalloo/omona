@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img">
-<rect x="0.5" y="0.5" width="879" height="419" rx="6" fill="#F2F2F5" stroke="#D6D6F5"/>
-<text x="28" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E" letter-spacing="0.8">OMONA · ARQUITECTURA DEFENSIVA DE 4 CAPAS PARA AGENTES DE IA EN PRODUCCIÓN</text>
-<line x1="28" y1="54" x2="852" y2="54" stroke="#D6D6F5" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="879" height="419" rx="6" fill="#FFFFFF" stroke="#1414E6"/>
+<text x="28" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000" letter-spacing="0.8">OMONA · ARQUITECTURA DEFENSIVA DE 4 CAPAS PARA AGENTES DE IA EN PRODUCCIÓN</text>
+<line x1="28" y1="54" x2="852" y2="54" stroke="#1414E6" stroke-width="1"/>
 
-<rect x="28" y="76" width="192" height="260" rx="4" fill="#F2F2F5" stroke="#14146B"/>
-<text x="44" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">CAPA 01 · PERÍMETRO</text>
-<text x="44" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#14146B">Postura de Dominio</text>
-<text x="44" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• TLS / HSTS preload</text>
-<text x="44" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Content-Security-Policy</text>
-<text x="44" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• DNS SPF + DMARC + CAA</text>
-<text x="44" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Bloqueo /.env y /.git</text>
+<rect x="28" y="76" width="192" height="260" rx="4" fill="#FFFFFF" stroke="#000000"/>
+<text x="44" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">CAPA 01 · PERÍMETRO</text>
+<text x="44" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#000000">Postura de Dominio</text>
+<text x="44" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• TLS / HSTS preload</text>
+<text x="44" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Content-Security-Policy</text>
+<text x="44" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• DNS SPF + DMARC + CAA</text>
+<text x="44" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Bloqueo /.env y /.git</text>
 <text x="44" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#1414E6">• security.txt + llms.txt</text>
-<text x="44" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2E2E9E">Verificación: pasiva (0 tokens)</text>
+<text x="44" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#000000">Verificación: pasiva (0 tokens)</text>
 
-<rect x="238" y="76" width="192" height="260" rx="4" fill="#F2F2F5" stroke="#D6D6F5"/>
-<text x="254" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">CAPA 02 · NUBE E IAM</text>
-<text x="254" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#14146B">AWS Bedrock y Secretos</text>
-<text x="254" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Roles IAM por modelo</text>
-<text x="254" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• STS credenciales efímeras</text>
-<text x="254" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Secrets Store (0 .env)</text>
-<text x="254" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Aislamiento multi-perfil</text>
+<rect x="238" y="76" width="192" height="260" rx="4" fill="#FFFFFF" stroke="#1414E6"/>
+<text x="254" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">CAPA 02 · NUBE E IAM</text>
+<text x="254" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#000000">AWS Bedrock y Secretos</text>
+<text x="254" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Roles IAM por modelo</text>
+<text x="254" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• STS credenciales efímeras</text>
+<text x="254" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Secrets Store (0 .env)</text>
+<text x="254" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Aislamiento multi-perfil</text>
 <text x="254" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#1414E6">• CloudTrail + presupuesto</text>
-<text x="254" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2E2E9E">Ref: hermes-agent #146546</text>
+<text x="254" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#000000">Ref: hermes-agent #146546</text>
 
-<rect x="448" y="76" width="192" height="260" rx="4" fill="#F2F2F5" stroke="#D6D6F5"/>
-<text x="464" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">CAPA 03 · PROTOCOLO MCP</text>
-<text x="464" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#14146B">Servidores MCP y OAuth</text>
-<text x="464" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Tokens OAuth por perfil</text>
-<text x="464" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Anti tool-poisoning</text>
-<text x="464" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Aprobación en escrituras</text>
-<text x="464" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Sanitización de shell</text>
+<rect x="448" y="76" width="192" height="260" rx="4" fill="#FFFFFF" stroke="#1414E6"/>
+<text x="464" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">CAPA 03 · PROTOCOLO MCP</text>
+<text x="464" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#000000">Servidores MCP y OAuth</text>
+<text x="464" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Tokens OAuth por perfil</text>
+<text x="464" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Anti tool-poisoning</text>
+<text x="464" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Aprobación en escrituras</text>
+<text x="464" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Sanitización de shell</text>
 <text x="464" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#1414E6">• Scopes de solo lectura</text>
-<text x="464" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2E2E9E">Ref: harness-sdk #6468</text>
+<text x="464" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#000000">Ref: harness-sdk #6468</text>
 
-<rect x="658" y="76" width="194" height="260" rx="4" fill="#F2F2F5" stroke="#D6D6F5"/>
-<text x="674" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">CAPA 04 · EJECUCIÓN</text>
-<text x="674" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#14146B">Prompt Injection y RAG</text>
-<text x="674" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Separación datos / orden</text>
-<text x="674" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Indirect prompt injection</text>
-<text x="674" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Guardrails deterministas</text>
-<text x="674" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">• Prevención exfiltración</text>
+<rect x="658" y="76" width="194" height="260" rx="4" fill="#FFFFFF" stroke="#1414E6"/>
+<text x="674" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">CAPA 04 · EJECUCIÓN</text>
+<text x="674" y="124" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#000000">Prompt Injection y RAG</text>
+<text x="674" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Separación datos / orden</text>
+<text x="674" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Indirect prompt injection</text>
+<text x="674" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Guardrails deterministas</text>
+<text x="674" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">• Prevención exfiltración</text>
 <text x="674" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#1414E6">• Comparador SHA-256</text>
-<text x="674" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2E2E9E">Ref: bedrock-agent-hierarchy</text>
+<text x="674" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#000000">Ref: bedrock-agent-hierarchy</text>
 
-<line x1="28" y1="364" x2="852" y2="364" stroke="#D6D6F5" stroke-width="1"/>
-<text x="28" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#2E2E9E" letter-spacing="0.6">FUENTE: DIAGNÓSTICO PASIVO OMONA.TECH/#DIAGNOSTICO Y KIT DE AUDITORÍA DEFENSIVA (NOV 2026)</text>
+<line x1="28" y1="364" x2="852" y2="364" stroke="#1414E6" stroke-width="1"/>
+<text x="28" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#000000" letter-spacing="0.6">FUENTE: DIAGNÓSTICO PASIVO OMONA.TECH/#DIAGNOSTICO Y KIT DE AUDITORÍA DEFENSIVA (NOV 2026)</text>
 </svg>

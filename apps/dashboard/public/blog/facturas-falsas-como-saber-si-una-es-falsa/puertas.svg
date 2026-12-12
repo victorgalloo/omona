@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="Por Dónde Te Puede Llegar Una Factura Falsa · 596 Negocios Hispanos En Ee. Uu. · 30-Nov-2026">
-<rect width="920" height="370" fill="#F2F2F5"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#14146B">
-<text x="32" y="36" font-size="11" fill="#2E2E9E" letter-spacing="0.06em">POR DÓNDE TE PUEDE LLEGAR UNA FACTURA FALSA · 596 NEGOCIOS HISPANOS EN EE. UU. · 30-NOV-2026</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#D6D6F5" stroke-width="1"/>
+<rect width="920" height="370" fill="#FFFFFF"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#000000">
+<text x="32" y="36" font-size="11" fill="#000000" letter-spacing="0.06em">POR DÓNDE TE PUEDE LLEGAR UNA FACTURA FALSA · 596 NEGOCIOS HISPANOS EN EE. UU. · 30-NOV-2026</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#1414E6" stroke-width="1"/>
 <text x="32" y="97" font-size="13" font-family="system-ui, -apple-system, sans-serif">Su correo exacto se puede falsificar</text>
-<rect x="370" y="80" width="400" height="24" rx="3" fill="#E6E6FA"/>
-<rect x="370" y="80" width="254" height="24" rx="3" fill="#14146B"/>
-<text x="634" y="97" font-size="12" fill="#14146B">379 · 63.6%</text>
+<rect x="370" y="80" width="400" height="24" rx="3" fill="#FFFFFF"/>
+<rect x="370" y="80" width="254" height="24" rx="3" fill="#000000"/>
+<text x="634" y="97" font-size="12" fill="#000000">379 · 63.6%</text>
 <text x="32" y="145" font-size="13" font-family="system-ui, -apple-system, sans-serif">Un dominio a una letra recibe correo*</text>
-<rect x="370" y="128" width="400" height="24" rx="3" fill="#E6E6FA"/>
-<rect x="370" y="128" width="147" height="24" rx="3" fill="#2E2E9E"/>
-<text x="527" y="145" font-size="12" fill="#14146B">219 · 36.7%</text>
+<rect x="370" y="128" width="400" height="24" rx="3" fill="#FFFFFF"/>
+<rect x="370" y="128" width="147" height="24" rx="3" fill="#000000"/>
+<text x="527" y="145" font-size="12" fill="#000000">219 · 36.7%</text>
 <text x="32" y="193" font-size="13" font-family="system-ui, -apple-system, sans-serif">Al menos una de las dos puertas abierta</text>
-<rect x="370" y="176" width="400" height="24" rx="3" fill="#E6E6FA"/>
+<rect x="370" y="176" width="400" height="24" rx="3" fill="#FFFFFF"/>
 <rect x="370" y="176" width="327" height="24" rx="3" fill="#1414E6"/>
-<text x="707" y="193" font-size="12" fill="#14146B">487 · 81.7%</text>
+<text x="707" y="193" font-size="12" fill="#000000">487 · 81.7%</text>
 <text x="32" y="241" font-size="13" font-family="system-ui, -apple-system, sans-serif">Las dos puertas cerradas</text>
-<rect x="370" y="224" width="400" height="24" rx="3" fill="#E6E6FA"/>
-<rect x="370" y="224" width="73" height="24" rx="3" fill="#2E2E9E"/>
-<text x="453" y="241" font-size="12" fill="#14146B">109 · 18.3%</text>
+<rect x="370" y="224" width="400" height="24" rx="3" fill="#FFFFFF"/>
+<rect x="370" y="224" width="73" height="24" rx="3" fill="#000000"/>
+<text x="453" y="241" font-size="12" fill="#000000">109 · 18.3%</text>
 <text x="32" y="289" font-size="13" font-family="system-ui, -apple-system, sans-serif">Giros que pagan por transferencia</text>
-<rect x="370" y="272" width="400" height="24" rx="3" fill="#E6E6FA"/>
+<rect x="370" y="272" width="400" height="24" rx="3" fill="#FFFFFF"/>
 <rect x="370" y="272" width="350" height="24" rx="3" fill="#1414E6"/>
-<text x="600" y="289" font-size="12" fill="#F2F2F5">112 de 128 · 87.5%</text>
-<line x1="32" y1="320" x2="888" y2="320" stroke="#D6D6F5" stroke-width="1"/>
-<text x="32" y="342" font-size="11" fill="#2E2E9E">* Techo: otro dueño de DNS, no prueba de delito. Un buzón real hackeado (puerta 3) no se ve desde fuera y pasa</text>
-<text x="32" y="360" font-size="11" fill="#2E2E9E">todas las revisiones del correo. Solo una llamada a un número que ya tenías cierra las tres. Fuente: omona.tech</text>
+<text x="600" y="289" font-size="12" fill="#FFFFFF">112 de 128 · 87.5%</text>
+<line x1="32" y1="320" x2="888" y2="320" stroke="#1414E6" stroke-width="1"/>
+<text x="32" y="342" font-size="11" fill="#000000">* Techo: otro dueño de DNS, no prueba de delito. Un buzón real hackeado (puerta 3) no se ve desde fuera y pasa</text>
+<text x="32" y="360" font-size="11" fill="#000000">todas las revisiones del correo. Solo una llamada a un número que ya tenías cierra las tres. Fuente: omona.tech</text>
 </g></svg>

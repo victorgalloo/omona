@@ -121,9 +121,9 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
 function Grupo({ c, sinCaso }: { c: (typeof COLUMNAS)[number]; sinCaso?: boolean }) {
   const links = sinCaso ? c.links.filter((l) => !CASO.test(l.href)) : c.links;
   return (
-    <div className="grid gap-y-2 border-b border-dotted !border-electrico py-4 last:border-b-0 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
-      {/* Rótulo de un renglón (nunca se parte: «// HERRAMIENTAS» cabe en 12rem) y siempre en eléctrico. */}
-      <p className="sello whitespace-nowrap pt-[2px] !text-[14px] !text-electrico">{c.titulo}</p>
+    <div className="grid gap-y-2 border-b border-dotted !border-white py-4 last:border-b-0 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
+      {/* Rótulo de un renglón (nunca se parte: «// HERRAMIENTAS» cabe en 12rem), en blanco sobre la banda negra. */}
+      <p className="sello whitespace-nowrap pt-[2px] !text-[14px] !text-white">{c.titulo}</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-1">
         {links.map((l) => (
           <li key={l.href}>
@@ -151,13 +151,15 @@ const CASO = /\/(casos|case-studies)\//;
  */
 export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?: boolean; sinCaso?: boolean } = {}) {
   return (
-    <footer className={`bg-paper pb-24 ${trasBanda ? 'pt-6' : 'mt-[var(--section-gap)]'}`}>
+    // Corrida 6 (12-dic-2026): el pie es una banda NEGRA a sangre en todo el sitio (blanco, negro y azul «brillantes»):
+    // toda página cierra con contraste duro. Dentro, todo en blanco (`.panel-noche`).
+    <footer className={`panel-noche pb-24 ${trasBanda ? 'pt-10' : 'mt-[var(--section-gap)] pt-4'}`}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
         {/* El filo superior va dentro de la caja (no a sangre), como los demás filetes del pie. */}
         <div className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
           <Link href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
-            <Logo size={18} className="text-electrico" />
-            <span className="text-body font-medium tracking-[-0.03em] text-electrico">omona</span>
+            <Logo size={18} className="text-white" />
+            <span className="text-body font-medium tracking-[-0.03em] text-white">omona</span>
           </Link>
           <p className="max-w-[60ch] text-balance text-base font-medium text-obsidian sm:text-right">
             {/* El lema se parte solo entre sus tres frases, nunca a media frase. */}
@@ -170,7 +172,7 @@ export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?:
           </p>
         </div>
 
-        {/* Raya eléctrica arriba y abajo; entre renglones, filete punteado. */}
+        {/* Raya blanca arriba y abajo; entre renglones, filete punteado. */}
         <div className="mt-6 border-y border-linea py-2">
           {GRUPOS.map((c) => (
             <Grupo key={c.titulo} c={c} sinCaso={sinCaso} />
@@ -208,7 +210,7 @@ export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?:
           .
         </p>
 
-        {/* Copyright y aviso legal: metadatos, en el azul de metadatos (#2E2E9E, 8.8:1 sobre papel). */}
+        {/* Copyright y aviso legal: metadatos, en blanco sobre la banda negra. */}
         <div className="mt-4 flex flex-col gap-2 text-base text-grafito sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Omona · León, México</p>
           <p className="sm:text-right">

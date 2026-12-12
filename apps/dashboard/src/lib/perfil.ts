@@ -390,15 +390,15 @@ export const RENGLON_TALENTO = {
  * ══ Protagonistas de la portada de ciberseguridad (12-dic-2026) ══════════════════════════════════════════════════
  * Victor: «el giro a ciberseguridad Pepe y yo de protagonistas junto con las credenciales». Textos LITERALES de
  * `.encargo/textos.md`. De Pepe (Juan José Cardona) SOLO se sabe: ingeniero · inteligencia artificial y datos · viene de
- * Grupo Bimbo · especialidad Databricks. Sin cargo en Omona, años, títulos, certificados ni foto. Lo pinta
+ * Grupo Bimbo · especialidad Databricks. Sin cargo en Omona, años, títulos ni certificados. Lo pinta
  * `components/site/Protagonistas.tsx`.
  */
 
 /**
- * Interruptor de una línea: con `true`, cada cartel lleva arriba su retrato en trama (412 × 512) — pero SOLO si las dos
+ * Interruptor de una línea: con `true`, cada cartel lleva arriba su retrato en trama (640 × 640, pintado a 320) — pero SOLO si las dos
  * personas tienen `foto`; si a una le falta, ninguno la lleva.
  */
-export const PROTAGONISTAS_CON_RETRATO = false;
+export const PROTAGONISTAS_CON_RETRATO = true;
 
 export type Protagonista = {
   id: string;
@@ -423,7 +423,7 @@ export const PROTAGONISTAS = {
       oficio: 'Fundador de Omona. Construye y opera agentes de IA: programas que ya trabajan solos, todos los días.',
       trayectoria: 'Globant · BanBajío · GBM (asesor afiliado independiente)',
       especialidad: 'Agentes de IA y procesos de venta',
-      foto: { src: '/equipo/victor-trama.png', ancho: 412, alto: 512 },
+      foto: { src: '/equipo/victor-retrato.png', ancho: 640, alto: 640 },
     },
     {
       id: 'pepe',
@@ -432,7 +432,9 @@ export const PROTAGONISTAS = {
       oficio: '“Pepe”. Ingeniero, con amplia experiencia en inteligencia artificial y datos: programas que trabajan solos con la información de un negocio.',
       trayectoria: 'Grupo Bimbo',
       especialidad: 'Databricks',
-      // Sin foto: cuando exista `public/equipo/pepe-trama.png` (412 × 512 pintado), va aquí.
+      // Corrida 6 (12-dic-2026): la foto que mandó Victor (captura de una historia; la cara mide ~54 px), en la misma
+      // trama que la de Victor. Aguanta a 320 px; para un retrato más grande hace falta el archivo original.
+      foto: { src: '/equipo/pepe-retrato.png', ancho: 640, alto: 640 },
     },
   ] as Protagonista[],
 };

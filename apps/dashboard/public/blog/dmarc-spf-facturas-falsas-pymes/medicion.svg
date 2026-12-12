@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="Política DMARC en 285 dominios mexicanos con correo">
-<rect x="0.5" y="0.5" width="879" height="359" rx="6" fill="#F2F2F5" stroke="#D6D6F5"/>
-<text x="28" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E" letter-spacing="0.8">OMONA · MEDICIÓN PASIVA DNS · 285 DOMINIOS .MX CON CORREO · 25-NOV-2026</text>
-<line x1="28" y1="54" x2="852" y2="54" stroke="#D6D6F5" stroke-width="1"/>
-<text x="28" y="96" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#14146B" letter-spacing="-0.6">66 %</text>
-<text x="112" y="88" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#14146B">de los dominios se puede suplantar para mandar facturas falsas</text>
-<text x="112" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">188 de 285 · sin DMARC o con p=none</text>
-<rect x="28.0" y="136" width="242.9" height="56" fill="#14146B"/>
-<text x="38.0" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#F2F2F5">84</text>
-<rect x="270.9" y="136" width="300.7" height="56" fill="#2E2E9E"/>
-<text x="280.9" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#F2F2F5">104</text>
-<rect x="571.6" y="136" width="164.8" height="56" fill="#B4B4EE"/>
-<text x="581.6" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#14146B">57</text>
+<rect x="0.5" y="0.5" width="879" height="359" rx="6" fill="#FFFFFF" stroke="#1414E6"/>
+<text x="28" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000" letter-spacing="0.8">OMONA · MEDICIÓN PASIVA DNS · 285 DOMINIOS .MX CON CORREO · 25-NOV-2026</text>
+<line x1="28" y1="54" x2="852" y2="54" stroke="#1414E6" stroke-width="1"/>
+<text x="28" y="96" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#000000" letter-spacing="-0.6">66 %</text>
+<text x="112" y="88" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#000000">de los dominios se puede suplantar para mandar facturas falsas</text>
+<text x="112" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">188 de 285 · sin DMARC o con p=none</text>
+<rect x="28.0" y="136" width="242.9" height="56" fill="#000000"/>
+<text x="38.0" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#FFFFFF">84</text>
+<rect x="270.9" y="136" width="300.7" height="56" fill="#000000"/>
+<text x="280.9" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#FFFFFF">104</text>
+<rect x="571.6" y="136" width="164.8" height="56" fill="#FFFFFF"/>
+<text x="581.6" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#000000">57</text>
 <rect x="736.4" y="136" width="115.6" height="56" fill="#1414E6"/>
-<text x="746.4" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#F2F2F5">40</text>
-<line x1="28" y1="206" x2="571.6" y2="206" stroke="#14146B"/>
-<line x1="28" y1="200" x2="28" y2="206" stroke="#14146B"/><line x1="571.6" y1="200" x2="571.6" y2="206" stroke="#14146B"/>
-<text x="28" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#14146B">SUPLANTABLE · EL CORREO FALSO LLEGA A LA BANDEJA</text>
+<text x="746.4" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#FFFFFF">40</text>
+<line x1="28" y1="206" x2="571.6" y2="206" stroke="#000000"/>
+<line x1="28" y1="200" x2="28" y2="206" stroke="#000000"/><line x1="571.6" y1="200" x2="571.6" y2="206" stroke="#000000"/>
+<text x="28" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">SUPLANTABLE · EL CORREO FALSO LLEGA A LA BANDEJA</text>
 <text x="577.6" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#1414E6">PROTEGIDO · 34 %</text>
-<rect x="28" y="286" width="12" height="12" fill="#14146B" stroke="#14146B" stroke-width="0.5"/>
-<text x="48" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#14146B">Sin DMARC</text>
-<text x="48" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">84 · 29.5 %</text>
-<rect x="234" y="286" width="12" height="12" fill="#2E2E9E" stroke="#14146B" stroke-width="0.5"/>
-<text x="254" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#14146B">p=none (solo observa)</text>
-<text x="254" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">104 · 36.5 %</text>
-<rect x="440" y="286" width="12" height="12" fill="#B4B4EE" stroke="#14146B" stroke-width="0.5"/>
-<text x="460" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#14146B">p=quarantine</text>
-<text x="460" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">57 · 20.0 %</text>
-<rect x="646" y="286" width="12" height="12" fill="#1414E6" stroke="#14146B" stroke-width="0.5"/>
-<text x="666" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#14146B">p=reject</text>
-<text x="666" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2E2E9E">40 · 14.0 %</text>
-<text x="28" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#2E2E9E">Fuente: MX, TXT v=spf1 y _dmarc vía DNS-over-HTTPS · dominios .mx enlazados por cámaras y portales PyME (sin .edu.mx)</text>
+<rect x="28" y="286" width="12" height="12" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<text x="48" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#000000">Sin DMARC</text>
+<text x="48" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">84 · 29.5 %</text>
+<rect x="234" y="286" width="12" height="12" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<text x="254" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#000000">p=none (solo observa)</text>
+<text x="254" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">104 · 36.5 %</text>
+<rect x="440" y="286" width="12" height="12" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
+<text x="460" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#000000">p=quarantine</text>
+<text x="460" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">57 · 20.0 %</text>
+<rect x="646" y="286" width="12" height="12" fill="#1414E6" stroke="#000000" stroke-width="0.5"/>
+<text x="666" y="296" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#000000">p=reject</text>
+<text x="666" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#000000">40 · 14.0 %</text>
+<text x="28" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#000000">Fuente: MX, TXT v=spf1 y _dmarc vía DNS-over-HTTPS · dominios .mx enlazados por cámaras y portales PyME (sin .edu.mx)</text>
 </svg>

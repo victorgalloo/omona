@@ -5,11 +5,11 @@ import { fechaCorta, type Pieza, type Plan } from '@/lib/planMarketing';
 /**
  * p-023 · piezas del Agente de marketing y contenido, iguales en la herramienta (GeneradorPlanMarketing, cliente) y en
  * la muestra (PlanMarketing, servidor). Sin estado: los botones (descargar, copiar) los pone quien la usa en `acciones`.
- * La imagen es un SVG 1080×1080 dibujado aquí, sistema Trama: blanco, tinta #14146B y una banda eléctrica #1414E6 con
+ * La imagen es un SVG 1080×1080 dibujado aquí, sistema Trama: blanco, tinta #000000 y una banda eléctrica #1414E6 con
  * letra blanca; titular de la pieza, nombre del negocio y ciudad. Sin fotos ni logos ajenos.
  */
 
-const TINTA = '#14146B';
+const TINTA = '#000000';
 const AZUL = '#1414E6';
 const FUENTE = 'Inter, Helvetica, Arial, sans-serif';
 const preCls = 'whitespace-pre-wrap font-sans [overflow-wrap:anywhere] text-base leading-[1.5] text-obsidian';

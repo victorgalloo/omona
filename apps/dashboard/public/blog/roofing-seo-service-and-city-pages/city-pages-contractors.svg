@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-label="Of 75 Hispanic-owned contractor websites in the U.S., 9 (12.0%) link from the homepage to a page per city they work in; 8 of 76 (10.5%) give Google their name, phone and address in structured data.">
-<rect width="920" height="300" fill="#F2F2F5"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#14146B">
-<text x="32" y="38" font-size="13" fill="#2E2E9E" letter-spacing="0.06em">75 HISPANIC-OWNED CONTRACTOR WEBSITES IN THE U.S. · DEC 2026</text>
-<line x1="32" y1="54" x2="888" y2="54" stroke="#D6D6F5" stroke-width="1"/>
+<rect width="920" height="300" fill="#FFFFFF"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#000000">
+<text x="32" y="38" font-size="13" fill="#000000" letter-spacing="0.06em">75 HISPANIC-OWNED CONTRACTOR WEBSITES IN THE U.S. · DEC 2026</text>
+<line x1="32" y1="54" x2="888" y2="54" stroke="#1414E6" stroke-width="1"/>
 <text x="32" y="96" font-size="16" font-family="system-ui, -apple-system, sans-serif">Link from the homepage to a page per city</text>
-<text x="32" y="118" font-size="13" fill="#2E2E9E" font-family="system-ui, -apple-system, sans-serif">9 of 75 · measured Dec 6, 2026</text>
-<rect x="470" y="82" width="320" height="22" rx="3" fill="#F2F2F5" stroke="#D6D6F5" stroke-width="1"/>
+<text x="32" y="118" font-size="13" fill="#000000" font-family="system-ui, -apple-system, sans-serif">9 of 75 · measured Dec 6, 2026</text>
+<rect x="470" y="82" width="320" height="22" rx="3" fill="#FFFFFF" stroke="#1414E6" stroke-width="1"/>
 <rect x="470" y="82" width="38.4" height="22" rx="3" fill="#1414E6"/>
 <text x="804" y="98" font-size="16">12.0%</text>
 <text x="32" y="174" font-size="16" font-family="system-ui, -apple-system, sans-serif">Give Google name, phone and address</text>
-<text x="32" y="196" font-size="13" fill="#2E2E9E" font-family="system-ui, -apple-system, sans-serif">8 of 76 · structured data · measured Nov 2026</text>
-<rect x="470" y="160" width="320" height="22" rx="3" fill="#F2F2F5" stroke="#D6D6F5" stroke-width="1"/>
+<text x="32" y="196" font-size="13" fill="#000000" font-family="system-ui, -apple-system, sans-serif">8 of 76 · structured data · measured Nov 2026</text>
+<rect x="470" y="160" width="320" height="22" rx="3" fill="#FFFFFF" stroke="#1414E6" stroke-width="1"/>
 <rect x="470" y="160" width="33.6" height="22" rx="3" fill="#1414E6"/>
 <text x="804" y="176" font-size="16">10.5%</text>
-<line x1="32" y1="254" x2="888" y2="254" stroke="#D6D6F5" stroke-width="1"/>
-<text x="32" y="280" font-size="12" fill="#2E2E9E">Source: Omona, 1 visit per homepage, every positive checked by hand. omona.tech/blog/roofing-seo-service-and-city-pages</text>
+<line x1="32" y1="254" x2="888" y2="254" stroke="#1414E6" stroke-width="1"/>
+<text x="32" y="280" font-size="12" fill="#000000">Source: Omona, 1 visit per homepage, every positive checked by hand. omona.tech/blog/roofing-seo-service-and-city-pages</text>
 </g>
 </svg>

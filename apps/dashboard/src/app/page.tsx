@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { BarraAviso, TiraMarcas, Heroe, Cifras, Operamos, Cierre } from '@/components/site/Home';
+import { BarraAviso, TiraMarcas, Heroe, Cifras, Operamos, Cierre, Profundo } from '@/components/site/Home';
 import { PORTADA_DESC, PORTADA_TITLE } from '@/lib/portada';
 import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
@@ -95,12 +95,15 @@ const jsonLdGraph = {
  * las credenciales» · «Quita el branding actual y migrarlo a esto nuevo». Orden (cada sección con `data-seccion`):
  *   aviso → menú →
  *   a. heroe          único h1, el campo de la revisión pública (#verificador) y el candado en trama
- *   b. protagonistas  Victor y Pepe, dos carteles eléctricos
+ *   b. protagonistas  Victor y Pepe en banda negra: dos carteles eléctricos con retrato en trama, mismo tamaño
  *   c. credenciales   la ficha de Victor, sus credenciales, de dónde viene el equipo y lo ya probado (lavanda)
  *      marcas         la tira de logos con su aviso, aparte, en papel
- *   d. pasos          tres carteles: gratis, kit y revisión con firma (#pasos)
+ *      profundo       (corrida 6) «Empleados digitales que llegan tan profundo como tú quieras.» con el iceberg, a
+ *                     sangre: cielo blanco, mar negro; en el mar, «Lo que ya operamos» (#operamos) y botón a #todo
+ *   d. pasos          tres carteles eléctricos: gratis, kit y revisión con firma (#pasos)
  *   e. cifras         por qué ahora, en noche
- *   f. operamos       planes (#planes), todo lo que ya funciona (#todo), el investigador (#investigar) y el plegado
+ *   f. operamos       (sin encabezado: vive en el mar del iceberg) planes (#planes), todo lo que ya funciona (#todo),
+ *                     el investigador (#investigar) y el plegado
  *                     «Cómo trabajan, paso a paso» con la portada anterior (caso, faro, pestañas, prueba, para quién,
  *                     método y la idea)
  *   g. cierre         el lema en la banda eléctrica y un botón al campo
@@ -121,6 +124,7 @@ export default function LandingPage() {
         <Protagonistas />
         <BandaEquipo />
         <TiraMarcas aviso />
+        <Profundo />
         <Pasos />
         <Cifras />
         <Operamos />

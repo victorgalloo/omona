@@ -45,6 +45,7 @@ import {
   PLANES_TITULAR,
   SECCIONES,
   TRAMOS,
+  PROFUNDO,
   producto,
 } from '@/lib/portada';
 import { PLANES_EN, PLANES_EN_INCLUYE, PLANES_EN_INTRO_PAGINA, PLANES_EN_LLAMADO } from '@/lib/planesEn';
@@ -971,6 +972,59 @@ export function Cifras() {
 }
 
 /**
+ * Corrida 6 · el bloque del iceberg, a sangre, justo después de protagonistas y credenciales (Victor, 12-dic-2026
+ * 16:50: «lo de los empleados digitales que llegan tan profundo como quieras y lo del iceberg estaba cool»). Arriba, el
+ * cielo BLANCO: rótulo «// A fondo» y el titular literal enorme en negro (`PROFUNDO`; la frase puente hacia la
+ * seguridad se probó y se quitó: dos lecturas con ojos la leyeron como texto de otra sección). En medio, el iceberg (`IcebergHero`) con sus siete letreros eléctricos, cada uno a su página. Abajo, el
+ * mar NEGRO (`.panel-noche`, mismo #000 del dibujo, sin costura): «Lo que ya operamos» con los siete empleados digitales
+ * en índice de filete punteado y UN botón eléctrico a «Todo lo que ya funciona» (#todo).
+ */
+export function Profundo() {
+  return (
+    <section data-seccion="profundo" id="profundo" aria-labelledby="profundo-h" className="scroll-mt-24">
+      <div className="bg-white pt-[var(--section-gap)]">
+        <Wrap>
+          <p className="sello">{PROFUNDO.rotulo}</p>
+          <h2 id="profundo-h" className="mt-3 text-balance text-[length:clamp(52px,8.4vw,136px)] !leading-[0.9] !text-black">
+            {PROFUNDO.titular}
+          </h2>
+        </Wrap>
+        <div className="mt-[clamp(28px,4vw,56px)]">
+          <IcebergHero />
+        </div>
+      </div>
+      <div id="operamos" className="panel-noche scroll-mt-24 pb-[calc(var(--section-gap)/2)] pt-[clamp(24px,3vw,48px)]">
+        <Wrap>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <p className="sello">{OPERAMOS.rotulo}</p>
+              <h3 className="titular-cartel mt-3 text-balance text-[length:clamp(48px,5.4vw,80px)] text-white">{OPERAMOS.titular}</h3>
+              <p className="mt-5 max-w-[44ch] text-pretty text-[18px] leading-[1.5] text-white sm:text-[20px]">{OPERAMOS.frase}</p>
+              <a href={PROFUNDO.boton.href} className="btn-fill mt-8 !bg-electrico !text-white hover:!bg-white hover:!text-black">
+                {PROFUNDO.boton.label} <Flecha abajo />
+              </a>
+            </div>
+            <ol className="border-t border-dotted border-lavanda">
+              {TRAMOS.map((t, i) => (
+                <li key={t.id} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 border-b border-dotted border-lavanda py-4">
+                  <span className="paso-num pt-[5px] text-white">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <Link href={t.href} className="liga text-[20px] !font-semibold">
+                      {t.tu}
+                    </Link>
+                    <p className="mt-1 max-w-[56ch] text-pretty text-base leading-[1.5] text-white">{t.linea}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Wrap>
+      </div>
+    </section>
+  );
+}
+
+/**
  * f · Lo que ya operamos (papel): rótulo, h2 y frase; debajo, en este orden, los planes (`#planes`), «Todo lo que ya
  * funciona» (`#todo`), el investigador con la frase literal de Victor (`HERO_CAMPO_INTRO`, ancla `#investigar`, el
  * `BOTON` de siempre) y un plegado «Cómo trabajan, paso a paso» con las secciones de la portada anterior, en su orden
@@ -979,18 +1033,12 @@ export function Cifras() {
 export function Operamos() {
   return (
     <section
-      data-seccion="operamos"
-      id="operamos"
-      aria-labelledby="operamos-h"
+      data-seccion="operamos-planes"
+      aria-label="Planes y todo lo que ya funciona"
       className="scroll-mt-24 pt-[calc(var(--section-gap)/2)]"
     >
-      <Wrap className="pb-12">
-        <p className="sello">{OPERAMOS.rotulo}</p>
-        <h2 id="operamos-h" className="mt-3 text-balance text-titular">
-          {OPERAMOS.titular}
-        </h2>
-        <p className="mt-4 max-w-[52ch] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">{OPERAMOS.frase}</p>
-      </Wrap>
+      {/* Corrida 6: el rótulo, el titular y la frase de «Lo que ya operamos» viven en el mar del iceberg (`Profundo`);
+          aquí quedan los planes, «Todo lo que ya funciona», el investigador y el plegado. */}
       <Planes sub />
       <Todo sub />
       <Wrap className="pb-12">

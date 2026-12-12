@@ -4,55 +4,63 @@
 > «Contraste/Papel» (resumido al final, §10). El panel privado (`(dashboard)/`, `(auth)/`, `onboarding/`) no
 > se rediseña archivo por archivo: hereda los tokens a través de los alias de color, radio y letra.
 
-Una sola familia de azul sobre papel gris claro. Paneles planos que se separan por cambio de fondo, radios
+**Tres tintas «brillantes»: blanco, negro y azul eléctrico** (corrida 6, 12-dic-2026). Victor, 16:50: «jugar
+con blanco brillante y negro brillante y ese azul brillante». Bandas enteras a sangre que se alternan con
+contraste duro (blanco ↔ negro ↔ eléctrico), paneles planos que se separan por cambio de fondo, radios
 mínimos, un marco fino eléctrico alrededor de la ventana, filetes punteados en listas e índices, botones
 rectangulares sólidos en MAYÚSCULAS, rótulos chicos en mayúsculas con «//» y numeración «#1, #2…»,
 titulares enormes condensados de interletrado apretado y arte en trama de 1 bit a dos tintas. La jerarquía
-sale del tamaño de la letra y del cambio de superficie (papel ↔ lavanda ↔ eléctrico ↔ noche), nunca de
-grises, sombras ni degradados.
+sale del tamaño de la letra y del cambio de banda, nunca de grises, sombras ni degradados. Cambiaron las
+tintas, no el sistema: el papel gris, la tinta azul marino, el azul noche y el lavanda de fondo de la primera
+versión del día ya no existen (sus nombres quedan como alias de una de las tres tintas).
 
 ## 1. Marca
 
 - El glyph de Omona es el **anillo con ranura radial a 135°** (`<Logo />`, `components/shared/Logo.tsx`,
-  `currentColor`). En eléctrico sobre papel (barra y pie), en blanco sobre eléctrico (favicon).
+  `currentColor`). En eléctrico sobre blanco (barra y pie), en blanco sobre eléctrico (favicon).
 - Wordmark: `omona` en Geist Sans 19 px / 500, tracking −0.03em, en eléctrico, junto al glyph de 20 px.
 - Favicon (`app/icon.svg`, `app/apple-icon.svg`): el mismo aro con ranura en blanco sobre un cuadro
-  eléctrico `#1414E6` de radio 3. `app/manifest.ts`: `theme_color #1414E6`, `background_color #F2F2F5`.
+  eléctrico `#1414E6` de radio 3. `app/manifest.ts`: `theme_color #1414E6`, `background_color #FFFFFF`.
 - El sistema se describe solo. Sin créditos de estilo ni nombres de otras marcas como inspiración.
 
 ## 2. Color
 
+Tres tintas puras. Todo token viejo vale una de ellas:
+
 | Token CSS → Tailwind | Hex | Uso |
 |---|---|---|
-| `--papel` → `lienzo`, `paper` | `#F2F2F5` | fondo de toda página (body), barra, pie |
-| `--superficie` → `white` | `#FFFFFF` | campos, tarjetas sobre papel, paneles de resultado |
-| `--lavanda-clara` → `bruma`, `escarcha` | `#E6E6FA` | paneles de medio tono: sección alterna (`.panel-lavanda`) |
-| `--lavanda` → `lavanda` | `#D6D6F5` | paneles de arte (`.panel-arte`), píldora «aviso», rótulos y bordes sobre noche y sobre eléctrico |
-| `--electrico` → `electrico`, `--banda`, `--azul-electrico` | `#1414E6` | el acento: botones, h2 de sección, ligas, rótulos «//», marco, toda línea de 1 px, `.banda` |
-| `--noche` → `noche` | `#07074A` | paneles oscuros (`.panel-noche`), barra de aviso, píldora «falla», hover del botón |
-| `--tinta` → `tinta`, `obsidian`, `azul`, `azul-boton`, `azul-fuerte`, `charcoal`, `hierro`, `cuerpo`, `black` | `#14146B` | texto de cuerpo y h1 (azul marino; nunca negro puro) |
-| `--linea` → `linea`, `hair`, `control`, `border` | `#1414E6` | toda línea de 1 px (contornos y divisores) |
-| `--meta` → `grafito`, `stone`, `graphite`, `slate`, `smoke` | `#2E2E9E` | solo metadatos: fecha, fuente, pie legal, el `https://` del campo |
-| `--lavanda-meta` → `lavanda-meta`, `ceniza`, `acero`, `ash` | `#B4B4EE` | metadatos sobre noche; la barra de desplazamiento |
+| `--papel`, `--superficie`, `--lavanda-clara`, `--hoja` → `lienzo`, `paper`, `white`, `bruma`, `escarcha` | `#FFFFFF` | fondo de toda página, bandas blancas, campos, paneles de resultado |
+| `--tinta`, `--noche`, `--meta` → `tinta`, `obsidian`, `azul`, `charcoal`, `black`, `noche`, `grafito`, `stone`… | `#000000` | texto de cuerpo y h1 sobre blanco; bandas negras (`.panel-noche`); barra de aviso; metadatos |
+| `--electrico` → `electrico`, `--banda`, `--linea`, `linea`, `hair`, `border` | `#1414E6` | bandas eléctricas (`.banda`), botones, h2 de sección sobre blanco, ligas, rótulos «//», marco, toda línea de 1 px sobre blanco |
+| `--lavanda`, `--lavanda-meta` → `lavanda`, `lavanda-meta`, `acero`, `ceniza` | `#FFFFFF` | (alias) rótulos, bordes y metadatos sobre negro y sobre eléctrico: van en blanco |
 
-Contrastes medidos (WCAG): tinta/papel **14.0** · eléctrico/papel **8.3** · meta/papel **9.4** ·
-eléctrico/lavanda **6.5** · tinta/lavanda **11.0** · blanco/noche **18.5** · lavanda/noche **13.0** ·
-blanco/eléctrico **9.2** · lavanda/eléctrico **6.5**.
+El lavanda `#D6D6F5` solo sobrevive DENTRO del arte en trama (dos tintas de un grabado o un retrato), nunca
+como fondo ni como texto.
 
-- **Eléctrico sobre noche = 2.0: prohibido.** Sobre noche, rótulos, bordes y ligas en lavanda o blanco; el
-  botón es lavanda con texto noche.
+Contrastes medidos (WCAG 2.x): negro/blanco **21.0** · eléctrico/blanco **9.2** · blanco/eléctrico **9.2** ·
+blanco/negro **21.0**. **No pasan: eléctrico sobre negro y negro sobre eléctrico (2.3).**
+
+- **Sobre negro todo va en blanco**: texto, rótulos, ligas (subrayadas), filetes y el botón (blanco con texto
+  negro, o eléctrico lleno con texto blanco: el texto blanco sobre eléctrico da 9.2). El eléctrico sobre negro
+  solo como relleno de un botón o de un letrero con letra blanca, nunca como letra ni como raya fina.
+- **Sobre eléctrico todo va en blanco**; el botón es blanco con texto negro (en el héroe y el cierre, negro
+  con texto blanco, para que no se confunda con el campo blanco).
+- **Sobre blanco**: texto negro; acento, h2 de sección, ligas, rótulos y rayas en eléctrico.
+- Ritmo de la portada: aviso negro · menú blanco · héroe ELÉCTRICO · protagonistas NEGRO · credenciales y
+  logos BLANCO · iceberg BLANCO→NEGRO (cielo y mar) · pasos BLANCO con carteles eléctricos · cifras NEGRO ·
+  planes BLANCO · cierre ELÉCTRICO · pie blanco. Nunca dos bandas del mismo color oscuro seguidas sin aire.
 - **Sin colores cálidos ni verdes de estado.** `verde`, `terminal.green` y la ✓ son eléctrico; `naranja` es
-  tinta. Píldoras de estado de los verificadores (el texto ya dice el estado):
-  «falla» (`.pildora-rojo`) = fondo noche + texto blanco · «aviso» (`.pildora-ambar`) = fondo lavanda +
-  texto tinta · «bien» (`.pildora-verde`) = contorno eléctrico + texto eléctrico.
+  negro. Píldoras de estado de los verificadores (el texto ya dice el estado): «falla» (`.pildora-rojo`) =
+  negro + texto blanco · «aviso» (`.pildora-ambar`) = blanco con contorno negro · «bien» (`.pildora-verde`) =
+  contorno eléctrico + texto eléctrico.
 - **Única excepción de color**: el botón flotante de WhatsApp (`BotonWhatsApp`) conserva su verde (es de
-  WhatsApp) y los logos oficiales de terceros (`public/logos/**`), que nunca se recolorean.
-- Sin degradados suaves, sin sombras, sin gris lavado: ningún `#404040`, `#666`, `#c9c9c9`, `gray-*`,
-  `neutral-*`, `zinc-*`, `#171717` ni `#000` escrito a mano en componentes públicos.
-- Foco: `outline: 2px solid var(--electrico); outline-offset: 2px`; blanco dentro de noche y de eléctrico.
-- Selección: fondo eléctrico, texto blanco (dentro de la banda: fondo blanco, texto noche).
-- Los nombres viejos (`azul`, `bruma`, `ink`, `bone`, `neon-*`, `electric`, `paper`, `hair`, `verde`…)
-  quedan como ALIAS para que las páginas que los usan cambien sin editarse.
+  WhatsApp) y los logos oficiales de terceros (`public/logos/**`), que nunca se recolorean (por eso la banda de
+  credenciales y la tira de logos van en blanco).
+- Sin degradados suaves, sin sombras, sin gris: ningún `#404040`, `#666`, `#c9c9c9`, `gray-*`, `neutral-*`,
+  `zinc-*` ni `#171717`. El negro es `#000000` y se escribe con los tokens, no a mano.
+- Foco: `outline: 2px solid var(--electrico); outline-offset: 2px`; blanco dentro de negro y de eléctrico.
+- Selección: fondo eléctrico, texto blanco (dentro de la banda: fondo blanco, texto negro).
+- Las 57 gráficas SVG del blog usan las mismas tres tintas.
 
 ## 3. Letra
 
@@ -116,15 +124,14 @@ Tres familias OFL, self-hosted por `next/font` y variables, cargadas en `app/lay
 
 | Superficie | Clase | Valor | Dentro |
 |---|---|---|---|
-| Papel | (body) | `#F2F2F5` | todo lo que no es panel |
-| Tarjeta | `.tarjeta-blanca`, `.ring-card`, `.escenario`, `.bloque-cifra` | blanco + contorno eléctrico 1 px, radio 3 | texto en tinta |
-| Lavanda clara | `.panel-lavanda` | `#E6E6FA` | sección alterna (credenciales, «Qué revisamos») |
-| Arte | `.panel-arte` | `#D6D6F5` + contorno eléctrico | grabados en trama |
-| Eléctrico | `.banda` (+ `.banda-cierre`; alias `.banda-tinta`, `.cierre-negro`) | `#1414E6`, texto blanco | rótulos lavanda, ligas blancas, botón blanco con texto noche, campo blanco con contorno blanco, foco blanco |
-| Noche | `.panel-noche`, `.tarjeta-negra`, `.banda-aviso` | `#07074A`, texto blanco | rótulos, bordes y metadatos en lavanda / lavanda-meta, ligas blancas subrayadas, foco blanco, botón lavanda con texto noche |
+| Blanco | (body), `.panel-lavanda`, `.hoja` | `#FFFFFF` | todo lo que no es banda; texto negro, acento eléctrico |
+| Tarjeta | `.tarjeta-blanca`, `.ring-card`, `.escenario`, `.bloque-cifra` | sin relleno + contorno eléctrico 1 px, radio 3 | texto negro |
+| Arte | `.panel-arte` | `#FFFFFF` + contorno eléctrico | grabados en trama |
+| Eléctrico | `.banda` (+ `.banda-cierre`; alias `.banda-tinta`, `.cierre-negro`) | `#1414E6`, texto blanco | rótulos y ligas blancas, botón blanco con texto negro, campo blanco con contorno blanco, foco blanco; también los carteles (protagonistas, los tres pasos de la portada) |
+| Negro | `.panel-noche`, `.tarjeta-negra`, `.banda-aviso` | `#000000`, texto blanco | rótulos, bordes, metadatos y ligas en blanco, foco blanco, botón blanco con texto negro |
 
-- **Ritmo**: el cambio entre secciones es en seco, sin raya; **nunca dos bandas oscuras seguidas**
-  (eléctrico o noche).
+- **Ritmo**: el cambio entre secciones es en seco, sin raya; las bandas blancas, negras y eléctricas se
+  alternan a sangre (ver §2).
 - Si un verificador corre dentro de una banda, su resultado sale en un panel blanco con los colores de
   siempre. Máximo dos niveles de contorno.
 
@@ -163,20 +170,30 @@ una frase, a lo más un precio publicado y **UN** botón.
 
 ## 7. Arte
 
-- **Trama de 1 bit a dos tintas** (eléctrico sobre lavanda): `public/marca/` (candado) y `public/equipo/`
-  (retratos). PNG de 2 colores al **doble** del tamaño en que se pintan; se ponen con `<img>` normal (no
+- **Trama de 1 bit a dos tintas** (eléctrico sobre blanco, blanco sobre eléctrico, o eléctrico sobre lavanda solo
+  dentro del dibujo): `public/marca/` (candado) y `public/equipo/` (retratos). PNG de 2 colores al **doble** del tamaño en que se pintan; se ponen con `<img>` normal (no
   `next/image`: reescalar la trama da moaré), con `width`/`height` explícitos e `image-rendering: auto`.
   Sin filtros `grayscale`/`contrast`.
-- El retrato de Victor en el marketing (credenciales, «La idea», /about) es `/equipo/victor-trama.png`
-  (824×1024, pintado a 412×512). El JSON-LD sigue con el JPG.
-- Los grabados viejos en negro (`public/portada/*`: iceberg, faro, buzo) solo quedan dentro del plegado
-  «Cómo trabajan, paso a paso».
+- **Retratos de los protagonistas** (corrida 6): `/equipo/victor-retrato.png` y `/equipo/pepe-retrato.png`,
+  640×640, eléctrico sobre blanco, pintados a 320 px como máximo y lado a lado con el mismo tamaño. Misma receta
+  para los dos (`retrato_par.py` del taller de diseño): fondo quitado con silueta medida, de la coronilla al
+  mentón la mitad del cuadro, ojos al 40 % del alto, viñeta oval que disuelve hombros y pecho, punto grueso
+  (celda de 11 px a 640), niveles por zonas y la misma oscuridad media de cara y de ropa en los dos. La foto de
+  Pepe es una captura (cara de ~54 px): a más de 320 px se rompe; un retrato grande pide el archivo original.
+  Interruptor: `PROTAGONISTAS_CON_RETRATO` en `lib/perfil.ts`. Con los retratos encendidos, la ficha de
+  credenciales va sin foto (la cara no se repite). El retrato viejo `/equipo/victor-trama.png` (824×1024) sigue
+  en «La idea» y /about. El JSON-LD sigue con el JPG.
+- **El iceberg** (`IcebergHero`, `/portada/iceberg.webp` y `iceberg-movil.webp`, dibujo propio sin crédito) es
+  la segunda pieza de la portada: cielo blanco, mar negro a sangre, y sus siete letreros eléctricos con letra
+  blanca, cada uno liga a su empleado digital. El faro y el buzo solo quedan dentro del plegado «Cómo trabajan,
+  paso a paso».
 - Logos de terceros: arte oficial a color, nunca recoloreado; solo en la tira «Trabajamos con», en las
   credenciales y en «Contribuyo a / Construyo sobre», con su aviso. Ningún texto de seguridad pegado a la
   tira.
-- Imagen al compartir (`lib/og.tsx`): papel con marco eléctrico, «// SEGURIDAD», el h1 en tinta lo más
-  grande que cabe (se lee a 330 px), el candado en trama a la derecha (leído con `fs` como data URL) y el
-  glyph + «omona» abajo. `versionImagen()` incluye las constantes de la portada; si cambia el dibujo,
+- Imagen al compartir de la portada (`lib/og.tsx`): el cartel del héroe a sangre en eléctrico, «// SEGURIDAD»,
+  el h1 en blanco lo más grande que cabe (se lee a 330 px), el candado en puntos blancos a la derecha (leído
+  con `fs` como data URL) y el glyph + «omona» en blanco abajo. Las demás páginas: blanco con marco eléctrico
+  y titular negro. `versionImagen()` incluye las constantes de la portada; si cambia el dibujo,
   cambia `DIBUJO_IMAGEN` en `lib/portada.ts`.
 
 ## 8. Animaciones
@@ -202,18 +219,21 @@ vgpu, y esa solo como adorno con respaldo fijo):
 
 ## 9. La portada (`/`) y /seguridad
 
-Orden (cada sección con `data-seccion`): aviso (noche, delgada) → menú → **heroe** (papel; único h1; campo
-`#verificador` + candado en panel lavanda; todo arriba del pliegue a 1440×900 y el campo arriba del pliegue
-a 390×844) → **protagonistas** (papel con dos carteles eléctricos) → **credenciales** (lavanda clara) →
-marcas (papel, «Trabajamos con» + aviso) → **pasos** (papel, `#pasos`) → **cifras** (noche) →
-**operamos** (papel, `#operamos`: planes `#planes`, «Todo lo que ya funciona» `#todo`, el investigador
-`#investigar` y el plegado «Cómo trabajan, paso a paso» con la portada anterior) → **cierre** (eléctrico,
-el lema y un botón a `#verificador`) → pie (papel). Textos en `lib/portada.ts` y `lib/perfil.ts`.
+Orden (cada sección con `data-seccion`): aviso (negro, delgada) → menú (blanco) → **heroe** (eléctrico a
+sangre; único h1; campo `#verificador` + candado en puntos blancos) → **protagonistas** (negro, dos carteles
+eléctricos con retrato) → **credenciales** (blanco) → marcas (blanco, «Trabajamos con» + aviso) →
+**profundo** (cielo blanco: «Empleados digitales que llegan tan profundo como tú quieras.», la frase puente a la
+seguridad y el iceberg; mar negro: «Lo que ya operamos» `#operamos` con los siete empleados digitales y un botón a
+`#todo`) → **pasos** (blanco, tres carteles eléctricos, `#pasos`) → **cifras** (negro) → planes `#planes`, «Todo
+lo que ya funciona» `#todo`, el investigador `#investigar` y el plegado «Cómo trabajan, paso a paso» (blanco) →
+**cierre** (eléctrico, el lema y un botón a `#verificador`) → pie (blanco). Textos en `lib/portada.ts` y
+`lib/perfil.ts`.
 
 /seguridad y /en/security (`components/site/Seguridad.tsx`): la composición del héroe de la portada (texto a
-la izquierda: rótulo, h1, sub, estado y el campo `#diagnostico`; a la derecha el candado en panel lavanda,
-`ArteCandado`, estirado al alto del texto) y los tres pasos (`Pasos`); debajo, qué revisamos, lo que no hacemos, cómo trabajamos,
-responsable, guías, aviso y contacto, en filas con filete punteado y numeración «#».
+la izquierda: rótulo, h1, sub, estado y el campo `#diagnostico`; a la derecha el candado en puntos blancos,
+`ArteCandado`) y los tres pasos (`Pasos`, en blanco sobre el eléctrico); debajo, qué revisamos y lo que no hacemos
+(negro), cómo trabajamos (blanco), responsable (negro), guías, aviso y contacto (blanco), en filas con filete
+punteado y numeración «#».
 
 ## 10. Sistema Contraste/Papel (retirado el 12-dic-2026)
 

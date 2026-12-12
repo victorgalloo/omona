@@ -8,7 +8,14 @@ import {
   RENGLON_TALENTO,
   TALENTO,
   type Persona,
+  PROTAGONISTAS_CON_RETRATO,
 } from '@/lib/perfil';
+
+/**
+ * Corrida 6 (12-dic-2026): con los retratos de Victor y Pepe encendidos en «Protagonistas», justo arriba, la ficha de
+ * credenciales va SIN retrato (la misma cara dos veces seguidas sobra). Con el interruptor apagado vuelve la foto.
+ */
+const FICHA_CON_FOTO = !PROTAGONISTAS_CON_RETRATO;
 
 /**
  * Banda «Credenciales» de la portada (12-dic-2026, sistema «Trama»; antes «Detrás de Omona»). Fondo lavanda clara
@@ -29,7 +36,7 @@ export function BandaEquipo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const solo = EQUIPO.length === 1;
   const es = lang === 'es';
   return (
-    <section data-seccion="credenciales" id="credenciales" aria-labelledby="equipo-h" className="panel-lavanda py-[calc(var(--section-gap)/2)]">
+    <section data-seccion="credenciales" id="credenciales" aria-labelledby="equipo-h" className="pt-[calc(var(--section-gap)/2)]">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
         <p className="sello">{es ? CREDENCIALES.rotulo : t.ceja}</p>
         <h2 id="equipo-h" className="mt-3 max-w-[22ch] text-balance text-titular">
@@ -97,7 +104,11 @@ function Talento({ lang, solo }: { lang: 'es' | 'en'; solo: boolean }) {
     <div
       data-renglon="talento"
       className={`${SUBIDA} mt-10 flex flex-col gap-5 lg:gap-0 ${
-        solo ? 'lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1.6fr)]' : 'lg:flex-row lg:items-baseline'
+        solo
+          ? FICHA_CON_FOTO
+            ? 'lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1.6fr)]'
+            : 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]'
+          : 'lg:flex-row lg:items-baseline'
       }`}
       style={{ animationDelay: '260ms' }}
     >
@@ -107,7 +118,9 @@ function Talento({ lang, solo }: { lang: 'es' | 'en'; solo: boolean }) {
           className={`flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 lg:flex-col lg:items-start lg:gap-1 ${
             i === 0
               ? solo
-                ? 'lg:col-span-2 lg:pr-6'
+                ? FICHA_CON_FOTO
+                  ? 'lg:col-span-2 lg:pr-6'
+                  : 'lg:pr-6'
                 : 'lg:pr-8'
               : solo
                 ? 'lg:border-l lg:border-dotted lg:border-linea lg:pl-6'
@@ -136,12 +149,16 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
     <article
       aria-label={p.nombre}
       style={{ animationDelay: `${orden * 90}ms` }}
-      className={`${SUBIDA} tarjeta-blanca grid grid-cols-[8.5rem_minmax(0,1fr)] overflow-hidden min-[440px]:grid-cols-[10rem_minmax(0,1fr)] ${
-        solo ? 'md:grid-cols-[12rem_minmax(0,1fr)] lg:grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1.6fr)]' : ''
+      className={`${SUBIDA} tarjeta-blanca grid overflow-hidden ${
+        FICHA_CON_FOTO
+          ? `grid-cols-[8.5rem_minmax(0,1fr)] min-[440px]:grid-cols-[10rem_minmax(0,1fr)] ${
+              solo ? 'md:grid-cols-[12rem_minmax(0,1fr)] lg:grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1.6fr)]' : ''
+            }`
+          : `grid-cols-1 ${solo ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]' : ''}`
       }`}
     >
       {/* Retrato en trama a dos tintas, al doble de tamaño del que se pinta: <img> normal y sin filtros. */}
-      <img
+      {FICHA_CON_FOTO ? <img
         src={p.foto.src}
         width={p.foto.ancho}
         height={p.foto.alto}
@@ -151,7 +168,7 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
         className={`block h-full min-h-[9.5rem] w-full border-r border-linea bg-lavanda object-cover object-top ${
           solo ? 'md:row-span-2 lg:row-span-1' : 'sm:row-span-2'
         }`}
-      />
+      /> : null}
       <div className="flex flex-col justify-center px-4 py-4 sm:px-6 sm:py-5">
         <h3 className="titular-cartel text-[length:clamp(32px,3vw,44px)] text-obsidian">{p.nombre}</h3>
         <p className="mt-2 text-base font-medium text-obsidian">{p.cargo[lang]}</p>
@@ -161,10 +178,14 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
         </a>
       </div>
       <ul
-        className={`col-span-2 grid border-t border-linea ${
-          solo
-            ? 'md:col-span-1 md:col-start-2 md:grid-cols-3 md:divide-x md:divide-y-0 lg:col-start-3 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-l lg:border-t-0'
-            : 'sm:col-span-1 sm:col-start-2 divide-y'
+        className={`grid border-t border-linea ${
+          !FICHA_CON_FOTO
+            ? solo
+              ? 'md:grid-cols-3 md:divide-x md:divide-y-0 lg:col-start-2 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-l lg:border-t-0'
+              : 'divide-y'
+            : solo
+              ? 'col-span-2 md:col-span-1 md:col-start-2 md:grid-cols-3 md:divide-x md:divide-y-0 lg:col-start-3 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-l lg:border-t-0'
+              : 'col-span-2 sm:col-span-1 sm:col-start-2 divide-y'
         } ${solo ? 'max-md:divide-y' : ''} divide-linea`}
       >
         {p.credenciales.map((c, j) => (

@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 424" width="920" height="424" role="img" aria-label="Calendario de contenido para redes sociales de un negocio, una semana: lunes un trabajo terminado, miércoles una pregunta de cliente, viernes lo que dice un cliente. De los 16 resultados que Google México muestra primero para calendario de contenido, 13 los publica una empresa que vende el programa para llenarlo.">
-<rect width="920" height="424" fill="#F2F2F5"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#14146B">
+<rect width="920" height="424" fill="#FFFFFF"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#000000">
 <text x="32" y="36" font-size="12" letter-spacing="0.06em" font-weight="600">CALENDARIO DE CONTENIDO: LA SEMANA DE TU NEGOCIO</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#14146B" stroke-width="1"/>
-<text x="32" y="76" font-size="12" fill="#2E2E9E">DÍA</text>
-<text x="200" y="76" font-size="12" fill="#2E2E9E">QUÉ PUBLICAS</text>
-<text x="560" y="76" font-size="12" fill="#2E2E9E">QUÉ FOTO VA</text>
-<rect x="32" y="96" width="148" height="72" fill="#14146B"/>
-<text x="48" y="139" font-size="17" fill="#F2F2F5" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Lunes</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#000000" stroke-width="1"/>
+<text x="32" y="76" font-size="12" fill="#000000">DÍA</text>
+<text x="200" y="76" font-size="12" fill="#000000">QUÉ PUBLICAS</text>
+<text x="560" y="76" font-size="12" fill="#000000">QUÉ FOTO VA</text>
+<rect x="32" y="96" width="148" height="72" fill="#000000"/>
+<text x="48" y="139" font-size="17" fill="#FFFFFF" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Lunes</text>
 <text x="200" y="128" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Lo que hicimos</text>
 <text x="200" y="150" font-size="14" font-family="system-ui, -apple-system, sans-serif">Un trabajo terminado y qué se resolvió</text>
 <text x="560" y="139" font-size="14" font-family="system-ui, -apple-system, sans-serif">El trabajo, antes y después</text>
-<line x1="32" y1="180" x2="888" y2="180" stroke="#14146B" stroke-width="1"/>
-<rect x="32" y="188" width="148" height="72" fill="#14146B"/>
-<text x="48" y="231" font-size="17" fill="#F2F2F5" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Miércoles</text>
+<line x1="32" y1="180" x2="888" y2="180" stroke="#000000" stroke-width="1"/>
+<rect x="32" y="188" width="148" height="72" fill="#000000"/>
+<text x="48" y="231" font-size="17" fill="#FFFFFF" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Miércoles</text>
 <text x="200" y="220" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Lo que nos preguntan</text>
 <text x="200" y="242" font-size="14" font-family="system-ui, -apple-system, sans-serif">Una pregunta real de un cliente y su respuesta</text>
 <text x="560" y="231" font-size="14" font-family="system-ui, -apple-system, sans-serif">Tú, tu equipo o la cosa</text>
-<line x1="32" y1="272" x2="888" y2="272" stroke="#14146B" stroke-width="1"/>
-<rect x="32" y="280" width="148" height="72" fill="#14146B"/>
-<text x="48" y="323" font-size="17" fill="#F2F2F5" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Viernes</text>
+<line x1="32" y1="272" x2="888" y2="272" stroke="#000000" stroke-width="1"/>
+<rect x="32" y="280" width="148" height="72" fill="#000000"/>
+<text x="48" y="323" font-size="17" fill="#FFFFFF" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Viernes</text>
 <text x="200" y="312" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">Lo que dicen</text>
 <text x="200" y="334" font-size="14" font-family="system-ui, -apple-system, sans-serif">Lo que dijo un cliente contento, con su permiso</text>
 <text x="560" y="323" font-size="14" font-family="system-ui, -apple-system, sans-serif">Su mensaje o reseña, sin teléfono</text>
-<line x1="32" y1="364" x2="888" y2="364" stroke="#14146B" stroke-width="1"/>
-<text x="32" y="386" font-size="13" fill="#14146B" font-family="system-ui, -apple-system, sans-serif">Siempre las mismas tres. Solo cambias la foto y el detalle. 12 publicaciones al mes.</text>
-<text x="32" y="408" font-size="12" fill="#2E2E9E">GOOGLE MÉXICO, 5-DIC-2026: 13 DE CADA 16 RESULTADOS LOS PUBLICA QUIEN VENDE EL PROGRAMA · OMONA.TECH</text>
+<line x1="32" y1="364" x2="888" y2="364" stroke="#000000" stroke-width="1"/>
+<text x="32" y="386" font-size="13" fill="#000000" font-family="system-ui, -apple-system, sans-serif">Siempre las mismas tres. Solo cambias la foto y el detalle. 12 publicaciones al mes.</text>
+<text x="32" y="408" font-size="12" fill="#000000">GOOGLE MÉXICO, 5-DIC-2026: 13 DE CADA 16 RESULTADOS LOS PUBLICA QUIEN VENDE EL PROGRAMA · OMONA.TECH</text>
 </g></svg>

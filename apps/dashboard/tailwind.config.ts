@@ -61,50 +61,50 @@ const config: Config = {
         // tinta azul marino; `linea`/`hair` son el eléctrico de 1 px; `grafito`/`stone`… son el azul de metadatos.
         // Sin verdes de estado: `verde` y `terminal.green` son el eléctrico; `naranja` es la tinta.
         terminal: {
-          red: '#07074A',
-          yellow: '#14146B',
+          red: '#000000',
+          yellow: '#000000',
           green: '#1414E6',
         },
         // Ni negro puro: `text-black` / `bg-black` también son la tinta.
-        black: '#14146B',
-        tinta: '#14146B',
-        azul: '#14146B',
-        'azul-fuerte': '#14146B',
-        'azul-boton': '#14146B',
-        hierro: '#14146B',
-        cuerpo: '#14146B',
-        charcoal: '#14146B',
-        obsidian: '#14146B',
+        black: '#000000',
+        tinta: '#000000',
+        azul: '#000000',
+        'azul-fuerte': '#000000',
+        'azul-boton': '#000000',
+        hierro: '#000000',
+        cuerpo: '#000000',
+        charcoal: '#000000',
+        obsidian: '#000000',
         // El acento: botones, h2 de sección, ligas, rótulos «//», marco y líneas (8.3:1 sobre papel).
         electrico: '#1414E6',
         // Paneles oscuros. Sobre noche NUNCA va eléctrico (2.0:1): rótulos y bordes en lavanda o blanco.
-        noche: '#07074A',
+        noche: '#000000',
         // Paneles de arte, píldora «aviso», rótulos y bordes sobre noche.
-        lavanda: '#D6D6F5',
+        lavanda: '#FFFFFF',
         // Metadatos sobre noche.
-        'lavanda-meta': '#B4B4EE',
+        'lavanda-meta': '#FFFFFF',
         // Solo metadatos (fecha, fuente, pie legal): 8.8:1 sobre papel.
-        grafito: '#2E2E9E',
-        graphite: '#2E2E9E',
-        slate: '#2E2E9E',
-        stone: '#2E2E9E',
-        smoke: '#2E2E9E',
+        grafito: '#000000',
+        graphite: '#000000',
+        slate: '#000000',
+        stone: '#000000',
+        smoke: '#000000',
         // Acero, ceniza y ash solo pintan la barra de desplazamiento.
-        acero: '#B4B4EE',
-        ceniza: '#B4B4EE',
-        ash: '#B4B4EE',
+        acero: '#FFFFFF',
+        ceniza: '#FFFFFF',
+        ash: '#FFFFFF',
         // Toda línea de 1 px.
         linea: '#1414E6',
         control: '#1414E6',
         hair: '#1414E6',
         // Paneles de medio tono (sección alterna).
-        bruma: '#E6E6FA',
-        escarcha: '#E6E6FA',
+        bruma: '#FFFFFF',
+        escarcha: '#FFFFFF',
         // El papel: fondo de toda página.
-        lienzo: '#F2F2F5',
-        paper: '#F2F2F5',
+        lienzo: '#FFFFFF',
+        paper: '#FFFFFF',
         verde: '#1414E6',
-        naranja: '#14146B',
+        naranja: '#000000',
         info: {
           DEFAULT: 'var(--info)',
           muted: 'var(--info-muted)',

@@ -41,7 +41,7 @@
 }
 
 /* El cursor de escritura en tinta; las casillas en eléctrico. */
-input, textarea { caret-color: #14146B; }
+input, textarea { caret-color: #000000; }
 input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,12 +118,12 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
      DESIGN_SYSTEM.md y en el historial de git)
 
      Spec completa: DESIGN_SYSTEM.md (raíz del repo). Una sola familia de
-     azul sobre papel gris claro #F2F2F5: tinta azul marino #14146B para
+     azul sobre papel gris claro #FFFFFF: tinta azul marino #000000 para
      h1 y cuerpo, eléctrico #1414E6 para el acento (botones, h2 de sección,
-     ligas, rótulos «//», marco y TODA línea de 1 px), metadatos #2E2E9E.
-     Superficies: papel, blanco (campos y tarjetas), lavanda clara #E6E6FA
-     (sección alterna), lavanda #D6D6F5 (paneles de arte), eléctrico
-     (`.banda`) y noche #07074A (`.panel-noche`). Sobre noche nunca va
+     ligas, rótulos «//», marco y TODA línea de 1 px), metadatos #000000.
+     Superficies: papel, blanco (campos y tarjetas), lavanda clara #FFFFFF
+     (sección alterna), lavanda #FFFFFF (paneles de arte), eléctrico
+     (`.banda`) y noche #000000 (`.panel-noche`). Sobre noche nunca va
      eléctrico (2.0:1). Sin verdes, rojos ni ámbar de estado: el texto de
      la píldora dice el estado.
 
@@ -136,15 +136,15 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
   [data-theme='light'],
   [data-theme='dark'] {
     /* Paleta base (contrastes WCAG en DESIGN_SYSTEM.md). */
-    --papel: #F2F2F5;
+    --papel: #FFFFFF;
     --superficie: #FFFFFF;
-    --lavanda-clara: #E6E6FA;
-    --lavanda: #D6D6F5;
+    --lavanda-clara: #FFFFFF;
+    --lavanda: #FFFFFF;
     --electrico: #1414E6;
-    --noche: #07074A;
-    --tinta: #14146B;
-    --meta: #2E2E9E;
-    --lavanda-meta: #B4B4EE;
+    --noche: #000000;
+    --tinta: #000000;
+    --meta: #000000;
+    --lavanda-meta: #FFFFFF;
 
     /* Alias: «azul», «azul-boton» y «azul-fuerte» son la tinta; el botón lleno lo pinta `.btn-fill` en eléctrico. */
     --azul: var(--tinta);
@@ -199,7 +199,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
     --card-padding: clamp(16px, 2vw, 24px);
 
     /* Alias de compatibilidad (nombres viejos → sistema nuevo). */
-    --ink: #14146B;
+    --ink: #000000;
     --bone: #FFFFFF;
     --neon-lime: #FFFFFF;
     --neon-yellow: #FFFFFF;
@@ -207,7 +207,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
     --neon-magenta: #FFFFFF;
     --neon-orange: #FFFFFF;
     --electric-blue: #1414E6;
-    --ink-rgb: 11 11 77;
+    --ink-rgb: 0 0 0;
     --bone-rgb: 255 255 255;
     --neon-lime-rgb: 255 255 255;
     --neon-yellow-rgb: 255 255 255;
@@ -235,36 +235,36 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
   /* ── Tema claro (único en el marketing) ───────────────────────── */
   :root,
   [data-theme='light'] {
-    --background: #F2F2F5;
-    --foreground: #14146B;
-    --background-rgb: 242 242 245;
-    --foreground-rgb: 11 11 77;
+    --background: #FFFFFF;
+    --foreground: #000000;
+    --background-rgb: 255 255 255;
+    --foreground-rgb: 0 0 0;
     --surface: #FFFFFF;
-    --surface-2: #E6E6FA;
+    --surface-2: #FFFFFF;
     --surface-elevated: #FFFFFF;
-    /* --muted: secundario, solo metadatos (#2E2E9E, 9.4:1 sobre papel);
+    /* --muted: secundario, solo metadatos (#000000, 9.4:1 sobre papel);
        --muted-foreground: cuerpo, en tinta. */
-    --muted: #2E2E9E;
-    --muted-foreground: #14146B;
+    --muted: #000000;
+    --muted-foreground: #000000;
 
     /* Toda línea que se ve es eléctrico de 1 px. */
     --border: #1414E6;
-    --border-hover: #07074A;
+    --border-hover: #000000;
     --border-strong: #1414E6;
     --hairline: #1414E6;
-    --md-syntax: #2E2E9E;
+    --md-syntax: #000000;
 
     --accent-green: #1414E6;
     --accent-link: #1414E6;
 
     --info: #1414E6;
-    --info-muted: #E6E6FA;
-    --warning: #14146B;
-    --warning-muted: #D6D6F5;
+    --info-muted: #FFFFFF;
+    --warning: #000000;
+    --warning-muted: #FFFFFF;
     --success: #1414E6;
-    --success-muted: #E6E6FA;
-    --error: #07074A;
-    --error-muted: #D6D6F5;
+    --success-muted: #FFFFFF;
+    --error: #000000;
+    --error-muted: #FFFFFF;
 
     --shadow-color: transparent;
     --focus-ring: #1414E6;
@@ -332,7 +332,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #B4B4EE;
+  background: #FFFFFF;
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -340,7 +340,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #B4B4EE var(--background);
+  scrollbar-color: #FFFFFF var(--background);
 }
 
 /* Utility classes */
@@ -825,7 +825,7 @@ article[id] {
 
 /* ═════════════════════════════════════════════════════════════
    SISTEMA «TRAMA» — utilidades del sitio
-   Spec: DESIGN_SYSTEM.md. Papel #F2F2F5, tinta azul marino #14146B,
+   Spec: DESIGN_SYSTEM.md. Papel #FFFFFF, tinta azul marino #000000,
    acento eléctrico #1414E6. Los paneles se separan por cambio de fondo
    (papel, lavanda clara, lavanda, eléctrico, noche), planos, radio 3,
    contorno eléctrico de 1 px. Titulares h1/h2 en la condensada de cartel
@@ -1471,7 +1471,7 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 }
 
 /* ── Pasada 2 (12-dic-2026): controles nativos, fondo bajo el pie, código y tablas que no desbordan ── */
-html { background-color: var(--papel, #F2F2F5); }
+html { background-color: var(--papel, #FFFFFF); }
 input[type='checkbox'], input[type='radio'] { accent-color: var(--electrico); }
 input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1; }
 .md pre, .cli pre, pre.cli { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -1555,3 +1555,21 @@ select:not([multiple]):not([size]) {
 [data-seccion='pasos'] .tarjeta-blanca { background: var(--lavanda-clara); box-shadow: none; border-radius: 2px; }
 :is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .tarjeta-blanca { background: var(--papel); }
 [data-seccion='pasos'] .paso-num { padding-bottom: 12px; border-bottom: 1px dotted var(--electrico); }
+
+/* ── Corrida 6 (12-dic-2026) · «jugar con blanco brillante y negro brillante y ese azul brillante» (Victor) ─────────
+   Tres tintas puras: blanco #FFFFFF, negro #000000 y eléctrico #1414E6. Los tokens viejos (papel, tinta, noche, meta,
+   lavanda…) ya valen una de las tres; el lavanda #D6D6F5 solo sobrevive DENTRO del arte en trama, nunca de fondo ni
+   de texto. Pares que pasan AA: negro/blanco 21:1, eléctrico/blanco 9.2:1, blanco/eléctrico 9.2:1. El que NO pasa:
+   eléctrico sobre negro (2.3:1) y negro sobre eléctrico (2.3:1): sobre negro todo va en blanco. */
+::-webkit-scrollbar-thumb { background: var(--electrico); }
+::-webkit-scrollbar-thumb:hover { background: #000000; }
+* { scrollbar-color: var(--electrico) var(--background); }
+.panel-arte { background: #FFFFFF; }
+.pildora-ambar { background: #FFFFFF; box-shadow: 0 0 0 1px #000000; color: #000000; }
+/* Los tres pasos de la portada son carteles eléctricos a sangre de su caja sobre la banda blanca; en /seguridad (dentro
+   del héroe eléctrico) son blancos. */
+[data-seccion='pasos'] .tarjeta-blanca { background: #FFFFFF; box-shadow: var(--anillo); }
+[data-seccion='pasos'] li.banda { border-radius: 3px; }
+[data-seccion='pasos'] li.banda .paso-num { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+/* Panel negro: el resultado de un verificador dentro de él vuelve al blanco con sus colores. */
+.panel-noche :is(input, textarea) { caret-color: #000000; }

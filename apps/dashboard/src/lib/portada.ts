@@ -449,6 +449,30 @@ export const CIFRAS = {
   nota: 'Ransomware: el programa que secuestra tus archivos y pide dinero por regresarlos.',
 } as const;
 
+/**
+ * Corrida 6 (Victor, 12-dic-2026 16:50: «lo de los empleados digitales que llegan tan profundo como quieras y lo del
+ * iceberg estaba cool»). El bloque grande a sangre justo después de protagonistas y credenciales: el titular es la
+ * primera oración LITERAL de `HERO_DESC` (`SECCIONES.pestanas`), el iceberg debajo y, en el mar, «Lo que ya operamos».
+ * `puente`: la frase que une el iceberg con la revisión de seguridad (método de la CARTA, tres opciones):
+ *   1. «Con tu seguridad pasa igual: arriba, lo que cualquiera ve desde fuera; abajo, lo que revisamos con tu firma y un
+ *      acceso que solo deja ver.»  ← elegida: dice qué hay arriba y abajo, nombra la firma y el acceso de solo lectura
+ *      con palabras de todos los días, y no promete nada.
+ *   2. «Así revisamos también tu negocio: primero lo que se ve desde fuera, y lo de abajo solo con tu firma.» (no dice
+ *      que el acceso solo deja ver)
+ *   3. «Tu seguridad también es un iceberg: lo de fuera lo revisamos gratis; lo de dentro, con tu firma.» (explica la
+ *      metáfora en vez de usarla; «lo de dentro» queda vago)
+ * Hechos: la revisión gratis es la de 9 candados «que cualquiera ve desde fuera»; la profunda pide firma y su capa por
+ * dentro usa el acceso de solo lectura que da el cliente (`~/.hermes/omona/seguridad/autorizacion-firma-1212/`).
+ * NO SE PINTA (corrida 6): bajo un titular de empleados digitales y un iceberg rotulado con ellos, las dos revisiones
+ * con ojos la leyeron como «texto heredado de otra sección». La regla era «si no sale natural, no la fuerces».
+ */
+export const PROFUNDO = {
+  rotulo: 'A fondo',
+  titular: SECCIONES.pestanas,
+  puente: 'Con tu seguridad pasa igual: arriba, lo que cualquiera ve desde fuera; abajo, lo que revisamos con tu firma y un acceso que solo deja ver.',
+  boton: { label: 'Todo lo que ya funciona', href: '#todo' },
+} as const;
+
 /** f) Lo que ya operamos (debajo: planes, todo lo que ya funciona, el investigador y el plegado). */
 export const OPERAMOS = {
   rotulo: 'Operamos',
@@ -480,10 +504,10 @@ export const ALT_IMAGEN = `Omona: ${HERO_SEG.rotulo}. ${HERO_SEG.titular} ${HERO
  * (el commit), así que también se renueva cuando solo cambia el dibujo. `DIBUJO_IMAGEN` nombra el sistema visual
  * de `lib/og.tsx`: si cambia el dibujo, cambia la URL aunque no haya commit nuevo en la variable.
  */
-const DIBUJO_IMAGEN = 'trama-candado-2026-12-12';
+const DIBUJO_IMAGEN = 'trama-tres-tintas-2026-12-12';
 export function versionImagen(): string {
   const base = JSON.stringify([
-    DIBUJO_IMAGEN, HERO_SEG, PASOS, CIFRAS, OPERAMOS, CIERRE_SEG, PORTADA_TITLE, PORTADA_DESC,
+    DIBUJO_IMAGEN, HERO_SEG, PASOS, CIFRAS, OPERAMOS, PROFUNDO, CIERRE_SEG, PORTADA_TITLE, PORTADA_DESC,
     HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, HERO_PLANES, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '',
   ]);
   let h = 0x811c9dc5; // FNV-1a de 32 bits: sin dependencias, igual en Node y en edge

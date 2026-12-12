@@ -315,7 +315,7 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
           </Wrap>
         </header>
 
-        <section className="panel-lavanda py-[clamp(48px,6vw,88px)]" aria-labelledby="servicios">
+        <section className="panel-noche py-[clamp(48px,6vw,88px)]" aria-labelledby="servicios">
           <Wrap>
             <Head id="servicios" h={t.servicesH} sub={t.servicesSub} />
             <ol className="border-y border-dotted border-linea">
@@ -369,7 +369,7 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
           </Wrap>
         </section>
 
-        <section className="panel-lavanda py-[clamp(48px,6vw,88px)]" aria-labelledby="responsable">
+        <section className="panel-noche py-[clamp(48px,6vw,88px)]" aria-labelledby="responsable">
           <Wrap>
             <Eyebrow>{t.whoH}</Eyebrow>
             <h2 id="responsable" className="text-heading">

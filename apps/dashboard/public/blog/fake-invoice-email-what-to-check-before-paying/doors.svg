@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="How A Fake Invoice Can Reach You · 596 Us Hispanic Businesses With Email · Nov 30, 2026">
-<rect width="920" height="370" fill="#F2F2F5"/>
-<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#14146B">
-<text x="32" y="36" font-size="11" fill="#2E2E9E" letter-spacing="0.06em">HOW A FAKE INVOICE CAN REACH YOU · 596 US HISPANIC BUSINESSES WITH EMAIL · NOV 30, 2026</text>
-<line x1="32" y1="50" x2="888" y2="50" stroke="#D6D6F5" stroke-width="1"/>
+<rect width="920" height="370" fill="#FFFFFF"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#000000">
+<text x="32" y="36" font-size="11" fill="#000000" letter-spacing="0.06em">HOW A FAKE INVOICE CAN REACH YOU · 596 US HISPANIC BUSINESSES WITH EMAIL · NOV 30, 2026</text>
+<line x1="32" y1="50" x2="888" y2="50" stroke="#1414E6" stroke-width="1"/>
 <text x="32" y="97" font-size="13" font-family="system-ui, -apple-system, sans-serif">Their exact address can be faked</text>
-<rect x="370" y="80" width="400" height="24" rx="3" fill="#E6E6FA"/>
-<rect x="370" y="80" width="254" height="24" rx="3" fill="#14146B"/>
-<text x="634" y="97" font-size="12" fill="#14146B">379 · 63.6%</text>
+<rect x="370" y="80" width="400" height="24" rx="3" fill="#FFFFFF"/>
+<rect x="370" y="80" width="254" height="24" rx="3" fill="#000000"/>
+<text x="634" y="97" font-size="12" fill="#000000">379 · 63.6%</text>
 <text x="32" y="145" font-size="13" font-family="system-ui, -apple-system, sans-serif">A one-letter look-alike takes email*</text>
-<rect x="370" y="128" width="400" height="24" rx="3" fill="#E6E6FA"/>
-<rect x="370" y="128" width="147" height="24" rx="3" fill="#2E2E9E"/>
-<text x="527" y="145" font-size="12" fill="#14146B">219 · 36.7%</text>
+<rect x="370" y="128" width="400" height="24" rx="3" fill="#FFFFFF"/>
+<rect x="370" y="128" width="147" height="24" rx="3" fill="#000000"/>
+<text x="527" y="145" font-size="12" fill="#000000">219 · 36.7%</text>
 <text x="32" y="193" font-size="13" font-family="system-ui, -apple-system, sans-serif">At least one of the two doors open</text>
-<rect x="370" y="176" width="400" height="24" rx="3" fill="#E6E6FA"/>
+<rect x="370" y="176" width="400" height="24" rx="3" fill="#FFFFFF"/>
 <rect x="370" y="176" width="327" height="24" rx="3" fill="#1414E6"/>
-<text x="707" y="193" font-size="12" fill="#14146B">487 · 81.7%</text>
+<text x="707" y="193" font-size="12" fill="#000000">487 · 81.7%</text>
 <text x="32" y="241" font-size="13" font-family="system-ui, -apple-system, sans-serif">Both doors closed</text>
-<rect x="370" y="224" width="400" height="24" rx="3" fill="#E6E6FA"/>
-<rect x="370" y="224" width="73" height="24" rx="3" fill="#2E2E9E"/>
-<text x="453" y="241" font-size="12" fill="#14146B">109 · 18.3%</text>
+<rect x="370" y="224" width="400" height="24" rx="3" fill="#FFFFFF"/>
+<rect x="370" y="224" width="73" height="24" rx="3" fill="#000000"/>
+<text x="453" y="241" font-size="12" fill="#000000">109 · 18.3%</text>
 <text x="32" y="289" font-size="13" font-family="system-ui, -apple-system, sans-serif">Pay-by-wire sectors: at least one door</text>
-<rect x="370" y="272" width="400" height="24" rx="3" fill="#E6E6FA"/>
+<rect x="370" y="272" width="400" height="24" rx="3" fill="#FFFFFF"/>
 <rect x="370" y="272" width="350" height="24" rx="3" fill="#1414E6"/>
-<text x="600" y="289" font-size="12" fill="#F2F2F5">112 of 128 · 87.5%</text>
-<line x1="32" y1="320" x2="888" y2="320" stroke="#D6D6F5" stroke-width="1"/>
-<text x="32" y="342" font-size="11" fill="#2E2E9E">* Upper bound: other DNS owner, not proven criminal. A hacked real mailbox (door 3) can't be seen from outside</text>
-<text x="32" y="360" font-size="11" fill="#2E2E9E">and passes every email check. Only a phone call to a number you already had closes all three. Source: omona.tech</text>
+<text x="600" y="289" font-size="12" fill="#FFFFFF">112 of 128 · 87.5%</text>
+<line x1="32" y1="320" x2="888" y2="320" stroke="#1414E6" stroke-width="1"/>
+<text x="32" y="342" font-size="11" fill="#000000">* Upper bound: other DNS owner, not proven criminal. A hacked real mailbox (door 3) can't be seen from outside</text>
+<text x="32" y="360" font-size="11" fill="#000000">and passes every email check. Only a phone call to a number you already had closes all three. Source: omona.tech</text>
 </g></svg>
