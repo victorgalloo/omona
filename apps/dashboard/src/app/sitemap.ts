@@ -161,6 +161,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['/seguridad/autorizacion', '/en/security/authorization'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          'es-US': `${baseUrl}/seguridad/autorizacion`,
+          'es-MX': `${baseUrl}/seguridad/autorizacion`,
+          'en-US': `${baseUrl}/en/security/authorization`,
+          en: `${baseUrl}/en/security/authorization`,
+          'x-default': `${baseUrl}/seguridad/autorizacion`,
+        },
+      },
+    })),
     ...['/verificador-registro-spf', '/en/spf-record-checker'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

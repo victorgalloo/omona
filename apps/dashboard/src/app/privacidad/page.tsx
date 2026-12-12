@@ -18,7 +18,7 @@ export default function PrivacidadPage() {
       <main className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
         <p className="eyebrow">Legal · privacidad</p>
         <h1 className="text-heading-lg mb-4 text-obsidian">Política de Privacidad</h1>
-        <p className="text-base text-muted mb-12">Última actualización: 4 de diciembre de 2026</p>
+        <p className="text-base text-muted mb-12">Última actualización: 12 de diciembre de 2026</p>
 
         <div className="space-y-10 text-muted-foreground text-body leading-[1.6]">
           <section>
@@ -30,6 +30,7 @@ export default function PrivacidadPage() {
               <li><strong className="text-foreground">Datos de leads:</strong> información de contacto, empresa, puntuación de lead, notas y campos personalizados que ingreses.</li>
               <li><strong className="text-foreground">Datos de uso:</strong> interacciones con el dashboard, configuraciones del agente IA, registros de actividad.</li>
               <li id="solicitudes"><strong className="text-foreground">Solicitudes desde el sitio:</strong> cuando pides un producto o servicio en omona.tech (por ejemplo, un kit), guardamos el correo, el dominio y los datos que escribes en el formulario, el país de la conexión y una huella cifrada de tu dirección IP (para limitar abusos). Solo se usan para contestarte y darte lo que pediste; no te inscribimos en listas de correo. Si te apuntas a la lista de espera de un curso (omona.tech/cursos), guardamos además tu nombre, el WhatsApp si lo das y lo que escribas, y solo te escribimos para avisarte de ese curso; te das de baja cuando quieras contestando «baja». Se guardan en Cloudflare y el aviso nos llega por Resend. Se conservan hasta dos años; pide que se borren antes escribiendo a <span className="text-obsidian font-semibold">victor@omona.tech</span>.</li>
+              <li id="autorizaciones"><strong className="text-foreground">Autorizaciones de revisión de seguridad:</strong> cuando firmas en omona.tech/seguridad/autorizacion guardamos lo mínimo para probar tu firma: nombre, cargo, empresa, correo, dominio, sistemas y fechas que autorizas, contacto, la IP y el navegador al firmar y al confirmar, y una foto pública de tu dominio (servidores de nombres, correo, direcciones y emisor del certificado). Vive en la cuenta de Cloudflare de Omona; el correo de confirmación sale por Resend. Si no confirmas, se borra a los 7 días; si confirmas, se guarda 12 meses después del fin de tu ventana como evidencia del trabajo y del alcance, y no se edita. Puedes retirar la autorización escribiendo a victor@omona.tech.</li>
               <li><strong className="text-foreground">Datos del dispositivo:</strong> tipo de navegador, sistema operativo, dirección IP y tokens de notificaciones push.</li>
             </ul>
           </section>

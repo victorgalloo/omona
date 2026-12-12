@@ -1,0 +1,3 @@
+# Prueba de dominio de las autorizaciones de Omona (https://omona.tech/seguridad/autorizacion)
+# Una línea por folio; folio de prueba propio de Omona (12-dic-2026):
+omona-autorizacion=OMN-20261212-AJ4RLC

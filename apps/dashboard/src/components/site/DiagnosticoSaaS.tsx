@@ -80,7 +80,8 @@ const COPY = {
 export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 'es' | 'en'; showScopeLink?: boolean }) {
   const t = COPY[lang];
   const [dominio, setDominio] = useState('');
-  const [autorizado, setAutorizado] = useState(true);
+  // Desmarcada de fábrica: la API la usa como permiso para leer /.env y /.git/HEAD del dominio (12-dic-2026).
+  const [autorizado, setAutorizado] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<Resultado | null>(null);
@@ -152,7 +153,8 @@ export function DiagnosticoSaaS({ lang = 'es', showScopeLink = true }: { lang?: 
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-stone lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap">
           <span>{lang === 'en' ? 'Try example:' : 'Probar ejemplo:'}</span>
-          {['omona.tech', 'ushcc.com'].map((ej) => (
+          {/* Solo el dominio propio: el ejemplo marca la casilla por quien visita, y eso solo vale para omona.tech. */}
+          {['omona.tech'].map((ej) => (
             <button
               key={ej}
               type="button"

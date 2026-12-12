@@ -296,6 +296,11 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                   </a>
                 </div>
                 <p className="mt-4">
+                  <Link href={lang === 'es' ? '/seguridad/autorizacion' : '/en/security/authorization'} className="liga font-semibold">
+                    {lang === 'es' ? 'Autoriza en línea una revisión profunda: firmas con tu nombre y confirmas desde tu correo →' : 'Authorize an in-depth review online: sign with your name and confirm from your email →'}
+                  </Link>
+                </p>
+                <p className="mt-2">
                   <Link href="/blog/ciberseguridad-negocios-latinos-estados-unidos" className="liga">
                     {t.pillarLabel}
                   </Link>
