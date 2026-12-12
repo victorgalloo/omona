@@ -30,9 +30,13 @@ export function BandaEquipo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           ))}
         </div>
         <Talento lang={lang} solo={solo} />
-        <p className="mt-4 text-base text-black">
+        <p className="mt-4 max-w-[72ch] text-pretty text-base text-black">
           {/* Con el renglón «El equipo viene de» el aviso de logos se queda corto: va el que cubre las dos cosas. */}
-          {TALENTO.length ? RENGLON_TALENTO[lang].aviso : t.aviso}
+          {(TALENTO.length ? RENGLON_TALENTO[lang].aviso : t.aviso).split(/(?<=\.) /).map((f) => (
+            <span key={f} className="block">
+              {f}
+            </span>
+          ))}
         </p>
       </div>
     </section>
