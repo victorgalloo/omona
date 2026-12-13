@@ -9,6 +9,7 @@
  * aquí, cambian la portada y la imagen en el mismo despliegue.
  */
 import { whatsappHref } from './whatsapp';
+import { agenda, OFERTA } from './oferta';
 
 export const HERO_EYEBROW = 'Negocios latinos en EE. UU. · ES + EN';
 
@@ -380,54 +381,97 @@ export const HERO_SEG_EN = {
   boton: 'Check my business free',
 } as const;
 
-/** d) Qué hacemos, en tres pasos. El #2 lleva el único precio (el publicado del kit). */
-export type Paso = { rotulo: string; titular: string; frase: string; precio?: string; boton: { label: string; href: string } };
-export const PASOS: { es: { rotulo: string; titular: string; pasos: Paso[] }; en: { pasos: Paso[] } } = {
+/**
+ * ══ Oferta para startups (Victor, 12-dic-2026 20:33–20:42) ══════════════════════════════════════════════════════
+ * «Construye nuestra oferta en base a este video ejemplo» → «Nop ármalo para startups. Y precios No, será por
+ * cotización el cta es agendar videollamada» → «No digas días». Versión 3 aprobada, de dónde sale cada pieza:
+ * `~/.hermes/omona/copy/oferta-escalera-1212.md`. Reglas: para quien funda o dirige la tecnología de una startup; sin
+ * precios (se cotiza después de la videollamada); sin días ni plazos; el número es «4 frentes»; UN llamado, agendar
+ * la videollamada (encabezado, menú y cierre de la portada y de /seguridad). El verificador gratis se queda como opción
+ * secundaria, bajo los pasos (`#verificador` en la portada, `#diagnostico` en /seguridad).
+ * Titular: tanda de 5 con mecanismos distintos y 3 lectores a ciegas (repo de diseño, `pruebas/lectores-titular-12*.json`):
+ * «Ciberseguridad para startups.» ganó leído con su bajada (13 contra 12 y 11): se entiende en 5 s qué es y para quién
+ * y no repite nada; «…, sin frenar a tu equipo.» repetía la bajada y «¿Por dónde pueden entrar a tu startup?» tarda en
+ * decir qué se vende.
+ */
+export { CALENDLY, agenda, OFERTA } from './oferta';
+
+/** La prueba al lado de los pasos (una, con fuente y liga) y la credencial. Cita en el informe del 10-dic, §1 punto 8. */
+export const PRUEBA_OFERTA = {
   es: {
-    rotulo: 'Pasos',
-    titular: 'Qué hacemos, en tres pasos.',
+    rotulo: 'El riesgo',
+    frase: 'Una llave de IA robada dejó más de 100,000 dólares en cargos fraudulentos en un solo día.',
+    fuente: 'Mandiant y Google Threat Intelligence · 2\u2011nov\u20112026',
+    credencial: 'Omona cuenta con el apoyo de AWS for Startups y de NVIDIA Inception.',
+  },
+  en: {
+    rotulo: 'The risk',
+    frase: 'One stolen AI key ran up over $100,000 in fraudulent charges in a single day.',
+    fuente: 'Mandiant and Google Threat Intelligence · Nov 2, 2026',
+    credencial: 'Omona is supported by AWS for Startups and NVIDIA Inception.',
+  },
+  href: 'https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models',
+} as const;
+
+/**
+ * d) Los pasos de la oferta para startups (portada con rótulo y h2; /seguridad · /en/security sin encabezado). Sin
+ * precios ni plazos: la cotización llega después del #1. El #2 es la autorización en línea que ya existe (su texto no
+ * cambia aquí). `liga`, una liga de texto. En la portada el llamado va bajo los cuatro (`Pasos`), no dentro del #1:
+ * a 1440 el botón no cabía en un renglón en el cartel; en /seguridad no se repite (el del héroe está justo arriba).
+ */
+export type Paso = { rotulo: string; titular: string; frase: string; boton?: { label: string; href: string }; liga?: { label: string; href: string } };
+export const PASOS: { es: { rotulo: string; titular: string; nota: string; pasos: Paso[] }; en: { nota: string; pasos: Paso[] } } = {
+  es: {
+    rotulo: 'Cómo empezamos',
+    titular: 'Qué hacemos, en cuatro pasos.',
+    nota: 'La cotización llega después de la videollamada, con lo que quieras revisar.',
     pasos: [
       {
         rotulo: '#1 · Gratis',
-        titular: 'Revisión gratis de tu página y tu correo',
-        frase: '9 candados que cualquiera ve desde fuera, en segundos.',
-        boton: { label: 'Revisa mi negocio', href: '#verificador' },
+        titular: 'Videollamada gratis',
+        frase: 'Te enseñamos lo que cualquiera ve de tu startup desde fuera.',
       },
       {
-        rotulo: '#2 · Kit',
-        titular: 'Tus pagos seguros',
-        frase: 'Frena el correo falso que se hace pasar por ti o tu proveedor para desviar un pago.',
-        precio: 'USD 199 una vez',
-        boton: { label: 'Ver el kit', href: '/kit-anti-desvio-pagos' },
+        rotulo: '#2 · Tu firma',
+        titular: 'Firmas la autorización',
+        frase: 'Firmas en línea qué sistemas revisamos. Sin tu firma no empieza.',
+        liga: { label: 'Ver cómo se firma', href: '/seguridad/autorizacion' },
       },
       {
         rotulo: '#3 · A fondo',
-        titular: 'Revisión profunda con tu firma',
-        frase: 'Firmas en línea qué sistemas revisamos y en qué fechas. Sin tu firma no empieza.',
-        boton: { label: 'Ver cómo se firma', href: '/seguridad/autorizacion' },
+        titular: 'Revisamos los 4 frentes',
+        frase: 'Tu código, tu nube, tu correo y tus agentes de IA, sin tocar producción.',
+      },
+      {
+        rotulo: '#4 · Reporte',
+        titular: 'Recibes el reporte',
+        frase: 'Cada hallazgo, qué tan grave es y cómo arreglarlo.',
       },
     ],
   },
   en: {
+    nota: 'The quote comes after the video call, based on what you want reviewed.',
     pasos: [
       {
         rotulo: '#1 · Free',
-        titular: 'Free check of your website and email',
-        frase: '9 locks anyone can see from the outside, in seconds.',
-        boton: { label: 'Check my business', href: '#diagnostico' },
+        titular: 'Free video call',
+        frase: 'We show you what anyone can see of your startup from the outside.',
       },
       {
-        rotulo: '#2 · Kit',
-        titular: 'Wire Fraud Protection Kit',
-        frase: 'Stop the fake email that poses as you or your vendor to redirect a payment.',
-        precio: 'USD 199 once',
-        boton: { label: 'See the kit', href: '/en/wire-fraud-protection-kit' },
+        rotulo: '#2 · You sign',
+        titular: 'You sign the authorization',
+        frase: 'You sign online which systems we review. Without your signature, nothing starts.',
+        liga: { label: 'See how to sign', href: '/en/security/authorization' },
       },
       {
         rotulo: '#3 · In depth',
-        titular: 'Deep review with your signature',
-        frase: 'You sign online which systems we review and on which dates. Without your signature, nothing starts.',
-        boton: { label: 'See how to sign', href: '/en/security/authorization' },
+        titular: 'We review the 4 fronts',
+        frase: 'Your code, your cloud, your email and your AI agents, without touching production.',
+      },
+      {
+        rotulo: '#4 · Report',
+        titular: 'You get the report',
+        frase: 'Each finding, how serious it is and how to fix it.',
       },
     ],
   },
@@ -482,14 +526,18 @@ export const OPERAMOS = {
   plegado: 'Cómo trabajan, paso a paso',
 } as const;
 
-/** g) Cierre: el lema literal (`LEMA.es`) como titular y un solo botón al campo del héroe. */
+/** g) Cierre: el lema literal (`LEMA.es`) como titular y un solo botón: agendar la videollamada (corrida 12). */
 export const CIERRE_SEG = {
   rotulo: 'Omona',
   titular: LEMA.es,
-  boton: { label: 'Revisa mi negocio gratis', href: '#verificador' },
+  boton: { label: 'Agenda tu videollamada', href: agenda('cierre') },
 } as const;
 
-/** Metadatos de la portada (`app/page.tsx`). */
+/**
+ * Metadatos de la portada. Corrida 12: NO cambian (llevan palabras que ya se rastrean); la propuesta para startups
+ * queda como pendiente en el repo de diseño (`resumen-whatsapp-12.md`).
+ * (`app/page.tsx`).
+ */
 export const PORTADA_TITLE = 'Ciberseguridad para tu negocio: revisión defensiva gratis';
 export const PORTADA_DESC =
   'Omona hace ciberseguridad para negocios: revisión defensiva gratis de tu dominio, kit contra pagos desviados y revisión profunda con tu firma.';
@@ -507,7 +555,7 @@ export const ALT_IMAGEN = `Omona: ${HERO_SEG.rotulo}. ${HERO_SEG.titular} ${HERO
 const DIBUJO_IMAGEN = 'trama-tres-tintas-2026-12-12';
 export function versionImagen(): string {
   const base = JSON.stringify([
-    DIBUJO_IMAGEN, HERO_SEG, PASOS, CIFRAS, OPERAMOS, PROFUNDO, CIERRE_SEG, PORTADA_TITLE, PORTADA_DESC,
+    DIBUJO_IMAGEN, HERO_SEG, OFERTA, PASOS, CIFRAS, OPERAMOS, PROFUNDO, CIERRE_SEG, PORTADA_TITLE, PORTADA_DESC,
     HERO_EYEBROW, HERO_FRASES, HERO_GIROS_INTRO, HERO_PLANES, HERO_SUB, PRODUCTOS, process.env.VERCEL_GIT_COMMIT_SHA ?? '',
   ]);
   let h = 0x811c9dc5; // FNV-1a de 32 bits: sin dependencias, igual en Node y en edge

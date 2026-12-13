@@ -22,6 +22,8 @@ import {
   BOTON,
   CASO_FRANJA,
   CIERRE_SEG,
+  OFERTA,
+  agenda,
   CIFRAS,
   HERO_SEG,
   OPERAMOS,
@@ -681,7 +683,6 @@ function Defensa() {
               protocolo de llamada antes de pagar
             </>
           ),
-          dato: 'USD 199 una vez',
         },
       ]}
     />
@@ -879,10 +880,27 @@ export function Heroe() {
       <div className="relative xl:flex xl:min-h-[clamp(640px,50vw,740px)] xl:items-center">
         <Wrap className="pt-[clamp(32px,4vw,64px)] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-center lg:gap-x-8 xl:block xl:pb-[clamp(40px,4vw,64px)]">
           <div className="relative z-10 min-w-0 xl:max-w-[640px]">
-            <p className="sello rotulo-blanco">{HERO_SEG.rotulo}</p>
-            <h1 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[0.9] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{HERO_SEG.titular}</h1>
-            <div className="mt-[clamp(18px,2vw,28px)] max-w-[600px]">
-              <DiagnosticoSaaS lang="es" id="verificador" campo frase={HERO_SEG.frase} boton={HERO_SEG.boton} pie={HERO_SEG.pie} />
+            {/* Corrida 12 (oferta para startups, Victor 12-dic-2026 20:42): titular, bajada con los 4 frentes, UN botón
+                (agendar la videollamada) y, bajo él, el paso sin riesgo y la liga al verificador gratis, que bajó a la
+                banda de los pasos (`#verificador`). Textos en `OFERTA` (lib/portada.ts). */}
+            <p className="sello rotulo-blanco">{OFERTA.es.rotulo}</p>
+            <h1 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[0.9] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{OFERTA.es.titular}</h1>
+            <div className="mt-[clamp(18px,2vw,28px)] max-w-[560px]">
+              <p id="oferta-bajada" className="text-pretty text-sub leading-[1.4] text-white [text-shadow:0_1px_12px_#000]">
+                {OFERTA.es.bajada}
+              </p>
+              <p className="mt-6">
+                <a href={agenda('encabezado')} className="btn-fill" data-cta="agenda-encabezado">
+                  {OFERTA.es.boton}
+                </a>
+              </p>
+              <p className="mt-3 text-pretty text-base leading-[1.5] text-white [text-shadow:0_1px_12px_#000]">{OFERTA.es.riesgo}</p>
+              <p className="mt-4 text-base leading-[1.5] text-white [text-shadow:0_1px_12px_#000]">
+                {OFERTA.es.verificador.pregunta}{' '}
+                <a href="#verificador" className="liga">
+                  {OFERTA.es.verificador.liga}
+                </a>
+              </p>
             </div>
           </div>
           {/* Después del texto en el DOM: en celular queda bajo el campo. */}
@@ -1653,7 +1671,7 @@ const PAGOS: { href: string; label: string }[] = [
   { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
   { href: '/verificador-registro-spf', label: 'Registro SPF, gratis' },
   { href: '/verificador-cabeceras-seguridad', label: 'Cabeceras de seguridad, gratis' },
-  { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos, USD 199' },
+  { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos' },
   { href: '/seguridad', label: 'Qué cubrimos' },
 ];
 
@@ -1789,7 +1807,7 @@ export function Cierre() {
           {CIERRE_SEG.titular}
         </h2>
         <p className="mt-10">
-          <a href={CIERRE_SEG.boton.href} className="btn-fill">
+          <a href={CIERRE_SEG.boton.href} className="btn-fill" data-cta="agenda-cierre">
             {CIERRE_SEG.boton.label}
           </a>
         </p>

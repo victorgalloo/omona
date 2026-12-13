@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../shared/Logo';
+import { OFERTA, agenda } from '@/lib/oferta';
 
 /**
  * La barra (DESIGN_SYSTEM.md). La usan la portada, el blog, /open-source,
@@ -52,7 +53,7 @@ const LINKS = {
  * cierre. Las demás páginas siguen con la barra completa.
  */
 const LINKS_PORTADA = LINKS.es.map((l) => (l.href.startsWith('/#') ? { ...l, href: l.href.slice(1) } : l));
-const BOTON_PORTADA = 'Revisa mi negocio gratis'; // = HERO_SEG.boton de lib/portada.ts
+const BOTON_PORTADA = 'Revisa mi negocio gratis'; // = HERO_SEG.boton de lib/portada.ts (páginas fuera de la oferta)
 
 const AGENDA_MAILTO =
   'mailto:victor@omona.tech?subject=Agendar%20revisi%C3%B3n%20de%20arquitectura%20y%20agentes%20IA%20%E2%80%94%20Omona';
@@ -62,8 +63,13 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || '/';
   const links = portada ? LINKS_PORTADA : LINKS[lang];
-  const botonHref = portada ? '#verificador' : lang === 'en' ? '/en/security#diagnostico' : '/#verificador';
-  const botonTexto = lang === 'en' && !portada ? 'Check your business' : BOTON_PORTADA;
+  // Corrida 12 (oferta para startups): en la portada y en /seguridad · /en/security el botón es el único llamado,
+  // agendar la videollamada (Calendly, con el bloque «menu» en la liga). Las demás páginas siguen igual.
+  const oferta = portada || pathname === '/seguridad' || pathname === '/en/security';
+  const botonHref = oferta
+    ? agenda(lang === 'en' ? 'menu-en' : portada ? 'menu' : 'menu-seguridad')
+    : lang === 'en' ? '/en/security#diagnostico' : '/#verificador';
+  const botonTexto = oferta ? OFERTA[lang].boton : lang === 'en' ? 'Check your business' : BOTON_PORTADA;
   const activo = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
@@ -92,7 +98,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
         </div>
 
         <div className="hidden shrink-0 items-center gap-5 xl:flex">
-          {lang === 'en' && (
+          {lang === 'en' && !oferta && (
             <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[3px] py-2 text-base font-medium text-obsidian decoration-electrico decoration-1 underline-offset-[6px] hover:underline">
               {lang === 'en' ? 'Book review' : 'Agendar llamada'}
             </a>
@@ -134,7 +140,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
             <Link href={botonHref} onClick={() => setOpen(false)} className="btn-fill w-full">
               {botonTexto}
             </Link>
-            {lang === 'en' && (
+            {lang === 'en' && !oferta && (
               <a href={AGENDA_MAILTO} className="btn-ghost w-full">
                 {lang === 'en' ? 'Book review' : 'Agendar llamada'}
               </a>

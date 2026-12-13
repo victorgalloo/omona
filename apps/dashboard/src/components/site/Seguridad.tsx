@@ -21,9 +21,8 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow, ArteCandado } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import { NOMBRE_LEGAL, REDES } from '@/lib/perfil';
-import { HERO_SEG, HERO_SEG_EN } from '@/lib/portada';
+import { HERO_SEG, HERO_SEG_EN, OFERTA, agenda } from '@/lib/portada';
 import ossData from '../../../data/oss/oss.json';
-import { DiagnosticoSaaS } from './DiagnosticoSaaS';
 import { Pasos } from './Pasos';
 
 type Lang = 'es' | 'en';
@@ -39,8 +38,8 @@ const T = {
     path: '/seguridad',
     other: { href: '/en/security', label: 'English (US)' },
     eyebrow: 'Seguridad · Revisión defensiva',
-    h1: 'Ciberseguridad para tu negocio, en tres pasos.',
-    sub: 'Revisamos tu correo, tu dominio, tus cuentas y tus agentes de IA (cada uno, un programa que hace tareas por ti), y te decimos qué cerrar primero. Solo trabajo defensivo, sobre lo que es tuyo y con tu permiso por escrito.',
+    h1: 'Ciberseguridad para startups, en cuatro pasos.',
+    sub: 'Sabrás por dónde pueden entrar a tu startup antes de que lo sepa alguien más. Revisamos 4 frentes: tu código, tu nube, tu correo y tus agentes de IA, sin frenar a tu equipo ni tocar producción. Solo trabajo defensivo, sobre lo que es tuyo y con tu permiso por escrito.',
     status: 'Servicio nuevo: todavía no hay proyectos con clientes.',
     campo: { frase: HERO_SEG.frase, boton: HERO_SEG.boton },
     pillarLabel: 'Leer guía pilar para negocios latinos en EE. UU. (ACH, FTC Safeguards, Cyber Insurance e IA) →',
@@ -127,8 +126,8 @@ const T = {
     path: '/en/security',
     other: { href: '/seguridad', label: 'Español (EE. UU.)' },
     eyebrow: 'Security · Defensive review',
-    h1: 'Cybersecurity for your business, in three steps.',
-    sub: 'We review your email, your domain, your accounts and your AI agents (each one a program that does tasks for you), and tell you what to lock down first. Defensive work only, on systems you own, with your written permission.',
+    h1: 'Cybersecurity for startups, in four steps.',
+    sub: 'Know where someone could get into your startup before anyone else does. We review 4 fronts: your code, your cloud, your email and your AI agents, without slowing your team down or touching production. Defensive work only, on systems you own, with your written permission.',
     status: 'New service: there are no customer engagements yet.',
     campo: { frase: HERO_SEG_EN.frase, boton: HERO_SEG_EN.boton },
     pillarLabel: 'Read our cybersecurity guide for US Hispanic small businesses (in Spanish) →',
@@ -303,14 +302,25 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                 <h1 className="mt-2 max-w-[16ch] text-balance text-[length:clamp(56px,7.4vw,112px)] !leading-[0.92] text-white">{t.h1}</h1>
                 <p className="mt-6 max-w-[58ch] text-pretty text-sub leading-[1.4] text-white">{t.sub}</p>
                 <p className="mt-4 max-w-[58ch] text-pretty text-base leading-[1.5] text-white">{t.status}</p>
-                <div className="mt-8 max-w-[640px]">
-                  <DiagnosticoSaaS lang={lang} showScopeLink={false} campo frase={t.campo.frase} boton={t.campo.boton} />
-                </div>
+                {/* Corrida 12: UN botón (agendar la videollamada), el paso sin riesgo y la liga al verificador gratis, que
+                    bajó bajo los pasos (`#diagnostico`). */}
+                <p className="mt-8">
+                  <a href={agenda(lang === 'en' ? 'seguridad-en-encabezado' : 'seguridad-encabezado')} className="btn-fill" data-cta="agenda-encabezado">
+                    {OFERTA[lang].boton}
+                  </a>
+                </p>
+                <p className="mt-3 max-w-[58ch] text-pretty text-base leading-[1.5] text-white">{OFERTA[lang].riesgo}</p>
+                <p className="mt-4 text-base leading-[1.5] text-white">
+                  {OFERTA[lang].verificador.pregunta}{' '}
+                  <a href="#diagnostico" className="liga">
+                    {OFERTA[lang].verificador.liga}
+                  </a>
+                </p>
               </div>
               <ArteCandado tono="banda" />
             </div>
             <div className="mt-[clamp(40px,5vw,64px)]">
-              <Pasos lang={lang} encabezado={false} anclaCampo="#diagnostico" />
+              <Pasos lang={lang} encabezado={false} verificador="diagnostico" />
             </div>
           </Wrap>
         </header>
@@ -441,6 +451,11 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
               <div className="tarjeta-blanca self-start p-6 lg:-mt-6">
                 <h2 className="text-heading">{t.contactH}</h2>
                 <p className="mt-3 text-base leading-[1.5] text-obsidian">{t.contactP}</p>
+                <p className="mt-4">
+                  <a href={agenda(lang === 'en' ? 'seguridad-en-cierre' : 'seguridad-cierre')} className="btn-fill" data-cta="agenda-cierre">
+                    {OFERTA[lang].boton}
+                  </a>
+                </p>
                 <p className="mt-4 text-base leading-[1.5] text-obsidian">
                   {NOMBRE_LEGAL}
                   <br />

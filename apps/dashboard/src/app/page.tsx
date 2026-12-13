@@ -100,7 +100,8 @@ const jsonLdGraph = {
  *      marcas         la tira de logos con su aviso, aparte, en papel
  *      profundo       (corrida 6) «Empleados digitales que llegan tan profundo como tú quieras.» con el iceberg, a
  *                     sangre: cielo blanco, mar negro; en el mar, «Lo que ya operamos» (#operamos) y botón a #todo
- *   d. pasos          tres carteles eléctricos: gratis, kit y revisión con firma (#pasos)
+ *   d. pasos          (corrida 12) cuatro carteles de la oferta para startups, la prueba y el verificador gratis
+ *                     (#pasos, #verificador)
  *   e. cifras         por qué ahora, en noche
  *   f. operamos       (sin encabezado: vive en el mar del iceberg) planes (#planes), todo lo que ya funciona (#todo),
  *                     el investigador (#investigar) y el plegado
@@ -124,7 +125,7 @@ export default function LandingPage() {
         <BandaEquipo />
         <TiraMarcas aviso />
         <Profundo />
-        <Pasos />
+        <Pasos verificador="verificador" />
         <Cifras />
         <Operamos />
         <Cierre />
