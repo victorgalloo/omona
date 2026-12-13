@@ -1,3 +1,4 @@
+import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
@@ -256,7 +257,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                 <ul className="mt-3 divide-y text-base">
                   {t.metodo.map((m) => <li key={m} className="py-2">{m}</li>)}
                   <li className="py-2">
-                    {t.correccion} <a href={`mailto:${CORREO_CORRECCIONES}`} className="liga">{CORREO_CORRECCIONES}</a> · <a href="/datos/avisos" className="liga">{t.avisos}</a> · <Link href="/privacidad" className="liga">{t.privacidad}</Link>
+                    {t.correccion} <CorreoTexto correo={CORREO_CORRECCIONES} /> · <a href="/datos/avisos" className="liga">{t.avisos}</a> · <Link href="/privacidad" className="liga">{t.privacidad}</Link>
                   </li>
                 </ul>
               </div>

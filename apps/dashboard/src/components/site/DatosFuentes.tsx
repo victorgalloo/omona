@@ -1,3 +1,4 @@
+import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
@@ -19,7 +20,7 @@ function Pie() {
       <Wrap>
         <p className="max-w-[70ch] text-base text-white">
           Solo empresas e instituciones, nunca personas físicas. No sustituye a la fuente oficial: confirma ahí antes de
-          decidir. ¿Hay un error? <a href={`mailto:${CORREO_CORRECCIONES}`} className="liga">{CORREO_CORRECCIONES}</a> ·{' '}
+          decidir. ¿Hay un error? <CorreoTexto correo={CORREO_CORRECCIONES} /> ·{' '}
           <a href="/datos/avisos" className="liga">avisos y correcciones</a>
         </p>
         <p className="mt-6"><Link href="/datos" className="btn-fill inline-flex h-12 items-center px-8">Buscar una empresa</Link></p>

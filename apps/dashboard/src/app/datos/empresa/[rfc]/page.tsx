@@ -1,3 +1,4 @@
+import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -81,7 +82,7 @@ export default async function Page({ params }: { params: { rfc: string } }) {
   const explica = ficha.explica;
   const correccion = (
     <p className="text-[15px]">
-      <strong>¿Es tu empresa y hay un error?</strong> Escríbenos a <a href={`mailto:${CORREO_CORRECCIONES}`} className="liga">{CORREO_CORRECCIONES}</a> o
+      <strong>¿Es tu empresa y hay un error?</strong> Escríbenos a <CorreoTexto correo={CORREO_CORRECCIONES} /> o
       lee <a href="/datos/avisos" className="liga">avisos y correcciones</a>.
     </p>
   );

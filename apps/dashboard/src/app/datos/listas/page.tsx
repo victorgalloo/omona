@@ -1,3 +1,4 @@
+import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
@@ -44,7 +45,7 @@ export default function Page() {
                 </ul>
               </div>
             ))}
-            <p className="mt-10 max-w-[70ch] text-[15px]">No estar en una lista no prueba nada, y estar puede haber cambiado después del corte. ¿Es tu empresa y hay un error? <a href="mailto:hola@omona.tech" className="liga">hola@omona.tech</a> · <a href="/datos/avisos" className="liga">avisos y correcciones</a>.</p>
+            <p className="mt-10 max-w-[70ch] text-[15px]">No estar en una lista no prueba nada, y estar puede haber cambiado después del corte. ¿Es tu empresa y hay un error? <CorreoTexto correo="hola@omona.tech" /> · <a href="/datos/avisos" className="liga">avisos y correcciones</a>.</p>
           </Wrap>
         </section>
       </main>

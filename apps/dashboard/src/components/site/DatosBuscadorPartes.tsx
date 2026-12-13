@@ -1,4 +1,5 @@
 'use client';
+import { CorreoTexto } from '@/components/site/CorreoTexto';
 /**
  * Datos MX · piezas de la búsqueda de empresas: panel de filtros (acordeón con casillas y conteos), ficha lateral y
  * CSV. Estructura de un buscador de empresas B2B; colores y letra del sistema «Trama» (blanco, negro, eléctrico).
@@ -152,7 +153,7 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
       <div className="border-t border-electrico p-4 text-[12px] leading-[1.45]">
         {e.rfc && <p className="mb-2 text-[14px]"><a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} className="liga font-semibold">{t.completa} →</a></p>}
         <p>{t.nota}</p>
-        <p className="mt-1">{t.error} <a href="mailto:hola@omona.tech" className="liga">hola@omona.tech</a> · <a href="/datos/avisos" className="liga">{t.avisos}</a></p>
+        <p className="mt-1">{t.error} <CorreoTexto correo="hola@omona.tech" /> · <a href="/datos/avisos" className="liga">{t.avisos}</a></p>
       </div>
     </aside>
   );
