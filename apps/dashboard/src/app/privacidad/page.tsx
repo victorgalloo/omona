@@ -18,7 +18,7 @@ export default function PrivacidadPage() {
       <main className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
         <p className="eyebrow">Legal · privacidad</p>
         <h1 className="text-heading-lg mb-4 text-obsidian">Política de Privacidad</h1>
-        <p className="text-base text-muted mb-12">Última actualización: 12 de diciembre de 2026</p>
+        <p className="text-base text-muted mb-12">Última actualización: 13 de diciembre de 2026</p>
 
         <div className="space-y-10 text-muted-foreground text-body leading-[1.6]">
           <section>
@@ -66,7 +66,7 @@ export default function PrivacidadPage() {
               <li><strong className="text-foreground">Resend:</strong> para envío de correos electrónicos de notificación.</li>
               <li><strong className="text-foreground">Cloudflare:</strong> para guardar las solicitudes que llegan desde el sitio.</li>
               <li><strong className="text-foreground">Stripe:</strong> para cobrar con tarjeta cuando pagas un producto en el sitio. El pago se hace en la página de Stripe: recibe tu correo, tu nombre y los datos de tu tarjeta. Nosotros no vemos ni guardamos el número de tu tarjeta; solo recibimos el aviso de que el pago se hizo, con tu correo, el producto y el monto.</li>
-              <li><strong className="text-foreground">Analítica web (Google Analytics, PostHog):</strong> para medir de forma agregada las visitas al sitio público (páginas vistas, país, dispositivo, origen de la visita y si se usó una herramienta o se envió una solicitud, sin lo que escribiste en ella). Sin señales publicitarias ni personalización de anuncios; el panel de la plataforma no se mide con Google Analytics.</li>
+              <li><strong className="text-foreground">Analítica web (Google Analytics):</strong> para medir de forma agregada las visitas al sitio público (páginas vistas, país, dispositivo, origen de la visita y si se usó una herramienta o se envió una solicitud, sin lo que escribiste en ella). Sin señales publicitarias ni personalización de anuncios; el panel de la plataforma no se mide con Google Analytics.</li>
               <li><strong className="text-foreground">Apple Push Notification Service (APNs):</strong> para notificaciones push en dispositivos iOS.</li>
               <li><strong className="text-foreground">Autoridades legales:</strong> cuando sea requerido por ley.</li>
             </ul>
@@ -110,7 +110,13 @@ export default function PrivacidadPage() {
           </section>
 
           <section>
-            <h2 className="text-sub font-semibold text-foreground mb-3">11. Rastreo y publicidad</h2>
+            <h2 id="medicion" className="scroll-mt-24 text-sub font-semibold text-foreground mb-3">11. Rastreo y publicidad</h2>
+            <p className="mb-3">PostHog (Estados Unidos) es opcional y está separado de Google Analytics. Si eliges «Solo medición», usamos un identificador aleatorio temporal, sin vincularlo a una cuenta, para entender qué páginas públicas visitas, en qué enlaces haces clic, hasta dónde bajas y dónde sales. Si aceptas también la grabación, PostHog puede reproducir tus clics y desplazamientos sobre un esquema de bloques enmascarados. No es un video de tu pantalla. No enviamos texto, imágenes, formularios, búsquedas, parámetros, trazas de red ni consola. Quedan fuera el acceso, el panel, los pagos y las herramientas con información sensible.</p>
+            <p className="mb-3">No activamos PostHog sin permiso. Guardamos solo tu elección de privacidad en este navegador hasta que la cambies o borres los datos del sitio. En «Ajustes de privacidad» puedes pasar a «Solo medición» o «Rechazar todo» sin perder acceso. Retirar el permiso detiene la captura futura, no borra lo ya enviado. Para consultas o solicitudes de eliminación: victor@omona.tech.</p>
+            <div lang="en" id="privacy" className="mb-3 scroll-mt-24">
+              <h3 className="font-semibold">Optional analytics and session replay</h3>
+              <p>PostHog (US) is separate from Google Analytics. We only start it with your permission. Analytics uses a temporary random ID, not your account, to measure public pages, link clicks, scrolling and exits. Optional recording replays clicks and scrolling on a masked outline, not a screen video. We exclude text, images, forms, searches, URL parameters, network logs, console output, sign-in, dashboards, payments and sensitive tools. We store your preference in this browser until you change it or clear site data. Choose “Analytics only” or “Reject all” in Privacy settings at any time without losing access. This stops future collection, not past processing. For questions or deletion requests: victor@omona.tech.</p>
+            </div>
             <p>Omona no rastrea tu actividad en otras apps o sitios web. No utilizamos identificadores publicitarios (IDFA) ni participamos en redes publicitarias. No vendemos ni compartimos tus datos con fines publicitarios de terceros.</p>
           </section>
 

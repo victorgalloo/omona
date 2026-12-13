@@ -7,7 +7,6 @@ import { toast } from 'sonner';
 import { Header } from '@/components/shared/Header';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { usePostHog } from 'posthog-js/react';
 import { api } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { formatRelativeTime } from '@/lib/utils';
@@ -31,7 +30,6 @@ export default function HandoffPage() {
   const [handoffs, setHandoffs] = useState<Handoff[]>([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const posthog = usePostHog();
 
   const fetchHandoffs = useCallback(async () => {
     try {
@@ -68,7 +66,6 @@ export default function HandoffPage() {
   const handleAccept = async (handoff: Handoff) => {
     try {
       await api.post(`/api/handoffs/${handoff.id}/accept`);
-      posthog?.capture('handoff_accepted', { conversation_id: handoff.conversation_id });
       toast.success('Handoff aceptado');
       router.push(`/inbox?conversation=${handoff.conversation_id}`);
     } catch {
@@ -79,7 +76,6 @@ export default function HandoffPage() {
   const handleResolve = async (handoff: Handoff) => {
     try {
       await api.post(`/api/handoffs/${handoff.id}/resolve`);
-      posthog?.capture('handoff_resolved', { conversation_id: handoff.conversation_id });
       fetchHandoffs();
     } catch {
       // Handle error

@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { usePostHog } from 'posthog-js/react';
 import { supabase } from '@/lib/supabase';
 import { api } from '@/lib/api';
 import { TrialExpired } from './TrialExpired';
@@ -83,7 +82,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   const [tutorialViews, setTutorialViews] = useState<number | null>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const posthog = usePostHog();
 
   // La verificación sólo necesita la ruta con la que se montó, para el
   // early-exit de /onboarding. Tenerla en las dependencias del efecto hacía
@@ -108,7 +106,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         // Skip onboarding check if we're already on the onboarding page
         if (pathnameRef.current === '/onboarding') {
           if (!cancelled) {
-            posthog?.identify(session.user.id, { email: session.user.email });
             setAuthenticated(true);
             setLoading(false);
           }
@@ -116,7 +113,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         }
 
         // Check onboarding status and trial — fail open (don't trap users on errors)
-        let profileData: { role?: string; organization_id?: string } = {};
         try {
           const { data: profile, error } = await supabase
             .from('profiles')
@@ -128,7 +124,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 
           // Set user role from profile
           if (!error && profile?.role) {
-            profileData = { role: profile.role, organization_id: profile.organization_id ?? undefined };
             if (!cancelled) setUserRole(profile.role as UserRole);
           }
 
@@ -149,7 +144,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
                 // Invite was auto-accepted — skip onboarding
                 if (freshProfile.role && !cancelled) setUserRole(freshProfile.role as UserRole);
                 if (!cancelled) {
-                  posthog?.identify(session.user.id, { email: session.user.email, role: freshProfile.role, org_id: freshProfile.organization_id });
                   setAuthenticated(true);
                   setLoading(false);
                 }
@@ -185,8 +179,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
                 const trialEnd = new Date(org.trial_ends_at);
                 if (trialEnd < new Date()) {
                   if (!cancelled) {
-                    posthog?.identify(session.user.id, { email: session.user.email, role: profile?.role, org_id: profile?.organization_id, plan: org.plan });
-                    posthog?.capture('trial_expired_shown');
                     setTrialExpired(true);
                     setLoading(false);
                   }
@@ -202,11 +194,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         }
 
         if (!cancelled) {
-          posthog?.identify(session.user.id, {
-            email: session.user.email,
-            role: profileData.role,
-            org_id: profileData.organization_id,
-          });
           setAuthenticated(true);
           setLoading(false);
         }
@@ -220,7 +207,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!session || event === 'SIGNED_OUT') {
-        posthog?.reset();
         setAuthenticated(false);
         setTrialExpired(false);
         router.replace('/login');
@@ -232,7 +218,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     // pathname NO va aquí a propósito: se lee por ref (ver arriba). Incluirlo
     // reejecutaba las consultas de sesión en cada cambio de pantalla.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router, posthog]);
+  }, [router]);
 
   if (loading) {
     return (

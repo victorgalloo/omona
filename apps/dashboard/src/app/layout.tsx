@@ -3,7 +3,6 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { Toaster } from 'sonner';
 import { PHProvider } from '@/components/providers/PostHogProvider';
-import { PostHogPageView } from '@/components/providers/PostHogPageView';
 import { GoogleAnalytics } from '@/components/providers/GoogleAnalytics';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
@@ -86,8 +85,7 @@ export default function RootLayout({
         <ThemeScript />
         <GoogleAnalytics />
         <LanguageProvider>
-        <PHProvider>
-          <PostHogPageView />
+          <PHProvider />
           {children}
           <BotonWhatsApp />
           <Toaster
@@ -101,7 +99,6 @@ export default function RootLayout({
               },
             }}
           />
-        </PHProvider>
         </LanguageProvider>
       </body>
     </html>

@@ -4,7 +4,6 @@ import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, GripVertical } from 'lucide-react';
 import { Header } from '@/components/shared/Header';
-import { usePostHog } from 'posthog-js/react';
 import { api } from '@/lib/api';
 
 interface Lead {
@@ -37,7 +36,6 @@ export default function PipelinePage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [dragId, setDragId] = useState<string | null>(null);
-  const posthog = usePostHog();
 
   useEffect(() => {
     api.get<{ data: Lead[] }>('/api/leads')
@@ -57,17 +55,15 @@ export default function PipelinePage() {
     setDragId(null);
     if (!leadId) return;
 
-    const fromStatus = leads.find(l => l.id === leadId)?.status;
     // Optimistic update
     setLeads(prev => prev.map(l => l.id === leadId ? { ...l, status: newStatus } : l));
     try {
       await api.patch(`/api/leads/${leadId}`, { status: newStatus });
-      posthog?.capture('lead_stage_changed', { lead_id: leadId, from_stage: fromStatus, to_stage: newStatus });
     } catch {
       // Revert on error
       api.get<{ data: Lead[] }>('/api/leads').then(res => setLeads(res.data));
     }
-  }, [leads, posthog]);
+  }, [leads]);
 
   const handleDragOver = (e: React.DragEvent) => e.preventDefault();
 

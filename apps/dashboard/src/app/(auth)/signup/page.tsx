@@ -4,7 +4,6 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, Loader2, Eye, EyeOff, Mail } from 'lucide-react';
-import { usePostHog } from 'posthog-js/react';
 import { useAuth } from '@/hooks/useAuth';
 import { Logo } from '../../../components/shared/Logo';
 
@@ -31,7 +30,6 @@ function SignupContent() {
   const { signUp } = useAuth();
   const searchParams = useSearchParams();
   const next = searchParams.get('next') ?? undefined;
-  const posthog = usePostHog();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +41,6 @@ function SignupContent() {
     setLoading(true);
     try {
       await signUp(email, password, fullName, next);
-      posthog?.capture('signed_up', { method: 'email' });
       setConfirmationSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error al crear la cuenta');

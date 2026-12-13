@@ -7,7 +7,6 @@ import {
   Bot, Sparkles, SendHorizontal, Check, MessageSquare,
   Briefcase, Package, Sliders, Zap, Smartphone,
 } from 'lucide-react';
-import { usePostHog } from 'posthog-js/react';
 import { api } from '@/lib/api';
 import { StepChooseChannel } from '@/components/onboarding/StepChooseChannel';
 
@@ -47,7 +46,6 @@ const STEPS = [
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const posthog = usePostHog();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState('');
@@ -164,7 +162,6 @@ export default function OnboardingPage() {
     setLoading(true);
     try {
       await api.post('/api/onboarding/save', config);
-      posthog?.capture('onboarding_completed');
       // Server marks onboarding_completed=true in DB
       // Use replace so AuthGuard doesn't redirect back
       router.replace('/inbox');
@@ -513,7 +510,6 @@ export default function OnboardingPage() {
           
           {step < STEPS.length - 1 ? (
             <button onClick={() => {
-              posthog?.capture('onboarding_step_completed', { step, step_name: STEPS[step].id });
               setStep(step + 1);
             }}
               className="flex items-center gap-1.5 rounded-xl bg-accent-green px-5 py-2.5 text-sm font-medium text-background hover:bg-surface-2 transition-colors">

@@ -71,10 +71,8 @@ const nextConfig = {
   // Datos MX (fase B): las páginas de empresa, los listados y /datos/sitemap.xml leen data/datos-mx/empresas del disco.
   experimental: { outputFileTracingIncludes: { '/datos/**': ['./data/datos-mx/empresas/**'] } },
   trailingSlash: false,
-  // PostHog está configurado con api_host: '/ingest' (PostHogProvider.tsx) para
-  // que los eventos salgan del propio dominio y no los bloqueen los ad-blockers.
-  // Ese proxy nunca existió: cada evento hacía 308 → 404, así que la analítica
-  // jamás registró nada y además se pagaban dos viajes de red fallidos.
+  // visitaPublica usa /ingest/i/v0/e y /ingest/s sin barra final, sin cookies
+  // ni Referer. Conservar la ruta de assets, sin cargar autocaptura del SDK.
   //
   // A propósito NO se activa skipTrailingSlashRedirect, aunque la documentación
   // de PostHog lo sugiera: es una bandera global que apagaría la redirección de

@@ -6,7 +6,6 @@ import { Header } from '@/components/shared/Header';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { usePostHog } from 'posthog-js/react';
 import { api } from '@/lib/api';
 
 type Filter = 'all' | 'new' | 'qualified';
@@ -57,7 +56,6 @@ export default function BroadcastPage() {
   const [campaña, setCampaña] = useState<Campaña | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const posthog = usePostHog();
 
   // Cuántas personas van a recibir esto. Antes no se veía por ningún lado:
   // se mandaba a ciegas y el número sólo aparecía al terminar.
@@ -106,7 +104,6 @@ export default function BroadcastPage() {
         filter,
         template: elegida ? { name: elegida.name, language: elegida.language } : undefined,
       });
-      posthog?.capture('broadcast_sent', { recipient_count: res.total, filter });
       setCampaña({ id: res.campaign_id, status: 'running', total: res.total, sent: 0, failed: 0 });
       seguir(res.campaign_id);
     } catch {

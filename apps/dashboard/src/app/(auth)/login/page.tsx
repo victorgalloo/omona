@@ -4,7 +4,6 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
-import { usePostHog } from 'posthog-js/react';
 import { useAuth } from '@/hooks/useAuth';
 import { Logo } from '../../../components/shared/Logo';
 
@@ -26,7 +25,6 @@ function LoginContent() {
   const [error, setError]       = useState('');
   const [loading, setLoading]   = useState(false);
   const { signIn } = useAuth();
-  const posthog = usePostHog();
   const router      = useRouter();
   const searchParams = useSearchParams();
   const confirmed   = searchParams.get('confirmed') === 'true';
@@ -39,7 +37,6 @@ function LoginContent() {
     setLoading(true);
     try {
       await signIn(email, password);
-      posthog?.capture('signed_in', { method: 'email' });
       router.push(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error al iniciar sesión');

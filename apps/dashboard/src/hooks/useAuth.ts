@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { User, Session } from '@supabase/supabase-js';
-import posthog from 'posthog-js';
 import { supabase } from '@/lib/supabase';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
@@ -30,21 +29,12 @@ export function useAuth() {
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
+      (_event, session) => {
         setState({
           user: session?.user ?? null,
           session,
           loading: false,
         });
-        if (session?.user) {
-          posthog.identify(session.user.id, {
-            email: session.user.email,
-            name: session.user.user_metadata?.full_name,
-            created_at: session.user.created_at,
-          });
-        } else if (event === 'SIGNED_OUT') {
-          posthog.reset();
-        }
       }
     );
 
@@ -52,15 +42,8 @@ export function useAuth() {
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    if (data.user) {
-      posthog.identify(data.user.id, {
-        email: data.user.email,
-        name: data.user.user_metadata?.full_name,
-        created_at: data.user.created_at,
-      });
-    }
   }, []);
 
   const signUp = useCallback(async (email: string, password: string, fullName: string, next?: string) => {
@@ -76,7 +59,6 @@ export function useAuth() {
   const signOut = useCallback(async () => {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
-    // posthog.reset() is called in onAuthStateChange on SIGNED_OUT
   }, []);
 
   const resetPassword = useCallback(async (email: string) => {
