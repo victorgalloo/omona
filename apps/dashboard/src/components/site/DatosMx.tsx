@@ -48,6 +48,7 @@ export const T = {
     ],
     correccion: '¿Es tu empresa y hay un error? Escríbenos a',
     avisos: 'avisos y correcciones',
+    privacidad: 'aviso de privacidad',
     resH: (q: string) => `Empresas: «${q}»`,
     subCorto: 'Lo que publican el SAT, el INEGI, Profeco, Compras MX y otras fuentes oficiales, agrupado por empresa. Da clic en un renglón para ver cada dato con su institución, su fecha de corte y su liga oficial.',
     cifrasH: 'El servicio hoy',
@@ -94,6 +95,7 @@ export const T = {
     ],
     correccion: 'Is it your company and something is wrong? Write to',
     avisos: 'notices and corrections',
+    privacidad: 'privacy notice',
     resH: (q: string) => `Companies: “${q}”`,
     subCorto: 'What SAT, INEGI, Profeco, Compras MX and other official sources publish, grouped by company. Click a row to see each fact with its institution, cut-off date and official link.',
     cifrasH: 'The service today',
@@ -138,6 +140,8 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
   const tot = totales(lista);
   const metas = metasDe(lista);
   const inicial = q ? await buscarEmpresas(q, metas) : null;
+  // Si el Worker no contestó, error: Next no guarda la página y la siguiente visita vuelve a intentar.
+  if (inicial?.tipo === 'error') throw new Error('Datos MX: el Worker no contestó');
   const mcp = `${DATOS}/mcp`;
   const INSTITUCIONES = [...new Set((lista?.fuentes || []).map((f) => f.institucion.split(/ [—(·]/)[0].trim()))].slice(0, 12);
   const ld = {
@@ -244,7 +248,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                 <ul className="mt-3 divide-y text-base">
                   {t.metodo.map((m) => <li key={m} className="py-2">{m}</li>)}
                   <li className="py-2">
-                    {t.correccion} <a href={`mailto:${CORREO_CORRECCIONES}`} className="liga">{CORREO_CORRECCIONES}</a> · <a href="/datos/avisos" className="liga">{t.avisos}</a>
+                    {t.correccion} <a href={`mailto:${CORREO_CORRECCIONES}`} className="liga">{CORREO_CORRECCIONES}</a> · <a href="/datos/avisos" className="liga">{t.avisos}</a> · <Link href="/privacidad" className="liga">{t.privacidad}</Link>
                   </li>
                 </ul>
               </div>
