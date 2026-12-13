@@ -60,6 +60,11 @@ export async function GET() {
   L.push(`- Background: finance before sales and AI (BanBajío, Globant, GBM, then SuperLeads). Started in tech at Globant (joined via Walmeric, the lead-management firm Globant acquired), where he was trained on Google Ads, Meta Ads and LinkedIn Ads. AMIB Figura III; EBC; Harvard CS50. Details: ${REDES.web}`);
   L.push(`- Knows about: ${KNOWS_ABOUT.join(', ')}.`);
 
+  h(`Datos MX (${BASE}/datos · English: ${BASE}/en/data)`);
+  L.push('- Free directory of public data on Mexican companies and institutions, built and run by Omona: search by company name or 12-character RFC and get what official sources publish (SAT, INEGI, Profeco, Compras MX, Secretaría de Economía, CNBV and more), each fact with its institution, cut-off date and official link.');
+  L.push('- Companies and institutions only (legal entities); never individuals: 13-character RFCs are not stored. It does not replace the official source; not being listed proves nothing.');
+  L.push(`- For agents: MCP connector ${BASE}/datos/mcp (5 tools), REST ${BASE}/datos/v1/ (empresa, buscar, fuentes), OpenAPI ${BASE}/datos/openapi.json, guide ${BASE}/datos/llms.txt. Source directory: ${BASE}/datos/fuentes. Corrections: hola@omona.tech.`);
+
   h(`Knowledge base (${BASE}/en/knowledge · Spanish: ${BASE}/conocimiento)`);
   const vin = (vs: Vineta[], d: number) => {
     for (const v of vs) {

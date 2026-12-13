@@ -1,5 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { getNotas, notaLanguages } from '@/lib/notas';
+import fuentesDatos from '../../data/datos-mx/fuentes.json';
+
+/** Slugs de las fuentes de Datos MX en línea (data/datos-mx/fuentes.json, copia de /datos/v1/fuentes). */
+const FUENTES_DATOS: string[] = fuentesDatos.slugs;
 
 export const dynamic = 'force-static';
 
@@ -610,6 +614,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
+    })),
+    // Datos MX (12-dic-2026): buscador ES/EN y directorio de fuentes. Las páginas por empresa entran por tandas aparte.
+    ...['/datos', '/en/data'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'es-MX': `${baseUrl}/datos`,
+          'es-US': `${baseUrl}/datos`,
+          'en-US': `${baseUrl}/en/data`,
+          en: `${baseUrl}/en/data`,
+          'x-default': `${baseUrl}/datos`,
+        },
+      },
+    })),
+    ...['', ...FUENTES_DATOS.map((s) => `/${s}`)].map((s) => ({
+      url: `${baseUrl}/datos/fuentes${s}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: s ? 0.6 : 0.8,
     })),
     { url: `${baseUrl}/now`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },

@@ -87,8 +87,24 @@ const nextConfig = {
   // Sin middleware: las páginas siguen siendo estáticas.
   async rewrites() {
     const pideMarkdown = [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }];
+    // Datos MX (12-dic-2026): la interfaz para programas sale por omona.tech/datos hacia el Worker de Omona; las
+    // páginas (/datos, /datos/fuentes) son de Next. Una búsqueda ?q= se sirve desde /datos/buscar/[q] (ISR por
+    // búsqueda). Van antes de las de Markdown para que una petición de programa nunca caiga en /md.
+    const DATOS_WORKER = 'https://omona-datos-mx.victor-3aa.workers.dev';
+    const conQ = [{ type: 'query', key: 'q', value: '(?<q>.+)' }];
+    const datosMx = [
+      { source: '/datos', has: conQ, destination: '/datos/buscar/:q' },
+      { source: '/en/data', has: conQ, destination: '/en/data/buscar/:q' },
+      { source: '/datos/v1/:ruta*', destination: `${DATOS_WORKER}/v1/:ruta*` },
+      { source: '/datos/mcp', destination: `${DATOS_WORKER}/mcp` },
+      { source: '/datos/openapi.json', destination: `${DATOS_WORKER}/openapi.json` },
+      { source: '/datos/llms.txt', destination: `${DATOS_WORKER}/llms.txt` },
+      { source: '/datos/avisos', destination: `${DATOS_WORKER}/avisos` },
+      { source: '/datos/d/:ruta*', destination: `${DATOS_WORKER}/d/:ruta*` },
+    ];
     return {
       beforeFiles: [
+        ...datosMx,
         { source: '/', has: pideMarkdown, destination: '/md' },
         { source: '/:ruta((?!_next/|api/|ingest/|mcp(?:/|$)|md/|md$)[^.]+)', has: pideMarkdown, destination: '/md/:ruta' },
       ],

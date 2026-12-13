@@ -36,6 +36,8 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
     links: [
       { href: '/open-source', label: 'Open source' },
       { href: '/en/open-source', label: 'Open source (EN)' },
+      { href: '/datos', label: 'Datos MX' },
+      { href: '/en/data', label: 'Datos MX (EN)' },
       { href: '/now', label: 'Ahora' },
       { href: '/conocimiento', label: 'Conocimiento' },
       { href: '/en/knowledge', label: 'Knowledge (EN)' },

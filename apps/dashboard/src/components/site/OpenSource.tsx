@@ -305,6 +305,16 @@ export function OssPage({ lang }: { lang: Lang }) {
                       </p>
                     </li>
                   ))}
+                  <li className="ring-card p-4">
+                    <a href={lang === 'es' ? '/datos' : '/en/data'} className="liga break-words text-base">
+                      Datos MX
+                    </a>
+                    <p className="mt-3 text-base leading-[1.5] text-charcoal">
+                      {lang === 'es'
+                        ? 'Datos públicos de México sobre empresas, de fuentes oficiales, con buscador, API y conector MCP gratis.'
+                        : 'Public data on Mexican companies from official sources, with search, API and a free MCP connector.'}
+                    </p>
+                  </li>
                 </ul>
               </div>
             </div>
