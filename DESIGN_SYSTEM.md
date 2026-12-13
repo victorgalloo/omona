@@ -7,7 +7,7 @@
 **Tres tintas «brillantes»: blanco, negro y azul eléctrico** (corrida 6, 12-dic-2026). Victor, 16:50: «jugar
 con blanco brillante y negro brillante y ese azul brillante». Bandas enteras a sangre que se alternan con
 contraste duro (blanco ↔ negro ↔ eléctrico), paneles planos que se separan por cambio de fondo, radios
-mínimos, un marco fino eléctrico alrededor de la ventana, filetes punteados en listas e índices, botones
+mínimos (sin marco de ventana desde la corrida 9), filetes punteados en listas e índices, botones
 rectangulares sólidos en MAYÚSCULAS, rótulos chicos en mayúsculas con «//» y numeración «#1, #2…»,
 titulares enormes condensados de interletrado apretado y arte en trama de 1 bit a dos tintas. La jerarquía
 sale del tamaño de la letra y del cambio de banda, nunca de grises, sombras ni degradados. Cambiaron las
@@ -31,7 +31,7 @@ Tres tintas puras. Todo token viejo vale una de ellas:
 |---|---|---|
 | `--papel`, `--superficie`, `--lavanda-clara`, `--hoja` → `lienzo`, `paper`, `white`, `bruma`, `escarcha` | `#FFFFFF` | fondo de toda página, bandas blancas, campos, paneles de resultado |
 | `--tinta`, `--noche`, `--meta` → `tinta`, `obsidian`, `azul`, `charcoal`, `black`, `noche`, `grafito`, `stone`… | `#000000` | texto de cuerpo y h1 sobre blanco; bandas negras (`.panel-noche`); barra de aviso; metadatos |
-| `--electrico` → `electrico`, `--banda`, `--linea`, `linea`, `hair`, `border` | `#1414E6` | bandas eléctricas (`.banda`), botones, h2 de sección sobre blanco, ligas, rótulos «//», marco, toda línea de 1 px sobre blanco |
+| `--electrico` → `electrico`, `--banda`, `--linea`, `linea`, `hair`, `border` | `#1414E6` | bandas eléctricas (`.banda`), botones, h2 de sección sobre blanco, ligas, rótulos «//», toda línea de 1 px sobre blanco (salvo el filete de la barra, en noche) |
 | `--lavanda`, `--lavanda-meta` → `lavanda`, `lavanda-meta`, `acero`, `ceniza` | `#FFFFFF` | (alias) rótulos, bordes y metadatos sobre negro y sobre eléctrico: van en blanco |
 
 El lavanda `#D6D6F5` solo sobrevive DENTRO del arte en trama (dos tintas de un grabado o un retrato), nunca
@@ -108,9 +108,9 @@ Tres familias OFL, self-hosted por `next/font` y variables, cargadas en `app/lay
 - **Filetes punteados**: los divisores ENTRE renglones de listas, índices, tablas y menús (`divide-y`, los
   `border-t/b` internos de listas, el pie) van en `dotted` eléctrico (`globals.css` lo pone en `.md` sobre
   `ul/ol/dl > li/div` y `divide-*`). Los contornos de paneles, tarjetas y campos siguen sólidos.
-- **Marco**: `body::after` fijo, `inset: 0`, borde 3 px eléctrico (2 px bajo 640 px), `pointer-events: none`,
-  z 60: encima del contenido, de la barra y del botón de WhatsApp (que vive a 16–24 px de la orilla y no lo
-  toca). Con un diálogo abierto (`[role=dialog]`, `[aria-modal]`) el marco se quita.
+- **Sin marco de ventana** (corrida 9, Victor: «hay un cuadro azul raro»): el `body::after` eléctrico alrededor de la
+  ventana se retiró; no se repone. La barra (`LandingNav`) cierra con un filete de 1 px en NOCHE (no eléctrico): sobre
+  la banda negra del encabezado se funde, sobre blanco separa sin color.
 - Max-width 1280 px (`Wrap`), relleno lateral 24 px (48 desde `lg`). Entre secciones `--section-gap`
   (72 px celular, 112 px escritorio en la portada): del contenido de una sección al de la siguiente hay UNA
   separación. Si las dos comparten fondo, la de abajo la pone entera; si cambia el fondo, cada lado pone la

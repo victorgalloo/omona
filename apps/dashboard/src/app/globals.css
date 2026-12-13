@@ -850,25 +850,8 @@ body {
   font-size: 16px;
 }
 
-/* ── Marco: borde eléctrico fijo alrededor de la ventana (3 px; 2 px bajo 640). No recibe clics; queda encima del
-   contenido, de la barra y del botón de WhatsApp (z 50; el botón vive a 16–24 px de la orilla, el marco no lo toca).
-   Debajo de los diálogos: los que van a z 50 dejarían el marco encima, así que con un diálogo abierto el marco se
-   quita; la paleta de comandos (z 100) ya va encima. ── */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  border: 3px solid var(--electrico);
-}
-@media (max-width: 639px) {
-  body::after { border-width: 2px; }
-}
-body:has([role='dialog'], [role='alertdialog'], [aria-modal='true'])::after { display: none; }
-@media print {
-  body::after { display: none; }
-}
+/* ── Marco retirado (corrida 9, Victor, 12-dic-2026 18:54: «hay un cuadro azul raro»): el `body::after` fijo con borde
+   eléctrico alrededor de la ventana se leía en el iPhone como un contorno que cruzaba al David. No se repone. ── */
 
 /* Cifras de tabla parejas en todo el sitio público. */
 .md :is(table, dl, .tabular-nums) { font-variant-numeric: tabular-nums; }

@@ -67,7 +67,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
   const activo = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 border-b border-linea bg-paper">
+    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 border-b border-noche bg-paper">
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-6 lg:px-12">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[3px]" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>

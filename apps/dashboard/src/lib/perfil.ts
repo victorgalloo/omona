@@ -398,7 +398,7 @@ export const RENGLON_TALENTO = {
  * ══ Protagonistas de la portada de ciberseguridad (12-dic-2026) ══════════════════════════════════════════════════
  * Victor: «el giro a ciberseguridad Pepe y yo de protagonistas junto con las credenciales». Textos LITERALES de
  * `.encargo/textos.md`. De Pepe (Ing. Juan José Cardona; sin el apodo en lo publicado) SOLO se sabe: ingeniero · trabaja
- * en Grupo Bimbo, en el área de datos e inteligencia artificial · especialidad Databricks. Sin cargo en Omona, años, títulos ni certificados. Lo pinta
+ * en Grupo Bimbo, en el área de datos e inteligencia artificial · especialidad Databricks · cofundador de Omona (corrida 9). Sin años, títulos ni certificados. Lo pinta
  * `components/site/Protagonistas.tsx`.
  */
 
@@ -438,9 +438,10 @@ export const PROTAGONISTAS = {
     },
     {
       id: 'pepe',
-      rotulo: '#2 · Ingeniero',
+      // Corrida 9 (Victor, 12-dic-2026 18:54: «Pepe no es solo ingeniero si no co fundador»): cofundador de Omona.
+      rotulo: '#2 · Cofundador',
       nombre: 'Ing. Juan José Cardona',
-      oficio: 'Trabaja en Grupo Bimbo, en el área de datos e inteligencia artificial.',
+      oficio: 'Cofundador de Omona. Trabaja en Grupo Bimbo, en el área de datos e inteligencia artificial.',
       trayectoria: 'Grupo Bimbo',
       especialidad: 'Databricks',
       // Corrida 6 (12-dic-2026): la foto que mandó Victor (captura de una historia; la cara mide ~54 px), en la misma

@@ -67,7 +67,11 @@ export const ORG = {
   logo: `${BASE}/logo-mark.png`,
   description:
     'AI agents that run the commercial process of Hispanic-owned businesses in the United States, in Spanish and English: getting found on Google and AI assistants, first response in under 60 seconds, follow-up and human handoff with deterministic guardrails. Also defensive cybersecurity (BEC/wire fraud, FTC Safeguards) and open-source engineering.',
-  founder: PERSON_REF,
+  // Corrida 9 (Victor, 12-dic-2026 18:54): Juan José Cardona es cofundador de Omona. Sin más datos que los publicados.
+  founder: [
+    PERSON_REF,
+    { '@type': 'Person', name: 'Juan José Cardona', honorificPrefix: 'Ing.', jobTitle: 'Co-founder of Omona', knowsAbout: ['Databricks', 'Data and artificial intelligence'] },
+  ],
   areaServed: [
     { '@type': 'Country', name: 'United States', identifier: 'US' },
     { '@type': 'Country', name: 'Mexico', identifier: 'MX' },
