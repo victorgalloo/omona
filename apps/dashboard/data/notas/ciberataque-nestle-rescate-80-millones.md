@@ -25,7 +25,7 @@ imageAlt: Pasillo angosto de cajas de seguridad que termina en una puerta oscura
 
 El domingo 6 de diciembre, un grupo de atacantes dijo que había robado datos de Nestlé.
 
-Amenazó con publicarlos si no le pagaban. El jueves 10, Nestlé confirmó el ataque en un comunicado.
+Amenazó con publicarlos si no le pagaban. El jueves 10, Nestlé publicó un comunicado.
 
 **Nestlé confirmó que entraron a sus datos. No confirmó el rescate.**
 
@@ -46,7 +46,7 @@ No ha dicho quién fue, a cuántos afecta, cómo entraron ni si le pidieron dine
 
 ## ¿Qué dicen los atacantes?
 
-Esto lo dicen ellos, según los sitios que siguen estos casos y la agencia AFP. **Nadie lo ha comprobado:**
+Esto lo dicen ellos, según los sitios que siguen estos casos y la agencia AFP. **Nestlé no lo ha confirmado:**
 
 - Que se llevaron 360 mil archivos, unos 51 gigabytes.
 - Que piden 80 millones de dólares en criptomonedas para no publicarlos.
@@ -79,9 +79,9 @@ O sea: cualquiera puede mandar un correo que parece salir de ellos. ([Cómo lo m
 
 ![Las 3 cosas que revisar esta semana en tu negocio.](/blog/ciberataque-nestle-rescate-80-millones/tres-cosas-que-revisar.png)
 
-**¿Quieres ver tu negocio como lo ve un extraño?** Entra a [omona.tech/seguridad](/seguridad) y toca «Revisa mi negocio gratis».
+La revisión mira solo lo que cualquiera ve desde fuera: no tocamos tus sistemas.
 
-Revisamos gratis 9 candados que cualquiera ve desde fuera. Solo leemos lo público: no tocamos tus sistemas.
+**Que no te tome por sorpresa. [Agenda hoy tu revisión de seguridad gratis](/seguridad):** omona.tech/seguridad
 
 ## Fuentes
 
