@@ -35,6 +35,6 @@ export function GET() {
   const L: string[] = ['User-Agent: *', 'Allow: /', ...PRIVADAS.map((p) => `Disallow: ${p}`)];
   L.push('Content-Signal: search=yes, ai-input=yes, ai-train=yes', '');
   for (const ua of RASTREADORES_IA) L.push(`User-Agent: ${ua}`, 'Allow: /', '');
-  L.push(`Sitemap: ${baseUrl}/sitemap.xml`, '');
+  L.push(`Sitemap: ${baseUrl}/sitemap.xml`, `Sitemap: ${baseUrl}/datos/sitemap.xml`, '');
   return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain' } });
 }

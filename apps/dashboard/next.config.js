@@ -68,6 +68,8 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
   poweredByHeader: false,
+  // Datos MX (fase B): las páginas de empresa, los listados y /datos/sitemap.xml leen data/datos-mx/empresas del disco.
+  experimental: { outputFileTracingIncludes: { '/datos/**': ['./data/datos-mx/empresas/**'] } },
   trailingSlash: false,
   // PostHog está configurado con api_host: '/ingest' (PostHogProvider.tsx) para
   // que los eventos salgan del propio dominio y no los bloqueen los ad-blockers.

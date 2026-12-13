@@ -62,9 +62,9 @@ function Esqueleto() {
   );
 }
 
-export function DatosBuscador({ lang, inicial, metas, base }: { lang: Lang; inicial: Resultado | null; metas: Record<string, FuenteMeta>; base: string }) {
+export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, nota }: { lang: Lang; inicial: Resultado | null; metas: Record<string, FuenteMeta>; base: string; porInicial?: 25 | 50 | 100; nota?: string }) {
   const u = UI[lang], tx = TX[lang];
-  const [est, setEst] = useState<Estado>({ q: inicial?.q || '', f: VACIO, orden: null, pagina: 1, por: 25 });
+  const [est, setEst] = useState<Estado>({ q: inicial?.q || '', f: VACIO, orden: null, pagina: 1, por: porInicial });
   const [texto, setTexto] = useState(inicial?.q || '');
   const [res, setRes] = useState<Resultado | null>(inicial);
   const [cargando, setCargando] = useState(false);
@@ -93,6 +93,7 @@ export function DatosBuscador({ lang, inicial, metas, base }: { lang: Lang; inic
     sp.forEach((v, k) => { (o[k] ||= []).push(v); });
     const e = leerEstado(o);
     if (!e.q && inicial?.q) e.q = inicial.q;
+    if (!sp.has('por')) e.por = porInicial;
     setEst(e); setTexto(e.q);
     if (e.q && e.q !== inicial?.q) buscar(e.q);
     listo.current = true;
@@ -171,6 +172,7 @@ export function DatosBuscador({ lang, inicial, metas, base }: { lang: Lang; inic
             <p className="font-mono" data-conteo>
               {cargando ? '…' : <><strong>{lista.length ? `${(pag - 1) * est.por + 1} – ${(pag - 1) * est.por + vista.length}` : '0'}</strong> {u.de} <strong>{lista.length.toLocaleString('es-MX')}</strong> {u.empresas}</>}
               {!cargando && res && res.leidos > 0 && <span className="ml-2 hidden sm:inline">{u.leidos(res.leidos, res.total_aprox, res.parcial)}</span>}
+              {!cargando && nota && res === inicial && <span className="ml-2" data-nota>{nota}</span>}
             </p>
           </div>
 
@@ -288,7 +290,10 @@ function Renglon({ e, metas, marcada, marcar, abrir, activa }: { e: Empresa; met
         <input type="checkbox" aria-label={e.nombre} checked={marcada} onChange={() => marcar(e.id)} className="h-[14px] w-[14px] accent-[#1414E6]" />
       </td>
       <th scope="row" className="sticky left-10 z-10 min-w-[240px] max-w-[300px] bg-paper px-2 text-left font-normal">
-        <span className="flex items-center gap-2"><Inicial n={e.nombre} /><span className={`truncate font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</span></span>
+        <span className="flex items-center gap-2"><Inicial n={e.nombre} />{e.rfc ? (
+          <a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} onClick={(ev) => { if (!ev.metaKey && !ev.ctrlKey && !ev.shiftKey && ev.button === 0) { ev.preventDefault(); } }}
+            className={`truncate font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</a>
+        ) : <span className={`truncate font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</span>}</span>
       </th>
       <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.rfc || <Raya />}</td>
       <td className="max-w-[190px] px-2">{e.situaciones[0] ? <span className="flex items-center gap-1"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="font-mono text-[11px]">+{e.situaciones.length - 1}</span>}</span> : <Raya />}</td>

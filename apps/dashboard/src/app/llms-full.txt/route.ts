@@ -64,6 +64,7 @@ export async function GET() {
   L.push('- Free directory of public data on Mexican companies and institutions, built and run by Omona: search by company name or 12-character RFC and get what official sources publish (SAT, INEGI, Profeco, Compras MX, Secretaría de Economía, CNBV and more), each fact with its institution, cut-off date and official link.');
   L.push('- Companies and institutions only (legal entities); never individuals: 13-character RFCs are not stored. It does not replace the official source; not being listed proves nothing.');
   L.push(`- For agents: MCP connector ${BASE}/datos/mcp (5 tools), REST ${BASE}/datos/v1/ (empresa, buscar, fuentes), OpenAPI ${BASE}/datos/openapi.json, guide ${BASE}/datos/llms.txt. Source directory: ${BASE}/datos/fuentes. Corrections: hola@omona.tech.`);
+  L.push(`- One page per company (Spanish): ${BASE}/datos/empresa/<RFC> — what each official source publishes about that legal entity (SAT art. 69-B list status and dates, SAT art. 69 lists, federal contracts in ComprasMX, SAT registries), in the source's exact words, with cut-off date and official link. Browsable lists by status, source and state: ${BASE}/datos/listas. Sitemap: ${BASE}/datos/sitemap.xml.`);
 
   h(`Knowledge base (${BASE}/en/knowledge · Spanish: ${BASE}/conocimiento)`);
   const vin = (vs: Vineta[], d: number) => {

@@ -16,7 +16,7 @@ export const TX = {
     ficha: 'Ficha de la empresa', rfc: 'RFC', situacion: 'Situación', estado: 'Estado', fuentes: 'Aparece en', corte: 'corte', oficial: 'liga oficial',
     fuenteLiga: 'ficha de la fuente', nota: 'No estar en una lista no prueba nada, y estar puede haber cambiado después del corte. Confirma en la liga oficial antes de decidir.',
     error: '¿Es tu empresa y hay un error?', avisos: 'avisos y correcciones', sinDato: 'Sin dato en las fuentes leídas',
-    coincidencia: 'Coincidencia por nombre: revisa que sea la misma empresa.',
+    coincidencia: 'Coincidencia por nombre: revisa que sea la misma empresa.', completa: 'Ver la página completa de la empresa',
   },
   en: {
     filtros: 'Filters', limpiar: 'Clear all', buscarEn: 'Search in', buscarCorto: 'Search…', activos: (n: number) => `${n} active`,
@@ -25,7 +25,7 @@ export const TX = {
     ficha: 'Company record', rfc: 'RFC', situacion: 'Status', estado: 'State', fuentes: 'Appears in', corte: 'cut-off', oficial: 'official link',
     fuenteLiga: 'source page', nota: 'Not being on a list proves nothing, and being on one may have changed after the cut-off. Confirm at the official link before deciding.',
     error: 'Is it your company and something is wrong?', avisos: 'notices and corrections', sinDato: 'No data in the sources read',
-    coincidencia: 'Matched by name: check it is the same company.',
+    coincidencia: 'Matched by name: check it is the same company.', completa: 'Open the full company page (Spanish)',
   },
 } as const;
 
@@ -150,6 +150,7 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
         </ul>
       </div>
       <div className="border-t border-electrico p-4 text-[12px] leading-[1.45]">
+        {e.rfc && <p className="mb-2 text-[14px]"><a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} className="liga font-semibold">{t.completa} →</a></p>}
         <p>{t.nota}</p>
         <p className="mt-1">{t.error} <a href="mailto:hola@omona.tech" className="liga">hola@omona.tech</a> · <a href="/datos/avisos" className="liga">{t.avisos}</a></p>
       </div>

@@ -204,6 +204,14 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                     <span key={e}>{i > 0 && ' · '}<Link href={enlaceBusqueda(e, lang)} className="liga">{e}</Link></span>
                   ))}
                 </p>
+                <p className="mt-2 text-base" data-listados>
+                  {lang === 'es' ? 'O explora un listado' : 'Or browse a list (Spanish)'}:{' '}
+                  <Link href="/datos/listas/sat-69b-definitivo" className="liga">SAT 69-B · Definitivo</Link> ·{' '}
+                  <Link href="/datos/listas/sat-69b-sentencia-favorable" className="liga">SAT 69-B · Sentencia favorable</Link> ·{' '}
+                  <Link href="/datos/listas/sat-69-firmes" className="liga">SAT · Créditos fiscales firmes</Link> ·{' '}
+                  <Link href="/datos/listas/compras-gobierno-federal" className="liga">{lang === 'es' ? 'Proveedores del gobierno federal' : 'Federal government suppliers'}</Link> ·{' '}
+                  <Link href="/datos/listas" className="liga">{lang === 'es' ? 'todos los listados' : 'all lists'}</Link>
+                </p>
               </Wrap>
             )}
           </div>
