@@ -45,7 +45,7 @@ export default function Page() {
                 </ul>
               </div>
             ))}
-            <p className="mt-10 max-w-[70ch] text-[15px]">No estar en una lista no prueba nada, y estar puede haber cambiado después del corte. ¿Es tu empresa y hay un error? <CorreoTexto correo="hola@omona.tech" /> · <a href="/datos/avisos" className="liga">avisos y correcciones</a>.</p>
+            <p className="mt-10 max-w-[70ch] text-[15px]">No estar en una lista no prueba nada, y estar puede haber cambiado después del corte. ¿Es tu empresa y hay un error? <CorreoTexto correo="victor@omona.tech" /> · <a href="/datos/avisos" className="liga">avisos y correcciones</a>.</p>
           </Wrap>
         </section>
       </main>

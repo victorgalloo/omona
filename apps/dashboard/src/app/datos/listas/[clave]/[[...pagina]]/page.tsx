@@ -76,7 +76,7 @@ export default async function Page({ params }: P) {
                 Otros listados: {hermanas.map((x, i) => <span key={x.clave}>{i > 0 && ' · '}<Link href={`/datos/listas/${x.clave}`} className="liga">{x.titulo}</Link></span>)}
               </p>
             )}
-            <p className="mt-4 text-[14px]">¿Es tu empresa y hay un error? <CorreoTexto correo="hola@omona.tech" /> · <a href="/datos/avisos" className="liga">avisos y correcciones</a></p>
+            <p className="mt-4 text-[14px]">¿Es tu empresa y hay un error? <CorreoTexto correo="victor@omona.tech" /> · <a href="/datos/avisos" className="liga">avisos y correcciones</a></p>
           </div>
         </section>
         <section className="banda banda-cierre py-[clamp(40px,5vw,72px)]" aria-labelledby="seguridad">

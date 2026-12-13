@@ -10,7 +10,7 @@ import { juntar, rutasDe, type FuenteMeta, type Resultado } from './datosMxModel
 export const WORKER = 'https://omona-datos-mx.victor-3aa.workers.dev';
 export const DATOS = 'https://omona.tech/datos';
 export const REVALIDA = 604800; // una semana; los cortes de las fuentes son mensuales o más lentos
-export const CORREO_CORRECCIONES = 'hola@omona.tech';
+export const CORREO_CORRECCIONES = 'victor@omona.tech';
 
 export type Licencia = { nombre?: string; liga?: string; frase?: string };
 export type Fuente = {
