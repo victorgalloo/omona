@@ -46,8 +46,8 @@ blanco/negro **21.0**. **No pasan: eléctrico sobre negro y negro sobre eléctri
 - **Sobre eléctrico todo va en blanco**; el botón es blanco con texto negro (en el héroe y el cierre, negro
   con texto blanco, para que no se confunda con el campo blanco).
 - **Sobre blanco**: texto negro; acento, h2 de sección, ligas, rótulos y rayas en eléctrico.
-- Ritmo de la portada: aviso negro · menú blanco · héroe ELÉCTRICO · protagonistas NEGRO · credenciales y
-  logos BLANCO · iceberg BLANCO→NEGRO (cielo y mar) · pasos BLANCO con carteles eléctricos · cifras NEGRO ·
+- Ritmo de la portada: aviso negro · menú blanco · héroe NEGRO (el David en partículas; Victor y Pepe en su
+  franja al pie) · credenciales y logos BLANCO · iceberg BLANCO→NEGRO (cielo y mar) · pasos BLANCO con carteles eléctricos · cifras NEGRO ·
   planes BLANCO · cierre ELÉCTRICO · pie blanco. Nunca dos bandas del mismo color oscuro seguidas sin aire.
 - **Sin colores cálidos ni verdes de estado.** `verde`, `terminal.green` y la ✓ son eléctrico; `naranja` es
   negro. Píldoras de estado de los verificadores (el texto ya dice el estado): «falla» (`.pildora-rojo`) =
@@ -156,7 +156,11 @@ Tres familias OFL, self-hosted por `next/font` y variables, cargadas en `app/lay
 La pieza de la serie de anuncios llevada al sitio: rótulo «// …» o «#n · …», titular enorme en la condensada,
 una frase, a lo más un precio publicado y **UN** botón.
 
-- **Protagonistas** (`components/site/Protagonistas.tsx`): dos carteles eléctricos idénticos en estructura y
+- **Equipo en el encabezado** (`EquipoFranja` en `components/site/Protagonistas.tsx`, corrida 7): franja
+  compacta al pie del héroe negro, tras un filete punteado blanco: rótulo «Equipo», h2 y dos fichas iguales
+  (retrato 112 px, 88 en celular; rótulo, nombre en la condensada, oficio y las dos filas de índice). Los
+  carteles grandes de abajo (`Protagonistas`) siguen en el archivo, ya no se montan en la portada.
+- **Protagonistas** (`components/site/Protagonistas.tsx`, hasta la corrida 6): dos carteles eléctricos idénticos en estructura y
   alto (rejilla `items-stretch`); rótulos del cartel en BLANCO («#1 · Fundador», «Trayectoria»…: el lavanda
   se lee justo a tamaño de sello), nombre enorme, oficio (el apodo va al inicio del oficio, sin renglón
   propio), filete punteado lavanda y las filas «Trayectoria» y «Especialidad» como índice, pegadas abajo
@@ -170,6 +174,16 @@ una frase, a lo más un precio publicado y **UN** botón.
 
 ## 7. Arte
 
+- **Arte del encabezado de la portada (corrida 7): escultura clásica en partículas, hecha con GATHER**
+  (gather.be-of-dao.com, herramienta web gratuita que vuelve una foto nube de partículas con relieve). El David
+  de Miguel Ángel (vaciado KAS2232 del Statens Museum for Kunst: dominio público + CC0, sin crédito obligatorio)
+  en puntos blancos sobre #000 pleno hasta el borde, para fundirse con la banda negra sin costura:
+  `/marca/david-particulas.webp` (2400×1500, desde 1280 px, a sangre detrás del texto y anclado a la derecha) y
+  `/marca/david-particulas-movil.webp` (1000×1200: en celular bajo el campo; de 1024 a 1279 en la columna derecha), con `getImageProps` de
+  `next/image` en un `<picture>` (dirección de arte, `priority`). Imagen FIJA: sin WebGL ni librerías en el sitio.
+  Receta (modelo de profundidad, puntos, cámara, postproceso) en el taller de diseño:
+  `~/.hermes/omona/diseno/2026-12-12-marca-ciberseguridad/arte/david/ELECCION.md`. Sobre ella va el titular
+  blanco; el polvo y la cara quedan a la derecha del texto.
 - **Trama de 1 bit a dos tintas** (eléctrico sobre blanco, blanco sobre eléctrico, o eléctrico sobre lavanda solo
   dentro del dibujo): `public/marca/` (candado) y `public/equipo/` (retratos). PNG de 2 colores al **doble** del tamaño en que se pintan; se ponen con `<img>` normal (no
   `next/image`: reescalar la trama da moaré), con `width`/`height` explícitos e `image-rendering: auto`.
@@ -219,9 +233,9 @@ vgpu, y esa solo como adorno con respaldo fijo):
 
 ## 9. La portada (`/`) y /seguridad
 
-Orden (cada sección con `data-seccion`): aviso (negro, delgada) → menú (blanco) → **heroe** (eléctrico a
-sangre; único h1; campo `#verificador` + candado en puntos blancos) → **protagonistas** (negro, dos carteles
-eléctricos con retrato) → **credenciales** (blanco) → marcas (blanco, «Trabajamos con» + aviso) →
+Orden (cada sección con `data-seccion`): aviso (negro, delgada) → menú (blanco) → **heroe** (NEGRO a
+sangre; único h1; campo `#verificador`; el David en partículas de arte principal; al pie la franja
+**protagonistas** con Victor y Pepe, `EquipoFranja`) → **credenciales** (blanco) → marcas (blanco, «Trabajamos con» + aviso) →
 **profundo** (cielo blanco: «Empleados digitales que llegan tan profundo como tú quieras.», la frase puente a la
 seguridad y el iceberg; mar negro: «Lo que ya operamos» `#operamos` con los siete empleados digitales y un botón a
 `#todo`) → **pasos** (blanco, tres carteles eléctricos, `#pasos`) → **cifras** (negro) → planes `#planes`, «Todo

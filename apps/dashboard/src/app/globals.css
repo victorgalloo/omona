@@ -1427,6 +1427,13 @@ a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
 .banda-cierre .btn-fill,
 .banda-cierre .btn-fill:disabled { background: var(--noche); color: #FFFFFF; box-shadow: none; }
 .banda-cierre .btn-fill:not(:disabled):hover { background: var(--noche); color: #FFFFFF; box-shadow: inset 0 0 0 2px #FFFFFF; }
+/* Corrida 7 · encabezado del David en partículas: la banda en NOCHE plena (#000, el mismo del fondo de la imagen: sin
+   costura) y el botón en ELÉCTRICO con letra blanca (9.2:1); al pasar, blanco con letra noche. Lo demás (rótulos,
+   campo, casilla, foco) lo resuelve `.banda` en blanco. */
+.banda-david { --banda: var(--noche); --banda-boton-texto: var(--noche); }
+.banda-david .btn-fill,
+.banda-david .btn-fill:disabled { background: var(--electrico); color: #FFFFFF; box-shadow: none; }
+.banda-david .btn-fill:not(:disabled):hover { background: #FFFFFF; color: var(--noche); box-shadow: none; }
 
 /* El resultado del verificador dentro de la banda: panel blanco, todo vuelve a los colores de siempre. */
 :is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) {

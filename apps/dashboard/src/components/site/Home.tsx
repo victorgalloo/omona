@@ -15,6 +15,7 @@
  */
 import { Fragment } from 'react';
 import Link from 'next/link';
+import { getImageProps } from 'next/image';
 import { ArrowDown, ArrowRight, Check, ChevronDown, Search } from 'lucide-react';
 import {
   AVISO,
@@ -62,6 +63,7 @@ import ossData from '../../../data/oss/oss.json';
 import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
+import { EquipoFranja } from './Protagonistas';
 import { InvestigadorDominio } from './InvestigadorDominio';
 import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
@@ -864,22 +866,55 @@ const CARTEL_PRODUCTO: Record<string, { ceja: string; arte: { src: string; ancho
  */
 export function Heroe() {
   return (
-    // Pasada 3 (12-dic-2026): el héroe es un cartel de anuncio a sangre, en eléctrico (`.banda`, botón en noche por
-    // `.banda-cierre` para que no se confunda con el campo blanco). El grabado va en puntos blancos sobre el azul.
-    <header data-seccion="heroe" id="heroe" className="banda banda-cierre">
-      <Wrap className="pb-[clamp(40px,5vw,72px)] pt-[clamp(32px,4vw,64px)]">
-        <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
-          <div className="min-w-0">
+    // Corrida 7 (Victor, 12-dic-2026 17:18: «Saca una foto con ese software y ponla de header»): el arte principal del
+    // encabezado es el David de Miguel Ángel en partículas blancas, hecho con GATHER (gather.be-of-dao.com) sobre la foto
+    // del vaciado KAS2232 del SMK (dominio público + CC0). Banda NEGRA plena (`.banda-david`: el fondo de la imagen es
+    // #000 hasta el borde, sin costura), titular blanco y el eléctrico en el botón. Desde 1280 la imagen va a sangre,
+    // detrás, pegada a la derecha (la cara a partir de ~x 60 %); antes va en flujo (ver `ArteDavid`).
+    // Victor y Pepe siguen en el encabezado (orden de las 14:15), en la franja compacta del pie (`EquipoFranja`).
+    <header data-seccion="heroe" id="heroe" className="banda banda-david relative isolate overflow-hidden">
+      {/* Tres acomodos: celular, el arte bajo el campo; 1024–1279, dos columnas (texto | el David vertical); desde 1280,
+          el David horizontal a sangre detrás, anclado a la derecha (posición absoluta respecto a este div). */}
+      <div className="relative xl:flex xl:min-h-[clamp(640px,50vw,740px)] xl:items-center">
+        <Wrap className="pt-[clamp(32px,4vw,64px)] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-center lg:gap-x-8 xl:block xl:pb-[clamp(40px,4vw,64px)]">
+          <div className="relative z-10 min-w-0 xl:max-w-[640px]">
             <p className="sello rotulo-blanco">{HERO_SEG.rotulo}</p>
-            <h1 className="mt-3 text-balance text-[length:clamp(64px,8.6vw,136px)] !leading-[0.9] text-white">{HERO_SEG.titular}</h1>
+            <h1 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[0.9] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{HERO_SEG.titular}</h1>
             <div className="mt-[clamp(18px,2vw,28px)] max-w-[600px]">
               <DiagnosticoSaaS lang="es" id="verificador" campo frase={HERO_SEG.frase} boton={HERO_SEG.boton} pie={HERO_SEG.pie} />
             </div>
           </div>
-          <ArteCandado tono="banda" />
-        </div>
-      </Wrap>
+          {/* Después del texto en el DOM: en celular queda bajo el campo. */}
+          <ArteDavid />
+        </Wrap>
+      </div>
+      <EquipoFranja />
     </header>
+  );
+}
+
+/**
+ * El David en partículas (corrida 7). Imagen FIJA (sin WebGL) con dirección de arte: hasta 1023 px el encuadre
+ * vertical (1000 × 1200, la cara completa) en flujo: bajo el campo en celular y en la columna derecha de 1024 a 1279;
+ * desde 1280 px el horizontal (2400 × 1500) detrás del texto, a sangre y anclado a la derecha (a 1024 el horizontal
+ * se encimaba con el párrafo y el botón). Los dos tienen el fondo en #000 hasta el borde. Receta en el repo de diseño
+ * (`arte/david/ELECCION.md`) y en DESIGN_SYSTEM.md §7.
+ */
+function ArteDavid() {
+  const alt = 'El David de Miguel Ángel formado por partículas';
+  const {
+    props: { srcSet: escritorio },
+  } = getImageProps({ alt, src: '/marca/david-particulas.webp', width: 2400, height: 1500, quality: 80, sizes: '80vw', priority: true });
+  const { props: movil } = getImageProps({ alt, src: '/marca/david-particulas-movil.webp', width: 1000, height: 1200, quality: 75, sizes: '(min-width: 1024px) 40vw, (min-width: 640px) 640px, 100vw', priority: true });
+  return (
+    <picture className="pointer-events-none block select-none xl:absolute xl:bottom-0 xl:right-0 xl:top-[clamp(24px,3vw,48px)] xl:w-[80%]">
+      <source media="(min-width: 1280px)" srcSet={escritorio} sizes="80vw" width={2400} height={1500} />
+      <img
+        {...movil}
+        alt={alt}
+        className="mx-auto block h-auto w-full max-w-[640px] xl:h-full xl:max-w-none xl:object-cover xl:object-[100%_0%] xl:[mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
+      />
+    </picture>
   );
 }
 

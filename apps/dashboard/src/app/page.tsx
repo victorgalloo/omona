@@ -6,7 +6,6 @@ import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { BandaEquipo } from '@/components/site/BandaEquipo';
-import { Protagonistas } from '@/components/site/Protagonistas';
 import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import ossData from '../../data/oss/oss.json';
@@ -94,8 +93,9 @@ const jsonLdGraph = {
  * v10, 12-dic-2026 (sistema «Trama»). Victor: «Necesito el giro a ciberseguridad Pepe y yo de protagonistas junto con
  * las credenciales» · «Quita el branding actual y migrarlo a esto nuevo». Orden (cada sección con `data-seccion`):
  *   aviso → menú →
- *   a. heroe          único h1, el campo de la revisión pública (#verificador) y el candado en trama
- *   b. protagonistas  Victor y Pepe en banda negra: dos carteles eléctricos con retrato en trama, mismo tamaño
+ *   a. heroe          (corrida 7) banda negra: único h1, el campo de la revisión pública (#verificador) y el David
+ *                     en partículas (GATHER) de arte principal; al pie, la franja «protagonistas» (`EquipoFranja`):
+ *                     Victor y Pepe con retrato, mismo tamaño
  *   c. credenciales   la ficha de Victor, sus credenciales, de dónde viene el equipo y lo ya probado (lavanda)
  *      marcas         la tira de logos con su aviso, aparte, en papel
  *      profundo       (corrida 6) «Empleados digitales que llegan tan profundo como tú quieras.» con el iceberg, a
@@ -121,7 +121,6 @@ export default function LandingPage() {
           (`calc(var(--section-gap)/2)`): el contenido de una sección queda siempre a una separación del de la otra. */}
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
         <Heroe />
-        <Protagonistas />
         <BandaEquipo />
         <TiraMarcas aviso />
         <Profundo />

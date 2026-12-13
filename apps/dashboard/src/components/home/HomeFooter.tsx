@@ -211,7 +211,7 @@ export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?:
         </p>
 
         {/* Copyright y aviso legal: metadatos, en blanco sobre la banda negra. */}
-        <div className="mt-4 flex flex-col gap-2 text-base text-grafito sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col gap-2 text-base text-white sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Omona · León, México</p>
           <p className="sm:text-right">
             Logos de sus dueños; no implica patrocinio. Omona es el laboratorio de{' '}

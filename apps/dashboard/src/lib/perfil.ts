@@ -409,6 +409,8 @@ export type Protagonista = {
   trayectoria: string;
   especialidad: string;
   foto?: { src: string; ancho: number; alto: number };
+  /** Corrida 7: la misma receta en puntos BLANCOS (luz) sobre negro, para la franja del encabezado negro. */
+  fotoNoche?: { src: string; ancho: number; alto: number };
 };
 
 export const PROTAGONISTAS = {
@@ -424,6 +426,7 @@ export const PROTAGONISTAS = {
       trayectoria: 'Globant · BanBajío · GBM (asesor afiliado independiente)',
       especialidad: 'Agentes de IA y procesos de venta',
       foto: { src: '/equipo/victor-retrato.png', ancho: 640, alto: 640 },
+      fotoNoche: { src: '/equipo/victor-retrato-noche.png', ancho: 640, alto: 640 },
     },
     {
       id: 'pepe',
@@ -435,6 +438,7 @@ export const PROTAGONISTAS = {
       // Corrida 6 (12-dic-2026): la foto que mandó Victor (captura de una historia; la cara mide ~54 px), en la misma
       // trama que la de Victor. Aguanta a 320 px; para un retrato más grande hace falta el archivo original.
       foto: { src: '/equipo/pepe-retrato.png', ancho: 640, alto: 640 },
+      fotoNoche: { src: '/equipo/pepe-retrato-noche.png', ancho: 640, alto: 640 },
     },
   ] as Protagonista[],
 };
