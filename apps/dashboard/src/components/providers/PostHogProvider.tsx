@@ -50,11 +50,11 @@ export function PHProvider() {
 
   if (!ready || (!safe && path !== '/privacidad')) return null;
   function choose(next: Choice) {
-    if (choice !== next) {
+    if (choice !== next || preference() !== next) {
       stop.current();
       visit.current = '';
       try { localStorage.setItem(key, next); }
-      catch { setChoice('off'); return; }
+      catch { setChoice('off'); setOpen(false); return; }
       setChoice(next);
     }
     setOpen(false);
@@ -70,11 +70,17 @@ export function PHProvider() {
         <div className="max-h-[75dvh] overflow-auto border border-black bg-white p-4 text-sm leading-relaxed shadow-lg">
           <p>{en ? 'May we use PostHog (US) to see visits, clicks, scroll depth and exits on public pages?'
             : '¿Nos permites medir visitas, clics, desplazamiento y salidas en páginas públicas con PostHog (EE. UU.)?'}
-            {replay && (en ? ' Optional replay shows clicks and scrolling on a masked outline, without text, images or forms.'
-              : ' La grabación opcional muestra clics y desplazamiento sobre un esquema sin textos, imágenes ni formularios.')}
+            {replay && (en ? ' Optional replay shows clicks and scrolling on a masked outline, without text, images or forms. Replay is kept for 30 days.'
+              : ' La grabación opcional muestra clics y desplazamiento sobre un esquema sin textos, imágenes ni formularios. Se conserva 30 días.')}
             {en ? ' You can decline or change this anytime in Privacy settings. ' : ' Puedes rechazar o cambiar tu decisión en Ajustes de privacidad cuando quieras. '}
             <a className="underline" href={en ? '/privacidad#privacy' : '/privacidad#medicion'}>{en ? 'Details' : 'Detalles'}</a>
           </p>
+          {choice && <p className="mt-2 font-semibold" aria-live="polite">
+            {en ? 'Current setting: ' : 'Decisión actual: '}
+            {choice === 'off' ? (en ? 'Off' : 'Desactivado') :
+              choice === 'replay' && replay ? (en ? 'Analytics and recording' : 'Medición y grabación') :
+                (en ? 'Analytics only' : 'Solo medición')}
+          </p>}
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={button} onClick={() => choose('off')}>{en ? 'Reject all' : 'Rechazar todo'}</button>
             <button type="button" className={button} onClick={() => choose('stats')}>{en ? 'Analytics only' : 'Solo medición'}</button>
