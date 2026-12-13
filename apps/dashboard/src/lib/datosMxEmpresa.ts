@@ -65,6 +65,24 @@ const ETAPAS: [string, string][] = [['presuncion', 'Presunción'], ['desvirtuado
 export const LISTA_NEGRA_69B = 'A este listado se le suele llamar «lista negra del SAT»: es el que el SAT publica con base en el artículo 69-B del Código Fiscal de la Federación sobre operaciones que presume inexistentes; es un procedimiento administrativo, no una sentencia penal.';
 export const LISTA_NEGRA_69 = 'A estas listas también se les suele llamar «lista negra del SAT»: son las que el artículo 69 del Código Fiscal de la Federación (y artículos relacionados) permite al SAT publicar, por ejemplo contribuyentes con créditos fiscales firmes o cancelados, no localizados o con certificado de sello digital sin efectos.';
 
+const MESES: Record<string, string> = { ENERO: '01', FEBRERO: '02', MARZO: '03', ABRIL: '04', MAYO: '05', JUNIO: '06', JULIO: '07', AGOSTO: '08', SEPTIEMBRE: '09', OCTUBRE: '10', NOVIEMBRE: '11', DICIEMBRE: '12' };
+/** Fecha (AAAA-MM-DD) de la publicación del directorio vigente de donatarias («… DOF DE 03 DE ENERO DE 2025.»); si no la trae, el corte. */
+function fechaDirectorio(x: Fila): string {
+  const m = t(x.publicacion).toUpperCase().match(/(\d{1,2}) DE ([A-Z]+) DE (\d{4})/);
+  return m && MESES[m[2]] ? `${m[3]}-${MESES[m[2]]}-${m[1].padStart(2, '0')}` : t(x.corte).slice(0, 10);
+}
+/** Fecha más nueva de los avisos de baja o revocación: la mayor entre las fechas dd/mm/aaaa del detalle y el 31-dic del
+ * último año del aviso («revocada_2022_2024» → 2024-12-31). Vacía si no hay ninguna. */
+function fechaBaja(fs: Fila[]): string {
+  const out: string[] = [];
+  for (const x of fs) {
+    for (const m of t(x.detalle).matchAll(/(\d{2})\/(\d{2})\/(\d{4})/g)) out.push(`${m[3]}-${m[2]}-${m[1]}`);
+    const a = t(x.evento).match(/(\d{4})$/);
+    if (a) out.push(`${a[1]}-12-31`);
+  }
+  return out.sort().pop() || '';
+}
+
 export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string, string> = {}): FichaEmpresa | null {
   if (!r?.encontrado || !r.resultados?.length) return null;
   const nombreDe = (fs: Fila[]) => fs.map((x) => t(x.razon_social)).find(Boolean) || '';
@@ -132,15 +150,25 @@ export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string,
     } else if (res.fuente === 'sat-donatarias') {
       const v = filas('donatarias'), h = filas('donatarias_directorio_historico'), b = filas('donatarias_bajas');
       nombre ||= nombreDe([...v, ...h, ...b]);
-      if (v[0]) bloques.push({ ...base, corte: corteDe(v), favorable: false, hechos: 1, orden: 4, titulo: 'Donataria autorizada (directorio vigente del SAT)',
+      // Lo vigente arriba solo si el aviso de baja o revocación es ANTERIOR a la publicación del directorio vigente
+      // (= donatariaVigenteArriba de agentes/abrir/b/generar.py). Si el aviso es más nuevo o no trae fecha, va primero.
+      const dirFecha = v[0] ? fechaDirectorio(v[0]) : '';
+      const bajaFecha = b.length ? fechaBaja(b) : '';
+      const arriba = !!(v[0] && b[0] && dirFecha && bajaFecha && bajaFecha < dirFecha);
+      if (v[0]) bloques.push({ ...base, corte: corteDe(v), favorable: false, hechos: 1, orden: arriba ? 2 : 4, titulo: 'Donataria autorizada (directorio vigente del SAT)',
         frases: [`Aparece en el directorio de donatarias autorizadas del SAT${t(v[0].actividad) ? `, en la actividad «${t(v[0].actividad)}»` : ''}.`],
-        datos: pares([par('Actividad', v[0].actividad), par('Oficio de autorización', v[0].oficio_autorizacion), par('Fecha del oficio', v[0].fecha_oficio), par('Entidad', v[0].entidad), par('Municipio', v[0].municipio)]) });
+        datos: pares([par('Actividad', v[0].actividad), par('Oficio de autorización', v[0].oficio_autorizacion), par('Fecha del oficio', v[0].fecha_oficio), par('Entidad', v[0].entidad), par('Municipio', v[0].municipio),
+          ...(arriba ? [par('Directorio', v[0].publicacion)] : [])]) });
       if (h[0]) {
         const anios = [...new Set(h.map((x) => t(x.anio_directorio)).filter(Boolean))].sort();
         bloques.push({ ...base, corte: corteDe(h), favorable: false, hechos: 1, orden: 4, titulo: 'Directorios anteriores de donatarias autorizadas',
           frases: [`Aparece en los directorios de donatarias autorizadas del SAT de ${anios.join(', ')}.`], datos: pares([par('Años', anios.join(', '))]) });
       }
-      if (b[0]) bloques.push({ ...base, corte: corteDe(b), favorable: false, hechos: 1, orden: 2, titulo: 'Aviso del SAT sobre su autorización como donataria',
+      if (b[0] && arriba) bloques.push({ ...base, corte: corteDe(b), favorable: false, hechos: 1, orden: 3, titulo: 'Antes: aviso del SAT sobre su autorización como donataria',
+        frases: [`Antes de ese directorio, el SAT la publicó con el aviso «${t(b[0].evento).replace(/_/g, ' ')}»${t(b[0].detalle) ? `; fechas que publica: ${t(b[0].detalle)}` : ''}.`,
+          `Ese aviso es anterior al directorio vigente (${fechaCorte(dirFecha)}), donde sí aparece.`],
+        datos: pares([par('Aviso', t(b[0].evento).replace(/_/g, ' ')), par('Fechas publicadas', b[0].detalle), par('Documento del SAT', b[0].fuente_url)]) });
+      else if (b[0]) bloques.push({ ...base, corte: corteDe(b), favorable: false, hechos: 1, orden: 2, titulo: 'Aviso del SAT sobre su autorización como donataria',
         frases: [`El SAT la publica con el aviso «${t(b[0].evento).replace(/_/g, ' ')}»${t(b[0].detalle) ? `; fechas que publica: ${t(b[0].detalle)}` : ''}.`],
         datos: pares([par('Aviso', t(b[0].evento).replace(/_/g, ' ')), par('Fechas publicadas', b[0].detalle)]) });
     } else if (res.fuente === 'sat-padrones-empresas') {
