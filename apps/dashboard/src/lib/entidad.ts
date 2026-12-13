@@ -1,5 +1,5 @@
 /**
- * La entidad: Omona (organización) y Victor Gallo (persona, fundador).
+ * La entidad: Omona (organización) y Victor Gallo (persona, cofundador).
  *
  * Este archivo declara SOLO la organización y la persona: sin ofertas ni precios aquí.
  * Desde el 2-dic-2026 el servicio y sus planes (USD 250 / 500 / 1,000 al mes) se declaran
@@ -11,7 +11,7 @@
  * sola persona sin que ninguna de las dos lo grite. Si cambias redes o cargo,
  * cámbialo también en ~/victorgallo-com (inicio.py) — skill `omona-tech`.
  *
- * Regla: Victor es fundador de Omona, NUNCA de SuperLeads (ahí es «Experto en procesos
+ * Regla: Victor es cofundador de Omona (con el Ing. Juan José Cardona), NUNCA de SuperLeads (ahí es «Experto en procesos
  * comerciales educativos + IA», Account Executive; el fundador es Ricardo López Reyero).
  * v2 (22-nov-2026): jobTitle/worksFor iguales a los de victorgallo.com (mismo @id), más
  * knowsAbout, image y sameAs completos para motores de IA. Textos de Victor: lib/perfil.ts.
@@ -67,7 +67,8 @@ export const ORG = {
   logo: `${BASE}/logo-mark.png`,
   description:
     'AI agents that run the commercial process of Hispanic-owned businesses in the United States, in Spanish and English: getting found on Google and AI assistants, first response in under 60 seconds, follow-up and human handoff with deterministic guardrails. Also defensive cybersecurity (BEC/wire fraud, FTC Safeguards) and open-source engineering.',
-  // Corrida 9 (Victor, 12-dic-2026 18:54): Juan José Cardona es cofundador de Omona. Sin más datos que los publicados.
+  // Corrida 9 (Victor, 12-dic-2026 18:54 y 19:10: «Si co fundadores»): los dos son cofundadores de Omona. `founder`
+  // (no `founders`, que schema.org da por reemplazada) con los dos. Sin más datos que los publicados.
   founder: [
     PERSON_REF,
     { '@type': 'Person', name: 'Juan José Cardona', honorificPrefix: 'Ing.', jobTitle: 'Co-founder of Omona', knowsAbout: ['Databricks', 'Data and artificial intelligence'] },

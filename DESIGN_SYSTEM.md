@@ -180,7 +180,15 @@ una frase, a lo más un precio publicado y **UN** botón.
   en puntos blancos sobre #000 pleno hasta el borde, para fundirse con la banda negra sin costura:
   `/marca/david-particulas.webp` (2400×1500, desde 1280 px, a sangre detrás del texto y anclado a la derecha) y
   `/marca/david-particulas-movil.webp` (1000×1200: en celular bajo el campo; de 1024 a 1279 en la columna derecha), con `getImageProps` de
-  `next/image` en un `<picture>` (dirección de arte, `priority`). Imagen FIJA: sin WebGL ni librerías en el sitio.
+  `next/image` en un `<picture>` (dirección de arte, `priority`). La fija es el primer cuadro y el LCP; encima,
+  **el David vivo** (corrida 9, `DavidVivo.tsx`): WebGL crudo sin librerías que arranca después de la carga y
+  aparece con fundido. Relieve = la misma imagen fija como textura de una malla desplazada por su profundidad
+  (Depth Anything V2 Small, `/marca/david-vivo/profundidad.webp`); 65 536 puntos (`gl.POINTS`, de
+  `densidad.webp`) para la entrada «gather», el polvo al viento, el hueco del cursor y la suelta al bajar. Lo
+  mueven el cursor (giro hasta ±15° con inercia) y el desplazamiento (gira, se aleja y se suelta; se junta al
+  volver); en celular, también el dedo (`touch-pan-y`). En reposo, solo respiro y ±3°. Candados: con
+  `prefers-reduced-motion`, sin WebGL o si falla queda la fija; pausa fuera de pantalla y con la pestaña oculta;
+  DPR ≤ 2; CLS 0. En celular la caja deja 72 px de aire abajo por el botón flotante de WhatsApp.
   Receta (modelo de profundidad, puntos, cámara, postproceso) en el taller de diseño:
   `~/.hermes/omona/diseno/2026-12-12-marca-ciberseguridad/arte/david/ELECCION.md`. Sobre ella va el titular
   blanco; el polvo y la cara quedan a la derecha del texto.

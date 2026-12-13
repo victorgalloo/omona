@@ -181,7 +181,7 @@ export const T = {
     precioH: 'How much do AI implementation services cost for a small business?',
     precio: `From ${PLANES_EN[0].precio}. There are three plans. ${planesCortoEn} Each plan comes with its conversations a month, and the AI that answers them is already included.`,
     quienH: 'Who implements AI in your small business?',
-    quien: `Victor Gallo, founder of Omona, and his team. Right now he has more than 30 digital employees at work, each with one goal, like appointment reminders, getting found on Google or finding new customers. If you were looking for an AI consultant for small business, we don’t just advise: we do the work. Our claims come from our own counts, such as ${BASE_EMBUDO.n} Hispanic-owned businesses.`,
+    quien: `Victor Gallo, co-founder of Omona, and his team. Right now he has more than 30 digital employees at work, each with one goal, like appointment reminders, getting found on Google or finding new customers. If you were looking for an AI consultant for small business, we don’t just advise: we do the work. Our claims come from our own counts, such as ${BASE_EMBUDO.n} Hispanic-owned businesses.`,
     quienLigas: [
       { href: '/about', label: 'Who Victor Gallo is' },
       { href: '/en/speed-to-lead-checker', label: `The count of ${BASE_EMBUDO.n} businesses` },

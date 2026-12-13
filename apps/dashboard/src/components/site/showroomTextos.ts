@@ -169,7 +169,7 @@ export const T: Record<Lang, Textos> = {
     sala2: {
       id: 'recorrido',
       h2: 'Recorre un equipo real: más de 45 agentes, dirigidos por una persona.',
-      entrada: 'Soy Victor Gallo, fundador de Omona. Lo de arriba era un ejemplo. Esto ya es real: es la pantalla que uso todos los días en SuperLeads, la empresa donde trabajo vendiendo sistemas de inscripciones a escuelas. Los agentes hacen el trabajo que se repite y yo los dirijo desde WhatsApp.',
+      entrada: 'Soy Victor Gallo, cofundador de Omona. Lo de arriba era un ejemplo. Esto ya es real: es la pantalla que uso todos los días en SuperLeads, la empresa donde trabajo vendiendo sistemas de inscripciones a escuelas. Los agentes hacen el trabajo que se repite y yo los dirijo desde WhatsApp.',
       puente: 'Tú no vendes a escuelas. Pero estas siete tareas también están en tu negocio.',
       imagenAlt: 'Pantalla real del tablero con el que una persona dirige más de 45 agentes en SuperLeads, borrosa a propósito para que no se lean datos de clientes.',
       imagenPie: 'La pantalla real, el 1 de diciembre de 2026. Está borrosa a propósito: trae datos de clientes.',
@@ -343,7 +343,7 @@ export const T: Record<Lang, Textos> = {
     sala2: {
       id: 'tour',
       h2: 'Take a tour of a real team: 45+ agents, run by one person.',
-      entrada: "I'm Victor Gallo, the founder of Omona. The part above was an example. This part is real: it's the screen I use every day at SuperLeads, the company I work for, which sells enrollment software to schools. The agents do the repetitive work, and I run them from WhatsApp.",
+      entrada: "I'm Victor Gallo, a co-founder of Omona. The part above was an example. This part is real: it's the screen I use every day at SuperLeads, the company I work for, which sells enrollment software to schools. The agents do the repetitive work, and I run them from WhatsApp.",
       puente: "You don't sell to schools. But your business has these seven tasks too.",
       imagenAlt: 'The real screen one person uses to run 45+ agents at SuperLeads, blurred on purpose so no customer data can be read. The screen is in Spanish.',
       imagenPie: 'The real screen on December 1, 2026. It is blurred on purpose because it shows customer data. The screen is in Spanish.',

@@ -4,7 +4,7 @@ import { PROTAGONISTAS, PROTAGONISTAS_CON_RETRATO, type Protagonista } from '@/l
  * Protagonistas de la portada de ciberseguridad (Victor, 12-dic-2026: «Pepe y yo de protagonistas»). Banda NEGRA a
  * sangre (corrida 6: blanco, negro y azul «brillantes»). Rótulo, h2 y DOS
  * carteles lado a lado desde 768 px, idénticos en estructura y alto (rejilla con `items-stretch`): panel eléctrico a
- * sangre de su caja con texto blanco; rótulo «#1 · Fundador» / «#2 · Cofundador» en BLANCO (el lavanda se leía justo
+ * sangre de su caja con texto blanco; rótulo «#1 · Cofundador» / «#2 · Cofundador» en BLANCO (el lavanda se leía justo
  * sobre eléctrico); el nombre enorme en la condensada; el oficio (en el de Pepe arranca con su apodo: no hay renglón
  * propio del apodo); un filete punteado lavanda; y «Trayectoria» y «Especialidad» como filas de índice (rótulo mono a
  * la izquierda, dato a la derecha). Las filas van al pie del cartel (`mt-auto`): con oficios o nombres de distinto

@@ -64,6 +64,7 @@ import nowData from '../../../data/now/now.json';
 import { StateBadge } from './Blog';
 import { DiagnosticoSaaS } from './DiagnosticoSaaS';
 import { EquipoFranja } from './Protagonistas';
+import { DavidVivo } from './DavidVivo';
 import { InvestigadorDominio } from './InvestigadorDominio';
 import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
@@ -894,7 +895,7 @@ export function Heroe() {
 }
 
 /**
- * El David en partículas (corrida 7). Imagen FIJA (sin WebGL) con dirección de arte: hasta 1023 px el encuadre
+ * El David en partículas (corrida 7; vivo desde la corrida 9 con `DavidVivo` encima). Imagen fija con dirección de arte: hasta 1023 px el encuadre
  * vertical (1000 × 1200, la cara completa) en flujo: bajo el campo en celular y en la columna derecha de 1024 a 1279;
  * desde 1280 px el horizontal (2400 × 1500) detrás del texto, a sangre y anclado a la derecha (a 1024 el horizontal
  * se encimaba con el párrafo y el botón). Los dos tienen el fondo en #000 hasta el borde. Receta en el repo de diseño
@@ -906,15 +907,23 @@ function ArteDavid() {
     props: { srcSet: escritorio },
   } = getImageProps({ alt, src: '/marca/david-particulas.webp', width: 2400, height: 1500, quality: 80, sizes: '80vw', priority: true });
   const { props: movil } = getImageProps({ alt, src: '/marca/david-particulas-movil.webp', width: 1000, height: 1200, quality: 75, sizes: '(min-width: 1024px) 40vw, (min-width: 640px) 640px, 100vw', priority: true });
+  // Corrida 9: la caja (posicionada) lleva la imagen fija y, encima, el lienzo de `DavidVivo`, que se mide contra la
+  // imagen; la imagen se apaga cuando el lienzo ya pintó (y vuelve si el lienzo falla). La caja recibe el dedo
+  // (arrastrar gira la cabeza; `touch-pan-y` deja libre el desplazamiento vertical) y, en celular, deja 72 px de aire
+  // abajo para que el botón flotante de WhatsApp no quede encima de la cabeza.
   return (
-    <picture className="pointer-events-none block select-none xl:absolute xl:bottom-0 xl:right-0 xl:top-[clamp(24px,3vw,48px)] xl:w-[80%]">
-      <source media="(min-width: 1280px)" srcSet={escritorio} sizes="80vw" width={2400} height={1500} />
-      <img
-        {...movil}
-        alt={alt}
-        className="mx-auto block h-auto w-full max-w-[640px] xl:h-full xl:max-w-none xl:object-cover xl:object-[100%_0%] xl:[mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
-      />
-    </picture>
+    <div className="relative mb-[72px] touch-pan-y select-none [-webkit-touch-callout:none] lg:mb-0 xl:absolute xl:bottom-0 xl:right-0 xl:top-[clamp(24px,3vw,48px)] xl:w-[80%]">
+      <picture className="block xl:h-full">
+        <source media="(min-width: 1280px)" srcSet={escritorio} sizes="80vw" width={2400} height={1500} />
+        <img
+          {...movil}
+          alt={alt}
+          draggable={false}
+          className="mx-auto block h-auto w-full max-w-[640px] transition-opacity duration-1000 xl:h-full xl:max-w-none xl:object-cover xl:object-[100%_0%] xl:[mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
+        />
+      </picture>
+      <DavidVivo />
+    </div>
   );
 }
 

@@ -285,7 +285,7 @@ export const EQUIPO: Persona[] = [
   {
     id: 'victor',
     nombre: NOMBRE,
-    cargo: { es: 'Fundador de Omona', en: 'Founder of Omona' },
+    cargo: { es: 'Cofundador de Omona', en: 'Co-founder of Omona' },
     // POSICION en tercera persona, sin jerga («agentes» → «programas»: claridad.py los pide explicados).
     bio: {
       es: 'Construye y opera programas de inteligencia artificial para ventas.',
@@ -428,9 +428,10 @@ export const PROTAGONISTAS = {
   personas: [
     {
       id: 'victor',
-      rotulo: '#1 · Fundador',
+      // Corrida 9 (Victor, 12-dic-2026 19:10: «Si co fundadores»): los dos son cofundadores de Omona.
+      rotulo: '#1 · Cofundador',
       nombre: NOMBRE,
-      oficio: 'Fundador de Omona. Construye y opera programas de inteligencia artificial para ventas.',
+      oficio: 'Cofundador de Omona. Construye y opera programas de inteligencia artificial para ventas.',
       trayectoria: 'Globant · BanBajío · GBM (asesor afiliado independiente)',
       especialidad: 'Agentes de IA y procesos de venta',
       foto: { src: '/equipo/victor-retrato.png', ancho: 640, alto: 640 },
