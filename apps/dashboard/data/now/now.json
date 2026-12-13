@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T14:00:55.065Z",
-  "updated": "2026-12-10",
+  "generatedAt": "2026-12-13T14:00:29.993Z",
+  "updated": "2026-12-12",
   "foco": [
     {
       "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents · 2 merged.",
@@ -19,6 +19,14 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-12-12",
+      "kind": "nota",
+      "es": "\"Ciberataque a Nestlé: piden 80 millones\"",
+      "en": "\"Ciberataque a Nestlé: piden 80 millones\" (note in Spanish)",
+      "url": "https://omona.tech/blog/ciberataque-nestle-rescate-80-millones",
+      "ref": "nota:ciberataque-nestle-rescate-80-millones"
+    },
     {
       "date": "2026-12-10",
       "kind": "nota",
@@ -330,14 +338,6 @@
       "en": "Negocios hispanos en EE. UU.: informe 2026 (note in Spanish)",
       "url": "https://omona.tech/blog/informe-negocios-hispanos-estados-unidos-2026",
       "ref": "nota:informe-negocios-hispanos-estados-unidos-2026"
-    },
-    {
-      "date": "2026-11-28",
-      "kind": "nota",
-      "es": "\"AI-to-human handoff: warm transfer + guardrails\"",
-      "en": "\"AI-to-human handoff: warm transfer + guardrails\" (note in Spanish)",
-      "url": "https://omona.tech/blog/ai-to-human-handoff-sales-guardrails",
-      "ref": "nota:ai-to-human-handoff-sales-guardrails"
     }
   ]
 }
