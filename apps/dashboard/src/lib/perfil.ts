@@ -147,7 +147,7 @@ export const TIRA_MARCAS: MarcaTira[] = [
     src: '/logos/programas/nvidia-inception-program-badge-rgb-for-screen.svg',
     ancho: 111,
     alto: 48,
-    href: 'https://github.com/victorgalloo/superleads-ai-aws-nvidia',
+    href: 'https://www.nvidia.com/en-us/startups/',
   },
   {
     id: 'hermes',
@@ -204,8 +204,8 @@ export const CONSTRUYO_SOBRE: Marca[] = [
     logo: null,
     alto: 22,
     href: 'https://github.com/victorgalloo/superleads-ai-aws-nvidia',
-    es: 'modelos de los agentes',
-    en: 'models behind the agents',
+    es: 'modelos de los agentes · apoyo de AWS for Startups',
+    en: 'models behind the agents · supported by AWS for Startups',
   },
   {
     id: 'claude',
@@ -225,15 +225,15 @@ export const CONSTRUYO_SOBRE: Marca[] = [
     // logo quitado 24-nov-2026: el SVG estaba recoloreado a gris y la guía de NVIDIA prohíbe cambiar colores
     logo: null,
     alto: 20,
-    href: 'https://github.com/victorgalloo/superleads-ai-aws-nvidia',
-    es: 'Inception (SuperLeads)',
-    en: 'Inception (SuperLeads)',
+    href: 'https://www.nvidia.com/en-us/startups/',
+    es: 'Inception',
+    en: 'Inception',
   },
 ];
 
 export const AVISO_LOGOS = {
-  es: 'Estas marcas no nos pagan ni nos respaldan. Son de sus dueños y aquí solo mostramos con qué construimos.',
-  en: 'Logos belong to their owners and appear only to show what I build on; no sponsorship or endorsement implied.',
+  es: 'AWS for Startups y NVIDIA Inception son programas de apoyo a empresas nuevas. Las marcas son de sus dueños y no implican patrocinio ni recomendación.',
+  en: 'AWS for Startups and NVIDIA Inception are support programs for new companies. Trademarks belong to their owners and imply no sponsorship or endorsement.',
 };
 
 /**
@@ -244,8 +244,9 @@ export const AVISO_LOGOS = {
  * - Solo lo que ya está publicado en este archivo y en oss.json, con el mismo arte oficial (byte por byte, sin
  *   recolorear), las mismas ligas de evidencia y los mismos verbos («construyo sobre», «contribuyo a»), en tercera
  *   persona. Nada de «certificado por», «partner», «embajador» ni «avalado por».
- * - NVIDIA Inception es de SuperLeads, no de Victor: se dice como en /about («SuperLeads, where I work, is part of»)
- *   y como en CONSTRUYO_SOBRE («Inception (SuperLeads)»): la empresa donde trabaja es la que es parte del programa.
+ * - Programas de apoyo (Victor, nota de voz del 12-dic-2026 18:37): «Omona cuenta con el apoyo de AWS for Startups y de
+ *   NVIDIA Inception», credencial de Omona (del equipo), cada programa ligado a su página oficial. Solo «apoyo»: nunca
+ *   «socio», «partner», «respaldados por», «certificados por» ni «patrocinados». Ya no «Trabaja en SuperLeads».
  * - Retrato en blanco y negro de contraste alto, 412 × 512 (mismo recorte que `public/victor/victor-gallo-412.webp`).
  * - Agregar a alguien = un renglón aquí + su retrato en `public/equipo/` (o `public/victor/`). Sus credenciales salen
  *   solo de lo que esa persona dio; cada logo nuevo se anota con su fuente y sha256 en LOGOS-CREDITOS.md.
@@ -257,6 +258,9 @@ export type Credencial = {
   /** Solo si el arte oficial es un símbolo sin nombre (Hermes Agent): el nombre va al lado, como en TIRA_MARCAS. */
   rotulo?: string;
   href: string;
+  /** Si la prueba nombra varias cosas con liga propia (los dos programas de apoyo): cada `texto` de la prueba se liga a
+   *  su `href` y la credencial deja de ser una sola liga. */
+  ligas?: { texto: string; href: string }[];
   /** Dos renglones: qué hace (`dice`) y la prueba que se abre (`prueba`, en negritas, con la flecha). */
   es: { dice: string; prueba: string };
   en: { dice: string; prueba: string };
@@ -284,8 +288,8 @@ export const EQUIPO: Persona[] = [
     cargo: { es: 'Fundador de Omona', en: 'Founder of Omona' },
     // POSICION en tercera persona, sin jerga («agentes» → «programas»: claridad.py los pide explicados).
     bio: {
-      es: 'Construye programas de IA que hacen trabajo comercial de verdad.',
-      en: 'Builds AI programs that do real commercial work.',
+      es: 'Construye y opera programas de inteligencia artificial para ventas.',
+      en: 'Builds and operates artificial intelligence programs for sales.',
     },
     // Retrato en trama a dos tintas (sistema «Trama», 12-dic-2026): archivo de 824 × 1024, se pinta a 412 × 512, sin
     // filtros. El JSON-LD sigue con el JPG (`FOTO_JPG`).
@@ -305,9 +309,13 @@ export const EQUIPO: Persona[] = [
         id: 'nvidia',
         // Insignia oficial (120 × 52 de origen) a 56 px de alto: el «Inception Program» de adentro se lee.
         logo: { src: marca('nvidia').src, ancho: 129, alto: 56, alt: 'NVIDIA Inception' },
-        href: marca('nvidia').href,
-        es: { dice: `Trabaja en SuperLeads, ${junto('parte del')}`, prueba: 'programa de NVIDIA para empresas nuevas' },
-        en: { dice: `Works at SuperLeads, ${junto('part of')}`, prueba: "NVIDIA's program for new companies" },
+        href: 'https://www.nvidia.com/en-us/startups/',
+        ligas: [
+          { texto: 'AWS for Startups', href: 'https://aws.amazon.com/startups' },
+          { texto: 'NVIDIA Inception', href: 'https://www.nvidia.com/en-us/startups/' },
+        ],
+        es: { dice: 'Omona cuenta con el apoyo de', prueba: `${junto('AWS for Startups')} y de ${junto('NVIDIA Inception')}` },
+        en: { dice: 'Omona is supported by', prueba: `${junto('AWS for Startups')} and ${junto('NVIDIA Inception')}` },
       },
       {
         id: 'hermes',
@@ -350,8 +358,8 @@ export const BANDA_EQUIPO = {
  *   `~/.hermes/personal/credenciales/perfil-victor.md`; Grupo Bimbo es de Pepe (Victor, 12-dic-2026: «Sí, Bimbo es de
  *   Pepe»). Sin puestos, fechas ni cifras. Amazon y «las financieras» esperan los datos de Pepe: no se ponen sin ellos.
  * - Van en texto, no en logo: GBM reserva sus logotipos en su aviso legal y las demás no publican arte para este uso.
- * - El rótulo no dice «respaldados por» ni «trabajamos con» (ese es de la tira de programas): en GBM Victor fue asesor
- *   afiliado independiente, por eso «viene de» y no «trabajó en». El aviso de la banda dice que no son clientes ni socias.
+ * - Rótulo «Experiencia del equipo en» (corrida 8): cierto para los dos (Pepe sigue en Bimbo; en GBM Victor fue asesor
+ *   afiliado independiente). Nunca «respaldados por» ni «trabajamos con». El aviso dice que no son clientes.
  * - Sumar una empresa = un renglón aquí.
  */
 export type EmpresaTalento = { id: string; nombre: string; /** De quién es en el equipo (no se pinta). */ de: string };
@@ -372,25 +380,25 @@ export const ESPECIALIDAD_EQUIPO: { id: string; nombre: string }[] = [{ id: 'dat
 
 export const RENGLON_TALENTO = {
   es: {
-    talento: 'El equipo viene de',
+    talento: 'Experiencia del equipo en',
     especialidad: 'Especialidad del equipo',
     /** Reemplaza en la banda al AVISO_LOGOS: ese solo habla de logos («con qué construimos») y no cubre este renglón. */
     aviso:
-      'Estas marcas y empresas no nos pagan, no nos respaldan y no son clientes ni socias de Omona. Son de sus dueños: mostramos con qué construimos y de dónde viene el equipo.',
+      'Las empresas y marcas de esta sección son de sus dueños. Nombrarlas no implica que sean clientes de Omona ni que nos patrocinen o recomienden.',
   },
   en: {
-    talento: 'Our team comes from',
+    talento: 'Team experience at',
     especialidad: 'Team specialty',
     aviso:
-      "These brands and companies don't pay us, don't endorse us and aren't Omona clients or partners. They belong to their owners: we show what we build on and where our team comes from.",
+      'The companies and brands in this section belong to their owners. Naming them does not mean they are Omona clients or that they sponsor or endorse us.',
   },
 };
 
 /**
  * ══ Protagonistas de la portada de ciberseguridad (12-dic-2026) ══════════════════════════════════════════════════
  * Victor: «el giro a ciberseguridad Pepe y yo de protagonistas junto con las credenciales». Textos LITERALES de
- * `.encargo/textos.md`. De Pepe (Juan José Cardona) SOLO se sabe: ingeniero · inteligencia artificial y datos · viene de
- * Grupo Bimbo · especialidad Databricks. Sin cargo en Omona, años, títulos ni certificados. Lo pinta
+ * `.encargo/textos.md`. De Pepe (Ing. Juan José Cardona; sin el apodo en lo publicado) SOLO se sabe: ingeniero · trabaja
+ * en Grupo Bimbo, en el área de datos e inteligencia artificial · especialidad Databricks. Sin cargo en Omona, años, títulos ni certificados. Lo pinta
  * `components/site/Protagonistas.tsx`.
  */
 
@@ -404,7 +412,7 @@ export type Protagonista = {
   id: string;
   rotulo: string;
   nombre: string;
-  /** El oficio. En el de Pepe arranca con su apodo («“Pepe”. Ingeniero. …»): los dos carteles, misma estructura. */
+  /** El oficio: una o dos frases secas de hechos, mismo registro formal en los dos (Victor, 12-dic-2026 18:37: «hazlo más formal»). */
   oficio: string;
   trayectoria: string;
   especialidad: string;
@@ -422,7 +430,7 @@ export const PROTAGONISTAS = {
       id: 'victor',
       rotulo: '#1 · Fundador',
       nombre: NOMBRE,
-      oficio: 'Fundador de Omona. Construye y opera agentes de IA: programas que ya trabajan solos, todos los días.',
+      oficio: 'Fundador de Omona. Construye y opera programas de inteligencia artificial para ventas.',
       trayectoria: 'Globant · BanBajío · GBM (asesor afiliado independiente)',
       especialidad: 'Agentes de IA y procesos de venta',
       foto: { src: '/equipo/victor-retrato.png', ancho: 640, alto: 640 },
@@ -431,8 +439,8 @@ export const PROTAGONISTAS = {
     {
       id: 'pepe',
       rotulo: '#2 · Ingeniero',
-      nombre: 'Juan José Cardona',
-      oficio: '“Pepe”. Ingeniero, con amplia experiencia en inteligencia artificial y datos: programas que trabajan solos con la información de un negocio.',
+      nombre: 'Ing. Juan José Cardona',
+      oficio: 'Trabaja en Grupo Bimbo, en el área de datos e inteligencia artificial.',
       trayectoria: 'Grupo Bimbo',
       especialidad: 'Databricks',
       // Corrida 6 (12-dic-2026): la foto que mandó Victor (captura de una historia; la cara mide ~54 px), en la misma

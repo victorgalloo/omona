@@ -10,7 +10,7 @@
  * - Solo trabajo defensivo («revisión defensiva»), sobre sistemas del cliente y con permiso por escrito.
  * - Sin clientes, sin cifras de proyectos de SuperLeads, sin años de experiencia en seguridad ni certificaciones de
  *   seguridad: no existen. Estado honesto: todavía no hay proyectos con clientes.
- * - Credenciales de Victor: solo las verificables del CV. NVIDIA Inception es de SuperLeads, no de Omona ni de Victor.
+ * - Credenciales de Victor: solo las verificables del CV. Omona cuenta con el apoyo de AWS for Startups y de NVIDIA Inception (Victor, 12-dic-2026).
  * - Ninguna marca de proveedor de modelos junto a lo que hace el servicio.
  * - PRs: «aportes abiertos»; el conteo y el estado salen de oss.json.
  */
@@ -103,7 +103,7 @@ const T = {
       ['Formación', 'Licenciatura en Contaduría y Finanzas, Escuela Bancaria y Comercial (EBC), 2015–2019.'],
       ['Certificaciones', 'Asesor en Estrategias de Inversión, Figura III, AMIB (2019).'],
       ['Cursos', 'CS50: Introduction to Computer Science, Harvard Online (certificado de conclusión). Curso de Databricks «Advantages of the Lakehouse» (2026).'],
-      ['Agentes en producción', `Construye y opera agentes de IA que trabajan todos los días en SuperLeads: programas conectados a su sistema de clientes y un equipo de agentes siempre encendido en la nube de Amazon. Ese trabajo usa el programa de NVIDIA para empresas nuevas y los créditos de la nube de Amazon que tiene SuperLeads.`],
+      ['Agentes en producción', `Construye y opera agentes de IA que trabajan todos los días en SuperLeads: programas conectados a su sistema de clientes y un equipo de agentes siempre encendido en la nube de Amazon. Omona cuenta con el apoyo de AWS for Startups y de NVIDIA Inception.`],
       ['Código abierto', `Programas que cualquiera puede revisar y mejorar. Aportes abiertos a Hermes Agent (Nous Research) y Strands Agents (AWS), herramientas gratis para armar agentes: ${s.prs} aportes y ${s.issues} reportes${s.merged === 0 ? ', en revisión de quienes los mantienen' : ` (${s.merged} aceptados)`}.`],
     ] as [string, string][],
     ossLink: 'Ver los aportes y su estado en GitHub, un sitio donde el código es público',
@@ -114,7 +114,7 @@ const T = {
       'Ninguna revisión garantiza seguridad absoluta. Los hallazgos son recomendaciones; decidir y aplicar los cambios le corresponde al cliente.',
       'No probamos ningún sistema sin la autorización de su dueño.',
       'El uso de modelos de IA sigue las políticas de uso de cada proveedor.',
-      'No estamos afiliados ni respaldados por los proveedores de modelos, nube o chips que usamos. Las marcas son de sus dueños.',
+      'AWS for Startups y NVIDIA Inception son programas de apoyo a empresas nuevas. Las marcas de los proveedores de modelos, nube o chips que usamos son de sus dueños y no implican patrocinio ni recomendación.',
       'La disponibilidad de algunos servicios depende de que los programas de los proveedores nos aprueben.',
     ],
     contactH: 'Contacto de seguridad',
@@ -191,7 +191,7 @@ const T = {
       ['Education', 'B.A. in Accounting and Finance, Escuela Bancaria y Comercial (EBC), 2015–2019.'],
       ['Certifications', 'Investment Strategies Advisor, Figure III, AMIB (Mexican Association of Securities Firms), 2019.'],
       ['Courses', 'CS50: Introduction to Computer Science, Harvard Online (certificate of completion). Databricks course “Advantages of the Lakehouse” (2026).'],
-      ['Agents in production', 'Builds and operates AI agents that work every day at SuperLeads, where he is an Account Executive: programs connected to its customer system and an always-on agent team on Amazon’s cloud. That work runs on SuperLeads’ membership in NVIDIA’s startup program and its AWS credits.'],
+      ['Agents in production', 'Builds and operates AI agents that work every day at SuperLeads, where he is an Account Executive: programs connected to its customer system and an always-on agent team on Amazon’s cloud. Omona is supported by AWS for Startups and NVIDIA Inception.'],
       ['Open source', `Code anyone can review and improve. Open contributions to Hermes Agent (Nous Research) and Strands Agents (AWS), free tools for building agents: ${s.prs} contributions and ${s.issues} reports${s.merged === 0 ? ', under maintainer review' : ` (${s.merged} merged)`}.`],
     ] as [string, string][],
     ossLink: 'See the contributions and their status on GitHub, a site where the code is public',
@@ -202,7 +202,7 @@ const T = {
       'No review guarantees absolute security. Findings are recommendations; deciding on and applying changes is the customer’s responsibility.',
       'We don’t test any system without its owner’s authorization.',
       'Use of AI models follows each provider’s usage policies.',
-      'We are not affiliated with or endorsed by the model, cloud or chip providers we use. Trademarks belong to their owners.',
+      'AWS for Startups and NVIDIA Inception are support programs for new companies. Trademarks of the model, cloud or chip providers we use belong to their owners and imply no sponsorship or endorsement.',
       'Availability of some services is subject to approval by the providers’ programs.',
     ],
     contactH: 'Security contact',

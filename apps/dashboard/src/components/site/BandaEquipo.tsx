@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   BANDA_EQUIPO,
@@ -50,7 +51,7 @@ export function BandaEquipo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
         <Talento lang={lang} solo={solo} />
         {es ? <Probado /> : null}
         <p className="mt-10 max-w-[72ch] text-pretty text-base text-grafito">
-          {/* Con el renglón «El equipo viene de» el aviso de logos se queda corto: va el que cubre las dos cosas. */}
+          {/* Con el renglón «Experiencia del equipo en» el aviso de logos se queda corto: va el que cubre las dos cosas. */}
           {(TALENTO.length ? RENGLON_TALENTO[lang].aviso : t.aviso).split(/(?<=\.) /).map((f) => (
             <span key={f} className="block">
               {f}
@@ -66,7 +67,7 @@ export function BandaEquipo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 function Probado() {
   return (
     <div className="mt-12">
-      {/* Rótulo de bloque, igual que «El equipo viene de» y «Especialidad del equipo» (no un titular). */}
+      {/* Rótulo de bloque, igual que «Experiencia del equipo en» y «Especialidad del equipo» (no un titular). */}
       <h3 className="sello">{CREDENCIALES.probado}</h3>
       <ol className="mt-3 border-y border-dotted border-linea">
         {PROBADO.map((x, i) => (
@@ -89,7 +90,7 @@ function Probado() {
 }
 
 /**
- * Renglón «El equipo viene de» + «Especialidad del equipo» (`TALENTO`, `ESPECIALIDAD_EQUIPO` en perfil.ts), como pie
+ * Renglón «Experiencia del equipo en» + «Especialidad del equipo» (`TALENTO`, `ESPECIALIDAD_EQUIPO` en perfil.ts), como pie
  * de las fichas: rótulo mono en mayúsculas y los nombres en texto de tinta al tamaño del cuerpo. No son logos a color
  * como la tira de logos ni van grandes: así no se leen como muro de clientes, y la nota de abajo lo dice. Los dos
  * grupos llevan el mismo trato. En celular los nombres van 2 + 2, sin puntos (ningún punto ni nombre suelto al partir).
@@ -188,10 +189,13 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
               : 'col-span-2 sm:col-span-1 sm:col-start-2 divide-y'
         } ${solo ? 'max-md:divide-y' : ''} divide-linea`}
       >
-        {p.credenciales.map((c, j) => (
+        {p.credenciales.map((c, j) => {
+          // Con `ligas` (los dos programas de apoyo) la credencial no es una sola liga: cada programa lleva la suya.
+          const Caja = c.ligas ? 'div' : 'a';
+          return (
           <li key={c.id} className={SUBIDA} style={{ animationDelay: `${orden * 90 + 120 + j * 70}ms` }}>
-            <a
-              href={c.href}
+            <Caja
+              {...(c.ligas ? {} : { href: c.href })}
               className={`group flex h-full flex-col items-start gap-2 px-4 py-4 min-[440px]:grid min-[440px]:grid-cols-[112px_minmax(0,1fr)] min-[440px]:items-center min-[440px]:gap-x-4 sm:px-6 ${
                 solo ? 'md:flex md:flex-col md:items-start md:justify-start md:gap-3 md:py-5 lg:grid lg:grid-cols-[112px_minmax(0,1fr)] lg:items-center lg:gap-x-4 lg:py-3' : ''
               }`}
@@ -217,15 +221,38 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
                 <span className="block text-balance">{c[lang].dice}</span>
                 {/* La prueba va en su renglón, con la flecha pegada: dice «esto se abre» sin quedarse sola. */}
                 <span className="block text-balance font-semibold text-electrico">
-                  <Prueba texto={c[lang].prueba} />
+                  {c.ligas ? <PruebaLigas texto={c[lang].prueba} ligas={c.ligas} /> : <Prueba texto={c[lang].prueba} />}
                 </span>
               </span>
-            </a>
+            </Caja>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </article>
   );
+}
+
+/** La prueba con varias ligas: cada `texto` (con espacios duros o normales) se vuelve su liga, con su flecha pegada. */
+function PruebaLigas({ texto, ligas }: { texto: string; ligas: { texto: string; href: string }[] }) {
+  const norm = (s: string) => s.replace(/\u00a0/g, ' ');
+  const partes: ReactNode[] = [];
+  let resto = texto;
+  for (const l of ligas) {
+    const i = norm(resto).indexOf(l.texto);
+    if (i < 0) continue;
+    if (i > 0) partes.push(<span key={`${l.href}-antes`} className="font-normal text-obsidian">{resto.slice(0, i)}</span>);
+    partes.push(
+      <a key={l.href} href={l.href} className="whitespace-nowrap underline-offset-[3px] hover:underline">
+        {resto.slice(i, i + l.texto.length)}
+        {' '}
+        <ArrowUpRight aria-hidden="true" className="inline h-4 w-4 align-[-2px]" />
+      </a>,
+    );
+    resto = resto.slice(i + l.texto.length);
+  }
+  if (resto) partes.push(<span key="resto" className="font-normal text-obsidian">{resto}</span>);
+  return <>{partes}</>;
 }
 
 /** La prueba con su flecha: la última palabra y la flecha van juntas (sin nowrap el ícono puede bajar solo). */

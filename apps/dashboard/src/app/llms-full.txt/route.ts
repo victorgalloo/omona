@@ -82,6 +82,7 @@ export async function GET() {
   h('What he contributes to and builds on');
   for (const m of CONTRIBUYO) L.push(`- Contributes to ${m.nombre} (${m.dueno}): ${m.en}. Evidence: ${m.href}`);
   for (const m of CONSTRUYO_SOBRE) L.push(`- Builds on ${m.nombre} (${m.dueno}): ${m.en}. Evidence: ${m.href}`);
+  L.push('- Omona is supported by AWS for Startups (https://aws.amazon.com/startups) and NVIDIA Inception (https://www.nvidia.com/en-us/startups/), support programs for new companies.');
   L.push('- Logos and names belong to their owners. None of these companies sponsors or endorses Victor or Omona.');
 
   h('Evidence');
