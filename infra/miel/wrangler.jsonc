@@ -1,0 +1,7 @@
+{
+  "name":"omona-miel", "main":"worker.mjs", "compatibility_date":"2026-01-01",
+  "workers_dev":true, "preview_urls":false, "observability":{"enabled":false},
+  "vars":{"ACTIVO":"1"},
+  "durable_objects":{"bindings":[{"name":"MIEL","class_name":"Miel"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["Miel"]}]
+}

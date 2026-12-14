@@ -15,11 +15,11 @@ async function main() {
   for (const ruta of [readme, manifest]) {
     assert.equal(ruta.dynamic, 'force-dynamic');
     for (const metodo of ['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'] as const) {
-      const handler: (req: Request) => Response = ruta[metodo];
+      const handler: (req: Request) => Promise<Response> = ruta[metodo];
       const req = new Request('https://example.invalid/?q=marca', {
         method: metodo, headers: [['Cookie', 'prueba=marca']], body: metodo === 'POST' ? 'marca' : undefined,
       });
-      const res = handler(req);
+      const res = await handler(req);
       assert.equal(req.bodyUsed, false);
       assert.equal(res.status, 404);
       assert.equal(res.body, null);
@@ -30,10 +30,10 @@ async function main() {
     }
   }
   ahora += 59999;
-  readme.GET();
+  await readme.GET(new Request('https://example.invalid/'));
   assert.deepEqual(eventos, [[JSON.stringify({ categoria: 'sondeo_cms', hora: new Date(inicio).toISOString() })]]);
   ahora++;
-  manifest.GET();
+  await manifest.GET(new Request('https://example.invalid/'));
   assert.equal(eventos.length, 2);
   const enviar = (sitio: string, correo = '', clave = 'local') => POST(new Request('https://example.invalid/api/interes', {
     method: 'POST', headers: { 'x-real-ip': clave },

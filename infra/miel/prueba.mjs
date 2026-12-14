@@ -1,0 +1,18 @@
+import {DatabaseSync} from 'node:sqlite';
+import assert from 'node:assert/strict';
+import {init,hit,limpia} from './contador.mjs';
+const db=new DatabaseSync(':memory:');
+const q=(sql,...params)=>db.prepare(sql).all(...params);
+init(q);
+const t=1800000000000;
+assert.deepEqual([0,1,2,3,4,5].map(n=>hit(q,'a',t+n*1000)),[0,0,0,0,900,899]);
+assert.equal(hit(q,'b',t+5000),0);
+assert.equal(q('SELECT cantidad FROM avisos')[0].cantidad,1);
+assert.equal(hit(q,'a',t+904000),0);
+for (let i=0;i<4;i++) assert.equal(hit(q,'c',t+904000),0);
+assert.equal(hit(q,'c',t+1504000),0);
+limpia(q,t+6000000);
+assert.equal(q('SELECT * FROM marcas').length+q('SELECT * FROM avisos').length,0);
+for(let i=0;i<2049;i++) hit(q,String(i),t+7000000);
+assert.equal(q('SELECT count(*) AS n FROM marcas')[0].n,2048);
+console.log('OK SQLite: aislado, quinto, dedup, otro origen, vencimiento sin prolongación, ventana, limpieza y tope');
