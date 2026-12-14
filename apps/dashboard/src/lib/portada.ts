@@ -364,6 +364,14 @@ export const CASO_FRANJA = {
  * Las constantes viejas de arriba se quedan: otras páginas y `redes/portadas/generar.py` las leen.
  */
 
+/** Solo la portada: distinguir la primera llamada de la revisión interna sin cambiar las páginas de seguridad. */
+export const LLAMADA_PORTADA = {
+  inicio: 'En la primera videollamada gratis te mostramos qué riesgos se ven desde fuera.',
+  cotizacion: 'Después cotizamos la revisión interna según el alcance. Si no hay nada que corregir, te lo decimos y no cotizamos.',
+  alcance: 'Solo con tu autorización firmada revisamos 4 frentes: código, nube, correo y agentes de IA. Un agente es un programa que hace tareas por ti. No frenamos a tu equipo ni tocamos producción.',
+  alternativa: 'Sin videollamada:',
+} as const;
+
 /** a) Héroe: rótulo, h1, frase sobre el campo, botón y pie chico bajo el campo. */
 export const HERO_SEG = {
   rotulo: 'Seguridad',

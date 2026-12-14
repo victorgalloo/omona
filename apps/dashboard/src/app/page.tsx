@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
-import { BarraAviso, TiraMarcas, Heroe, Cifras, Operamos, Cierre, Profundo } from '@/components/site/Home';
+import { TiraMarcas, Heroe, Cifras, Operamos, Cierre, Profundo } from '@/components/site/Home';
 import { PORTADA_DESC, PORTADA_TITLE } from '@/lib/portada';
 import { servicioIA } from '@/lib/servicioIA';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
@@ -92,8 +92,8 @@ const jsonLdGraph = {
  * ══ LA PORTADA ══════════════════════════════════════════════════
  * v10, 12-dic-2026 (sistema «Trama»). Victor: «Necesito el giro a ciberseguridad Pepe y yo de protagonistas junto con
  * las credenciales» · «Quita el branding actual y migrarlo a esto nuevo». Orden (cada sección con `data-seccion`):
- *   aviso → menú →
- *   a. heroe          (corrida 7) banda negra: único h1, el campo de la revisión pública (#verificador) y el David
+ *   menú →
+ *   a. heroe          (corrida 7) banda negra: único h1, la videollamada gratis y el David
  *                     en partículas (GATHER) de arte principal; al pie, la franja «protagonistas» (`EquipoFranja`):
  *                     Victor y Pepe con retrato, mismo tamaño
  *   c. credenciales   la ficha de Victor, sus credenciales, de dónde viene el equipo y lo ya probado (lavanda)
@@ -115,7 +115,7 @@ export default function LandingPage() {
   return (
     <div className="md min-h-screen bg-paper text-obsidian">
       <JsonLd data={jsonLdGraph} />
-      <BarraAviso />
+      {/* La autorización en línea y su enlace corresponden al paso 2, no a la primera visita. */}
       <LandingNav portada />
       {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. Entre dos secciones del
           mismo fondo, la de abajo pone la separación entera; donde cambia el fondo, cada lado pone la mitad
