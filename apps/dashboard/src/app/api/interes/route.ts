@@ -24,8 +24,11 @@ function demasiados(ip: string): boolean {
   const ahora = Date.now();
   const l = (vistos.get(ip) || []).filter((t) => ahora - t < VENTANA);
   l.push(ahora);
-  vistos.set(ip, l);
-  if (vistos.size > 5000) vistos.clear();
+  // Basta con los seis intentos más recientes para decidir el siguiente.
+  // Renueva el orden y expulsa solo la clave más antigua, no todos los límites.
+  vistos.delete(ip);
+  vistos.set(ip, l.slice(-6));
+  if (vistos.size > 5000) vistos.delete(vistos.keys().next().value!);
   return l.length > 6;
 }
 
