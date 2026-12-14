@@ -74,7 +74,7 @@ export function interpret(raw: unknown): Plan | null {
   )?.[0];
   if (zone) text = text.slice(0, -zone.length);
   const action = text.match(
-    /^(cuanto crecieron las exportaciones|que sector crecio mas|donde crecieron mas las exportaciones|crecimiento de exportaciones|how much did exports grow|which industry grew most|export growth|promedio de exportaciones|exportaciones promedio|average exports|mean exports|cuanto se exporto|cuanto exporto|compara exportaciones|compara sectores|exportaciones|compare exports|compare industries|how much was exported|exports|suma de exportaciones)(?: (?:de |por |of |by |in )?(.+))?$/,
+    /^(cuanto crecieron las exportaciones|que sector crecio mas|crecimiento de exportaciones|how much did exports grow|which industry grew most|export growth|promedio de exportaciones|exportaciones promedio|average exports|mean exports|cuanto se exporto|cuanto exporto|compara exportaciones|compara sectores|exportaciones|compare exports|compare industries|how much was exported|exports|suma de exportaciones)(?: (?:de |por |of |by |in )?(.+))?$/,
   );
   if (!action) return null;
   const metric = /creci|grow|grew/.test(action[1])
