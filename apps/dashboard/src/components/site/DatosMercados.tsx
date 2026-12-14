@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { PreguntaExportaciones } from './PreguntaExportaciones';
 import series from '../../../data/datos-mx/etef-anual.json';
 
 const sectores: Record<string, [string, string]> = {
@@ -13,20 +14,21 @@ const ruta = '/datos/v1/inegi-balanza-comercial/';
 
 export function DatosMercados({ lang, children }: { lang: 'es' | 'en'; children: React.ReactNode }) {
   const en = lang === 'en';
-  const [mercados, mostrar] = useState(false);
+  const [mercados, mostrar] = useState(0);
   return (
     <div className="mt-4" data-mercados>
       <style>{'@media(max-width:1023px){a.fixed[data-evento="whatsapp"]{display:none!important}}'}</style>
       <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 border-b border-electrico text-[15px]">
-        {[en ? 'Companies' : 'Empresas', en ? 'Export trends' : 'Exportaciones'].map((x, i) => (
-          <button type="button" aria-pressed={mercados === !!i} key={x} onClick={() => mostrar(!!i)}
+        {[en ? 'Companies' : 'Empresas', en ? 'Export trends' : 'Exportaciones', en ? 'Ask about exports' : 'Preguntar sobre exportaciones'].map((x, i) => (
+          <button type="button" aria-pressed={mercados === i} key={x} onClick={() => mostrar(i)}
             className="min-h-11 border-b-[3px] border-transparent text-left font-semibold aria-pressed:border-electrico aria-pressed:text-electrico">{x}</button>
         ))}
         <a className="liga self-center text-sm" href="/datos/fuentes">{en ? 'Sources (ES)' : 'Fuentes'}</a>
         <a className="liga self-center text-sm" href="#agentes">MCP</a>
       </div>
-      <div hidden={mercados}>{children}</div>
-      <div hidden={!mercados}>{mercados && <Comparar en={en} />}</div>
+      <div hidden={mercados !== 0}>{children}</div>
+      <div hidden={mercados !== 1}>{mercados === 1 && <Comparar en={en} />}</div>
+      {mercados === 2 && <PreguntaExportaciones en={en} />}
     </div>
   );
 }
