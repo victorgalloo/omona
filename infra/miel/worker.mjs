@@ -14,7 +14,7 @@ async function valid(jwt) {
     || c.sub!=='owner:victorgalloomona:project:dashboard:environment:production'
     || !Number.isFinite(c.exp) || c.exp<=now || !(c.iat<=now+30) || c.nbf>now+30) return false;
   if (now>=refresh) {
-    const r=await fetch(issuer+'/.well-known/jwks',{redirect:'error',cf:{cacheTtl:300,cacheEverything:true}});
+    const r=await fetch(issuer+'/.well-known/jwks',{redirect:'manual',headers:{Accept:'application/json'}});
     if (!r.ok) return false;
     keys=(await r.json()).keys; refresh=now+300;
   }
