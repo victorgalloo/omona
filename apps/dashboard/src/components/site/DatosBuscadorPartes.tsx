@@ -5,6 +5,7 @@ import { CorreoTexto } from '@/components/site/CorreoTexto';
  * CSV. Estructura de un buscador de empresas B2B; colores y letra del sistema «Trama» (blanco, negro, eléctrico).
  * Las etiquetas de situación son las palabras de la fuente: aquí no se añade ningún adjetivo.
  */
+import { ligaPublica } from '@/lib/datosMxIdentidad';
 import { useState } from 'react';
 import { GRUPOS, corto, type Empresa, type Filtros, type FuenteMeta } from '@/lib/datosMxModelo';
 
@@ -17,7 +18,7 @@ export const TX = {
     ficha: 'Ficha de la empresa', rfc: 'RFC', situacion: 'Situación', estado: 'Estado', fuentes: 'Aparece en', corte: 'corte', oficial: 'liga oficial',
     fuenteLiga: 'ficha de la fuente', nota: 'No estar en una lista no prueba nada, y estar puede haber cambiado después del corte. Confirma en la liga oficial antes de decidir.',
     error: '¿Es tu empresa y hay un error?', avisos: 'avisos y correcciones', sinDato: 'Sin dato en las fuentes leídas',
-    coincidencia: 'Coincidencia por nombre: revisa que sea la misma empresa.', completa: 'Ver la página completa de la empresa',
+    coincidencia: 'Fila sin RFC. El nombre no acredita identidad. No se une a otras filas.', completa: 'Ver hechos y fuentes',
   },
   en: {
     filtros: 'Filters', limpiar: 'Clear all', buscarEn: 'Search in', buscarCorto: 'Search…', activos: (n: number) => `${n} active`,
@@ -26,7 +27,7 @@ export const TX = {
     ficha: 'Company record', rfc: 'RFC', situacion: 'Status', estado: 'State', fuentes: 'Appears in', corte: 'cut-off', oficial: 'official link',
     fuenteLiga: 'source page', nota: 'Not being on a list proves nothing, and being on one may have changed after the cut-off. Confirm at the official link before deciding.',
     error: 'Is it your company and something is wrong?', avisos: 'notices and corrections', sinDato: 'No data in the sources read',
-    coincidencia: 'Matched by name: check it is the same company.', completa: 'Open the full company page (Spanish)',
+    coincidencia: 'Row without an RFC. The name does not prove identity. No other rows are linked.', completa: 'Open the full company record',
   },
 } as const;
 
@@ -37,7 +38,7 @@ export const Inicial = ({ n }: { n: string }) => (
   </span>
 );
 export const Etiqueta = ({ t }: { t: string }) => (
-  <span className="inline-block max-w-full truncate border border-obsidian px-1.5 py-[1px] align-middle text-[12px] leading-[18px]" title={t}>{t}</span>
+  <span className="inline-block max-w-full break-words border border-obsidian px-1.5 py-[1px] align-middle text-[12px] leading-[18px]" title={t}>{t}</span>
 );
 export const FichaFuente = ({ s, metas }: { s: string; metas: Record<string, FuenteMeta> }) => (
   <span className="inline-block whitespace-nowrap border border-electrico px-1.5 py-[1px] align-middle font-mono text-[11px] leading-[18px] text-electrico" title={metas[s]?.nombre || s}>
@@ -112,7 +113,7 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
         <Inicial n={e.nombre} />
         <div className="min-w-0 flex-1">
           <p className="sello">{t.ficha}</p>
-          <h2 id="ficha-titulo" className="!font-sans text-[18px] !font-semibold !leading-tight !tracking-normal">{e.nombre}</h2>
+          <h2 id="ficha-titulo" className="break-words !font-sans text-[18px] !font-semibold !leading-tight !tracking-normal">{e.nombre}</h2>
           <p className="mt-1 font-mono text-[13px]">{t.rfc} {e.rfc || '—'}{e.estado ? ` · ${e.estado}` : ''}</p>
         </div>
         <button type="button" onClick={cerrar} aria-label={t.cerrar} className="h-8 w-8 shrink-0 border border-obsidian text-[16px] leading-none">✕</button>
@@ -136,7 +137,7 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
                 </p>
                 <p className="mt-0.5 font-mono text-[12px]">
                   {t.corte} {d.corte || m?.corte || '—'}
-                  {(d.liga || m?.liga) && <> · <a href={d.liga || m?.liga} className="liga" target="_blank" rel="nofollow noopener noreferrer">{t.oficial}</a></>}
+                  {ligaPublica(d.liga || m?.liga) && <> · <a href={d.liga || m?.liga} className="liga" target="_blank" rel="nofollow noopener noreferrer">{t.oficial}</a></>}
                 </p>
                 {d.campos.length > 0 && (
                   <dl className="mt-2 grid gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(0,140px)_minmax(0,1fr)]">
@@ -151,7 +152,7 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
         </ul>
       </div>
       <div className="border-t border-electrico p-4 text-[12px] leading-[1.45]">
-        {e.rfc && <p className="mb-2 text-[14px]"><a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} className="liga font-semibold">{t.completa} →</a></p>}
+        {e.rfc && e.ficha === undefined && <p className="mb-2 text-[14px]"><a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} className="liga font-semibold">{t.completa} →</a></p>}
         <p>{t.nota}</p>
         <p className="mt-1">{t.error} <CorreoTexto correo="victor@omona.tech" /> · <a href="/datos/avisos" className="liga">{t.avisos}</a></p>
       </div>
@@ -159,18 +160,18 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
   );
 }
 
-const celda = (v: string) => (/[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-/** CSV de lo marcado: un renglón por empresa y fuente, con la institución, el corte y la liga oficial de cada dato. */
+const celda = (raw: string) => {
+  const v = /^[=+@\-\t\r]/.test(raw.trimStart()) ? `'${raw}` : raw;
+  return (/[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+};
+/** CSV de lo marcado: un renglón por registro visible, con la institución, el corte y la liga oficial de cada dato. */
 export function csvDe(lista: Empresa[], metas: Record<string, FuenteMeta>): string {
   const cab = ['razon_social', 'rfc', 'situacion_segun_fuente', 'estado', 'fuente', 'institucion', 'tabla', 'corte', 'liga_oficial'];
   const out = [cab.join(',')];
   for (const e of lista) {
-    const vistos = new Set<string>();
     for (const d of e.detalle) {
-      if (vistos.has(d.fuente + d.tabla)) continue;
-      vistos.add(d.fuente + d.tabla);
       const m = metas[d.fuente];
-      out.push([e.nombre, e.rfc || '', e.situaciones.join(' | '), e.estado || '', d.fuente, m?.institucion || '', d.tabla, d.corte || m?.corte || '', d.liga || m?.liga || ''].map(celda).join(','));
+      out.push([e.nombre, e.rfc || '', d.situacion ?? d.campos.find(([k]) => k === 'Situación')?.[1] ?? '', d.estado || '', d.fuente, m?.institucion || '', d.tabla, d.corte || m?.corte || '', d.liga || m?.liga || ''].map(celda).join(','));
     }
   }
   return '\uFEFF' + out.join('\r\n');

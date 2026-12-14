@@ -3,52 +3,43 @@
  * Datos MX · búsqueda de empresas con tabla densa (filtros a la izquierda, fichas de filtros activos, tabla con
  * encabezado y primera columna fijos, paginación, ficha lateral, casillas con barra de bloque). El servidor pinta la
  * primera página dentro de la tabla (Google la lee sin JavaScript); aquí se le pone encima filtrar, ordenar, paginar
- * y buscar sin recargar. El estado vive en la liga (?q=&tema=&situacion=&orden=&pagina=&por=).
+ * y buscar sin recargar. La consulta nueva no se escribe en el historial.
  */
+import { consultar } from '@/lib/datosMxConsultar';
+import { DatosRegistro } from './DatosRegistro';
+import { validaConsulta } from '@/lib/datosMxIdentidad';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  GRUPOS, VACIO, corto, facetas as calcFacetas, filtrar, juntar, leerEstado, ligaDe, limpiarQ, ordenar, rutasDe,
+  GRUPOS, VACIO, corto, facetas as calcFacetas, filtrar, leerEstado, ligaDe, limpiarQ, ordenar,
   type Empresa, type Estado, type Filtros, type FuenteMeta, type Orden, type Resultado,
 } from '@/lib/datosMxModelo';
 import { Etiqueta, Ficha, FichaFuente, Inicial, PanelFiltros, Raya, TX, csvDe, type Lang } from './DatosBuscadorPartes';
 
 const UI = {
   es: {
-    campo: 'Nombre de la empresa o RFC de 12', buscar: 'Buscar', de: 'de', empresas: 'empresas',
-    leidos: (l: number, t: number, p?: boolean) => (t > l ? `· salen de los primeros ${l.toLocaleString('es-MX')} registros que coinciden (hay ${p ? 'más de ' : ''}${t.toLocaleString('es-MX')}); afina la búsqueda para ver otras` : `· salen de ${l.toLocaleString('es-MX')} registros que coinciden`),
+    campo: 'Empresa o RFC', buscar: 'Buscar', de: 'de', empresas: 'resultados',
+    leidos: (l: number, t: number, p?: boolean) => `· ${l.toLocaleString('es-MX')} registros leídos${p || t > l ? '; cobertura parcial, afina la búsqueda' : ''}`,
     cols: { nombre: 'Empresa', rfc: 'RFC', situacion: 'Situación', estado: 'Estado', fuentes: 'Fuentes', registros: 'Registros', corte: 'Último corte' },
     marcar: 'Marcar todas las de esta página', marcadas: (n: number) => `${n} marcada${n === 1 ? '' : 's'}`, csv: 'Descargar CSV', copiar: 'Copiar liga de esta búsqueda',
     copiada: 'Liga copiada', quitar: 'Quitar marcas', por: 'Por página', ant: '← Anterior', sig: 'Siguiente →', pagina: (p: number, n: number) => `Página ${p} de ${n}`,
     ninguna: 'Ninguna empresa con estos filtros.', limpiar: 'Limpiar', filtrosN: (n: number) => `Filtros (${n})`, quitarFiltro: 'Quitar filtro',
-    nada: 'No la encontramos en las fuentes que hoy están en línea. No estar en una fuente no prueba nada: solo dice que ese archivo no la trae en ese corte.',
+    nada: 'Sin registros verificables en esta consulta. Prueba el RFC exacto. La cobertura es parcial: esto no confirma ni descarta actividad.',
     fisica: 'Solo empresas: un RFC de 13 caracteres es de persona física y aquí no se guarda ni se busca.',
-    caida: 'El servicio no contestó a tiempo. Vuelve a intentar en un minuto.', corto: 'Escribe al menos 3 letras.',
+    caida: 'La fuente no está disponible. Vuelve a intentarlo más tarde.', corto: 'Escribe al menos 3 letras.',
   },
   en: {
-    campo: 'Company name or 12-character RFC', buscar: 'Search', de: 'of', empresas: 'companies',
-    leidos: (l: number, t: number, p?: boolean) => (t > l ? `· from the first ${l.toLocaleString('en-US')} matching records (there are ${p ? 'over ' : ''}${t.toLocaleString('en-US')}); refine the search to see others` : `· from ${l.toLocaleString('en-US')} matching records`),
+    campo: 'Company or RFC', buscar: 'Search', de: 'of', empresas: 'results',
+    leidos: (l: number, t: number, p?: boolean) => `· ${l.toLocaleString('en-US')} records read${p || t > l ? '; partial coverage, refine your search' : ''}`,
     cols: { nombre: 'Company', rfc: 'RFC', situacion: 'Status', estado: 'State', fuentes: 'Sources', registros: 'Records', corte: 'Latest cut-off' },
     marcar: 'Select all on this page', marcadas: (n: number) => `${n} selected`, csv: 'Download CSV', copiar: 'Copy link to this search',
     copiada: 'Link copied', quitar: 'Clear selection', por: 'Per page', ant: '← Previous', sig: 'Next →', pagina: (p: number, n: number) => `Page ${p} of ${n}`,
     ninguna: 'No company matches these filters.', limpiar: 'Clear', filtrosN: (n: number) => `Filters (${n})`, quitarFiltro: 'Remove filter',
-    nada: 'Not found in the sources online today. Not being in a source proves nothing: it only says that file does not list it at that cut-off.',
+    nada: 'No verifiable records in this search. Try the exact RFC. Coverage is partial: this does not confirm or rule out activity.',
     fisica: 'Companies only: a 13-character RFC belongs to an individual and is neither stored nor searched here.',
-    caida: 'The service did not answer in time. Try again in a minute.', corto: 'Type at least 3 letters.',
+    caida: 'Source unavailable. Please try again later.', corto: 'Type at least 3 letters.',
   },
 } as const;
-/** Con un filtro de situación activo, la etiqueta que se ve primero es la que coincide (las demás quedan en «+N»). */
-const primero = (e: Empresa, sel: string[]): Empresa => {
-  const i = e.situaciones.findIndex((s) => sel.includes(s));
-  return i > 0 ? { ...e, situaciones: [e.situaciones[i], ...e.situaciones.filter((_, j) => j !== i)] } : e;
-};
 const COLS: Orden['col'][] = ['nombre', 'rfc', 'situacion', 'estado', 'fuentes', 'registros', 'corte'];
-
-async function pedir<T>(ruta: string, signal: AbortSignal): Promise<T | null> {
-  try {
-    const r = await fetch(`/datos${ruta}`, { signal, headers: { accept: 'application/json' } });
-    return r.ok || r.status === 404 ? ((await r.json()) as T) : null;
-  } catch { return null; }
-}
 
 function Esqueleto() {
   return (
@@ -73,42 +64,38 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
   const [verFiltros, setVerFiltros] = useState(true);
   const [cajon, setCajon] = useState(false);
   const [aviso, setAviso] = useState('');
-  const listo = useRef(false), ctrl = useRef<AbortController | null>(null);
-
+  const turno = useRef(0);
   const buscar = useCallback(async (q: string) => {
+    const id = ++turno.current;
     const l = limpiarQ(q);
-    ctrl.current?.abort();
-    if (l.length < 3) { setRes(null); setCargando(false); return; }
-    const c = new AbortController(); ctrl.current = c;
+    const rechazo = validaConsulta(q);
+    setEst((e) => ({ ...e, q: rechazo ? '' : l, pagina: 1, f: VACIO }));
+    setMarcadas(new Set()); setAbierta(null); setCajon(false);
+    setRes(null);
+    if (location.search) window.history.replaceState(window.history.state, '', base);
+    const vacio = { q: '', empresas: [], leidos: 0, total_aprox: 0 };
+    if (rechazo) { setRes({ ...vacio, tipo: rechazo }); setCargando(false); return; }
     setCargando(true);
-    const r = rutasDe(l);
-    const [emp, ...tandas] = await Promise.all([pedir<Parameters<typeof juntar>[1]>(r.empresa, c.signal), ...r.tandas.map((t) => pedir<Parameters<typeof juntar>[2][number]>(t, c.signal))]);
-    if (c.signal.aborted) return;
-    setRes(juntar(l, emp, tandas, metas)); setCargando(false); setMarcadas(new Set()); setAbierta(null);
-  }, [metas]);
+    try {
+      const datos = await consultar(l);
+      if (id === turno.current) setRes(datos);
+    } catch {
+      if (id === turno.current) setRes({ ...vacio, tipo: 'error' });
+    } finally {
+      if (id === turno.current) setCargando(false);
+    }
+  }, [base]);
 
-  // al montar: el estado sale de la liga (filtros, orden, página); si la liga trae otro texto, se busca
+  // Las ligas públicas anteriores siguen abriendo filtros y resultados del servidor.
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search), o: Record<string, string[]> = {};
+    const sp = new URLSearchParams(window.location.search), o: Record<string, string[]> = Object.create(null);
     sp.forEach((v, k) => { (o[k] ||= []).push(v); });
     const e = leerEstado(o);
-    if (!e.q && inicial?.q) e.q = inicial.q;
+    e.q = inicial?.q || '';
     if (!sp.has('por')) e.por = porInicial;
-    setEst(e); setTexto(e.q);
-    if (e.q && e.q !== inicial?.q) buscar(e.q);
-    listo.current = true;
+    setEst(e);
     if (window.matchMedia('(max-width: 1023px)').matches) setVerFiltros(false);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // espera de 250 ms al escribir
-  useEffect(() => {
-    if (!listo.current || limpiarQ(texto) === est.q) return;
-    const t = setTimeout(() => { setEst((e) => ({ ...e, q: limpiarQ(texto), pagina: 1 })); buscar(texto); }, 250);
-    return () => clearTimeout(t);
-  }, [texto]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // la liga guarda el estado
-  useEffect(() => { if (listo.current) window.history.replaceState(null, '', ligaDe(est, base)); }, [est, base]);
+  }, [inicial, porInicial]);
   useEffect(() => {
     const k = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { setAbierta(null); setCajon(false); } };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
@@ -131,7 +118,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
   const marcarPag = () => setMarcadas((m) => { const n = new Set(m); vista.forEach((e) => (todasPag ? n.delete(e.id) : n.add(e.id))); return n; });
   const descargar = () => {
     const b = new Blob([csvDe(todas.filter((e) => marcadas.has(e.id)), metas)], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `datos-mx-${(est.q || 'busqueda').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.csv`; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'datos-mx.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   const copiar = async () => {
@@ -149,18 +136,21 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
 
   const filtrosUI = <PanelFiltros facetas={fac} f={est.f} alternar={alternar} limpiar={limpiar} metas={metas} lang={lang} />;
   const hay = !!res && (res.tipo === 'texto' || res.tipo === 'rfc') && todas.length > 0;
-  const mensaje = !res ? null : res.tipo === 'persona' ? u.fisica : res.tipo === 'error' ? u.caida : !todas.length ? u.nada : null;
+  const mensaje = !res ? null : res.tipo === 'invalida' ? (lang === 'es' ? 'Usa una palabra de la empresa, la razón social con tipo de sociedad o un RFC válido de 12 caracteres.' : 'Use a company keyword, a legal name with its corporate suffix or a valid 12-character RFC.') : res.tipo === 'persona' ? u.fisica : res.tipo === 'error' ? u.caida : !todas.length ? u.nada : null;
 
   return (
-    <div className="text-obsidian" data-buscador>
+    <div className="text-obsidian" data-buscador data-private="">
       <style>{'html[data-datos-tabla] a.fixed[data-evento="whatsapp"]{display:none!important}'}</style>
-      <form action={base} method="get" role="search" onSubmit={(ev) => { ev.preventDefault(); setEst((e) => ({ ...e, q: limpiarQ(texto), pagina: 1, f: VACIO })); buscar(texto); }}
+      <form role="search" onSubmit={(ev) => { ev.preventDefault(); buscar(texto); }}
         className="flex max-w-[860px] gap-2">
         <label htmlFor="q" className="sr-only">{u.campo}</label>
-        <input id="q" name="q" type="search" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={u.campo} minLength={3} maxLength={80}
+        <input id="q" aria-describedby="consulta-limite" type="search" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={u.campo} maxLength={80}
           autoComplete="off" spellCheck={false} className="campo h-12 min-w-0 flex-1 px-4 text-[17px]" />
-        <button type="submit" className="btn-fill h-12 shrink-0 px-6">{u.buscar}</button>
+        <button type="submit" disabled={cargando} className="btn-fill h-12 shrink-0 px-3 sm:px-6">{u.buscar}</button>
       </form>
+      <p id="consulta-limite" className="mt-2 max-w-[90ch] text-[14px]">
+        {lang === 'es' ? 'Solo datos públicos de empresas. No escribas datos personales. Hasta 100 resultados; sin RFC, cada fila queda separada.' : 'Public company data only. Do not enter personal data. Up to 100 results; rows without an RFC stay separate.'}
+      </p>
 
       {(hay || cargando) && (
         <div className="mt-5" data-resultados={todas.length}>
@@ -171,7 +161,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
             </button>
             <p className="font-mono" data-conteo>
               {cargando ? '…' : <><strong>{lista.length ? `${(pag - 1) * est.por + 1} – ${(pag - 1) * est.por + vista.length}` : '0'}</strong> {u.de} <strong>{lista.length.toLocaleString('es-MX')}</strong> {u.empresas}</>}
-              {!cargando && res && res.leidos > 0 && <span className="ml-2 hidden sm:inline">{u.leidos(res.leidos, res.total_aprox, res.parcial)}</span>}
+              {!cargando && res && res.leidos > 0 && <span className="ml-2">{u.leidos(res.leidos, res.total_aprox, res.parcial)}</span>}
               {!cargando && nota && res === inicial && <span className="ml-2" data-nota>{nota}</span>}
             </p>
           </div>
@@ -180,7 +170,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
             <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={tx.filtros}>
               {GRUPOS.flatMap(({ k }) => est.f[k].map((v) => (
                 <li key={k + v} className="inline-flex items-center gap-1 bg-electrico py-[2px] pl-2 pr-1 text-[12px] text-white">
-                  <span className="max-w-[240px] truncate">{k === 'fuente' ? metas[v]?.nombre || v : v}</span>
+                  <span className="max-w-[190px] break-words">{k === 'fuente' ? metas[v]?.nombre || v : v}</span>
                   <button type="button" onClick={() => alternar(k, v)} aria-label={`${u.quitarFiltro} ${v}`} className="px-1 leading-none">✕</button>
                 </li>
               )))}
@@ -199,18 +189,18 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
           )}
           {marcadas.size === 0 && aviso && <p role="status" className="mt-2 text-[13px]">{aviso}</p>}
 
-          <div className="mt-3 flex items-start gap-5">
-            {verFiltros && <div className="sticky top-2 hidden max-h-[calc(100vh-16px)] w-[280px] shrink-0 overflow-y-auto pr-1 lg:block">{filtrosUI}</div>}
+          <div className="mt-3 flex items-start gap-3">
+            {verFiltros && <div className="sticky top-2 hidden max-h-[calc(100vh-16px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">{filtrosUI}</div>}
             <div className="min-w-0 flex-1">
               {/* escritorio y tableta: tabla densa */}
               <div className="hidden max-h-[72vh] overflow-auto border border-electrico md:block">
-                <table className="w-full min-w-[940px] border-collapse text-[13px] leading-[18px]">
+                <table className="w-full min-w-[860px] border-collapse text-[13px] leading-[18px]">
                   <thead className="sticky top-0 z-20 bg-paper">
                     <tr className="h-10 border-b border-electrico text-left">
                       <th className="sticky left-0 z-30 w-10 bg-paper px-2"><input type="checkbox" aria-label={u.marcar} checked={todasPag} onChange={marcarPag} className="h-[14px] w-[14px] accent-[#1414E6]" /></th>
                       {COLS.map((c, i) => (
                         <th key={c} scope="col" aria-sort={est.orden?.col === c ? (est.orden.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
-                          className={`whitespace-nowrap px-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[240px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}>
+                          className={`whitespace-nowrap px-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[195px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}>
                           <button type="button" onClick={() => ordenarPor(c)} title={c === 'fuentes' ? (lang === 'es' ? 'En qué fuentes aparece' : 'Sources it appears in') : undefined} className="inline-flex items-center gap-1 uppercase">
                             {u.cols[c]}<span aria-hidden className="text-electrico">{est.orden?.col === c ? (est.orden.dir === 'asc' ? '↑' : '↓') : '↕'}</span>
                           </button>
@@ -220,7 +210,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
                   </thead>
                   {cargando ? <Esqueleto /> : (
                     <tbody>
-                      {vista.map((e) => <Renglon key={e.id} e={primero(e, est.f.situacion)} metas={metas} marcada={marcadas.has(e.id)} marcar={marcar} abrir={setAbierta} activa={abierta === e.id} />)}
+                      {vista.map((e) => <Renglon key={e.id} e={e} metas={metas} marcada={marcadas.has(e.id)} marcar={marcar} abrir={setAbierta} activa={abierta === e.id} />)}
                     </tbody>
                   )}
                 </table>
@@ -229,12 +219,12 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
               {/* celular: lista compacta */}
               <ul className="divide-y divide-dotted divide-electrico border-b border-electrico md:hidden">
                 {cargando ? Array.from({ length: 6 }, (_, i) => <li key={i} className="h-16 animate-pulse border-b border-dashed border-electrico" aria-hidden />) :
-                  vista.map((x) => primero(x, est.f.situacion)).map((e) => (
+                  vista.map((e) => (
                     <li key={e.id} className="flex items-start gap-2 py-2.5 text-[13px]">
                       <input type="checkbox" aria-label={e.nombre} checked={marcadas.has(e.id)} onChange={() => marcar(e.id)} className="mt-1.5 h-[16px] w-[16px] shrink-0 accent-[#1414E6]" />
                       <button type="button" onClick={() => setAbierta(e.id)} className="flex min-w-0 flex-1 items-start gap-2 text-left">
                         <Inicial n={e.nombre} />
-                        <span className="min-w-0 flex-1">
+                        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                           <span className="block break-words font-semibold">{e.nombre}</span>
                           <span className="block font-mono text-[12px]">{[e.rfc, e.estado, `${corto(e.fuentes[0], metas[e.fuentes[0]])}${e.fuentes.length > 1 ? ` +${e.fuentes.length - 1}` : ''}`].filter(Boolean).join(' · ')}</span>
                           {e.situaciones[0] && <span className="mt-1 block"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="ml-1 font-mono text-[11px]">+{e.situaciones.length - 1}</span>}</span>}
@@ -263,8 +253,8 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
           </div>
         </div>
       )}
-      {!cargando && mensaje && <p className="mt-5 max-w-[70ch] text-base" data-mensaje>{mensaje}</p>}
-      {!cargando && !res && texto && limpiarQ(texto).length < 3 && <p className="mt-3 text-[14px]">{u.corto}</p>}
+      {!cargando && mensaje && <p className="mt-5 max-w-[70ch] text-base" role="status" data-mensaje>{mensaje}</p>}
+      {!cargando && !res && !cargando && texto && limpiarQ(texto).length < 3 && <p className="mt-3 text-[14px]">{u.corto}</p>}
 
       {cajon && (
         <div className="fixed inset-0 z-50 flex flex-col bg-paper p-4 lg:hidden" role="dialog" aria-modal="true" aria-label={tx.filtros}>
@@ -272,7 +262,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
           <button type="button" onClick={() => setCajon(false)} className="btn-fill mt-3 h-12 w-full">{tx.verResultados} ({lista.length})</button>
         </div>
       )}
-      {ficha && <Ficha e={ficha} metas={metas} lang={lang} cerrar={() => setAbierta(null)} />}
+      {ficha?.ficha && ficha.rfc ? <DatosRegistro key={ficha.rfc} rfc={ficha.rfc} en={lang === 'en'} cerrar={() => setAbierta(null)} /> : ficha && <Ficha e={ficha} metas={metas} lang={lang} cerrar={() => setAbierta(null)} />}
     </div>
   );
 }
@@ -289,15 +279,15 @@ function Renglon({ e, metas, marcada, marcar, abrir, activa }: { e: Empresa; met
       <td className={`sticky left-0 z-10 w-10 bg-paper px-2 ${barra}`} onClick={(ev) => ev.stopPropagation()}>
         <input type="checkbox" aria-label={e.nombre} checked={marcada} onChange={() => marcar(e.id)} className="h-[14px] w-[14px] accent-[#1414E6]" />
       </td>
-      <th scope="row" className="sticky left-10 z-10 min-w-[240px] max-w-[300px] bg-paper px-2 text-left font-normal">
-        <span className="flex items-center gap-2"><Inicial n={e.nombre} />{e.rfc ? (
-          <a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} onClick={(ev) => { if (!ev.metaKey && !ev.ctrlKey && !ev.shiftKey && ev.button === 0) { ev.preventDefault(); } }}
-            className={`truncate font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</a>
-        ) : <span className={`truncate font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</span>}</span>
+      <th scope="row" className="sticky left-10 z-10 min-w-[195px] max-w-[300px] bg-paper px-2 text-left font-normal">
+        <span className="flex items-center gap-2"><Inicial n={e.nombre} />{e.rfc && e.ficha !== false ? (
+          <a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} onClick={(ev) => { if (!ev.ctrlKey && !ev.metaKey && !ev.shiftKey) ev.preventDefault(); }}
+            className={`break-words font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</a>
+        ) : <button type="button" className={`break-words text-left font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</button>}</span>
       </th>
       <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.rfc || <Raya />}</td>
       <td className="max-w-[190px] px-2">{e.situaciones[0] ? <span className="flex items-center gap-1"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="font-mono text-[11px]">+{e.situaciones.length - 1}</span>}</span> : <Raya />}</td>
-      <td className="whitespace-nowrap px-2">{e.estado || <Raya />}</td>
+      <td className="px-2">{e.estado || <Raya />}</td>
       <td className="px-2"><span className="flex items-center gap-1">{e.fuentes.slice(0, 1).map((s) => <FichaFuente key={s} s={s} metas={metas} />)}{e.fuentes.length > 1 && <span className="border border-electrico px-1 font-mono text-[11px] leading-[18px] text-electrico">+{e.fuentes.length - 1}</span>}</span></td>
       <td className="px-2 text-right font-mono">{e.registros.toLocaleString('es-MX')}</td>
       <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.corte || <Raya />}</td>

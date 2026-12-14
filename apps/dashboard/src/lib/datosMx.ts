@@ -5,6 +5,7 @@
  * para programas (`/datos/v1/…`, `/datos/mcp`, `/datos/openapi.json`, `/datos/llms.txt`, `/datos/avisos`) es una
  * reescritura de next.config.js hacia el mismo Worker. Decisión y números: ~/.hermes/omona/datos-mx/agentes/abrir/DECISION.md
  */
+import { ligaPublica, validaConsulta } from './datosMxIdentidad';
 import { juntar, rutasDe, type FuenteMeta, type Resultado } from './datosMxModelo';
 
 export const WORKER = 'https://omona-datos-mx.victor-3aa.workers.dev';
@@ -139,12 +140,19 @@ export const enlaceBusqueda = (q: string, lang: 'es' | 'en' = 'es') => `${lang =
 export function metasDe(l: ListaFuentes | null): Record<string, FuenteMeta> {
   const out: Record<string, FuenteMeta> = {};
   for (const f of l?.fuentes || []) out[f.slug] = { slug: f.slug, nombre: f.nombre, institucion: f.institucion, corte: (f.corte || '').slice(0, 10),
-    liga: f.liga_oficial || '', licencia: nombreLicencia(f.licencia), filas: f.filas || 0 };
+    liga: ligaPublica(f.liga_oficial), licencia: nombreLicencia(f.licencia), filas: f.filas || 0 };
   return out;
 }
-/** 1 petición a /v1/empresa + TANDAS a /v1/buscar, cada una en la caché de Next una semana. */
+/** RFC: la misma lectura de la ficha. Texto: solo el índice, sin expandir nombres. */
 export async function buscarEmpresas(q: string, metas: Record<string, FuenteMeta>): Promise<Resultado> {
+  if (validaConsulta(q)) return juntar(q, null, [], metas);
   const r = rutasDe(q);
-  const [emp, ...tandas] = await Promise.all([leer<Parameters<typeof juntar>[1]>(r.empresa), ...r.tandas.map((t) => leer<Parameters<typeof juntar>[2][number]>(t))]);
-  return juntar(q, emp, tandas, metas);
+  if (r.empresa) return juntar(q, await leer<Parameters<typeof juntar>[1]>(r.empresa), [], metas);
+  const tandas: Parameters<typeof juntar>[2] = [];
+  for (const ruta of r.tandas) {
+    const lote = await leer<Parameters<typeof juntar>[2][number]>(ruta);
+    tandas.push(lote);
+    if (!lote?.resultados?.length || (lote.total_aprox && lote.total_aprox <= tandas.length * 50)) break;
+  }
+  return juntar(q, null, tandas, metas);
 }

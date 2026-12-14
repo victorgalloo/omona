@@ -1,20 +1,22 @@
 /**
  * Datos MX · modelo de la búsqueda de empresas (sin dependencias de servidor: lo usan la página y el buscador).
  *
- * El Worker `omona-datos-mx` devuelve RENGLONES de muchas fuentes; aquí se juntan en EMPRESAS (por RFC de 12 o, si
- * la fuente no trae RFC, por razón social normalizada) y se calculan los filtros con sus conteos. Todo sale de lo que
+ * El Worker `omona-datos-mx` devuelve RENGLONES de muchas fuentes; aquí se juntan en EMPRESAS (solo por RFC válido; sin RFC, filas independientes) y se calculan los filtros con sus conteos. Todo sale de lo que
  * el Worker ya sirve: ningún conteo se escribe a mano.
  *
  * Exactitud legal: la «situación» es la palabra de la fuente tal cual (p. ej. «Definitivo», «Desvirtuado»,
  * «Vigente»), precedida solo del nombre de la lista oficial donde aparece. Nunca un adjetivo propio.
  */
 
+import { excluido, ligaPublica, rfcValido, RFC13, sociedad, validaConsulta } from './datosMxIdentidad';
+
+export { RFC12, RFC13 } from './datosMxIdentidad';
 export type FuenteMeta = { slug: string; nombre: string; institucion: string; corte: string; liga: string; licencia: string; filas: number };
 export type Renglon = { fuente: string; tabla: string; corte: string | null; liga_oficial: string | null; fila: Record<string, unknown> };
-export type Registro = { fuente: string; tabla: string; corte: string; liga: string; campos: [string, string][] };
+export type Registro = { situacion?: string; estado?: string; fuente: string; tabla: string; corte: string; liga: string; campos: [string, string][] };
 export type Empresa = {
   id: string; nombre: string; rfc: string | null; situaciones: string[]; estado: string | null; anios: number[];
-  fuentes: string[]; temas: string[]; registros: number; corte: string; detalle: Registro[];
+  fuentes: string[]; temas: string[]; ficha?: boolean; registros: number; corte: string; detalle: Registro[];
 };
 export type Filtros = { fuente: string[]; tema: string[]; situacion: string[]; estado: string[]; anio: string[] };
 export type Orden = { col: 'nombre' | 'rfc' | 'situacion' | 'estado' | 'fuentes' | 'registros' | 'corte'; dir: 'asc' | 'desc' };
@@ -26,9 +28,6 @@ export const GRUPOS: { k: keyof Filtros; titulo: string }[] = [
   { k: 'anio', titulo: 'Año del registro' },
 ];
 export const VACIO: Filtros = { fuente: [], tema: [], situacion: [], estado: [], anio: [] };
-export const RFC12 = /^[A-ZÑ&]{3}\d{6}[A-Z0-9]{3}$/;
-export const RFC13 = /^[A-ZÑ&]{4}\d{6}[A-Z0-9]{3}$/;
-
 // ── Temas: un nombre llano por familia de fuentes (el orden de las reglas importa: lo específico primero) ──
 const TEMAS: [RegExp, string][] = [
   [/^ifecom-/, 'Concursos mercantiles'],
@@ -66,27 +65,16 @@ const LISTA69: Record<string, string> = {
   retorno_inversiones: 'SAT · Retorno de inversiones', csd_sin_efectos: 'SAT art. 69 · Certificado de sello digital sin efectos',
   entes_publicos_omisos: 'SAT art. 69 · Entes públicos omisos',
 };
-const DE_RESUMEN: [RegExp, string][] = [
-  [/crédito fiscal firme/i, 'SAT art. 69 · Créditos fiscales firmes'], [/no localizado/i, 'SAT art. 69 · No localizados'],
-  [/cancelado/i, 'SAT art. 69 · Créditos cancelados'], [/condona/i, 'SAT · Condonados'], [/exigible/i, 'SAT art. 69 · Créditos exigibles'],
-  [/reducci[oó]n.*multa/i, 'SAT art. 74 · Reducción de multas'], [/sello digital|csd/i, 'SAT art. 69 · Certificado de sello digital sin efectos'],
-  [/donataria autorizada/i, 'SAT · Donataria autorizada'], [/certificaci[oó]n iva/i, 'SAT · Certificación IVA e IEPS'],
-];
 const PRIORIDAD = (s: string) => (/69-B/.test(s) ? (/(Desvirtuado|Sentencia favorable)/i.test(s) ? 0 : 1) : /art\. 69/.test(s) ? 2 : 3);
 const txt = (v: unknown) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 
 function situacionesDe(r: Renglon): string[] {
   const f = r.fila, out: string[] = [];
-  const efos = txt(f.efos_situacion) || (r.fuente.startsWith('sat-lista-69b') ? txt(f.situacion) || txt(f.situacion_contribuyente) : '');
-  if (efos) out.push(`SAT art. 69-B · ${cap(efos)}`);
-  if (r.fuente === 'sat-lista-69' && txt(f.lista)) out.push(LISTA69[txt(f.lista)] || `SAT art. 69 · ${txt(f.lista).replace(/_/g, ' ')}`);
-  if (r.fuente === 'sat-empresa' && txt(f.resumen)) for (const p of txt(f.resumen).split(';')) {
-    const m = DE_RESUMEN.find(([re]) => re.test(p));
-    if (m && !(efos && /69-B/.test(m[1]))) out.push(m[1]);
+  if (r.fuente.startsWith('sat-lista-69b') && txt(f.situacion)) {
+    out.push(`SAT art. 69-B${r.fuente.endsWith('-bis') ? ' Bis' : ''} · ${cap(txt(f.situacion))}`);
   }
-  const est = txt(f.estatus) || txt(f.estado_procedimiento) || txt(f.etapa);
-  if (est && est.length <= 40 && !/^\d+$/.test(est)) out.push(`${corto(r.fuente)} · ${est}`);
+  if (r.fuente === 'sat-lista-69' && LISTA69[txt(f.lista)]) out.push(`${LISTA69[txt(f.lista)]} · ${txt(f.corte) || r.corte || '—'}`);
   return out;
 }
 
@@ -113,11 +101,17 @@ function anioDe(f: Record<string, unknown>): number | null {
 }
 
 // ── Nombre y llave de empresa ──
-const SUFIJOS = /\b(S ?A ?B|S ?A ?P ?I|S ?A|S ?DE ?R ?L|S ?C|A ?C|S ?A ?S|DE ?C ?V|DE|C ?V|MI|S ?C ?L|S ?R ?L|I ?A ?P|S ?C ?P)\b/g;
-export const nucleo = (s: string) => plano(s).replace(SUFIJOS, ' ').replace(/\s+/g, ' ').trim();
-const NOMBRE = ['razon_social', 'empresa', 'ente_fiscalizado', 'denominacion', 'nombre_razon_social', 'proveedor', 'nombre', 'nombre_comercial'];
-const OCULTOS = /(^id$|^id_|_id$|_norm$|^clee$|^corte$|^llave$|^cve_|^rfc$|^razon_social$|^empresa$|^nombre$|^fuente_url$|^lat|^lon|^es_sociedad$|^pag$|^alerta$|_empate$|telefono|correo|email|^contacto|representante)/i;
-
+// Solo tablas cuya ficha puede documentarse. Sin RFC, la coincidencia de texto
+// pertenece a esa fila: nunca se le asigna el RFC de otro resultado.
+const conFicha = new Set([
+  'sat-lista-69/contribuyentes_69', 'sat-lista-69b/contribuyentes_69b', 'sat-lista-69b-bis/contribuyentes_69b_bis',
+  'sat-donatarias/donatarias', 'sat-donatarias/donatarias_directorio_historico', 'sat-donatarias/donatarias_bajas',
+  'sat-padrones-empresas/padron_empresas', 'sat-terceros-autorizados/tercero', 'gto-padron-proveedores/listas_estatales',
+  'comprasmx-contratos/proveedor_resumen',
+]);
+const visibles = new Set(['anio', 'fecha_alta', 'actividad', 'scian', 'situacion', 'actualizado_al', 'fecha_situacion',
+  'fecha_primera_publicacion', 'fecha_acto', 'fecha_publicacion', 'fecha_autorizacion', 'fecha_baja', 'presuncion_oficio_sat',
+  'presuncion_pub_sat', 'definitivo_pub_sat', 'sentencia_favorable_pub_sat', 'desvirtuado_pub_sat', 'padron', 'subpadron']);
 const ACENTOS: Record<string, string> = { situacion: 'situación', razon: 'razón', descripcion: 'descripción', numero: 'número', anio: 'año',
   institucion: 'institución', publicacion: 'publicación', tamano: 'tamaño', resolucion: 'resolución', sancion: 'sanción', vigencia: 'vigencia',
   actividad: 'actividad', codigo: 'código', ultima: 'última', categoria: 'categoría', organo: 'órgano', tramite: 'trámite', credito: 'crédito' };
@@ -125,20 +119,23 @@ const ACENTOS: Record<string, string> = { situacion: 'situación', razon: 'razó
 const rotulo = (k: string) => { const s = k.split('_').map((w) => ACENTOS[w] || w).join(' '); return s.charAt(0).toUpperCase() + s.slice(1); };
 
 export function agrupar(renglones: Renglon[], metas: Record<string, FuenteMeta>, forzarRfc?: string): Empresa[] {
-  const porId = new Map<string, Empresa>(), alias = new Map<string, string>();
-  const conRfc = (r: Renglon) => { const v = txt(r.fila.rfc).toUpperCase().replace(/[\s-]/g, ''); return RFC12.test(v) ? v : null; };
-  // primero los renglones con RFC: así un renglón sin RFC de la misma razón social cae en la misma empresa
-  const orden = [...renglones].sort((a, b) => Number(!!conRfc(b)) - Number(!!conRfc(a)));
-  for (const r of orden) {
-    const nombre = NOMBRE.map((k) => txt(r.fila[k])).find(Boolean) || '';
-    const rfc = forzarRfc || conRfc(r), nuc = nucleo(nombre);
-    if (!rfc && nuc.length < 3) continue;
-    const id = rfc || alias.get(nuc) || `n:${nuc}`;
-    if (nuc.length >= 3 && !alias.has(nuc)) alias.set(nuc, id);
+  const porId = new Map<string, Empresa>();
+  const vistos = new Set<string>();
+  for (const r of renglones) {
+    const nombre = txt(r.fila.razon_social).split('//')[0].trim();
+    const rfc = txt(r.fila.rfc).toUpperCase() || null;
+    const ficha = conFicha.has(`${r.fuente}/${r.tabla}`);
+    if (!nombre || excluido(nombre) || (forzarRfc && rfc !== forzarRfc)) continue;
+    if (rfc ? !rfcValido(rfc) : !sociedad.test(plano(nombre))) continue;
+    if (!ficha && !/^(inegi-denue|se-siem-establecimientos|se-immex-directorio|se-prosec-directorio|se-rnie-sociedades|profeco-quejas|gleif-lei-mexico)$/.test(r.fuente)) continue;
+    const huella = JSON.stringify([r.fuente, r.tabla, r.fila]);
+    if (vistos.has(huella)) continue;
+    vistos.add(huella);
+    const id = rfc || `fila:${vistos.size}`;
     let e = porId.get(id);
-    if (!e) porId.set(id, (e = { id, nombre: nombre || rfc || '', rfc, situaciones: [], estado: null, anios: [], fuentes: [], temas: [], registros: 0, corte: '', detalle: [] }));
-    if (!e.nombre && nombre) e.nombre = nombre;
-    const corte = (r.corte || txt(r.fila.corte) || metas[r.fuente]?.corte || '').slice(0, 10);
+    if (!e) porId.set(id, (e = { id, ficha: false, nombre: nombre || rfc || '', rfc, situaciones: [], estado: null, anios: [], fuentes: [], temas: [], registros: 0, corte: '', detalle: [] }));
+    if (ficha && rfc) e.ficha = true;
+    const corte = (txt(r.fila.corte) || r.corte || metas[r.fuente]?.corte || '').slice(0, 10);
     e.registros++;
     if (corte > e.corte) e.corte = corte;
     if (!e.fuentes.includes(r.fuente)) e.fuentes.push(r.fuente);
@@ -146,18 +143,19 @@ export function agrupar(renglones: Renglon[], metas: Record<string, FuenteMeta>,
     for (const s of situacionesDe(r)) if (!e.situaciones.includes(s)) e.situaciones.push(s);
     e.estado ||= estadoDe(r.fila);
     const a = anioDe(r.fila); if (a && !e.anios.includes(a)) e.anios.push(a);
-    if (e.detalle.length < 10) e.detalle.push({
-      fuente: r.fuente, tabla: r.tabla, corte, liga: r.liga_oficial || metas[r.fuente]?.liga || '',
-      campos: Object.entries(r.fila).filter(([k, v]) => !OCULTOS.test(k) && txt(v) && txt(v).length <= 400).slice(0, 8).map(([k, v]) => [rotulo(k), txt(v)]),
+    if (e.detalle.length < 6 || /^(desvirtuado|sentencia favorable)$/i.test(txt(r.fila.situacion))) e.detalle.push({
+      situacion: situacionesDe(r).join(' | '), estado: estadoDe(r.fila) || '',
+      fuente: r.fuente, tabla: r.tabla, corte, liga: ligaPublica(r.liga_oficial || metas[r.fuente]?.liga),
+      campos: Object.entries(r.fila).filter(([k, v]) => visibles.has(k) && txt(v) && !excluido(txt(v)) && txt(v).length <= 100).slice(0, 8).map(([k, v]) => [rotulo(k), txt(v)]),
     });
   }
   const lista = [...porId.values()];
   for (const e of lista) {
-    // «SAT · Condonados» (del resumen) sobra si ya está la lista exacta («SAT · Condonados 2007–2015»)
-    e.situaciones = e.situaciones.filter((s) => !e.situaciones.some((t) => t !== s && t.startsWith(s)));
+    e.detalle.sort((a, b) => Number(b.campos.some(([, v]) => /^(desvirtuado|sentencia favorable)$/i.test(v))) - Number(a.campos.some(([, v]) => /^(desvirtuado|sentencia favorable)$/i.test(v))));
+    e.detalle = e.detalle.slice(0, 6);
     e.situaciones.sort((a, b) => PRIORIDAD(a) - PRIORIDAD(b));
   }
-  return lista;
+  return lista.sort((a, b) => Number(!!b.ficha) - Number(!!a.ficha) || Number(!!b.rfc) - Number(!!a.rfc));
 }
 
 // ── Filtros: O dentro del grupo, Y entre grupos ──
@@ -194,7 +192,7 @@ export function leerEstado(sp: Record<string, string | string[] | undefined>): E
   const cols = ['nombre', 'rfc', 'situacion', 'estado', 'fuentes', 'registros', 'corte'];
   const por = [25, 50, 100].includes(+uno('por')) ? (+uno('por') as 25 | 50 | 100) : 25;
   return {
-    q: uno('q').slice(0, 80), f: { fuente: varios('fuente'), tema: varios('tema'), situacion: varios('situacion'), estado: varios('estado'), anio: varios('anio') },
+    q: uno('q'), f: { fuente: varios('fuente'), tema: varios('tema'), situacion: varios('situacion'), estado: varios('estado'), anio: varios('anio') },
     orden: cols.includes(col) ? { col: col as Orden['col'], dir: dir === 'asc' ? 'asc' : 'desc' } : null,
     pagina: Math.max(1, parseInt(uno('pagina')) || 1), por,
   };
@@ -209,7 +207,7 @@ export function ligaDe(e: Estado, base = '/datos'): string {
   const s = p.toString();
   return s ? `${base}?${s}` : base;
 }
-export type Resultado = { q: string; tipo: 'texto' | 'rfc' | 'vacio' | 'persona' | 'error'; empresas: Empresa[]; leidos: number; total_aprox: number; parcial?: boolean; aviso?: string };
+export type Resultado = { q: string; tipo: 'texto' | 'rfc' | 'vacio' | 'persona' | 'invalida' | 'error'; empresas: Empresa[]; leidos: number; total_aprox: number; parcial?: boolean; aviso?: string };
 
 // ── Juntar lo que contesta el Worker (lo usan el servidor y el navegador con las mismas reglas) ──
 /** Cuántas tandas de 50 renglones se leen por búsqueda (= peticiones a /v1/buscar). 4 × 50 = 200 renglones. */
@@ -217,34 +215,35 @@ export const TANDAS = 4;
 export const POR_TANDA = 50;
 type TandaApi = { total_aprox?: number; avisos?: string[]; resultados?: Renglon[] } | null;
 type EmpresaApi = { encontrado?: boolean; rfc?: string[]; razon_social?: string; resultados?: { fuente: string; corte?: string; liga_oficial?: string; tablas?: Record<string, Record<string, unknown>[]> }[] } | null;
-export const esRfc12 = (q: string) => RFC12.test(q.trim().toUpperCase());
+export const esRfc12 = (q: string) => rfcValido(q.trim().toUpperCase());
 export const esRfc13 = (q: string) => RFC13.test(q.trim().toUpperCase());
-export const limpiarQ = (q: string) => q.trim().replace(/\s+/g, ' ').slice(0, 80);
+export const limpiarQ = (q: string) => q.trim().replace(/\s+/g, ' ');
 /** Rutas que se piden al Worker para una búsqueda (relativas a la raíz del Worker o a /datos). */
 export function rutasDe(q: string): { empresa: string; tandas: string[] } {
+  if (validaConsulta(q)) throw new Error('Datos MX: consulta inválida');
   const l = limpiarQ(q), rfc = esRfc12(l);
   return {
-    empresa: `/v1/empresa?${rfc ? 'rfc' : 'nombre'}=${encodeURIComponent(rfc ? l.toUpperCase() : l)}`,
+    empresa: rfc ? `/v1/empresa?rfc=${encodeURIComponent(l.toUpperCase())}&detalle=completo` : '',
     tandas: rfc ? [] : Array.from({ length: TANDAS }, (_, i) => `/v1/buscar?q=${encodeURIComponent(l)}&limite=${POR_TANDA}${i ? `&desde=${i * POR_TANDA}` : ''}`),
   };
 }
 export function juntar(q: string, emp: EmpresaApi, tandas: TandaApi[], metas: Record<string, FuenteMeta>): Resultado {
   const l = limpiarQ(q);
-  if (esRfc13(l)) return { q: l, tipo: 'persona', empresas: [], leidos: 0, total_aprox: 0 };
-  if (!emp && tandas.every((t) => !t)) return { q: l, tipo: 'error', empresas: [], leidos: 0, total_aprox: 0 };
+  const rechazo = validaConsulta(q);
+  if (rechazo) return { q: '', tipo: rechazo, empresas: [], leidos: 0, total_aprox: 0 };
+  if (!emp && tandas.every((t) => !t?.resultados)) return { q: l, tipo: 'error', empresas: [], leidos: 0, total_aprox: 0 };
   const rs: Renglon[] = [];
-  // la coincidencia principal (/v1/empresa) trae TODAS sus fuentes: va primero y con su razón social y RFC
-  if (emp?.encontrado) {
-    const rfc = emp.rfc?.length === 1 && RFC12.test(emp.rfc[0]) ? emp.rfc[0] : undefined;
-    for (const r of emp.resultados || []) for (const [tabla, filas] of Object.entries(r.tablas || {})) for (const f of filas.slice(0, 5))
-      rs.push({ fuente: r.fuente, tabla, corte: r.corte || null, liga_oficial: r.liga_oficial || null,
-        fila: { ...f, razon_social: emp.razon_social || f.razon_social, ...(rfc ? { rfc } : {}) } });
+  if (esRfc12(l) && emp?.encontrado) {
+    for (const r of emp.resultados || []) for (const [tabla, filas] of Object.entries(r.tablas || {})) for (const fila of filas)
+      rs.push({ fuente: r.fuente, tabla, corte: r.corte || null, liga_oficial: r.liga_oficial || null, fila });
   }
   let total = 0, leidos = 0, parcial = false;
   for (const t of tandas) if (t?.resultados) {
     total = Math.max(total, t.total_aprox || 0); leidos += t.resultados.length; rs.push(...t.resultados);
     parcial ||= (t.avisos || []).some((a) => /solo se revisan/.test(a)); // el índice de una palabra muy común está recortado
   }
-  const empresas = agrupar(rs, metas);
+  const grupos = agrupar(rs, metas, esRfc12(l) ? l.toUpperCase() : undefined);
+  parcial ||= grupos.length > 100 || total > leidos || tandas.some((t) => !t?.resultados);
+  const empresas = grupos.slice(0, 100);
   return { q: l, tipo: esRfc12(l) ? 'rfc' : 'texto', empresas, leidos, total_aprox: total, ...(parcial ? { parcial } : {}), ...(empresas.length ? {} : { aviso: 'vacio' }) };
 }

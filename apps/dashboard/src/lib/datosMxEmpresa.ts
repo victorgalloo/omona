@@ -18,9 +18,17 @@ import { fechaCorte } from './datosMx';
 type Fila = Record<string, unknown>;
 export type RespuestaEmpresa = {
   encontrado?: boolean; rfc?: string[]; razon_social?: string; fuentes_consultadas?: string[];
-  resultados?: { fuente: string; nombre?: string; institucion?: string; corte?: string; liga_oficial?: string; tablas?: Record<string, Fila[]> }[];
+  resultados?: { registros?: number; registros_totales?: number; fuente: string; nombre?: string; institucion?: string; corte?: string; liga_oficial?: string; tablas?: Record<string, Fila[]> }[];
 } | null;
+type Evento = { fecha: string; es: string; en: string };
+function evento(valor: unknown, es: string, en: string): Evento[] {
+  const fecha = t(valor);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return [];
+  const d = new Date(fecha);
+  return Number.isFinite(d.valueOf()) && d.toISOString().slice(0, 10) === fecha ? [{ fecha, es, en }] : [];
+}
 export type Bloque = {
+  eventos?: Evento[]; referencia?: string; actualizado?: string;
   fuente: string; nombreFuente: string; institucion: string; corte: string; liga: string;
   titulo: string; frases: string[]; datos: [string, string][]; favorable: boolean; hechos: number; orden: number; lista?: string;
 };
@@ -83,7 +91,7 @@ function fechaBaja(fs: Fila[]): string {
   return out.sort().pop() || '';
 }
 
-export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string, string> = {}): FichaEmpresa | null {
+export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string, string> = {}, soloComparacionVerificada = false): FichaEmpresa | null {
   if (!r?.encontrado || !r.resultados?.length) return null;
   const nombreDe = (fs: Fila[]) => fs.map((x) => t(x.razon_social)).find(Boolean) || '';
   let nombre = '';
@@ -103,8 +111,13 @@ export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string,
         const datos = pares([par('Situación', sit), par('Listado actualizado al', x.actualizado_al)]);
         for (const [p, n] of etapas) datos.push(...pares([par(`${n} · oficio del SAT`, x[`${p}_oficio_sat`]), par(`${n} · fecha del oficio`, x[`${p}_fecha_oficio`]),
           par(`${n} · publicado por el SAT`, x[`${p}_pub_sat`]), par(`${n} · publicado en el DOF`, x[`${p}_pub_dof`])]));
+        const eventos = etapas.flatMap(([p, n]) => [
+          ...evento(x[`${p}_fecha_oficio`], `${n} · oficio SAT`, `${n} · SAT notice`),
+          ...evento(x[`${p}_pub_sat`], `${n} · publicación SAT`, `${n} · SAT publication`),
+          ...evento(x[`${p}_pub_dof`], `${n} · publicación DOF`, `${n} · Federal Official Gazette`),
+        ]);
         const fav = /desvirtuado|sentencia favorable/.test(k);
-        bloques.push({ ...base, corte: corteDe([x]), favorable: fav, hechos: bis ? 1 : Math.max(1, etapas.length), orden: fav ? 0 : 1,
+        bloques.push({ ...base, eventos, referencia: t(x.presuncion_oficio_sat), actualizado: t(x.actualizado_al), corte: corteDe([x]), favorable: fav, hechos: bis ? 1 : Math.max(1, etapas.length), orden: fav ? 0 : 1,
           titulo: bis ? `Listado del artículo 69-B Bis del CFF: «${sit}»` : `Listado del artículo 69-B del CFF: «${sit}»`,
           frases: [
             `El SAT publica a ${nom} (RFC ${rfc}) en el listado del artículo 69-B${bis ? ' Bis' : ''} del Código Fiscal de la Federación con situación «${sit}»${t(x.actualizado_al) ? ` (listado actualizado al ${f(x.actualizado_al)})` : ''}.`,
@@ -122,12 +135,17 @@ export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string,
       for (const [l, xs] of porLista) {
         const orden = [...xs].sort((a, b) => t(b.corte).localeCompare(t(a.corte)));
         const x = orden[0], c = t(x.corte).slice(0, 10), nom = LISTA69[l] || l.replace(/_/g, ' ');
-        const salio = CON_HISTORIA.has(l) && !!ultimo && c < ultimo;
+        const salio = CON_HISTORIA.has(l) && !!ultimo && c < ultimo && (!soloComparacionVerificada || (
+          res.registros_totales !== undefined && res.registros_totales === res.registros && c === '2026-02-03' && cortes['sat-lista-69'] === '2026-12-11'
+        ));
         const frases = salio
           ? [`Aparecía en la lista «${nom}» del SAT en la publicación con corte al ${fechaCorte(c)}; en la publicación con corte al ${fechaCorte(ultimo)} ya no aparece.`]
           : [`Aparece en la lista «${nom}» que publica el SAT (publicación con corte al ${fechaCorte(c)}).`];
         if (t(x.monto)) frases.push(`Monto que publica el SAT: ${pesos(x.monto)}.`);
-        bloques.push({ ...base, lista: l, corte: c, favorable: salio, hechos: 1, orden: salio ? 0 : INCUMPLIDOS.has(l) ? 2 : 4, titulo: salio ? `Ya no aparece en la lista «${nom}»` : `Lista del SAT: «${nom}»`, frases,
+        bloques.push({ ...base, lista: l, corte: c, eventos: [
+          ...evento(x.fecha_primera_publicacion, 'Primera publicación SAT', 'First SAT publication'),
+          ...evento(x.fecha_acto, 'Fecha del acto', 'Date of the act'),
+        ], favorable: salio, hechos: 1, orden: salio ? 0 : INCUMPLIDOS.has(l) ? 2 : 4, titulo: salio ? `Ya no aparece en la lista «${nom}»` : `Lista del SAT: «${nom}»`, frases,
           datos: pares([par('Lista', nom), par('Supuesto (palabras del SAT)', x.supuesto), par('Primera publicación', x.fecha_primera_publicacion), par('Fecha del acto', x.fecha_acto),
             par('Monto', pesos(x.monto)), par('Ejercicio', x.ejercicio), par('Entidad', x.entidad), par('Corte de la publicación', c)]) });
       }
@@ -155,7 +173,7 @@ export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string,
       const dirFecha = v[0] ? fechaDirectorio(v[0]) : '';
       const bajaFecha = b.length ? fechaBaja(b) : '';
       const arriba = !!(v[0] && b[0] && dirFecha && bajaFecha && bajaFecha < dirFecha);
-      if (v[0]) bloques.push({ ...base, corte: corteDe(v), favorable: false, hechos: 1, orden: arriba ? 2 : 4, titulo: 'Donataria autorizada (directorio vigente del SAT)',
+      if (v[0]) bloques.push({ ...base, eventos: evento(v[0].fecha_oficio, 'Oficio de autorización', 'Authorization notice'), corte: corteDe(v), favorable: false, hechos: 1, orden: arriba ? 2 : 4, titulo: 'Donataria autorizada (directorio vigente del SAT)',
         frases: [`Aparece en el directorio de donatarias autorizadas del SAT${t(v[0].actividad) ? `, en la actividad «${t(v[0].actividad)}»` : ''}.`],
         datos: pares([par('Actividad', v[0].actividad), par('Oficio de autorización', v[0].oficio_autorizacion), par('Fecha del oficio', v[0].fecha_oficio), par('Entidad', v[0].entidad), par('Municipio', v[0].municipio),
           ...(arriba ? [par('Directorio', v[0].publicacion)] : [])]) });
@@ -174,7 +192,7 @@ export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string,
     } else if (res.fuente === 'sat-padrones-empresas') {
       for (const x of filas('padron_empresas')) {
         nombre ||= t(x.razon_social);
-        bloques.push({ ...base, corte: corteDe([x]), favorable: false, hechos: 1, orden: 4, titulo: `Padrón del SAT: ${t(x.subpadron) || t(x.padron)}`,
+        bloques.push({ ...base, eventos: evento(x.fecha_publicacion, 'Publicación del padrón', 'Register publication'), actualizado: t(x.actualizado_al), corte: corteDe([x]), favorable: false, hechos: 1, orden: 4, titulo: `Padrón del SAT: ${t(x.subpadron) || t(x.padron)}`,
           frases: [`Aparece en el padrón público del SAT «${t(x.subpadron) || t(x.padron)}»${t(x.categoria) ? ` (${t(x.categoria)})` : ''}.`],
           datos: pares([par('Padrón', x.subpadron || x.padron), par('Categoría', x.categoria), par('Número de autorización', x.numero_autorizacion), par('Publicación', x.fecha_publicacion), par('Actualizado al', x.actualizado_al)]) });
       }
@@ -182,7 +200,7 @@ export function fichaDe(rfc: string, r: RespuestaEmpresa, cortes: Record<string,
       for (const x of filas('tercero')) {
         nombre ||= t(x.razon_social);
         const tipo = t(x.tipo).replace(/_/g, ' ');
-        bloques.push({ ...base, corte: corteDe([x]), favorable: false, hechos: 1, orden: 4, titulo: `Tercero autorizado por el SAT: ${tipo}`,
+        bloques.push({ ...base, eventos: [...evento(x.fecha_autorizacion, 'Autorización', 'Authorization'), ...evento(x.fecha_baja, 'Baja', 'Removal')], corte: corteDe([x]), favorable: false, hechos: 1, orden: 4, titulo: `Tercero autorizado por el SAT: ${tipo}`,
           frases: [`Aparece en la relación de terceros autorizados del SAT como «${tipo}»${t(x.fecha_baja) ? `, con fecha de baja ${f(x.fecha_baja)}` : ''}.`],
           datos: pares([par('Tipo', tipo), par('Oficio o número', x.oficio_o_numero), par('Fecha de autorización', x.fecha_autorizacion), par('Fecha de baja', x.fecha_baja)]) });
       }

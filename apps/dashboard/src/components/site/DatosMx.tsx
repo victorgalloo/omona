@@ -10,12 +10,13 @@ import {
   CORREO_CORRECCIONES, DATOS, buscarEmpresas, enlaceBusqueda, fechaCorte, leer, ligaLicencia, metasDe,
   nombreLicencia, numero, totales, type ListaFuentes,
 } from '@/lib/datosMx';
+import { DatosMercados } from './DatosMercados';
 import { DatosBuscador } from './DatosBuscador';
 
 export type Lang = 'es' | 'en';
 
 /** Búsquedas de ejemplo comprobadas contra el servicio el 12-dic-2026 (cada una devuelve al menos una fuente). */
-const EJEMPLOS = ['Bimbo', 'FEMSA', 'Cemex', 'El Puerto de Liverpool', 'Aeroméxico', 'FEM9401018D2'];
+const EJEMPLOS = ['Bimbo', 'FEMSA', 'Cemex', 'El Puerto de Liverpool', 'Aeroméxico'];
 
 export const T = {
   es: {
@@ -24,8 +25,8 @@ export const T = {
     title: 'Datos MX: busca empresas en fuentes oficiales',
     desc: 'Busca una empresa por nombre o RFC y ve lo que publican el SAT, el INEGI, Profeco y otras fuentes oficiales de México, con fecha y liga. Gratis.',
     ceja: 'Datos MX',
-    h1: 'Datos públicos de México sobre una empresa, en una sola búsqueda.',
-    sub: 'Escribe el nombre de una empresa o su RFC y ve lo que publican el SAT, el INEGI, Profeco, Compras MX y otras fuentes oficiales, con la fecha de corte y la liga oficial de cada dato. Sirve para revisar a un proveedor, a un cliente o a tu propia empresa. Gratis, para personas y para agentes de IA. Solo empresas, nunca personas físicas.',
+    h1: 'Empresas y mercados de México.',
+    sub: 'Busca por razón social o RFC. Compara oportunidades de exportación por estado e industria. Gratis.',
     campo: 'Empresa o RFC de 12 caracteres',
     boton: 'Buscar',
     prueba: 'Prueba con',
@@ -71,8 +72,8 @@ export const T = {
     title: 'Datos MX: Mexico company lookup, official data',
     desc: 'Search a Mexican company by name or RFC and see what SAT, INEGI, Profeco and other official sources publish, with date and link. Free.',
     ceja: 'Datos MX',
-    h1: 'Public data on any Mexican company, in one search.',
-    sub: 'Type a company name or its RFC (Mexican tax ID) and see what SAT, INEGI, Profeco, Compras MX and other official sources publish, with the cut-off date and the official link for every fact. Useful to check a supplier, a customer or your own company. Free, for people and for AI agents. Companies only, never individuals. Data is in Spanish, as published.',
+    h1: 'Companies and markets in Mexico.',
+    sub: 'Search by legal name or RFC (tax ID). Compare export opportunities by state and industry. Free.',
     campo: 'Company or 12-character RFC',
     boton: 'Search',
     prueba: 'Try',
@@ -132,7 +133,7 @@ export function datosMetadata(lang: Lang, q?: string): Metadata {
 }
 
 function Codigo({ children }: { children: React.ReactNode }) {
-  return <code className="cli block max-w-full overflow-x-auto whitespace-pre px-3 py-2 text-[14px]">{children}</code>;
+  return <code className="cli block max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] px-3 py-2 text-[14px]">{children}</code>;
 }
 
 export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
@@ -175,20 +176,20 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
   };
   return (
     <div lang={lang === 'es' ? 'es-MX' : 'en-US'} className="md min-h-screen bg-paper text-obsidian">
-      {!q && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
+      {!q && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
       <LandingNav lang={lang} />
       <main>
-        <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-[clamp(32px,4vw,64px)]'} aria-labelledby="titulo-datos">
+        <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-6'} aria-labelledby="titulo-datos">
           <div className={q ? 'mx-auto w-full max-w-[1600px] px-4 sm:px-6' : ''}>
             {q ? (
               <>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <Eyebrow>{t.ceja}</Eyebrow>
-                  <Link href={enlaceBusqueda(q, lang === 'es' ? 'en' : 'es')} className="liga text-[14px]">{t.otro.label} →</Link>
+                  <Link href={inicial?.q ? enlaceBusqueda(inicial.q, lang === 'es' ? 'en' : 'es') : t.otro.href} prefetch={false} className="liga text-[14px]">{t.otro.label} →</Link>
                 </div>
-                <h1 id="titulo-datos" className="mt-1 text-[length:clamp(32px,3.4vw,44px)] !leading-[1]">{t.resH(q.slice(0, 80))}</h1>
-                <p className="mt-2 max-w-[90ch] text-[15px]">{t.subCorto}</p>
-                <div className="mt-4"><DatosBuscador lang={lang} inicial={inicial} metas={metas} base={t.path} /></div>
+                <h1 id="titulo-datos" className="mt-1 text-[length:clamp(32px,3.4vw,44px)] !leading-[1]">{t.h1}</h1>
+                <p className="mt-2 max-w-[90ch] text-[15px]">{t.sub}</p>
+                <DatosMercados lang={lang}><DatosBuscador lang={lang} inicial={inicial} metas={metas} base={t.path} /></DatosMercados>
               </>
             ) : (
               <Wrap>
@@ -196,23 +197,25 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                   <Eyebrow>{t.ceja}</Eyebrow>
                   <Link href={t.otro.href} className="liga text-base">{t.otro.label} →</Link>
                 </div>
-                <h1 id="titulo-datos" className="mt-2 max-w-[22ch] text-balance text-[length:clamp(48px,6.4vw,88px)] !leading-[0.95]">{t.h1}</h1>
-                <p className="mt-5 max-w-[66ch] text-pretty text-sub leading-[1.45]">{t.sub}</p>
-                <div className="mt-8"><DatosBuscador lang={lang} inicial={null} metas={metas} base={t.path} /></div>
-                <p className="mt-4 text-base">
-                  {t.prueba}:{' '}
-                  {EJEMPLOS.map((e, i) => (
-                    <span key={e}>{i > 0 && ' · '}<Link href={enlaceBusqueda(e, lang)} className="liga">{e}</Link></span>
-                  ))}
-                </p>
-                <p className="mt-2 text-base" data-listados>
-                  {lang === 'es' ? 'O explora un listado' : 'Or browse a list (Spanish)'}:{' '}
-                  <Link href="/datos/listas/sat-69b-definitivo" className="liga">SAT 69-B · Definitivo</Link> ·{' '}
-                  <Link href="/datos/listas/sat-69b-sentencia-favorable" className="liga">SAT 69-B · Sentencia favorable</Link> ·{' '}
-                  <Link href="/datos/listas/sat-69-firmes" className="liga">SAT · Créditos fiscales firmes</Link> ·{' '}
-                  <Link href="/datos/listas/compras-gobierno-federal" className="liga">{lang === 'es' ? 'Proveedores del gobierno federal' : 'Federal government suppliers'}</Link> ·{' '}
-                  <Link href="/datos/listas" className="liga">{lang === 'es' ? 'todos los listados' : 'all lists'}</Link>
-                </p>
+                <h1 id="titulo-datos" className="mt-2 text-balance text-[length:clamp(36px,5vw,68px)] !leading-[0.95]">{t.h1}</h1>
+                <p className="mt-3 max-w-[78ch] text-pretty text-base leading-[1.45]">{t.sub}</p>
+                <DatosMercados lang={lang}>
+                  <div><DatosBuscador lang={lang} inicial={null} metas={metas} base={t.path} /></div>
+                  <p className="mt-4 text-base">
+                    {t.prueba}:{' '}
+                    {EJEMPLOS.map((e, i) => (
+                      <span key={e}>{i > 0 && ' · '}<Link prefetch={false} href={enlaceBusqueda(e, lang)} className="liga">{e}</Link></span>
+                    ))}
+                  </p>
+                  <p className="mt-2 text-base" data-listados>
+                    {lang === 'es' ? 'O explora un listado' : 'Or browse a list (Spanish)'}:{' '}
+                    <Link href="/datos/listas/sat-69b-definitivo" className="liga">SAT 69-B · Definitivo</Link> ·{' '}
+                    <Link href="/datos/listas/sat-69b-sentencia-favorable" className="liga">SAT 69-B · Sentencia favorable</Link> ·{' '}
+                    <Link href="/datos/listas/sat-69-firmes" className="liga">SAT · Créditos fiscales firmes</Link> ·{' '}
+                    <Link href="/datos/listas/compras-gobierno-federal" className="liga">{lang === 'es' ? 'Proveedores del gobierno federal' : 'Federal government suppliers'}</Link> ·{' '}
+                    <Link href="/datos/listas" className="liga">{lang === 'es' ? 'todos los listados' : 'all lists'}</Link>
+                  </p>
+                </DatosMercados>
               </Wrap>
             )}
           </div>
