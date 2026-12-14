@@ -18,7 +18,7 @@ for (const cidr of [
 function cf(ip: string) { return proxy.check(ip, isIP(ip) === 6 ? 'ipv6' : 'ipv4'); }
 
 export function marca(h: Headers) {
-  const peer = h.get('x-vercel-forwarded-for') || '';
+  const peer = h.get('x-vercel-forwarded-for') || h.get('x-real-ip') || '';
   const ip = h.get('cf-connecting-ip') || '';
   if (h.get('host') !== 'omona.tech' || !isIP(peer) || !cf(peer) || !isIP(ip) || cf(ip)
     || ip.includes('%') || h.has('cf-worker') || !h.has('cf-ray')) return '';
@@ -40,21 +40,37 @@ async function identidad() {
   return path ? (await readFile(path, 'utf8')).trim() : process.env.VERCEL_OIDC_TOKEN;
 }
 
+let siguienteQA = 0;
 export async function espera(req?: Request): Promise<number> {
+  const qa = req?.headers.get('user-agent') === 'Omona-QA' && Date.now() >= siguienteQA;
+  if (qa) siguienteQA = Date.now()+60000;
+  let etapa = 'entorno';
   try {
     if (!req || process.env.VERCEL_ENV !== 'production' || process.env.MIEL_OFF === '1') return 0;
     const key = marca(req.headers);
-    if (!key) return 0;
+    if (!key) {
+      if (qa) {
+        const h = req.headers;
+        const peer = h.get('x-vercel-forwarded-for') || h.get('x-real-ip') || '';
+        etapa = h.get('host')!=='omona.tech' ? 'host' : !isIP(peer) ? 'sin_proxy' : !cf(peer) ? 'proxy'
+          : !h.has('cf-ray') ? 'borde' : h.has('cf-worker') ? 'subpeticion' : 'origen';
+      }
+      return 0;
+    }
+    etapa = 'identidad';
     const jwt = await identidad();
     if (!jwt) return 0;
+    etapa = 'red';
     const r = await fetch('https://omona-miel.victor-3aa.workers.dev/v1', {
       method:'POST', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(1500),
       headers:{ Authorization:`Bearer ${jwt}` }, body:key,
     });
+    etapa = r.ok ? 'ok' : r.status === 404 ? 'rechazo' : 'dependencia';
     if (r.ok && key !== 'qa') {
       const seconds = Number(await r.text());
       if (Number.isInteger(seconds) && seconds > 0 && seconds <= 900) return seconds;
     }
   } catch { /* El señuelo sigue siendo inerte ante fallos. */ }
+  finally { if (qa) console.info(JSON.stringify({ categoria: 'miel_qa', etapa })); }
   return 0;
 }
