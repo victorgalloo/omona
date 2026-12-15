@@ -1,16 +1,11 @@
 {
-  "generatedAt": "2026-12-14T14:01:15.155Z",
+  "generatedAt": "2026-12-15T14:01:14.210Z",
   "updated": "2026-12-12",
   "foco": [
     {
       "es": "9 pull requests esperando revisión en Hermes Agent y Strands Agents · 2 merged.",
       "en": "9 pull requests awaiting review in Hermes Agent and Strands Agents · 2 merged.",
       "url": "https://omona.tech/open-source"
-    },
-    {
-      "es": "Construyendo inscripcion-codi para el Hackatón México 2026 (CoDi + API de pey): cobro de inscripciones escolares desde WhatsApp. Entrega: 12 de diciembre.",
-      "en": "Building inscripcion-codi for Hackatón México 2026 (CoDi + pey API): school enrollment payments from WhatsApp. Submission: December 12.",
-      "url": "https://github.com/victorgalloo/inscripcion-codi"
     },
     {
       "es": "En SuperLeads: vendiendo sistemas de admisiones a colegios y universidades privadas y armando los agentes que me ayudan con el seguimiento comercial.",
