@@ -1,4 +1,5 @@
 import { CorreoTexto } from '@/components/site/CorreoTexto';
+import { cache } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -12,20 +13,16 @@ import { clavesDe, fichaDe, type RespuestaEmpresa } from '@/lib/datosMxEmpresa';
 import { relacionadas } from '@/lib/datosMxTanda';
 import { RFC12 } from '@/lib/datosMxModelo';
 
-// Una página por empresa (persona moral, RFC de 12). ISR: se pinta la primera vez que alguien (o Google) la pide y
-// queda una semana en caché, igual que la lectura al Worker (1 petición por empresa por semana).
-export const revalidate = 604800;
-export const dynamicParams = true;
-export function generateStaticParams() {
-  return [];
-}
+// Render por petición: sin Full Route Cache ni entradas ISR de HTML/RSC por RFC.
+// Las lecturas con revalidate explícito conservan su caché de datos compartida.
+export const revalidate = 0;
 
 const leerRfc = (p: string) => {
   try { return decodeURIComponent(p); } catch { return p; }
 };
 const ruta = (rfc: string) => `/datos/empresa/${encodeURIComponent(rfc)}`;
 
-async function datos(rfc: string) {
+const datos = cache(async function datos(rfc: string) {
   const [r, fs] = await Promise.all([
     leer<RespuestaEmpresa & { error?: string }>(`/v1/empresa?rfc=${encodeURIComponent(rfc)}&detalle=completo`),
     leer<ListaFuentes>('/v1/fuentes'),
@@ -33,7 +30,7 @@ async function datos(rfc: string) {
   const metas = metasDe(fs);
   const cortes = Object.fromEntries(Object.values(metas).map((m) => [m.slug, m.corte]));
   return { r, ficha: r ? fichaDe(rfc, r, cortes) : null };
-}
+});
 
 export async function generateMetadata({ params }: { params: { rfc: string } }): Promise<Metadata> {
   const rfc = leerRfc(params.rfc).toUpperCase();
