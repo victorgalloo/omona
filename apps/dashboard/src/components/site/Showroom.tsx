@@ -1,3 +1,4 @@
+import { HotelDemo } from './HotelDemo';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -131,16 +132,16 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
       <JsonLd data={graph} />
       <LandingNav lang={en ? 'en' : undefined} />
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
-        {/* A. Encabezado. */}
+        <Wrap><HotelDemo lang={lang} /></Wrap>
         <header className="pb-[var(--section-gap)] pt-10 lg:pt-16">
           <Wrap>
             {/* Con video: desde lg, el texto a la izquierda y el video a la derecha, a la altura del h1. En celular, el video va bajo el h1. */}
             <div className={VIDEO ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] lg:gap-x-16' : undefined}>
               <div>
                 <p className="eyebrow mb-3">{t.ceja}</p>
-                <h1 className="max-w-[18em] text-balance text-[32px] !leading-[1.06] !tracking-[-0.04em] text-obsidian sm:text-[44px] lg:text-[length:clamp(48px,4.4vw,60px)] lg:!tracking-[-0.05em]">
+                <h2 className="max-w-[18em] text-balance text-[32px] !leading-[1.06] !tracking-[-0.04em] text-obsidian sm:text-[44px] lg:text-[length:clamp(48px,4.4vw,60px)] lg:!tracking-[-0.05em]">
                   {t.h1}
-                </h1>
+                </h2>
               </div>
               {VIDEO ? (
                 <figure className="mx-auto mt-8 w-[300px] max-w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:mt-0 lg:w-[320px]">

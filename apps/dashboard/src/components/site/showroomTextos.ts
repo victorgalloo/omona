@@ -105,8 +105,8 @@ const MEDICION = 'https://github.com/victorgalloo/superleads-ai-aws-nvidia/blob/
 export const T: Record<Lang, Textos> = {
   es: {
     path: ES_PATH,
-    title: 'Showroom: mira la diferencia entre un chatbot y un agente | Omona',
-    desc: 'Un chatbot te contesta y ya. Un agente tiene manos. Mira qué hace cada uno con el mismo mensaje y recorre un equipo real de más de 45 agentes que dirige una sola persona.',
+    title: 'Datos MX: a qué hoteles vender primero | Omona',
+    desc: 'Compara seis destinos de Guanajuato con datos públicos de ocupación hotelera. Cambia la categoría y revisa cómo cambia la ruta comercial.',
     inicio: 'Inicio',
     nombre: 'Showroom',
     seguridadAria: 'Seguridad',
@@ -279,8 +279,8 @@ export const T: Record<Lang, Textos> = {
   },
   en: {
     path: EN_PATH,
-    title: 'Showroom: see the difference between a chatbot and an AI agent | Omona',
-    desc: 'A chatbot only answers. An AI agent does the work. See what each one does with the same message, and take a tour of a real team of 45+ agents run by one person.',
+    title: 'Datos MX: which hotels to pitch first | Omona',
+    desc: 'Compare six destinations in Mexico using public hotel occupancy data. Change hotel categories to see where to start selling.',
     inicio: 'Home',
     nombre: 'Showroom',
     seguridadAria: 'Security',
