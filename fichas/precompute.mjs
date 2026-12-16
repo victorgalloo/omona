@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {render} from './dist/render.mjs';
+const {default:api}=await import(pathToFileURL(process.argv[2]));
+const keys=Object.keys(JSON.parse(fs.readFileSync('../apps/dashboard/data/datos-mx/empresas/tanda1.json')).empresas);
+assert.equal(keys.length,10000);
+const fuentes=JSON.stringify(await api.fuentes());
+fs.mkdirSync('dist/staging');
+let bytes=0;
+for(let n=0;n<keys.length;n+=8) await Promise.all(keys.slice(n,n+8).map(async rfc=>{
+ const empresa=JSON.stringify(await api.get(rfc));
+ const hash=createHash('sha256').update(rfc+'\n'+empresa+'\n'+fuentes).digest('hex');
+ const h=render(rfc,empresa,fuentes);
+ assert(h.includes('name="robots" content="index, follow"') && h.includes('https://omona.tech/datos/empresa/'+encodeURIComponent(rfc)) && h.includes('/datos/avisos') && h.includes('<!--estilo-->') && !h.includes('/_next/') && h.split('<h1').length===2 && Buffer.byteLength(h)<2097152);
+ fs.writeFileSync('dist/staging/'+hash+'.txt',h,{flag:'wx'});bytes+=Buffer.byteLength(h);
+}));
+assert.equal(fs.readdirSync('dist/staging').length,keys.length);
+fs.rmSync('dist/public',{recursive:true});fs.renameSync('dist/staging','dist/public');
+console.log({paginas:keys.length,bytes});

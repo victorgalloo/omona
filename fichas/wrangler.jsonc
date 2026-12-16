@@ -1,0 +1,8 @@
+{
+  "name":"omona-fichas-mx", "main":"dist/code/worker.mjs", "no_bundle":true,
+  "compatibility_date":"2026-12-15", "workers_dev":true, "preview_urls":false,
+  "version_metadata":{"binding":"VERSION"},
+  "services":[{"binding":"DATOS","service":"omona-datos-mx"}],
+  "assets":{"directory":"dist/public","binding":"PUBLICAS","run_worker_first":true,"html_handling":"none","not_found_handling":"none"},
+  "observability":{"enabled":true,"logs":{"enabled":true,"invocation_logs":false,"head_sampling_rate":0.01},"traces":{"enabled":false}}
+}
