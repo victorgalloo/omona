@@ -67,7 +67,10 @@ export type Busqueda = {
 /** Una lectura al Worker con caché de una semana. `null` si no contesta (la página se pinta igual, sin ese dato). */
 export async function leer<T>(ruta: string, segundos = REVALIDA): Promise<T | null> {
   try {
-    const r = await fetch(`${WORKER}${ruta}`, {
+    // Cambiar la clave al publicar un catálogo para no reutilizar el corte anterior en la caché semanal de Next.
+    const catalogo = ruta === '/v1/fuentes' || ruta.startsWith('/v1/fuentes/');
+    const clave = catalogo && !ruta.includes('?') ? `${ruta}?corte=2026-12-16` : ruta;
+    const r = await fetch(`${WORKER}${clave}`, {
       headers: { 'x-omona-origen': 'web', accept: 'application/json' },
       next: { revalidate: segundos },
       signal: AbortSignal.timeout(9000),
