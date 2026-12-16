@@ -29,7 +29,7 @@ export function HotelDemo({lang}: {lang: 'en' | 'es'}) {
         <p className="mt-4 font-semibold tabular-nums">{fmt(top.a)} + {fmt(top.b)} = {fmt(top.total)}</p>
         <p>{en?'Residents + non-residents.':'Residentes + no residentes.'}</p>
       </div>
-      <ol>{ranked.map(({city,total})=><li key={city} className="mb-3"><div className="flex justify-between gap-3"><span>{city}</span><strong className="tabular-nums">{fmt(total)}</strong></div><div className="mt-1 h-1.5" style={{width:`${100*total/top.total}%`,background:city===top.city?'#1414E6':'black'}} /></li>)}</ol>
+      <ol className="pr-16 lg:pr-0">{ranked.map(({city,total})=><li key={city} className="mb-3"><div className="flex justify-between gap-3"><span>{city}</span><strong className="tabular-nums">{fmt(total)}</strong></div><div className="mt-1 h-1.5" style={{width:`${100*total/top.total}%`,background:city===top.city?'#1414E6':'black'}} /></li>)}</ol>
     </div>
     <p className="mt-5 max-w-[72ch] text-lg">{en?'Occupied rooms are a clue to linen use, not evidence of orders. Check recent occupancy and ask who buys linens before booking the trip.':'La ocupación da una pista del uso de blancos. No demuestra pedidos. Antes de viajar, revisa la ocupación reciente y confirma quién compra.'}</p>
     <p className="mt-4">SECTUR · DataTur · CC BY 4.0 · {en?'Omona calculations':'Cálculos de Omona'} · <a className="liga" href="/datos/v1/sectur-datatur/ocupacion_hotelera?periodo=2024-12&cve_ent=11&limite=100">{en?'Check the 29 source rows':'Ver las 29 filas originales'} →</a></p>
