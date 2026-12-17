@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ConsultaMexico } from '@/components/site/ConsultaMexico';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { TiraMarcas, Heroe, Cifras, Operamos, Cierre, Profundo } from '@/components/site/Home';
 import { PORTADA_DESC, PORTADA_TITLE } from '@/lib/portada';
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 
 /**
  * JSON-LD de la portada. La organización incluye areaServed US + MX y comparte @id con victorgallo.com sin exponer
- * razón social. Dos servicios: la revisión defensiva de seguridad (lo que nombra el h1; sin Offer: no hay precio
+ * razón social. Dos servicios: la revisión defensiva de seguridad (sin Offer: no hay precio
  * nuevo) y el de implementación de IA con sus planes (`servicioIA()`, mismo `@id` que su página de servicio).
  */
 const prs = (ossData as { prs: { title: string; url: string }[] }).prs;
@@ -83,7 +84,7 @@ const jsonLdGraph = {
         name: 'Pull requests de Victor Gallo a proyectos open source',
         itemListElement: prs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: p.url })),
       },
-      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#hero-description'] },
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#alcance-mx'] },
     },
   ],
 };
@@ -93,7 +94,7 @@ const jsonLdGraph = {
  * v10, 12-dic-2026 (sistema «Trama»). Victor: «Necesito el giro a ciberseguridad Pepe y yo de protagonistas junto con
  * las credenciales» · «Quita el branding actual y migrarlo a esto nuevo». Orden (cada sección con `data-seccion`):
  *   menú →
- *   a. heroe          (corrida 7) banda negra: único h1, la videollamada gratis y el David
+ *   a. heroe          (corrida 7) banda negra: h2 tras el buscador, la videollamada gratis y el David
  *                     en partículas (GATHER) de arte principal; al pie, la franja «protagonistas» (`EquipoFranja`):
  *                     Victor y Pepe con retrato, mismo tamaño
  *   c. credenciales   la ficha de Victor, sus credenciales, de dónde viene el equipo y lo ya probado (lavanda)
@@ -121,6 +122,7 @@ export default function LandingPage() {
           mismo fondo, la de abajo pone la separación entera; donde cambia el fondo, cada lado pone la mitad
           (`calc(var(--section-gap)/2)`): el contenido de una sección queda siempre a una separación del de la otra. */}
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
+        <ConsultaMexico />
         <Heroe />
         <BandaEquipo />
         <TiraMarcas aviso />

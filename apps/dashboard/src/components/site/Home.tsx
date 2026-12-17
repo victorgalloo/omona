@@ -859,7 +859,7 @@ const CARTEL_PRODUCTO: Record<string, { ceja: string; arte: { src: string; ancho
 };
 
 /**
- * a · HÉROE de la portada de ciberseguridad (12-dic-2026, sistema «Trama»). Único h1. Desde 1024 px dos columnas: a la
+ * a · HÉROE de la portada de ciberseguridad (12-dic-2026, sistema «Trama»). Tras la consulta de Datos MX. Desde 1024 px dos columnas: a la
  * izquierda el rótulo «// Seguridad», el h1 enorme en la condensada, la frase del campo, el campo (la revisión pública
  * de /seguridad: `DiagnosticoSaaS` con `campo`, ancla `#verificador`) y el pie chico; a la derecha un panel lavanda con
  * marco eléctrico de 1 px y el grabado del candado en trama (`/marca/candado-azul.png`, 1330 × 900, pintado a ≤ 560 px).
@@ -882,7 +882,7 @@ export function Heroe() {
         <Wrap className="pt-5 sm:pt-[clamp(32px,4vw,64px)] sm:[@media(max-height:36rem)]:pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-center lg:gap-x-8 xl:block xl:pb-[clamp(40px,4vw,64px)]">
           <div className="relative z-10 min-w-0 xl:max-w-[640px]">
             <p className="sello rotulo-blanco">{OFERTA.es.rotulo}</p>
-            <h1 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[0.9] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{OFERTA.es.titular}</h1>
+            <h2 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[0.9] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{OFERTA.es.titular}</h2>
             <div className="oferta-portada mt-3 max-w-[560px] text-pretty text-base leading-[1.4] text-white sm:mt-5">
               <p id="oferta-bajada" className="text-lg leading-[1.35] sm:text-sub">{LLAMADA_PORTADA.inicio}</p>
               <a

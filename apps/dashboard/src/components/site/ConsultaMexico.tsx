@@ -1,0 +1,256 @@
+'use client';
+import { useRef, useState } from 'react';
+import { ArrowUp, ArrowUpRight, Plus } from 'lucide-react';
+import { rfcValido } from '@/lib/datosMxIdentidad';
+import s from './ConsultaMexico.module.css';
+const states =
+  'México (país)|Aguascalientes|Baja California|Baja California Sur|Campeche|Coahuila|Colima|Chiapas|Chihuahua|Ciudad de México|Durango|Guanajuato|Guerrero|Hidalgo|Jalisco|Estado de México|Michoacán|Morelos|Nayarit|Nuevo León|Oaxaca|Puebla|Querétaro|Quintana Roo|San Luis Potosí|Sinaloa|Sonora|Tabasco|Tamaulipas|Tlaxcala|Veracruz|Yucatán|Zacatecas'.split(
+    '|',
+  );
+const norm = (v: string) =>
+  v
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f¿?]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ');
+const aliases = new Map<string, number>([
+  ['mexico', 0],
+  ['nacional', 0],
+  ['cdmx', 9],
+  ['edomex', 15],
+] as const);
+function stateIndex(value: string) {
+  const place = norm(value).replace(/^(?:cuantos )?establecimientos (?:hay )?en (?:el )?/, '');
+  return aliases.get(place) ?? states.map(norm).indexOf(place);
+}
+const fmt = (n: number) => n.toLocaleString('es-MX');
+type Counts = { totals: number[][]; url: string; cortes: string[] };
+type Sources = { found: boolean; links: { source: string; url: string; date: string }[]; cut: string };
+type Answer = Counts | Sources;
+function Result({
+  data,
+  index,
+  select,
+  code,
+}: {
+  data: Answer;
+  index: number;
+  select: (i: number) => void;
+  code: string;
+}) {
+  if ('totals' in data) {
+    const [a, b] = data.totals[index];
+    return (
+      <>
+        <select
+          aria-label="Filtrar por entidad"
+          value={index}
+          onChange={(e) => select(Number(e.target.value))}
+        >
+          {states.map((name, k) => (
+            <option key={name} value={k}>
+              {name}
+            </option>
+          ))}
+        </select>
+        <strong>{fmt(b)} establecimientos</strong>
+        <div>
+          Corte: {data.cortes[1]} · {fmt(a)} al {data.cortes[0]}
+        </div>
+        <a href={data.url} target="_blank" rel="noopener noreferrer">
+          INEGI · DENUE
+        </a>{' '}
+        ·{' '}
+        <a href="https://omona-denue.victor-3aa.workers.dev/" target="_blank" rel="noopener noreferrer">
+          Ver desglose y filtros
+        </a>
+        <p>
+          Cada local cuenta por separado. No incluye servicios educativos.
+          {[0, 25].includes(index) && ' Sinaloa: mayo corregido el 1 de julio.'}
+        </p>
+      </>
+    );
+  }
+  if (!data.found)
+    return (
+      <>
+        Sin coincidencias en Datos MX para {code} al {data.cut}. Esto no prueba que la empresa no exista.
+      </>
+    );
+  return (
+    <>
+      <b>Fuentes con registros para {code}</b>
+      {data.links.length ? (
+        data.links.map(({ url, date, source }) => (
+          <div key={url + date}>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {source}
+              {' · '}
+              {new URL(url).pathname.includes('contribuyentes_publicados')
+                ? 'Contribuyentes publicados · '
+                : ''}
+              {date}
+            </a>
+          </div>
+        ))
+      ) : (
+        <p>No hay enlaces verificables para mostrar.</p>
+      )}
+      <p>Selección de fuentes con fecha de corte. No acredita vigencia ni cumplimiento.</p>
+    </>
+  );
+}
+export function ConsultaMexico() {
+  const [text, setText] = useState(''),
+    [error, setError] = useState(''),
+    [busy, setBusy] = useState(false),
+    [data, setData] = useState<Answer>(),
+    [index, setIndex] = useState(0),
+    [open, setOpen] = useState(false);
+  const current = useRef<AbortController | undefined>(undefined);
+  const field = useRef<HTMLInputElement>(null);
+  function reset() {
+    current.current?.abort();
+    current.current = undefined;
+    setData(undefined);
+    setBusy(false);
+    setError('');
+    setOpen(false);
+  }
+  async function run(value: string) {
+    reset();
+    setText(value);
+    const i = stateIndex(value);
+    const code = value
+      .trim()
+      .toUpperCase()
+      .replace(/^RFC\s+/, '');
+    if (i < 0 && !rfcValido(code)) {
+      setError(
+        'Escribe un estado, México o un RFC válido de empresa de 12 caracteres. No incluyas datos personales.',
+      );
+      return;
+    }
+    setIndex(i);
+    field.current?.blur();
+    const controller = new AbortController();
+    current.current = controller;
+    setBusy(true);
+    const timer = setTimeout(() => controller.abort(), 14000);
+    try {
+      const res = await fetch('/api/query-mx?id=' + encodeURIComponent(i >= 0 ? 'denue' : code), {
+        signal: controller.signal,
+        credentials: 'omit',
+        cache: 'no-store',
+      });
+      if (!res.ok) throw Error();
+      const answer = await res.json();
+      if (current.current === controller) setData(answer);
+    } catch {
+      if (current.current === controller) setError('No pudimos verificar la respuesta. Intenta de nuevo.');
+    } finally {
+      clearTimeout(timer);
+      if (current.current === controller) setBusy(false);
+    }
+  }
+  return (
+    <section
+      id="consulta-mx"
+      className={s.root}
+      aria-labelledby="consulta-titulo"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setOpen(false);
+          field.current?.focus();
+        }
+      }}
+    >
+      <div className={s.center}>
+        <h1 id="consulta-titulo">
+          ¿Y si pudieras hacerle una query a <em>México?</em>
+        </h1>
+        <p id="alcance-mx">Cuenta establecimientos por estado o busca fuentes por RFC de empresa.</p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void run(text);
+          }}
+          autoComplete="off"
+        >
+          <button
+            type="button"
+            aria-label="Elegir un estado"
+            aria-expanded={open}
+            aria-controls="entidades-mx"
+            onClick={() => setOpen(!open)}
+          >
+            <Plus aria-hidden="true" />
+          </button>
+          <input
+            ref={field}
+            className="ph-no-capture"
+            aria-describedby="alcance-mx"
+            aria-label="Estado o RFC de empresa"
+            placeholder="Escribe tu consulta…"
+            enterKeyHint="search"
+            maxLength={110}
+            spellCheck={false}
+            autoCapitalize="off"
+            value={text}
+            onChange={(e) => {
+              reset();
+              setText(e.target.value);
+            }}
+          />
+          <button type="submit" aria-label="Consultar">
+            <ArrowUp aria-hidden="true" />
+          </button>
+        </form>
+        <div id="entidades-mx" hidden={!open}>
+          <select aria-label="Consultar entidad" value="" onChange={(e) => void run(e.target.value)}>
+            <option value="" disabled>
+              Elige una entidad
+            </option>
+            {states.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </div>
+        <div className={s.examples}>
+          {['Establecimientos en Guanajuato', 'RFC BIM011108DJ5'].map((q) => (
+            <button key={q} data-ejemplo type="button" onClick={() => void run(q)}>
+              <ArrowUpRight aria-hidden="true" />
+              {q}
+            </button>
+          ))}
+        </div>
+        {error && <div role="alert">{error}</div>}
+        <div role="status" aria-live="polite" aria-atomic="true">
+          {busy ? (
+            'Consultando Datos MX…'
+          ) : data ? (
+            <div data-resultado className={s.result}>
+              <Result
+                data={data}
+                index={index}
+                select={(i) => {
+                  setIndex(i);
+                  setText(states[i]);
+                }}
+                code={text
+                  .trim()
+                  .toUpperCase()
+                  .replace(/^RFC\s+/, '')}
+              />
+            </div>
+          ) : null}
+        </div>
+      </div>
+      <div className={s.more}>
+        <a href="/datos">Explorar Datos MX</a>
+        <a href="#heroe">Conoce Omona ↓</a>
+      </div>
+    </section>
+  );
+}
