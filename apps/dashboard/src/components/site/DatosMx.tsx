@@ -7,7 +7,7 @@ import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
 import { HERO_SEG, HERO_SEG_EN } from '@/lib/portada';
 import {
-  CORREO_CORRECCIONES, DATOS, buscarEmpresas, enlaceBusqueda, fechaCorte, leer, ligaLicencia, metasDe,
+  CORREO_CORRECCIONES, DATOS, descripcionFuente, buscarEmpresas, enlaceBusqueda, fechaCorte, leer, ligaLicencia, metasDe,
   nombreLicencia, numero, totales, type ListaFuentes,
 } from '@/lib/datosMx';
 import { DatosMercados } from './DatosMercados';
@@ -160,10 +160,12 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
         publisher: { '@id': ORG_ID },
         creator: { '@id': ORG_ID },
         license: `${DATOS}/avisos`,
-        spatialCoverage: { '@type': 'Country', name: 'México' },
+        spatialCoverage: { '@type': 'Place', name: 'México' },
         dataset: (lista?.fuentes || []).map((f) => ({
           '@type': 'Dataset',
+          '@id': `${DATOS}/fuentes/${f.slug}#dataset`,
           name: f.nombre,
+          description: descripcionFuente(f),
           url: `${DATOS}/fuentes/${f.slug}`,
           creator: { '@type': 'Organization', name: f.institucion },
           dateModified: (f.corte || '').slice(0, 10),

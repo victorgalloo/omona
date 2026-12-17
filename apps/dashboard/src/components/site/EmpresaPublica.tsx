@@ -20,7 +20,7 @@ export function EmpresaPublica({ ficha }: { ficha: FichaEmpresa }) {
         '@type': 'WebPage', '@id': `${url}#pagina`, url, name: ficha.titulo, description: ficha.descripcion, inLanguage: 'es-MX',
         isPartOf: { '@id': `${DATOS}#catalogo` }, publisher: { '@id': ORG_ID }, dateModified: ficha.corte,
         about: { '@type': 'Organization', name: ficha.nombre, taxID: rfc },
-        citation: ficha.bloques.filter((b) => b.liga).map((b) => ({ '@type': 'Dataset', name: b.nombreFuente, url: b.liga, creator: { '@type': 'Organization', name: b.institucion.split(';')[0] } })),
+        citation: ficha.bloques.filter((b) => b.liga).map((b) => ({ '@type': 'CreativeWork', name: b.nombreFuente, url: b.liga, creator: { '@type': 'Organization', name: b.institucion.split(';')[0] } })),
       },
       {
         '@type': 'BreadcrumbList',

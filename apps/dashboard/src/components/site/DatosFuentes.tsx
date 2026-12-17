@@ -5,7 +5,7 @@ import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
-import { CORREO_CORRECCIONES, DATOS, fechaCorte, leer, ligaLicencia, nombreLicencia, numero, type FuenteDetalle, type ListaFuentes } from '@/lib/datosMx';
+import { CORREO_CORRECCIONES, DATOS, descripcionFuente, fechaCorte, leer, ligaLicencia, nombreLicencia, numero, type FuenteDetalle, type ListaFuentes } from '@/lib/datosMx';
 
 const NIVEL: Record<string, string> = {
   negocio: 'por empresa',
@@ -98,7 +98,7 @@ export async function FuentePage({ slug }: { slug: string }) {
         '@type': 'Dataset',
         '@id': `${url}#dataset`,
         name: f.nombre,
-        description: `${f.nombre}. Publicado por ${f.institucion}; servido por Omona en Datos MX con su fecha de corte y liga oficial. ${(f.avisos || [])[0] || ''}`.slice(0, 4900),
+        description: descripcionFuente(f),
         url,
         sameAs: f.liga_oficial || f.url_oficial,
         creator: { '@type': 'Organization', name: f.institucion },
@@ -107,7 +107,7 @@ export async function FuentePage({ slug }: { slug: string }) {
         dateModified: (f.corte || '').slice(0, 10),
         isAccessibleForFree: true,
         ...(ligaLicencia(f.licencia) ? { license: ligaLicencia(f.licencia) } : {}),
-        spatialCoverage: { '@type': 'Country', name: 'México' },
+        spatialCoverage: { '@type': 'Place', name: 'México' },
         distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${DATOS}/v1/fuentes/${f.slug}` }],
       },
       ORG,
@@ -115,7 +115,7 @@ export async function FuentePage({ slug }: { slug: string }) {
   };
   return (
     <div lang="es-MX" className="md min-h-screen bg-paper text-obsidian">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <LandingNav lang="es" />
       <main>
         <section className="py-[clamp(32px,4vw,64px)]">

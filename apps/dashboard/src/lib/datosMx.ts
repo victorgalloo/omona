@@ -26,6 +26,12 @@ export type Fuente = {
   tablas?: string[];
   equivalente_eeuu?: string;
 };
+/** La ficha y el catálogo describen la misma fuente, no la búsqueda del visitante. */
+export function descripcionFuente(f: Fuente): string {
+  const corte = /^\d{4}-\d{2}-\d{2}/.test(f.corte) ? ` Corte: ${f.corte.slice(0, 10)}.` : '';
+  return `${f.nombre}. Fuente: ${f.institucion}.${corte} Consulta la ficha y la procedencia de estos datos en Datos MX.`.slice(0, 4900);
+}
+
 export type ListaFuentes = { total: number; fuentes: Fuente[]; corte?: string };
 export type Columna = { nombre: string; descripcion?: string };
 export type FuenteDetalle = Fuente & {
