@@ -1,0 +1,119 @@
+[
+  {
+    "nombre": "Construcciones Y Planeaciones Piedra De Agua S.A. De C.V.",
+    "rfc": "CPP1902263T8",
+    "estado": "Puebla",
+    "padron": "Proveedores",
+    "fecha": "2026-10-13",
+    "folio": "PP-I294",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Infraestructura Y Construcciones De Puebla S.A. De C.V",
+    "rfc": "ICP130722IQ8",
+    "estado": "Puebla",
+    "padron": "Proveedores",
+    "fecha": "2026-10-09",
+    "folio": "PP-I286",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Bdbsa Construcciones S.A De C.V.",
+    "rfc": "BCO2104128Q8",
+    "estado": "Puebla",
+    "padron": "Proveedores",
+    "fecha": "2026-10-08",
+    "folio": "PP-I279",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Constructora Pelen S.A. De C.V.",
+    "rfc": "CPE180711EW4",
+    "estado": "Puebla",
+    "padron": "Proveedores",
+    "fecha": "2026-10-05",
+    "folio": "PP-I261",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "CONSORCIO CONSTRUCTOR RÍO ALSESECA S.A. DE C.V.",
+    "rfc": "CCR1211076Q2",
+    "estado": "Puebla",
+    "padron": "Contratistas",
+    "fecha": "2026-09-19",
+    "folio": "CC-42/2026",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "CONSTRUCTORA DAVENTY S. DE R.L. DE C.V.",
+    "rfc": "CDA210721UD9",
+    "estado": "Puebla",
+    "padron": "Contratistas",
+    "fecha": "2026-08-28",
+    "folio": "CC-20/2026",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "LAM CONSTRUCTORA Y COMERCIALIZADORA DEL CENTRO S.A. DE C.V.",
+    "rfc": "LCC1701241Z9",
+    "estado": "Puebla",
+    "padron": "Contratistas",
+    "fecha": "2026-08-28",
+    "folio": "CC-21/2026",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Grupo Constructor Convel S.A. de C.V.",
+    "rfc": "GCC16092269A",
+    "estado": "Puebla",
+    "padron": "Proveedores",
+    "fecha": "2026-08-19",
+    "folio": "PP-R162",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "CONSTRUCTORA DREAMVIOR S.A. DE C.V.",
+    "rfc": "CDR210505JFA",
+    "estado": "Estado de México",
+    "padron": "Contratistas",
+    "fecha": "2026-08-12",
+    "folio": "CC-15/2026",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Republica Web S.A. De C.V.",
+    "rfc": "RWE1808022Z2",
+    "estado": "Ciudad de México",
+    "padron": "Proveedores",
+    "fecha": "2026-02-12",
+    "folio": "I-0080",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Imagen Radio Comercial, S.A. De C.V.",
+    "rfc": "IRC151203F8A",
+    "estado": "Ciudad de México",
+    "padron": "Proveedores",
+    "fecha": "2026-02-23",
+    "folio": "I-0101",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Gas Global Corporativo S.A. de C.V.",
+    "rfc": "GGC020430GA8",
+    "estado": "Jalisco",
+    "padron": "Proveedores",
+    "fecha": "2026-08-04",
+    "folio": "PP-I127",
+    "corte": "2026-12-12"
+  },
+  {
+    "nombre": "Teléfonos De Mexico, S.A.B. De C.V.",
+    "rfc": "TME840315KT6",
+    "estado": "Ciudad de México",
+    "padron": "Proveedores",
+    "fecha": "2026-04-22",
+    "folio": "I-0232",
+    "corte": "2026-12-12"
+  }
+]

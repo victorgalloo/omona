@@ -39,7 +39,7 @@ const columnas = [
   ["estado", "Estado"],
   ["situacion", "Padrón"],
 ] as const;
-const ruta = (rfc: string) => "/datos/empresa/" + encodeURIComponent(rfc);
+const ruta = (rfc: string) => "/#muestra-" + encodeURIComponent(rfc);
 function Ficha({ e, volver }: { e: Muestra; volver: () => void }) {
   const panel = useRef<HTMLDialogElement>(null);
   const [rol, cambiar] = useState("Compras");
@@ -145,11 +145,12 @@ export function MesaEmpresas({
   const ficha = seleccion.find((x) => ruta(x.rfc) === path);
   const mesa = path !== "/";
   useEffect(() => {
-    const sync = () => setPath(location.pathname);
+    const sync = () => setPath(location.hash === '#muestra' || muestra.some(x => ruta(x.rfc) === '/' + location.hash) ? '/' + location.hash : '/');
     sync();
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
-  }, []);
+    window.addEventListener('hashchange', sync);
+    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('popstate', sync); };
+  }, [muestra]);
   useEffect(() => {
     if (mesa) {
       window.scrollTo(0, 0);
@@ -161,7 +162,7 @@ export function MesaEmpresas({
     setPath(destino);
   }
   function volver() {
-    const to = ficha ? "/datos" : "/";
+    const to = ficha ? "/#muestra" : "/";
     if (history.state?.desde === to) history.back();
     else {
       history.replaceState(null, "", to);
@@ -180,12 +181,12 @@ export function MesaEmpresas({
     )
       return;
     if (
-      link.pathname === "/datos" ||
-      seleccion.some((x) => ruta(x.rfc) === link.pathname)
+      (link.pathname + link.hash) === "/#muestra" ||
+      seleccion.some((x) => ruta(x.rfc) === (link.pathname + link.hash))
     ) {
       ev.preventDefault();
       if (!mesa) anterior.current = link;
-      ir(link.pathname);
+      ir((link.pathname + link.hash));
     }
   }
   const todas: Empresa[] = seleccion
@@ -217,7 +218,7 @@ export function MesaEmpresas({
       <div hidden={mesa}>{children}
         <ActivacionComercial explorar={() => {
           anterior.current = document.activeElement as HTMLElement;
-          ir('/datos');
+          ir('/#muestra');
         }} />
       </div>
       <div

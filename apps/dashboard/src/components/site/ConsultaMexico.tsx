@@ -345,6 +345,7 @@ export function ConsultaMexico() {
         </div>
       </div>
       <div className={s.more}>
+        {process.env.NEXT_PUBLIC_READ_ONLY === '1' && <a href="/#muestra">Explorar empresas de muestra</a>}
         <a href="/datos">Explorar Datos MX</a>
         <a href="#heroe">Conoce Omona ↓</a>
       </div>
