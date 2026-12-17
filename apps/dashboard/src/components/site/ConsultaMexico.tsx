@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Plus } from 'lucide-react';
 import { rfcValido } from '@/lib/datosMxIdentidad';
+import { MapaMexico } from './MapaMexico';
 import s from './ConsultaMexico.module.css';
 const states =
   'México (país)|Aguascalientes|Baja California|Baja California Sur|Campeche|Coahuila|Colima|Chiapas|Chihuahua|Ciudad de México|Durango|Guanajuato|Guerrero|Hidalgo|Jalisco|Estado de México|Michoacán|Morelos|Nayarit|Nuevo León|Oaxaca|Puebla|Querétaro|Quintana Roo|San Luis Potosí|Sinaloa|Sonora|Tabasco|Tamaulipas|Tlaxcala|Veracruz|Yucatán|Zacatecas'.split(
@@ -168,83 +169,86 @@ export function ConsultaMexico() {
     >
       <div className={s.center}>
         <h1 id="consulta-titulo">
-          ¿Y si pudieras hacerle una query a <em>México?</em>
+          ¿Y si pudieras <br />hacerle una <br /><em>query a México?</em>
         </h1>
         <p id="alcance-mx">Cuenta establecimientos por estado o busca fuentes por RFC de empresa.</p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            void run(text);
-          }}
-          autoComplete="off"
-        >
-          <button
-            type="button"
-            aria-label="Elegir un estado"
-            aria-expanded={open}
-            aria-controls="entidades-mx"
-            onClick={() => setOpen(!open)}
-          >
-            <Plus aria-hidden="true" />
-          </button>
-          <input
-            ref={field}
-            className="ph-no-capture"
-            aria-describedby="alcance-mx"
-            aria-label="Estado o RFC de empresa"
-            placeholder="Escribe tu consulta…"
-            enterKeyHint="search"
-            maxLength={110}
-            spellCheck={false}
-            autoCapitalize="off"
-            value={text}
-            onChange={(e) => {
-              reset();
-              setText(e.target.value);
+        <MapaMexico target={busy || data ? index : null} answered={!!data} />
+        <div className={s.controls}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run(text);
             }}
-          />
-          <button type="submit" aria-label="Consultar">
-            <ArrowUp aria-hidden="true" />
-          </button>
-        </form>
-        <div id="entidades-mx" hidden={!open}>
-          <select aria-label="Consultar entidad" value="" onChange={(e) => void run(e.target.value)}>
-            <option value="" disabled>
-              Elige una entidad
-            </option>
-            {states.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </div>
-        <div className={s.examples}>
-          {['Establecimientos en Guanajuato', 'RFC BIM011108DJ5'].map((q) => (
-            <button key={q} data-ejemplo type="button" onClick={() => void run(q)}>
-              <ArrowUpRight aria-hidden="true" />
-              {q}
+            autoComplete="off"
+          >
+            <button
+              type="button"
+              aria-label="Elegir un estado"
+              aria-expanded={open}
+              aria-controls="entidades-mx"
+              onClick={() => setOpen(!open)}
+            >
+              <Plus aria-hidden="true" />
             </button>
-          ))}
-        </div>
-        {error && <div role="alert">{error}</div>}
-        <div role="status" aria-live="polite" aria-atomic="true">
-          {busy ? (
-            'Consultando Datos MX…'
-          ) : data ? (
-            <div data-resultado className={s.result}>
-              <Result
-                data={data}
-                index={index}
-                select={(i) => {
-                  setIndex(i);
-                  setText(states[i]);
-                }}
-                code={text
-                  .trim()
-                  .toUpperCase()
-                  .replace(/^RFC\s+/, '')}
-              />
-            </div>
-          ) : null}
+            <input
+              ref={field}
+              className="ph-no-capture"
+              aria-describedby="alcance-mx"
+              aria-label="Estado o RFC de empresa"
+              placeholder="Escribe tu consulta…"
+              enterKeyHint="search"
+              maxLength={110}
+              spellCheck={false}
+              autoCapitalize="off"
+              value={text}
+              onChange={(e) => {
+                reset();
+                setText(e.target.value);
+              }}
+            />
+            <button type="submit" aria-label="Consultar">
+              <ArrowUp aria-hidden="true" />
+            </button>
+          </form>
+          <div id="entidades-mx" hidden={!open}>
+            <select aria-label="Consultar entidad" value="" onChange={(e) => void run(e.target.value)}>
+              <option value="" disabled>
+                Elige una entidad
+              </option>
+              {states.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </div>
+          <div className={s.examples}>
+            {['Establecimientos en Guanajuato', 'RFC BIM011108DJ5'].map((q) => (
+              <button key={q} data-ejemplo type="button" onClick={() => void run(q)}>
+                <ArrowUpRight aria-hidden="true" />
+                {q}
+              </button>
+            ))}
+          </div>
+          {error && <div role="alert">{error}</div>}
+          <div role="status" aria-live="polite" aria-atomic="true">
+            {busy ? (
+              'Consultando Datos MX…'
+            ) : data ? (
+              <div data-resultado className={s.result}>
+                <Result
+                  data={data}
+                  index={index}
+                  select={(i) => {
+                    setIndex(i);
+                    setText(states[i]);
+                  }}
+                  code={text
+                    .trim()
+                    .toUpperCase()
+                    .replace(/^RFC\s+/, '')}
+                />
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
       <div className={s.more}>
