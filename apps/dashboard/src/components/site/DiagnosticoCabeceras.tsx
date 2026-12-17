@@ -71,7 +71,14 @@ const COPY = {
   },
 };
 
-export function DiagnosticoCabeceras({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+import { Pausa } from './Pausa';
+
+export function DiagnosticoCabeceras(props: Parameters<typeof DiagnosticoCabecerasActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} />;
+  return <DiagnosticoCabecerasActivo {...props} />;
+}
+
+function DiagnosticoCabecerasActivo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const t = COPY[lang];
   const en = lang === 'en';
   const [dominio, setDominio] = useState('');

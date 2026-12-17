@@ -128,7 +128,14 @@ function BotonCopiar({ texto, label, listo }: { texto: string; label: string; li
   );
 }
 
-export function GeneradorPlanMarketing({ lang }: { lang: Lang }) {
+import { Pausa } from './Pausa';
+
+export function GeneradorPlanMarketing(props: Parameters<typeof GeneradorPlanMarketingActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} />;
+  return <GeneradorPlanMarketingActivo {...props} />;
+}
+
+function GeneradorPlanMarketingActivo({ lang }: { lang: Lang }) {
   const t = T[lang];
   const g = t.gen;
   const ruta = lang === 'en' ? EN_PATH : ES_PATH;

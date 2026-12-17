@@ -40,7 +40,14 @@ const COPY = {
 
 type Respuesta = Alarma & { ok: true; leido: string };
 
-export function AlarmaTienda({ lang, children }: { lang: Lang; children: ReactNode }) {
+import { Pausa } from './Pausa';
+
+export function AlarmaTienda(props: Parameters<typeof AlarmaTiendaActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <>{props.children}<Pausa lang={props.lang} /></>;
+  return <AlarmaTiendaActivo {...props} />;
+}
+
+function AlarmaTiendaActivo({ lang, children }: { lang: Lang; children: ReactNode }) {
   const t = T[lang];
   const c = COPY[lang];
   const [dominio, setDominio] = useState('');

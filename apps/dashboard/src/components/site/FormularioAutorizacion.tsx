@@ -27,7 +27,14 @@ function nivel(correo: string, dominio: string, ids: string[]): 'a' | 'b' | null
   return delDominio && !activa ? 'a' : 'b';
 }
 
-export function FormularioAutorizacion({ lang }: { lang: LangAut }) {
+import { Pausa } from './Pausa';
+
+export function FormularioAutorizacion(props: Parameters<typeof FormularioAutorizacionActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} solicitud />;
+  return <FormularioAutorizacionActivo {...props} />;
+}
+
+function FormularioAutorizacionActivo({ lang }: { lang: LangAut }) {
   const t = TF[lang];
   const hoy = hoyMX();
   const [ids, setIds] = useState<string[]>([]);

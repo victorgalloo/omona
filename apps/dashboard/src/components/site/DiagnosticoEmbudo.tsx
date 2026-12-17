@@ -86,7 +86,14 @@ const AUTH_CORTO = {
  * sin título ni ejemplos, para empezar desde el héroe y desde el cierre. `id` cambia el ancla (la portada lleva
  * dos: `verificador` arriba y `empieza` al cierre) y `boton` el texto del botón (el mismo en toda la portada).
  */
-export function DiagnosticoEmbudo({
+import { Pausa } from './Pausa';
+
+export function DiagnosticoEmbudo(props: Parameters<typeof DiagnosticoEmbudoActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} id={props.id ?? "verificador"} />;
+  return <DiagnosticoEmbudoActivo {...props} />;
+}
+
+function DiagnosticoEmbudoActivo({
   lang = 'es',
   compacto = false,
   campo = false,

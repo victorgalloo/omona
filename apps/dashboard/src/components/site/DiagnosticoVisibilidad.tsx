@@ -120,7 +120,14 @@ function migas(url: string): string {
  * ancla (la portada lleva dos: `verificador` arriba y `empieza` al cierre) y `boton` el texto del botón. Sin `campo`
  * queda como en su página. Este verificador no pide casilla de autorización.
  */
-export function DiagnosticoVisibilidad({
+import { Pausa } from './Pausa';
+
+export function DiagnosticoVisibilidad(props: Parameters<typeof DiagnosticoVisibilidadActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} id={props.id ?? "verificador"} />;
+  return <DiagnosticoVisibilidadActivo {...props} />;
+}
+
+function DiagnosticoVisibilidadActivo({
   lang = 'es',
   campo = false,
   id = 'verificador',

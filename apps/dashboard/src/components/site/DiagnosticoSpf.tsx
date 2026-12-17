@@ -89,7 +89,14 @@ const COPY = {
   },
 };
 
-export function DiagnosticoSpf({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+import { Pausa } from './Pausa';
+
+export function DiagnosticoSpf(props: Parameters<typeof DiagnosticoSpfActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} />;
+  return <DiagnosticoSpfActivo {...props} />;
+}
+
+function DiagnosticoSpfActivo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const t = COPY[lang];
   const en = lang === 'en';
   const [dominio, setDominio] = useState('');

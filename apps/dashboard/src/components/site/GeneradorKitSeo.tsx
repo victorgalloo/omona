@@ -290,7 +290,14 @@ function Fila({ ok, h, exp, dato }: { ok: boolean; h: string; exp: string; dato:
   );
 }
 
-export function GeneradorKitSeo({ lang, ruta }: { lang: Lang; ruta: string }) {
+import { Pausa } from './Pausa';
+
+export function GeneradorKitSeo(props: Parameters<typeof GeneradorKitSeoActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} />;
+  return <GeneradorKitSeoActivo {...props} />;
+}
+
+function GeneradorKitSeoActivo({ lang, ruta }: { lang: Lang; ruta: string }) {
   const t = TXT[lang];
   const [d, setD] = useState<Estado>(INICIAL);
   const [paginas, setPaginas] = useState<Record<Lang, Pagina> | null>(null);

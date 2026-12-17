@@ -16,7 +16,14 @@ type Folio = {
   txt_nombre?: string; txt_valor?: string; archivo?: string;
 };
 
-export function ConfirmarAutorizacion({ lang }: { lang: LangAut }) {
+import { Pausa } from './Pausa';
+
+export function ConfirmarAutorizacion(props: Parameters<typeof ConfirmarAutorizacionActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} />;
+  return <ConfirmarAutorizacionActivo {...props} />;
+}
+
+function ConfirmarAutorizacionActivo({ lang }: { lang: LangAut }) {
   const t = TC[lang];
   const [q, setQ] = useState<{ f: string; t: string } | null>(null);
   const [d, setD] = useState<Folio | null>(null);

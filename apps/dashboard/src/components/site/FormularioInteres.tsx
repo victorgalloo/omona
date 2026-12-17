@@ -88,7 +88,14 @@ const TXT = {
 const inputCls =
   'campo mt-1.5 w-full px-4 font-normal text-obsidian placeholder:text-graphite';
 
-export function FormularioInteres({
+import { Pausa } from './Pausa';
+
+export function FormularioInteres(props: Parameters<typeof FormularioInteresActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} solicitud />;
+  return <FormularioInteresActivo {...props} />;
+}
+
+function FormularioInteresActivo({
   lang,
   producto,
   ruta,

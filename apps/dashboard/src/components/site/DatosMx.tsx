@@ -242,12 +242,15 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
 
         <section className="panel-noche py-[clamp(40px,5vw,72px)]" aria-labelledby="agentes">
           <Wrap>
-            <h2 id="agentes" className="text-heading">{t.agentesH}</h2>
-            <p className="mt-3 max-w-[64ch] text-base text-white">{t.agentesSub}</p>
+            {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? <>
+              <h2 id="agentes" className="text-heading">{lang === 'es' ? 'Catálogo de fuentes' : 'Source catalog'}</h2>
+              <p className="mt-3">{lang === 'es' ? 'Solo metadatos. Las filas, descargas y conexiones MCP están en pausa.' : 'Metadata only. Rows, downloads and MCP connections are paused.'}</p>
+            </> : <><h2 id="agentes" className="text-heading">{t.agentesH}</h2>
+            <p className="mt-3 max-w-[64ch] text-base text-white">{t.agentesSub}</p></>
             <div className="mt-6 grid min-w-0 max-w-[900px] gap-5 text-white">
-              <div className="min-w-0"><p className="sello">{t.conector}</p><Codigo>{mcp}</Codigo><p className="mt-2 text-base">{t.chat}</p></div>
+              {process.env.NEXT_PUBLIC_READ_ONLY !== '1' && <><div className="min-w-0"><p className="sello">{t.conector}</p><Codigo>{mcp}</Codigo><p className="mt-2 text-base">{t.chat}</p></div>
               <div className="min-w-0"><p className="sello">{t.claude}</p><Codigo>{`claude mcp add --transport http datos-mx ${mcp}`}</Codigo></div>
-              <div className="min-w-0"><p className="sello">{t.cursor}</p><Codigo>{`{ "mcpServers": { "datos-mx": { "url": "${mcp}" } } }`}</Codigo></div>
+              <div className="min-w-0"><p className="sello">{t.cursor}</p><Codigo>{`{ "mcpServers": { "datos-mx": { "url": "${mcp}" } } }`}</Codigo></div></>}
               <p className="text-base">
                 <a href="/datos/openapi.json" className="liga">{t.openapi}</a> · <a href="/datos/llms.txt" className="liga">{t.llms}</a> · <a href="/datos/v1/fuentes" className="liga">/datos/v1/fuentes</a>
               </p>

@@ -52,7 +52,14 @@ const COPY = {
  * dentro de la banda azul se pinta como panel blanco). `llamado` = el mismo llamado que ya usa la portada: va debajo
  * del resultado y debajo del aviso cuando el sitio no se pudo leer.
  */
-export function InvestigadorDominio({
+import { Pausa } from './Pausa';
+
+export function InvestigadorDominio(props: Parameters<typeof InvestigadorDominioActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} id={props.id ?? "verificador"} />;
+  return <InvestigadorDominioActivo {...props} />;
+}
+
+function InvestigadorDominioActivo({
   lang = 'es',
   id = 'verificador',
   boton,

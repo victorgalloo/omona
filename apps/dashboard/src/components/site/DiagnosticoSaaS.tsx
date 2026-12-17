@@ -86,7 +86,14 @@ const COPY = {
  * - `frase` (con `campo`): el renglón que nombra al campo, encima de él.
  * - `pie`: renglón chico bajo el campo, antes del resultado.
  */
-export function DiagnosticoSaaS({
+import { Pausa } from './Pausa';
+
+export function DiagnosticoSaaS(props: Parameters<typeof DiagnosticoSaaSActivo>[0]) {
+  if (process.env.NEXT_PUBLIC_READ_ONLY === '1') return <Pausa lang={props.lang} id={props.id ?? "diagnostico"} />;
+  return <DiagnosticoSaaSActivo {...props} />;
+}
+
+function DiagnosticoSaaSActivo({
   lang = 'es',
   showScopeLink = true,
   id = 'diagnostico',
