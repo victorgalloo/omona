@@ -123,6 +123,7 @@ function Ficha({ e, volver }: { e: Muestra; volver: () => void }) {
     </dialog>
   );
 }
+import { ActivacionComercial } from './ActivacionComercial';
 // Rutas de la vista estática. Solo guarda en el historial destinos de la selección pública.
 export function MesaEmpresas({
   muestra,
@@ -213,7 +214,12 @@ export function MesaEmpresas({
   };
   return (
     <div onClick={click} className="ph-no-capture">
-      <div hidden={mesa}>{children}</div>
+      <div hidden={mesa}>{children}
+        <ActivacionComercial explorar={() => {
+          anterior.current = document.activeElement as HTMLElement;
+          ir('/datos');
+        }} />
+      </div>
       <div
         hidden={!mesa}
         className={st.mesa}
