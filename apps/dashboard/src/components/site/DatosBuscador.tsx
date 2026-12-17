@@ -140,7 +140,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
 
   return (
     <div className="text-obsidian" data-buscador data-private="">
-      <style>{'html[data-datos-tabla] a.fixed[data-evento="whatsapp"]{display:none!important}'}</style>
+      <style>{'html[data-datos-tabla] a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
       <form role="search" onSubmit={(ev) => { ev.preventDefault(); buscar(texto); }}
         className="flex max-w-[860px] gap-2">
         <label htmlFor="q" className="sr-only">{u.campo}</label>

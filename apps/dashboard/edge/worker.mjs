@@ -1,0 +1,61 @@
+import manifest from './out/manifest.json';
+const {routes,headers,redirects}=manifest;
+const vary='Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url';
+const err=status=>new Response(null,{status,headers:{'cache-control':'private, no-store','x-robots-tag':'noindex'}});
+const redirect=(url,status)=>new Response(null,{status,headers:{location:url,'cache-control':'no-store'}});
+const readOnly=r=>r.method==='GET'||r.method==='HEAD';
+async function asset(env,key,req){
+ const [id,type,extra]=routes[key];
+ const h=new Headers();
+ if(req?.headers.has('range')&&/^(video\/|application\/pdf)/.test(type))h.set('range',req.headers.get('range'));
+ const r=await env.ASSETS.fetch(new Request('https://assets.internal/'+id+'.bin',{headers:h,redirect:'manual'}));
+ if(!r.ok)return err(r.status===416?416:503);
+ const out=new Headers(r.headers);out.set('content-type',type);out.delete('location');out.delete('content-disposition');
+ out.set('cache-control',key.startsWith('/_next/static/')?'public,max-age=31536000,immutable':'public,max-age=0,must-revalidate');
+ if(type.startsWith('text/html')||type==='text/x-component')out.set('vary',vary);
+ for(const [k,v] of Object.entries(extra))out.set(k,v);
+ if(key.startsWith('/md/')||key==='/md')out.set('x-robots-tag','noindex');
+ return new Response(r.body,{status:r.status,headers:out});
+}
+async function route(req,env,u){
+ if(!readOnly(req))return err(405);
+ const raw=u.pathname;
+ let p;try{p=decodeURIComponent(raw)}catch{return err(400)}
+ if(/%2f|%5c/i.test(raw)||/[\x00-\x1f\\?#%]/.test(p)||p.includes('//'))return err(400);
+ if(p!=='/'&&p.endsWith('/'))return redirect(raw.slice(0,-1)+u.search,308);
+ for(const rule of redirects){
+  const s=rule.source;
+  if(p===s||(s.endsWith('/:path*')&&(p===s.slice(0,-7)||p.startsWith(s.slice(0,-6))))) {
+   if(!/^\/(?!\/)/.test(rule.destination))return err(404);
+   return redirect(rule.destination+u.search,rule.statusCode);
+  }
+ }
+ if(p==='/api/query-mx')return u.search==='?id=denue'?asset(env,p,req):err(503);
+ if(/^\/(datos|en\/data)$/.test(p)&&u.searchParams.has('q'))return err(503);
+ if(/^\/(api|ingest|auth|mcp|datos\/(empresa|buscar|listas)|en\/data\/buscar)(\/|$)/.test(p))return err(503);
+ if(/^\/(datos\/(b|d)|b|d)(\/|$)/.test(p)||/\.bin$/i.test(p))return err(404);
+ if(p==='/_next/image'){
+ const src=u.searchParams.get('url'),w=Number(u.searchParams.get('w')),q=Number(u.searchParams.get('q'));
+ if(!src?.startsWith('/')||!/^image\/(png|jpeg|webp|avif|gif)$/.test(routes[src]?.[1])||!Number.isInteger(w)||w<1||w>3840||!Number.isInteger(q)||q<1||q>100)return err(400);
+ const resized='I'+JSON.stringify([src,w,q]);const img=await asset(env,routes[resized]&&req.headers.get('accept')?.includes('image/webp')?resized:src);img.headers.set('vary','Accept');return img;
+ }
+ const md=p==='/md'||p.startsWith('/md/')||(!p.includes('.')&&req.headers.get('accept')?.includes('text/markdown'));
+ if(p==='/md'||p.startsWith('/md/'))p=p.slice(3)||'/';
+ if(md&&p==='/api/query-mx')return err(404);
+ const key=md?'/md'+(p==='/'?'':p):req.headers.get('rsc')==='1'&&routes['R'+p]?'R'+p:p;
+ if(p!=='/_not-found'&&Object.hasOwn(routes,key))return asset(env,key,req);
+ return err(404);
+}
+export default {async fetch(req,env){
+ const u=new URL(req.url);
+ let r;try{r=await route(req,env,u)}catch{r=err(503)}
+ const h=new Headers(r.headers);
+ for(const group of headers)if(group.source==='/(.*)'||(u.pathname==='/'&&group.source==='/'&&!r.headers.has('link'))||(group.source==='/deck/:path*'&&/^\/deck(?:\/|$)/.test(decodeSafe(u.pathname))))for(const {key,value} of group.headers)if(!h.has(key))h.set(key,value);
+ h.set('strict-transport-security','max-age=63072000');h.set('x-omona-web','cloudflare:'+ (env.VERSION?.id||'local'));
+ h.set('x-robots-tag','noindex, nofollow, noarchive');
+ h.set('referrer-policy','no-referrer');
+ if(!u.pathname.startsWith('/_next/static/')||!r.ok)h.set('cache-control','private, no-store');
+ h.set('content-security-policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'");
+ return new Response(req.method==='HEAD'?null:r.body,{status:r.status,headers:h});
+}};
+function decodeSafe(p){try{return decodeURIComponent(p)}catch{return ''}}

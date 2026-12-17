@@ -149,6 +149,10 @@ export function ConsultaMexico() {
       return;
     }
     const i = stateIndex(value);
+    if (i < 0 && process.env.NEXT_PUBLIC_READ_ONLY === '1') {
+      setError('Elige un estado o prueba una pregunta de ejemplo. No incluyas datos personales.');
+      return;
+    }
     const code = value
       .trim()
       .toUpperCase()
@@ -229,7 +233,7 @@ export function ConsultaMexico() {
               ref={field}
               className="ph-no-capture"
               aria-describedby="alcance-mx"
-              aria-label="Pregunta sobre establecimientos o RFC de empresa"
+              aria-label={process.env.NEXT_PUBLIC_READ_ONLY === '1' ? 'Pregunta sobre establecimientos' : 'Pregunta sobre establecimientos o RFC de empresa'}
               placeholder="Escribe tu pregunta"
               enterKeyHint="search"
               maxLength={111}

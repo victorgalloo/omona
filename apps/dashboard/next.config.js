@@ -67,6 +67,12 @@ const nextConfig = {
   // corrompen mutuamente y las rutas empiezan a dar 404.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
+  ...(process.env.OMONA_EDGE_BUILD === '1' ? {
+    webpack(config) {
+      config.module.rules.push({test: /\.json$/, include: path.join(__dirname,'data'), enforce: 'pre', loader: path.join(__dirname,'edge/public-json.cjs')});
+      return config;
+    },
+  } : {}),
   poweredByHeader: false,
   // Datos MX (fase B): las páginas de empresa, los listados y /datos/sitemap.xml leen data/datos-mx/empresas del disco.
   experimental: { outputFileTracingIncludes: { '/datos/**': ['./data/datos-mx/empresas/**'] } },

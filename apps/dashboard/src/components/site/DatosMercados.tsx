@@ -17,7 +17,7 @@ export function DatosMercados({ lang, children }: { lang: 'es' | 'en'; children:
   const [mercados, mostrar] = useState(0);
   return (
     <div className="mt-4" data-mercados>
-      <style>{'@media(max-width:1023px){a.fixed[data-evento="whatsapp"]{display:none!important}}'}</style>
+      <style>{'@media(max-width:1023px){a.fixed[data-evento=whatsapp]{display:none!important}}'}</style>
       <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 border-b border-electrico text-[15px]">
         {[en ? 'Companies' : 'Empresas', en ? 'Export trends' : 'Exportaciones', en ? 'Ask about exports' : 'Preguntar sobre exportaciones'].map((x, i) => (
           <button type="button" aria-pressed={mercados === i} key={x} onClick={() => mostrar(i)}

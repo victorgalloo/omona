@@ -6,6 +6,7 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
 import { CORREO_CORRECCIONES, DATOS, descripcionFuente, fechaCorte, leer, ligaLicencia, nombreLicencia, numero, type FuenteDetalle, type ListaFuentes } from '@/lib/datosMx';
+import { ligaPublica } from '@/lib/datosMxIdentidad';
 
 const NIVEL: Record<string, string> = {
   negocio: 'por empresa',
@@ -89,7 +90,8 @@ export async function FuentePage({ slug }: { slug: string }) {
   const f = await leer<FuenteDetalle>(`/v1/fuentes/${encodeURIComponent(slug)}`);
   if (!f?.nombre) return null;
   const tablas = (f.tablas || []).map((x) => (typeof x === 'string' ? { nombre: x } : x)) as { nombre: string; descripcion?: string; filas?: number; columnas?: { nombre: string; descripcion?: string }[] }[];
-  const lic = typeof f.licencia === 'object' ? f.licencia : { nombre: f.licencia };
+  const lic: { liga?: string; nombre?: string; frase?: string } = typeof f.licencia === 'object' ? { ...f.licencia, liga: ligaPublica(f.licencia?.liga) } : { nombre: f.licencia };
+  const oficial = ligaPublica(f.liga_oficial) || ligaPublica(f.url_oficial);
   const url = `${DATOS}/fuentes/${f.slug}`;
   const ld = {
     '@context': 'https://schema.org',
@@ -100,13 +102,13 @@ export async function FuentePage({ slug }: { slug: string }) {
         name: f.nombre,
         description: descripcionFuente(f),
         url,
-        sameAs: f.liga_oficial || f.url_oficial,
+        sameAs: oficial || undefined,
         creator: { '@type': 'Organization', name: f.institucion },
         publisher: { '@id': ORG_ID },
         includedInDataCatalog: { '@type': 'DataCatalog', name: 'Datos MX', url: DATOS },
         dateModified: (f.corte || '').slice(0, 10),
         isAccessibleForFree: true,
-        ...(ligaLicencia(f.licencia) ? { license: ligaLicencia(f.licencia) } : {}),
+        ...(ligaPublica(ligaLicencia(f.licencia) || "") ? { license: ligaPublica(ligaLicencia(f.licencia) || "") } : {}),
         spatialCoverage: { '@type': 'Place', name: 'México' },
         distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${DATOS}/v1/fuentes/${f.slug}` }],
       },
@@ -131,7 +133,7 @@ export async function FuentePage({ slug }: { slug: string }) {
               <dt className="font-mono text-[14px] uppercase tracking-[0.06em]">Licencia</dt>
               <dd className="m-0">{lic?.liga ? <a href={lic.liga} className="liga" rel="nofollow noopener">{lic.nombre}</a> : lic?.nombre}</dd>
               <dt className="font-mono text-[14px] uppercase tracking-[0.06em]">Liga oficial</dt>
-              <dd className="m-0 break-all">{(f.liga_oficial || f.url_oficial) && <a href={f.liga_oficial || f.url_oficial} className="liga" rel="nofollow noopener">{f.liga_oficial || f.url_oficial}</a>}</dd>
+              <dd className="m-0 break-all">{(oficial) && <a href={oficial} className="liga" rel="nofollow noopener">{oficial}</a>}</dd>
               {f.equivalente_eeuu && (<><dt className="font-mono text-[14px] uppercase tracking-[0.06em]">En EE. UU.</dt><dd className="m-0">{f.equivalente_eeuu}</dd></>)}
             </dl>
             {lic?.frase && <p className="mt-6 max-w-[80ch] text-[16px]">{lic.frase}</p>}

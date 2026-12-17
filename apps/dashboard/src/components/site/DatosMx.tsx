@@ -202,6 +202,12 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                 <h1 id="titulo-datos" className="mt-2 text-balance text-[length:clamp(36px,5vw,68px)] !leading-[0.95]">{t.h1}</h1>
                 <p className="mt-3 max-w-[78ch] text-pretty text-base leading-[1.45]">{t.sub}</p>
                 <p className="mt-3 text-base"><a className="liga" href={lang === 'es' ? '/showroom' : '/en/showroom'}>{lang === 'es' ? 'Demo: ¿a qué hoteles vender primero?' : 'Demo: which hotels should you pitch first?'} →</a></p>
+                {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? (
+                  <p className="mt-4 text-base">
+                    {lang === 'es' ? 'La búsqueda de empresas y los listados están en pausa. ' : 'Company search and lists are paused. '}
+                    <Link className="liga" href="/datos/fuentes">{lang === 'es' ? 'Explora las fuentes' : 'Browse sources'}</Link>
+                  </p>
+                ) : (
                 <DatosMercados lang={lang}>
                   <div><DatosBuscador lang={lang} inicial={null} metas={metas} base={t.path} /></div>
                   <p className="mt-4 text-base">
@@ -218,7 +224,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                     <Link href="/datos/listas/compras-gobierno-federal" className="liga">{lang === 'es' ? 'Proveedores del gobierno federal' : 'Federal government suppliers'}</Link> ·{' '}
                     <Link href="/datos/listas" className="liga">{lang === 'es' ? 'todos los listados' : 'all lists'}</Link>
                   </p>
-                </DatosMercados>
+                </DatosMercados>)}
               </Wrap>
             )}
           </div>

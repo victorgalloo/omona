@@ -2,3 +2,4 @@
 .env*.local
 .next-verify/
 .next-build/
+.wrangler/
