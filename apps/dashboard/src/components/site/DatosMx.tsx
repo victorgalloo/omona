@@ -253,6 +253,9 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
               <div>
                 <h2 id="fuentes" className="text-heading">{t.fuentesH}</h2>
                 <p className="mt-3 max-w-[56ch] text-base">{t.fuentesSub}</p>
+                {!q && <p className="mt-3 text-base"><Link className="liga" href={lang === 'es' ? '/plantas-volkswagen-silao-puebla' : '/en/volkswagen-plants-silao-puebla'}>
+                  {lang === 'es' ? '¿Qué abrió Volkswagen en Silao y en Puebla?' : 'What did Volkswagen open in Silao and Puebla?'}
+                </Link></p>}
                 {INSTITUCIONES.length > 0 && <p className="mt-3 max-w-[60ch] text-base">{INSTITUCIONES.join(' · ')}…</p>}
                 <p className="mt-4 text-base"><Link href="/datos/fuentes" className="liga">{t.fuentesLiga} →</Link></p>
               </div>

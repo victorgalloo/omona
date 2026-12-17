@@ -616,6 +616,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     // Datos MX (12-dic-2026): buscador ES/EN y directorio de fuentes. Las páginas por empresa entran por tandas aparte.
+    ...['/plantas-volkswagen-silao-puebla', '/en/volkswagen-plants-silao-puebla'].map((path) => ({
+      url: baseUrl + path, lastModified: new Date('2026-12-16'),
+      alternates: { languages: {
+        'es-MX': baseUrl + '/plantas-volkswagen-silao-puebla', 'es-US': baseUrl + '/plantas-volkswagen-silao-puebla',
+        'en-US': baseUrl + '/en/volkswagen-plants-silao-puebla', 'x-default': baseUrl + '/plantas-volkswagen-silao-puebla',
+      } },
+    })),
     ...['/datos', '/en/data'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
