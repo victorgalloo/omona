@@ -9,6 +9,7 @@ imageAlt: Share of 534 US Hispanic chamber member businesses that pass each of 5
 lang: en
 alternate: informe-negocios-hispanos-estados-unidos-2026
 dataset: /datos/hispanic-business-digital-report-2026.csv
+cobertura: United States
 ---
 
 # Hispanic-owned businesses in the US: 2026 digital readiness report (email, website, speed to lead, AI search)

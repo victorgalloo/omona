@@ -114,7 +114,7 @@ export function notaJsonLd(n: Nota): string {
               datePublished: n.date,
               dateModified: n.updated,
               isAccessibleForFree: true,
-              spatialCoverage: { '@type': 'Place', name: 'United States' },
+              ...(n.cobertura ? { spatialCoverage: { '@type': 'Place', name: n.cobertura } } : {}),
               temporalCoverage: n.date.slice(0, 7),
               distribution: [
                 {

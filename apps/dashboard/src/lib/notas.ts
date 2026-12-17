@@ -42,6 +42,7 @@ export interface Nota {
   alternate: string | null;
   /** CSV público de agregados (frontmatter `dataset`): la nota es un estudio citable → nodo Dataset en JSON-LD. */
   dataset: string | null;
+  cobertura: string | null;
   /** Preguntas frecuentes visibles (solo con `faq: si`) → nodo FAQPage en JSON-LD. */
   faq: { q: string; a: string }[];
   /** Markdown sin frontmatter ni el H1. */
@@ -89,6 +90,7 @@ function parse(file: string): Nota {
     lang: meta.lang === 'en' ? 'en' : 'es',
     alternate: meta.alternate || null,
     dataset: meta.dataset || null,
+    cobertura: meta.cobertura || null,
     faq: meta.faq === 'si' ? leerFaq(body) : [],
     body,
     h1,

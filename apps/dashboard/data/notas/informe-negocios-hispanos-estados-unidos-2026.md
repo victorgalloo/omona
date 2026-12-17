@@ -8,6 +8,7 @@ image: /blog/informe-negocios-hispanos-estados-unidos-2026/cinco-basicos.svg
 imageAlt: Porcentaje de 534 negocios hispanos de cámaras de comercio en EE. UU. que cumple cada uno de 5 básicos digitales; ninguno cumple los cinco
 alternate: hispanic-owned-business-digital-report-2026
 dataset: /datos/hispanic-business-digital-report-2026.csv
+cobertura: United States
 ---
 
 # Negocios hispanos en Estados Unidos: informe digital 2026 (correo, sitio web, respuesta rápida y búsqueda con IA)

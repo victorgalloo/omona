@@ -7,6 +7,7 @@ tags: ciberseguridad en mexico, hackearon mi whatsapp, hackearon mi facebook, em
 image: /blog/ciberseguridad-en-mexico-que-se-busca/recuperar-vs-contratar.svg
 imageAlt: Búsquedas al mes en Google México: 14,800 para recuperar una cuenta de Facebook contra 320 para empresas de ciberseguridad y 20 para ciberseguridad para pymes
 dataset: /datos/busquedas-ciberseguridad-mexico-2026.csv
+cobertura: México
 ---
 
 # ¿Qué busca un negocio en México cuando lo hackean? Casi nunca, protegerse antes
