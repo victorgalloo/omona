@@ -3,9 +3,10 @@
 // Entidad → zona → [SCIAN, estrato, mayo, noviembre]. Grupos disjuntos, piso 20.
 import cube from './denue2026.json';
 export const questions = [
-  '¿Cuántos comercios minoristas tienen hasta 5 empleados en Jalisco?',
+  '¿Cuántos comercios minoristas de Jalisco tienen hasta 5 personas trabajando?',
   '¿En qué estado aumentó más el número de establecimientos manufactureros de mayo a noviembre de 2026?',
-  '¿Hay más establecimientos de construcción con 11 a 30 empleados en Jalisco o en Guanajuato?',
+  '¿Hay más establecimientos de construcción con 11 a 30 personas en Jalisco o en Guanajuato?',
+  '¿Cómo cambió el número de establecimientos en Guanajuato de mayo a noviembre de 2026?',
 ];
 const sectors: [RegExp, number[], string][] = [
   [
@@ -34,6 +35,21 @@ export function resolve(value: string, states: string[]): Local | string | undef
   if (value.length > 110) return 'Acorta la pregunta a 110 caracteres.';
   let text = clean(value);
   if (!text || /[^a-z0-9 ]/.test(text)) return;
+  if (/\b(abrio|abrieron|aperturas?)\b/.test(text))
+    return 'No contamos aperturas. Puedes comparar los totales de mayo y noviembre de 2026.';
+  if (/\b(educacion|escuelas?|servicios educativos)\b/.test(text))
+    return 'Esta consulta no incluye servicios educativos.';
+  if (/\bempresas?\b/.test(text) && !/\brfc\b/.test(text))
+    return 'Aquí contamos establecimientos. Una empresa puede tener varios.';
+  if (/\b(guadalajara|municipios?|leon|monterrey)\b/.test(text.replace(/nuevo leon/g, '')))
+    return 'Puedes consultar estados, no municipios. Prueba con Guanajuato.';
+  if (
+    /\b(enero|febrero|marzo|abril|junio|julio|agosto|septiembre|octubre|diciembre|20(?!26)\d\d)\b/.test(text)
+  )
+    return 'Solo tenemos datos de mayo y noviembre de 2026.';
+  if (sectors.filter(([re]) => re.test(text)).length > 1) return 'Consulta un giro a la vez.';
+  if (/^como cambio guanajuato de mayo a noviembre de 2026$/.test(text))
+    text = 'como cambio el numero de establecimientos en guanajuato de mayo a noviembre de 2026';
   const places: number[] = [];
   const names: [string, number][] = states.map((n, i) => [clean(n), i]);
   names.push(
@@ -59,7 +75,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
   let sizes: number[] = [];
   let label = '';
   text = text.replace(
-    /\b(hasta (?:5|cinco|10)|(?:0|cero) a (?:5|cinco)|5 o menos|menos de 6|mas de (?:5|10|30|50|100|250)|(?:de |entre )?\d+ (?:a|y) \d+|251 y mas) (?:empleados?|trabajadores?|personas(?: ocupadas)?|ocupados?)\b/,
+    /\b(hasta (?:5|cinco|10)|(?:0|cero) a (?:5|cinco)|5 o menos|menos de 6|mas de (?:5|10|30|50|100|250)|(?:de |entre )?\d+ (?:a|y) \d+|251 y mas) (?:empleados?|trabajadores?|personas(?: ocupadas| trabajando)?|ocupados?)\b/,
     (_, raw: string) => {
       const range = raw
         .replace(/^(de |entre )/, '')
@@ -77,11 +93,10 @@ export function resolve(value: string, states: string[]): Local | string | undef
     },
   );
   if (/\b(?:empleados?|trabajadores?|personas|ocupados?)\b/.test(text))
-    return 'Indica un solo rango de personal ocupado, por ejemplo, de 11 a 30 personas.';
+    return 'Indica un rango, por ejemplo, de 11 a 30 personas.';
   if (/\b(?:mayo|noviembre)\b/.test(text) && /\b2026\b.*\b2026\b/.test(text) && !/mayo.*noviembre/.test(text))
     return;
-  if (label && !sizes.length)
-    return 'Ese rango no coincide con los estratos del DENUE. Prueba con 0 a 5 o 11 a 30 personas.';
+  if (label && !sizes.length) return 'No tenemos ese rango. Prueba con 0 a 5 o 11 a 30 personas.';
   const change =
     /\b(aumento|aumentaron|crecio|crecieron|gano|cambio|cambiaron|incremento|subio|crecimiento|variacion)\b/.test(
       text,
@@ -106,7 +121,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
   if (!change && places.length === 1 && /\bmas\b/.test(text)) return '¿Con qué otro estado quieres comparar?';
   const rest = text
     .replace(
-      /\b(?:en|que|cual|estado|entidad|donde|hay|tiene|tienen|existen|cuantos|cuantas|cuanto|el|la|de|del|al|a|con|entre|o|y|vs|contra|frente|compara|comparar|mas|mayor|numero|total|cantidad|establecimientos?|negocios?|locales|unidades economicas|lugar|ramo|estrato|aumento|aumentaron|crecio|crecieron|gano|cambio|cambiaron|incremento|subio|crecimiento|variacion|mayo|noviembre|2026)\b/g,
+      /\b(?:como|en|que|cual|estado|entidad|donde|hay|tiene|tienen|existen|cuantos|cuantas|cuanto|el|la|de|del|al|a|con|entre|o|y|vs|contra|frente|compara|comparar|mas|mayor|numero|total|cantidad|establecimientos?|negocios?|locales|unidades economicas|lugar|ramo|estrato|aumento|aumentaron|crecio|crecieron|gano|cambio|cambiaron|incremento|subio|crecimiento|variacion|mayo|noviembre|2026)\b/g,
       '',
     )
     .trim();
@@ -136,7 +151,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
   });
   const ok = rows.filter((r): r is NonNullable<typeof r> => !!r).sort((a, b) => b.n - a.n);
   if ((!rank && ok.length !== ids.length) || !ok.length || (rank && ok.length < 2))
-    return 'El DENUE público agrupa parte de ese desglose. No hay una cifra exacta para esa consulta. Prueba sin tamaño o cambia de estado.';
+    return 'Los datos agrupan parte de lo que pides. No hay una cifra exacta. Prueba con otro estado o sin indicar el tamaño.';
   if (places[0] === 0) {
     const national = ok.reduce((v, r) => ({ i: 0, a: v.a + r.a, b: v.b + r.b, n: v.n + r.n }), {
       i: 0,
@@ -156,15 +171,23 @@ export function resolve(value: string, states: string[]): Local | string | undef
   const note = [
     rank &&
       `${ok.length} de 32 entidades con desglose completo.${ok.length === 31 ? ' Se excluye ' + states[rows.indexOf(null) + 1] + '.' : ''}`,
-    change && 'Cambio neto, no aperturas.',
+    change && 'La diferencia no indica cuántos abrieron.',
     (change || may) && ids.includes(25) && 'Sinaloa: mayo corregido el 1 de julio.',
   ]
     .filter(Boolean)
     .join(' ');
+  if (change && !rank)
+    return {
+      target: best.i,
+      title: `${name} pasó de ${fmt(best.a)} a ${fmt(best.b)} establecimientos: ${best.n === 0 ? 'sin cambio' : fmt(Math.abs(best.n)) + (best.n > 0 ? ' más' : ' menos')}.`,
+      detail: 'Del 20 de mayo al 25 de noviembre de 2026.',
+      scope,
+      note,
+    };
   if (change)
     return {
       target: best.i,
-      title: `${name}: ${best.n > 0 ? '+' : ''}${fmt(best.n)} establecimientos`,
+      title: `${name}: ${fmt(best.n)} establecimientos más`,
       detail: winners
         .map(
           (r) =>
@@ -178,7 +201,10 @@ export function resolve(value: string, states: string[]): Local | string | undef
   if (!rank && second)
     return {
       target: best.i,
-      title: best.n === second.n ? 'Empate' : `${name}: ${fmt(best.n - second.n)} más`,
+      title:
+        best.n === second.n
+          ? 'Empate'
+          : `${name} tiene ${fmt(best.n - second.n)} más que ${states[second.i]}.`,
       detail: `${states[best.i]}: ${fmt(best.n)} · ${states[second.i]}: ${fmt(second.n)} establecimientos · ${date}`,
       scope,
       note,
