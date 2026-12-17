@@ -16,14 +16,20 @@
   padding: 28px 0 16px;
 }
 .root h1 {
-  font: 400 clamp(36px, 4vw, 46px)/1.08 var(--font-titular);
+  font: 400 min(4.45vw, 58px)/1.03 var(--font-sistema);
   font-weight: 400 !important;
-  letter-spacing: -0.015em;
+  font-stretch: normal;
+  letter-spacing: -0.043em;
+  color: #000000;
+  text-align: left;
   text-wrap: balance;
+  max-width: 10em;
 }
-.root em {
-  color: var(--blue);
-  font-style: normal;
+@media (max-width: 760px) {
+  .root h1 {
+    font-size: min(11vw, 58px);
+    max-width: 7.5em;
+  }
 }
 .root p {
   margin: 8px 0 0;

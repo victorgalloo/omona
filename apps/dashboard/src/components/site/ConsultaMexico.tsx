@@ -168,7 +168,7 @@ export function ConsultaMexico() {
     >
       <div className={s.center}>
         <h1 id="consulta-titulo">
-          ¿Y si pudieras hacerle una query a <em>México?</em>
+          ¿Y si pudieras hacerle una query a México?
         </h1>
         <p id="alcance-mx">Cuenta establecimientos por estado o busca fuentes por RFC de empresa.</p>
         <form
