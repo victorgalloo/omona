@@ -42,7 +42,7 @@ function Result({
   code: string;
 }) {
   if ('totals' in data) {
-    const [a, b] = data.totals[index];
+    const b = data.totals[index][1];
     return (
       <>
         <select
@@ -58,19 +58,19 @@ function Result({
         </select>
         <strong>{fmt(b)} establecimientos</strong>
         <div>
-          Corte: {data.cortes[1]} · {fmt(a)} al {data.cortes[0]}
+          {new Date(data.cortes[1] + 'T00:00:00Z').toLocaleDateString('es-MX', {
+            dateStyle: 'long',
+            timeZone: 'UTC',
+          })}
         </div>
         <a href={data.url} target="_blank" rel="noopener noreferrer">
-          INEGI · DENUE
+          Fuente: INEGI · DENUE
         </a>{' '}
         ·{' '}
         <a href="https://omona-denue.victor-3aa.workers.dev/" target="_blank" rel="noopener noreferrer">
           Ver desglose y filtros
         </a>
-        <p>
-          Cada local cuenta por separado. No incluye servicios educativos.
-          {[0, 25].includes(index) && ' Sinaloa: mayo corregido el 1 de julio.'}
-        </p>
+        <p>Cada local cuenta por separado. No incluye servicios educativos.</p>
       </>
     );
   }
@@ -125,6 +125,10 @@ export function ConsultaMexico() {
   async function run(value: string) {
     reset();
     setText(value);
+    if (!value.trim()) {
+      setError('Escribe una pregunta o elige un ejemplo.');
+      return;
+    }
     const answerLocal = resolve(value, states);
     if (typeof answerLocal === 'string') {
       setError(answerLocal);
@@ -163,7 +167,7 @@ export function ConsultaMexico() {
       const answer = await res.json();
       if (current.current === controller) setData(answer);
     } catch {
-      if (current.current === controller) setError('No pudimos verificar la respuesta. Intenta de nuevo.');
+      if (current.current === controller) setError('No pudimos cargar los datos. Vuelve a intentarlo.');
     } finally {
       clearTimeout(timer);
       if (current.current === controller) setBusy(false);
@@ -189,9 +193,7 @@ export function ConsultaMexico() {
           hacerle una <br />
           <em>query a México?</em>
         </h1>
-        <h2 id="alcance-mx">
-          Compara cuántos establecimientos hay por estado, sector y tamaño, y cómo cambió la cifra.
-        </h2>
+        <h2 id="alcance-mx">Compara cuántos establecimientos hay por estado, giro y tamaño.</h2>
         <MapaMexico target={busy || data || local ? index : null} answered={!!data || !!local} />
         <div className={s.controls}>
           <form
@@ -203,7 +205,7 @@ export function ConsultaMexico() {
           >
             <button
               type="button"
-              aria-label="Elegir un estado"
+              aria-label="Elige un estado"
               aria-expanded={open}
               aria-controls="entidades-mx"
               onClick={() => setOpen(!open)}
@@ -214,8 +216,8 @@ export function ConsultaMexico() {
               ref={field}
               className="ph-no-capture"
               aria-describedby="alcance-mx"
-              aria-label="Pregunta por estado, sector, tamaño o RFC de empresa"
-              placeholder="Escribe tu consulta…"
+              aria-label="Pregunta sobre establecimientos o RFC de empresa"
+              placeholder="Escribe tu pregunta"
               enterKeyHint="search"
               maxLength={111}
               spellCheck={false}
@@ -226,14 +228,14 @@ export function ConsultaMexico() {
                 setText(e.target.value);
               }}
             />
-            <button type="submit" aria-label="Consultar">
+            <button type="submit" aria-label="Ver respuesta">
               <ArrowUp aria-hidden="true" />
             </button>
           </form>
           <div id="entidades-mx" hidden={!open}>
             <select aria-label="Consultar entidad" value="" onChange={(e) => void run(e.target.value)}>
               <option value="" disabled>
-                Elige una entidad
+                Elige un estado
               </option>
               {states.map((name) => (
                 <option key={name}>{name}</option>
@@ -241,31 +243,43 @@ export function ConsultaMexico() {
             </select>
           </div>
           {!local && !data && (
-            <div className={s.examples} role="group" aria-label="Preguntas de ejemplo">
-              {questions.map((q) => (
-                <button key={q} data-ejemplo type="button" onClick={() => void run(q)}>
-                  <ArrowUpRight aria-hidden="true" />
-                  {q}
-                </button>
-              ))}
-            </div>
+            <>
+              <div>O elige un ejemplo. Solo estados, no municipios.</div>
+              <div className={s.examples} role="group" aria-label="Preguntas de ejemplo">
+                {questions.map((q) => (
+                  <button key={q} data-ejemplo type="button" data-pregunta={q} onClick={() => void run(q)}>
+                    <ArrowUpRight aria-hidden="true" />
+                    <span>
+                      {q}
+                      {q.includes('Guanajuato de mayo') && <b> Ver comparación</b>}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div>INEGI · DENUE · Mayo y noviembre de 2026</div>
+            </>
           )}
           {error && <div role="alert">{error}</div>}
           <div role="status" aria-live="polite" aria-atomic="true">
             {busy ? (
-              'Consultando Datos MX…'
+              'Buscando la respuesta…'
             ) : local ? (
-              <div data-resultado className={s.result}>
+              <div data-resultado ref={(node) => node?.focus()} tabIndex={-1} className={s.result}>
                 <strong>{local.title}</strong>
                 <div>{local.scope}</div>
                 <div>{local.detail}</div>
-                <a href="https://www.inegi.org.mx/app/mapa/denue/" target="_blank" rel="noopener noreferrer">
-                  INEGI · DENUE
+                <a
+                  title="Instituto Nacional de Estadística y Geografía · Directorio Estadístico Nacional de Unidades Económicas"
+                  href="https://www.inegi.org.mx/app/mapa/denue/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Fuente: INEGI · DENUE
                 </a>{' '}
                 · Sin servicios educativos. {local.note}
               </div>
             ) : data ? (
-              <div data-resultado className={s.result}>
+              <div data-resultado tabIndex={-1} className={s.result}>
                 <Result
                   data={data}
                   index={index}
@@ -291,7 +305,7 @@ export function ConsultaMexico() {
                 field.current?.focus();
               }}
             >
-              ← Otra consulta
+              ← Volver al mapa
             </button>
           )}
         </div>
