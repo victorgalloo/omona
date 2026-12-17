@@ -29,7 +29,7 @@ for(const name of tracked){
  save(path,fs.readFileSync(name),require('next/dist/compiled/send').mime.lookup(name)||'text/plain');
 }
 for(const f of walk('.next/static')){
- if(!/\.(?:js|css|woff2?|ttf|otf|png|jpg|webp|svg|avif)$/.test(f)||/\/app\/(?:\(dashboard\)|\(auth\)|auth|onboarding)\//.test(f))continue;
+ if(!/\.(?:js|css|woff2?|ttf|otf|png|jpg|webp|svg|avif)$/.test(f)||/\/app\/(?:\(dashboard\)|\(auth\)|auth|onboarding|datos\/(?:empresa|listas|buscar)|en\/data\/buscar)\//.test(f))continue;
  save('/_next/static/'+f,fs.readFileSync('.next/static/'+f),require('next/dist/compiled/send').mime.lookup(f));
 }
 for(const f of walk(root)){
