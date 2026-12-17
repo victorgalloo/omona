@@ -19,6 +19,26 @@ export const config = { matcher: [{
   ],
 }] };
 const origin = 'https://omona-fichas-mx.victor-3aa.workers.dev';
+// Las fichas precalculadas pueden tener la plantilla anterior a EmpresaPublica.
+// Limitar la compatibilidad al JSON-LD de citas incompletas, nunca al texto legal.
+function actualizarCitas(html: string): string {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/gi, (original, inicio, texto, fin) => {
+    if (!texto.includes('"Dataset"')) return original;
+    const ld = JSON.parse(texto);
+    let cambio = false;
+    for (const pagina of ld['@graph'] ?? []) {
+      if (pagina['@type'] !== 'WebPage' || !Array.isArray(pagina.citation)) continue;
+      for (const cita of pagina.citation) {
+        if (cita?.['@type'] === 'Dataset' && !cita.description) {
+          cita['@type'] = 'CreativeWork';
+          cambio = true;
+        }
+      }
+    }
+    return cambio ? inicio + JSON.stringify(ld).replace(/</g, '\\u003c') + fin : original;
+  });
+}
+
 export async function middleware(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;
   if (process.env.FICHAS_NEXT === '1' || !['GET','HEAD'].includes(req.method) ||
@@ -41,6 +61,7 @@ export async function middleware(req: NextRequest) {
       if (raw === raw.toUpperCase()) throw Error();
       headers.set('Location', 'https://omona.tech/datos/empresa/' + encodeURIComponent(raw.toUpperCase()));
     } else if (res.status === 404 || res.headers.get('x-ficha-index') !== 'yes') headers.set('X-Robots-Tag','noindex, follow');
-    return new NextResponse(req.method === 'HEAD' ? null : res.body, {status:res.status,headers});
+    const body = req.method === 'HEAD' ? null : res.status === 200 ? actualizarCitas(await res.text()) : res.body;
+    return new NextResponse(body, {status:res.status,headers});
   } catch { return NextResponse.next(); }
 }
