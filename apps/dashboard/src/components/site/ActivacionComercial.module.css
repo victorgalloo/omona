@@ -1,0 +1,169 @@
+.banda {
+  background: #000;
+  color: #fff;
+  font: 16px/1.48 var(--font-sistema, Geist, Arial, sans-serif);
+  padding: 0 5vw;
+  min-height: 100svh;
+}
+.panel {
+  max-width: 1360px;
+  margin: auto;
+  padding: 24px 0 44px;
+}
+.panel nav,
+.panel footer,
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.panel nav,
+.panel footer {
+  border-bottom: 1px solid #555;
+  padding-bottom: 14px;
+  margin-bottom: clamp(36px, 7vw, 100px);
+}
+.panel footer {
+  border-top: 1px solid #555;
+  border-bottom: 0;
+  margin: 60px 0 0;
+  padding-top: 18px;
+  justify-content: space-between;
+}
+.panel button,
+.panel select {
+  font: inherit;
+  background: none;
+  color: #fff;
+  border: 0;
+  padding: 10px 0;
+  cursor: pointer;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.panel nav button {
+  color: #bbb;
+  text-decoration: none;
+}
+.panel button:is(:hover, [aria-current]) {
+  color: white;
+  text-decoration: underline;
+}
+.panel select,
+.panel .cta,
+.opciones button[aria-pressed="true"] {
+  background: #1414e6;
+  padding: 13px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+}
+.panel select {
+  background: white;
+  color: black;
+}
+.panel :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.panel h2,
+.panel h3 {
+  font-weight: 450;
+  letter-spacing: -0.05em;
+  line-height: 1.03;
+  font-size: clamp(36px, 5vw, 78px);
+  margin: 18px 0 24px;
+  max-width: 17ch;
+  overflow-wrap: anywhere;
+}
+.panel p {
+  max-width: 56ch;
+  margin: 0 0 24px;
+  font-size: clamp(16px, 1.4vw, 22px);
+}
+.panel small {
+  font: 500 14px monospace;
+  letter-spacing: 0.1em;
+}
+.intro,
+.demo {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5vw;
+}
+.demo {
+  border-top: 1px solid #555;
+  padding-top: 32px;
+  margin-top: 40px;
+}
+.panel h3 {
+  font-size: clamp(25px, 3vw, 48px);
+  max-width: 24ch;
+}
+.panel .cta + p,
+.demo p {
+  font-size: 16px;
+  margin: 14px 0;
+  color: #ccc;
+}
+.opciones {
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.opciones button,
+.opciones button[aria-pressed="true"] {
+  padding: 6px;
+  flex: auto;
+  text-decoration: none;
+}
+.panel textarea {
+  width: 100%;
+  height: 13em;
+  display: block;
+  margin: 12px 0;
+  border: 0;
+  font: inherit;
+  color: #000;
+  background: white;
+  padding: 14px;
+  resize: vertical;
+  border-radius: 6px;
+}
+.panel button + button {
+  margin-left: 10px;
+}
+.panel :is(nav, footer, .opciones) button {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .intro,
+  .demo {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .panel nav {
+    gap: 0 14px;
+  }
+  .panel h2 {
+    font-size: clamp(34px, 9vw, 54px);
+  }
+  .opciones button,
+  .opciones button[aria-pressed="true"] {
+    padding: 4px;
+  }
+  .panel .cta {
+    padding: 14px 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel textarea {
+    animation: entrada 0.22s ease-out;
+  }
+}
+@keyframes entrada {
+  from {
+    transform: translateY(7px);
+    opacity: 0.65;
+  }
+}
