@@ -67,24 +67,34 @@ function cloud(step: number) {
   }
   return dots;
 }
-export function MapaMexico({ target, answered }: { target: number | null; answered: boolean }) {
+// Natural Earth 1:10m admin-1, dominio público. Anillos simplificados en la misma proyección.
+import regiones from './entidadesMX.json';
+export function MapaMexico({
+  target,
+  answered,
+  names,
+  request,
+}: {
+  target: number[];
+  answered: boolean;
+  names: string[];
+  request: number;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null),
     slot = useRef<HTMLDivElement>(null);
-  const trip = useRef({ id: -1, start: 0, back: Infinity });
+  const trip = useRef({ selected: [] as number[], start: 0, back: Infinity });
+  const refresh = useRef(() => {});
+  const key = target.join(',');
   useEffect(() => {
     const now = performance.now();
-    const t = trip.current;
-    if (target === null || target < 0) {
-      t.id = -1;
-      return;
-    }
-    if (t.id !== target || !answered) {
-      t.id = target;
-      t.start = now;
-      t.back = Infinity;
-    }
-    if (answered) t.back = max(now, t.start + 760);
-  }, [target, answered]);
+    const selected = key ? key.split(',').map(Number) : [];
+    const start =
+      trip.current.selected.join(',') === key && trip.current.back === Infinity && answered
+        ? trip.current.start
+        : now;
+    trip.current = { selected, start, back: answered ? max(now, start + 760) : Infinity };
+    refresh.current();
+  }, [key, answered, request]);
   useEffect(() => {
     const el = canvas.current!,
       box = slot.current!,
@@ -134,21 +144,47 @@ export function MapaMexico({ target, answered }: { target: number | null; answer
         ctx.arc(x, y, r, 0, 6.284);
         ctx.fill();
       }
-      const { id, start, back } = trip.current;
+      const { selected, start, back } = trip.current;
       const ids = [2, 26, 8, 19, 14, 11, 9, 20, 31];
-      if (id > 0 && !ids.includes(id)) ids.push(id);
+      for (const id of selected) if (id > 0 && !ids.includes(id)) ids.push(id);
+      ids.sort((a, b) => Number(selected.includes(a)) - Number(selected.includes(b)));
+      const national = selected.includes(0);
+      const phase =
+        still || !selected.length || now >= back + 850 ? 'quieto' : now < back ? 'ida' : 'regreso';
+      if (el.dataset.fase !== phase) el.dataset.fase = phase;
+      // Sin pulsos en reposo: la fibra conserva la selección.
+      for (const id of selected) {
+        if (!id) continue;
+        ctx.beginPath();
+        for (const ring of regiones[id - 1]) {
+          ring.forEach(([u, v], j) => {
+            if (j) ctx.lineTo(left + k * u, top + k * v);
+            else ctx.moveTo(left + k * u, top + k * v);
+          });
+          ctx.closePath();
+        }
+        ctx.globalAlpha = 0.72;
+        ctx.fillStyle = '#4141ff';
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#1414e6';
+        ctx.stroke();
+      }
       ids.forEach((n, i) => {
         const [u, v] = capitals[n - 1],
           x = left + k * u,
           y = top + k * v;
-        const active = !still && (id === n || id === 0) && now < back + 1100;
-        const f = (i - 4) * k * 42;
+        const active = selected.includes(n) || national;
+        const f =
+          (i - 4) * k * 42 +
+          (active && selected.length > 1 ? (selected.indexOf(n) ? 1 : -1) * (stack ? 175 : 100) : 0);
         const bx = stack ? ax + f : ax + 75 * k,
           cx = stack ? x : x - 320 * k,
           by = stack ? ay - 135 * k : ay + f,
           cy = stack ? y + 230 * k : y + f;
-        ctx.globalAlpha = active ? 1 : 0.49;
-        ctx.lineWidth = active ? 1.65 : 0.8;
+        ctx.globalAlpha = active ? 1 : selected.length ? 0.14 : 0.49;
+        ctx.lineWidth = active ? 2.3 : 0.8;
         ctx.strokeStyle = '#1414e6';
         ctx.beginPath();
         ctx.moveTo(ax, ay);
@@ -165,25 +201,18 @@ export function MapaMexico({ target, answered }: { target: number | null; answer
           ctx!.arc(X, Y, r * 0.46, 0, 6.284);
           ctx!.fill();
         }
-        light(x, y, active ? 5 : 2.75);
-        if (still) return;
-        const a = (t * 0.22 + i * 0.33) % 1;
-        const progress = active
-          ? now < back
-            ? min(1, (now - start) / 760)
-            : max(0, 1 - (now - back) / 850)
-          : i % 2
-            ? a
-            : 1 - a;
+        light(x, y, active ? (stack ? 4 : 6) : 2.4);
+        if (!active || phase === 'quieto') return;
+        const progress = now < back ? min(1, max(0, (now - start) / 760)) : max(0, 1 - (now - back) / 850);
         ctx.shadowColor = '#1414e6';
         ctx.shadowBlur = active ? 12 : 5;
-        for (let j = active ? 8 : 0; j >= 0; j--) {
+        for (let j = 12; j >= 0; j--) {
           const b = progress + (now < back ? -1 : 1) * j * 0.009;
           if (b < 0 || b > 1) continue;
           const m = 1 - b;
           const curve = (A: number, B: number, C: number, D: number) =>
             m * m * m * A + 3 * m * m * b * B + 3 * m * b * b * C + b * b * b * D;
-          light(curve(ax, bx, cx, x), curve(ay, by, cy, y), active ? 5 - j * 0.49 : 2);
+          light(curve(ax, bx, cx, x), curve(ay, by, cy, y), (stack ? 6 : 8) * (1 - j / 14));
         }
         ctx.shadowBlur = 0;
       });
@@ -236,6 +265,7 @@ export function MapaMexico({ target, answered }: { target: number | null; answer
     function leave() {
       tx = 0;
     }
+    refresh.current = size;
     const ro = new ResizeObserver(size);
     [host, box, form].forEach((x) => ro.observe(x));
     const io = new IntersectionObserver(([e]) => {
@@ -249,6 +279,7 @@ export function MapaMexico({ target, answered }: { target: number | null; answer
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
+      refresh.current = () => {};
       ro.disconnect();
       io.disconnect();
       cancelAnimationFrame(raf);
@@ -265,7 +296,8 @@ export function MapaMexico({ target, answered }: { target: number | null; answer
         ref={slot}
         className={s.map}
         role="img"
-        aria-label="México en puntos, con fibras entre la consulta y capitales estatales. Cartografía: Natural Earth."
+        data-estados={key}
+        aria-label={`México en puntos. ${target.map((i) => names[i]).join(' y ')}. Cartografía: Natural Earth.`}
       />
       <canvas ref={canvas} aria-hidden="true" className={s.canvas} />
     </>

@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Plus } from 'lucide-react';
 import { rfcValido } from '@/lib/datosMxIdentidad';
 import { resolve, questions, type Local } from './consultaDenue';
@@ -111,8 +111,15 @@ export function ConsultaMexico() {
     [index, setIndex] = useState(0),
     [open, setOpen] = useState(false);
   const [local, setLocal] = useState<Local>();
+  const [request, signal] = useState(0);
   const current = useRef<AbortController | undefined>(undefined);
   const field = useRef<HTMLInputElement>(null);
+  const focusAnswer = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    node.focus({ preventScroll: true });
+    if (window.scrollY > 0 || node.getBoundingClientRect().bottom + 100 > innerHeight)
+      node.closest('#consulta-mx')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, []);
   function reset() {
     current.current?.abort();
     current.current = undefined;
@@ -124,6 +131,7 @@ export function ConsultaMexico() {
   }
   async function run(value: string) {
     reset();
+    signal((v) => v + 1);
     setText(value);
     if (!value.trim()) {
       setError('Escribe una pregunta o elige un ejemplo.');
@@ -194,7 +202,12 @@ export function ConsultaMexico() {
           <em>query a México?</em>
         </h1>
         <h2 id="alcance-mx">Compara cuántos establecimientos hay por estado, giro y tamaño.</h2>
-        <MapaMexico target={busy || data || local ? index : null} answered={!!data || !!local} />
+        <MapaMexico
+          names={states}
+          request={request}
+          target={local?.targets ?? (busy || (data && 'totals' in data) ? [index] : [])}
+          answered={!!data || !!local}
+        />
         <div className={s.controls}>
           <form
             onSubmit={(e) => {
@@ -244,12 +257,29 @@ export function ConsultaMexico() {
           </div>
           {!local && !data && (
             <>
-              <div>O elige un ejemplo. Solo estados, no municipios.</div>
+              <div>Elige un ejemplo · Solo estados, no municipios.</div>
               <div className={s.examples} role="group" aria-label="Preguntas de ejemplo">
-                {questions.map((q) => (
-                  <button key={q} data-ejemplo type="button" data-pregunta={q} onClick={() => void run(q)}>
+                {questions.map((q, k) => (
+                  <button
+                    key={q}
+                    aria-label={q}
+                    data-ejemplo
+                    type="button"
+                    data-pregunta={q}
+                    onClick={() => void run(q)}
+                  >
                     <ArrowUpRight aria-hidden="true" />
-                    <span>
+                    <span className={s.short}>
+                      {
+                        [
+                          '',
+                          'Mayor aumento en manufactura',
+                          'Jalisco vs. Guanajuato',
+                          'Cambio en Guanajuato',
+                        ][k]
+                      }
+                    </span>
+                    <span className={s.full}>
                       {q}
                       {q.includes('Guanajuato de mayo') && <b> Ver comparación</b>}
                     </span>
@@ -264,7 +294,7 @@ export function ConsultaMexico() {
             {busy ? (
               'Buscando la respuesta…'
             ) : local ? (
-              <div data-resultado ref={(node) => node?.focus()} tabIndex={-1} className={s.result}>
+              <div data-resultado key={request} ref={focusAnswer} tabIndex={-1} className={s.result}>
                 <strong>{local.title}</strong>
                 <div>{local.scope}</div>
                 <div>{local.detail}</div>
@@ -279,7 +309,7 @@ export function ConsultaMexico() {
                 · Sin servicios educativos. {local.note}
               </div>
             ) : data ? (
-              <div data-resultado tabIndex={-1} className={s.result}>
+              <div data-resultado key={request} ref={focusAnswer} tabIndex={-1} className={s.result}>
                 <Result
                   data={data}
                   index={index}

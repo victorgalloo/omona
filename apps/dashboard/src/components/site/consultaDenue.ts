@@ -30,7 +30,14 @@ const clean = (v: string) =>
     .replace(/[¿?,:.()]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-export type Local = { target: number; title: string; detail: string; scope: string; note: string };
+export type Local = {
+  target: number;
+  targets: number[];
+  title: string;
+  detail: string;
+  scope: string;
+  note: string;
+};
 export function resolve(value: string, states: string[]): Local | string | undefined {
   if (value.length > 110) return 'Acorta la pregunta a 110 caracteres.';
   let text = clean(value);
@@ -179,6 +186,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
   if (change && !rank)
     return {
       target: best.i,
+      targets: (rank ? winners : ok).map((r) => r.i),
       title: `${name} pasó de ${fmt(best.a)} a ${fmt(best.b)} establecimientos: ${best.n === 0 ? 'sin cambio' : fmt(Math.abs(best.n)) + (best.n > 0 ? ' más' : ' menos')}.`,
       detail: 'Del 20 de mayo al 25 de noviembre de 2026.',
       scope,
@@ -187,6 +195,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
   if (change)
     return {
       target: best.i,
+      targets: (rank ? winners : ok).map((r) => r.i),
       title: `${name}: ${fmt(best.n)} establecimientos más`,
       detail: winners
         .map(
@@ -201,6 +210,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
   if (!rank && second)
     return {
       target: best.i,
+      targets: (rank ? winners : ok).map((r) => r.i),
       title:
         best.n === second.n
           ? 'Empate'
@@ -211,6 +221,7 @@ export function resolve(value: string, states: string[]): Local | string | undef
     };
   return {
     target: best.i,
+    targets: (rank ? winners : ok).map((r) => r.i),
     title: `${fmt(best.n)} establecimientos`,
     detail: `${name} · ${date}`,
     scope,
