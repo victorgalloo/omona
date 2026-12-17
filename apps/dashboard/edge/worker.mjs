@@ -1,7 +1,13 @@
 import manifest from './out/manifest.json';
 const {routes,headers,redirects}=manifest;
 const vary='Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url';
-const err=status=>new Response(null,{status,headers:{'cache-control':'private, no-store','x-robots-tag':'noindex'}});
+function err(status){
+ const headers={'cache-control':'private, no-store','x-robots-tag':'noindex'};
+ if(status===405)headers.allow='GET, HEAD';
+ if(status===503)headers['retry-after']='3600';
+ const message=status===503?'Servicio en pausa. Solo hay lectura del catálogo en /datos/fuentes.':status===405?'Solo lectura. No se guardó ni envió nada.':'Recurso no disponible.';
+ return Response.json({error:message,status},{status,headers});
+}
 const redirect=(url,status)=>new Response(null,{status,headers:{location:url,'cache-control':'no-store'}});
 const readOnly=r=>r.method==='GET'||r.method==='HEAD';
 async function asset(env,key,req){
@@ -20,6 +26,11 @@ async function asset(env,key,req){
 async function route(req,env,u){
  if(!readOnly(req))return err(405);
  const raw=u.pathname;
+ if(u.host==='www.omona.tech'||u.protocol!=='https:'){
+   u.protocol='https:';if(u.host==='www.omona.tech')u.host='omona.tech';
+   return redirect(u.href,308);
+ }
+ if(raw==='/robots.txt'&&u.host!== 'omona.tech')return new Response('User-agent: *\nDisallow: /\n');
  let p;try{p=decodeURIComponent(raw)}catch{return err(400)}
  if(/%2f|%5c/i.test(raw)||/[\x00-\x1f\\?#%]/.test(p)||p.includes('//'))return err(400);
  if(p!=='/'&&p.endsWith('/'))return redirect(raw.slice(0,-1)+u.search,308);
@@ -32,6 +43,7 @@ async function route(req,env,u){
  }
  if(p==='/api/query-mx')return u.search==='?id=denue'?asset(env,p,req):err(503);
  if(/^\/(datos|en\/data)$/.test(p)&&u.searchParams.has('q'))return err(503);
+ if(/^\/(login|signup|forgot-password|admin|settings|calendar|broadcast|leads|tasks|test|inbox|analytics|handoff|onboarding|datos\/mcp)(\/|$)/.test(p)|| (p.startsWith('/datos/v1/')&&!Object.hasOwn(routes,p)&&!p.startsWith('/datos/v1/fuentes/')))return err(503);
  if(/^\/(api|ingest|auth|mcp|datos\/(empresa|buscar|listas)|en\/data\/buscar)(\/|$)/.test(p))return err(503);
  if(/^\/(datos\/(b|d)|b|d)(\/|$)/.test(p)||/\.bin$/i.test(p))return err(404);
  if(p==='/_next/image'){
@@ -48,11 +60,14 @@ async function route(req,env,u){
 }
 export default {async fetch(req,env){
  const u=new URL(req.url);
- let r;try{r=await route(req,env,u)}catch{r=err(503)}
+ const preview=u.host==='omona-origen-1712.victor-3aa.workers.dev';
+ const known=preview||u.host==='omona.tech'||u.host==='www.omona.tech';
+ let r;try{r=known?await route(req,env,u):err(421)}catch{r=err(503)}
  const h=new Headers(r.headers);
  for(const group of headers)if(group.source==='/(.*)'||(u.pathname==='/'&&group.source==='/'&&!r.headers.has('link'))||(group.source==='/deck/:path*'&&/^\/deck(?:\/|$)/.test(decodeSafe(u.pathname))))for(const {key,value} of group.headers)if(!h.has(key))h.set(key,value);
  h.set('strict-transport-security','max-age=63072000');h.set('x-omona-web','cloudflare:'+ (env.VERSION?.id||'local'));
- h.set('x-robots-tag','noindex, nofollow, noarchive');
+ if(preview||!known)h.set('x-robots-tag','noindex, nofollow, noarchive');
+ if(u.host==='omona.tech'&&u.pathname==='/'&&r.ok&&h.get('content-type')?.startsWith('text/html'))h.set('link','</datos/openapi.json>; rel="service-desc", </llms.txt>; rel="describedby"');
  h.set('referrer-policy','no-referrer');
  if(!u.pathname.startsWith('/_next/static/')||!r.ok)h.set('cache-control','private, no-store');
  h.set('content-security-policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'");

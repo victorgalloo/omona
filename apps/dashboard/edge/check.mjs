@@ -17,13 +17,40 @@ assert.equal(Object.keys(routes).filter(k=>k.startsWith('/datos/fuentes/')).leng
 await build({entryPoints:['edge/worker.mjs'],bundle:true,format:'esm',outfile:'edge/out/code/check.mjs'});
 const worker=(await import('./out/code/check.mjs')).default;
 const env={ASSETS:{fetch(req){return new Response(read(dir+new URL(req.url).pathname.slice(1)))}}};
-const get=(path,opts)=>worker.fetch(new Request('https://example.org'+path,opts),env);
+const get=(path,opts)=>worker.fetch(new Request('https://omona-origen-1712.victor-3aa.workers.dev'+path,opts),env);
 for(const [key,[id]] of Object.entries(routes)){
  if(key==='/_not-found'||key.startsWith('I'))continue;
  const r=await get(key==='/'?'/':key==='\/api/query-mx'?key+'?id=denue':key.startsWith('R')?key.slice(1):key,key.startsWith('R')?{headers:{rsc:'1'}}:{});
- assert.equal(r.status,200,key);assert.equal(hash(Buffer.from(await r.arrayBuffer())),id,key);
+ assert.equal(r.status,200,key);if(key==='/robots.txt')assert.match(await r.text(),/Disallow: \//);
+ else assert.equal(hash(Buffer.from(await r.arrayBuffer())),id,key);
  assert.match(r.headers.get('x-robots-tag'),/noindex/);
 }
 for(const path of ['/','/datos','/api/interes','/datos/mcp','/api/query-mx?id=denue'])assert.equal((await get(path,{method:'POST',body:'{}'})).status,405);
 for(const path of ['/datos/d/x','/datos/b/x','/datos/listas','/datos/empresa/x','/api/query-mx?id=x','/'+routes['/'][0]+'.bin'])assert((await get(path)).status>=400);
 console.log('OK: manifest, content, deny, POST, noindex',Object.keys(routes).length,ids.size);
+const publicGet = (path,opts) => worker.fetch(new Request('https://omona.tech'+path,opts),env);
+const www = path => worker.fetch(new Request('https://www.omona.tech'+path),env);
+assert.equal((await worker.fetch(new Request('https://unknown.invalid/'),env)).status,421);
+for(const p of ['/?a=1','/blog?x=%2B','/datos','/datos/v1/fuentes','/sitemap.xml','/datos/sitemap.xml','/api/query-mx?id=denue','/robots.txt']){
+ const r=await www(p);assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://omona.tech'+p);
+ const a=await publicGet(p);assert.equal(a.status,200);assert(!a.headers.has('x-robots-tag'),p);
+}
+assert.match(await (await publicGet('/robots.txt')).text(),/Allow: \//);
+assert.equal((await publicGet('/login')).status,503);
+assert.equal((await publicGet('/datos/mcp')).status,503);
+assert.equal((await publicGet('/datos/v1/sectur-datatur/ocupacion_hotelera')).status,503);
+assert.equal((await publicGet('/datos',{method:'HEAD'})).body,null);
+const links=new Set();let htmlCount=0;
+for(const [k,[id,type]] of Object.entries(routes)){
+ if(!type.startsWith('text/html')||k==='/_not-found')continue;
+ const a=await publicGet(k);assert.equal(a.status,200);assert(!a.headers.has('x-robots-tag'),k);
+ const body=await a.text();htmlCount++;
+ const canon=[...body.matchAll(/rel="canonical" href="([^"]+)"/g)];assert.equal(canon.length,1,k);
+ assert.equal(new URL(canon[0][1]).href,'https://omona.tech'+k,k);
+ for(const [,href] of body.matchAll(/(?:href|src)="([^"]+)"/g)){
+  const u=new URL(href.replaceAll('&amp;','&'),'https://omona.tech'+k);
+  if(u.origin==='https://omona.tech')links.add(u.pathname+u.search);
+ }
+}
+for(const p of links){const r=await publicGet(p);assert.equal(r.status,200,p)}
+console.log('Hosts, canonical, HTML, internal links:',htmlCount,links.size);

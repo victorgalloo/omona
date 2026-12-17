@@ -25,6 +25,7 @@ save('/apple-icon.svg',fs.readFileSync('src/app/apple-icon.svg'),'image/svg+xml'
 const tracked=execFileSync('git',['ls-files','-z','public'],{encoding:'utf8'}).split('\0').filter(Boolean);
 for(const name of tracked){
  if(fs.lstatSync(name).isSymbolicLink()||!/^public\/(?:\.well-known\/|(?:blog|casos|cursos|datos|deck|equipo|images|logos|marca|portada|showroom|victor|video)\/|[a-f0-9]{32}\.txt$|favicon\.ico$|logo-mark|og-image\.png$)/.test(name))throw Error(name);
+ if(name.startsWith('public/.well-known/agent-skills/'))continue;
  const path=name.slice(6);if(!/\.(?:jpg|jpeg|webp|avif|png|svg|ico|txt|pdf|csv|mp4|webm|md|gif|woff2|vtt|srt)$/i.test(path)&&path!=='/.well-known/mcp-registry-auth')throw Error(path);
  save(path,fs.readFileSync(name),require('next/dist/compiled/send').mime.lookup(name)||'text/plain');
 }
@@ -36,7 +37,7 @@ for(const f of walk(root)){
  if(f.endsWith('.html')){const p=f==='index.html'?'/':'/'+f.slice(0,-5);if(!privatePage.test(p))pages.add(p)}
  if(f.endsWith('.body')){
  const p='/'+f.slice(0,-5),meta=JSON.parse(read(root+p+'.meta')),h=new Headers(meta.headers);
- if(p==='/datos/sitemap.xml')continue;
+ if(['/datos/sitemap.xml','/openapi.json','/llms.txt','/llms-full.txt'].includes(p)||p.startsWith('/.well-known/'))continue;
  if(meta.status&&meta.status!==200)throw Error(p);
  save(p,fs.readFileSync(root+'/'+f),h.get('content-type')||'application/octet-stream',Object.fromEntries([...h].filter(([k])=>/^(access-control-|link$|x-robots-tag$|content-disposition$|vary$|x-markdown-)/.test(k))));
  }
@@ -74,6 +75,7 @@ for(const [suffix,obj] of Object.entries(sources)){
 json('/api/query-mx',require('./denue.json'));
 const map=Object.keys(sources).map(k=>`<url><loc>https://omona.tech/datos/fuentes${k}</loc></url>`).join('\n');
 save('/datos/sitemap.xml',Buffer.from(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${map}</urlset>`),'application/xml');
-const manifest={routes,headers:await config.headers(),redirects:await config.redirects()};
+require('./public.cjs')({save,json});
+const manifest={routes,headers:(await config.headers()).filter(h=>h.source!=='/'),redirects:await config.redirects()};
 fs.writeFileSync(out+'/manifest.json',JSON.stringify(manifest));
 console.log({pages:pages.size,assets:blobs.size,max,types,images:images.size});
