@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Plus } from 'lucide-react';
 import { rfcValido } from '@/lib/datosMxIdentidad';
+import { resolve, questions, type Local } from './consultaDenue';
 import { MapaMexico } from './MapaMexico';
 import s from './ConsultaMexico.module.css';
 const states =
@@ -109,11 +110,13 @@ export function ConsultaMexico() {
     [data, setData] = useState<Answer>(),
     [index, setIndex] = useState(0),
     [open, setOpen] = useState(false);
+  const [local, setLocal] = useState<Local>();
   const current = useRef<AbortController | undefined>(undefined);
   const field = useRef<HTMLInputElement>(null);
   function reset() {
     current.current?.abort();
     current.current = undefined;
+    setLocal(undefined);
     setData(undefined);
     setBusy(false);
     setError('');
@@ -122,6 +125,17 @@ export function ConsultaMexico() {
   async function run(value: string) {
     reset();
     setText(value);
+    const answerLocal = resolve(value, states);
+    if (typeof answerLocal === 'string') {
+      setError(answerLocal);
+      return;
+    }
+    if (answerLocal) {
+      setIndex(answerLocal.target);
+      setLocal(answerLocal);
+      field.current?.blur();
+      return;
+    }
     const i = stateIndex(value);
     const code = value
       .trim()
@@ -158,10 +172,12 @@ export function ConsultaMexico() {
   return (
     <section
       id="consulta-mx"
-      className={s.root}
+      className={`${s.root} ph-no-capture`}
       aria-labelledby="consulta-titulo"
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
+          reset();
+          setText('');
           setOpen(false);
           field.current?.focus();
         }
@@ -169,10 +185,14 @@ export function ConsultaMexico() {
     >
       <div className={s.center}>
         <h1 id="consulta-titulo">
-          ¿Y si pudieras <br />hacerle una <br /><em>query a México?</em>
+          ¿Y si pudieras <br />
+          hacerle una <br />
+          <em>query a México?</em>
         </h1>
-        <p id="alcance-mx">Cuenta establecimientos por estado o busca fuentes por RFC de empresa.</p>
-        <MapaMexico target={busy || data ? index : null} answered={!!data} />
+        <h2 id="alcance-mx">
+          Compara cuántos establecimientos hay por estado, sector y tamaño, y cómo cambió la cifra.
+        </h2>
+        <MapaMexico target={busy || data || local ? index : null} answered={!!data || !!local} />
         <div className={s.controls}>
           <form
             onSubmit={(e) => {
@@ -194,10 +214,10 @@ export function ConsultaMexico() {
               ref={field}
               className="ph-no-capture"
               aria-describedby="alcance-mx"
-              aria-label="Estado o RFC de empresa"
+              aria-label="Pregunta por estado, sector, tamaño o RFC de empresa"
               placeholder="Escribe tu consulta…"
               enterKeyHint="search"
-              maxLength={110}
+              maxLength={111}
               spellCheck={false}
               autoCapitalize="off"
               value={text}
@@ -220,18 +240,30 @@ export function ConsultaMexico() {
               ))}
             </select>
           </div>
-          <div className={s.examples}>
-            {['Establecimientos en Guanajuato', 'RFC BIM011108DJ5'].map((q) => (
-              <button key={q} data-ejemplo type="button" onClick={() => void run(q)}>
-                <ArrowUpRight aria-hidden="true" />
-                {q}
-              </button>
-            ))}
-          </div>
+          {!local && !data && (
+            <div className={s.examples} role="group" aria-label="Preguntas de ejemplo">
+              {questions.map((q) => (
+                <button key={q} data-ejemplo type="button" onClick={() => void run(q)}>
+                  <ArrowUpRight aria-hidden="true" />
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
           {error && <div role="alert">{error}</div>}
           <div role="status" aria-live="polite" aria-atomic="true">
             {busy ? (
               'Consultando Datos MX…'
+            ) : local ? (
+              <div data-resultado className={s.result}>
+                <strong>{local.title}</strong>
+                <div>{local.scope}</div>
+                <div>{local.detail}</div>
+                <a href="https://www.inegi.org.mx/app/mapa/denue/" target="_blank" rel="noopener noreferrer">
+                  INEGI · DENUE
+                </a>{' '}
+                · Sin servicios educativos. {local.note}
+              </div>
             ) : data ? (
               <div data-resultado className={s.result}>
                 <Result
@@ -249,6 +281,19 @@ export function ConsultaMexico() {
               </div>
             ) : null}
           </div>
+          {(local || data || error) && (
+            <button
+              type="button"
+              className={s.back}
+              onClick={() => {
+                reset();
+                setText('');
+                field.current?.focus();
+              }}
+            >
+              ← Otra consulta
+            </button>
+          )}
         </div>
       </div>
       <div className={s.more}>
