@@ -2,7 +2,7 @@
 title: Mensajes de seguimiento a clientes: 15 ejemplos
 description: 15 mensajes de seguimiento a clientes por WhatsApp para copiar: después del precio, de la visita y del «lo voy a pensar». Con el día de cada uno.
 date: 2026-12-02
-updated: 2026-12-09
+updated: 2026-12-18
 tags: mensajes de seguimiento a clientes, mensajes de seguimiento a clientes whatsapp ejemplos, mensaje de seguimiento de ventas por whatsapp, me dejan en visto, mensaje para recuperar clientes
 image: /blog/mensajes-de-seguimiento-a-clientes/calendario-de-seguimiento.svg
 imageAlt: En Google México, «mensajes de seguimiento a clientes» pasó de 310 búsquedas (julio a septiembre de 2025) a 2,600 (julio a septiembre de 2026), 8.4 veces más. De las 9 páginas del top 10 que se dejan leer, ninguna trae un mensaje para el cliente que dijo «lo voy a pensar»
@@ -19,7 +19,7 @@ faq: si
 
 Si no contesta, a los 3 días mandas el segundo, a los 7 el tercero y a los 14 te despides. Abajo están los 15, ordenados por lo que pasó con ese cliente.
 
-**Lo que medimos hoy, 9 de diciembre de 2026.** En Google México, «mensajes de seguimiento a clientes» se buscó **2,600 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **310**: **8.4 veces más** en un año. Y «mensaje para recuperar clientes» pasó de 40 a 1,790. Abrimos las páginas que Google México muestra primero. De las 9 que se dejan leer, **ninguna** trae un mensaje para el cliente que te dijo «lo voy a pensar». Solo 3 dicen qué día mandar cada uno. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
+**Lo que medimos el 9 de diciembre de 2026.** En Google México, «mensajes de seguimiento a clientes» se buscó **2,600 veces** de julio a septiembre de 2026. En los mismos meses de 2025 fueron **310**: **8.4 veces más** en un año. Y «mensaje para recuperar clientes» pasó de 40 a 1,790. Abrimos las páginas que Google México muestra primero. De las 9 que se dejan leer, **ninguna** trae un mensaje para el cliente que te dijo «lo voy a pensar». Solo 3 dicen qué día mandar cada uno. Método: sumamos las búsquedas de cada mes que reporta Google Ads y abrimos una por una las 10 primeras páginas.
 
 ![Búsquedas de «mensajes de seguimiento a clientes» en Google México: 310 de julio a septiembre de 2025 y 2,600 en los mismos meses de 2026](/blog/mensajes-de-seguimiento-a-clientes/calendario-de-seguimiento.svg)
 
@@ -34,7 +34,21 @@ Manda tres mensajes y una despedida: al día 1, al día 3, al día 7 y al día 1
 | Día 7 | Una pregunta que se contesta con un número | Que te responda en un segundo |
 | Día 14 | Despedida | Dejar la puerta abierta y dejar de escribir |
 
-Solo le escribes a quien te escribió primero o ya te compró. En cuanto diga «no» o «ya no me escribas», paras.
+Escríbele solo si te dio permiso de seguir la conversación por WhatsApp. Una compra anterior no basta. En cuanto diga «no» o «ya no me escribas», paras.
+
+## ¿Qué mensaje mando si la cotización cae en días festivos?
+
+Si tu cliente te dijo «volvemos en enero», pregúntale qué día le viene bien retomar la cotización. Anota la fecha que te dé y cancela los recordatorios intermedios. Si ya acordaron un día, no hace falta escribirle para volver a preguntarle cuándo.
+
+**Probamos el calendario de Omona el 18 de diciembre de 2026.** Usamos siete fechas de cotización, del sábado 12 al viernes 18 de diciembre, sin enviar mensajes. El calendario recorre los domingos al lunes, pero no conoce los días que cierra cada negocio. Con una cotización del viernes 18, sugirió escribir el 19, el 21, el 25 de diciembre y el 1 de enero. Las dos últimas fechas son justo las que conviene revisar antes de programar nada.
+
+Imagina que cotizaste la instalación de un equipo de aire acondicionado y la encargada te pidió que la contactaras el lunes 4 de enero. Ese día, en lugar de mandarle juntos los dos mensajes pendientes, retoma la decisión que faltaba:
+
+> Hola, Ana. Quedamos en retomar hoy lo del aire acondicionado del local. ¿Te sirve que te separe el costo del equipo y el de la instalación para que lo revises con tu socio?
+
+Si el precio venció durante el cierre, confírmalo con tu proveedor antes de repetirlo. Si ya contrataron a alguien, cierra el seguimiento. Y si no acordaron volver a hablar, el cambio de año no es permiso para insistir.
+
+Para comprobar las fechas, abre el [calendario de seguimiento](/agente-seguimiento-whatsapp). La [regla que usamos en la prueba](https://github.com/victorgalloo/omona/blob/893c978119a89d49e71e2707fbe51dfd0f14097c/apps/dashboard/src/lib/seguimiento.ts) parte del último mensaje, no de la fecha en que el negocio vuelve a abrir. Es una prueba de fechas, no de cuántos clientes contestan.
 
 ## Mensaje de seguimiento después de mandar el precio
 
