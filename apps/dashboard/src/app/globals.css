@@ -1601,7 +1601,7 @@ select:not([multiple]):not([size]) {
   text-transform: capitalize;
 }
 .md > nav a[aria-label^="Omona"] svg { width: 29px; height: 29px; }
-.md :is(h1,h2,.titular-cartel):not(.sello) {
+.md :is(h2,.titular-cartel):not(:where(.sello,#alcance-mx)) {
   font-family: var(--font-sistema);
   font-weight: 670 !important;
   letter-spacing: -.042em;

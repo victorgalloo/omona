@@ -387,6 +387,7 @@
   color: black;
 }
 .center h1[id="consulta-titulo"] {
+  font-family: var(--font-sistema);
   font-weight: 800 !important;
   letter-spacing: -.052em;
   line-height: 1.025;
@@ -422,6 +423,7 @@
   .center h1[id="consulta-titulo"] { font-size: clamp(32px,9.23vw,54px); }
   .center h2[id="alcance-mx"] { font-size: 17px; margin-block: 5px; }
   .center { padding-top: 26px; }
-  .more a { padding: 12px 10px; font-size: 12px; }
+  .more { padding-right: 50px; justify-content: flex-start; }
+  .more a { padding: 12px 9px; font-size: 12px; }
   .center:has(.result) .kicker { display:none; }
 }
