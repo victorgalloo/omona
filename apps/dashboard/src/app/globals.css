@@ -1579,3 +1579,84 @@ select:not([multiple]):not([size]) {
 [data-seccion='pasos'] li.banda .paso-num { color: #FFFFFF; border-bottom-color: #FFFFFF; }
 /* Panel negro: el resultado de un verificador dentro de él vuelve al blanco con sus colores. */
 .panel-noche :is(input, textarea) { caret-color: #000000; }
+
+
+/* Edición pública: las herramientas y el panel privado conservan su escala. */
+.md {
+  --omona-edicion: editorial-1812;
+  --font-titular: var(--font-sistema);
+  --margen-web: clamp(20px, 4.445vw, 72px);
+  --ancho-web: calc(1392px + 2 * var(--margen-web));
+}
+.md > nav.sticky { border-color: rgb(0 0 0 / .16); }
+.md > nav.sticky > div:first-child,
+.md :is(main,footer) .mx-auto.max-w-\[1280px\].px-6 {
+  max-width: var(--ancho-web);
+  padding-inline: var(--margen-web);
+}
+.md > nav a[aria-label^="Omona"] span {
+  font: 690 27px/1 var(--font-sistema);
+  color: black;
+  letter-spacing: -.065em;
+  text-transform: capitalize;
+}
+.md > nav a[aria-label^="Omona"] svg { width: 29px; height: 29px; }
+.md :is(h1,h2,.titular-cartel):not(.sello) {
+  font-family: var(--font-sistema);
+  font-weight: 670 !important;
+  letter-spacing: -.042em;
+  line-height: 1.105;
+  overflow-wrap: anywhere;
+}
+.md main h1:not(:where(#consulta-titulo)), main.editorial h1 {
+  font: 800 clamp(36px, 5.2vw, 78px)/1.025 var(--font-sistema);
+  font-weight: 800 !important;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.md main :is(.grid,article) h1:not(:where(#consulta-titulo)) { font-size: clamp(33px, 4.15vw, 62px); }
+.md main h2:not(.sello) { color: inherit; }
+.md main :is(.banda,.banda-tinta,.cierre-negro,.panel-noche,.tarjeta-negra) h2 { color: white; }
+.md main h3 { letter-spacing: -.03em; line-height: 1.2; }
+.md main :is(.eyebrow,.mono-label,.sello,.paso-num), .md :is(.btn-fill,.btn-ghost) {
+  font: 500 14px/1.3 var(--font-geist-mono), monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.md :is(.btn-fill,.btn-ghost) {
+  min-height: 45px;
+  padding: 11px 20px;
+  max-width: 100%;
+  border-radius: 4px;
+  white-space: normal;
+}
+.md main :is(.panel-noche,.cli,.panel-arte,.tarjeta-escena) { border-radius: 12px; }
+.md main .filete, .md main details { border-style: solid; }
+.md main details > summary { font-weight: 550; letter-spacing: -.02em; padding-block: 12px; }
+.md main > section:has(> div.grid h1) { padding-block: clamp(40px,5vw,76px); }
+.md main > section > .grid.mx-auto:has(h1) { column-gap: 5vw; row-gap: 32px; }
+.md main > section > .grid.mx-auto:has(h1) > * { min-width: 0; }
+.md main > section > .grid.mx-auto:has(h1) > figure { border-top: 1px solid; padding-top: 12px; }
+.md main > section > .mx-auto.max-w-\[1080px\].px-6 { max-width: 1256px; padding-inline: var(--margen-web); }
+.md main > section > .mx-auto h1 + p { margin-top: 24px; font-size: clamp(18px,1.5vw,22px); line-height: 1.38; }
+.md main .portada-agente { max-width: var(--ancho-web); margin-inline: auto; padding: clamp(38px,4.45vw,70px) var(--margen-web) 0; }
+.md .portada-agente > .eyebrow { color: var(--electrico); }
+.md main header.portada-agente h1 { margin: 32px 0 42px; font-size: clamp(34px,7.78vw,116px); max-width: 17ch; text-wrap: initial; }
+.md .portada-agente h1 span { display: block; color: var(--electrico); }
+.md .entrada-agente { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.md .entrada-agente p { max-width: 49ch; font-size: clamp(19px,1.68vw,24px); line-height: 1.3; letter-spacing: -.02em; }
+.md .entrada-agente div { display: flex; flex-wrap: wrap; gap: 10px; }
+.md .flujo-agente { display: block; width: 100%; background: black; border-radius: 12px; margin-top: clamp(38px,5vw,72px); }
+@media (prefers-reduced-motion:no-preference) {
+  .md :is(.btn-fill,.btn-ghost) { transition: color .2s, background-color .2s, box-shadow .2s; }
+  .md .flujo-agente .signal { stroke-dasharray: 12 110; animation: recorrido 3s linear infinite; }
+}
+@keyframes recorrido { to { stroke-dashoffset: -244; } }
+@media(max-width:850px) {
+  .md { --margen-web: clamp(20px,6vw,40px); }
+  .md :is(.btn-fill,.btn-ghost) { padding-inline: 14px; font-size: 13px; }
+  .md main header.portada-agente h1 { font-size: 9.23vw; margin-block: 24px 30px; }
+  .md .flujo-agente { aspect-ratio: 1.65; }
+  .md .flujo-agente text { font-size: 50px; }
+}

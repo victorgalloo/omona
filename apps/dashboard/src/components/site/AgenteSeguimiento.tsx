@@ -190,13 +190,96 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
       <JsonLd data={graph} />
       <LandingNav lang={en ? 'en' : undefined} />
       <main>
+        <header className="portada-agente">
+          <p className="eyebrow">{en ? 'Agents / Sales / WhatsApp' : 'Agentes / Ventas / WhatsApp'}</p>
+          <h1>{en ? 'You sent a quote on WhatsApp.' : 'Mandaste la cotización por WhatsApp.'}<span>{en ? 'Now what?' : '¿Y ahora qué?'}</span></h1>
+          <div className="entrada-agente">
+            <p>{en ? 'Each morning, Omona shows you who to follow up with and drafts the message. You decide whether to send it.' : 'Cada mañana, Omona te dice a quién escribirle y te deja el mensaje listo. Tú decides si lo envías.'}</p>
+            <div>
+              <a className="btn-fill" href="#muestra">{en ? 'See example' : 'Ver ejemplo'}</a>
+              <a className="btn-ghost" href="#planes-agente">{en ? 'See pricing' : 'Ver precios'}</a>
+            </div>
+          </div>
+          <svg className="flujo-agente" viewBox="0 0 1320 600" role="img" aria-hidden="true">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="2" cy="2" r="1" fill="#fff" opacity=".19"/>
+</pattern>
+<g id="slab" stroke="white" strokeLinejoin="round" strokeWidth="1.6">
+<path d="M-156 0v24L0 110 156 24V0" fill="#000"/>
+<path d="M0 86v24"/>
+<path d="M-156 0L0-86 156 0 0 86Z" fill="#000"/>
+</g>
+<path id="line" d="M225 312H1095"/>
+</defs>
+<rect width="1320" height="600" fill="url(#dots)"/>
+<use href="#line" stroke="white" strokeWidth="2"/>
+<use className="signal" href="#line" stroke="#4242ff" strokeWidth="9"/>
+<g transform="translate(225 325)">
+<use href="#slab"/>
+<g transform="matrix(1 .53 0 1 -67 -240)" stroke="white" strokeWidth="2" fill="black">
+<rect width="132" height="224" rx="13" x="-10" y="6"/>
+<rect width="132" height="224" rx="13"/>
+<path d="M14 30h104v166H14Z" fill="#1414e6" stroke="none"/>
+<path d="M50 15h32M54 210h24"/>
+<g fill="white" stroke="none">
+<path d="M23 55h75v37H36L23 104Z"/>
+<path d="M38 114h71v47l-12-10H38Z"/>
+</g>
+<path stroke="black" d="M33 68h55m-55 10h39m-24 49h50m-50 10h40"/>
+</g>
+</g>
+<g transform="translate(660 325)">
+<use href="#slab"/>
+<g fill="#1414e6">
+<g transform="translate(0 -35) scale(.68)">
+<use href="#slab"/>
+<path d="M-155 0L0-85 155 0 0 85Z"/>
+</g>
+<g transform="translate(0 -70) scale(.68)">
+<use href="#slab"/>
+<path d="M-155 0L0-85 155 0 0 85Z"/>
+</g>
+<g transform="translate(0 -105) scale(.68)">
+<use href="#slab"/>
+<path d="M-155 0L0-85 155 0 0 85Z"/>
+</g>
+<g transform="translate(0 -140) scale(.68)">
+<use href="#slab"/>
+<path d="M-155 0L0-85 155 0 0 85Z"/>
+</g>
+<g transform="translate(0 -175) scale(.68)">
+<use href="#slab"/>
+<path d="M-155 0L0-85 155 0 0 85Z"/>
+</g>
+</g>
+<g transform="matrix(2.6 1.43 -2.6 1.43 0 -221)" color="white">
+<path d="M4.876 26.063A15 15 0 1 1 5.937 27.124L10.966 22.095A7.905 7.905 0 1 0 9.905 21.034Z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(1095 325)">
+<use href="#slab"/>
+<g transform="matrix(1 -.54 0 1 -97 -100)" stroke="white" strokeWidth="2" fill="black">
+<path d="M-8 5V120H180V10Z"/>
+<path d="M0 0H194V112H55L20 142V112H0Z" fill="#1414e6"/>
+<path d="M21 29h144M21 48h105M21 67h82" strokeWidth="4"/>
+<path d="M128 80l10 10 22-26m-16 16 10 10 22-26" strokeWidth="4"/>
+</g>
+</g>
+<g textAnchor="middle" fill="white" fontSize="27" fontWeight="550">
+<text x="225" y="515">WhatsApp</text>
+<text x="660" y="515">Omona</text>
+<text x="1095" y="515">{en ? 'Review' : 'Revisión'}</text>
+</g>
+</svg>
+        </header>
         <section className="pt-8 pb-8 sm:pt-16 sm:pb-12">
           {/* Orden del pitch en el HTML: tensión (con la cifra) → h1 → zoom out → muestra → precio. En móvil el precio
               sube antes de la muestra (order) para quedar arriba del pliegue de 390×844, como pide el encargo. */}
           <div className="mx-auto grid w-full max-w-[1080px] gap-x-12 gap-y-6 px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:px-12">
             <div className="max-lg:order-1 lg:col-start-1 lg:row-start-1">
               <p className="text-body text-charcoal">{t.tension}</p>
-              <h1 className="mt-3 text-balance text-titular-chico font-semibold text-obsidian sm:text-titular">{t.h1}</h1>
+              <h2 className="mt-3 text-balance text-heading text-obsidian">{t.h1}</h2>
               <p className="mt-3 max-w-[62ch] text-pretty text-body leading-[1.5] text-charcoal">{t.para}</p>
             </div>
             <p className="max-w-[62ch] text-pretty text-sub leading-[1.38] text-obsidian max-lg:order-3 lg:col-start-1 lg:row-start-2">{t.zoom}</p>
@@ -216,7 +299,7 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
             </figure>
             <div className="max-lg:order-2 lg:col-start-1 lg:row-start-3">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-hair py-4">
-                <p className="tabular-nums">
+                <p id="planes-agente" className="scroll-mt-24 tabular-nums">
                   <span className="mono-label block text-graphite">{t.nombre}</span>
                   <a href={INCLUIDO_PLANES.href} className={`${ligaCls} mt-1 block text-body`}>
                     {INCLUIDO_PLANES[lang]}

@@ -374,3 +374,54 @@
     display: none;
   }
 }
+
+/* Portada: retícula editorial, sin cambiar las coordenadas del lienzo. */
+.root { padding-inline: var(--margen-web); }
+.center { width: min(100%, 1392px); }
+.kicker {
+  display: block;
+  margin-bottom: clamp(16px,2vw,32px);
+  font: 500 14px/1.3 var(--font-geist-mono), monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: black;
+}
+.center h1[id="consulta-titulo"] {
+  font-weight: 800 !important;
+  letter-spacing: -.052em;
+  line-height: 1.025;
+  font-size: clamp(40px,5.35vw,82px);
+  max-width: 100%;
+}
+.center h1 em { color: var(--blue); }
+.center h2[id="alcance-mx"] {
+  width: auto;
+  max-width: 100%;
+  font-size: clamp(18px,1.55vw,24px);
+  font-weight: 400 !important;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: black;
+  margin-block: 12px;
+}
+.root form { border: 1px solid black; border-radius: 5px; }
+.root form button[type='submit'] { border-radius: 4px; }
+.more { gap: 10px; flex-wrap: wrap; }
+.more a {
+  font: 500 13px/1.3 var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 13px 16px;
+  border: 1px solid black;
+  border-radius: 4px;
+  color: black;
+}
+.more a:first-child, .more a:hover { color: white; background: var(--blue); border-color: var(--blue); }
+.more a:first-child:hover { background: black; border-color: black; }
+@media (max-width:850px) {
+  .center h1[id="consulta-titulo"] { font-size: clamp(32px,9.23vw,54px); }
+  .center h2[id="alcance-mx"] { font-size: 17px; margin-block: 5px; }
+  .center { padding-top: 26px; }
+  .more a { padding: 12px 10px; font-size: 12px; }
+  .center:has(.result) .kicker { display:none; }
+}

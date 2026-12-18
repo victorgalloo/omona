@@ -61,7 +61,7 @@ export function AperturasVW({ lang }: { lang: Lang }) {
   };
   return <>
     <LandingNav lang={lang} />
-    <main lang={lang}>
+    <main className="editorial" lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }} />
       <Wrap>
         <article className="mx-auto max-w-[70ch] py-12 text-lg leading-relaxed">

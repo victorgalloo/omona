@@ -201,6 +201,7 @@ export function ConsultaMexico() {
     >
       <div className={s.center}>
         <h1 id="consulta-titulo">
+          <span aria-hidden="true" className={s.kicker}>Omona / Datos MX</span>
           ¿Y si pudieras <br />
           hacerle una <br />
           <em>query a México?</em>
