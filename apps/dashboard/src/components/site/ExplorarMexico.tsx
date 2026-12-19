@@ -1,3 +1,4 @@
+import { Plantas } from './Plantas';
 import { Estimulos } from './Estimulos';
 import { Tarifas } from './Tarifas';
 import { Precios } from './Precios';
@@ -34,6 +35,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Precios />
         <Tarifas />
         <Estimulos />
+        <Plantas />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
