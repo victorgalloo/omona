@@ -44,6 +44,14 @@ assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'cgtma'
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'seduvi','${sha(seduvi)}')`));
 expected.add('cgtma.bin');
 expected.add('seduvi.bin');
+const srft=read('srft.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'srft','${sha(srft)}')`));
+expected.add('srft.bin');
+for(const [ent,n,hash] of JSON.parse(srft)){
+ assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin', buf=read(name);
+ assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
+ assert.equal(rows.length,n);assert(rows.every(row=>row.length===6&&row[1]===ent));expected.add(name);
+}
 for(const [,,,hash] of JSON.parse(plants).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
