@@ -27,6 +27,8 @@ export function Establecimientos(){
      <option value="">Noviembre 2026</option>
      <option value="2025-05-22">Mayo 2025 · histórico</option>
      <option value="2024-11-26">Noviembre 2024 · histórico</option>
+     <option value="2024-05">Mayo 2024 · histórico</option>
+     <option value="2023-11">Noviembre 2023 · histórico</option>
     </select></label>
     <label>Entidad<input className="block w-24 border p-2" name="entidad" defaultValue="01" pattern="0[1-9]|[12][0-9]|3[012]" /></label>
     <label>SCIAN<input className="block w-32 border p-2" name="scian" pattern="[0-9]{2,6}" placeholder="Ej. 46" /></label>
