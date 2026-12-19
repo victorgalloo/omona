@@ -10,6 +10,7 @@ import {
   CORREO_CORRECCIONES, DATOS, descripcionFuente, buscarEmpresas, enlaceBusqueda, fechaCorte, leer, ligaLicencia, metasDe,
   nombreLicencia, numero, totales, type ListaFuentes,
 } from '@/lib/datosMx';
+import { ExplorarMexico } from './ExplorarMexico';
 import { DatosMercados } from './DatosMercados';
 import { DatosBuscador } from './DatosBuscador';
 
@@ -23,7 +24,7 @@ export const T = {
     path: '/datos',
     otro: { href: '/en/data', label: 'English' },
     title: 'Datos MX: busca empresas en fuentes oficiales',
-    desc: 'Busca una empresa por nombre o RFC y ve lo que publican el SAT, el INEGI, Profeco y otras fuentes oficiales de México, con fecha y liga. Gratis.',
+    desc: 'Busca empresas por nombre o RFC y revisa sus registros con fuente, licencia y fecha de corte. Gratis.',
     ceja: 'Datos MX',
     h1: 'Empresas y mercados de México.',
     sub: 'Busca por razón social o RFC. Compara oportunidades de exportación por estado e industria. Gratis.',
@@ -181,7 +182,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
       {!q && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
       <LandingNav lang={lang} />
       <main>
-        <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-6'} aria-labelledby="titulo-datos">
+        {!q && lang === 'es' ? <ExplorarMexico /> : <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-6'} aria-labelledby="titulo-datos">
           <div className={q ? 'mx-auto w-full max-w-[1600px] px-4 sm:px-6' : ''}>
             {q ? (
               <>
@@ -204,7 +205,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                 <p className="mt-3 text-base"><a className="liga" href={lang === 'es' ? '/showroom' : '/en/showroom'}>{lang === 'es' ? 'Demo: ¿a qué hoteles vender primero?' : 'Demo: which hotels should you pitch first?'} →</a></p>
                 {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? (
                   <p className="mt-4 text-base">
-                    {lang === 'es' ? 'La búsqueda de empresas y los listados están en pausa. ' : 'Company search and lists are paused. '}
+                    {lang === 'es' ? 'Consulta el directorio en español. ' : 'Company search is available in Spanish. '}
                     <Link className="liga" href="/datos/fuentes">{lang === 'es' ? 'Explora las fuentes' : 'Browse sources'}</Link>
                   </p>
                 ) : (
@@ -228,9 +229,9 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
               </Wrap>
             )}
           </div>
-        </section>
+        </section>}
 
-        {tot && (
+        {tot && lang !== 'es' && (
           <section className="pb-[clamp(24px,3vw,40px)]" aria-label={t.cifrasH}>
             <Wrap>
               <p className="font-mono text-[15px]" data-cifras>
@@ -244,7 +245,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
           <Wrap>
             {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? <>
               <h2 id="agentes" className="text-heading">{lang === 'es' ? 'Catálogo de fuentes' : 'Source catalog'}</h2>
-              <p className="mt-3">{lang === 'es' ? 'Solo metadatos. Las filas, descargas y conexiones MCP están en pausa.' : 'Metadata only. Rows, downloads and MCP connections are paused.'}</p>
+              <p className="mt-3">{lang === 'es' ? 'La cobertura del directorio se indica junto a los resultados. Consulta el alcance de la API en OpenAPI.' : 'See OpenAPI for current coverage.'}</p>
             </> : <><h2 id="agentes" className="text-heading">{t.agentesH}</h2>
             <p className="mt-3 max-w-[64ch] text-base text-white">{t.agentesSub}</p></>}
             <div className="mt-6 grid min-w-0 max-w-[900px] gap-5 text-white">

@@ -1,7 +1,5 @@
-import { MesaEmpresas } from '@/components/site/MesaEmpresas';
-import muestra from '../../edge/muestra.json';
+import { ExplorarMexico } from '@/components/site/ExplorarMexico';
 import type { Metadata } from 'next';
-import { ConsultaMexico } from '@/components/site/ConsultaMexico';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { TiraMarcas, Heroe, Cifras, Operamos, Cierre, Profundo } from '@/components/site/Home';
 import { PORTADA_DESC, PORTADA_TITLE } from '@/lib/portada';
@@ -124,7 +122,7 @@ export default function LandingPage() {
           mismo fondo, la de abajo pone la separación entera; donde cambia el fondo, cada lado pone la mitad
           (`calc(var(--section-gap)/2)`): el contenido de una sección queda siempre a una separación del de la otra. */}
       <main className="[--section-gap:72px] lg:[--section-gap:112px]">
-        {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? <MesaEmpresas muestra={muestra}><ConsultaMexico /></MesaEmpresas> : <ConsultaMexico />}
+        <ExplorarMexico portada />
         <Heroe />
         <BandaEquipo />
         <TiraMarcas aviso />

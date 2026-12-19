@@ -52,7 +52,7 @@ function Grupo({ k, titulo, opciones, activos, alternar, metas, lang }: {
 }) {
   const [abierto, setAbierto] = useState(k === 'tema' || k === 'situacion' || activos.length > 0);
   const [filtro, setFiltro] = useState('');
-  const etiqueta = (v: string) => (k === 'fuente' ? `${corto(v, metas[v])}` : v);
+  const etiqueta = (v: string) => (k === 'fuente' && metas[v] ? `${corto(v, metas[v])}` : v);
   const vis = filtro ? opciones.filter(([v]) => `${etiqueta(v)} ${metas[v]?.nombre || ''}`.toLowerCase().includes(filtro.toLowerCase())) : opciones;
   const id = `g-${k}`;
   return (
@@ -74,7 +74,7 @@ function Grupo({ k, titulo, opciones, activos, alternar, metas, lang }: {
                 <label className="flex cursor-pointer items-start gap-2 py-[5px] text-[13px] leading-[18px]" title={k === 'fuente' ? metas[v]?.nombre : v}>
                   <input type="checkbox" checked={activos.includes(v)} onChange={() => alternar(k, v)} className="mt-[2px] h-[14px] w-[14px] shrink-0 accent-[#1414E6]" />
                   <span className="min-w-0 flex-1 break-words">{etiqueta(v)}</span>
-                  <span className="shrink-0 font-mono text-[12px]">{n.toLocaleString('es-MX')}</span>
+                  <span className="shrink-0 font-mono text-[12px]">{n >= 0 ? n.toLocaleString('es-MX') : null}</span>
                 </label>
               </li>
             ))}

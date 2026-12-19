@@ -200,12 +200,10 @@ export function ConsultaMexico() {
       }}
     >
       <div className={s.center}>
-        <h1 id="consulta-titulo">
+        <div role="heading" aria-level={2} id="consulta-titulo">
           <span aria-hidden="true" className={s.kicker}>Omona / Datos MX</span>
-          ¿Y si pudieras <br />
-          hacerle una <br />
-          <em>query a México?</em>
-        </h1>
+          Consulta <em>el mapa de México</em>
+        </div>
         <h2 id="alcance-mx">Compara cuántos establecimientos hay por estado, giro y tamaño.</h2>
         <MapaMexico
           names={states}
@@ -346,9 +344,9 @@ export function ConsultaMexico() {
         </div>
       </div>
       <div className={s.more}>
-        {process.env.NEXT_PUBLIC_READ_ONLY === '1' && <a href="/#muestra">Explorar empresas de muestra</a>}
+        {process.env.NEXT_PUBLIC_READ_ONLY === '1' && <a href="#empresas">Volver al directorio</a>}
         <a href="/datos">Explorar Datos MX</a>
-        <a href="#heroe">Conoce Omona ↓</a>
+        <a href="/#heroe">Conoce Omona ↓</a>
       </div>
     </section>
   );

@@ -1,0 +1,33 @@
+import { Directorio } from './Directorio';
+import { ConsultaMexico } from './ConsultaMexico';
+
+export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
+  return (
+    <>
+      <section
+        id="empresas"
+        aria-labelledby="titulo-datos"
+        className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6"
+      >
+        <div className="flex items-center justify-between gap-4 font-mono text-sm">
+          <a className="liga" href="/datos/fuentes">
+            // DATOS MX
+          </a>
+          <a className="liga" href="/en/data">
+            English →
+          </a>
+        </div>
+        <h1 id="titulo-datos" className="mt-2 text-balance !text-[length:clamp(30px,3.4vw,46px)] !leading-[1]">
+          {portada ? '¿Y si pudieras hacerle una query a México?' : 'Empresas de México'}
+        </h1>
+        <p className="mb-4 mt-3 text-base">
+          Busca por nombre o RFC. Abre una empresa para ver sus fuentes y fechas de corte.
+        </p>
+        <Directorio />
+      </section>
+      <div id="mapa-mx">
+        <ConsultaMexico />
+      </div>
+    </>
+  );
+}

@@ -22,7 +22,7 @@
   margin: auto;
   width: min(100%, 1660px);
 }
-.center h1 {
+.center [role="heading"] {
   font: 400 min(4.45vw, 58px)/1.03 var(--font-sistema);
   font-weight: 400 !important;
   font-stretch: normal;
@@ -33,12 +33,12 @@
   text-wrap: balance;
   text-transform: none;
 }
-.center h1 em {
+.center [role="heading"] em {
   font-style: normal;
   color: #686868;
 }
 @media (min-width: 851px) {
-  .center h1 br {
+  .center [role="heading"] br {
     display: none;
   }
 }
@@ -188,7 +188,7 @@
     width: min(100%, 540px);
     padding: 12px 0;
   }
-  .center h1 {
+  .center [role="heading"] {
     font-size: min(11vw, 58px);
     max-width: 7.5em;
   }
@@ -216,7 +216,7 @@
   }
 }
 @media (max-height: 700px) and (max-width: 850px) {
-  .center h1 {
+  .center [role="heading"] {
     font-size: min(10.6vw, 6.2svh);
   }
   .map {
@@ -249,7 +249,7 @@
     width: 100%;
     grid-template-columns: 50% 50%;
   }
-  .center h1 {
+  .center [role="heading"] {
     font-size: 5.5vw;
   }
   .map {
@@ -345,11 +345,11 @@
   .center:has(.result) .map {
     height: min(52vw, 23svh);
   }
-  .center:has(.result) h1 {
+  .center:has(.result) [role="heading"] {
     font-size: min(7vw, 30px);
     max-width: 100%;
   }
-  .center:has(.result) h1 br {
+  .center:has(.result) [role="heading"] br {
     display: none;
   }
   .result {
@@ -366,11 +366,11 @@
   .center h2 {
     line-height: 1.2;
   }
-  .center:has(.examples) h1 {
+  .center:has(.examples) [role="heading"] {
     font-size: 9vw;
     max-width: 100%;
   }
-  .center:has(.examples) h1 br {
+  .center:has(.examples) [role="heading"] br {
     display: none;
   }
 }
@@ -386,7 +386,7 @@
   text-transform: uppercase;
   color: black;
 }
-.center h1[id="consulta-titulo"] {
+.center [role="heading"][id="consulta-titulo"] {
   font-family: var(--font-sistema);
   font-weight: 800 !important;
   letter-spacing: -.052em;
@@ -394,7 +394,7 @@
   font-size: clamp(40px,5.35vw,82px);
   max-width: 100%;
 }
-.center h1 em { color: var(--blue); }
+.center [role="heading"] em { color: var(--blue); }
 .center h2[id="alcance-mx"] {
   width: auto;
   max-width: 100%;
@@ -420,7 +420,7 @@
 .more a:first-child, .more a:hover { color: white; background: var(--blue); border-color: var(--blue); }
 .more a:first-child:hover { background: black; border-color: black; }
 @media (max-width:850px) {
-  .center h1[id="consulta-titulo"] { font-size: clamp(32px,9.23vw,54px); }
+  .center [role="heading"][id="consulta-titulo"] { font-size: clamp(32px,9.23vw,54px); }
   .center h2[id="alcance-mx"] { font-size: 17px; margin-block: 5px; }
   .center { padding-top: 26px; }
   .more { padding-right: 50px; justify-content: flex-start; }
