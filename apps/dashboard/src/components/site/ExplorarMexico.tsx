@@ -1,4 +1,5 @@
 import { Cgtma } from './Cgtma';
+import { Seduvi } from './Seduvi';
 import { Zapopan } from './Zapopan';
 import { Usdot } from './Usdot';
 import { Plantas } from './Plantas';
@@ -42,6 +43,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Usdot />
         <Zapopan />
         <Cgtma />
+        <Seduvi />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />

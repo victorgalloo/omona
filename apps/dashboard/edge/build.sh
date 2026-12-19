@@ -39,8 +39,11 @@ const zap=read('zap.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'zap','${sha(zap)}')`));
 expected.add('zap.bin');
 const cgtma=read('cgtma.bin');
+const seduvi=read('seduvi.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'cgtma','${sha(cgtma)}')`));
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'seduvi','${sha(seduvi)}')`));
 expected.add('cgtma.bin');
+expected.add('seduvi.bin');
 for(const [,,,hash] of JSON.parse(plants).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
