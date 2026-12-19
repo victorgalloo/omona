@@ -2,7 +2,7 @@
 module.exports = function publish({save, json}) {
   const root = 'https://omona.tech';
   const text = (k, s, type = 'text/plain') => save(k, Buffer.from(s), type + '; charset=utf-8');
-  const info = 'Consulta empresarial parcial por RFC o razón social. Verifica la fuente, licencia y corte de cada hecho. El catálogo es de metadatos.';
+  const info = 'Consulta empresarial parcial por RFC o razón social. Verifica la fuente, licencia y corte de cada hecho. Figurar en un padrón histórico no acredita un contrato ni vigencia actual. El catálogo es de metadatos.';
   const catalog = root + '/datos/v1/fuentes';
   const docs = `# Omona · Datos MX
 ${info}
