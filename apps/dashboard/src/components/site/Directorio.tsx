@@ -9,6 +9,7 @@ import { Etiqueta, FichaFuente, Inicial, PanelFiltros, Raya, TX } from './DatosB
 
 type Hecho = {
   lei?: string;
+  fecha_inicial?: string;
   tema: string;
   institucion: string;
   situacion?: string;
@@ -138,7 +139,8 @@ export function Detalle({ rfc, cerrar }: { rfc: string; cerrar: () => void }) {
                   {h.tema} · {h.institucion}
                 </h3>
                 <p>{[h.situacion, h.estado, h.anio].filter(Boolean).join(' · ')}</p>
-                <p>{h.lei && `LEI: ${h.lei}`}</p>
+                {h.lei && <p>LEI: {h.lei}</p>}
+                {h.fecha_inicial && <p>Fecha inicial del registro: {h.fecha_inicial}. No acredita vigencia.</p>}
                 <p>
                   Registros: {numero(h.registros)} · Corte: {h.actualizado_al}
                 </p>
