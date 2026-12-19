@@ -15,7 +15,8 @@ if [ -f edge/privado/bloques/establecimientos.bin ]; then
 import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 const dir='edge/privado/bloques/', read=n=>fs.readFileSync(dir+n), sha=b=>createHash('sha256').update(b).digest('hex');
 const raw=read('establecimientos.bin');assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`const aprobado='${sha(raw)}'`));
-const expected=new Set(['establecimientos.bin','gdl.bin','nl.bin']);
+const expected=new Set(['establecimientos.bin','gdl.bin','nl.bin','pad.bin','pli.bin']);
+for(const id of ['gdl','nl','pad','pli'])assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`${id}:['${sha(read(id+'.bin'))}'`));
 const manifests=[raw];
 for(const id of ['d0525','d1124','d0524','d1123','d0522','d1121','d0521']){
  const name=id+'.bin',data=read(name);
