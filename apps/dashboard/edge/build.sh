@@ -68,6 +68,15 @@ for(const [,n,hash] of JSON.parse(pozos)){
  assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
  assert.equal(rows.length,n);assert(rows.every(row=>row.length===5&&row[2].length===5));expected.add(name);
 }
+const gas=read('gas.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'gas','${sha(gas)}')`));
+expected.add('gas.bin');
+assert.deepEqual(JSON.parse(gas).map(x=>x.slice(0,2)),[["2026-07",25],["2026-08",25],["2026-09",25]]);
+for(const [,n,hash] of JSON.parse(gas)){
+ assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin', buf=read(name);
+ assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
+ assert.equal(rows.length,n);assert(rows.every(row=>row.length===4));expected.add(name);
+}
 for(const [,,,hash] of JSON.parse(plants).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }

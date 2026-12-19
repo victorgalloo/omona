@@ -25,7 +25,7 @@ async function asset(env,key,req){
  return new Response(r.body,{status:r.status,headers:out});
 }
 async function route(req,env,u){
- if(u.host==='omona.tech'&&['/datos/v1/buscar','/datos/v1/empresa','/datos/v1/establecimientos','/datos/v1/contratos','/datos/v1/precios','/datos/v1/tarifas','/datos/v1/estimulos','/datos/v1/plantas','/datos/v1/usdot','/datos/v1/zapopan','/datos/v1/cgtma','/datos/v1/seduvi','/datos/v1/srft','/datos/v1/pozos','/datos/mcp'].includes(u.pathname)){
+ if(u.host==='omona.tech'&&['/datos/v1/buscar','/datos/v1/empresa','/datos/v1/establecimientos','/datos/v1/contratos','/datos/v1/precios','/datos/v1/tarifas','/datos/v1/estimulos','/datos/v1/plantas','/datos/v1/usdot','/datos/v1/zapopan','/datos/v1/cgtma','/datos/v1/seduvi','/datos/v1/srft','/datos/v1/pozos','/datos/v1/gas','/datos/mcp'].includes(u.pathname)){
   if(u.pathname==='/datos/mcp'&&req.method!=='POST')return err(405);
   const ip=req.headers.get('cf-connecting-ip');if(!ip||!env.CUPO_EMPRESAS)return err(503);
   if(!(await env.CUPO_EMPRESAS.limit({key:ip})).success)return Response.json({error:'Límite temporal.'},{status:429,headers:{'retry-after':'60'}});
