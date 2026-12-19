@@ -3,6 +3,7 @@ import { Seduvi } from './Seduvi';
 import { Srft } from './Srft';
 import { Gas } from './Gas';
 import { Reservas } from './Reservas';
+import { Concesiones } from './Concesiones';
 import { Pozos } from './Pozos';
 import { Zapopan } from './Zapopan';
 import { Usdot } from './Usdot';
@@ -52,6 +53,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Pozos />
         <Gas />
         <Reservas />
+        <Concesiones />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
