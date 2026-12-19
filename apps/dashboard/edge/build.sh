@@ -67,6 +67,13 @@ assert.equal(JSON.parse(extraPrices).blocks.length,4);
 for(const [,,,hash] of JSON.parse(extraPrices).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
+const complementPrices=read('complemento.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'complemento','${sha(complementPrices)}')`));
+expected.add('complemento.bin');
+assert.equal(JSON.parse(complementPrices).blocks.length,27);
+for(const [,,,hash] of JSON.parse(complementPrices).blocks){
+ assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
+}
 const plants=read('plantas.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'plantas','${sha(plants)}')`));
 assert(JSON.parse(plants).blocks.length===104 && JSON.parse(plants).total===176317);
