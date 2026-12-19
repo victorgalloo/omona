@@ -13,7 +13,7 @@ export function Buro(){
  }
  return <details id="buro" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Quejas ante PROFECO por año y proveedor →</summary>
-  <p className="my-3">Consulta una selección de cuatro sociedades. Una queja no acredita responsabilidad. El estado corresponde al corte de noviembre de 2026, no a la situación actual.</p>
+  <p className="my-3">Consulta una selección de 43 sociedades. Una queja no acredita responsabilidad. El estado corresponde al corte de noviembre de 2026, no a la situación actual.</p>
   <label>Año de ingreso <select disabled={busy} value={anio} onChange={e=>{year(+e.target.value);set(undefined);msg('')}}>{[2026,2025,2024,2023,2022,2021,2020,2019].map(y=><option key={y}>{y}</option>)}</select></label>
   <label className="block my-3">Razón social exacta (opcional) <input className="max-w-full border" disabled={busy} value={proveedor} maxLength={80} onChange={e=>{change(e.target.value);set(undefined);msg('')}} /></label>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
