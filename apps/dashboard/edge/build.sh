@@ -69,6 +69,7 @@ for(const [,,,hash] of JSON.parse(extraPrices).blocks){
 }
 const plants=read('plantas.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'plantas','${sha(plants)}')`));
+assert(JSON.parse(plants).blocks.length===104 && JSON.parse(plants).total===176317);
 expected.add('plantas.bin');
 const usdot=read('usdot.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'usdot','${sha(usdot)}')`));

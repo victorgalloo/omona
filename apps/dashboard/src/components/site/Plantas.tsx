@@ -27,7 +27,7 @@ export function Plantas(){
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-4">
     <label className="min-w-0">Permiso<input className={cls} name="permiso" maxLength={32} onChange={e=>change(!!e.target.value)} /></label>
-    <label className="min-w-0">Bloque (1 a 98)<input className={cls} type="number" min="1" max="98" name="bloque" disabled={exact} defaultValue="1" /></label>
+    <label className="min-w-0">Bloque (1 a 104)<input className={cls} type="number" min="1" max="104" name="bloque" disabled={exact} defaultValue="1" /></label>
     <label className="min-w-0">Primera fecha<input className={cls} name="fecha" type="date" min="2019-01-15" max="2025-07-14" /></label>
     <button className="bg-black p-2 text-white">Consultar plantas</button>
    </fieldset>
