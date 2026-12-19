@@ -5,6 +5,7 @@ import { Gas } from './Gas';
 import { Reservas } from './Reservas';
 import { Concesiones } from './Concesiones';
 import { Buro } from './Buro';
+import { Ambiental } from './Ambiental';
 import { Matrices } from './Matrices';
 import { Actos } from './Actos';
 import { Pozos } from './Pozos';
@@ -60,6 +61,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Actos />
         <Matrices />
         <Buro />
+        <Ambiental />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
