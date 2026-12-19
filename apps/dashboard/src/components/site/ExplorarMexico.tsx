@@ -1,3 +1,4 @@
+import { Tarifas } from './Tarifas';
 import { Precios } from './Precios';
 import { Contratos } from './Contratos';
 import { Establecimientos } from './Establecimientos';
@@ -30,6 +31,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Establecimientos />
         <Contratos />
         <Precios />
+        <Tarifas />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />

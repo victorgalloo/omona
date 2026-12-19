@@ -20,6 +20,11 @@ for(const id of ['gdl','nl','pad','pli'])assert(fs.readFileSync('edge/privado/ap
 const prices=read('precios.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'precios','${sha(prices)}')`));
 expected.add('precios.bin');
+for(const k of ['historico','transporte','almacenamiento']){
+ const name='lp'+k+'.bin', buf=read(name);
+ assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(sha(buf)));
+ assert(JSON.parse(buf).every(x=>x.recurso===k));expected.add(name);
+}
 for(const [,,,hash] of JSON.parse(prices).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
