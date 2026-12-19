@@ -20,9 +20,14 @@ export function Establecimientos(){
  }
  return <details className="my-4 border-y py-3" id="establecimientos">
   <summary className="cursor-pointer font-bold">Consultar establecimientos por CLEE o actividad →</summary>
-  <p className="my-3">Usa la clave de entidad del INEGI y, si quieres, los primeros dígitos de la actividad. Una CLEE exacta sustituye ambos filtros.</p>
+  <p className="my-3">Usa la clave de entidad del INEGI y, si quieres, los primeros dígitos de la actividad. Una CLEE exacta sustituye ambos filtros. Los cortes históricos solo incluyen claves e identificadores no repetidos en cortes posteriores. La ausencia no prueba un cierre.</p>
   <form onChange={()=>{set(undefined);informar('')}} onSubmit={e=>{e.preventDefault();void consulta(e.currentTarget)}}>
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">
+    <label>Corte del DENUE<select className="block border p-2" name="corte">
+     <option value="">Noviembre 2026</option>
+     <option value="2025-05-22">Mayo 2025 · histórico</option>
+     <option value="2024-11-26">Noviembre 2024 · histórico</option>
+    </select></label>
     <label>Entidad<input className="block w-24 border p-2" name="entidad" defaultValue="01" pattern="0[1-9]|[12][0-9]|3[012]" /></label>
     <label>SCIAN<input className="block w-32 border p-2" name="scian" pattern="[0-9]{2,6}" placeholder="Ej. 46" /></label>
     <label className="min-w-0">CLEE<input className="block w-full border p-2" name="clee" pattern="[0-9]{26}[A-Z][0-9]" maxLength={28} /></label>
