@@ -68,6 +68,10 @@ for(const [,n,hash] of JSON.parse(pozos)){
  assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
  assert.equal(rows.length,n);assert(rows.every(row=>row.length===5&&row[2].length===5));expected.add(name);
 }
+const reservas=read('reservas.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'reservas','${sha(reservas)}')`));
+assert.equal(JSON.parse(reservas).length,461);
+expected.add('reservas.bin');
 const gas=read('gas.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'gas','${sha(gas)}')`));
 expected.add('gas.bin');
