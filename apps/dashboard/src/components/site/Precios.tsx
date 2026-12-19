@@ -8,6 +8,7 @@ export function Precios(){
  const [data,set]=useState<Data>();
  const [status,msg]=useState('');
  const [busy,wait]=useState(false);
+ const [limite,limitar]=useState(921);
  const [exact,change]=useState(false);
  async function buscar(form:HTMLFormElement,next?:Page){
   const params=new URLSearchParams();
@@ -26,8 +27,9 @@ export function Precios(){
   <p className="my-3">Busca un permiso exacto o recorre los bloques. La fecha indica cuándo aparece por primera vez cada precio en la selección, no cuánto costaba el combustible ese día en todas las estaciones.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-4">
+    <label className="min-w-0">Estaciones<select className={cls} name="seleccion" onChange={e=>limitar(e.target.value?4:921)}><option value="">Selección principal</option><option value="adicional">72 permisos adicionales</option></select></label>
     <label className="min-w-0">Permiso<input className={cls} name="permiso" maxLength={32} onChange={e=>change(!!e.target.value)} /></label>
-    <label className="min-w-0">Bloque (1 a 921)<input className={cls} type="number" min="1" max="921" name="bloque" disabled={exact} defaultValue="1" /></label>
+    <label className="min-w-0">Bloque (1 a {limite})<input className={cls} type="number" min="1" key={limite} max={limite} name="bloque" disabled={exact} defaultValue="1" /></label>
     <label className="min-w-0">Producto<select className={cls} name="producto"><option value="">Todos</option>{['Regular','Premium','Diésel Automotriz','DUBA','Diésel Agrícola_Marino'].map(k=><option key={k}>{k}</option>)}</select></label>
     <label className="min-w-0">Primera fecha<input className={cls} name="fecha" type="date" min="2017-01-01" max="2026-10-31" /></label>
     <button className="bg-black p-2 text-white">Ver precios</button>

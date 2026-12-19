@@ -29,6 +29,13 @@ for(const k of ['historico','transporte','almacenamiento']){
 for(const [,,,hash] of JSON.parse(prices).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
+const extraPrices=read('adicional.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'adicional','${sha(extraPrices)}')`));
+expected.add('adicional.bin');
+assert.equal(JSON.parse(extraPrices).blocks.length,4);
+for(const [,,,hash] of JSON.parse(extraPrices).blocks){
+ assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
+}
 const plants=read('plantas.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'plantas','${sha(plants)}')`));
 expected.add('plantas.bin');
