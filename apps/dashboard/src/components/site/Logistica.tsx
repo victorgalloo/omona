@@ -12,7 +12,7 @@ export function Logistica(){
  }
  return <details id="logistica" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Consultar permisos de transporte, comercialización y distribución de gas LP →</summary>
-  <p className="my-3">Consulta la fecha en que se otorgó cada permiso de transporte, comercialización y distribución de gas LP (TRA, COM y DIST/AUT). No demuestra que siga vigente.</p>
+  <p className="my-3">Consulta la fecha en que se otorgó cada permiso de transporte, comercialización y distribución de gas LP (TRA, COM, DIST/AUT y DIST/PLA). No demuestra que siga vigente.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>
   {data&&<><p><a href={data.fuente_url} className="underline">{data.fuente}</a> · {data.corte} · <a href={data.licencia_url} className="underline">{data.licencia}</a></p><p>{data.aviso}</p>
