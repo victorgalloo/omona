@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T14:01:21.989Z",
+  "generatedAt": "2026-12-19T14:00:57.442Z",
   "author": "victorgalloo",
   "stats": {
     "prs": 11,
@@ -295,7 +295,7 @@
       "description": "How SuperLeads uses AWS (Bedrock, SageMaker, EC2 mx-central-1) and NVIDIA (Nemotron, NeMo) to automate school & university admissions in LATAM — architecture, training & evaluation showcase (EN/ES)",
       "language": null,
       "license": null,
-      "pushedAt": "2026-12-11T23:14:23Z",
+      "pushedAt": "2026-12-18T23:08:35Z",
       "stars": 0,
       "es": "Arquitectura de referencia (EN/ES): agentes de admisiones sobre Amazon Bedrock, SageMaker y EC2 con modelos NVIDIA Nemotron y NeMo para entrenamiento y evaluación.",
       "en": "Reference architecture (EN/ES): admissions agents on Amazon Bedrock, SageMaker and EC2, with NVIDIA Nemotron and NeMo for training and evaluation."
