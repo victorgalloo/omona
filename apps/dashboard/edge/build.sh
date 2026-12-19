@@ -43,7 +43,7 @@ assert.equal(JSON.parse(siem).length,3604);
 expected.add('siem.bin');
 const expendio=read('expendio.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'expendio','${sha(expendio)}')`));
-assert.equal(JSON.parse(expendio).length,1199);
+assert.equal(JSON.parse(expendio).length,3364);
 expected.add('expendio.bin');
 const logistica=read('logistica.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'logistica','${sha(logistica)}')`));
