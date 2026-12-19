@@ -9,6 +9,7 @@ export function Establecimientos(){
  async function consulta(form:HTMLFormElement,cursor?:string){
   const params=new URLSearchParams();
   for(const [k,v] of Array.from(new FormData(form).entries()))if(v)params.set(k,String(v));
+  if(params.get('corte')==='detalle'){params.delete('corte');params.set('seleccion','detalle')}
   if(params.has('clee')){params.delete('entidad');params.delete('scian')}
   if(cursor)params.set('cursor',cursor);
   cargando(true);informar('Consultando…');set(undefined);
@@ -20,11 +21,12 @@ export function Establecimientos(){
  }
  return <details className="my-4 border-y py-3" id="establecimientos">
   <summary className="cursor-pointer font-bold">Consultar establecimientos por CLEE o actividad →</summary>
-  <p className="my-3">Usa la clave de entidad del INEGI y, si quieres, los primeros dígitos de la actividad. Una CLEE exacta sustituye ambos filtros. Los cortes históricos solo incluyen claves e identificadores no repetidos en cortes posteriores. La ausencia no prueba un cierre.</p>
+  <p className="my-3">Usa la clave de entidad del INEGI y, si quieres, los primeros dígitos de la actividad. Una CLEE exacta sustituye ambos filtros. Los cortes históricos solo incluyen claves e identificadores no repetidos en cortes posteriores. En la selección adicional de noviembre, el municipio o la actividad que reporta el INEGI difieren de los dígitos de la CLEE. La ausencia no prueba un cierre.</p>
   <form onChange={()=>{set(undefined);informar('')}} onSubmit={e=>{e.preventDefault();void consulta(e.currentTarget)}}>
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">
     <label>Corte del DENUE<select className="block border p-2" name="corte">
      <option value="">Noviembre 2026</option>
+     <option value="detalle">Nov. 2026 · adicional</option>
      <option value="2025-05-22">Mayo 2025 · histórico</option>
      <option value="2024-11-26">Noviembre 2024 · histórico</option>
      <option value="2024-05">Mayo 2024 · histórico</option>

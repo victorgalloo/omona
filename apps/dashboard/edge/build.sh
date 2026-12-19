@@ -80,6 +80,16 @@ const actos=read('actos.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'actos','${sha(actos)}')`));
 assert.equal(JSON.parse(actos).length,1425);
 expected.add('actos.bin');
+{
+ const data=read('detalle.bin'),{entidades,total}=JSON.parse(data);
+ assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`const sello='${sha(data)}'`));
+ expected.add('detalle.bin');let n=0;
+ for(let i=1;i<=32;i++){
+  const hash=entidades[String(i).padStart(2,'0')];assert(/^[a-f0-9]{64}$/.test(hash));
+  const block=read(hash+'.bin');assert.equal(sha(block),hash);expected.add(hash+'.bin');n+=JSON.parse(block).length;
+ }
+ assert.equal(n,total);assert.equal(total,77553);
+}
 const gas=read('gas.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'gas','${sha(gas)}')`));
 expected.add('gas.bin');
