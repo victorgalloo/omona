@@ -1,3 +1,4 @@
+import { Usdot } from './Usdot';
 import { Plantas } from './Plantas';
 import { Estimulos } from './Estimulos';
 import { Tarifas } from './Tarifas';
@@ -36,6 +37,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Tarifas />
         <Estimulos />
         <Plantas />
+        <Usdot />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />

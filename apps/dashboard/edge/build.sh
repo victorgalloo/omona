@@ -32,6 +32,9 @@ for(const [,,,hash] of JSON.parse(prices).blocks){
 const plants=read('plantas.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'plantas','${sha(plants)}')`));
 expected.add('plantas.bin');
+const usdot=read('usdot.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'usdot','${sha(usdot)}')`));
+expected.add('usdot.bin');
 for(const [,,,hash] of JSON.parse(plants).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
