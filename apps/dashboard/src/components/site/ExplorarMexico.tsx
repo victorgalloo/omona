@@ -5,6 +5,7 @@ import { Gas } from './Gas';
 import { Reservas } from './Reservas';
 import { Concesiones } from './Concesiones';
 import { Buro } from './Buro';
+import { Expendio } from './Expendio';
 import { Siem } from './Siem';
 import { Prosoft } from './Prosoft';
 import { Ambiental } from './Ambiental';
@@ -66,6 +67,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Ambiental />
         <Prosoft />
         <Siem />
+        <Expendio />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
