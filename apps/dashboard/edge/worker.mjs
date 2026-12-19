@@ -1,3 +1,4 @@
+import {atender} from './privado/api.mjs';
 import manifest from './out/manifest.json';
 const {routes,headers,redirects}=manifest;
 const vary='Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url';
@@ -5,7 +6,7 @@ function err(status){
  const headers={'cache-control':'private, no-store','x-robots-tag':'noindex'};
  if(status===405)headers.allow='GET, HEAD';
  if(status===503)headers['retry-after']='3600';
- const message=status===503?'Servicio en pausa. Solo hay lectura del catálogo en /datos/fuentes.':status===405?'Solo lectura. No se guardó ni envió nada.':'Recurso no disponible.';
+ const message=status===503?'Servicio no disponible. Consulta el catálogo en /datos/fuentes.':status===405?'Solo lectura. No se guardó ni envió nada.':'Recurso no disponible.';
  return Response.json({error:message,status},{status,headers});
 }
 const redirect=(url,status)=>new Response(null,{status,headers:{location:url,'cache-control':'no-store'}});
@@ -24,6 +25,12 @@ async function asset(env,key,req){
  return new Response(r.body,{status:r.status,headers:out});
 }
 async function route(req,env,u){
+ if(u.host==='omona.tech'&&['/datos/v1/buscar','/datos/v1/empresa','/datos/mcp'].includes(u.pathname)){
+  if(u.pathname==='/datos/mcp'&&req.method!=='POST')return err(405);
+  const ip=req.headers.get('cf-connecting-ip');if(!ip||!env.CUPO_EMPRESAS)return err(503);
+  if(!(await env.CUPO_EMPRESAS.limit({key:ip})).success)return Response.json({error:'Límite temporal.'},{status:429,headers:{'retry-after':'60'}});
+  return atender(req,env,u);
+ }
  if(!readOnly(req))return err(405);
  const raw=u.pathname;
  if(u.host==='www.omona.tech'||u.protocol!=='https:'){

@@ -4,6 +4,7 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "preview_urls": false,
+  "ratelimits": [{"name":"CUPO_EMPRESAS","namespace_id":"18122026","simple":{"limit":180,"period":60}}],
   "version_metadata": {
     "binding": "VERSION"
   },

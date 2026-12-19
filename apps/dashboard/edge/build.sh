@@ -9,4 +9,5 @@ node edge/pack.mjs
 unset NODE_OPTIONS
 node -r tsx/cjs edge/derive.cjs
 node edge/check.mjs
+cp edge/privado/indice.bin edge/out/assets/indice.bin
 edge/node_modules/.bin/wrangler deploy --dry-run --config edge/wrangler.jsonc

@@ -37,7 +37,7 @@ for(const p of ['/?a=1','/blog?x=%2B','/datos','/datos/v1/fuentes','/sitemap.xml
 }
 assert.match(await (await publicGet('/robots.txt')).text(),/Allow: \//);
 assert.equal((await publicGet('/login')).status,503);
-assert.equal((await publicGet('/datos/mcp')).status,503);
+assert.equal((await publicGet('/datos/mcp')).status,405);
 assert.equal((await publicGet('/datos/v1/sectur-datatur/ocupacion_hotelera')).status,503);
 assert.equal((await publicGet('/datos',{method:'HEAD'})).body,null);
 const links=new Set();let htmlCount=0;
