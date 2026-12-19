@@ -9,7 +9,7 @@ export function Establecimientos(){
  async function consulta(form:HTMLFormElement,cursor?:string){
   const params=new URLSearchParams();
   for(const [k,v] of Array.from(new FormData(form).entries()))if(v)params.set(k,String(v));
-  if(params.get('corte')==='detalle'){params.delete('corte');params.set('seleccion','detalle')}
+  const grupo=params.get('corte');if(grupo==='detalle'||grupo==='formas'){params.delete('corte');params.set('seleccion',grupo)}
   if(params.has('clee')){params.delete('entidad');params.delete('scian')}
   if(cursor)params.set('cursor',cursor);
   cargando(true);informar('Consultando…');set(undefined);
@@ -26,6 +26,7 @@ export function Establecimientos(){
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">
     <label>Corte del DENUE<select className="block border p-2" name="corte">
      <option value="">Noviembre 2026</option>
+     <option value="formas">Nov. 2026 · rurales y financieras</option>
      <option value="detalle">Nov. 2026 · adicional</option>
      <option value="2025-05-22">Mayo 2025 · histórico</option>
      <option value="2024-11-26">Noviembre 2024 · histórico</option>
