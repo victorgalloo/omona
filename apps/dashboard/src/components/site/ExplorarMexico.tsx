@@ -4,6 +4,7 @@ import { Srft } from './Srft';
 import { Gas } from './Gas';
 import { Reservas } from './Reservas';
 import { Concesiones } from './Concesiones';
+import { Matrices } from './Matrices';
 import { Actos } from './Actos';
 import { Pozos } from './Pozos';
 import { Zapopan } from './Zapopan';
@@ -56,6 +57,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Reservas />
         <Concesiones />
         <Actos />
+        <Matrices />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
