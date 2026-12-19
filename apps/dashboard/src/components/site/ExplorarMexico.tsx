@@ -1,3 +1,4 @@
+import { Zapopan } from './Zapopan';
 import { Usdot } from './Usdot';
 import { Plantas } from './Plantas';
 import { Estimulos } from './Estimulos';
@@ -38,6 +39,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Estimulos />
         <Plantas />
         <Usdot />
+        <Zapopan />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
