@@ -52,6 +52,14 @@ for(const [ent,n,hash] of JSON.parse(srft)){
  assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
  assert.equal(rows.length,n);assert(rows.every(row=>row.length===6&&row[1]===ent));expected.add(name);
 }
+const srft23=read('srft23.bin');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'srft23','${sha(srft23)}')`));
+expected.add('srft23.bin');
+for(const [ent,n,hash] of JSON.parse(srft23)){
+ assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin', buf=read(name);
+ assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
+ assert.equal(rows.length,n);assert(rows.every(row=>row.length===6&&row[1]===ent&&row[3]===2023));expected.add(name);
+}
 for(const [,,,hash] of JSON.parse(plants).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
