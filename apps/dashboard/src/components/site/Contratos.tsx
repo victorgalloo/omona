@@ -1,9 +1,9 @@
 "use client";
 import {useState} from 'react';
 
-type Datos={filas:{rfc:string;contrato:string;firma?:string;fecha?:string;ocid?:string}[];fuente:string;url:string;corte:string;nota:string;licencia_url:string;siguiente:number|null;total:number};
+type Datos={filas:{rfc:string;contrato:string;firma?:string;fecha?:string;ocid?:string}[];fuente:string;url:string;corte:string;nota:string;licencia:string;licencia_url:string;siguiente:number|null;total:number};
 export function Contratos(){
- const [puebla,cambiar]=useState(false);
+ const [sinOCID,cambiar]=useState(false);
  const [data,set]=useState<Datos>();
  const [mensaje,msg]=useState('');
  const [busy,wait]=useState(false);
@@ -22,13 +22,13 @@ export function Contratos(){
   <p className="my-3">Elige una fuente. Puedes dejar los filtros vacíos o buscar por claves exactas. No ingreses datos personales.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void consultar(e.currentTarget)}}>
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">
-    <label className="min-w-0">Fuente<select name="fuente" onChange={e=>cambiar(['pad','pli'].includes(e.target.value))} className="block max-w-full border p-2"><option value="gdl">Guadalajara · 2023–2025</option><option value="nl">Movilidad NL · 2016–2023</option><option value="pad">Puebla · Adjudicación directa</option><option value="pli">Puebla · Licitación e invitación</option></select></label>
-    {(puebla?['rfc','contrato']:['rfc','contrato','ocid']).map(k=><label key={k} className="min-w-0">{k==='rfc'?'RFC de persona moral':k==='ocid'?'Proceso (OCID)':'Número de contrato'}<input className="block w-full border p-2" name={k} maxLength={k==='rfc'?12:80}/></label>)}
+    <label className="min-w-0">Fuente<select name="fuente" onChange={e=>cambiar(['pad','pli','cov'].includes(e.target.value))} className="block max-w-full border p-2"><option value="gdl">Guadalajara · 2023–2025</option><option value="nl">Movilidad NL · 2016–2023</option><option value="pad">Puebla · Adjudicación directa</option><option value="pli">Puebla · Licitación e invitación</option><option value="cov">CDMX · COVID-19 · 2020</option></select></label>
+    {(sinOCID?['rfc','contrato']:['rfc','contrato','ocid']).map(k=><label key={k} className="min-w-0">{k==='rfc'?'RFC de persona moral':k==='ocid'?'Proceso (OCID)':'Número de contrato'}<input className="block w-full border p-2" name={k} maxLength={k==='rfc'?12:80}/></label>)}
     <button className="bg-black p-3 text-white">Ver contratos</button>
    </fieldset>
    <p role="status" className="my-3">{mensaje}</p>
-   {data&&<><p><a className="underline" href={data.url}>{data.fuente}</a> · Consulta {data.corte} · <a className="underline" href={data.licencia_url}>Libre Uso MX</a>. {data.nota}</p>
-    <ul>{data.filas.map(f=><li className="border-b py-2 [overflow-wrap:anywhere]" key={f.contrato}>{f.contrato} · RFC {f.rfc} · {f.fecha?`Fecha del contrato ${f.fecha}`:`Firma ${f.firma} · ${f.ocid}`}</li>)}</ul>
+   {data&&<><p><a className="underline" href={data.url}>{data.fuente}</a> · Consulta {data.corte} · <a className="underline" href={data.licencia_url}>{data.licencia}</a>. {data.nota}</p>
+    <ul>{data.filas.map(f=><li className="border-b py-2 [overflow-wrap:anywhere]" key={f.contrato}>{f.contrato} · RFC {f.rfc} · {f.fecha?`${data.licencia==='CC BY 4.0'?'Adjudicación':'Fecha del contrato'} ${f.fecha}`:`Firma ${f.firma} · ${f.ocid}`}</li>)}</ul>
     {data.siguiente&&<button type="button" className="py-3 underline" onClick={e=>void consultar(e.currentTarget.form!,data.siguiente!)}>Siguientes contratos →</button>}</>}
   </form>
  </details>
