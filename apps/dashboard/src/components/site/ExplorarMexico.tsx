@@ -1,6 +1,7 @@
 import { Cgtma } from './Cgtma';
 import { Seduvi } from './Seduvi';
 import { Srft } from './Srft';
+import { Pozos } from './Pozos';
 import { Zapopan } from './Zapopan';
 import { Usdot } from './Usdot';
 import { Plantas } from './Plantas';
@@ -46,6 +47,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Cgtma />
         <Seduvi />
         <Srft />
+        <Pozos />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />
