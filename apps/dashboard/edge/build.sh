@@ -80,8 +80,8 @@ const actos=read('actos.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'actos','${sha(actos)}')`));
 assert.equal(JSON.parse(actos).length,1425);
 expected.add('actos.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`const sello=seleccion==='formas'?'${sha(read('formas.bin'))}':'${sha(read('detalle.bin'))}'`));
-for(const [archivo,cantidad] of [['detalle.bin',77553],['formas.bin',861]]){
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`const sello=seleccion==='sociedades'?'${sha(read('sociedades.bin'))}':seleccion==='formas'?'${sha(read('formas.bin'))}':'${sha(read('detalle.bin'))}'`));
+for(const [archivo,cantidad] of [['detalle.bin',77553],['formas.bin',861],['sociedades.bin',1577]]){
  const {entidades,total}=JSON.parse(read(archivo));
  assert.equal(Object.keys(entidades).length,32);
  expected.add(archivo);let n=0;
