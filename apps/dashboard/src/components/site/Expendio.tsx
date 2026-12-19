@@ -12,7 +12,7 @@ export function Expendio(){
  }
  return <details id="expendio" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Consultar permisos de expendio de gas LP →</summary>
-  <p className="my-3">Consulta la fecha en que se otorgó cada permiso de expendio en estación de servicio. No demuestra que siga vigente.</p>
+  <p className="my-3">Consulta la fecha en que se otorgó cada permiso de expendio de gas LP (ES, AUT y BOD). No demuestra que siga vigente.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>
   {data&&<><p><a href={data.fuente_url} className="underline">{data.fuente}</a> · {data.corte} · <a href={data.licencia_url} className="underline">{data.licencia}</a></p><p>{data.aviso}</p>
