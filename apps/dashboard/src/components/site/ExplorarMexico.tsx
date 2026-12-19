@@ -1,3 +1,4 @@
+import { Establecimientos } from './Establecimientos';
 import { Directorio } from './Directorio';
 import { ConsultaMexico } from './ConsultaMexico';
 
@@ -24,6 +25,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
           Busca por nombre o RFC. Abre una empresa para ver sus fuentes y fechas de corte.
         </p>
         <Directorio />
+        <Establecimientos />
       </section>
       <div id="mapa-mx">
         <ConsultaMexico />

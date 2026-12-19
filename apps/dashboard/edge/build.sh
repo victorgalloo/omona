@@ -10,4 +10,5 @@ unset NODE_OPTIONS
 node -r tsx/cjs edge/derive.cjs
 node edge/check.mjs
 cp edge/privado/indice.bin edge/out/assets/indice.bin
+if [ -d edge/privado/bloques ]; then cp edge/privado/bloques/*.bin edge/out/assets/; fi
 edge/node_modules/.bin/wrangler deploy --dry-run --config edge/wrangler.jsonc
