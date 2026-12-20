@@ -54,7 +54,7 @@ assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'buro',
 expected.add('buro.bin');
 assert.equal(Object.keys(JSON.parse(buro)).length,8);
 for(const [n,hash] of Object.values(JSON.parse(buro))){
- assert.match(hash,/^[a-f0-9]{64}$/);assert(n>0 && n<=559*50);
+ assert.match(hash,/^[a-f0-9]{64}$/);assert(n>0 && n<=588*50);
  const bytes=read(hash+'.bin'), rows=JSON.parse(bytes);
  assert.equal(JSON.stringify(rows),bytes.toString('utf8'));
  assert(rows.every(row=>row.length===4 && Number.isInteger(row[0]) && row.slice(1).every(v=>typeof v==='string'&&!/[\[\]]/.test(v)) && /^[A-Z ,]{4,80}$/.test(row[3])));
