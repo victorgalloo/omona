@@ -27,7 +27,7 @@ export function Precios(){
   <p className="my-3">Busca un permiso exacto o recorre los bloques. La fecha indica cuándo aparece por primera vez cada precio en la selección, no cuánto costaba el combustible ese día en todas las estaciones.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-4">
-    <label className="min-w-0">Estaciones<select className={cls} name="seleccion" onChange={e=>limitar(e.target.value==='complemento'?37:e.target.value?4:921)}><option value="">Selección principal</option><option value="adicional">72 permisos adicionales</option><option value="complemento">581 permisos complementarios</option></select></label>
+    <label className="min-w-0">Estaciones<select className={cls} name="seleccion" onChange={e=>limitar(e.target.value==='complemento'?38:e.target.value?4:921)}><option value="">Selección principal</option><option value="adicional">72 permisos adicionales</option><option value="complemento">581 permisos complementarios</option></select></label>
     <label className="min-w-0">Permiso<input className={cls} name="permiso" maxLength={32} onChange={e=>change(!!e.target.value)} /></label>
     <label className="min-w-0">Bloque (1 a {limite})<input className={cls} type="number" min="1" key={limite} max={limite} name="bloque" disabled={exact} defaultValue="1" /></label>
     <label className="min-w-0">Producto<select className={cls} name="producto"><option value="">Todos</option>{['Regular','Premium','Diésel Automotriz','DUBA','Diésel Agrícola_Marino'].map(k=><option key={k}>{k}</option>)}</select></label>
