@@ -1,23 +1,11 @@
-import { ExplorarMexico } from '@/components/site/ExplorarMexico';
 import type { Metadata } from 'next';
-import { LandingNav } from '@/components/landing/LandingNav';
-import { TiraMarcas, Heroe, Cifras, Operamos, Cierre, Profundo } from '@/components/site/Home';
-import { PORTADA_DESC, PORTADA_TITLE } from '@/lib/portada';
-import { servicioIA } from '@/lib/servicioIA';
-import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
-import { HomeFooter } from '@/components/home/HomeFooter';
-import { BandaEquipo } from '@/components/site/BandaEquipo';
+import { Logo } from '@/components/shared/Logo';
+import { Operamos } from '@/components/site/Home';
 import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
-import ossData from '../../data/oss/oss.json';
-import nowData from '../../data/now/now.json';
-
-/**
- * Título y descripción de la portada de ciberseguridad (12-dic-2026): los literales de `.encargo/textos.md`, como
- * constantes en lib/portada.ts. La marca va en `siteName` y en el JSON-LD.
- */
-const TITLE = PORTADA_TITLE;
-const DESC = PORTADA_DESC;
+import { BASE, ORG, PERSON } from '@/lib/entidad';
+import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
+import { agenda } from '@/lib/oferta';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -42,97 +30,56 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * JSON-LD de la portada. La organización incluye areaServed US + MX y comparte @id con victorgallo.com sin exponer
- * razón social. Dos servicios: la revisión defensiva de seguridad (sin Offer: no hay precio
- * nuevo) y el de implementación de IA con sus planes (`servicioIA()`, mismo `@id` que su página de servicio).
- */
-const prs = (ossData as { prs: { title: string; url: string }[] }).prs;
-const jsonLdGraph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { ...ORG, description: ORG_DESC_ES },
-    PERSON,
-    {
-      '@type': 'Service',
-      '@id': `${BASE}/seguridad#servicio`,
-      name: 'Revisión defensiva de seguridad',
-      serviceType: 'Revisión defensiva de seguridad',
-      provider: { '@id': ORG_ID },
-      areaServed: [
-        { '@type': 'Country', name: 'United States', identifier: 'US' },
-        { '@type': 'Country', name: 'Mexico', identifier: 'MX' },
-      ],
-      url: `${BASE}/seguridad`,
-      inLanguage: 'es-US',
-    },
-    servicioIA(),
-    { '@type': 'WebSite', '@id': `${BASE}/#website`, name: 'Omona', url: BASE, inLanguage: 'es-US', publisher: { '@id': ORG_ID } },
-    {
-      '@type': 'WebPage',
-      '@id': `${BASE}/#page`,
-      name: TITLE,
-      description: DESC,
-      url: BASE,
-      inLanguage: 'es-US',
-      dateModified: (nowData as { updated: string }).updated,
-      isPartOf: { '@id': `${BASE}/#website` },
-      about: { '@id': PERSON['@id'] },
-      primaryImageOfPage: { '@type': 'ImageObject', url: `${BASE}/victor/victor-gallo.jpg`, width: 824, height: 1024 },
-      mainEntity: {
-        '@type': 'ItemList',
-        name: 'Pull requests de Victor Gallo a proyectos open source',
-        itemListElement: prs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: p.url })),
-      },
-      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#alcance-mx'] },
-    },
-  ],
-};
+const equipo = [
+  { nombre: 'Victor Jiménez Gallo', area: 'Ventas', tarea: 'Arma tu proceso de ventas y automatiza el seguimiento a cada prospecto.' },
+  { nombre: 'Juan José «Pepe» Cardona', area: 'Infraestructura de datos', tarea: 'Conecta tus fuentes de datos para que tu equipo las consulte en un solo lugar.' },
+  { nombre: 'Iván Juárez', area: 'Marketing', tarea: 'Diseña la identidad de tu marca y crea campañas digitales.', url: 'https://www.astranexgen.com/' },
+];
 
-/**
- * ══ LA PORTADA ══════════════════════════════════════════════════
- * v10, 12-dic-2026 (sistema «Trama»). Victor: «Necesito el giro a ciberseguridad Pepe y yo de protagonistas junto con
- * las credenciales» · «Quita el branding actual y migrarlo a esto nuevo». Orden (cada sección con `data-seccion`):
- *   menú →
- *   a. heroe          (corrida 7) banda negra: h2 tras el buscador, la videollamada gratis y el David
- *                     en partículas (GATHER) de arte principal; al pie, la franja «protagonistas» (`EquipoFranja`):
- *                     Victor y Pepe con retrato, mismo tamaño
- *   c. credenciales   la ficha de Victor, sus credenciales, de dónde viene el equipo y lo ya probado (lavanda)
- *      marcas         la tira de logos con su aviso, aparte, en papel
- *      profundo       (corrida 6) «Empleados digitales que llegan tan profundo como tú quieras.» con el iceberg, a
- *                     sangre: cielo blanco, mar negro; en el mar, «Lo que ya operamos» (#operamos) y botón a #todo
- *   d. pasos          (corrida 12) cuatro carteles de la oferta para startups, la prueba y el verificador gratis
- *                     (#pasos, #verificador)
- *   e. cifras         por qué ahora, en noche
- *   f. operamos       (sin encabezado: vive en el mar del iceberg) planes (#planes), todo lo que ya funciona (#todo),
- *                     el investigador (#investigar) y el plegado
- *                     «Cómo trabajan, paso a paso» con la portada anterior (caso, faro, pestañas, prueba, para quién,
- *                     método y la idea)
- *   g. cierre         el lema en la banda eléctrica y un botón al campo
- *   → pie
- * (El héroe de IA, `Hero()`, y los tres productos `HeroProductos` siguen en el repo; ya no se montan aquí.)
- */
 export default function LandingPage() {
   return (
-    <div className="md min-h-screen bg-paper text-obsidian">
-      <JsonLd data={jsonLdGraph} />
-      {/* La autorización en línea y su enlace corresponden al paso 2, no a la primera visita. */}
-      <LandingNav portada />
-      {/* Espacio constante entre secciones de la portada: 72 px en celular, 112 px en escritorio. Entre dos secciones del
-          mismo fondo, la de abajo pone la separación entera; donde cambia el fondo, cada lado pone la mitad
-          (`calc(var(--section-gap)/2)`): el contenido de una sección queda siempre a una separación del de la otra. */}
-      <main className="[--section-gap:72px] lg:[--section-gap:112px]">
-        <ExplorarMexico portada />
-        <Heroe />
-        <BandaEquipo />
-        <TiraMarcas aviso />
-        <Profundo />
-        <Pasos verificador="verificador" />
-        <Cifras />
-        <Operamos />
-        <Cierre />
+    <div className="bg-white text-black [--section-gap:72px]">
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ ...ORG, description: DESC }, PERSON] }} />
+      <header className="mx-auto flex max-w-[1300px] items-center justify-between px-5 py-4 md:px-12">
+        <a href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-electrico"><Logo />omona</a>
+        <nav className="flex gap-4 font-medium"><a href="/datos">Datos MX</a><a href="/blog">Blog</a></nav>
+      </header>
+      <main id="heroe">
+        <div className="mx-auto max-w-[1300px] px-5 pb-8 pt-4 md:px-12 md:pt-10">
+          <h1 className="max-w-[24ch] text-balance text-[clamp(2.1rem,5.4vw,5rem)] font-extrabold !leading-[1.01] !tracking-[-0.055em]">{TITULAR_EQUIPO}</h1>
+          <h2 className="mb-6 mt-4 text-[clamp(1.45rem,3vw,2.6rem)] font-bold leading-tight tracking-tight text-electrico md:mb-10">{PRODUCTO}</h2>
+          <ol className="grid gap-x-8 md:grid-cols-3">
+            {equipo.map(({ nombre, area, tarea, url }) => (
+              <li key={area} className="border-t-2 border-black py-3 md:py-5">
+                <h3 className="text-xl font-bold tracking-tight lg:text-2xl">
+                  {url ? <a href={url} className="underline decoration-electrico underline-offset-4">{nombre}</a> : nombre}
+                </h3>
+                <p className="font-semibold text-electrico">{area}</p>
+                <p className="mt-1 max-w-[40ch] text-base leading-snug lg:text-lg">{tarea}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <section className="bg-black text-white">
+          <div className="mx-auto grid max-w-[1300px] items-center gap-6 px-5 py-8 md:grid-cols-[1fr_auto] md:px-12">
+            <div className="max-w-[65ch] text-lg leading-snug">
+              <p><strong>¿Necesitas más manos?</strong> Sumamos a nuestros aliados: setters, closers, ingenieros de datos, diseñadores gráficos, fotógrafos y videógrafos.</p>
+              <p className="mt-3">Antes de entregar, probamos el recorrido completo, del anuncio a la cita.</p>
+              <p className="mt-4 text-base">Omona cuenta con el apoyo de AWS for Startups y de NVIDIA Inception. 🚀🔥</p>
+            </div>
+            <a className="inline-flex min-h-14 items-center justify-center bg-electrico px-6 font-bold text-white hover:underline focus-visible:outline-white" href={agenda('equipo')}>Agenda tu videollamada</a>
+          </div>
+        </section>
+        <nav aria-label="Recursos" className="flex flex-wrap justify-center gap-x-6 gap-y-3 px-5 py-6">
+          <a href="/datos" id="empresas">Directorio de empresas</a><a href="/datos#mapa-mx" id="mapa-mx">Mapa de México</a>
+          <a href="/seguridad">Seguridad</a><a href="/comercial-ia">Agentes</a><a href="/privacidad">Privacidad</a>
+        </nav>
+        <details className="border-t border-black">
+          <summary className="cursor-pointer py-4 text-center font-semibold">Herramientas y planes</summary>
+          <Pasos verificador="verificador" />
+          <Operamos />
+        </details>
       </main>
-      <HomeFooter trasBanda />
     </div>
   );
 }

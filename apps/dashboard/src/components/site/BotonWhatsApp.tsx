@@ -20,7 +20,7 @@ const esPrivada = (ruta: string) => PRIVADAS.some((p) => ruta === p || ruta.star
 
 export function BotonWhatsApp() {
   const pathname = usePathname() || '/';
-  if (esPrivada(pathname)) return null;
+  if (pathname === '/' || esPrivada(pathname)) return null;
 
   const en = esIngles(pathname);
   const rotulo = en ? 'Chat on WhatsApp' : 'Escríbeme por WhatsApp';

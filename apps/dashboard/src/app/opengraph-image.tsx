@@ -1,11 +1,10 @@
-import { metadatosImagen, ogPortada } from '@/lib/og';
+import { ogCard, OG_SIZE } from '@/lib/og';
+import { TITULAR_EQUIPO, PRODUCTO, versionImagen } from '@/lib/portada';
 
-/**
- * Imagen al compartir el dominio: la tarjeta de la portada, dibujada con
- * lib/portada.ts y con la versión en la URL. Se actualiza sola; no lleva texto propio.
- */
-export const generateImageMetadata = metadatosImagen;
+export function generateImageMetadata() {
+  return [{ id: versionImagen(), alt: `${TITULAR_EQUIPO} ${PRODUCTO}`, size: OG_SIZE, contentType: 'image/png' }];
+}
 
 export default function Image() {
-  return ogPortada();
+  return ogCard({ eyebrow: 'Ventas · Infraestructura de datos · Marketing', title: TITULAR_EQUIPO, footer: PRODUCTO });
 }
