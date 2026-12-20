@@ -70,7 +70,7 @@ for(const [,,,hash] of JSON.parse(extraPrices).blocks){
 const complementPrices=read('complemento.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'complemento','${sha(complementPrices)}')`));
 expected.add('complemento.bin');
-assert.equal(JSON.parse(complementPrices).blocks.length,27);
+assert.equal(JSON.parse(complementPrices).blocks.length,37);
 for(const [,,,hash] of JSON.parse(complementPrices).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
