@@ -5,7 +5,7 @@ import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
 import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
-import { agenda } from '@/lib/oferta';
+import { GenioDatos, GenioMarketing, GenioVentas } from '@/components/site/TresGenios';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -48,49 +48,9 @@ export default function LandingPage() {
             <a href="#marketing" className="hover:underline">Astra NexGen — Marketing ↓</a>
           </nav>
         </div>
-        <section id="ventas" className="bg-[#efeaff] text-[#240951]">
-          <div className="mx-auto grid max-w-[1300px] items-center gap-6 px-5 py-10 md:px-12 lg:grid-cols-2 lg:py-16">
-            <div>
-              <p className="font-bold">Victor Jiménez Gallo · Ventas</p>
-              <h3 className="my-4 text-[clamp(2rem,4.4vw,4rem)] font-extrabold uppercase !leading-none tracking-tighter">¿Qué frena<br />la venta?</h3>
-              <p className="max-w-[40ch] text-lg">Arma tu proceso de ventas y automatiza el seguimiento a cada prospecto.</p>
-            </div>
-            <figure className="rounded-3xl bg-white p-5 sm:p-8">
-              <figcaption className="flex items-center gap-4 font-bold text-[#5921b3]">Llamada de ejemplo
-                <span aria-hidden="true" className="flex h-10 flex-1 items-center gap-1">
-                  {[8,14,26,12,6,18,30,38,20,10,6,16,22,10,16,28,12,6,10,18,8].map((height,i) => (
-                    <span key={i} style={{height}} className="max-w-2 flex-1 rounded-full bg-[#8453ee]" />
-                  ))}
-                </span>
-              </figcaption>
-              <p className="my-3 text-lg"><b>Cliente:</b> Me interesa, pero <mark className="bg-[#ffdda7] text-inherit">lo aprueba Finanzas.</mark></p>
-              <p className="text-lg"><b>Victor:</b> ¿Revisamos la propuesta con ellos el martes?</p>
-              <p className="mt-3 text-lg"><b>Cliente:</b> Sí, mándame la invitación.</p>
-              <p className="mt-5 border-t border-[#d3c1ff] pt-4"><b>Siguiente paso:</b> Victor invita a Finanzas.</p>
-            </figure>
-          </div>
-        </section>
-        <section id="datos" className="bg-[#101312] text-white">
-          <div className="mx-auto max-w-[1300px] px-5 py-10 md:px-12 lg:py-16">
-            <p className="font-medium text-[#72ecb5]">Juan José «Pepe» Cardona · Infraestructura de datos</p>
-            <h3 className="my-4 text-[clamp(2rem,4vw,3.6rem)] font-medium !leading-[1.06] tracking-tighter">De fuentes dispersas<br /><span className="text-[#58e3a4]">a una ficha por cliente.</span></h3>
-            <p className="text-lg">Conecta tus fuentes de datos para que tu equipo las consulte en un solo lugar.</p>
-            <ol aria-label="Ejemplo de integración" className="mt-7 grid items-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
-              <li className="rounded-lg border border-[#52615a] bg-[#191e1b] p-4"><span className="block font-mono text-[#72ecb5]">Fuentes</span>Formularios + pagos</li>
-              <li aria-hidden="true" className="justify-self-center px-4 text-2xl text-[#72ecb5]"><span className="block rotate-90 sm:rotate-0">→</span></li>
-              <li className="rounded-lg border border-[#58e3a4] bg-[#143125] p-4"><span className="block font-mono text-[#72ecb5]">Base de datos</span>Clientes por correo</li>
-              <li aria-hidden="true" className="justify-self-center px-4 text-2xl text-[#72ecb5]"><span className="block rotate-90 sm:rotate-0">→</span></li>
-              <li className="rounded-lg border border-[#52615a] bg-[#191e1b] p-4"><span className="block font-mono text-[#72ecb5]">Tu producto</span>Ficha con historial de pagos</li>
-            </ol>
-          </div>
-        </section>
-        <section id="marketing" className="px-5 py-10 text-center text-[#131628] lg:py-16">
-          <p className="font-bold">Iván Juárez · <a className="underline underline-offset-4" href="https://www.astranexgen.com/">Astra NexGen</a> · Marketing</p>
-          <h3 className="mx-auto my-4 text-[clamp(1.95rem,5vw,4.6rem)] font-black uppercase !leading-none tracking-tighter">¿Muchos clics<br /><span className="text-[#6500dc]">y pocas citas?</span></h3>
-          <p className="text-lg">Diseña la identidad de tu marca y crea campañas digitales.</p>
-          <p className="mx-auto mt-5 max-w-[44ch] text-xl font-bold">Trae tu anuncio. Te mostramos qué cambiaríamos en la oferta para que te pidan una demo.</p>
-          <a className="mt-6 inline-flex min-h-14 items-center justify-center rounded-md bg-[#6500dc] px-5 font-bold text-white hover:underline" href={agenda('equipo')}>Hablemos de tu startup</a>
-        </section>
+        <GenioVentas />
+        <GenioDatos />
+        <GenioMarketing />
         <section className="bg-black text-white">
           <div className="mx-auto max-w-[950px] px-5 py-8 text-center text-lg">
             <p><strong>¿Necesitas más manos?</strong> Tenemos aliados: setters, closers, ingenieros de datos, diseñadores gráficos, fotógrafos y videógrafos.</p>
