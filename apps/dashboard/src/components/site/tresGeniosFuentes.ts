@@ -1,7 +1,7 @@
 import localFont from 'next/font/local';
 
 /**
- * Letras de las tres secciones de equipo de la portada. Las tres son OFL (licencias en `src/app/fonts/`), recorte
+ * Letras de Datos y Marketing en la portada (Ventas usa Geist, la del sitio). Las dos son OFL (licencias en `src/app/fonts/`), recorte
  * latino y variables donde hace falta. Sin precarga: ninguna se ve en la primera pantalla.
  * Los rótulos técnicos usan Geist Mono, que el sitio ya carga.
  */
@@ -21,14 +21,4 @@ export const manrope = localFont({
   preload: false,
   variable: '--letra-manrope',
   fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
-});
-
-export const garamond = localFont({
-  src: '../../app/fonts/EBGaramond-latin.woff2',
-  weight: '400',
-  display: 'swap',
-  preload: false,
-  variable: '--letra-garamond',
-  adjustFontFallback: 'Times New Roman',
-  fallback: ['Iowan Old Style', 'Georgia', 'serif'],
 });

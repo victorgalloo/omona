@@ -1,34 +1,47 @@
+import { Logo } from '@/components/shared/Logo';
 import { agenda } from '@/lib/oferta';
+import { AlEntrar } from './AlEntrar';
 import { Collage, DibujoBase, DibujoFicha, DibujoFuentes } from './TresGeniosDibujos';
-import { garamond, inter, manrope } from './tresGeniosFuentes';
+import { inter, manrope } from './tresGeniosFuentes';
 import s from './TresGenios.module.css';
 
-/** Alturas del audio de la llamada; el tramo de la objeción va en el acento. */
-const ONDA = [8, 14, 22, 12, 6, 16, 26, 18, 9, 20, 30, 36, 24, 34, 28, 14, 8, 5, 12, 22, 16, 28, 20, 10, 6, 14, 24, 32, 18, 26, 12, 7, 5, 10, 18, 26, 14, 20, 9, 6, 12, 8];
-const OBJECION = [9, 15];
+/** Lo que el agente deja resuelto después de la llamada, y de dónde sacó cada dato. */
+const SEGUIMIENTO = [
+  ['Quién aprueba:', 'Finanzas', 'De la llamada'],
+  ['Fecha acordada:', 'martes', 'De la llamada'],
+  ['Qué revisan:', 'la propuesta', 'Del CRM'],
+];
 
-/** Ventas: papel cálido, titular sin gritar y la llamada dentro de una ventana de producto. */
+/** Ventas: el relato a la izquierda y, a la derecha, el seguimiento ya hecho que solo espera el visto bueno. */
 export function GenioVentas() {
   return (
-    <section id="ventas" className={`${s.ventas} ${inter.variable} ${garamond.variable}`}>
-      <div className={`${s.marco} ${s.columnas}`}>
-        <div>
-          <p className={s.autor}>Victor Jiménez Gallo · Ventas</p>
-          <h3>¿Qué frena<br />la venta?</h3>
-          <p className={s.apoyo}>Arma tu proceso de ventas y automatiza el seguimiento a cada prospecto.</p>
+    <section id="ventas" className={s.ventas}>
+      <div className={s.marco}>
+        <div className={s.ficha}>
+          <div className={s.relato}>
+            <p className={s.autor}>Victor Jiménez Gallo · Ventas</p>
+            <h3>Escala<br />tu startup.</h3>
+            <p className={s.apoyo}>Que cada «me interesa» tenga fecha para la siguiente reunión. Victor arma tu proceso de ventas, define el siguiente paso con cada prospecto y pone agentes de IA a dar el seguimiento.</p>
+          </div>
+          <AlEntrar className={s.prueba}>
+            <div className={s.panel}>
+              <figcaption>Seguimiento · llamada de ejemplo</figcaption>
+              <ul>
+                {SEGUIMIENTO.map(([dato, valor, origen]) => (
+                  <li key={dato}>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className={s.palomita}><circle cx="10" cy="10" r="10" /><path d="m5.8 10.4 2.8 2.8 5.6-6" pathLength="1" /></svg>
+                    <span className={s.dato}>{dato} <b>{valor}</b></span>{' '}
+                    <span className={s.origen}>{origen}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={s.aviso}>
+              <span className={s.avatar}><Logo size={26} /></span>
+              <p><b>Agente de seguimiento</b> <span>La invitación para Finanzas está lista.</span> Tú das el visto bueno.</p>
+            </div>
+          </AlEntrar>
         </div>
-        <figure className={s.ventana}>
-          <figcaption><span aria-hidden="true" className={s.puntos}><i /><i /><i /></span>Llamada de ejemplo</figcaption>
-          <div aria-hidden="true" className={s.onda}>
-            {ONDA.map((height, i) => <i key={i} style={{ height }} className={i >= OBJECION[0] && i <= OBJECION[1] ? s.freno : undefined} />)}
-          </div>
-          <div className={s.dialogo}>
-            <p><b>Cliente:</b> Me interesa, pero <mark>lo aprueba Finanzas.</mark></p>
-            <p><b>Victor:</b> ¿Revisamos la propuesta con ellos el martes?</p>
-            <p><b>Cliente:</b> Sí, mándame la invitación.</p>
-          </div>
-          <p className={s.paso}><b>Siguiente paso:</b> Victor invita a Finanzas.</p>
-        </figure>
       </div>
     </section>
   );

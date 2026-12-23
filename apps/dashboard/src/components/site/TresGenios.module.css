@@ -7,39 +7,82 @@
 
 /* ── Ventas ── */
 .ventas {
-  --papel: #f7f7f4; --hueso: #f2f1ed; --lino: #e6e5e0; --piedra: #cdcdc9; --tinta: #26251e; --brasa: #f54e00;
-  --mono: var(--font-geist-mono), ui-monospace, monospace;
-  background: var(--papel); color: var(--tinta);
-  font-family: var(--letra-inter), sans-serif; font-weight: 400;
+  --tinta: #0a0a0a; --apagada: #5e5e5a; --raya: #e6e5e1; --electrico: #1414e6;
+  background: #f8f8f6; color: var(--tinta);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; font-weight: 400;
 }
+.ventas b { font-weight: 700; }
+.ventas .marco { padding-inline: 12px; }
+.ficha { overflow: hidden; border-radius: 28px; background: #f0efeb; }
+.relato { padding: 32px 24px 0; }
 .ventas .autor { font-size: 16px; }
-.ventas h3 { margin-top: 24px; font-weight: 400; line-height: 1.08; letter-spacing: -0.03em; }
-.ventas .apoyo { max-width: 30ch; margin-top: 24px; font-family: var(--letra-garamond), serif; font-size: clamp(22px, 1.9vw, 26px); line-height: 1.35; text-wrap: pretty; }
-.columnas { display: grid; gap: 48px; align-items: center; }
-.ventana {
-  min-width: 0; overflow: hidden; border-radius: 4px; background: var(--hueso);
-  box-shadow: 0 28px 70px rgba(38, 37, 30, .14), 0 14px 32px rgba(38, 37, 30, .1), 0 0 0 1px rgba(38, 37, 30, .1);
+.ventas h3 { margin-top: 20px; font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
+.ventas .apoyo { max-width: 34ch; margin-top: 20px; font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+.prueba { min-width: 0; padding: 40px 0 32px 20px; }
+.panel {
+  padding: 20px 0 48px 16px; border-radius: 16px 0 0 16px; background: #fdfdfc;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, .05), 0 16px 40px rgba(10, 10, 10, .06);
 }
-.ventana figcaption { position: relative; padding: 11px 72px; border-bottom: 1px solid var(--piedra); text-align: center; font: 400 14px/20px var(--mono); }
-.puntos { position: absolute; left: 16px; top: 16px; display: flex; gap: 7px; }
-.puntos i { width: 10px; height: 10px; border-radius: 50%; background: var(--piedra); }
-.onda { display: flex; align-items: center; justify-content: space-between; height: 72px; padding-inline: 20px; border-bottom: 1px solid var(--piedra); }
-.onda i { width: 3px; border-radius: 1.5px; background: #a1a19f; }
-.onda .freno { background: var(--brasa); }
-.dialogo { display: grid; gap: 20px; padding: 28px 20px 32px; }
-.ventana b { font: 400 14px/1.45 var(--mono); }
-.dialogo b { display: block; margin-bottom: 2px; color: #65645d; }
-.ventana mark { background: none; color: inherit; text-decoration: underline 2px var(--brasa); text-underline-offset: 5px; }
-.paso { padding: 18px 20px; border-top: 1px solid var(--piedra); background: var(--lino); }
-.paso b { margin-right: 6px; }
+.panel figcaption { padding-right: 16px; color: var(--apagada); font-size: 16px; }
+.panel ul { margin-top: 8px; }
+.panel li { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; padding: 14px 16px 14px 0; }
+.panel li + li { border-top: 1px solid var(--raya); }
+.palomita { width: 20px; height: 20px; }
+.palomita circle { fill: var(--electrico); }
+.palomita path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.dato { min-width: 0; font-size: 17px; line-height: 1.3; }
+.dato b { display: block; }
+.origen { padding: 3px 8px; border: 1px solid #dcdbd6; border-radius: 6px; color: var(--apagada); font-size: 14px; line-height: 20px; white-space: nowrap; }
+.aviso {
+  position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; margin: -28px 16px 0 12px; padding: 16px;
+  border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(10, 10, 10, .06), 0 12px 32px rgba(10, 10, 10, .1);
+}
+.avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--electrico); color: #fff; }
+.aviso p { font-size: 16px; line-height: 1.4; }
+.aviso :is(b, p span) { display: block; }
+.aviso p span { color: var(--apagada); }
 @media (min-width: 640px) {
-  .onda { padding-inline: 28px; }
-  .dialogo { gap: 16px; padding: 32px 28px 40px; }
-  .dialogo p { padding-left: 104px; text-indent: -104px; }
-  .dialogo b { display: inline-block; width: 104px; margin: 0; text-indent: 0; }
-  .paso { padding-inline: 28px; }
+  .ventas .marco { padding-inline: 24px; }
+  .relato { padding: 48px 48px 0; }
+  .prueba { padding: 48px 0 48px 48px; }
+  .panel { padding-left: 28px; }
+  .panel figcaption, .panel li { padding-right: 28px; }
+  .panel li { gap: 12px; }
+  .dato { font-size: 18px; }
+  .dato b { display: inline; }
+  .aviso { width: 372px; margin: -28px 40px 0 auto; }
 }
-@media (min-width: 1000px) { .columnas { grid-template-columns: 5fr 7fr; gap: 64px; } }
+@media (min-width: 768px) { .ventas .marco { padding-inline: 48px; } }
+@media (min-width: 1000px) {
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; }
+  .relato { padding: 48px 0 48px 40px; }
+  .prueba { padding: 48px 0 48px 40px; }
+  .aviso { margin-right: 28px; }
+}
+@media (min-width: 1200px) {
+  .relato { padding: 56px 0 56px 56px; }
+  .prueba { padding: 56px 0 56px 64px; }
+  .aviso { margin-right: 40px; }
+}
+/* El seguimiento se completa fila por fila y al final avisa el agente. Una vez, 1.7 s. */
+[data-paso='espera'] :is(.palomita, .origen, .aviso) { opacity: 0; }
+/* Hasta que carga el script, espera; si no llega en 5 s, se completa solo. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .prueba:not([data-paso]) :is(.palomita, .origen, .aviso) { animation: ventas-respaldo .3s 5s both; }
+}
+@keyframes ventas-respaldo { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-paso='entra'] .palomita { animation: ventas-sella .3s cubic-bezier(.2, .8, .3, 1) var(--turno) both; }
+  [data-paso='entra'] .palomita path { animation: ventas-traza .25s ease-out calc(var(--turno) + .12s) both; }
+  [data-paso='entra'] .origen { animation: ventas-llega .3s ease-out calc(var(--turno) + .1s) both; }
+  [data-paso='entra'] .aviso { animation: ventas-llega .45s cubic-bezier(.2, .8, .3, 1) 1.25s both; }
+  .panel li { --turno: .1s; }
+  .panel li:nth-child(2) { --turno: .45s; }
+  .panel li:nth-child(3) { --turno: .8s; }
+}
+@keyframes ventas-sella { from { opacity: 0; scale: .5; } }
+@keyframes ventas-traza { from { stroke-dashoffset: 1; } }
+@keyframes ventas-llega { from { opacity: 0; translate: 0 10px; } }
 
 /* ── Datos ── */
 .datos {
