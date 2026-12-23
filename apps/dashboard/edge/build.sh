@@ -13,7 +13,10 @@ cp edge/privado/indice.bin edge/out/assets/indice.bin
 if [ -f edge/privado/bloques/establecimientos.bin ]; then
   node --input-type=module <<'JS'
 import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+import {RUTAS as retiradas} from './edge/retiradas.mjs';
 const dir='edge/privado/bloques/', read=n=>fs.readFileSync(dir+n), sha=b=>createHash('sha256').update(b).digest('hex');
+for(const r of retiradas)assert(!fs.existsSync(dir+r+'.bin'),'Fuente retirada con datos en edge/privado: '+r+'. Actualiza edge/privado antes de compilar.');
+assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes("from '../retiradas.mjs'"),'edge/privado/api.mjs es anterior al retiro: actualízalo antes de compilar.');
 const raw=read('establecimientos.bin');assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`const aprobado='${sha(raw)}'`));
 const expected=new Set(['establecimientos.bin','gdl.bin','nl.bin','pad.bin','pli.bin','cov.bin','estimulos.bin']);
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'estimulos','${sha(read('estimulos.bin'))}'`));
@@ -29,18 +32,6 @@ for(const k of ['historico','transporte','almacenamiento']){
 for(const [,,,hash] of JSON.parse(prices).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);
 }
-const ambiental=read('ambiental.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'ambiental','${sha(ambiental)}')`));
-assert.equal(JSON.parse(ambiental).length,151);
-expected.add('ambiental.bin');
-const prosoft=read('prosoft.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'prosoft','${sha(prosoft)}')`));
-assert.equal(JSON.parse(prosoft).length,617);
-expected.add('prosoft.bin');
-const siem=read('siem.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'siem','${sha(siem)}')`));
-assert.equal(JSON.parse(siem).length,3666);
-expected.add('siem.bin');
 const expendio=read('expendio.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'expendio','${sha(expendio)}')`));
 assert.equal(JSON.parse(expendio).length,3364);
@@ -106,18 +97,6 @@ for(const [ent,n,hash] of JSON.parse(srft23)){
  assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
  assert.equal(rows.length,n);assert(rows.every(row=>row.length===6&&row[1]===ent&&row[3]===2023));expected.add(name);
 }
-const pozos=read('pozos.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'pozos','${sha(pozos)}')`));
-expected.add('pozos.bin');
-for(const [,n,hash] of JSON.parse(pozos)){
- assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin', buf=read(name);
- assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
- assert.equal(rows.length,n);assert(rows.every(row=>row.length===5&&row[2].length===5));expected.add(name);
-}
-const reservas=read('reservas.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'reservas','${sha(reservas)}')`));
-assert.equal(JSON.parse(reservas).length,461);
-expected.add('reservas.bin');
 const crt=read('crt.bin');
 assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'crt','${sha(crt)}')`));
 assert.equal(JSON.parse(crt).length,4682);
@@ -140,15 +119,6 @@ for(const [archivo,cantidad] of [['detalle.bin',77553],['formas.bin',861],['soci
   const block=read(hash+'.bin');assert.equal(sha(block),hash);expected.add(hash+'.bin');n+=JSON.parse(block).length;
  }
  assert.equal(n,total);assert.equal(total,cantidad);
-}
-const gas=read('gas.bin');
-assert(fs.readFileSync('edge/privado/api.mjs','utf8').includes(`leer(env,'gas','${sha(gas)}')`));
-expected.add('gas.bin');
-assert.deepEqual(JSON.parse(gas).map(x=>x.slice(0,2)),[["2026-07",25],["2026-08",25],["2026-09",25]]);
-for(const [,n,hash] of JSON.parse(gas)){
- assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin', buf=read(name);
- assert.equal(sha(buf),hash);const rows=JSON.parse(buf);
- assert.equal(rows.length,n);assert(rows.every(row=>row.length===4));expected.add(name);
 }
 for(const [,,,hash] of JSON.parse(plants).blocks){
  assert.match(hash,/^[a-f0-9]{64}$/);const name=hash+'.bin';assert.equal(sha(read(name)),hash);expected.add(name);

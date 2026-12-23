@@ -13,7 +13,10 @@ for(const [k,[id,type]] of Object.entries(routes)){
  if(k.endsWith('/sitemap.xml'))for(const [,path] of b.toString().matchAll(/<loc>https:\/\/omona\.tech([^<]*)<\/loc>/g))assert(routes[path||'/'],path);
 }
 assert.equal(ids.size,readdirSync(dir).length);
-assert.equal(Object.keys(routes).filter(k=>k.startsWith('/datos/fuentes/')).length,142);
+const {FUENTES:retiradas,RUTAS:rutasRetiradas}=await import('./retiradas.mjs');
+assert.equal(Object.keys(routes).filter(k=>k.startsWith('/datos/fuentes/')).length,138);
+for(const f of Object.keys(retiradas))assert(!Object.keys(routes).some(k=>k.endsWith('/'+f)),f);
+for(const [k,[id,type]] of Object.entries(routes))if(/text|javascript|json|xml/.test(type))assert(!new RegExp(Object.keys(retiradas).join('|')+'|/datos/v1/(?:'+rutasRetiradas.join('|')+')\\b').test(read(dir+id+'.bin').toString()),'Fuente retirada en '+k);
 await build({entryPoints:['edge/worker.mjs'],bundle:true,format:'esm',outfile:'edge/out/code/check.mjs'});
 const worker=(await import('./out/code/check.mjs')).default;
 const env={ASSETS:{fetch(req){return new Response(read(dir+new URL(req.url).pathname.slice(1)))}}};
@@ -26,6 +29,7 @@ for(const [key,[id]] of Object.entries(routes)){
  assert.match(r.headers.get('x-robots-tag'),/noindex/);
 }
 for(const path of ['/','/datos','/api/interes','/datos/mcp','/api/query-mx?id=denue'])assert.equal((await get(path,{method:'POST',body:'{}'})).status,405);
+for(const [f,rutas] of Object.entries(retiradas))for(const p of ['/datos/fuentes/'+f,'/md/datos/fuentes/'+f,'/datos/v1/fuentes/'+f,...rutas.map(r=>'/datos/v1/'+r)])assert.equal((await get(p)).status,410,p);
 for(const path of ['/datos/d/x','/datos/b/x','/datos/listas','/datos/empresa/x','/api/query-mx?id=x','/'+routes['/'][0]+'.bin'])assert((await get(path)).status>=400);
 console.log('OK: manifest, content, deny, POST, noindex',Object.keys(routes).length,ids.size);
 const publicGet = (path,opts) => worker.fetch(new Request('https://omona.tech'+path,opts),env);

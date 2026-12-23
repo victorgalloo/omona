@@ -1,18 +1,12 @@
 import { Cgtma } from './Cgtma';
 import { Seduvi } from './Seduvi';
 import { Srft } from './Srft';
-import { Gas } from './Gas';
-import { Reservas } from './Reservas';
 import { Concesiones } from './Concesiones';
 import { Buro } from './Buro';
 import { Expendio } from './Expendio';
 import { Logistica } from './Logistica';
-import { Siem } from './Siem';
-import { Prosoft } from './Prosoft';
-import { Ambiental } from './Ambiental';
 import { Matrices } from './Matrices';
 import { Actos } from './Actos';
-import { Pozos } from './Pozos';
 import { Zapopan } from './Zapopan';
 import { Usdot } from './Usdot';
 import { Plantas } from './Plantas';
@@ -58,16 +52,10 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Cgtma />
         <Seduvi />
         <Srft />
-        <Pozos />
-        <Gas />
-        <Reservas />
         <Concesiones />
         <Actos />
         <Matrices />
         <Buro />
-        <Ambiental />
-        <Prosoft />
-        <Siem />
         <Expendio />
         <Logistica />
       </section>
