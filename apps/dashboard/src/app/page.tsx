@@ -5,6 +5,7 @@ import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
 import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
+import { Apoyos } from '@/components/site/Apoyos';
 import { Entrada } from '@/components/site/Entrada';
 import { BloqueMarketing } from '@/components/site/BloqueMarketing';
 import { Foto, GenioDatos, GenioVentas } from '@/components/site/TresGenios';
@@ -42,7 +43,7 @@ export default function LandingPage() {
         <nav><a href="/datos">Datos MX</a><a href="/blog">Blog</a></nav>
       </header>
       <main id="heroe">
-        <Entrada>
+        <Entrada apoyos={<Apoyos />}>
           <div className={`${s.marco} ${s.titular}`}>
             <h1>{TITULAR_EQUIPO}</h1>
             <h2>{PRODUCTO}</h2>

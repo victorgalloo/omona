@@ -57,6 +57,9 @@ Nada de tracking negativo ni de pesos intermedios.
 - Sin cohetes ni planetas de adorno, y sin insinuar el respaldo de nadie.
 - Páginas interiores: `LandingNav` pone la foto con `Cabeza`, según la ruta. No hay que declararla.
 - Entrada de la portada: vidrio líquido negro (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo.
+- Apoyos (`Apoyos`): segundo momento de la entrada. Al bajar, el negro se abre a azul con grano y un campo de puntos se
+  aparta para descubrir los logos oficiales en blanco, que solo entran con opacidad (`recorridoEntrada.ts` dice cuándo,
+  `cieloApoyos.ts` dibuja). El azul es luz de esa imagen, no de la interfaz. Quitar uno es borrar su línea en `APOYOS`.
 - Logos de terceros: arte oficial, sin recolorear.
 
 ## 5. Movimiento

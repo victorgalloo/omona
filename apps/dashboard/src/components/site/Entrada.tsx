@@ -1,19 +1,26 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { seguirScroll } from './recorridoEntrada';
 import { montarVidrio, type Caja } from './vidrioLiquido';
 import s from './Portada.module.css';
 
-/** Segundo del que sale la imagen fija de respaldo (`public/portada/base/vidrio-*.webp`): el shader arranca ahí y no salta. */
+/** Segundo del que sale la imagen fija de respaldo (`public/portada/base/vidrio-genios-*.webp`): el shader arranca ahí y no salta. */
 const SEGUNDO_FIJO = 14;
 
-/** La entrada: vidrio líquido negro a pantalla completa y el texto en su zona oscura. Fuera de pantalla no se dibuja. */
-export function Entrada({ children }: { children: ReactNode }) {
+/**
+ * La entrada en dos momentos y una sola escena: el titular sobre vidrio líquido negro y, al bajar, los apoyos sobre azul
+ * (`recorridoEntrada.ts`). Fuera de pantalla no se dibuja.
+ */
+export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: ReactNode }) {
+  const entrada = useRef<HTMLDivElement>(null);
+  const primera = useRef<HTMLDivElement>(null);
   const escena = useRef<HTMLDivElement>(null);
+  const cielo = useRef<HTMLCanvasElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const [e, l] = [escena.current, lienzo.current];
+    const [e, l] = [primera.current, lienzo.current];
     const vidrio = l && montarVidrio(l);
     if (!e || !l || !vidrio) return;
     // Detrás de cada renglón (también el menú) el brillo se atenúa: el shader recibe las cajas del texto.
@@ -60,10 +67,21 @@ export function Entrada({ children }: { children: ReactNode }) {
     return () => { parar(); l.removeEventListener('webglcontextlost', parar); };
   }, []);
 
+  useEffect(() => {
+    if (entrada.current && escena.current && cielo.current) return seguirScroll(entrada.current, escena.current, cielo.current);
+  }, []);
+
   return (
-    <div ref={escena} data-entrada className={s.entrada}>
-      <div aria-hidden="true" className={s.vidrio}><canvas ref={lienzo} /></div>
-      {children}
+    <div ref={entrada} className={s.entrada}>
+      <div ref={primera} data-entrada className={s.primera}>
+        <div aria-hidden="true" className={s.vidrio}><canvas ref={lienzo} /></div>
+        {children}
+      </div>
+      <div ref={escena} className={s.escena}>
+        <div aria-hidden="true" className={s.azul} />
+        <canvas ref={cielo} aria-hidden="true" />
+        {apoyos}
+      </div>
     </div>
   );
 }
