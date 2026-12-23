@@ -5,21 +5,9 @@
 .ventas :focus-visible, .datos :focus-visible, .marketing :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (min-width: 768px) { .marco { padding-inline: 48px; } }
 
-/* «Te quedas con» y la trayectoria: la misma estructura en las tres, con los colores de cada una. */
-.entrega { display: grid; gap: 20px; padding-top: 28px; border-top: 1px solid var(--filo); }
-.entrega ul { display: grid; gap: 12px; }
-.entrega li { padding-left: 28px; text-indent: -28px; text-wrap: pretty; }
-.entrega li::before { content: ''; display: inline-block; width: 14px; height: 7px; margin-right: 14px; border: solid var(--marca); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -5px; }
-.trayectoria { display: grid; gap: 12px; max-width: 68ch; text-wrap: pretty; }
-@media (min-width: 900px) {
-  .ventas .entrega, .datos .entrega { grid-template-columns: 1fr 1fr; gap: 20px 64px; align-items: start; }
-  .ventas .trayectoria, .datos .trayectoria { grid-column: 2; grid-row: 1 / span 2; }
-}
-
 /* ── Ventas ── */
 .ventas {
   --tinta: #0a0a0a; --apagada: #5e5e5a; --raya: #e6e5e1; --electrico: #1414e6;
-  --filo: #d6d5d0; --marca: var(--electrico);
   background: #f8f8f6; color: var(--tinta);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; font-weight: 400;
 }
@@ -30,9 +18,6 @@
 .ventas .autor { font-size: 16px; }
 .ventas h3 { margin-top: 20px; font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
 .ventas .apoyo { max-width: 34ch; margin-top: 20px; font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
-.segundo { max-width: 44ch; margin-top: 16px; text-wrap: pretty; }
-.ventas .entrega { margin: 0 24px; padding-block: 28px 32px; }
-.ventas .rotulo { font-weight: 700; }
 .prueba { min-width: 0; padding: 40px 0 32px 20px; }
 .panel {
   padding: 20px 0 48px 16px; border-radius: 16px 0 0 16px; background: #fdfdfc;
@@ -59,7 +44,6 @@
 @media (min-width: 640px) {
   .ventas .marco { padding-inline: 24px; }
   .relato { padding: 48px 48px 0; }
-  .ventas .entrega { margin-inline: 48px; padding-block: 32px 48px; }
   .prueba { padding: 48px 0 48px 48px; }
   .panel { padding-left: 28px; }
   .panel figcaption, .panel li { padding-right: 28px; }
@@ -72,13 +56,11 @@
 @media (min-width: 1000px) {
   .ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; }
   .relato { padding: 48px 0 48px 40px; }
-  .ventas .entrega { grid-column: 1 / -1; margin-inline: 40px; }
   .prueba { padding: 48px 0 48px 40px; }
   .aviso { margin-right: 28px; }
 }
 @media (min-width: 1200px) {
   .relato { padding: 56px 0 56px 56px; }
-  .ventas .entrega { margin-inline: 56px; padding-block: 36px 56px; }
   .prueba { padding: 56px 0 56px 64px; }
   .aviso { margin-right: 40px; }
 }
@@ -105,7 +87,6 @@
 /* ── Datos ── */
 .datos {
   --lienzo: #121212; --hondo: #0d0d0d; --borde: #2e2e2e; --linea: #4d4d4d; --nieve: #fafafa; --plata: #b4b4b4; --verde: #3ecf8e;
-  --filo: var(--borde); --marca: var(--verde);
   background: var(--lienzo); color: var(--nieve); letter-spacing: -0.007em;
   font-family: var(--letra-manrope), sans-serif; font-weight: 400;
 }
@@ -113,11 +94,7 @@
 .datos .autor { color: var(--plata); font-size: 16px; text-wrap: balance; }
 .datos h3 { margin-top: 24px; font-weight: 400; line-height: 1.04; letter-spacing: -0.022em; }
 .datos h3 span { color: var(--verde); }
-.datos h3 span { display: block; }
-.datos .apoyo { max-width: 62ch; margin: 24px auto 0; color: var(--plata); text-wrap: pretty; }
-.datos .entrega { margin-top: 56px; text-align: left; }
-.datos .trayectoria { color: var(--plata); }
-.datos .trayectoria a { color: var(--nieve); text-decoration: underline 1px var(--verde); text-underline-offset: 5px; }
+.datos .apoyo { max-width: 46ch; margin: 24px auto 0; color: var(--plata); text-wrap: balance; }
 .flujo { display: grid; gap: 12px; margin-top: 56px; text-align: left; }
 .tarjeta { display: grid; grid-template-columns: 42% 1fr; overflow: hidden; border: 1px solid var(--borde); border-radius: 16px; }
 .tarjeta > span { align-self: stretch; display: grid; align-content: center; padding: 20px; border-left: 1px solid var(--borde); }
@@ -139,7 +116,6 @@
 
 /* ── Marketing ── */
 .marketing {
-  --filo: #d9d9d9; --marca: #4d49fc;
   position: relative; display: grid; justify-items: center; padding: 208px 20px 220px;
   background: #fff; color: #000; letter-spacing: -0.01em;
   font-family: var(--letra-inter), sans-serif; font-weight: 400;
@@ -150,14 +126,9 @@
 }
 .marketing .autor { font-size: 16px; }
 .marketing .autor a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.marketing h3 { margin-top: 20px; font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 330; line-height: 1.06; letter-spacing: -0.02em; }
-.especialidad { margin-top: 16px; font-size: 20px; font-weight: 480; line-height: 1.35; text-wrap: balance; }
-.marketing .apoyo { margin-top: 16px; text-wrap: pretty; }
-.marketing .entrega { margin-top: 24px; gap: 14px; padding-top: 20px; }
-.marketing .entrega ul { gap: 6px; }
-.marketing .rotulo { font-weight: 480; }
-.marketing .trayectoria { color: #595959; }
-.oferta { max-width: 40ch; margin-top: 24px; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.marketing h3 { margin-top: 20px; font-size: clamp(2.4rem, 7vw, 4.25rem); font-weight: 330; line-height: 1.06; letter-spacing: -0.02em; }
+.marketing .apoyo { margin-top: 24px; color: #595959; }
+.oferta { max-width: 40ch; margin-top: 12px; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
 .boton {
   display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 12px 24px; border-radius: 50px;
   background: #4d49fc; color: #fff; font-size: 16px; font-weight: 480; transition: background-color .15s;
@@ -186,7 +157,6 @@
 @media (min-width: 1100px) {
   .marketing { padding-block: 144px; }
   .tarjetaFlotante { width: 640px; padding: 48px; }
-  .marketing h3 { font-size: 4.25rem; }
   .cartel { --x: -660px; width: 280px; top: 56px; }
   .mosaico { --x: -330px; width: 400px; top: 52px; rotate: 3deg; }
   .historia { --x: 286px; width: 204px; top: 60px; }
