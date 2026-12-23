@@ -164,4 +164,19 @@ for(const file of fs.readdirSync(dir))assert(expected.has(file),'Bloque ajeno al
 JS
 fi
 if [ -d edge/privado/bloques ]; then cp edge/privado/bloques/*.bin edge/out/assets/; fi
+if [ -f edge/privado/filas.mjs ]; then
+  node --input-type=module <<'JS'
+import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+import {CATALOGO} from './edge/privado/filas.mjs';
+const dir='edge/privado/filas/',out='edge/out/assets/',usa=new Set([CATALOGO]);
+const read=n=>{const b=fs.readFileSync(dir+n+'.bin');assert.equal(createHash('sha256').update(b).digest('hex').slice(0,24),n.slice(-24),n);assert(b.length<=25*1024**2);return b};
+for(const f of Object.values(JSON.parse(read(CATALOGO)).fuentes))for(const t of Object.values(f.tablas??{})){
+ const m=JSON.parse(read(t.m));assert.equal(m.filas,t.filas);usa.add(t.m);
+ for(const n of [...m.datos.archivos,...m.archivos_indice.archivos]){read(n);usa.add(n)}
+}
+assert.deepEqual(fs.readdirSync(dir).sort(),[...usa].map(n=>n+'.bin').sort());
+for(const n of usa){assert(/^[a-z0-9]{2,64}$/.test(n)&&!fs.existsSync(out+n+'.bin'));fs.copyFileSync(dir+n+'.bin',out+n+'.bin')}
+assert(fs.readdirSync(out).length<=19000);console.log('Filas:',usa.size,'archivos');
+JS
+fi
 edge/node_modules/.bin/wrangler deploy --dry-run --config edge/wrangler.jsonc
