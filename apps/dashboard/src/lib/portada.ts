@@ -549,7 +549,7 @@ export const CIERRE_SEG = {
 export const TITULAR_EQUIPO = '3 genios trabajando para que tu startup escale mientras la nuestra gana tracción.';
 export const PRODUCTO = 'El producto somos nosotros.';
 export const PORTADA_TITLE = '3 genios para escalar tu startup | Omona';
-export const PORTADA_DESC = `${TITULAR_EQUIPO} ${PRODUCTO} Ventas, infraestructura de datos y marketing.`;
+export const PORTADA_DESC = `${TITULAR_EQUIPO} ${PRODUCTO} Ventas, arquitectura e ingeniería de datos y marketing.`;
 
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
 export const ALT_IMAGEN = `Omona: ${HERO_SEG.rotulo}. ${HERO_SEG.titular} ${HERO_SEG.pie}`;

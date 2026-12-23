@@ -6,5 +6,5 @@ export function generateImageMetadata() {
 }
 
 export default function Image() {
-  return ogCard({ eyebrow: 'Ventas · Infraestructura de datos · Marketing', title: TITULAR_EQUIPO, footer: PRODUCTO });
+  return ogCard({ eyebrow: 'Ventas · Arquitectura e Ingeniería de Datos · Marketing', title: TITULAR_EQUIPO, footer: PRODUCTO });
 }

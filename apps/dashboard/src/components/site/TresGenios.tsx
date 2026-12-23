@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Logo } from '@/components/shared/Logo';
 import { agenda } from '@/lib/oferta';
 import { AlEntrar } from './AlEntrar';
@@ -12,6 +13,17 @@ const SEGUIMIENTO = [
   ['Qué revisan:', 'la propuesta', 'Del CRM'],
 ];
 
+/** Lo que se queda la startup (siempre tres cosas) y, debajo, la prueba de quien lo hace. */
+function TeQuedasCon({ id, cosas, children }: { id: string; cosas: [string, string, string]; children: ReactNode }) {
+  return (
+    <div className={s.entrega}>
+      <p id={`${id}-entrega`} className={s.rotulo}>Te quedas con</p>
+      <ul aria-labelledby={`${id}-entrega`}>{cosas.map((cosa) => <li key={cosa}>{cosa}</li>)}</ul>
+      <div className={s.trayectoria}>{children}</div>
+    </div>
+  );
+}
+
 /** Ventas: el relato a la izquierda y, a la derecha, el seguimiento ya hecho que solo espera el visto bueno. */
 export function GenioVentas() {
   return (
@@ -22,6 +34,7 @@ export function GenioVentas() {
             <p className={s.autor}>Victor Jiménez Gallo · Ventas</p>
             <h3>Escala<br />tu startup.</h3>
             <p className={s.apoyo}>Que cada «me interesa» tenga fecha para la siguiente reunión. Victor arma tu proceso de ventas, define el siguiente paso con cada prospecto y pone agentes de IA a dar el seguimiento.</p>
+            <p className={s.segundo}>Un chatbot te contesta y ya. Un agente tiene manos: investiga al prospecto, escribe el correo y te lo deja listo para que lo apruebes.</p>
           </div>
           <AlEntrar className={s.prueba}>
             <div className={s.panel}>
@@ -41,6 +54,9 @@ export function GenioVentas() {
               <p><b>Agente de seguimiento</b> <span>La invitación para Finanzas está lista.</span> Tú das el visto bueno.</p>
             </div>
           </AlEntrar>
+          <TeQuedasCon id="ventas" cosas={['Tu proceso de ventas, paso por paso', 'Seguimiento preparado por agentes, para que tú lo apruebes', 'Correos escritos para cada prospecto']}>
+            <p>Victor opera más de 30 agentes, cada uno con una sola meta. Trayectoria: Globant, BanBajío y GBM (asesor afiliado independiente).</p>
+          </TeQuedasCon>
         </div>
       </div>
     </section>
@@ -52,9 +68,9 @@ export function GenioDatos() {
   return (
     <section id="datos" className={`${s.datos} ${manrope.variable}`}>
       <div className={s.marco}>
-        <p className={s.autor}>Juan José «Pepe» Cardona · Infraestructura de datos</p>
-        <h3>De fuentes dispersas<br /><span>a una ficha por cliente.</span></h3>
-        <p className={s.apoyo}>Conecta tus fuentes de datos para que tu equipo las consulte en un solo lugar.</p>
+        <p className={s.autor}>Juan José «Pepe» Cardona · Arquitectura e Ingeniería de Datos</p>
+        <h3>Conoce a cada cliente <span>en una sola ficha.</span></h3>
+        <p className={s.apoyo}>Pepe diseña la arquitectura de tus datos y construye las conexiones: tus formularios y tus pagos llegan a una sola base. Tu equipo abre una ficha y ve cuándo se registró un cliente, cuánto ha pagado y su historial.</p>
         <ol aria-label="Ejemplo de integración" className={s.flujo}>
           <li className={s.tarjeta}><DibujoFuentes /><span><span>Fuentes</span>Formularios + pagos</span></li>
           <li aria-hidden="true" className={s.flecha}><span>→</span></li>
@@ -62,6 +78,10 @@ export function GenioDatos() {
           <li aria-hidden="true" className={s.flecha}><span>→</span></li>
           <li className={s.tarjeta}><DibujoFicha /><span><span>Tu producto</span>Ficha con historial de pagos</span></li>
         </ol>
+        <TeQuedasCon id="datos" cosas={['La arquitectura de tus datos', 'Tus fuentes conectadas a una sola base', 'Una ficha por cliente, con su historial']}>
+          <p>En Omona ya lo hacemos con datos públicos: Datos MX junta 142 fuentes oficiales de México en un solo buscador. Pepe trabaja en datos e inteligencia artificial en Grupo Bimbo y se especializa en Databricks.</p>
+          <p><a href="/datos">Busca una empresa en Datos MX</a></p>
+        </TeQuedasCon>
       </div>
     </section>
   );
@@ -74,9 +94,13 @@ export function GenioMarketing() {
       <Collage />
       <div className={s.tarjetaFlotante}>
         <p className={s.autor}>Iván Juárez · <a href="https://www.astranexgen.com/">Astra NexGen</a> · Marketing</p>
-        <h3>¿Muchos clics<br />y pocas citas?</h3>
-        <p className={s.apoyo}>Diseña la identidad de tu marca y crea campañas digitales.</p>
-        <p className={s.oferta}>Trae tu anuncio. Te mostramos qué cambiaríamos en la oferta para que te pidan una demo.</p>
+        <h3>Dale personalidad a tu marca.</h3>
+        <p className={s.especialidad}>Branding, personalidad, presencia, diseño e imagen.</p>
+        <p className={s.apoyo}>Que tu startup se reconozca en cuanto la ven. Iván define cómo se ve y cómo se presenta tu marca, y lo lleva a tu página, tus videos y tu contenido.</p>
+        <TeQuedasCon id="marketing" cosas={['El concepto y la personalidad de tu marca', 'Tu logotipo e identidad visual', 'Página web, video y contenido con la misma imagen']}>
+          <p>Iván dirige Astra NexGen, su agencia de marketing en León, con una red de más de 100 colaboradores.</p>
+        </TeQuedasCon>
+        <p className={s.oferta}>Trae tu marca como está hoy. Te mostramos cómo darle más personalidad y presencia.</p>
         <a className={s.boton} href={agenda('equipo')}>Hablemos de tu startup</a>
       </div>
     </section>
