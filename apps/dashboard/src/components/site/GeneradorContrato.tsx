@@ -349,7 +349,7 @@ export function GeneradorContrato({ lang, ruta }: { lang: Lang; ruta: string }) 
                     setRenovacion(v);
                     usar();
                   }}
-                  className="mt-0.5 h-4 w-4 accent-azul"
+                  className="mt-0.5 h-4 w-4"
                 />
                 {l}
               </label>

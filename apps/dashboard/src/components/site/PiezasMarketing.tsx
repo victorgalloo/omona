@@ -5,13 +5,14 @@ import { fechaCorta, type Pieza, type Plan } from '@/lib/planMarketing';
 /**
  * p-023 · piezas del Agente de marketing y contenido, iguales en la herramienta (GeneradorPlanMarketing, cliente) y en
  * la muestra (PlanMarketing, servidor). Sin estado: los botones (descargar, copiar) los pone quien la usa en `acciones`.
- * La imagen es un SVG 1080×1080 dibujado aquí, sistema Trama: blanco, tinta #000000 y una banda eléctrica #1414E6 con
- * letra blanca; titular de la pieza, nombre del negocio y ciudad. Sin fotos ni logos ajenos.
+ * La imagen es un SVG 1080×1080 dibujado aquí con la base negra: texto estrella y el titular entre dos filetes;
+ * titular de la pieza, nombre del negocio y ciudad. Sin fotos ni logos ajenos.
  */
 
-const TINTA = '#000000';
-const AZUL = '#1414E6';
-const FUENTE = 'Inter, Helvetica, Arial, sans-serif';
+const NEGRO = '#000000';
+const ESTRELLA = '#f0f0fa';
+/** En la página, la letra del sitio; en el archivo descargado, que ya no la trae, Arial. */
+const FUENTE = { fontFamily: 'var(--font-sistema, Arial, sans-serif)' };
 const preCls = 'whitespace-pre-wrap font-sans [overflow-wrap:anywhere] text-base leading-[1.5] text-obsidian';
 
 /** Parte el texto en renglones de hasta `max` letras (una palabra larga va sola). */
@@ -64,21 +65,21 @@ export function ImagenPieza({
       aria-label={`${titular} · ${negocio}${ciudad ? ` · ${ciudad}` : ''}`}
       className={`h-auto w-full max-w-full border border-hair ${className}`}
     >
-      <rect width="1080" height="1080" fill="#FFFFFF" />
-      <text x="90" y="150" fill={TINTA} fontFamily={FUENTE} fontSize="40" fontWeight="600">
+      <rect width="1080" height="1080" fill={NEGRO} />
+      <text x="90" y="150" fill={ESTRELLA} style={FUENTE} fontSize="40" fontWeight="700">
         {negocio.slice(0, 40)}
       </text>
-      <rect x="0" y={y0} width="1080" height={banda} fill={AZUL} />
+      <path d={`M90 ${y0}h900M90 ${y0 + banda}h900`} stroke={ESTRELLA} strokeWidth="3" />
       {ls.map((l, i) => (
-        <text key={i} x="90" y={y0 + 60 + alto * (i + 0.82)} fill="#FFFFFF" fontFamily={FUENTE} fontSize={tam} fontWeight="700">
+        <text key={i} x="90" y={y0 + 60 + alto * (i + 0.82)} fill={ESTRELLA} style={FUENTE} fontSize={tam} fontWeight="700">
           {l}
         </text>
       ))}
-      <text x="90" y="930" fill={TINTA} fontFamily={FUENTE} fontSize="44" fontWeight="600">
+      <text x="90" y="930" fill={ESTRELLA} style={FUENTE} fontSize="44" fontWeight="700">
         {negocio.slice(0, 40)}
       </text>
       {ciudad && (
-        <text x="90" y="990" fill={TINTA} fontFamily={FUENTE} fontSize="36">
+        <text x="90" y="990" fill={ESTRELLA} style={FUENTE} fontSize="36">
           {ciudad.slice(0, 48)}
         </text>
       )}

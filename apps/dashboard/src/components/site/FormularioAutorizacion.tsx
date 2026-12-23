@@ -122,7 +122,7 @@ function FormularioAutorizacionActivo({ lang }: { lang: LangAut }) {
               {SISTEMAS_AUTORIZABLES.filter((s) => s.capa === capa).map((s) => (
                 <li key={s.id}>
                   <label className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal">
-                    <input type="checkbox" name="sistema" value={s.id} checked={ids.includes(s.id)} onChange={() => toggle(s.id)} className="mt-1 h-4 w-4 shrink-0 accent-obsidian" />
+                    <input type="checkbox" name="sistema" value={s.id} checked={ids.includes(s.id)} onChange={() => toggle(s.id)} className="mt-1 h-4 w-4 shrink-0" />
                     <span>
                       <span className="font-mono text-obsidian">{s.id}</span> · {s[lang]}
                     </span>
@@ -155,7 +155,7 @@ function FormularioAutorizacionActivo({ lang }: { lang: LangAut }) {
       )}
 
       <label className="flex items-start gap-2.5 text-base leading-[1.45] text-obsidian sm:col-span-2">
-        <input type="checkbox" name="acepto" value="si" className="mt-1 h-4 w-4 shrink-0 accent-obsidian" />
+        <input type="checkbox" name="acepto" value="si" className="mt-1 h-4 w-4 shrink-0" />
         <span className="font-semibold">{t.acepto}</span>
       </label>
 

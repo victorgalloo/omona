@@ -240,7 +240,7 @@ export function DiagnosticoVerificacion({
                         setDocs((d) => (e.target.checked ? [...d, v] : d.filter((x) => x !== v)));
                         setCausas(null);
                       }}
-                      className="mt-1 h-4 w-4 accent-azul"
+                      className="mt-1 h-4 w-4"
                     />
                     <span>{es ? les : len}</span>
                   </label>

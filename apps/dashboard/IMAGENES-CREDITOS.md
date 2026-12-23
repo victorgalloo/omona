@@ -1,0 +1,13 @@
+# Créditos de las fotos (`public/portada/base/`)
+
+Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de NASA. Revisado el 23-dic-2026.
+
+| Archivo | Original | Autor | Licencia |
+|---|---|---|---|
+| `torre*` | [Twisting building facade](https://commons.wikimedia.org/wiki/File:Twisting_building_facade_(Unsplash).jpg) | Pavel Fertikh | CC0 1.0 |
+| `trafico*` | [Traffic light trails in LA](https://commons.wikimedia.org/wiki/File:Traffic_light_trails_in_LA_(Unsplash).jpg) | Kyle Murfin | CC0 1.0 |
+| `chispas*` | [Sparks](https://commons.wikimedia.org/wiki/File:Sparks_(Unsplash).jpg) | Jakub Skafiriak | CC0 1.0 |
+| `ventanas*` | [Illuminated offices in Moscow](https://commons.wikimedia.org/wiki/File:Illuminated_offices_in_Moscow_(Unsplash).jpg) | Mike Kononov | CC0 1.0 |
+| `vigia*` | [Ceiling surveillance camera](https://commons.wikimedia.org/wiki/File:Ceiling_surveillance_camera_(Unsplash).jpg) | Alex Knight | CC0 1.0 |
+| `mexico*` | [iss073e0088816](https://images.nasa.gov/details/iss073e0088816), Ciudad de México y alrededores, 16-may-2025, girada 90° | NASA (JSC) | Sin derechos de autor en EE. UU. ([guía de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/)) |
+| `vidrio-*`, `og.jpg` | Cuadro fijo del shader propio (`vidrioLiquido.ts`) | Omona | Propia |

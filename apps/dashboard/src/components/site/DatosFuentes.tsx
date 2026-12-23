@@ -46,7 +46,7 @@ export async function FuentesPage() {
         <section className="py-[clamp(32px,4vw,64px)]">
           <Wrap>
             <Eyebrow>Datos MX · fuentes</Eyebrow>
-            <h1 className="mt-2 max-w-[22ch] text-balance text-[length:clamp(44px,5.8vw,72px)] !leading-[0.95]">Directorio de fuentes oficiales</h1>
+            <h1 className="mt-2 max-w-[22ch] text-balance text-[length:clamp(44px,5.8vw,72px)] !leading-[1.1]">Directorio de fuentes oficiales</h1>
             <p className="mt-5 max-w-[66ch] text-sub leading-[1.45]">
               {numero(fuentes.length)} fuentes en línea. Cada una con su institución, qué trae, su fecha de corte, su licencia y la
               liga oficial. <Link href="/datos" className="liga">Volver al buscador</Link>
@@ -124,7 +124,7 @@ export async function FuentePage({ slug }: { slug: string }) {
           <Wrap>
             <Eyebrow>Datos MX · fuente</Eyebrow>
             <p className="text-[17px] font-semibold">{f.institucion}</p>
-            <h1 className="mt-2 max-w-[28ch] text-balance text-[length:clamp(40px,5vw,64px)] !leading-[0.98]">{f.nombre}</h1>
+            <h1 className="mt-2 max-w-[28ch] text-balance text-[length:clamp(40px,5vw,64px)] !leading-[1.1]">{f.nombre}</h1>
             <dl className="mt-8 grid max-w-[900px] gap-x-8 gap-y-3 text-base sm:grid-cols-[200px_minmax(0,1fr)]">
               <dt className="font-mono text-[14px] uppercase tracking-[0.06em]">Fecha de corte</dt>
               <dd className="m-0">{fechaCorte(f.corte)}{f.frecuencia ? ` · se actualiza ${f.frecuencia}` : ''}</dd>

@@ -22,7 +22,7 @@ import { EN_PATH, ES_PATH, IMAGEN, T, VIDEO, type Columna, type Lang, type Rengl
 
 const columnaCls = 'max-w-[44em]';
 const h2Cls = 'max-w-[24em] text-balance text-titular text-obsidian';
-const h3Cls = 'text-balance text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-obsidian';
+const h3Cls = 'text-balance text-[22px] font-semibold leading-[1.2] text-obsidian';
 const parrafoCls = 'mt-5 text-pretty text-[18px] leading-[1.6] text-obsidian';
 const seccionCls = 'scroll-mt-20 pb-[var(--section-gap)]';
 const pasoNumCls = 'mono-label pt-[2px] tabular-nums text-obsidian';
@@ -139,7 +139,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
             <div className={VIDEO ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] lg:gap-x-16' : undefined}>
               <div>
                 <p className="eyebrow mb-3">{t.ceja}</p>
-                <h2 className="max-w-[18em] text-balance text-[32px] !leading-[1.06] !tracking-[-0.04em] text-obsidian sm:text-[44px] lg:text-[length:clamp(48px,4.4vw,60px)] lg:!tracking-[-0.05em]">
+                <h2 className="max-w-[18em] text-balance text-[32px] !leading-[1.1] text-obsidian sm:text-[44px] lg:text-[length:clamp(48px,4.4vw,60px)]">
                   {t.h1}
                 </h2>
               </div>
@@ -166,7 +166,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
                 <div className={`mt-8 grid gap-y-8 lg:mt-10 ${VIDEO ? '' : 'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-x-16'}`}>
                   <div>
                     {/* Las dos oraciones del dueño, tal cual, en 600: una por renglón. */}
-                    <p className="text-[length:clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.03em] text-obsidian">
+                    <p className="text-[length:clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] text-obsidian">
                       {oraciones(t.bajada).map((o) => (
                         <span key={o} className="block text-balance">
                           {o}
@@ -278,7 +278,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
                 <li key={p.nombre} className="grid gap-y-4 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-12">
                   <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
                     <span className={pasoNumCls}>{dosCifras(i)}</span>
-                    <h4 className="text-balance text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-obsidian">{p.nombre}</h4>
+                    <h4 className="text-balance text-[20px] font-semibold leading-[1.25] text-obsidian">{p.nombre}</h4>
                   </div>
                   <dl className="grid gap-y-4 text-[18px] leading-[1.55] text-obsidian">
                     <div>
@@ -366,7 +366,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
               <dl className="mt-8 divide-y divide-linea border-y border-linea">
                 {t.preguntas.items.map((q) => (
                   <div key={q.p} className="py-5">
-                    <dt className="text-balance text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] text-obsidian">{q.p}</dt>
+                    <dt className="text-balance text-[20px] font-semibold leading-[1.3] text-obsidian">{q.p}</dt>
                     <dd className="mt-2 text-pretty text-[18px] leading-[1.55] text-obsidian">{q.r}</dd>
                   </div>
                 ))}
@@ -384,7 +384,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
               </h2>
               <p className={`${parrafoCls} !text-white`}>{t.cierre.texto}</p>
               <p className={`${parrafoCls} !text-white`}>{t.cierre.gana}</p>
-              <p className="mt-6 text-[20px] font-semibold leading-[1.4] tracking-[-0.01em] tabular-nums text-white">{t.cierre.precio}</p>
+              <p className="mt-6 text-[20px] font-semibold leading-[1.4] tabular-nums text-white">{t.cierre.precio}</p>
               <p className="mt-3 text-[18px]">
                 <Link href={t.cierre.planes.href} className="liga">
                   {t.cierre.planes.label}

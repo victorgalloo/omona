@@ -561,7 +561,7 @@ export const ALT_IMAGEN = `Omona: ${HERO_SEG.rotulo}. ${HERO_SEG.titular} ${HERO
  * (el commit), así que también se renueva cuando solo cambia el dibujo. `DIBUJO_IMAGEN` nombra el sistema visual
  * de `lib/og.tsx`: si cambia el dibujo, cambia la URL aunque no haya commit nuevo en la variable.
  */
-const DIBUJO_IMAGEN = 'trama-tres-tintas-2026-12-12';
+const DIBUJO_IMAGEN = 'base-negra-2026-12-23';
 export function versionImagen(): string {
   const base = JSON.stringify([
     DIBUJO_IMAGEN, HERO_SEG, OFERTA, PASOS, CIFRAS, OPERAMOS, PROFUNDO, CIERRE_SEG, PORTADA_TITLE, PORTADA_DESC,

@@ -183,14 +183,14 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
       <LandingNav lang={lang} />
       <main>
         {!q && lang === 'es' ? <ExplorarMexico /> : <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-6'} aria-labelledby="titulo-datos">
-          <div className={q ? 'mx-auto w-full max-w-[1600px] px-4 sm:px-6' : ''}>
+          <div className={q ? 'mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)]' : ''}>
             {q ? (
               <>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <Eyebrow>{t.ceja}</Eyebrow>
                   <Link href={inicial?.q ? enlaceBusqueda(inicial.q, lang === 'es' ? 'en' : 'es') : t.otro.href} prefetch={false} className="liga text-[14px]">{t.otro.label} →</Link>
                 </div>
-                <h1 id="titulo-datos" className="mt-1 text-[length:clamp(32px,3.4vw,44px)] !leading-[1]">{t.h1}</h1>
+                <h1 id="titulo-datos" className="mt-1 text-[length:clamp(32px,3.4vw,44px)] !leading-[1.1]">{t.h1}</h1>
                 <p className="mt-2 max-w-[90ch] text-[15px]">{t.sub}</p>
                 <DatosMercados lang={lang}><DatosBuscador lang={lang} inicial={inicial} metas={metas} base={t.path} /></DatosMercados>
               </>
@@ -200,7 +200,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                   <Eyebrow>{t.ceja}</Eyebrow>
                   <Link href={t.otro.href} className="liga text-base">{t.otro.label} →</Link>
                 </div>
-                <h1 id="titulo-datos" className="mt-2 text-balance text-[length:clamp(36px,5vw,68px)] !leading-[0.95]">{t.h1}</h1>
+                <h1 id="titulo-datos" className="mt-2 text-balance text-[length:clamp(36px,5vw,68px)] !leading-[1.1]">{t.h1}</h1>
                 <p className="mt-3 max-w-[78ch] text-pretty text-base leading-[1.45]">{t.sub}</p>
                 <p className="mt-3 text-base"><a className="liga" href={lang === 'es' ? '/showroom' : '/en/showroom'}>{lang === 'es' ? 'Demo: ¿a qué hoteles vender primero?' : 'Demo: which hotels should you pitch first?'} →</a></p>
                 {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? (

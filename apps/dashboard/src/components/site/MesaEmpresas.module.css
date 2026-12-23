@@ -1,8 +1,8 @@
 .mesa,
 .panel {
   font: 16px/1.4 var(--font-sistema);
-  color: #111;
-  --az: #1414e6;
+  color: var(--estrella);
+  --az: var(--estrella);
   overflow-wrap: anywhere;
 }
 .mesa {
@@ -13,7 +13,8 @@
 .mesa h1,
 .panel h2 {
   font-size: clamp(29px, 3vw, 44px);
-  letter-spacing: -0.05em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   line-height: 1.06;
   margin: 10px 0;
 }
@@ -54,6 +55,8 @@
 .bar input {
   font: inherit;
   border: 0;
+  background: transparent;
+  color: inherit;
   padding: 14px;
   flex: 1;
   min-width: 0;
@@ -67,8 +70,8 @@
 .tabs strong,
 .tabs button {
   padding: 12px;
-  background: var(--az);
-  color: white;
+  border: 1px solid var(--az);
+  color: var(--estrella);
 }
 .tabs button {
   margin-left: auto;
@@ -83,11 +86,11 @@
   padding-right: 14px;
 }
 .mesa aside > div > div {
-  border-bottom: 1px dotted var(--az);
+  border-bottom: 1px solid var(--linea);
 }
 .mesa aside button {
   width: 100%;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
 }
 .mesa aside > div > div:first-child button {
@@ -108,7 +111,7 @@
 }
 .mesa aside label span:last-child {
   margin-left: auto;
-  font-family: monospace;
+  font-family: var(--font-sistema);
 }
 .mesa aside input {
   accent-color: var(--az);
@@ -123,12 +126,12 @@
 .mesa th,
 .mesa td {
   padding: 6px 10px;
-  border-bottom: 1px dotted var(--az);
+  border-bottom: 1px solid var(--linea);
 }
 .mesa thead th {
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--negro);
   border-bottom: 1px solid var(--az);
   white-space: nowrap;
 }
@@ -142,13 +145,13 @@
   gap: 12px;
   text-decoration: none;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .mesa tbody a span {
   border: 1px solid var(--az);
   border-radius: 50%;
   color: var(--az);
-  font: 14px/26px monospace;
+  font: 14px/26px var(--font-sistema);
   text-align: center;
   flex: none;
   width: 28px;
@@ -158,7 +161,7 @@
   text-decoration: underline;
 }
 .mesa tbody tr:hover {
-  background: #f3f5ff;
+  background: var(--velo);
 }
 .panel {
   width: min(100%, 550px);
@@ -172,20 +175,19 @@
   overscroll-behavior: contain;
 }
 .panel::backdrop {
-  background: #0005;
+  background: rgb(0 0 0 / 0.75);
 }
 .panel h2 {
   font-size: 30px;
 }
 .panel summary {
-  background: var(--az);
+  border: 1px solid var(--az);
   padding: 14px;
-  color: white;
   cursor: pointer;
 }
 .panel li {
   padding: 10px 0;
-  border-bottom: 1px dotted var(--az);
+  border-bottom: 1px solid var(--linea);
 }
 .panel ol {
   padding-left: 20px;
@@ -201,7 +203,7 @@
 .panel blockquote {
   margin: 8px 0;
   padding-left: 16px;
-  border-left: 3px solid var(--az);
+  border-left: 1px solid var(--az);
 }
 .mesa .mobile {
   display: none;
@@ -245,7 +247,7 @@
     flex-wrap: wrap;
     gap: 4px 12px;
     padding: 8px 2px;
-    border-bottom: 1px dotted var(--az);
+    border-bottom: 1px solid var(--linea);
   }
   .mesa tbody th {
     width: 100%;
@@ -271,7 +273,7 @@
     padding: 16px;
   }
   .mesa thead button {
-    letter-spacing: -0.04em;
+    letter-spacing: 0.02em;
   }
 }
 @media (max-width: 1030px) {
@@ -281,10 +283,10 @@
     margin-top: 12px;
   }
   .mesa thead button {
-    font-weight: 600;
+    font-weight: 700;
   }
   .mesa td:before {
-    font-weight: 600;
+    font-weight: 700;
   }
   .mesa td:nth-child(2):before {
     content: "RFC: ";

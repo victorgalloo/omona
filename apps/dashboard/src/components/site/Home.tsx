@@ -73,7 +73,6 @@ import { BuzoSeccion } from './BuzoSeccion';
 import { FaroHero } from './FaroHero';
 import { IcebergHero } from './IcebergHero';
 import { HeroProductos, RevelarAbajo, type ProductoHero } from './HeroProductos';
-import { cartel } from '@/lib/fuentes';
 import { GRUPO, VerMas, sumCls } from './VerMas';
 
 type Pr = {
@@ -445,7 +444,7 @@ function Burbuja({ quien, lado = 'sale', children }: { quien: string; lado?: 'en
   const sale = lado === 'sale';
   return (
     <div className={`flex ${sale ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[36rem] rounded-[3px] px-4 py-3 ${sale ? 'bg-obsidian text-white' : 'bg-white text-obsidian shadow-anillo'}`}>
+      <div className={`max-w-[36rem] rounded-[3px] px-4 py-3 border ${sale ? 'border-current' : 'border-linea'}`}>
         <p className="flex items-center gap-1.5 text-base font-medium">
           {sale ? <Check aria-hidden strokeWidth={2.25} className="inline-block h-4 w-4 shrink-0 text-white" /> : null}
           <span>{quien}</span>
@@ -882,7 +881,7 @@ export function Heroe() {
         <Wrap className="pt-5 sm:pt-[clamp(32px,4vw,64px)] sm:[@media(max-height:36rem)]:pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-center lg:gap-x-8 xl:block xl:pb-[clamp(40px,4vw,64px)]">
           <div className="relative z-10 min-w-0 xl:max-w-[640px]">
             <p className="sello rotulo-blanco">{OFERTA.es.rotulo}</p>
-            <h2 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[0.9] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{OFERTA.es.titular}</h2>
+            <h2 className="mt-3 text-balance text-[length:clamp(60px,7.4vw,116px)] !leading-[1.1] text-white xl:text-[length:clamp(104px,8.8vw,132px)]">{OFERTA.es.titular}</h2>
             <div className="oferta-portada mt-3 max-w-[560px] text-pretty text-base leading-[1.4] text-white sm:mt-5">
               <p id="oferta-bajada" className="text-lg leading-[1.35] sm:text-sub">{LLAMADA_PORTADA.inicio}</p>
               <a
@@ -1045,7 +1044,7 @@ export function Profundo() {
       <div className="bg-white pt-[var(--section-gap)]">
         <Wrap>
           <p className="sello">{PROFUNDO.rotulo}</p>
-          <h2 id="profundo-h" className="mt-3 text-balance text-[length:clamp(52px,8.4vw,136px)] !leading-[0.9] !text-black">
+          <h2 id="profundo-h" className="mt-3 text-balance text-[length:clamp(52px,8.4vw,136px)] !leading-[1.1] !text-black">
             {PROFUNDO.titular}
           </h2>
         </Wrap>
@@ -1060,7 +1059,7 @@ export function Profundo() {
               <p className="sello">{OPERAMOS.rotulo}</p>
               <h3 className="titular-cartel mt-3 text-balance text-[length:clamp(48px,5.4vw,80px)] text-white">{OPERAMOS.titular}</h3>
               <p className="mt-5 max-w-[44ch] text-pretty text-[18px] leading-[1.5] text-white sm:text-[20px]">{OPERAMOS.frase}</p>
-              <a href={PROFUNDO.boton.href} className="btn-fill mt-8 !bg-electrico !text-white hover:!bg-white hover:!text-black">
+              <a href={PROFUNDO.boton.href} className="btn-fill mt-8 ">
                 {PROFUNDO.boton.label} <Flecha abajo />
               </a>
             </div>
@@ -1166,8 +1165,7 @@ export function Hero() {
               Desde 1024 px va en DOS renglones (la primera frase sola; «en tu negocio, en cualquier proceso.» juntas) para
               que el campo y los tres productos quepan arriba del pliegue a 1440×900; en celular, como siempre. */}
           <h1
-            style={{ fontFamily: 'var(--font-cartel), "Arial Narrow", sans-serif', fontWeight: 500 }}
-            className={`titular-hoja ${cartel.variable} mt-[clamp(8px,1vw,14px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[0.97] !tracking-[0] text-black lg:text-[length:clamp(56px,5.55vw,84px)]`}
+            className={`titular-hoja mt-[clamp(8px,1vw,14px)] text-[length:clamp(36px,10.4vw,76px)] !leading-[1.1] !tracking-[0] text-black lg:text-[length:clamp(56px,5.55vw,84px)]`}
           >
             <span className="block text-balance lg:whitespace-nowrap">{HERO_FRASES[0]}</span>{' '}
             <span className="block text-balance lg:whitespace-nowrap">
@@ -1184,7 +1182,7 @@ export function Hero() {
           {/* Los tres productos como una pieza: renglones con número, nombre y precio; el elegido enseña su línea, su liga
               y cómo trabaja. Rota solo, despacio (ver HeroProductos). Después del campo: el precio va después de lo que
               se puede usar. */}
-          <div className={`${cartel.variable} mx-auto mt-[clamp(14px,2.6vw,40px)] max-w-[1184px]`}>
+          <div className={`mx-auto mt-[clamp(14px,2.6vw,40px)] max-w-[1184px]`}>
             <HeroProductos productos={productos} rotulo="Productos" />
           </div>
           {/* La oferta, como antes, ya debajo del pliegue (el dato pasó al panel de posicionamiento). */}
@@ -1258,11 +1256,11 @@ export function Encuentran() {
       <Wrap className="text-center">
         <p className="sello font-medium !text-[length:clamp(14px,1.15vw,16px)] !tracking-[0.1em]">{CEJA_ENCUENTRAN}</p>
         {/* h2 desde el 12-dic-2026 (el h1 volvió al héroe, que va arriba): se ve igual que cuando era h1. */}
-        <h2 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-none !tracking-[-0.05em] text-white">
+        <h2 id="te-encuentran-h" className="mt-[14px] text-[length:clamp(46px,8.2vw,112px)] !leading-[1.1] text-white">
           {ENCUENTRAN_TITULAR}
         </h2>
         {/* La frase de Victor, tal cual (`producto('posicionamiento').linea`), en blanco pleno. */}
-        <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] font-[450] leading-[1.36] text-white">
+        <p className="mx-auto mt-[clamp(16px,1.8vw,24px)] max-w-[31ch] text-balance text-[length:clamp(19px,1.9vw,25px)] font-normal leading-[1.36] text-white">
           {HERO_SUB}
         </p>
         <p className="relative z-[2] mt-[clamp(22px,2.4vw,32px)]">
@@ -1299,7 +1297,7 @@ export function Pestanas() {
             >
               {idea}
             </h2>
-            <p className="mt-5 max-w-[34em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">{resto.join(' ')}{' '}{HERO_SEGURIDAD.texto}{' '}
+            <p className="mt-5 max-w-[34em] text-pretty text-[18px] font-normal leading-[1.5] text-obsidian sm:text-[20px]">{resto.join(' ')}{' '}{HERO_SEGURIDAD.texto}{' '}
               <Link href={HERO_SEGURIDAD.liga.href} className="liga">{HERO_SEGURIDAD.liga.label}</Link>
             </p>
           </div>
@@ -1325,7 +1323,7 @@ export function Pestanas() {
               <div className="panel-tu p-5 sm:p-6 lg:p-8">
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12">
                   <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-                    <p className="max-w-[26ch] text-balance text-[22px] font-semibold leading-[1.15] tracking-[-0.03em] text-obsidian sm:text-[24px]">{t.linea}</p>
+                    <p className="max-w-[26ch] text-balance text-[22px] font-semibold leading-[1.15] text-obsidian sm:text-[24px]">{t.linea}</p>
                     <IzquierdaTramo id={t.id} parte="porque" />
                     <div className="mt-6 flex flex-col items-start gap-x-5 gap-y-2 sm:flex-row sm:items-center">
                       <Boton />
@@ -1390,7 +1388,7 @@ export function Planes({
         <h2 id="planes-h" className={`max-w-[20em] text-balance ${sub ? 'text-heading !text-electrico' : 'text-titular text-obsidian'}`}>
           {titulo ?? PLANES_TITULAR}
         </h2>
-        <p className="mt-4 max-w-[40em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]">
+        <p className="mt-4 max-w-[40em] text-pretty text-[18px] font-normal leading-[1.5] text-obsidian sm:text-[20px]">
           {intro ?? (en ? PLANES_EN_INTRO_PAGINA : PLANES_INTRO)}
         </p>
         {/* Tres columnas desde 1024 px (con «USD 1,000» a 40–48 px no caben tres en tableta); antes, renglones. La
@@ -1405,7 +1403,7 @@ export function Planes({
               >
                 <p className="sello">{p.nombre}</p>
                 <p className="flex flex-wrap items-baseline gap-x-2 text-obsidian">
-                  <span className="whitespace-nowrap text-[length:clamp(40px,3.4vw,48px)] font-semibold leading-none tracking-[-0.045em] tabular-nums">
+                  <span className="whitespace-nowrap text-[length:clamp(40px,3.4vw,48px)] font-semibold leading-none tabular-nums">
                     {cifra}
                   </span>
                   {periodo ? <span className="text-body font-medium">{periodo}</span> : null}
@@ -1475,7 +1473,7 @@ export function Prueba() {
           {filas.map((f) => (
             <div key={f.cifra} className="flex flex-col gap-3 border-b border-linea p-5 last:border-b-0 sm:p-6 md:border-b-0 md:border-r md:last:border-r-0">
               {/* Las tres al mismo tamaño, uno donde la palabra «GitHub» convive con las cifras sin parecer una. */}
-              <dt className="text-[40px] font-semibold leading-none tracking-[-0.045em] text-obsidian tabular-nums">{f.cifra}</dt>
+              <dt className="text-[40px] font-semibold leading-none text-obsidian tabular-nums">{f.cifra}</dt>
               <dd className="flex flex-1 flex-col gap-3 text-pretty text-body text-charcoal">
                 <span>{f.texto}</span>
                 <Link href={f.liga.href} className="liga mt-auto inline-flex w-fit items-center gap-1 whitespace-nowrap">
@@ -1525,7 +1523,7 @@ export function ParaQuien() {
                 <Link href={g.href} className="tarjeta-blanca group flex h-full flex-col justify-between gap-6 p-5 sm:p-6">
                   <span>
                     {/* Hover de la tarjeta: su contorno engorda a 2 px (`a.tarjeta-blanca:hover`), la regla de todo el sitio. */}
-                    <span className="block text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-obsidian underline decoration-obsidian decoration-1 underline-offset-[4px]">
+                    <span className="block text-[20px] font-semibold leading-[1.25] text-obsidian underline decoration-obsidian decoration-1 underline-offset-[4px]">
                       {g.label}
                     </span>
                     <span className="mt-2 block text-body text-charcoal">{g.que}</span>
@@ -1573,9 +1571,9 @@ export function Metodo() {
         <ol className="mt-10 grid md:grid-cols-5 md:gap-6">
           {ETAPAS.map((e, i) => (
             <li key={e.etapa} className="relative border-l border-obsidian pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pt-6">
-              <span aria-hidden className="absolute -left-[5.5px] top-[4px] h-2.5 w-2.5 rounded-none bg-obsidian md:-top-[5.5px] md:left-0" />
+              <span aria-hidden className="absolute -left-[5.5px] top-[4px] h-2.5 w-2.5 rounded-full bg-estrella md:-top-[5.5px] md:left-0" />
               <p className="font-mono text-[14px] font-semibold leading-[1.4] text-electrico tabular-nums">{String(i + 1).padStart(2, '0')}</p>
-              <p className="mt-2 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em]">
+              <p className="mt-2 text-[20px] font-semibold leading-[1.25]">
                 <Link href={e.href} className={ligaNombreCls}>
                   {e.etapa}
                 </Link>
@@ -1605,7 +1603,7 @@ export function LaIdea() {
           {/* El retrato en trama a dos tintas (sin filtros), separado del texto por un filo lavanda. */}
           <figure className="m-0 flex flex-col border-b border-lavanda sm:border-b-0 sm:border-r">
             <img
-              src="/equipo/victor-trama.png"
+              src="/equipo/victor-retrato-noche.png"
               width={412}
               height={512}
               alt="Victor Gallo"
@@ -1621,7 +1619,7 @@ export function LaIdea() {
               {SECCIONES.idea.h}
             </h2>
             <blockquote className="mt-6 border-l border-lavanda pl-5">
-              <p className="text-pretty text-[20px] leading-[1.45] tracking-[-0.01em] text-white sm:text-[22px]">«{cita}»</p>
+              <p className="text-pretty text-[20px] leading-[1.45] text-white sm:text-[22px]">«{cita}»</p>
             </blockquote>
           </div>
         </div>
@@ -1740,7 +1738,7 @@ export function Todo({ sub = false }: { sub?: boolean } = {}) {
               ))}
               {/* La tercera ficha no es un producto: es la puerta a los planes. Invertida, para que se lea distinta. */}
               <li className="min-w-0 sm:col-span-2 lg:col-span-1">
-                <a href="#planes" className="group flex h-full flex-col gap-2 rounded-[3px] bg-obsidian p-5 !text-white transition-colors hover:bg-noche">
+                <a href="#planes" className="group flex h-full flex-col gap-2 rounded-[4px] border border-control p-5 transition-colors hover:border-current">
                   <span className="flex items-start justify-between gap-3">
                     <span className="text-body font-semibold">Ver los planes</span>
                     <ArrowRight aria-hidden strokeWidth={2} className="mt-[3px] h-4 w-4 shrink-0" />
@@ -1854,7 +1852,7 @@ function Celda({ m, lang }: { m: Marca; lang: 'es' | 'en' }) {
         ) : null}
         {(m.rotulo || !m.logo) && (
           <span
-            className={`whitespace-nowrap tracking-[-0.03em] text-obsidian ${m.logo ? 'text-[17px] font-medium' : 'text-[19px] font-semibold'}`}
+            className={`whitespace-nowrap text-obsidian ${m.logo ? 'text-[17px] font-medium' : 'text-[19px] font-semibold'}`}
           >
             {m.rotulo || m.nombre}
           </span>
@@ -1924,7 +1922,7 @@ export function TiraMarcas({ rotulo = 'Trabajamos con', aviso = false }: { rotul
                     decoding="async"
                   />
                   {m.rotulo ? (
-                    <span className="text-[length:max(16px,1em)] font-semibold tracking-[-0.02em] text-obsidian">{m.rotulo}</span>
+                    <span className="text-[length:max(16px,1em)] font-semibold text-obsidian">{m.rotulo}</span>
                   ) : null}
                 </a>
               </li>
@@ -2026,7 +2024,7 @@ export function Ahora({ limite = 6, compacto = false }: { limite?: number; compa
             <ul className="mt-3 space-y-3">
               {now.foco.map((f) => (
                 <li key={f.es} className="flex gap-2.5 text-body text-charcoal">
-                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-obsidian" />
+                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-estrella" />
                   {f.url ? (
                     <a href={f.url} className="hover:text-azul">
                       {f.es}

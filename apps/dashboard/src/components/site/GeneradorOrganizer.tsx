@@ -175,7 +175,7 @@ export function GeneradorOrganizer({ lang, ruta }: { lang: Lang; ruta: string })
                   value={x.id}
                   checked={tipos.includes(x.id)}
                   onChange={(e) => marcar(x.id, e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-azul"
+                  className="mt-0.5 h-4 w-4"
                 />
                 <span>
                   <span className="block text-base font-medium text-obsidian">{x[lang]}</span>

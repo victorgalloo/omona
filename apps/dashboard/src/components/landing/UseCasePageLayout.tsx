@@ -58,7 +58,7 @@ function AnimatedStat({ stat, index }: { stat: Stat; index: number }) {
     <motion.div
       className="text-center px-4 py-6"
     >
-      <p className="whitespace-nowrap text-3xl sm:text-4xl font-normal font-mono tracking-[-0.04em] text-foreground mb-2">{stat.value}</p>
+      <p className="whitespace-nowrap text-3xl sm:text-4xl font-normal font-mono text-foreground mb-2">{stat.value}</p>
       <p className="text-sm text-muted">{stat.label}</p>
     </motion.div>
   );
@@ -77,14 +77,14 @@ function ChatBubble({ msg, index }: { msg: ConversationMessage; index: number })
           : 'border border-foreground/25 text-foreground'
       }`}>
         {msg.role === 'assistant' && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#1414E6] mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1414E6] animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-estrella mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-estrella animate-pulse" />
             omona_
           </span>
         )}
         <p>{msg.text}</p>
         {msg.role === 'assistant' && (
-          <p className="text-[10px] text-muted mt-2 font-mono">delivered · 0.8s</p>
+          <p className="text-[14px] text-muted mt-2 font-mono">delivered · 0.8s</p>
         )}
       </div>
     </motion.div>
@@ -178,7 +178,7 @@ export function UseCasePageLayout({
             <div className="flex h-14 w-14 items-center justify-center border-2 border-foreground">
               <Icon className="w-7 h-7 text-foreground" />
             </div>
-            <span className="text-sm font-mono text-[#1414E6] bg-[#1414E6]/10 border border-[#1414E6]/20 rounded-[2px] px-3 py-1">
+            <span className="text-sm font-mono text-estrella bg-transparent border border-linea rounded-[2px] px-3 py-1">
               {tag}
             </span>
           </motion.div>
@@ -277,7 +277,7 @@ export function UseCasePageLayout({
                 className="border-t border-border pt-6"
               >
                 <div className="mb-4 flex h-10 w-10 items-center justify-center border-2 border-foreground">
-                  <benefit.icon className="w-5 h-5 text-[#1414E6]" />
+                  <benefit.icon className="w-5 h-5 text-estrella" />
                 </div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{benefit.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
@@ -305,8 +305,8 @@ export function UseCasePageLayout({
                   <span className="ml-3 text-xs font-mono text-muted">whatsapp_session.live</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1414E6] animate-pulse" />
-                  <span className="text-xs font-mono text-[#1414E6]">online</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-estrella animate-pulse" />
+                  <span className="text-xs font-mono text-estrella">online</span>
                 </div>
               </div>
 
@@ -345,7 +345,7 @@ export function UseCasePageLayout({
                 key={industry}
                 className="flex items-center gap-3 border-t border-border py-3.5"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#1414E6] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-estrella shrink-0" />
                 <span className="text-sm text-muted-foreground">{industry}</span>
               </motion.div>
             ))}

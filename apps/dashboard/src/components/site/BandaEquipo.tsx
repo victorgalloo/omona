@@ -166,7 +166,7 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
         alt={p.nombre}
         decoding="async"
         style={{ imageRendering: 'auto' }}
-        className={`block h-full min-h-[9.5rem] w-full border-r border-linea bg-lavanda object-cover object-top ${
+        className={`block h-full min-h-[9.5rem] w-full border-r border-linea object-cover object-top ${
           solo ? 'md:row-span-2 lg:row-span-1' : 'sm:row-span-2'
         }`}
       /> : null}
@@ -214,7 +214,7 @@ function Ficha({ p, lang, solo, orden }: { p: Persona; lang: 'es' | 'en'; solo: 
                   decoding="async"
                 />
                 {c.rotulo ? (
-                  <span className="whitespace-nowrap text-[16px] font-semibold tracking-[-0.02em] text-obsidian">{c.rotulo}</span>
+                  <span className="whitespace-nowrap text-[16px] font-semibold text-obsidian">{c.rotulo}</span>
                 ) : null}
               </span>
               <span className="text-pretty text-base leading-[1.35] text-obsidian underline-offset-[3px] group-hover:underline">

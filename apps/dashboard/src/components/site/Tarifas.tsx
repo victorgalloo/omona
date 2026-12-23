@@ -20,7 +20,7 @@ export function Tarifas(){
    const d:Data=await res.json();set(d);msg(d.total?`${d.total} tarifas · Página ${d.pagina}`:'Sin coincidencias en esta selección.');
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
- const cls='w-full min-w-0 border bg-white p-2 text-black';
+ const cls='campo w-full min-w-0 p-2';
  return <details id="tarifas" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Consultar tarifas máximas de gas LP →</summary>
   <p className="my-3">Elige una serie de la Comisión Nacional de Energía. Puedes filtrar por permiso exacto y año. Las tarifas máximas no indican cuánto pagó cada empresa.</p>
@@ -30,7 +30,7 @@ export function Tarifas(){
     <label className="min-w-0">Permiso<input className={cls} name="permiso" maxLength={32} /></label>
     <label className="min-w-0">Año<input className={cls} name="anio" inputMode="numeric" maxLength={4} /></label>
 
-    <button className="bg-black p-2 text-white">Ver tarifas</button>
+    <button className="btn-fill">Ver tarifas</button>
    </fieldset>
    <p role="status" className="my-3">{status}</p>
    {data&&<><p><a className="underline" href={data.url}>{data.fuente}</a> · Corte {data.corte} · <a className="underline" href={data.licencia_url}>{data.licencia}</a></p><p>{data.nota}</p>

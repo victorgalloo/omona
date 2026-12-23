@@ -58,7 +58,7 @@ export function RevisionBookkeeping({ lang, ruta }: { lang: Lang; ruta: string }
                       setResp((r) => ({ ...r, [p.id]: o.v }));
                       usar();
                     }}
-                    className="mt-0.5 h-4 w-4 accent-azul"
+                    className="mt-0.5 h-4 w-4"
                   />
                   {o[lang]}
                 </label>

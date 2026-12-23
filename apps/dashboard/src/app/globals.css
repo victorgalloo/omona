@@ -1,1662 +1,325 @@
-/* JetBrains Mono la sirve next/font desde layout.tsx, ya self-hosted. El
-   @import que estaba aqui la volvia a pedir a Google Fonts y ademas bloqueaba
-   el render: un @import en CSS no se descarga en paralelo con la hoja. */
+/* Base negra (23-dic-2026). Reglas y porqués: DESIGN_SYSTEM.md, en la raíz del repo.
+   Negro en toda página, texto estrella, una sola letra (D-DIN en 400 y 700), contornos de 1 px, nada relleno. */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* Marquee de testimonios. La lista se duplica en el markup, así que
-   desplazar -50% deja el ciclo exactamente donde empezó. */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  /* -50% menos media separación (gap-5 = 20px): con la lista duplicada,
-     eso es exactamente un ciclo y el salto es invisible. */
-  to   { transform: translateX(calc(-50% - 10px)); }
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-/* Foco y selección del sistema «Trama»: en eléctrico (en blanco dentro de noche y de la banda eléctrica, más abajo). */
-:focus-visible,
-:where(a, button, summary, input, select, textarea):focus-visible {
-  outline: 2px solid #1414E6;
-  outline-offset: 2px;
-}
-
-::selection {
-  background: #1414E6;
-  color: #ffffff;
-}
-
-/* El cursor de escritura en tinta; las casillas en eléctrico. */
-input, textarea { caret-color: #000000; }
-input[type='checkbox'], input[type='radio'] { accent-color: #1414E6; }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-blink { animation: none; }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   MOVIMIENTO CONTINUO
-
-   Todo lo que gira en bucle vive aquí y no en `motion`. La razón es
-   concreta: `motion` anima por requestAnimationFrame, o sea en el hilo
-   principal, y una animación CSS la mueve el compositor. La CSS sigue
-   corriendo aunque el JavaScript esté ocupado y no depende del bucle de
-   ninguna librería.
-
-   Y hay una segunda razón, de proceso: el estado de una animación CSS se
-   lee del estilo computado (`animationName`, `animationPlayState`), así que
-   se puede AFIRMAR que está corriendo sin necesidad de verla. Con rAF no
-   se puede, y eso costó tres rondas de "parece que no se mueve".
-
-   `motion` se queda sólo con lo que CSS no puede hacer: lo ligado a la
-   posición de scroll.
-   ───────────────────────────────────────────────────────────── */
-
-/* Halo del héroe. El anterior recorría 70px en 16s detrás de un desenfoque
-   de 140px — matemáticamente en movimiento, visualmente quieto. */
-@keyframes deriva-halo {
-  0%   { transform: translate3d(0, 0, 0) scale(1);      opacity: 0.10; }
-  50%  { transform: translate3d(18vw, 8vh, 0) scale(1.25); opacity: 0.30; }
-  100% { transform: translate3d(0, 0, 0) scale(1);      opacity: 0.10; }
-}
-
-.anim-halo {
-  animation: deriva-halo var(--halo-dur, 11s) ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* Mensajes que entran: suben y se desvanecen. */
-@keyframes sube-burbuja {
-  0%   { transform: translate3d(0, 40px, 0); opacity: 0; }
-  12%  { transform: translate3d(0, 0, 0);    opacity: 1; }
-  75%  { transform: translate3d(0, -240px, 0); opacity: 1; }
-  100% { transform: translate3d(0, -320px, 0); opacity: 0; }
-}
-
-.anim-burbuja {
-  animation: sube-burbuja var(--burbuja-dur, 9s) linear infinite;
-  will-change: transform, opacity;
-}
-
-/* Brillo que recorre un botón en reposo. */
-@keyframes brillo {
-  0%, 55%, 100% { transform: translate3d(-140%, 0, 0); }
-  35%           { transform: translate3d(560%, 0, 0); }
-}
-
-.anim-brillo {
-  animation: brillo 4.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-halo,
-  .anim-burbuja,
-  .anim-brillo {
-    animation: none;
-  }
-}
-
 @layer base {
-  /* ─────────────────────────────────────────────────────────────
-     SISTEMA «TRAMA» (12-dic-2026; «Contraste» y «Papel» quedan resumidos en
-     DESIGN_SYSTEM.md y en el historial de git)
-
-     Spec completa: DESIGN_SYSTEM.md (raíz del repo). Una sola familia de
-     azul sobre papel gris claro #FFFFFF: tinta azul marino #000000 para
-     h1 y cuerpo, eléctrico #1414E6 para el acento (botones, h2 de sección,
-     ligas, rótulos «//», marco y TODA línea de 1 px), metadatos #000000.
-     Superficies: papel, blanco (campos y tarjetas), lavanda clara #FFFFFF
-     (sección alterna), lavanda #FFFFFF (paneles de arte), eléctrico
-     (`.banda`) y noche #000000 (`.panel-noche`). Sobre noche nunca va
-     eléctrico (2.0:1). Sin verdes, rojos ni ámbar de estado: el texto de
-     la píldora dice el estado.
-
-     Los nombres viejos (azul, bruma, ink, bone, neon-*, electric, paper,
-     hair, verde…) se quedan como ALIAS del sistema para que el panel
-     privado y las páginas que aún los usan hereden el aspecto sin tocarlas.
-     ───────────────────────────────────────────────────────────── */
-
   :root,
   [data-theme='light'],
   [data-theme='dark'] {
-    /* Paleta base (contrastes WCAG en DESIGN_SYSTEM.md). */
-    --papel: #FFFFFF;
-    --superficie: #FFFFFF;
-    --lavanda-clara: #FFFFFF;
-    --lavanda: #FFFFFF;
-    --electrico: #1414E6;
-    --noche: #000000;
-    --tinta: #000000;
-    --meta: #000000;
-    --lavanda-meta: #FFFFFF;
+    color-scheme: dark;
 
-    /* Alias: «azul», «azul-boton» y «azul-fuerte» son la tinta; el botón lleno lo pinta `.btn-fill` en eléctrico. */
-    --azul: var(--tinta);
-    --azul-fuerte: var(--tinta);
-    --azul-boton: var(--electrico);
-    --azul-boton-hover: var(--noche);
-    --azul-electrico: var(--electrico);
-    /* La banda: cambiar el color de TODAS las bandas es cambiar `--banda`. Blanco sobre #1414E6 = 9.2:1. */
-    --banda: var(--electrico);
-    /* La hoja (nombre viejo de una superficie): ahora es el papel. */
-    --hoja: var(--papel);
-    --banda-texto: #FFFFFF;
-    --banda-rotulo: var(--lavanda);
-    --banda-boton-texto: var(--noche);
-    --hierro: var(--tinta);
-    --grafito: var(--meta);
-    /* Acero y ceniza solo pintan la barra de desplazamiento. */
-    --acero: var(--lavanda-meta);
-    --ceniza: var(--lavanda-meta);
-    --linea: var(--electrico);
-    --control: var(--electrico);
-    --bruma: var(--lavanda-clara);
-    --escarcha: var(--lavanda-clara);
-    --lienzo: var(--papel);
-    --hover: var(--lavanda-clara);
-    --foco: var(--electrico);
-    --anillo: 0 0 0 1px var(--linea);
-    --anillo-fuerte: 0 0 0 2px var(--linea);
-    /* Estados de los verificadores, sin colores cálidos ni verdes: «bien» = eléctrico, «aviso» = lavanda + tinta,
-       «falla» = noche + blanco. */
-    --verde: var(--electrico);
-    --verde-fondo: transparent;
-    --rojo: var(--noche);
-    --rojo-fondo: var(--noche);
-    --ambar: var(--tinta);
-    --ambar-fondo: var(--lavanda);
+    /* ── El sistema ── */
+    --negro: #000000;
+    --estrella: #f0f0fa; /* texto, íconos, contorno principal: 18.5:1 */
+    --tenue: #b4b4c0; /* texto secundario: 10.2:1 */
+    --linea: #545457; /* filetes y contornos de panel; nunca texto */
+    --control: #8a8a94; /* contorno de campos y botones secundarios: 6.1:1 */
+    --velo: rgb(240 240 250 / 0.1); /* el único relleno: al pasar el cursor o elegir */
 
-    /* Escalas de letra y radios. */
-    --t-rotulo: 16px;
-    --t-cuerpo: 16px;
-    --t-subtitulo: 20px;
-    --t-titular-chico: 24px;
-    --t-titular: clamp(44px, 6vw, 84px);
-    --t-titular-grande: 64px;
-    --t-display: 96px;
-    --r-bloque: 3px;
-    --r-tarjeta: 3px;
-    --r-campo: 2px;
-    --r-chico: 2px;
-    --r-pildora: 9999px;
-    --section-gap: clamp(64px, 10vw, 120px);
-    --card-padding: clamp(16px, 2vw, 24px);
+    --font-sistema: var(--font-d-din), var(--font-signos), 'DIN Alternate', 'Arial Narrow', sans-serif;
+    --margen-web: clamp(20px, 4.445vw, 72px);
+    --ancho-web: calc(1392px + 2 * var(--margen-web));
+    --section-gap: clamp(64px, 8vw, 112px);
+    --card-padding: 20px;
+    --t-titular: clamp(24px, 2.5vw, 36px);
 
-    /* Alias de compatibilidad (nombres viejos → sistema nuevo). */
-    --ink: #000000;
-    --bone: #FFFFFF;
-    --neon-lime: #FFFFFF;
-    --neon-yellow: #FFFFFF;
-    --neon-cyan: #FFFFFF;
-    --neon-magenta: #FFFFFF;
-    --neon-orange: #FFFFFF;
-    --electric-blue: #1414E6;
-    --ink-rgb: 0 0 0;
-    --bone-rgb: 255 255 255;
-    --neon-lime-rgb: 255 255 255;
-    --neon-yellow-rgb: 255 255 255;
-    --neon-cyan-rgb: 255 255 255;
-    --neon-magenta-rgb: 255 255 255;
-    --neon-orange-rgb: 255 255 255;
-    --electric-blue-rgb: 20 20 230;
+    /* ── Nombres heredados: alias, para que ninguna página cambie de clase ── */
+    --papel: var(--negro); --superficie: var(--negro); --hoja: var(--negro); --lienzo: var(--negro); --noche: var(--negro);
+    --lavanda-clara: var(--negro); --bruma: var(--negro); --escarcha: var(--negro); --paper: var(--negro); --pure: var(--negro);
+    --banda: var(--negro); --banda-texto: var(--estrella); --banda-rotulo: var(--estrella); --banda-boton-texto: var(--estrella);
+    --tinta: var(--estrella); --electrico: var(--estrella); --lavanda: var(--estrella); --azul: var(--estrella);
+    --azul-fuerte: var(--estrella); --azul-boton: var(--estrella); --azul-boton-hover: var(--estrella); --azul-electrico: var(--estrella);
+    --hierro: var(--estrella); --charcoal: var(--estrella); --obsidian: var(--estrella); --carbon: var(--estrella);
+    --verde: var(--estrella); --rojo: var(--estrella); --ambar: var(--estrella); --terminal-green: var(--estrella);
+    --verde-fondo: transparent; --rojo-fondo: transparent; --ambar-fondo: transparent;
+    --meta: var(--tenue); --lavanda-meta: var(--tenue); --grafito: var(--tenue); --acero: var(--tenue); --ceniza: var(--tenue);
+    --ash: var(--tenue); --smoke: var(--tenue); --graphite: var(--tenue); --slate: var(--tenue); --stone: var(--tenue);
+    --hair: var(--linea); --hairline: var(--linea); --hover: var(--velo); --foco: var(--estrella);
+    --anillo: 0 0 0 1px var(--linea); --anillo-fuerte: 0 0 0 1px var(--estrella);
+    --ring-card: var(--anillo); --ring-ghost: var(--anillo);
+    --ink: var(--negro); --bone: var(--estrella); --ink-rgb: 0 0 0; --bone-rgb: 240 240 250;
+    --neon-lime-rgb: 240 240 250; --neon-yellow-rgb: 240 240 250; --neon-cyan-rgb: 240 240 250; --neon-magenta-rgb: 240 240 250;
+    --neon-orange-rgb: 240 240 250; --electric-blue-rgb: 240 240 250;
 
-    --paper: var(--papel);
-    --pure: #FFFFFF;
-    --hair: var(--linea);
-    --ash: var(--lavanda-meta);
-    --smoke: var(--meta);
-    --graphite: var(--meta);
-    --slate: var(--meta);
-    --stone: var(--meta);
-    --charcoal: var(--tinta);
-    --obsidian: var(--tinta);
-    --carbon: var(--tinta);
-    --terminal-green: var(--electrico);
-    --ring-card: 0 0 0 1px var(--linea);
-    --ring-ghost: 0 0 0 1px var(--linea);
+    /* ── Nombres del panel privado ── */
+    --background: #000000; --foreground: #f0f0fa; --background-rgb: 0 0 0; --foreground-rgb: 240 240 250;
+    --surface: #000000; --surface-2: #17171b; --surface-elevated: #0c0c0f;
+    --muted: #b4b4c0; --muted-foreground: #f0f0fa;
+    --border: #545457; --border-hover: #8a8a94; --border-strong: #f0f0fa; --md-syntax: #b4b4c0;
+    --accent-green: #f0f0fa; --accent-link: #f0f0fa;
+    --info: #f0f0fa; --info-muted: #17171b; --warning: #f0f0fa; --warning-muted: #17171b;
+    --success: #f0f0fa; --success-muted: #17171b; --error: #f0f0fa; --error-muted: #17171b;
+    --shadow-color: transparent; --focus-ring: #f0f0fa; --focus-ring-alpha: rgb(240 240 250 / 0.2);
+
+    /* ── Gráficas (recharts) ── */
+    --chart-1: #f0f0fa; --chart-2: #b4b4c0; --chart-3: #8a8a94; --chart-4: #6d6d76; --chart-5: #545457;
+    --chart-background: #000; --chart-foreground: #b4b4c0; --chart-foreground-muted: #b4b4c0; --chart-line-primary: var(--chart-1);
+    --chart-line-secondary: var(--chart-2); --chart-crosshair: #8a8a94; --chart-grid: #2c2c30; --chart-brush-border: var(--chart-grid);
+    --chart-tooltip-background: rgb(0 0 0 / 0.9); --chart-tooltip-foreground: #f0f0fa; --chart-tooltip-muted: #b4b4c0;
+    --chart-marker-background: #000; --chart-marker-border: #8a8a94; --chart-marker-foreground: #f0f0fa; --chart-label: #b4b4c0;
+    --chart-scale-01: #17171b; --chart-scale-02: #2c2c30; --chart-scale-03: #545457; --chart-scale-04: #8a8a94; --chart-scale-05: #f0f0fa;
+    --chart-scale-pattern-color: #17171b;
   }
 
-  /* ── Tema claro (único en el marketing) ───────────────────────── */
-  :root,
-  [data-theme='light'] {
-    --background: #FFFFFF;
-    --foreground: #000000;
-    --background-rgb: 255 255 255;
-    --foreground-rgb: 0 0 0;
-    --surface: #FFFFFF;
-    --surface-2: #FFFFFF;
-    --surface-elevated: #FFFFFF;
-    /* --muted: secundario, solo metadatos (#000000, 9.4:1 sobre papel);
-       --muted-foreground: cuerpo, en tinta. */
-    --muted: #000000;
-    --muted-foreground: #000000;
-
-    /* Toda línea que se ve es eléctrico de 1 px. */
-    --border: #1414E6;
-    --border-hover: #000000;
-    --border-strong: #1414E6;
-    --hairline: #1414E6;
-    --md-syntax: #000000;
-
-    --accent-green: #1414E6;
-    --accent-link: #1414E6;
-
-    --info: #1414E6;
-    --info-muted: #FFFFFF;
-    --warning: #000000;
-    --warning-muted: #FFFFFF;
-    --success: #1414E6;
-    --success-muted: #FFFFFF;
-    --error: #000000;
-    --error-muted: #FFFFFF;
-
-    --shadow-color: transparent;
-    --focus-ring: #1414E6;
-    --focus-ring-alpha: rgba(20, 20, 230, 0.16);
-  }
-
-  /* ── Modo oscuro ────────────────────────────────────────────── */
-  [data-theme='dark'] {
-    --background: #0A0A0A;
-    --foreground: #FFFFFF;
-    --background-rgb: 10 10 10;
-    --foreground-rgb: 255 255 255;
-    --surface: #141414;
-    --surface-2: #1C1C1C;
-    --surface-elevated: #161616;
-    --muted: #8C8C8C;
-    --muted-foreground: #B4B4B4;
-
-    --border: rgba(255, 255, 255, 0.16);
-    --border-hover: rgba(255, 255, 255, 0.32);
-    --border-strong: #FFFFFF;
-    --hairline: rgba(255, 255, 255, 0.11);
-    --md-syntax: #5A5A5A;
-
-    /* El acento ya no es color: es la tinta del tema. */
-    --accent-green: #FFFFFF;
-    --accent-link: #FFFFFF;
-
-    --info: #7C9BFF;
-    --info-muted: #101838;
-    --warning: #FFC900;
-    --warning-muted: #3A2A00;
-    --success: #D8FF3E;
-    --success-muted: #17240A;
-    --error: #FF6B6B;
-    --error-muted: #3A0F0F;
-
-    --shadow-color: rgba(0, 0, 0, 0.5);
-    --focus-ring: #7C9BFF;
-    --focus-ring-alpha: rgba(124, 155, 255, 0.32);
-  }
-
-  * {
-    border-color: var(--border);
-  }
-
+  * { border-color: var(--linea); scrollbar-width: thin; scrollbar-color: var(--linea) var(--negro); }
+  html { background: var(--negro); scroll-behavior: smooth; }
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background: var(--negro); color: var(--estrella);
+    font: 400 16px/1.6 var(--font-sistema); letter-spacing: 0.02em; font-synthesis: none;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-  :root { --chart-1: oklch(0.32 0 none); --chart-2: oklch(0.41 0 none); --chart-3: oklch(0.54 0 none); --chart-4: oklch(0.71 0 none); --chart-5: oklch(0.89 0 none); --chart-background: oklch(1 0 0); --chart-foreground: oklch(0.145 0.004 285); --chart-foreground-muted: oklch(0.55 0.014 260); --chart-line-primary: var(--chart-1); --chart-line-secondary: var(--chart-2); --chart-crosshair: oklch(0.4 0.1828 274.34); --chart-grid: oklch(0.9 0 0); --chart-brush-border: var(--chart-grid); --chart-tooltip-background: oklch(0.21 0.006 285 / 0.8); --chart-tooltip-foreground: oklch(0.985 0 0); --chart-tooltip-muted: oklch(0.65 0.01 260); --chart-marker-background: oklch(0.97 0.005 260); --chart-marker-border: oklch(0.85 0.01 260); --chart-marker-foreground: oklch(0.3 0.01 260); --chart-label: oklch(0.45 0.01 260); --chart-scale-01: oklch(0.98 0.003 106); --chart-scale-02: oklch(0.92 0.008 106); --chart-scale-03: oklch(0.82 0.015 106); --chart-scale-04: oklch(0.68 0.02 106); --chart-scale-05: oklch(0.55 0.025 106); --chart-scale-pattern-color: oklch(0.96 0.005 106);
-  }
-  .dark { --chart-1: oklch(1 0 none); --chart-2: oklch(0.73 0 none); --chart-3: oklch(0.51 0 none); --chart-4: oklch(0.39 0 none); --chart-5: oklch(0.32 0 none); --chart-background: oklch(0.145 0 0); --chart-foreground: oklch(0.45 0 0); --chart-foreground-muted: oklch(0.65 0.01 260); --chart-crosshair: oklch(0.45 0 0); --chart-grid: oklch(0.25 0 0); --chart-brush-border: var(--chart-grid); --chart-marker-background: oklch(0.25 0.01 260); --chart-marker-border: oklch(0.4 0.01 260); --chart-marker-foreground: oklch(0.9 0 0); --chart-label: oklch(0.75 0.01 260); --chart-scale-01: oklch(0.28 0.03 270); --chart-scale-02: oklch(0.38 0.04 270); --chart-scale-03: oklch(0.48 0.05 270); --chart-scale-04: oklch(0.58 0.06 270); --chart-scale-05: oklch(0.68 0.07 270); --chart-scale-pattern-color: oklch(0.145 0 0);
-  }
+  code, kbd, samp, pre, button, input, select, textarea { font-family: inherit; letter-spacing: inherit; }
+  b, strong { font-weight: 700; }
+  em, i, cite, address, dfn { font-style: normal; }
+  option, optgroup { background: var(--negro); color: var(--estrella); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.75); }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:focus-visible { outline: 2px solid var(--estrella); outline-offset: 3px; }
+::selection { background: var(--estrella); color: var(--negro); }
+input, textarea { caret-color: var(--estrella); }
+input::placeholder, textarea::placeholder { color: var(--tenue); opacity: 1; }
+section[id], header[id], article[id] { scroll-margin-top: 5rem; }
+
+/* ── Titulares ─────────────────────────────────────────────────
+   h1, h2 y lo que hace de titular: MAYÚSCULAS, 700, 0.02em. Un h3 casi siempre es una frase: se queda en minúsculas
+   para leerse. Sin !important: el tamaño lo puede ajustar una utilidad; familia, peso y caja, no hace falta tocarlos. */
+.md :is(h1, h2), .titular-cartel, .titulo-seccion,
+.text-display, .text-heading-lg, .text-heading, .text-titular {
+  font-family: var(--font-sistema); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance;
+  overflow-wrap: break-word; color: inherit;
 }
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-::-webkit-scrollbar-thumb {
-  background: #FFFFFF;
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
-}
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #FFFFFF var(--background);
-}
-
-/* Utility classes */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .glass {
-    backdrop-filter: blur(20px);
-    background: color-mix(in srgb, var(--surface) 80%, transparent);
-    border: 1px solid var(--border);
-  }
-  .focus-ring {
-    outline: 2px solid var(--focus-ring);
-    box-shadow: 0 0 0 4px var(--focus-ring-alpha);
-  }
-}
-
-/* ── Blog GEO (prosa de artículos) ── */
-/* Sistema «Trama»: cuerpo 17 px / 400 en tinta; h2 40 px en la condensada, en
-   eléctrico; h3 20 px / 600 en Geist; ligas en eléctrico subrayadas; tablas
-   16 px con contorno eléctrico, filas con filete punteado y encabezado en noche
-   con texto blanco; código en Geist Mono sobre blanco con contorno y radio 2. */
-.geo-prose { max-width: 68ch; font-size: 17px; line-height: 1.65; letter-spacing: 0; color: var(--hierro); }
-.geo-prose h2 {
-  font-family: var(--font-cartel), "Arial Narrow", sans-serif;
-  font-size: 40px; font-weight: 500; letter-spacing: -0.01em; line-height: 1;
-  margin: 48px 0 14px; color: var(--electrico);
-}
-/* 20px y no 16px: con el cuerpo en 17px un h3 de 16 era MAS PEQUENO que el
-   parrafo que encabezaba, y la jerarquia del articulo se leia al reves. */
-.geo-prose h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 32px 0 10px; line-height: 1.25; color: var(--tinta); }
-.geo-prose p { margin-bottom: 16px; color: var(--hierro); line-height: 1.6; }
-.geo-prose ul, .geo-prose ol { margin: 0 0 16px 24px; color: var(--hierro); }
-.geo-prose li { margin-bottom: 8px; line-height: 1.6; }
-.geo-prose ul { list-style: disc; }
-.geo-prose ol { list-style: decimal; }
-.geo-prose li::marker { color: var(--tinta); }
-/* En prosa la liga va en eléctrico y subrayada siempre, con un subrayado de
-   1 px que engorda a 2 px al pasar el cursor. */
-.geo-prose a {
-  color: var(--electrico);
-  font-weight: 400;
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
-}
-.geo-prose a:hover { text-decoration-thickness: 2px; }
-.geo-prose strong { font-weight: 600; color: var(--tinta); }
-.geo-prose blockquote {
-  border-left: 1px solid var(--linea);
-  background: transparent;
-  padding: 4px 0 4px 18px; border-radius: 0;
-  margin: 20px 0; color: var(--hierro);
-}
-.geo-prose blockquote p { margin: 0; color: inherit; }
-.geo-prose hr { border: none; border-top: 1px dotted var(--linea); margin: 32px 0; }
-.geo-prose code {
-  /* `var(--font-mono)` y no el nombre de familia: next/font genera un nombre
-     con hash y solo lo expone por esa variable. En em para que siga al
-     párrafo; 0.88em de 17 px son 15 px, sobre el mínimo de 14 para código. */
-  font-family: var(--font-mono), 'SF Mono', Menlo, monospace;
-  font-size: 0.88em; background: #FFFFFF;
-  border: 0; box-shadow: var(--anillo);
-  padding: 1px 5px; border-radius: 2px;
-  overflow-wrap: anywhere;
-}
-.geo-prose pre {
-  background: #FFFFFF;
-  border: 0; box-shadow: var(--anillo);
-  border-radius: 3px; padding: 16px 20px; overflow-x: auto; margin: 20px 0;
-  font-size: 14px; line-height: 1.6;
-}
-.geo-prose pre code { background: none; border: none; box-shadow: none; padding: 0; color: var(--tinta); font-size: 14px; border-radius: 0; overflow-wrap: normal; }
-/* Superíndice de cita: es metadato, no texto corrido, pero tampoco baja de 14. */
-.geo-prose .cite { color: var(--grafito); font-size: 14px; vertical-align: super; }
-.geo-prose .table-wrap {
-  overflow-x: auto; margin: 20px 0;
-  border: 0; box-shadow: var(--anillo); border-radius: 3px;
-  background: transparent;
-}
-.geo-prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
-/* Encabezado de tabla en noche con texto blanco; filas con filete punteado eléctrico de 1 px. */
-.geo-prose th {
-  text-align: left; font-weight: 600; color: #FFFFFF; background: var(--noche);
-  font-size: 16px; letter-spacing: 0;
-  padding: 12px 16px; border-bottom: 0;
-}
-.geo-prose td { padding: 12px 16px; border-bottom: 1px dotted var(--linea); vertical-align: top; color: var(--tinta); }
-.geo-prose tbody tr:last-child td { border-bottom: none; }
-.geo-prose tbody th { background: transparent; color: var(--tinta); border-bottom: 1px dotted var(--linea); }
-
-/* ═════════════════════════════════════════════════════════════
-   HOME — SUPERFICIE TÉCNICA
-
-   La home se rehízo sobre una sola superficie con reglas de 1px y con
-   un presupuesto de
-   movimiento deliberadamente pobre. Lo que se quitó y por qué:
-
-   - Los <video> con autoplay. Eran seis loops de Remotion, ~18 MB, y
-     el navegador móvil decodificaba varios a la vez. Es la causa
-     principal del trabón que se sentía al hacer scroll.
-   - Los halos con blur(120px). Un desenfoque de ese radio sobre un
-     elemento de 46vw obliga a la GPU a recomponer una superficie
-     enorme en cada fotograma; en un teléfono de gama media eso solo
-     no deja presupuesto para nada más.
-   - El barrido de clip-path por sección, el marquee infinito, el
-     scrub ligado al scroll y la sonda elementsFromPoint del nav.
-     Cuatro fuentes de trabajo en el hilo principal durante el scroll.
-
-   Lo único que queda es una revelación de entrada, una sola vez por
-   elemento, con transición CSS disparada por un IntersectionObserver
-   compartido (ver components/landing/system/Reveal.tsx). El estado
-   inicial vive aquí y no en JS a propósito: si el observer nunca
-   corre —error, navegador viejo, JS apagado— el contenido tiene que
-   quedar visible, no invisible. Por eso el oculto se aplica sólo
-   cuando la clase `js-reveal` está presente en <html>, y esa clase la
-   pone el propio componente al montarse.
-   ═════════════════════════════════════════════════════════════ */
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* El nav es fijo y mide 56px: sin esto un anclaje deja el título debajo.
-   Acotado a elementos seccionadores con id — un `[id]` a secas también
-   alcanzaba a los contenedores con scroll propio del dashboard. */
-section[id],
-header[id],
-article[id] {
-  scroll-margin-top: 5rem;
-}
-
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-}
-
-[data-reveal] {
-  transition:
-    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* El selector de revelar tiene que igualar la especificidad del de esconder.
-   `.js-reveal [data-reveal]` es (0,2,0) y un `[data-reveal='shown']` a secas
-   es (0,1,0): el ocultar ganaba, el observer marcaba "shown" y el elemento
-   se quedaba en opacity 0 igual. La portada entera salía en blanco. */
-.js-reveal [data-reveal='shown'],
-[data-reveal='shown'] {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js-reveal [data-reveal],
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ── Fondos de superficie ─────────────────────────────────────
-   Rejilla y puntos como gradientes repetidos: son una sola capa
-   pintada, sin nodos extra ni imágenes que descargar. El
-   `mask-image` los desvanece hacia abajo para que no compitan con
-   el texto. */
-
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-}
-
-/* ── Partículas del campo de flujo ────────────────────────────
-   Recorren la curva con `offset-distance`, que el compositor anima igual
-   que un transform: sin repintar y sin tocar el hilo principal. El
-   `offset-path` de cada una va en su `style`, porque es distinto por
-   partícula y no cabe en una clase.
-
-   `offset-rotate: 0deg` es obligatorio: sin él el punto gira para seguir
-   la tangente de la curva, y un círculo girando no se ve rotar — se ve
-   temblar. */
-
-/* La máscara vive aquí y no como clase arbitraria de Tailwind por la misma
-   razón que .bg-grid: hay que declarar `-webkit-mask-image` a la par, y
-   Tailwind no lo agrega. Es suave a propósito — atenúa hacia los bordes sin
-   apagar el centro. */
-.flow-mask {
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 45%, transparent 100%);
-}
-
-.flow-particle {
-  offset-rotate: 0deg;
-  animation-name: recorrer;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-@keyframes recorrer {
-  from { offset-distance: 0%;   opacity: 0; }
-  12%  { opacity: 0.65; }
-  86%  { opacity: 0.65; }
-  to   { offset-distance: 100%; opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* La máscara vive aquí y no como clase arbitraria de Tailwind por la misma
-   razón que .bg-grid: hay que declarar `-webkit-mask-image` a la par, y
-   Tailwind no lo agrega. Es suave a propósito — atenúa hacia los bordes sin
-   apagar el centro. */
-.flow-mask {
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 45%, transparent 100%);
-}
-
-.flow-particle { animation: none; opacity: 0; }
-}
-
-/* ── Barrido sobre la retícula ─────────────────────────────────
-   La idea viene de "Animated Grid Pattern" de 21st.dev, que anima decenas
-   de rectángulos SVG apareciendo y desapareciendo. Aquí es UN elemento
-   moviéndose con `transform`, que es la única propiedad que mueve el
-   compositor sin repintar: el mismo efecto de retícula viva por una
-   fracción del costo, y sin agregar nodos al DOM.
-
-   Va solo en el cierre, donde el texto son dos frases. Sobre un párrafo
-   largo un fondo en movimiento es exactamente lo que este sitio acaba de
-   terminar de quitar. */
-
-.grid-sweep::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 45%;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgb(var(--foreground-rgb) / 0.05),
-    transparent
-  );
-  animation: barrido 9s ease-in-out infinite;
-}
-
-@keyframes barrido {
-  0%, 100% { transform: translate3d(0, -60%, 0); }
-  50%      { transform: translate3d(0, 220%, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grid-sweep::after { animation: none; opacity: 0; }
-}
-
-.bg-dots {
-  background-image: radial-gradient(var(--hairline) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* ── Rejilla con reglas compartidas ───────────────────────────
-   Celdas separadas por una sola
-   línea, no por un borde por celda (que da líneas dobles al juntarse
-   y esquinas gruesas). El truco es el borde negativo del contenedor
-   más un borde por celda: cada línea se dibuja una vez. */
-
-.rule-grid {
-  border-left: 1px solid var(--hairline);
-  border-top: 1px solid var(--hairline);
-}
-
-.rule-grid > * {
-  border-right: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-}
-
-/* ── Tabla que se apila en móvil ──────────────────────────────
-   La tabla de cohortes tiene cuatro columnas y en 390px sólo caben dos:
-   el scroll horizontal interno funcionaba, pero escondía justo "Reloj" y
-   "La meta", que son las dos que cargan el argumento — y nada en pantalla
-   avisaba de que se podía arrastrar.
-
-   Abajo de `sm` cada fila pasa a ser una tarjeta: el nombre del cohorte es
-   el título y cada celda lleva delante su encabezado, tomado de
-   `data-label`. Un solo DOM — nada de duplicar la tabla y esconder una
-   copia, que le da el contenido dos veces a un lector de pantalla. */
-
-@media (max-width: 639px) {
-  .table-stack {
-    min-width: 0;
-  }
-
-  /* El encabezado sigue existiendo para el lector de pantalla; lo que se ve
-     son los data-label de cada celda. */
-  .table-stack thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .table-stack tr {
-    display: block;
-    padding: 1.15rem 1rem;
-  }
-
-  .table-stack th[scope='row'] {
-    display: block;
-    padding: 0 0 0.75rem;
-    font-size: 17px;
-  }
-
-  .table-stack td {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 0.75rem;
-    padding: 0.3rem 0;
-    align-items: baseline;
-  }
-
-  .table-stack td::before {
-    content: attr(data-label);
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.2px;
-    color: var(--grafito);
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
-   PIEL DE ARCHIVO DE TEXTO
-
-   El marketing se lee como un .md abierto, no como una pagina web:
-   monoespaciado, los signos de markdown a la vista pero tenues, y
-   monocromo con verde solo en cinco lugares.
-
-   Lo que NO se hizo, y es deliberado: nada de digitos cayendo al modo
-   Matrix. Eso es una animacion por fotograma en el hilo principal, que
-   es exactamente lo que ya rompio este sitio una vez. La referencia es
-   el aire, no el movimiento.
-   ═════════════════════════════════════════════════════════════ */
-
-/* ── Los signos ───────────────────────────────────────────────
-   Antes se inyectaban `## ` antes de cada h2, `### ` antes de cada h3,
-   `- ` antes de cada vineta y `> ` antes de cada cita, y Emphasis.tsx
-   pintaba los `**` a los lados de cada negrita. Entre seis y diez glifos
-   decorativos por parrafo compitiendo con las palabras, en gris por
-   debajo de AA.
-
-   Se fueron del TEXTO CORRIDO. Se quedan donde el signo es la etiqueta y
-   no ruido dentro de una frase: el `// ` de los rotulos de seccion y el
-   `~/` de la ruta del nav. Ahi es donde vive la identidad, y ninguno de
-   los dos esta dentro de algo que se lea de corrido.
-
-   `.md-syntax` sobrevive porque es la clase que pinta esos dos. La barra
-   `/ ""` en el `content` fija el texto alternativo en vacio: sin ella un
-   lector de pantalla lee "barra barra" antes de cada rotulo. */
-
-/* Las listas de los componentes de la portada dibujan su propio marcador
-   —un icono, una regla de 1px— asi que no quieren disco. */
-.md ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-/* Pero el cuerpo de los 74 articulos si. `.geo-prose ul` ya pedia `disc` mas
-   arriba y perdia contra `.md ul` por orden, no por especificidad: mientras
-   existio `.md ul > li::before` no se notaba, porque el guion del markdown
-   hacia de marcador. Al quitarlo, las listas del corpus se quedaban sin nada. */
-.md .geo-prose ul { list-style: disc; }
-.md .geo-prose ol { list-style: decimal; }
-.md .geo-prose ul,
-.md .geo-prose ol { padding-left: 0; }
-
-.md-syntax {
-  color: var(--md-syntax);
-  font-weight: 400;
-}
-
-/* ── Cursor de bloque ─────────────────────────────────────────
-   Va tras el H1. Un solo elemento parpadeando reusando el keyframe
-   `blink` que ya existia arriba: coste nulo, y se apaga solo con
-   prefers-reduced-motion porque ahi no hay animacion que correr. */
-
-.md-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 0.95em;
-  margin-left: 0.12em;
-  vertical-align: text-bottom;
-  background: var(--tinta);
-  animation: blink 1.1s step-end infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .md-caret { animation: none; }
-}
-
-/* ── Medida y quiebre ─────────────────────────────────────────
-   JetBrains Mono ocupa ~12% mas por caracter que Inter. En 390px con
-   palabras largas en espanol eso es desbordamiento horizontal, que es
-   el fallo mas probable de todo este cambio. De ahi las tres reglas:
-   medida de 68 caracteres (no 62), quiebre agresivo, y cuerpo mas
-   pequeno en movil. */
-
-.md {
-  /* Inter, que ya viene del <body>. Antes esta regla ponia TODO el marketing
-     en monoespaciado: portada, blog, problemas, soluciones y los 74 articulos
-     del corpus. El monoespaciado no varia de ancho, asi que la silueta de la
-     palabra desaparece y el ojo descodifica letra por letra. Es la razon por
-     la que el sitio costaba leerse, y por la que hacia falta partir palabras.
-
-     El mono no se fue del sitio: se fue del texto corrido. Sigue en la ruta
-     del nav, los rotulos //, las pastillas de resultado, la formula y el EOF,
-     que ahora lo declaran explicitamente en su marcado. */
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: 0;
-}
-
-.md p,
-.md li,
-.md dd,
-.md td,
-.md th {
-  /* `anywhere` partia palabras a media silaba. Hacia falta porque el mono
-     ocupa ~12% mas por caracter y en 390px se desbordaba; con Inter ya no.
-     `break-word` solo parte cuando la palabra de verdad no cabe. */
-  overflow-wrap: break-word;
-}
-
-.md-measure {
-  /* 68ch de monoespaciado eran ~41em: quince caracteres mas anchos que el
-     rango comodo de lectura. En Inter el ch es mas estrecho y 66 caen dentro. */
-  max-width: 66ch;
-}
-
-/* ── Textura CRT ──────────────────────────────────────────────
-   Una sola capa pintada con un gradiente repetido. Sin animacion y sin
-   nodos: es el unico adorno que se permite. Si a 390px produce muare al
-   hacer scroll, se quita la clase del layout y se acabo. */
-
-/* Retirada con el sistema claro: el papel no lleva textura. */
-.crt-off::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgb(var(--foreground-rgb) / 0.012) 0px,
-    rgb(var(--foreground-rgb) / 0.012) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-/* ── Fin de archivo ───────────────────────────────────────────
-   La columna de virgulillas del hueco final de vi. */
-
-.md-eof {
-  /* Mono explicito: antes lo heredaba de `.md`. Es uno de los cinco
-     sitios donde el monoespaciado se queda, y ninguno es texto corrido. */
-  font-family: var(--font-mono), 'SF Mono', Menlo, monospace;
-  color: var(--md-syntax);
-  user-select: none;
-}
-
-
-/* ═════════════════════════════════════════════════════════════
-   SISTEMA «TRAMA» — utilidades del sitio
-   Spec: DESIGN_SYSTEM.md. Papel #FFFFFF, tinta azul marino #000000,
-   acento eléctrico #1414E6. Los paneles se separan por cambio de fondo
-   (papel, lavanda clara, lavanda, eléctrico, noche), planos, radio 3,
-   contorno eléctrico de 1 px. Titulares h1/h2 en la condensada de cartel
-   (500, −0.01em, interlínea ~0.95); Geist Sans para leer, Geist Mono para
-   sellar. Rótulos chicos con «// », pasos con «#1, #2…», botones
-   rectangulares en MAYÚSCULAS, filetes punteados entre renglones, y un
-   marco eléctrico fijo alrededor de la ventana. Nada que se lea por
-   debajo de 16 px. Sin sombras, sin degradados, sin gris, sin verde.
-   ═════════════════════════════════════════════════════════════ */
-
-:root {
-  /* --font-mono la leen el CSS del corpus y los paneles de código. */
-  --font-mono: var(--font-geist-mono);
-  --font-sistema: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-titular: var(--font-cartel), "Arial Narrow", Impact, sans-serif;
-}
-
-body {
-  font-family: var(--font-sistema);
-  background-color: var(--lienzo);
-  color: var(--tinta);
-  font-size: 16px;
-}
-
-/* ── Marco retirado (corrida 9, Victor, 12-dic-2026 18:54: «hay un cuadro azul raro»): el `body::after` fijo con borde
-   eléctrico alrededor de la ventana se leía en el iPhone como un contorno que cruzaba al David. No se repone. ── */
-
-/* Cifras de tabla parejas en todo el sitio público. */
-.md :is(table, dl, .tabular-nums) { font-variant-numeric: tabular-nums; }
-
-/* Titulares del marketing (.md): h1 y h2 en la condensada a 500 (el corpus de guías y las páginas viejas traen otros
-   pesos en línea; por eso el !important). h1 en tinta; h2 de sección en eléctrico (sobre noche y eléctrico, en
-   blanco). h3 sigue en Geist 600. */
-.md h1, .md h2 {
-  font-family: var(--font-titular);
-  font-weight: 500 !important;
-  letter-spacing: -0.01em;
-  line-height: 0.97;
-}
-.md h3 { font-weight: 600 !important; letter-spacing: -0.02em; }
-/* Titular de cartel que no es h1/h2 (nombre de un protagonista, titular de un paso, una cifra): la condensada a 500. */
-.titular-cartel,
-.md .titular-cartel {
-  font-family: var(--font-titular);
-  font-weight: 500 !important;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
-}
-.md h2 { color: var(--electrico); }
-.md :is(.banda, .banda-tinta, .cierre-negro, .panel-noche, .tarjeta-negra) h2,
-.md h2.text-white { color: #FFFFFF; }
-.md a, .md p, .md li, .md h1, .md h2, .md h3 { overflow-wrap: break-word; }
-
-/* Sello: Geist Mono 13 px / 500, MAYÚSCULAS, tracking 0.1em, en eléctrico, con «// » delante.
-   Solo sellos cortos (de 1 a 4 palabras: «EJEMPLO», «GRATIS», «#1»); una frase nunca va aquí.
-   `/ ''` deja el texto alternativo del «// » vacío (el lector de pantalla no lee «barra barra»). */
-.sello {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 14px;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--electrico);
-}
-.sello-tenue { color: var(--grafito); }
-.sello::before,
-.eyebrow::before {
-  content: '//\00a0';
-  content: '//\00a0' / '';
-}
-/* Sin «//» (números de paso, sellos que ya son un índice). */
-.sello.sin-barras::before,
-.eyebrow.sin-barras::before { content: none; }
-
-/* Ceja de las páginas interiores: Geist Mono a 16 px / 500, MAYÚSCULAS,
-   tracking 0.1em, en eléctrico. Va a 16 y no a 13 porque en ~30 páginas lleva
-   frases completas («Herramienta gratuita · Área 01 · …»), y nada que sea
-   frase baja de 16. */
-.eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 16px;
-  line-height: 1.45;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--electrico);
-}
-.eyebrow-muted { color: var(--grafito); }
-
-/* Numeración «#1», «#2»… de los pasos, en Geist Mono. */
-.paso-num {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 14px;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Filetes punteados: los divisores ENTRE renglones de listas, índices, tablas y menús. Los contornos de paneles,
-   tarjetas y campos siguen sólidos (son box-shadow, no border). ── */
-.md :is(.divide-y, .divide-x) > :not([hidden]) ~ :not([hidden]),
-.md :is(ul, ol, dl) > :is(li, div),
-.filete-lista > * { border-style: dotted; }
-.filete { border-style: dotted; }
-
-.mono-label {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 16px;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-}
-
-/* ── Superficies ──────────────────────────────────────────────
-   Papel (la página), blanco (campos y tarjetas, con contorno eléctrico de 1 px), lavanda clara (`.panel-lavanda`,
-   sección alterna), lavanda (`.panel-arte`, paneles de arte), eléctrico (`.banda`, más abajo) y noche
-   (`.panel-noche`). El cambio entre secciones es en seco, sin raya; nunca dos bandas oscuras seguidas. */
-.banda-bruma { background: transparent; }
-
-.panel-lavanda { background: var(--lavanda-clara); color: var(--tinta); }
-.panel-arte { background: var(--lavanda); box-shadow: var(--anillo); border-radius: 3px; }
-
-/* Noche: texto blanco; rótulos, bordes y metadatos en lavanda; ligas blancas subrayadas; foco blanco; botón lavanda
-   con texto noche. El eléctrico NUNCA va sobre noche (2.0:1). */
-.panel-noche { background: var(--noche); color: #FFFFFF; }
-.panel-noche :is(.sello, .eyebrow, .mono-label, .paso-num) { color: var(--lavanda); }
-.panel-noche :is(.sello-tenue, .eyebrow-muted, .meta-noche) { color: var(--lavanda-meta); }
-.panel-noche :is(p, li, dt, dd, span, h3, strong) { color: inherit; }
-.panel-noche a:not(.btn-fill):not(.btn-ghost),
-.panel-noche .liga { color: #FFFFFF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.panel-noche a:not(.btn-fill):not(.btn-ghost):hover { text-decoration-thickness: 2px; }
-.panel-noche :is(.border-linea, .border-hair, .border-obsidian, .border-lavanda) { border-color: var(--lavanda); }
-.panel-noche :focus-visible { outline-color: #FFFFFF; }
-.panel-noche ::selection { background: #FFFFFF; color: var(--noche); }
-.panel-noche .btn-fill,
-.panel-noche .btn-fill:disabled { background: var(--lavanda); color: var(--noche); }
-.panel-noche .btn-fill:not(:disabled):hover { background: #FFFFFF; color: var(--noche); }
-.panel-noche .btn-ghost { background: transparent; color: #FFFFFF; box-shadow: 0 0 0 1px var(--lavanda); }
-.panel-noche .btn-ghost:hover { box-shadow: 0 0 0 2px var(--lavanda); }
-
-/* Tarjeta: blanca, radio 3, contorno eléctrico de 1 px. */
-.ring-card,
-.tarjeta-blanca,
-.tarjeta-escena,
-.escenario,
-.bloque-cifra {
-  /* Sin relleno propio: la tarjeta toma el fondo de su sección (papel o lavanda) y se separa por el marco
-     eléctrico. El blanco queda solo para campos de texto (pasada 2, 12-dic-2026). */
-  background: transparent;
-  border: 0;
-  border-radius: 3px;
-  box-shadow: var(--anillo);
-}
-.ring-ghost { border: 0; border-radius: 3px; box-shadow: 0 0 0 1px var(--linea); }
-/* REGLA DE HOVER DEL SITIO: una tarjeta que es liga engorda su contorno
-   de 1 a 2 px (`--anillo-fuerte`). No se invierte. La misma regla vale
-   para las fichas, las pestañas cerradas y el botón secundario. */
-a.ring-card,
-a.tarjeta-blanca { transition: box-shadow .15s ease; }
-a.ring-card:hover,
-a.tarjeta-blanca:hover { box-shadow: var(--anillo-fuerte); }
-@media (prefers-reduced-motion: reduce) {
-  a.ring-card,
-  a.tarjeta-blanca { transition: none; }
-}
-
-/* Escenario: lo que le toca hacer al visitante (un formulario, el cierre
-   de un verificador). Cifra: el puntaje o el dato principal, en tinta. */
-.escenario,
-.bloque-cifra { color: var(--tinta); padding: var(--card-padding); }
-.tarjeta-escena { padding: clamp(20px, 3vw, 40px); }
-
-/* Tarjeta invertida: noche con letra blanca (mismas reglas que `.panel-noche`). */
-.tarjeta-negra {
-  background: var(--noche);
-  color: #FFFFFF;
-  border-radius: 3px;
-}
-.tarjeta-negra :is(.sello, .eyebrow) { color: var(--lavanda); }
-.tarjeta-negra .liga { color: #FFFFFF; }
-.tarjeta-negra :is(h2, h3, p, li, dt, dd, span) { color: inherit; }
-
-/* Una tarjeta dentro de otra sigue blanca con su contorno negro: no hay
-   superficie hundida gris. */
-:is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) :is(.escenario, .bloque-cifra, .ring-card) {
-  background: transparent;
-}
-:is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) .cli { background: #FFFFFF; }
-
-/* ── Título de sección: 32 px en la condensada sobre una línea eléctrica. ── */
+.md h1 { font-size: clamp(28px, 3.4vw, 48px) !important; line-height: 1.1; }
+.md h2, .text-titular, .text-heading, .text-heading-lg { font-size: var(--t-titular); line-height: 1.15; }
+.text-display { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1; }
+.titular-cartel { font-size: clamp(20px, 1.9vw, 28px) !important; line-height: 1.2; }
+.md h3 { font-weight: 700; letter-spacing: 0.02em; line-height: 1.3; text-wrap: pretty; }
 .titulo-seccion {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--linea);
-  font-family: var(--font-titular);
-  font-size: 32px; line-height: 1; letter-spacing: -0.01em; font-weight: 500;
-  color: var(--electrico);
+  padding-bottom: 14px; border-bottom: 1px solid var(--linea); font-size: var(--t-titular); line-height: 1.15;
+}
+.text-subtitulo { font-size: 19px; line-height: 1.5; }
+
+/* ── Rótulos: MAYÚSCULAS, 14 px, tracking abierto ── */
+.sello, .eyebrow, .paso-num, .md :is(h2, h3).sello {
+  font-family: var(--font-sistema); font-size: 14px !important; line-height: 1.5; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--estrella);
+}
+.eyebrow-muted, .sello-tenue { color: var(--tenue); }
+/* Metadatos (fecha, fuente, conteo): en 400 y tenues. El que encabeza su bloque se lee como rótulo. */
+.mono-label { font-size: 14px; line-height: 1.55; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+:where(.md) .mono-label:where(figcaption, p:first-child, span.block:first-child, li > span:first-child) { font-weight: 700; letter-spacing: 0.1em; color: var(--estrella); }
+.rotulo-blanco { color: var(--estrella); }
+
+/* ── Superficies: todas son la misma, negro ──
+   `banda`, `panel-noche`, `tarjeta-negra`, `hoja`… fueron fondos distintos. Hoy no pintan nada: las secciones se
+   separan con aire, y solo la imagen de cabeza pasa por detrás. */
+.banda, .banda-tinta, .cierre-negro, .panel-noche, .tarjeta-negra, .panel-lavanda, .panel-arte, .hoja, .banda-bruma {
+  background: transparent; color: var(--estrella);
+}
+.ring-card, .ring-ghost, .tarjeta-blanca, .tarjeta-escena, .escenario, .bloque-cifra, .tarjeta-negra, li.banda, .cli {
+  background: transparent; border: 0; border-radius: 4px; box-shadow: var(--anillo);
+}
+.escenario, .bloque-cifra { padding: var(--card-padding); }
+.tarjeta-escena { padding: clamp(20px, 3vw, 40px); }
+/* Un solo contorno: lo que va dentro de una tarjeta se separa con aire o con un filete. */
+:is(.escenario, .bloque-cifra, .ring-card, .tarjeta-blanca, .tarjeta-escena) :is(.escenario, .bloque-cifra, .ring-card, .cli) { box-shadow: none; }
+a:is(.ring-card, .tarjeta-blanca) { transition: box-shadow 0.15s, background-color 0.15s; }
+a:is(.ring-card, .tarjeta-blanca):hover { box-shadow: var(--anillo-fuerte); background: var(--velo); }
+.cli { padding: 16px 20px; font-size: 16px; line-height: 1.65; min-width: 0; overflow-wrap: anywhere; }
+.cli .dim { color: var(--tenue); }
+.md pre, .cli pre, pre.cli { white-space: pre-wrap; overflow-wrap: anywhere; }
+.filete { border-style: solid; }
+
+/* ── Ligas ── */
+.liga { color: var(--estrella); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--control); }
+.liga:hover { text-decoration-color: currentColor; }
+.hover\:text-azul:hover, .group:hover .group-hover\:text-azul { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* ── Botones: contorno de 1 px, sin relleno, radio 4 ── */
+.btn-fill, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; min-height: 48px; padding: 12px 20px;
+  border: 1px solid var(--estrella); border-radius: 4px; background: transparent; color: var(--estrella) !important;
+  font: 700 14px/1.35 var(--font-sistema); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn-ghost { border-color: var(--control); }
+:is(.btn-fill, .btn-ghost):not(:disabled):hover { background: var(--velo); border-color: var(--estrella); }
+:is(.btn-fill, .btn-ghost):active { background: rgb(240 240 250 / 0.2); }
+:is(.btn-fill, .btn-ghost):disabled { cursor: progress; border-style: dashed; }
+.btn-elegido { background: var(--velo); border-color: var(--estrella); }
+.btn-chico { min-height: 44px; padding: 8px 16px; }
+
+/* ── Formularios ── */
+.campo { min-height: 48px; border: 1px solid var(--control); border-radius: 4px; background: transparent; font-size: 16px; }
+.campo:hover { border-color: var(--estrella); }
+.campo:focus-within { outline: 2px solid var(--estrella); outline-offset: 2px; border-color: var(--estrella); }
+.campo :is(input, textarea, select) { background-color: transparent; }
+:where(.md) :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea) { background-color: transparent; color: var(--estrella); border-color: var(--control); }
+:where(input[type='checkbox'], input[type='radio'], input[type='range']) { accent-color: var(--estrella); }
+:where(input[type='checkbox']) {
+  -webkit-appearance: none; appearance: none; flex: none; display: inline-grid; place-content: center;
+  width: 18px; height: 18px; margin: 0; border-radius: 3px; cursor: pointer; vertical-align: -3px;
+  background: transparent; box-shadow: inset 0 0 0 1px var(--estrella);
+}
+:where(input[type='checkbox']):checked {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%23f0f0fa' stroke-width='1.8'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+}
+:where(input[type='checkbox']):disabled { opacity: 0.5; cursor: not-allowed; }
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none; appearance: none; padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+}
+::file-selector-button {
+  border: 1px solid var(--control) !important; border-radius: 4px; background: transparent; color: var(--estrella);
+  font: 700 14px/1.35 var(--font-sistema); letter-spacing: 0.1em; text-transform: uppercase;
 }
 
-/* ── Etiqueta: corta, de estado o de filtro. Radio 2. Estados de los verificadores (el texto ya dice el estado):
-   «bien» = contorno + texto eléctrico; «aviso» = lavanda + tinta; «falla» = noche + blanco. ── */
+/* ── Estados: el texto dice el estado; el contorno solo lo acompaña ── */
 .pildora {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 28px; padding: 2px 10px;
-  border: 0; border-radius: 2px;
-  box-shadow: 0 0 0 1px var(--linea);
-  background: #FFFFFF; color: var(--tinta);
-  font-size: 16px; line-height: 1.35; letter-spacing: 0; font-weight: 500;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 12px; border-radius: 32px; white-space: nowrap;
+  border: 1px solid var(--linea); color: var(--estrella); font-size: 14px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
 }
-.pildora-verde { background: transparent; box-shadow: 0 0 0 1px var(--electrico); color: var(--electrico); }
-.pildora-rojo { background: var(--noche); box-shadow: none; color: #FFFFFF; }
-.pildora-ambar { background: var(--lavanda); box-shadow: none; color: var(--tinta); }
-.pildora-azul,
-.pildora-negra { background: var(--electrico); box-shadow: none; color: #FFFFFF; }
+.pildora-verde { border-color: var(--control); font-weight: 400; }
+.pildora-ambar { border-color: var(--estrella); border-style: dashed; }
+.pildora-rojo, .pildora-negra, .pildora-azul { border-color: var(--estrella); }
+.punto { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--estrella); }
 
-/* Punto de estado de 10 px. */
-.punto { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 9999px; background: var(--electrico); }
+/* ── Listas y tablas ── */
+.md ul { list-style: none; padding-left: 0; }
+.md-measure { max-width: 66ch; }
+.md-syntax { color: var(--tenue); font-weight: 400; }
+.md-caret { display: none; }
+.md :is(p, li, dd, td, th, a) { overflow-wrap: break-word; }
+.rule-grid { border-left: 1px solid var(--linea); border-top: 1px solid var(--linea); }
+.rule-grid > * { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.bg-grid, .bg-dots, .grid-sweep { background: none; }
+@media (max-width: 639px) {
+  .table-stack { min-width: 0; }
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table-stack tr { display: block; padding: 1.15rem 1rem; }
+  .table-stack th[scope='row'] { display: block; padding: 0 0 0.75rem; font-size: 17px; }
+  .table-stack td { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; padding: 0.3rem 0; align-items: baseline; }
+  .table-stack td::before { content: attr(data-label); font-weight: 700; color: var(--tenue); }
+}
 
-/* Liga del sistema: eléctrico con subrayado de 1 px en el color del texto; al
-   pasar el cursor el subrayado engorda a 2 px (sin gris en ningún estado). */
-.liga {
-  color: var(--electrico);
-  font-weight: 400;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: currentColor;
-  text-underline-offset: 3px;
-}
-.liga:hover { text-decoration-thickness: 2px; }
+/* ── Prosa del blog ── */
+.geo-prose { max-width: 68ch; font-size: 18px; line-height: 1.7; letter-spacing: 0.02em; }
+.geo-prose h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; margin: 56px 0 16px; }
+.geo-prose h3 { font-size: 20px; margin: 36px 0 10px; }
+.geo-prose p { margin-bottom: 18px; }
+.geo-prose :is(ul, ol) { margin: 0 0 18px 24px; }
+.md .geo-prose ul { list-style: disc; }
+.md .geo-prose ol { list-style: decimal; }
+.geo-prose li { margin-bottom: 8px; }
+.geo-prose li::marker { color: var(--tenue); }
+.geo-prose a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--control); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.geo-prose a:hover { text-decoration-color: currentColor; }
+.geo-prose blockquote { border-left: 1px solid var(--estrella); padding: 4px 0 4px 20px; margin: 24px 0; }
+.geo-prose blockquote p { margin: 0; }
+.geo-prose hr { border: 0; border-top: 1px solid var(--linea); margin: 40px 0; }
+.geo-prose code { padding: 1px 6px; border: 1px solid var(--linea); border-radius: 4px; font-size: max(14px, 0.94em); letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.geo-prose pre { margin: 24px 0; padding: 16px 20px; border: 1px solid var(--linea); border-radius: 4px; overflow-x: auto; font-size: 16px; line-height: 1.6; }
+.geo-prose pre code { padding: 0; border: 0; font-size: inherit; overflow-wrap: normal; }
+.geo-prose .cite { color: var(--tenue); font-size: 14px; vertical-align: super; }
+.geo-prose .table-wrap { overflow-x: auto; margin: 24px 0; border-block: 1px solid var(--linea); }
+.geo-prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.45; }
+.geo-prose > table { display: block; max-width: 100%; overflow-x: auto; }
+.geo-prose :is(th, td) { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--linea); vertical-align: top; text-align: left; }
+.geo-prose thead th { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.geo-prose tbody tr:last-child > * { border-bottom: 0; }
 
-/* ── Botones: rectangulares, radio 2, alto 48, Geist Sans 600 16 px en MAYÚSCULAS con tracking 0.06em. ── */
-.btn-fill,
-.btn-ghost {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 48px; padding: 0 20px; border-radius: 2px;
-  font-family: var(--font-sistema);
-  font-size: 16px; line-height: 1.2; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-  text-align: center; text-decoration: none;
-  transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn-fill,
-  .btn-ghost { transition: none; }
-}
-/* Principal: eléctrico lleno con texto blanco (9.2:1); hover en noche. */
-.btn-fill {
-  background: var(--electrico); color: #FFFFFF; border: 0;
-}
-.btn-fill:hover { background: var(--noche); }
-/* Deshabilitado (mientras corre un verificador): el mismo botón, sin gris;
-   el texto ya dice qué está pasando («Leyendo el sitio…»). */
-.btn-fill:disabled,
-.btn-fill:disabled:hover { background: var(--electrico); color: #FFFFFF; cursor: progress; }
-/* Secundario: transparente con contorno eléctrico de 1 px; al pasar el cursor engorda a 2 px. */
-.btn-ghost {
-  background: transparent; color: var(--electrico); border: 0;
-  box-shadow: 0 0 0 1px var(--electrico);
-}
-.btn-ghost:hover { box-shadow: var(--anillo-fuerte); }
-/* Estado elegido (filtro activo): eléctrico lleno. */
-.btn-elegido { background: var(--electrico); color: #FFFFFF; border: 0; box-shadow: none; }
-/* Junto a un campo: su mismo alto. (Una utilidad min-h-* no le gana a .btn-fill.) */
-.btn-campo { min-height: 48px; }
-/* Variante para la barra: alto 44, menos relleno. */
-.btn-chico { min-height: 44px; padding: 0 14px; font-size: 16px; }
-
-/* ── Campo: alto 48, blanco, radio 2, contorno eléctrico de 1 px, texto 16 px. ── */
-.campo {
-  min-height: 48px;
-  border: 1px solid var(--electrico);
-  border-radius: 2px;
-  background: #FFFFFF;
-  font-size: 16px;
-}
-.campo:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; border-color: var(--electrico); }
-.campo ::placeholder { color: var(--grafito); opacity: 1; }
-
-/* ── Panel de registro: blanco, contorno eléctrico, radio 3, Geist Mono 14 px.
-   `›` en tinta para lo que entra; `✓` en eléctrico para lo que hizo el agente. ── */
-.cli {
-  background: #FFFFFF; border-radius: 3px; border: 0; box-shadow: var(--anillo);
-  padding: 16px 20px; font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 14px; line-height: 1.7; color: var(--tinta);
-  min-width: 0; overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-.cli .ok { color: var(--verde); }
-.cli .dim { color: var(--grafito); }
-/* Dentro del panel de una pestaña (que ya lleva contorno), el registro no lleva otro: se separa con una raya arriba
-   y aire. Máximo dos niveles de contorno en la página. */
+/* ── Pestañas «Tu …» («Herramientas y planes» de la portada): acordeón; en escritorio, fila de pestañas ── */
+.pestanas { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.pestanas > details { min-width: 0; border: 1px solid var(--linea); border-radius: 4px; }
+.pestanas > details > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 12px 14px; }
+.pestanas > details[open] > summary { border-bottom: 1px solid var(--linea); }
 .panel-tu .cli { box-shadow: none; border-radius: 0; border-top: 1px solid var(--linea); padding: 16px 0 0; }
-
-/* ── Pestañas «Tu …» de la portada ─────────────────────────────
-   Cada pestaña es un <details name="tu"> (acordeón exclusivo, sin JS).
-   Hasta 1023 px es una lista de una columna: la abierta se despliega en su
-   lugar. Desde 1024 px, si el navegador sabe ubicar `::details-content`,
-   son pestañas de verdad: cada <details> se disuelve (`display: contents`),
-   los siete títulos quedan en fila en el orden de siempre (la abierta en
-   tinta con texto blanco) y el panel abierto baja a todo lo ancho debajo.
-   1024–1279: dos renglones de títulos (4 + 3). Desde 1280: uno solo de 7
-   (las 7 caben: ~1100 px de 1184). Los paneles cerrados miden 0 (el
-   navegador los oculta con content-visibility), así que todos comparten el
-   mismo renglón sin estorbarse. */
-.pestanas {
-  display: grid;
-  gap: 8px;
-  grid-template-columns: minmax(0, 1fr);
-}
-.pestanas > details {
-  min-width: 0;
-  background: #FFFFFF;
-  border-radius: 3px;
-  box-shadow: var(--anillo);
-}
-.pestanas > details > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 56px;
-  padding: 12px 14px;
-  border-radius: 3px;
-  transition: background-color .15s ease, box-shadow .15s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pestanas > details > summary { transition: none; }
-}
-/* Hover de la pestaña cerrada: la regla del sitio, el contorno engorda a 2 px (el de adentro se suma al del <details>). */
-.pestanas > details:not([open]) > summary:hover { box-shadow: inset 0 0 0 1px var(--linea); }
-.pestanas > details[open] > summary { border-bottom: 1px dotted var(--linea); border-radius: 3px 3px 0 0; }
-/* Solo donde está probado (Chromium): `interpolate-size` acota la regla. Safari y Firefox reconocen
-   `::details-content` pero no se comprobó que disuelvan el <details>; ahí queda el acordeón, que sirve en todos. */
 @supports selector(::details-content) and (interpolate-size: allow-keywords) {
   @media (min-width: 1024px) {
     .pestanas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .pestanas > details { display: contents; }
-    .pestanas > details > summary {
-      min-height: 48px;
-      background: #FFFFFF;
-      box-shadow: var(--anillo);
-      border-radius: 3px;
-    }
+    .pestanas > details > summary { min-height: 48px; border: 1px solid var(--linea); border-radius: 4px; }
     .pestanas > details > summary > svg { display: none; }
-    .pestanas > details:not([open]) > summary:hover { box-shadow: var(--anillo-fuerte); }
-    .pestanas > details[open] > summary,
-    .pestanas > details[open] > summary:hover {
-      background: var(--electrico);
-      box-shadow: var(--anillo);
-      border-bottom: 0;
-      border-radius: 3px;
-    }
-    .pestanas > details[open] > summary h3 { color: #FFFFFF; }
-    /* El número de nivel («01» … «07») va en tinta; sobre el eléctrico de la abierta, en blanco. */
-    .pestanas > details[open] > summary h3 .nivel { color: #FFFFFF; }
-    .pestanas > details[open] > summary:focus-visible { outline: 2px solid var(--electrico); outline-offset: 2px; }
+    .pestanas > details > summary:hover { border-color: var(--estrella); }
+    .pestanas > details[open] > summary { border-color: var(--estrella); background: var(--velo); }
     .pestanas > details::details-content { grid-column: 1 / -1; grid-row: 3; min-width: 0; }
-    .pestanas > details > .panel-tu {
-      margin-top: 8px;
-      background: #FFFFFF;
-      border-radius: 3px;
-      box-shadow: var(--anillo);
-    }
-  }
-  @media (min-width: 1280px) {
-    .pestanas { grid-template-columns: repeat(7, auto); column-gap: 6px; }
-    .pestanas > details::details-content { grid-row: 2; }
-    /* Con el número de nivel delante, los siete títulos caben en un renglón bajando el aire a los lados del título
-       (la flecha no se pinta en pestañas); el tamaño del título no cambia. */
-    .pestanas > details > summary { padding-left: 8px; padding-right: 8px; }
+    .pestanas > details > .panel-tu { margin-top: 8px; border: 1px solid var(--linea); border-radius: 4px; }
   }
 }
 
-/* Alias de «pasar el cursor»: en ~30 páginas el título de una tarjeta o una
-   liga se ponía azul al pasar el cursor (`hover:text-azul`,
-   `group-hover:text-azul`). `azul` es la tinta, así que el aviso es un
-   subrayado fino. */
-.hover\:text-azul:hover,
-.group:hover .group-hover\:text-azul {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-/* El foco dentro de la tarjeta invertida va en blanco: en eléctrico no se vería sobre noche. */
-.tarjeta-negra :focus-visible { outline-color: #FFFFFF; }
-
-/* ── Banda ────────────────────────────────────────────────────
-   Sección a TODO lo ancho, fondo `--banda` (eléctrico #1414E6) y letra
-   `--banda-texto` (#ffffff, 9.2:1). Cambiar el color de todas las bandas es
-   cambiar `--banda` en :root: aquí no hay ningún color escrito a mano. Dentro
-   quedan resueltos el botón (blanco con texto noche), el secundario, la liga,
-   el rótulo (lavanda, 6.5:1), el campo, la casilla, la etiqueta, los
-   contornos interiores y el foco (blanco). `.banda-tinta` y `.cierre-negro`
-   son nombres viejos: alias. `.banda-aviso` es la barra delgada de arriba,
-   en noche (solo cambia la variable). `.banda-cierre` lleva el botón en noche
-   para que no se confunda con el campo blanco.
-   Ritmo: papel → banda → papel …; nunca dos bandas oscuras seguidas, el
-   cambio es en seco.
-   Si un verificador corre aquí, su resultado sale en un panel blanco con
-   los colores de siempre (abajo: se restablece todo dentro de él). */
-.banda,
-.banda-tinta,
-.cierre-negro {
-  background: var(--banda);
-  color: var(--banda-texto);
-}
-.cierre-negro { border-radius: 3px; }
-.banda-aviso { --banda: var(--noche); --banda-boton-texto: var(--noche); }
-
-/* ── Hoja (nombre viejo de la superficie del héroe del 7-dic-2026): ahora es el papel, con los colores del sistema.
-   La condensada a 500 ya la ponen `.md h1, .md h2`. ── */
-.hoja { background: var(--hoja); }
-
-/* ── Los tres productos en renglones con su panel (`HeroProductos`; desde el 12-dic-2026 ya no se monta en la
-   portada, el archivo se queda). Rayas eléctricas de 1 px y aire, sin tarjetas. Movimiento: nada entra animado al
-   cargar; un ciclo lento de 7 s por producto dibujado como una raya que se llena; la muestra nueva sube 8 px en
-   480 ms con cubic-bezier(0,0,.2,1), paso por paso; la vieja se va en 140 ms y la nueva empieza a los 150 ms.
-   `prefers-reduced-motion` lo apaga. ── */
-.hp { --hp-llega: cubic-bezier(0, 0, .2, 1); --hp-sale: cubic-bezier(.4, 0, 1, 1); --hp-turno: 7s;
-  display: grid; text-align: left; color: var(--tinta); border-top: 1px solid var(--linea); }
-@media (min-width: 1024px) {
-  .hp { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
-  .hp-nombre { white-space: nowrap; }
-  .hp-filas { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  .hp-fila { border-right: 1px solid var(--linea); }
-  .hp-fila:has(input:checked) { border-right-color: transparent; }
-  /* A la derecha queda aire: el botón flotante de WhatsApp vive abajo a la derecha. */
-  .hp-paneles { padding: 22px 48px 0 36px; }
-  /* En escritorio el precio va en el renglón; junto al botón sobraba. */
-  .hp-precio-panel { display: none; }
-  /* Marco cerrado: raya abajo de toda la pieza (antes solo la columna de renglones la tenía: una «L»). */
-  .hp { border-bottom: 1px solid var(--linea); }
-  .hp-fila:last-child { border-bottom: 0; }
-}
-.hp-fila { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center;
-  column-gap: 8px; padding: 13px 16px 13px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
-.hp-num { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 14px; font-weight: 500; letter-spacing: .06em; }
-.hp-nombre { font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
-/* El precio corto va bajo el nombre solo en escritorio; en celular el renglón lleva solo el nombre (arriba del pliegue). */
-.hp-precio-fila { display: none; }
-@media (min-width: 1024px) { .hp-precio-fila { display: block; margin-top: 4px; font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 16px; font-weight: 400; letter-spacing: 0; } }
-@media (max-width: 1023px) { .hp-fila { padding-block: 11px; } }
-
-/* El elegido: su número va relleno (tinta con letra blanca) y su raya de abajo engorda a 2 px. Sin invertir el renglón
-   entero (un bloque negro que salta cada 7 s se lee como parpadeo). */
-.hp-num { justify-self: start; padding: 1px 4px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--linea); }
-.hp-fila:has(input:checked) .hp-num { background: var(--electrico); color: #fff; }
-.hp-fila:has(input:focus-visible) { outline: 2px solid var(--electrico); outline-offset: 2px; }
-.hp-fila:hover .hp-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.hp-flecha { font-size: 20px; font-weight: 600; padding-left: 8px; opacity: 0; transition: opacity .14s cubic-bezier(0, 0, .2, 1), translate .14s cubic-bezier(0, 0, .2, 1); translate: -4px 0; }
-.hp-fila:hover .hp-flecha, .hp-fila:has(input:checked) .hp-flecha { opacity: 1; translate: 0 0; }
-/* En celular la flecha caería bajo el botón flotante de WhatsApp. */
-@media (max-width: 1023px) { .hp-flecha { display: none; } }
-.hp-avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none;
-  background: linear-gradient(var(--electrico), var(--electrico)) no-repeat 0 0 / 0% 100%; }
-.hp[data-auto] .hp-fila:has(input:checked) .hp-avance { animation: hp-llena var(--hp-turno) linear forwards; }
-.hp[data-auto][data-pausa] .hp-fila:has(input:checked) .hp-avance { animation-play-state: paused; }
-@keyframes hp-llena { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
-
-/* Paneles apilados en la misma celda: la pieza mide lo del más alto y nada se mueve al cambiar. */
-.hp-paneles { display: grid; padding-top: 14px; }
-.hp-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
-.hp:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"],
-.hp:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"],
-.hp:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] { visibility: visible; opacity: 1; }
-/* Navegador sin `:has`: los tres paneles uno debajo del otro, completos. */
-@supports not selector(:has(*)) {
-  .hp-panel { grid-area: auto; visibility: visible; opacity: 1; margin-bottom: 16px; }
-}
-.hp-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
-.hp-texto { min-width: 0; padding-bottom: 4px; }
-.hp .hp-ceja { color: var(--electrico); font-weight: 500; letter-spacing: .1em; }
-.hp-titular { margin-top: 4px; font-family: var(--font-cartel), "Arial Narrow", sans-serif; font-weight: 500;
-  font-size: clamp(54px, 5vw, 72px); line-height: .92; letter-spacing: 0; white-space: nowrap; }
-.hp-linea { margin-top: 12px; font-size: 17px; font-weight: 500; line-height: 1.42; text-wrap: pretty; max-width: 60ch; }
-.hp-accion { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-.hp .hp-boton { background: var(--electrico); color: #fff; }
-.hp .hp-boton:hover { background: var(--noche); }
-.hp-precio-panel { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 16px; font-weight: 500; }
-.hp-arte { height: clamp(190px, 16.8vw, 242px); overflow: hidden; display: flex; justify-content: flex-end; }
-.hp-arte img { display: block; width: auto; height: 100%; max-width: 330px; object-fit: contain; object-position: 100% 100%;
-  mix-blend-mode: multiply; transform-origin: 50% 100%; }
-@media (max-width: 1023px) {
-  .hp-panel { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
-  .hp-arte { justify-self: center; height: 220px; }
-  .hp-titular { white-space: normal; }
-  .hp-titular { font-size: clamp(42px, 12vw, 56px); }
-}
-/* Escritorio, después de las reglas base del cartel (aquí ganan): el botón baja al pie del cartel con 26 px de aire,
-   igual que arriba, y el grabado se apoya en la raya de abajo. */
-@media (min-width: 1024px) {
-  .hp-panel { align-items: stretch; }
-  .hp-texto { display: flex; flex-direction: column; padding-bottom: 26px; }
-  .hp-accion { margin-top: auto; padding-top: 16px; }
-  /* El archivo del faro trae ~6 px de papel bajo el suelo: se compensa para que la lámina asiente en la raya. */
-  .hp-arte { align-self: end; margin-bottom: -6px; }
-}
-/* Solo después del primer cambio (`data-movido`): la muestra que llega sube 8 px y aparece, renglón por renglón. */
-.hp[data-movido] .hp-panel { transition: opacity .14s var(--hp-sale), visibility 0s linear .14s; }
-.hp[data-movido]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"],
-.hp[data-movido]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"],
-.hp[data-movido]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] { transition: none; }
-.hp[data-movido]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"] .hp-texto > *,
-.hp[data-movido]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"] .hp-texto > *,
-.hp[data-movido]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] .hp-texto > * {
-  animation: hp-sube .48s var(--hp-llega) var(--hp-retraso, 150ms) both; }
-/* El retraso va por variable: el atajo `animation` de arriba (más específico por el :has) lo borraría. */
-.hp-texto > :nth-child(1) { --hp-retraso: 150ms; }
-.hp-texto > :nth-child(2) { --hp-retraso: 195ms; }
-.hp-texto > :nth-child(3) { --hp-retraso: 240ms; }
-.hp-texto > :nth-child(n+4) { --hp-retraso: 285ms; }
-.hp[data-movido]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"] .hp-arte,
-.hp[data-movido]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"] .hp-arte,
-.hp[data-movido]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] .hp-arte {
-  animation: hp-arte .9s var(--hp-llega) 150ms both; }
-@keyframes hp-arte { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
-/* Mientras dura su turno, el grabado crece 3 % muy despacio (se reinicia al volver; con el cursor encima se detiene). */
-.hp[data-auto]:has(.hp-fila[data-i="0"] input:checked) .hp-panel[data-i="0"] .hp-arte img,
-.hp[data-auto]:has(.hp-fila[data-i="1"] input:checked) .hp-panel[data-i="1"] .hp-arte img,
-.hp[data-auto]:has(.hp-fila[data-i="2"] input:checked) .hp-panel[data-i="2"] .hp-arte img {
-  animation: hp-respira var(--hp-turno) linear both; }
-.hp[data-auto][data-pausa] .hp-arte img { animation-play-state: paused; }
-@keyframes hp-respira { from { scale: 1; } to { scale: 1.03; } }
-@keyframes hp-sube { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-
-/* Lo del héroe que queda abajo del pliegue (el dato, el iceberg, el caso): `HeroProductos` → `RevelarAbajo` marca
-   `data-pendiente` SOLO si al cargar está debajo de la ventana; el HTML del servidor nunca lo trae. */
-[data-revelar] { transition: opacity .48s cubic-bezier(0, 0, .2, 1), translate .48s cubic-bezier(0, 0, .2, 1); }
-[data-revelar][data-pendiente] { opacity: 0; translate: 0 8px; }
-[data-paralaje] { translate: 0 var(--hp-corre, 0px); }
-
-/* Vuelta 11 (12-dic-2026). Celular: los tres nombres en UNA fila de pestañas (como el rótulo de los anuncios), para que
-   quepan arriba del pliegue a 390×844 y el botón flotante de WhatsApp no caiga encima de ningún renglón. Escritorio:
-   el cartel mide menos y sube, para que su raya de abajo termine antes del botón flotante. */
-@media (max-width: 1023px) {
-  .hp-filas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linea); }
-  .hp-fila { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 5px; padding: 8px 8px 9px; border-bottom: 0; }
-  .hp-fila:first-child { padding-left: 0; }
-  .hp-fila:not(:last-child) { border-right: 1px solid var(--linea); }
-  .hp-nombre { font-size: 15px; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
-}
-@media (min-width: 1024px) {
-  .hp-arte { height: clamp(176px, 14.6vw, 210px); }
-  .hp-fila { padding-block: 9px; }
-  /* El grabado llega a la orilla de la pieza (con la pieza arriba del botón flotante ya no hace falta el aire). */
-  .hp-paneles { padding-right: 0; padding-top: 16px; }
-  /* El cartel mide 233 px a 1440: su raya de abajo termina antes del botón flotante (828 px a 1440×900). */
-  .hp-texto { padding-bottom: 18px; }
-  .hp-accion { padding-top: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hp .hp-avance, .hp .hp-panel, .hp .hp-texto > *, .hp .hp-arte, .hp .hp-arte img, .hp .hp-flecha { animation: none !important; transition: none !important; }
-  [data-revelar] { transition: none; opacity: 1; translate: none; }
-  [data-paralaje] { translate: none; }
-}
-/* Sobre la banda eléctrica: rótulos en lavanda (6.5:1), ligas y metadatos en blanco, líneas en lavanda. */
-:is(.banda, .banda-tinta, .cierre-negro) :is(.sello, .eyebrow, .paso-num) { color: var(--banda-rotulo); }
-:is(.banda, .banda-tinta, .cierre-negro) :is(.mono-label, .sello-tenue, .eyebrow-muted, .liga) { color: var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) :is(.border-linea, .border-hair, .border-obsidian, .border-lavanda) { border-color: var(--banda-rotulo); }
-:is(.banda, .banda-tinta, .cierre-negro) .btn-fill,
-:is(.banda, .banda-tinta, .cierre-negro) .btn-fill:disabled { background: var(--banda-texto); color: var(--banda-boton-texto); }
-/* Hover del botón sobre la banda: se vacía (contorno blanco, texto blanco). */
-:is(.banda, .banda-tinta, .cierre-negro) .btn-fill:not(:disabled):hover { background: var(--banda); color: var(--banda-texto); box-shadow: inset 0 0 0 1px var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) .btn-ghost { background: transparent; color: var(--banda-texto); box-shadow: 0 0 0 1px var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) .btn-ghost:hover { box-shadow: 0 0 0 2px var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) .campo { border-color: var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) form label { color: var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) input[type='checkbox'],
-:is(.banda, .banda-tinta, .cierre-negro) input[type='radio'] { accent-color: var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) .campo:focus-within,
-:is(.banda, .banda-tinta, .cierre-negro) :focus-visible { outline-color: var(--banda-texto); border-color: var(--banda-texto); }
-:is(.banda, .banda-tinta, .cierre-negro) ::selection { background: var(--banda-texto); color: var(--banda-boton-texto); }
-/* El campo es blanco: el cursor de texto va en tinta. */
-:is(.banda, .banda-tinta, .cierre-negro) :is(input, textarea) { caret-color: var(--tinta); }
-/* Cierre: campo blanco y botón en NOCHE (dos rectángulos blancos juntos no se distinguían). Solo aquí. */
-.banda-cierre .btn-fill,
-.banda-cierre .btn-fill:disabled { background: var(--noche); color: #FFFFFF; box-shadow: none; }
-.banda-cierre .btn-fill:not(:disabled):hover { background: var(--noche); color: #FFFFFF; box-shadow: inset 0 0 0 2px #FFFFFF; }
-/* Corrida 7 · encabezado del David en partículas: la banda en NOCHE plena (#000, el mismo del fondo de la imagen: sin
-   costura) y el botón en ELÉCTRICO con letra blanca (9.2:1); al pasar, blanco con letra noche. Lo demás (rótulos,
-   campo, casilla, foco) lo resuelve `.banda` en blanco. */
-.banda-david { --banda: var(--noche); --banda-boton-texto: var(--noche); }
-/* Con poco alto útil (p. ej., escritorio al 200 %), poner la agenda al lado de la invitación.
-   El aviso de privacidad conserva su posición, controles y comportamiento. */
-@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 36rem) {
-  #heroe .oferta-portada {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    column-gap: 1rem;
-    max-width: none;
-    margin-top: 0.5rem;
-  }
-  #heroe .oferta-portada > .btn-fill { margin-top: 0; align-self: start; }
-  #heroe .oferta-portada > p:not(:first-child) { grid-column: 1 / -1; }
-  #heroe .oferta-portada > p:first-child { font-size: 1rem; }
-  #heroe.banda-david h1 { margin-top: 0.25rem; font-size: 3.25rem; }
-}
-.banda-david .btn-fill,
-.banda-david .btn-fill:disabled { background: var(--electrico); color: #FFFFFF; box-shadow: none; }
-.banda-david .btn-fill:not(:disabled):hover { background: #FFFFFF; color: var(--noche); box-shadow: none; }
-
-/* El resultado del verificador dentro de la banda: panel blanco, todo vuelve a los colores de siempre. */
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) {
-  margin-top: 24px;
-  padding: 20px;
-  background: #FFFFFF;
-  color: var(--tinta);
-  border-radius: 3px;
-}
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :focus-visible { outline-color: var(--electrico); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.sello, .eyebrow, .liga, .paso-num) { color: var(--electrico); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .mono-label { color: var(--tinta); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.sello-tenue, .eyebrow-muted) { color: var(--grafito); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :is(.border-linea, .border-hair, .border-obsidian) { border-color: var(--linea); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-fill { background: var(--electrico); color: #FFFFFF; box-shadow: none; }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-fill:not(:disabled):hover { background: var(--noche); color: #FFFFFF; box-shadow: none; }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-ghost { background: transparent; color: var(--electrico); box-shadow: 0 0 0 1px var(--electrico); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) .btn-ghost:hover { box-shadow: var(--anillo-fuerte); }
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) ::selection { background: var(--electrico); color: #FFFFFF; }
-
-/* ── Escala de titulares: la condensada de cartel a 500, −0.01em, interlínea 0.95–1. Un paso más grandes que en
-   Geist (la condensada ocupa ~60 % del ancho). ── */
-.text-display,
-.text-heading-lg,
-.text-heading,
-.text-titular { font-family: var(--font-titular); font-weight: 500; letter-spacing: -0.01em; }
-.text-display {
-  font-size: clamp(52px, 7.6vw, 96px); line-height: 0.95;
-}
-.text-heading-lg {
-  font-size: clamp(44px, 5.8vw, 64px); line-height: 0.97;
-}
-.text-heading {
-  font-size: 38px; line-height: 1;
-}
-.text-titular {
-  font-size: clamp(44px, 6vw, 84px); line-height: 0.95;
-}
-/* Subtítulo: 20 px / 450, en tinta. */
-.text-subtitulo {
-  font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 450; color: var(--tinta);
-}
-
-/* ── Pasada 2 (12-dic-2026): controles nativos, fondo bajo el pie, código y tablas que no desbordan ── */
-html { background-color: var(--papel, #FFFFFF); }
-input[type='checkbox'], input[type='radio'] { accent-color: var(--electrico); }
-input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1; }
-.md pre, .cli pre, pre.cli { white-space: pre-wrap; overflow-wrap: anywhere; }
-/* Las tablas de nota se desplazan dentro de `.table-wrap` (no la tabla misma: así llenan el ancho del marco). */
-.geo-prose > table { display: block; max-width: 100%; overflow-x: auto; }
-
-/* ── Pasada 3 (12-dic-2026) ── */
-/* Rótulo en blanco sobre eléctrico o noche (carteles de protagonistas, «// Omona» del cierre): el lavanda se lee justo
-   a tamaño de sello. Misma especificidad que la regla de la banda y va después: gana. */
-:is(.banda, .banda-tinta, .cierre-negro, .panel-noche) .rotulo-blanco { color: #FFFFFF; }
-/* Un h3 que es rótulo de bloque («Lo que Victor ya tiene probado», «Guías»): manda el sello, no el 600 de `.md h3`. */
-/* Cejas de las páginas interiores (producto, agentes, verificadores) que usan `.mono-label` en vez de `.eyebrow`: la
-   etiqueta mono que ENCABEZA un bloque (un `figcaption`, o el primer `<p>` / `<span class="block">` de su caja) sale como
-   ceja del sistema: MAYÚSCULAS, tracking 0.1em, eléctrico y «// » delante. Un solo cambio aquí, no página por página.
-   La especificidad se queda en UNA clase (`.mono-label` + `:where()`), y va después de las utilidades: le gana al
-   `text-graphite` de la página, pero dentro de la banda y del panel noche mandan sus reglas (blanco / lavanda), y un
-   `!text-…` o `.sin-barras` en el elemento la apaga. Los mono-label de en medio (fechas, conteos, datos) no cambian. */
-:where(.md) .mono-label:where(figcaption, p:first-child, span.block:first-child) {
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 500;
-  color: var(--electrico);
-}
-:where(.md) .mono-label:where(figcaption, p:first-child, span.block:first-child):not(.sin-barras)::before {
-  content: '//\00a0';
-  content: '//\00a0' / '';
-}
-/* Numerales «01–06» de las listas (el primer `span.mono-label` de cada renglón): en eléctrico. */
-:where(.md) .mono-label:where(li > span:first-child) { color: var(--electrico); }
-/* Sobre fondos oscuros sueltos (tarjeta noche, fichas invertidas) el eléctrico no se lee (2.0:1): el color del texto. */
-:is(.tarjeta-negra, .bg-obsidian, .bg-noche, .bg-electrico, .bg-tinta) .mono-label { color: inherit; }
-/* Filetes punteados: todos en el color de línea (eléctrico), salvo dentro de la banda y del panel noche, que tienen
-   los suyos. El punteado de 1 px deja ver el papel entre punto y punto: el color es el mismo de la línea sólida. */
-:where(.md) :where(.divide-y, .divide-x) > :not([hidden]) ~ :not([hidden]),
-:where(.md) :where(.border-dotted, .filete, .divide-dotted > *) { border-color: var(--linea); }
-.md :is(h2, h3).sello { font-family: var(--font-mono), ui-monospace, monospace; font-weight: 500 !important; letter-spacing: 0.1em; font-size: 14px; line-height: 1.4; }
-
-/* Pasada 3: un verificador con «campo» dentro de una banda (héroe de la portada y de /seguridad). Su frase, su pie y
-   su error van en el texto de la banda; el resultado sigue en el panel blanco de arriba. */
-:is(.banda, .banda-tinta, .cierre-negro) section > p { color: var(--banda-texto); }
-
-/* ── Pasada 4 (12-dic-2026, corrida 2) ──────────────────────────────────────────────────────────────────────────────
-   Casillas y listas propias del sistema: cuadro de 18 px con marco eléctrico y radio 2; marcada = eléctrico con
-   palomita blanca. Con :where() (especificidad 0) para que `sr-only`, `hidden` o un tamaño propio sigan mandando. */
-:where(input[type='checkbox']) {
-  -webkit-appearance: none; appearance: none; flex: none; display: inline-grid; place-content: center;
-  width: 18px; height: 18px; margin: 0; border-radius: 2px; cursor: pointer; vertical-align: -3px;
-  background: #FFFFFF; box-shadow: inset 0 0 0 1.5px var(--electrico);
-}
-:where(input[type='checkbox']):checked {
-  background: var(--electrico) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
-}
-:where(input[type='checkbox']):focus-visible { outline: 2px solid var(--electrico); outline-offset: 2px; }
-:where(input[type='checkbox']):disabled { opacity: .5; cursor: not-allowed; }
-:where(.banda, .banda-tinta, .cierre-negro) :where(input[type='checkbox']) { box-shadow: inset 0 0 0 1.5px #FFFFFF; }
-:where(.banda, .banda-tinta, .cierre-negro) :where(input[type='checkbox']):checked {
-  background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%231414E6' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
-}
-/* Resultado del verificador dentro de la banda: su casilla vuelve a eléctrico. */
-:is(.banda, .banda-tinta, .cierre-negro) section > div:not([aria-live]) :where(input[type='checkbox']) { box-shadow: inset 0 0 0 1.5px var(--electrico); }
-select:not([multiple]):not([size]) {
-  -webkit-appearance: none; appearance: none; padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231414E6' stroke-width='1.8'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
-}
-/* Los tres pasos dentro de una banda eléctrica (/seguridad, /en/security): no son «resultado del verificador»; sin
-   panel blanco envolvente. Cada paso es un cartel en papel, sin marco, con su número en eléctrico. */
-:is(.banda, .banda-tinta, .cierre-negro) section[data-seccion='pasos'] > div:not([aria-live]) {
-  margin-top: 0; padding: 0; background: transparent; color: inherit; border-radius: 0;
-}
-:is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .tarjeta-blanca { background: var(--papel); color: var(--tinta); box-shadow: none; }
-:is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .paso-num { color: var(--electrico); }
-
-/* ── Corrida 4 (12-dic-2026) ──────────────────────────────────────────────────────────────────────────────────────
-   Casilla sobre la banda eléctrica: sin relleno (marco blanco de 1.5 px sobre eléctrico); marcada = blanca con
-   palomita eléctrica (regla de arriba). Antes era un cuadro blanco con marco blanco: se leía como hueco. */
-:where(.banda, .banda-tinta, .cierre-negro) :where(input[type='checkbox']):not(:checked) { background: transparent; box-shadow: inset 0 0 0 2px #FFFFFF; }
-/* Los tres pasos son paneles del sistema, no cajas: lavanda pálido plano (sin marco) sobre papel, radio 2, y bajo el
-   «#1 · Gratis» un filete punteado eléctrico de 1 px a todo el ancho del panel, como los índices de los carteles.
-   Dentro de la banda eléctrica (/seguridad) el panel es papel (regla de arriba, misma especificidad, va antes). */
-[data-seccion='pasos'] .tarjeta-blanca { background: var(--lavanda-clara); box-shadow: none; border-radius: 2px; }
-:is(.banda, .banda-tinta, .cierre-negro) [data-seccion='pasos'] .tarjeta-blanca { background: var(--papel); }
-[data-seccion='pasos'] .paso-num { padding-bottom: 12px; border-bottom: 1px dotted var(--electrico); }
-
-/* ── Corrida 6 (12-dic-2026) · «jugar con blanco brillante y negro brillante y ese azul brillante» (Victor) ─────────
-   Tres tintas puras: blanco #FFFFFF, negro #000000 y eléctrico #1414E6. Los tokens viejos (papel, tinta, noche, meta,
-   lavanda…) ya valen una de las tres; el lavanda #D6D6F5 solo sobrevive DENTRO del arte en trama, nunca de fondo ni
-   de texto. Pares que pasan AA: negro/blanco 21:1, eléctrico/blanco 9.2:1, blanco/eléctrico 9.2:1. El que NO pasa:
-   eléctrico sobre negro (2.3:1) y negro sobre eléctrico (2.3:1): sobre negro todo va en blanco. */
-::-webkit-scrollbar-thumb { background: var(--electrico); }
-::-webkit-scrollbar-thumb:hover { background: #000000; }
-* { scrollbar-color: var(--electrico) var(--background); }
-.panel-arte { background: #FFFFFF; }
-.pildora-ambar { background: #FFFFFF; box-shadow: 0 0 0 1px #000000; color: #000000; }
-/* Los tres pasos de la portada son carteles eléctricos a sangre de su caja sobre la banda blanca; en /seguridad (dentro
-   del héroe eléctrico) son blancos. */
-[data-seccion='pasos'] .tarjeta-blanca { background: #FFFFFF; box-shadow: var(--anillo); }
-[data-seccion='pasos'] li.banda { border-radius: 3px; }
-[data-seccion='pasos'] li.banda .paso-num { color: #FFFFFF; border-bottom-color: #FFFFFF; }
-/* Panel negro: el resultado de un verificador dentro de él vuelve al blanco con sus colores. */
-.panel-noche :is(input, textarea) { caret-color: #000000; }
-
-
-/* Edición pública: las herramientas y el panel privado conservan su escala. */
+/* ── Páginas públicas ── */
 .md {
-  --omona-edicion: editorial-1812;
-  --font-titular: var(--font-sistema);
-  --margen-web: clamp(20px, 4.445vw, 72px);
-  --ancho-web: calc(1392px + 2 * var(--margen-web));
+  --omona-edicion: base-negra-2312;
+  position: relative; isolation: isolate; font-size: 17px; line-height: 1.65; letter-spacing: 0.02em;
 }
-.md > nav.sticky { border-color: rgb(0 0 0 / .16); }
+/* Imagen de cabeza: una por familia de páginas (`Cabeza`, en LandingNav). Va detrás del texto y se pierde en el negro. */
+.cabeza { position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(420px, 40vw, 720px); background: no-repeat right 30% / cover; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 46%, #000 84%), linear-gradient(transparent 60px, #000 280px, #000 60%, transparent); mask-composite: intersect; opacity: 0.86; }
+.cabeza[data-imagen='mexico'] { background-image: url('/portada/base/mexico.webp'); }
+.cabeza[data-imagen='vigia'] { background-image: url('/portada/base/vigia.webp'); }
+.cabeza[data-imagen='trafico'] { background-image: url('/portada/base/trafico.webp'); }
+.cabeza[data-imagen='chispas'] { background-image: url('/portada/base/chispas.webp'); }
+.cabeza[data-imagen='ventanas'] { background-image: url('/portada/base/ventanas.webp'); }
+.cabeza[data-imagen='vidrio-ancho'] { background-image: url('/portada/base/vidrio-ancho.webp'); }
+/* La cámara está al centro de su foto: entra antes que las demás. */
+@media (min-width: 1200px) { .cabeza[data-imagen='vigia'] { opacity: 1 !important; mask-image: linear-gradient(90deg, transparent 46%, #000 66%), linear-gradient(transparent 60px, #000 240px, #000 60%, transparent); } }
+/* Si el encabezado ya trae su propia muestra o figura, la foto baja y le deja el lugar. */
+@media (min-width: 768px) { .md:has(> main > :first-child figure, .portada-agente) > .cabeza { opacity: 0.45; } }
+/* En tableta el texto ocupa todo el ancho y pasa por encima de la foto. */
+@media (min-width: 768px) and (max-width: 1199px) { .cabeza { opacity: 0.4; } }
+@media (max-width: 767px) {
+  .cabeza { height: 88vw; background-position: right top; background-size: 100% auto; mask-image: linear-gradient(transparent 40px, #000 110px, #000 34%, transparent 78%); }
+  .cabeza[data-imagen='mexico'] { background-image: url('/portada/base/mexico-alto.webp'); }
+  .cabeza[data-imagen='vigia'] { background-image: url('/portada/base/vigia-alto.webp'); }
+  .cabeza[data-imagen='trafico'] { background-image: url('/portada/base/trafico-alto.webp'); }
+  .cabeza[data-imagen='chispas'] { background-image: url('/portada/base/chispas-alto.webp'); }
+  .cabeza[data-imagen='ventanas'] { background-image: url('/portada/base/ventanas-alto.webp'); }
+  .cabeza[data-imagen='vidrio-ancho'] { background-image: url('/portada/base/vidrio-alto.webp'); }
+  .md:has(> .cabeza) > main { padding-top: 52vw; }
+}
+.md > nav.sticky { background: transparent; border-color: transparent; }
+.md > nav.sticky::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--negro) 55%, transparent); }
 .md > nav.sticky > div:first-child,
-.md :is(main,footer) .mx-auto.max-w-\[1280px\].px-6 {
-  max-width: var(--ancho-web);
-  padding-inline: var(--margen-web);
-}
-.md > nav a[aria-label^="Omona"] span {
-  font: 690 27px/1 var(--font-sistema);
-  color: black;
-  letter-spacing: -.065em;
-  text-transform: capitalize;
-}
-.md > nav a[aria-label^="Omona"] svg { width: 29px; height: 29px; }
-.md :is(h2,.titular-cartel):not(:where(.sello,#alcance-mx)) {
-  font-family: var(--font-sistema);
-  font-weight: 670 !important;
-  letter-spacing: -.042em;
-  line-height: 1.105;
-  overflow-wrap: anywhere;
-}
-.md main h1:not(:where(#consulta-titulo)), main.editorial h1 {
-  font: 800 clamp(36px, 5.2vw, 78px)/1.025 var(--font-sistema);
-  font-weight: 800 !important;
-  letter-spacing: -.052em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.md main :is(.grid,article) h1:not(:where(#consulta-titulo)) { font-size: clamp(33px, 4.15vw, 62px); }
-.md main h2:not(.sello) { color: inherit; }
-.md main :is(.banda,.banda-tinta,.cierre-negro,.panel-noche,.tarjeta-negra) h2 { color: white; }
-.md main h3 { letter-spacing: -.03em; line-height: 1.2; }
-.md main :is(.eyebrow,.mono-label,.sello,.paso-num), .md :is(.btn-fill,.btn-ghost) {
-  font: 500 14px/1.3 var(--font-geist-mono), monospace;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-.md :is(.btn-fill,.btn-ghost) {
-  min-height: 45px;
-  padding: 11px 20px;
-  max-width: 100%;
-  border-radius: 4px;
-  white-space: normal;
-}
-.md main :is(.panel-noche,.cli,.panel-arte,.tarjeta-escena) { border-radius: 12px; }
-.md main .filete, .md main details { border-style: solid; }
-.md main details > summary { font-weight: 550; letter-spacing: -.02em; padding-block: 12px; }
-.md main > section:has(> div.grid h1) { padding-block: clamp(40px,5vw,76px); }
+.md :is(main, footer) .mx-auto.max-w-\[1280px\].px-6 { max-width: var(--ancho-web); padding-inline: var(--margen-web); }
+.md main > section > .mx-auto.max-w-\[1080px\].px-6 { max-width: 1256px; padding-inline: var(--margen-web); }
+.md main > section:has(> div.grid h1) { padding-block: clamp(40px, 5vw, 76px); }
 .md main > section > .grid.mx-auto:has(h1) { column-gap: 5vw; row-gap: 32px; }
 .md main > section > .grid.mx-auto:has(h1) > * { min-width: 0; }
-.md main > section > .grid.mx-auto:has(h1) > figure { border-top: 1px solid; padding-top: 12px; }
-.md main > section > .mx-auto.max-w-\[1080px\].px-6 { max-width: 1256px; padding-inline: var(--margen-web); }
-.md main > section > .mx-auto h1 + p { margin-top: 24px; font-size: clamp(18px,1.5vw,22px); line-height: 1.38; }
-.md main .portada-agente { max-width: var(--ancho-web); margin-inline: auto; padding: clamp(38px,4.45vw,70px) var(--margen-web) 0; }
-.md .portada-agente > .eyebrow { color: var(--electrico); }
-.md main header.portada-agente h1 { margin: 32px 0 42px; font-size: clamp(34px,7.78vw,116px); max-width: 17ch; text-wrap: initial; }
-.md .portada-agente h1 span { display: block; color: var(--electrico); }
+.md main > section > .grid.mx-auto:has(h1) > figure { border-top: 1px solid var(--linea); padding-top: 12px; }
+.md main > section > .mx-auto h1 + p { margin-top: 24px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
+.md main details > summary { font-weight: 700; padding-block: 12px; }
+.md main button[class*='bg-black'] { border: 1px solid var(--estrella); border-radius: 4px; font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Agente de seguimiento: portada propia con su diagrama */
+.md main .portada-agente { max-width: var(--ancho-web); margin-inline: auto; padding: clamp(38px, 4.45vw, 70px) var(--margen-web) 0; }
+.md main header.portada-agente h1 { margin: 28px 0 36px; max-width: 22ch; }
+.md .portada-agente h1 span { display: block; }
 .md .entrada-agente { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
-.md .entrada-agente p { max-width: 49ch; font-size: clamp(19px,1.68vw,24px); line-height: 1.3; letter-spacing: -.02em; }
+.md .entrada-agente p { max-width: 49ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; }
 .md .entrada-agente div { display: flex; flex-wrap: wrap; gap: 10px; }
-.md .flujo-agente { display: block; width: 100%; background: black; border-radius: 12px; margin-top: clamp(38px,5vw,72px); }
-@media (prefers-reduced-motion:no-preference) {
-  .md :is(.btn-fill,.btn-ghost) { transition: color .2s, background-color .2s, box-shadow .2s; }
-  .md .flujo-agente .signal { stroke-dasharray: 12 110; animation: recorrido 3s linear infinite; }
-}
+.md .flujo-agente { display: block; width: 100%; margin-top: clamp(38px, 5vw, 72px); border-block: 1px solid var(--linea); }
+.md .flujo-agente .signal { stroke-dasharray: 12 110; animation: recorrido 3s linear infinite; }
 @keyframes recorrido { to { stroke-dashoffset: -244; } }
-@media(max-width:850px) {
-  .md { --margen-web: clamp(20px,6vw,40px); }
-  .md :is(.btn-fill,.btn-ghost) { padding-inline: 14px; font-size: 13px; }
-  .md main header.portada-agente h1 { font-size: 9.23vw; margin-block: 24px 30px; }
+@media (max-width: 850px) {
   .md .flujo-agente { aspect-ratio: 1.65; }
   .md .flujo-agente text { font-size: 50px; }
+}
+
+/* ── Aparición al entrar: una vez. Solo se esconde si hay JavaScript (`js-reveal` en <html>) ── */
+.js-reveal [data-reveal] { opacity: 0; transform: translate3d(0, 12px, 0); }
+[data-reveal] { transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.js-reveal [data-reveal='shown'], [data-reveal='shown'] { opacity: 1; transform: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-reveal [data-reveal], [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .animate-blink, .md .flujo-agente .signal { animation: none; }
+  .btn-fill, .btn-ghost, a:is(.ring-card, .tarjeta-blanca) { transition: none; }
 }

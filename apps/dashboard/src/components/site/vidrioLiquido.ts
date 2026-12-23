@@ -1,0 +1,155 @@
+/**
+ * Vidrio líquido negro de la entrada: un solo shader WebGL 1, sin dependencias.
+ *
+ * Son cintas de vidrio con canto redondo (perfil de cuarto de círculo). Por cada pixel se recorren de la más cercana
+ * a la más lejana: cada una desvía la mirada según su normal (refracción real, índice 1.46), suma su reflejo y deja
+ * pasar lo de atrás. Al fondo hay dos focos azules en esquinas opuestas y el centro en negro, donde va el titular.
+ */
+const VERTICES = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+
+export const FRAGMENTO = `precision highp float;
+uniform vec2 uRes; // pixeles del lienzo
+uniform float uT;  // segundos
+uniform vec4 uZonas[14]; // cajas de texto en pixeles del lienzo: x0, y0, x1, y1 desde arriba
+uniform float uBorde; // difuminado de esas cajas
+
+const vec3 AZUL = vec3(.0070, .0070, .791); // #1414E6 en luz lineal
+
+vec2 cruza, corre, esquina; // ejes: a lo ancho y a lo largo de las cintas; media pantalla
+
+float raya(float x, float c, float w) { float d = (x - c) / w; return exp(-d * d); }
+float foco(vec2 p, vec2 q, float r) { vec2 d = (p - q) / r; return exp(-dot(d, d)); }
+
+// La luz que hay detrás del vidrio: dos focos en esquinas opuestas, centro negro.
+vec3 fondo(vec2 p) {
+  return AZUL * (.065 * foco(p, -esquina * 1.1, .46) + .08 * foco(p, esquina * 1.1, .52));
+}
+
+// Lo que el vidrio refleja según hacia dónde mira la superficie: una caja de luz larga y un relleno azul.
+vec3 estudio(vec3 n, float u, float fase) {
+  float w = dot(n.xy, normalize(vec2(.50, .86)));
+  float vida = .5 + .5 * sin(u * 2.7 + fase * 3.1 + uT * .17);
+  float otra = .5 + .5 * sin(u * 2.2 - fase * 1.9 - uT * .14);
+  // El brillo engorda y adelgaza a lo largo; el azul se abre un poco más que el blanco, como en un canto pulido.
+  float g = .024 + .024 * vida;
+  vec3 c = (vec3(.78, .85, 1.) * raya(w, -.83, g) + vec3(.05, .10, .62) * raya(w, -.82, g * 2.3)) * (.10 + .84 * vida);
+  c += vec3(.62, .72, 1.) * raya(w, -.56, .016) * .06 * vida;
+  c += AZUL * (raya(w, .72, .19) * (.04 + .36 * otra) + raya(w, -.62, .20) * .10 * vida);
+  c += vec3(.34, .45, 1.) * raya(w, .93, .035) * (.10 + .50 * otra);
+  return c;
+}
+
+// Una cinta de vidrio: x lugar, y vaivén, z fase, w medio ancho.
+void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, float px) {
+  float u = dot(p, corre);
+  float a = u * 2.3 + f.z + uT * .14, b = u * 4.7 - f.z * 1.7 - uT * .11;
+  float c = f.x + f.y * (sin(a) + .38 * sin(b));
+  float pend = f.y * (2.3 * cos(a) + .38 * 4.7 * cos(b));
+  float largo = sqrt(1. + pend * pend);
+  float medio = f.w * (1. + .42 * sin(u * 2. + f.z * 2.3 - uT * .12));
+  float s = (dot(p, cruza) - c) / largo / medio; // -1 y 1 son las orillas
+  float m = smoothstep(px, -px, (abs(s) - 1.) * medio);
+  if (m <= 0.) { // luz que el vidrio junta y derrama junto a su orilla de abajo
+    float fuera = (abs(s) - 1.) * medio;
+    if (s > 0.) luz += paso * AZUL * .075 * exp(-fuera / .035) * (.4 + .6 * sin(u * 2.2 - f.z * 1.9 - uT * .14));
+    return;
+  }
+  vec2 lado = (cruza - corre * pend) / largo;
+  s = clamp(s, -.999, .999);
+  float h = sqrt(1. - s * s);
+  vec3 n = vec3(lado * s, h);
+  float fres = pow(1. - h, 3.);
+  luz += paso * m * (estudio(n, u, f.z) + vec3(.34, .44, 1.) * fres * .10);
+  float k = clamp(s, -.965, .965); // en el filo la mirada se quiebra tanto que saldría ruido; el pixel de la orilla no desvía
+  vec3 r = refract(vec3(0., 0., -1.), vec3(lado * k, sqrt(1. - k * k)), 1. / 1.46);
+  p += step(.999, m) * r.xy / max(-r.z, .2) * (h * medio * 1.3 + .03);
+  paso *= 1. - m * (.42 + .45 * fres);
+}
+
+float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+
+// Detrás del texto blanco los brillos se atenúan: contraste mínimo de 5:1 en todo momento.
+float calma(vec2 q) {
+  float m = 0.;
+  for (int i = 0; i < 14; i++) {
+    vec4 z = uZonas[i];
+    vec2 d = max(z.xy - q, q - z.zw);
+    if (z.z > 0.) m = max(m, 1. - smoothstep(uBorde * .08, uBorde, length(max(d, 0.))));
+  }
+  return m;
+}
+
+void main() {
+  float lado = min(uRes.x, uRes.y);
+  vec2 p = (gl_FragCoord.xy - .5 * uRes) / lado;
+  p.y = -p.y;
+  esquina = .5 * uRes / lado;
+  cruza = normalize(esquina.yx + .3);
+  corre = vec2(-cruza.y, cruza.x);
+  float k = dot(esquina, cruza), px = 1. / lado, paso = 1.;
+  vec3 luz = vec3(0.);
+  capa(p, luz, paso, vec4(-.80 * k, .10, .4, .100), px);
+  capa(p, luz, paso, vec4( .58 * k, .13, 2.1, .120), px);
+  capa(p, luz, paso, vec4( .80 * k, .12, 5.6, .150), px);
+  capa(p, luz, paso, vec4(-1.0 * k, .10, 3.3, .160), px);
+  capa(p, luz, paso, vec4( .98 * k, .11, 0.9, .200), px);
+  vec3 c = luz + paso * fondo(p);
+  float brillo = dot(c, vec3(.2126, .7152, .0722));
+  c *= mix(1., min(1., .15 / max(brillo, 1e-4)), calma(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)));
+  c = pow(clamp(c, 0., 1.), vec3(1. / 2.2));
+  c += (azar(gl_FragCoord.xy) - .5) * .024;
+  gl_FragColor = vec4(c, 1.);
+}`;
+
+/** Caja de texto en pixeles de CSS, medida desde la esquina superior izquierda del lienzo. */
+export type Caja = [x0: number, y0: number, x1: number, y1: number];
+export type Vidrio = { pintar: (segundos: number) => void; medir: (calidad: number, zonas: Caja[]) => void };
+
+/** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
+const MAX_PIXELES = 1_320_000;
+/** El tamaño de `uZonas` en el shader. */
+const MAX_ZONAS = 14;
+
+export function montarVidrio(lienzo: HTMLCanvasElement): Vidrio | null {
+  const gl = lienzo.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
+  if (!gl) return null;
+  const programa = gl.createProgram();
+  if (!programa) return null;
+  for (const [tipo, fuente] of [[gl.VERTEX_SHADER, VERTICES], [gl.FRAGMENT_SHADER, FRAGMENTO]] as const) {
+    const s = gl.createShader(tipo);
+    if (!s) return null;
+    gl.shaderSource(s, fuente);
+    gl.compileShader(s);
+    gl.attachShader(programa, s);
+  }
+  gl.linkProgram(programa);
+  if (!gl.getProgramParameter(programa, gl.LINK_STATUS)) return null;
+  gl.useProgram(programa);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(programa, 'a');
+  gl.enableVertexAttribArray(a);
+  gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(programa, 'uRes');
+  const uT = gl.getUniformLocation(programa, 'uT');
+  const uZonas = gl.getUniformLocation(programa, 'uZonas');
+  const uBorde = gl.getUniformLocation(programa, 'uBorde');
+
+  const medir = (calidad: number, zonas: Caja[]) => {
+    const { clientWidth: w, clientHeight: h } = lienzo;
+    if (!w || !h) return;
+    const escala = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * h))) * calidad;
+    const [an, al] = [Math.round(w * escala), Math.round(h * escala)];
+    if (lienzo.width !== an || lienzo.height !== al) { lienzo.width = an; lienzo.height = al; }
+    gl.viewport(0, 0, an, al);
+    gl.uniform2f(uRes, an, al);
+    const datos = new Float32Array(MAX_ZONAS * 4);
+    zonas.slice(0, MAX_ZONAS).forEach((z, i) => datos.set(z.map((n) => n * escala), i * 4));
+    gl.uniform4fv(uZonas, datos);
+    gl.uniform1f(uBorde, Math.min(110, Math.max(40, w * 0.075)) * escala);
+  };
+  return {
+    medir,
+    pintar: (segundos) => { gl.uniform1f(uT, segundos); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+  };
+}

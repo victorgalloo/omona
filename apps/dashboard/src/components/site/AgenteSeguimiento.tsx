@@ -205,7 +205,7 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
 <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
 <circle cx="2" cy="2" r="1" fill="#fff" opacity=".19"/>
 </pattern>
-<g id="slab" stroke="white" strokeLinejoin="round" strokeWidth="1.6">
+<g id="slab" stroke="#f0f0fa" strokeLinejoin="round" strokeWidth="1.6">
 <path d="M-156 0v24L0 110 156 24V0" fill="#000"/>
 <path d="M0 86v24"/>
 <path d="M-156 0L0-86 156 0 0 86Z" fill="#000"/>
@@ -213,16 +213,16 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
 <path id="line" d="M225 312H1095"/>
 </defs>
 <rect width="1320" height="600" fill="url(#dots)"/>
-<use href="#line" stroke="white" strokeWidth="2"/>
-<use className="signal" href="#line" stroke="#4242ff" strokeWidth="9"/>
+<use href="#line" stroke="#f0f0fa" strokeWidth="2"/>
+<use className="signal" href="#line" stroke="#f0f0fa" strokeWidth="6"/>
 <g transform="translate(225 325)">
 <use href="#slab"/>
-<g transform="matrix(1 .53 0 1 -67 -240)" stroke="white" strokeWidth="2" fill="black">
+<g transform="matrix(1 .53 0 1 -67 -240)" stroke="#f0f0fa" strokeWidth="2" fill="black">
 <rect width="132" height="224" rx="13" x="-10" y="6"/>
 <rect width="132" height="224" rx="13"/>
-<path d="M14 30h104v166H14Z" fill="#1414e6" stroke="none"/>
+<path d="M14 30h104v166H14Z" fill="#000" stroke="none"/>
 <path d="M50 15h32M54 210h24"/>
-<g fill="white" stroke="none">
+<g fill="#f0f0fa" stroke="none">
 <path d="M23 55h75v37H36L23 104Z"/>
 <path d="M38 114h71v47l-12-10H38Z"/>
 </g>
@@ -231,7 +231,7 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
 </g>
 <g transform="translate(660 325)">
 <use href="#slab"/>
-<g fill="#1414e6">
+<g fill="#000">
 <g transform="translate(0 -35) scale(.68)">
 <use href="#slab"/>
 <path d="M-155 0L0-85 155 0 0 85Z"/>
@@ -253,20 +253,20 @@ export function AgenteSeguimientoPage({ lang }: { lang: Lang }) {
 <path d="M-155 0L0-85 155 0 0 85Z"/>
 </g>
 </g>
-<g transform="matrix(2.6 1.43 -2.6 1.43 0 -221)" color="white">
+<g transform="matrix(2.6 1.43 -2.6 1.43 0 -221)" color="#f0f0fa">
 <path d="M4.876 26.063A15 15 0 1 1 5.937 27.124L10.966 22.095A7.905 7.905 0 1 0 9.905 21.034Z" fill="currentColor"/>
 </g>
 </g>
 <g transform="translate(1095 325)">
 <use href="#slab"/>
-<g transform="matrix(1 -.54 0 1 -97 -100)" stroke="white" strokeWidth="2" fill="black">
+<g transform="matrix(1 -.54 0 1 -97 -100)" stroke="#f0f0fa" strokeWidth="2" fill="black">
 <path d="M-8 5V120H180V10Z"/>
-<path d="M0 0H194V112H55L20 142V112H0Z" fill="#1414e6"/>
+<path d="M0 0H194V112H55L20 142V112H0Z" fill="#000"/>
 <path d="M21 29h144M21 48h105M21 67h82" strokeWidth="4"/>
 <path d="M128 80l10 10 22-26m-16 16 10 10 22-26" strokeWidth="4"/>
 </g>
 </g>
-<g textAnchor="middle" fill="white" fontSize="27" fontWeight="550">
+<g textAnchor="middle" fill="#f0f0fa" fontSize="27" fontWeight="700">
 <text x="225" y="515">WhatsApp</text>
 <text x="660" y="515">Omona</text>
 <text x="1095" y="515">{en ? 'Review' : 'Revisión'}</text>

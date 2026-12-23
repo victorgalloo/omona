@@ -24,7 +24,7 @@ export function Contratos(){
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">
     <label className="min-w-0">Fuente<select name="fuente" onChange={e=>cambiar(['pad','pli','cov'].includes(e.target.value))} className="block max-w-full border p-2"><option value="gdl">Guadalajara · 2023–2025</option><option value="nl">Movilidad NL · 2016–2023</option><option value="pad">Puebla · Adjudicación directa</option><option value="pli">Puebla · Licitación e invitación</option><option value="cov">CDMX · COVID-19 · 2020</option></select></label>
     {(sinOCID?['rfc','contrato']:['rfc','contrato','ocid']).map(k=><label key={k} className="min-w-0">{k==='rfc'?'RFC de persona moral':k==='ocid'?'Proceso (OCID)':'Número de contrato'}<input className="block w-full border p-2" name={k} maxLength={k==='rfc'?12:80}/></label>)}
-    <button className="bg-black p-3 text-white">Ver contratos</button>
+    <button className="btn-fill">Ver contratos</button>
    </fieldset>
    <p role="status" className="my-3">{mensaje}</p>
    {data&&<><p><a className="underline" href={data.url}>{data.fuente}</a> · Consulta {data.corte} · <a className="underline" href={data.licencia_url}>{data.licencia}</a>. {data.nota}</p>

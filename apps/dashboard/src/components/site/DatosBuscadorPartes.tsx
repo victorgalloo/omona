@@ -33,15 +33,15 @@ export const TX = {
 
 export const Raya = () => <span aria-label="sin dato" className="text-obsidian">—</span>;
 export const Inicial = ({ n }: { n: string }) => (
-  <span aria-hidden className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-electrico text-[12px] font-semibold text-electrico">
+  <span aria-hidden className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-electrico text-[14px] font-semibold text-electrico">
     {(n.replace(/[^A-Za-zÁÉÍÓÚÑ0-9]/g, '')[0] || '·').toUpperCase()}
   </span>
 );
 export const Etiqueta = ({ t }: { t: string }) => (
-  <span className="inline-block max-w-full break-words border border-obsidian px-1.5 py-[1px] align-middle text-[12px] leading-[18px]" title={t}>{t}</span>
+  <span className="inline-block max-w-full break-words border border-obsidian px-1.5 py-[1px] align-middle text-[14px] leading-[18px]" title={t}>{t}</span>
 );
 export const FichaFuente = ({ s, metas }: { s: string; metas: Record<string, FuenteMeta> }) => (
-  <span className="inline-block whitespace-nowrap border border-electrico px-1.5 py-[1px] align-middle font-mono text-[11px] leading-[18px] text-electrico" title={metas[s]?.nombre || s}>
+  <span className="inline-block whitespace-nowrap border border-electrico px-1.5 py-[1px] align-middle font-mono text-[14px] leading-[18px] text-electrico" title={metas[s]?.nombre || s}>
     {corto(s, metas[s])}
   </span>
 );
@@ -59,22 +59,22 @@ function Grupo({ k, titulo, opciones, activos, alternar, metas, lang }: {
     <div className="border-b border-dotted border-electrico">
       <button type="button" aria-expanded={abierto} aria-controls={id} onClick={() => setAbierto(!abierto)}
         className="flex w-full items-center justify-between gap-2 py-3 text-left text-[14px] font-semibold">
-        <span>{titulo}{activos.length > 0 && <span className="ml-2 bg-electrico px-1.5 font-mono text-[11px] text-white">{activos.length}</span>}</span>
+        <span>{titulo}{activos.length > 0 && <span className="ml-2 rounded-[4px] border border-control px-1.5 text-[14px]">{activos.length}</span>}</span>
         <span aria-hidden className="font-mono text-[14px]">{abierto ? '−' : '+'}</span>
       </button>
       {abierto && (
         <div id={id} className="pb-3">
           {opciones.length > 8 && (
             <input type="search" value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder={TX[lang].buscarCorto}
-              aria-label={`${TX[lang].buscarEn} ${titulo}`} className="campo mb-2 h-8 w-full px-2 text-[13px]" />
+              aria-label={`${TX[lang].buscarEn} ${titulo}`} className="campo mb-2 h-8 w-full px-2 text-[14px]" />
           )}
           <ul className="max-h-[248px] overflow-y-auto pr-1">
             {vis.map(([v, n]) => (
               <li key={v}>
-                <label className="flex cursor-pointer items-start gap-2 py-[5px] text-[13px] leading-[18px]" title={k === 'fuente' ? metas[v]?.nombre : v}>
-                  <input type="checkbox" checked={activos.includes(v)} onChange={() => alternar(k, v)} className="mt-[2px] h-[14px] w-[14px] shrink-0 accent-[#1414E6]" />
+                <label className="flex cursor-pointer items-start gap-2 py-[5px] text-[14px] leading-[18px]" title={k === 'fuente' ? metas[v]?.nombre : v}>
+                  <input type="checkbox" checked={activos.includes(v)} onChange={() => alternar(k, v)} className="mt-[2px] h-[14px] w-[14px] shrink-0" />
                   <span className="min-w-0 flex-1 break-words">{etiqueta(v)}</span>
-                  <span className="shrink-0 font-mono text-[12px]">{n >= 0 ? n.toLocaleString('es-MX') : null}</span>
+                  <span className="shrink-0 font-mono text-[14px]">{n >= 0 ? n.toLocaleString('es-MX') : null}</span>
                 </label>
               </li>
             ))}
@@ -94,8 +94,8 @@ export function PanelFiltros({ facetas, f, alternar, limpiar, metas, lang }: {
   return (
     <div>
       <div className="flex items-center justify-between border-b border-electrico pb-2">
-        <p className="text-[14px] font-semibold">{t.filtros}{n > 0 && <span className="ml-2 font-mono text-[12px] font-normal">{t.activos(n)}</span>}</p>
-        {n > 0 && <button type="button" onClick={limpiar} className="liga text-[13px]">{t.limpiar}</button>}
+        <p className="text-[14px] font-semibold">{t.filtros}{n > 0 && <span className="ml-2 font-mono text-[14px] font-normal">{t.activos(n)}</span>}</p>
+        {n > 0 && <button type="button" onClick={limpiar} className="liga text-[14px]">{t.limpiar}</button>}
       </div>
       {GRUPOS.filter(({ k }) => facetas[k].length > 0).map(({ k }) => (
         <Grupo key={k} k={k} titulo={t.grupos[k]} opciones={facetas[k]} activos={f[k]} alternar={alternar} metas={metas} lang={lang} />
@@ -114,11 +114,11 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
         <div className="min-w-0 flex-1">
           <p className="sello">{t.ficha}</p>
           <h2 id="ficha-titulo" className="break-words !font-sans text-[18px] !font-semibold !leading-tight !tracking-normal">{e.nombre}</h2>
-          <p className="mt-1 font-mono text-[13px]">{t.rfc} {e.rfc || '—'}{e.estado ? ` · ${e.estado}` : ''}</p>
+          <p className="mt-1 font-mono text-[14px]">{t.rfc} {e.rfc || '—'}{e.estado ? ` · ${e.estado}` : ''}</p>
         </div>
         <button type="button" onClick={cerrar} aria-label={t.cerrar} className="h-8 w-8 shrink-0 border border-obsidian text-[16px] leading-none">✕</button>
       </div>
-      <div className="flex-1 overflow-y-auto p-4 text-[13px]">
+      <div className="flex-1 overflow-y-auto p-4 text-[14px]">
         {e.situaciones.length > 0 && (
           <div className="mb-4">
             <p className="sello">{t.situacion}</p>
@@ -135,14 +135,14 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
                 <p className="mt-0.5">
                   <a href={`/datos/fuentes/${d.fuente}`} className="liga">{m?.nombre || d.fuente}</a>
                 </p>
-                <p className="mt-0.5 font-mono text-[12px]">
+                <p className="mt-0.5 font-mono text-[14px]">
                   {t.corte} {d.corte || m?.corte || '—'}
                   {ligaPublica(d.liga || m?.liga) && <> · <a href={d.liga || m?.liga} className="liga" target="_blank" rel="nofollow noopener noreferrer">{t.oficial}</a></>}
                 </p>
                 {d.campos.length > 0 && (
                   <dl className="mt-2 grid gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(0,140px)_minmax(0,1fr)]">
                     {d.campos.map(([k, v]) => (
-                      <div key={k} className="contents"><dt className="font-mono text-[11px]">{k}</dt><dd className="m-0 mb-1 break-words sm:mb-0">{v}</dd></div>
+                      <div key={k} className="contents"><dt className="font-mono text-[14px]">{k}</dt><dd className="m-0 mb-1 break-words sm:mb-0">{v}</dd></div>
                     ))}
                   </dl>
                 )}
@@ -151,7 +151,7 @@ export function Ficha({ e, metas, lang, cerrar }: { e: Empresa; metas: Record<st
           })}
         </ul>
       </div>
-      <div className="border-t border-electrico p-4 text-[12px] leading-[1.45]">
+      <div className="border-t border-electrico p-4 text-[14px] leading-[1.45]">
         {e.rfc && e.ficha === undefined && <p className="mb-2 text-[14px]"><a href={`/datos/empresa/${encodeURIComponent(e.rfc)}`} className="liga font-semibold">{t.completa} →</a></p>}
         <p>{t.nota}</p>
         <p className="mt-1">{t.error} <CorreoTexto correo="victor@omona.tech" /> · <a href="/datos/avisos" className="liga">{t.avisos}</a></p>

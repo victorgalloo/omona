@@ -18,7 +18,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
-import { Wrap, Eyebrow, ArteCandado } from './Home';
+import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID, PERSON } from '@/lib/entidad';
 import { NOMBRE_LEGAL, REDES } from '@/lib/perfil';
 import { HERO_SEG, HERO_SEG_EN, OFERTA, agenda } from '@/lib/portada';
@@ -287,8 +287,7 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
       <LandingNav lang={lang} />
       <main>
         {/* Arriba: rótulo, h1, sub, estado, el campo de la revisión pública y los tres pasos. Desde 1024 px, la misma
-            composición del héroe de la portada: texto a la izquierda y, a la derecha, el panel lavanda con el candado,
-            estirado al alto de la columna de texto. En celular el panel va después del campo. */}
+            composición de la portada: texto a la izquierda, directo sobre la foto de cabeza (`Cabeza`, la cámara). */}
         <header className="banda banda-cierre pb-[clamp(40px,5vw,72px)] pt-[clamp(32px,4vw,64px)]">
           <Wrap>
             <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
@@ -299,7 +298,7 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                     {t.other.label} →
                   </Link>
                 </div>
-                <h1 className="mt-2 max-w-[16ch] text-balance text-[length:clamp(56px,7.4vw,112px)] !leading-[0.92] text-white">{t.h1}</h1>
+                <h1 className="mt-2 max-w-[20ch] text-balance !leading-[1.1] text-white">{t.h1}</h1>
                 <p className="mt-6 max-w-[58ch] text-pretty text-sub leading-[1.4] text-white">{t.sub}</p>
                 <p className="mt-4 max-w-[58ch] text-pretty text-base leading-[1.5] text-white">{t.status}</p>
                 {/* Corrida 12: UN botón (agendar la videollamada), el paso sin riesgo y la liga al verificador gratis, que
@@ -317,7 +316,6 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                   </a>
                 </p>
               </div>
-              <ArteCandado tono="banda" />
             </div>
             <div className="mt-[clamp(40px,5vw,64px)]">
               <Pasos lang={lang} encabezado={false} verificador="diagnostico" />

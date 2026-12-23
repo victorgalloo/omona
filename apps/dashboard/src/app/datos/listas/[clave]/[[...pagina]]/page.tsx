@@ -51,10 +51,10 @@ export default async function Page({ params }: P) {
       <LandingNav lang="es" />
       <main>
         <section className="pb-[clamp(32px,4vw,56px)] pt-6" aria-labelledby="titulo-lista">
-          <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6">
+          <div className="mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)]">
             <nav aria-label="Ruta" className="text-[14px]"><Link href="/datos" className="liga">Datos MX</Link> › <Link href="/datos/listas" className="liga">Listados</Link> › {l.titulo}</nav>
             <div className="mt-3"><Eyebrow>Datos MX · Listado</Eyebrow></div>
-            <h1 id="titulo-lista" className="mt-1 text-[length:clamp(30px,3.2vw,44px)] !leading-[1.05]">{l.titulo}</h1>
+            <h1 id="titulo-lista" className="mt-1 text-[length:clamp(30px,3.2vw,44px)] !leading-[1.1]">{l.titulo}</h1>
             <p className="mt-2 max-w-[90ch] text-[15px]">{l.desc} {explica}</p>
             <p className="mt-1 max-w-[90ch] text-[14px]">Da clic en un renglón para ver cada dato con su institución, su fecha de corte y su liga oficial. No estar en una lista no prueba nada, y estar puede haber cambiado después del corte.</p>
             <div className="mt-4">

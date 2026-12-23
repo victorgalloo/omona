@@ -17,7 +17,7 @@ export function Usdot(){
    const d:Data=await res.json();set(d);msg(d.total?`${d.total} registros · Página ${page}`:'Sin coincidencias en esta selección.');
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
- const cls='w-full min-w-0 border bg-white p-2 text-black';
+ const cls='campo w-full min-w-0 p-2';
  return <details id="usdot" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Consultar registros USDOT de transportistas en México →</summary>
   <p className="my-3">Busca por número USDOT, por código estatal de la FMCSA o deja ambos campos vacíos para recorrer el censo histórico seleccionado.</p>
@@ -25,7 +25,7 @@ export function Usdot(){
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-3">
     <label>Número USDOT<input className={cls} inputMode="numeric" name="usdot" maxLength={9}/></label>
     <label>Estado (código FMCSA)<input className={cls} name="estado" maxLength={3}/></label>
-    <button className="bg-black p-2 text-white">Consultar USDOT</button>
+    <button className="btn-fill">Consultar USDOT</button>
    </fieldset>
    <p role="status" className="my-3">{status}</p>
    {data&&<><p><a className="underline" href={data.fuente_url}>{data.fuente}</a> · Corte: {data.corte} · Corroboración: {data.corroboracion} · <a className="underline" href={data.licencia_url}>{data.licencia}</a></p><p>{data.aviso}</p>

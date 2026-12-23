@@ -1,6 +1,21 @@
 import type { Config } from 'tailwindcss';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
+/** Negro, estrella y sus dos apoyos. No hay color de acento: el azul de Omona vive como luz dentro de las imágenes. */
+const NEGRO = '#000000';
+const ESTRELLA = '#f0f0fa';
+const TENUE = '#b4b4c0'; // texto secundario: 10.2:1 sobre negro
+const LINEA = '#545457'; // filetes entre renglones y contornos de panel; nunca texto
+const CONTROL = '#8a8a94'; // contorno de lo que se toca: 6.1:1
+
+/** Nombres heredados (papel, tinta, eléctrico…). Ya no distinguen color: distinguen si es texto o fondo. */
+const TINTAS = [
+  'white', 'black', 'tinta', 'azul', 'azul-fuerte', 'azul-boton', 'hierro', 'cuerpo', 'charcoal', 'obsidian', 'electrico',
+  'noche', 'lavanda', 'bruma', 'escarcha', 'lienzo', 'paper', 'verde', 'naranja',
+];
+const METADATOS = ['lavanda-meta', 'grafito', 'graphite', 'slate', 'stone', 'smoke', 'acero', 'ceniza', 'ash'];
+const FILETES = ['linea', 'hair', 'noche', 'electrico', 'lavanda', 'white', 'black', 'obsidian'];
+
 const config: Config = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -56,55 +71,13 @@ const config: Config = {
           muted: 'var(--band-muted)',
           accent: 'var(--band-accent)',
         },
-        // Sistema «Trama» (DESIGN_SYSTEM.md, 12-dic-2026): una sola familia de azul sobre papel gris claro. Los
-        // nombres viejos quedan como ALIAS para que nada cambie de clase: `azul`, `obsidian`, `charcoal`… son la
-        // tinta azul marino; `linea`/`hair` son el eléctrico de 1 px; `grafito`/`stone`… son el azul de metadatos.
-        // Sin verdes de estado: `verde` y `terminal.green` son el eléctrico; `naranja` es la tinta.
-        terminal: {
-          red: '#000000',
-          yellow: '#000000',
-          green: '#1414E6',
-        },
-        // Ni negro puro: `text-black` / `bg-black` también son la tinta.
-        black: '#000000',
-        tinta: '#000000',
-        azul: '#000000',
-        'azul-fuerte': '#000000',
-        'azul-boton': '#000000',
-        hierro: '#000000',
-        cuerpo: '#000000',
-        charcoal: '#000000',
-        obsidian: '#000000',
-        // El acento: botones, h2 de sección, ligas, rótulos «//», marco y líneas (8.3:1 sobre papel).
-        electrico: '#1414E6',
-        // Paneles oscuros. Sobre noche NUNCA va eléctrico (2.0:1): rótulos y bordes en lavanda o blanco.
-        noche: '#000000',
-        // Paneles de arte, píldora «aviso», rótulos y bordes sobre noche.
-        lavanda: '#FFFFFF',
-        // Metadatos sobre noche.
-        'lavanda-meta': '#FFFFFF',
-        // Solo metadatos (fecha, fuente, pie legal): 8.8:1 sobre papel.
-        grafito: '#000000',
-        graphite: '#000000',
-        slate: '#000000',
-        stone: '#000000',
-        smoke: '#000000',
-        // Acero, ceniza y ash solo pintan la barra de desplazamiento.
-        acero: '#FFFFFF',
-        ceniza: '#FFFFFF',
-        ash: '#FFFFFF',
-        // Toda línea de 1 px.
-        linea: '#1414E6',
-        control: '#1414E6',
-        hair: '#1414E6',
-        // Paneles de medio tono (sección alterna).
-        bruma: '#FFFFFF',
-        escarcha: '#FFFFFF',
-        // El papel: fondo de toda página.
-        lienzo: '#FFFFFF',
-        paper: '#FFFFFF',
-        verde: '#1414E6',
-        naranja: '#000000',
+        // «Base negra» (DESIGN_SYSTEM.md, 23-dic-2026). Los nombres viejos quedan como ALIAS: como texto, ícono o
+        // línea valen estrella (o tenue si eran metadatos) y como fondo valen negro (ver `backgroundColor`).
+        ...Object.fromEntries(TINTAS.map((n) => [n, ESTRELLA])),
+        ...Object.fromEntries(METADATOS.map((n) => [n, TENUE])),
+        terminal: { red: ESTRELLA, yellow: ESTRELLA, green: ESTRELLA },
+        estrella: ESTRELLA,
+        tenue: TENUE,
         info: {
           DEFAULT: 'var(--info)',
           muted: 'var(--info-muted)',
@@ -131,7 +104,7 @@ const config: Config = {
         },
         destructive: {
           DEFAULT: 'var(--error)',
-          foreground: '#FFFFFF',
+          foreground: 'var(--background)',
         },
         card: {
           DEFAULT: 'var(--surface)',
@@ -145,69 +118,42 @@ const config: Config = {
         'border-strong': 'var(--border-strong)',
         ring: 'var(--info)',
       },
-      // Radio 3 en tarjetas, botones, campos y paneles; 2 en piezas chicas (`sm`);
-      // `rounded-full` solo para puntos de estado y el botón de WhatsApp.
+      backgroundColor: Object.fromEntries([...TINTAS, ...METADATOS].map((n) => [n, NEGRO])),
+      borderColor: { ...Object.fromEntries(FILETES.map((n) => [n, LINEA])), control: CONTROL },
+      // Radio 4 en lo que lleva contorno; 32 solo en píldoras.
       borderRadius: {
-        DEFAULT: '3px',
-        sm: '2px',
-        md: '3px',
-        lg: '3px',
-        xl: '3px',
-        '2xl': '3px',
-        '3xl': '3px',
-        nav: '3px',
-        campo: '3px',
-        bloque: '3px',
+        DEFAULT: '4px', sm: '4px', md: '4px', lg: '4px', xl: '4px', '2xl': '4px', '3xl': '4px', nav: '4px', campo: '4px', bloque: '4px',
+        pildora: '32px',
       },
-      // Geist Sans para leer; Geist Mono para sellar (rótulos, cejas,
-      // metadatos, pasos numerados y paneles); la condensada de cartel para h1 y h2.
+      // Una sola letra: D-DIN en 400 y 700. `OmonaSignos` solo trae las flechas, palomitas y signos que D-DIN no dibuja.
       fontFamily: {
-        cartel: ['var(--font-cartel)', '"Arial Narrow"', 'Impact', 'sans-serif'],
-        sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
+        cartel: ['var(--font-sistema)'],
+        sans: ['var(--font-sistema)'],
+        mono: ['var(--font-sistema)'],
       },
-      // Titulares en la condensada a 500 (los fija globals.css en .md); `font-medium` vale
-      // 500 (énfasis, enlaces de la barra) y `font-semibold` 600 (títulos de tarjeta).
       fontWeight: {
-        titular: '500',
-        medium: '500',
-        semibold: '600',
+        thin: '400', extralight: '400', light: '400', normal: '400', medium: '400',
+        titular: '700', semibold: '700', bold: '700', extrabold: '700', black: '700',
       },
+      letterSpacing: { tighter: '0.02em', tight: '0.02em', normal: '0.02em' },
       fontSize: {
-        // Nada que se lea baja de 16 px. `text-base` es el rótulo / meta.
-        base: ['16px', { lineHeight: '1.5', letterSpacing: '0' }],
-        label: ['16px', { lineHeight: '1.5', letterSpacing: '0' }],
-        body: ['16px', { lineHeight: '1.6', letterSpacing: '0' }],
-        // Subtítulo / frase bajo un titular: 450, en tinta (el color lo pone quien lo usa).
-        sub: ['20px', { lineHeight: '1.4', letterSpacing: '-0.01em', fontWeight: '450' }],
-        'titular-chico': ['24px', { lineHeight: '1.15', letterSpacing: '-0.035em', fontWeight: '600' }],
-        // Titulares en la condensada (globals.css les pone la familia): un paso más grandes que en Geist, 500, −0.01em.
-        titular: ['clamp(44px, 6vw, 84px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
-        'display-sm': ['clamp(44px, 5.8vw, 64px)', { lineHeight: '0.98', letterSpacing: '-0.01em', fontWeight: '500' }],
-        'display': ['clamp(52px, 7.6vw, 96px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
-        'display-lg': ['clamp(52px, 7.6vw, 96px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
-        'display-hero': ['clamp(56px, 8.4vw, 112px)', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '500' }],
+        // Nada que se lea baja de 16 px; menú, rótulos y botones, de 14.
+        base: ['16px', { lineHeight: '1.6', letterSpacing: '0.02em' }],
+        label: ['16px', { lineHeight: '1.6', letterSpacing: '0.02em' }],
+        body: ['17px', { lineHeight: '1.65', letterSpacing: '0.02em' }],
+        sub: ['19px', { lineHeight: '1.5', letterSpacing: '0.02em', fontWeight: '400' }],
+        'titular-chico': ['20px', { lineHeight: '1.3', letterSpacing: '0.02em', fontWeight: '700' }],
+        titular: ['clamp(24px, 2.5vw, 36px)', { lineHeight: '1.15', letterSpacing: '0.02em', fontWeight: '700' }],
+        'display-sm': ['clamp(28px, 3vw, 42px)', { lineHeight: '1.12', letterSpacing: '0.02em', fontWeight: '700' }],
+        display: ['clamp(30px, 3.4vw, 48px)', { lineHeight: '1.1', letterSpacing: '0.02em', fontWeight: '700' }],
+        'display-lg': ['clamp(30px, 3.4vw, 48px)', { lineHeight: '1.1', letterSpacing: '0.02em', fontWeight: '700' }],
+        'display-hero': ['clamp(34px, 4.4vw, 64px)', { lineHeight: '1.08', letterSpacing: '0.02em', fontWeight: '700' }],
       },
-      // Sin sombras de elevación. Queda el contorno eléctrico de 1 px (tarjetas),
-      // que engorda a 2 px al pasar el cursor, y el anillo de foco en eléctrico.
+      // Sin sombras ni brillos: `shadow-*` solo dibuja el contorno de 1 px.
       boxShadow: {
-        DEFAULT: 'none',
-        sm: 'none',
-        md: 'none',
-        lg: 'none',
-        xl: 'none',
-        '2xl': 'none',
-        inner: 'none',
-        subtle: '0 0 0 1px #1414E6',
-        card: '0 0 0 1px #1414E6',
-        'card-hover': '0 0 0 2px #1414E6',
-        anillo: '0 0 0 1px #1414E6',
-        'anillo-fuerte': '0 0 0 2px #1414E6',
-        elevated: 'none',
-        ring: '0 0 0 1px #1414E6',
-        ghost: '0 0 0 1px #1414E6',
-        'focus-green': '0 0 0 2px #1414E6',
-        foco: '0 0 0 2px #1414E6',
+        DEFAULT: 'none', sm: 'none', md: 'none', lg: 'none', xl: 'none', '2xl': 'none', inner: 'none', elevated: 'none',
+        ...Object.fromEntries(['subtle', 'card', 'anillo', 'ring', 'ghost'].map((n) => [n, `0 0 0 1px ${LINEA}`])),
+        ...Object.fromEntries(['card-hover', 'anillo-fuerte', 'focus-green', 'foco'].map((n) => [n, `0 0 0 1px ${ESTRELLA}`])),
       },
       keyframes: {
         blink: {

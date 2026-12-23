@@ -23,8 +23,8 @@ export function DatosHistoria({ ficha, en = false }: { ficha: FichaEmpresa; en?:
           <li key={i} className="py-2" data-registro={i + 1}>
             <a className="liga font-semibold" onClick={evidencia} href={`#evidencia-${i + 1}`}>#{i + 1} · <span lang="es">{b.titulo}</span></a>
             {b.comparado && <span className="block text-sm">{en ? 'Absent from the comparison file dated' : 'Ausente en el segundo corte del'} {fecha(b.comparado)}.</span>}
-            {b.referencia && <span className="block font-mono text-[13px]">{en ? 'Initial SAT notice' : 'Oficio de presunción'}: {b.referencia}</span>}
-            <span className="block text-[13px]">{b.actualizado && <>{en ? 'List updated' : 'Lista actualizada al'} {fecha(b.actualizado)} · </>}{en ? 'Data cut-off' : 'Corte de datos'}: {fecha(b.corte) || '—'}</span>
+            {b.referencia && <span className="block font-mono text-[14px]">{en ? 'Initial SAT notice' : 'Oficio de presunción'}: {b.referencia}</span>}
+            <span className="block text-[14px]">{b.actualizado && <>{en ? 'List updated' : 'Lista actualizada al'} {fecha(b.actualizado)} · </>}{en ? 'Data cut-off' : 'Corte de datos'}: {fecha(b.corte) || '—'}</span>
             {b.fuente === 'comprasmx-contratos' && <p>{en ? 'Supplier summary only. Some historical contracts were grouped by name without an original RFC. Verify each contract separately.' : 'Resumen por proveedor. Puede incluir contratos agrupados por nombre sin RFC original. Verifica cada contrato por separado.'}</p>}
           </li>
         ))}

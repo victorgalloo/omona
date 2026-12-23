@@ -329,7 +329,7 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
             type="checkbox"
             checked={textoDeVuelta}
             onChange={(e) => setTextoDeVuelta(e.target.checked)}
-            className="mt-1 h-4 w-4 accent-obsidian"
+            className="mt-1 h-4 w-4"
           />
           <span>{t.texto}</span>
         </label>

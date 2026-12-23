@@ -1,9 +1,9 @@
 .root {
-  --blue: #1414e6;
+  --blue: var(--estrella);
   min-height: calc(100vh - 4rem);
   min-height: calc(100svh - 4rem);
-  background: white;
-  color: black;
+  background: transparent;
+  color: inherit;
   display: grid;
   grid-template-rows: 1fr auto;
   grid-template-columns: minmax(0, 1fr);
@@ -26,16 +26,15 @@
   font: 400 min(4.45vw, 58px)/1.03 var(--font-sistema);
   font-weight: 400 !important;
   font-stretch: normal;
-  letter-spacing: -0.043em;
+  letter-spacing: .02em;
   text-align: left;
-  color: #000;
+  color: inherit;
   max-width: 10em;
   text-wrap: balance;
-  text-transform: none;
-}
+  }
 .center [role="heading"] em {
   font-style: normal;
-  color: #686868;
+  color: var(--tenue);
 }
 @media (min-width: 851px) {
   .center [role="heading"] br {
@@ -62,7 +61,7 @@
 }
 .root p {
   margin: 8px 0 0;
-  color: #474747;
+  color: inherit;
   text-wrap: pretty;
 }
 .root form {
@@ -71,8 +70,8 @@
   align-items: center;
   gap: 8px;
   padding: 6px;
-  border: 1px solid #85858e;
-  border-radius: 12px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
 }
 .root form:focus-within {
   outline: 2px solid var(--blue);
@@ -85,18 +84,18 @@
   height: 44px;
   border: 0;
   padding: 0;
-  background: white;
-  color: black;
+  background: transparent;
+  color: inherit;
   font-size: 16px;
 }
 .root input::placeholder {
-  color: #60606b;
+  color: var(--tenue);
 }
 .root button {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 4px;
   min-height: 44px;
   text-align: left;
 }
@@ -108,14 +107,13 @@
   width: 44px;
 }
 .root form button:hover {
-  background: #eeeeff;
+  background: var(--velo);
 }
 .root button[type='submit'] {
-  background: var(--blue);
-  color: white;
+  border: 1px solid var(--estrella);
 }
 .root button[type='submit']:hover {
-  background: black;
+  background: var(--velo);
 }
 .examples,
 .more {
@@ -148,14 +146,14 @@
 }
 .result {
   margin-top: 14px;
-  border-top: 1px solid #ccc;
+  border-top: 1px solid var(--linea);
   padding-top: 14px;
   overflow-wrap: anywhere;
 }
 .result strong {
   display: block;
   font-size: clamp(22px, 4vw, 30px);
-  letter-spacing: -0.03em;
+  letter-spacing: .02em;
 }
 .result a {
   color: var(--blue);
@@ -165,8 +163,8 @@
   padding: 4px 0;
 }
 .root select {
-  background: white;
-  color: black;
+  background: transparent;
+  color: inherit;
   border-bottom: 1px solid;
   margin: 8px 0;
   max-width: 100%;
@@ -174,8 +172,8 @@
 }
 .root form {
   margin-top: 0;
-  background: white;
-  border-color: #555;
+  background: transparent;
+  border-color: var(--control);
 }
 @media (max-width: 850px) {
   .root {
@@ -261,11 +259,11 @@
   grid-column: 1;
   margin: 4px 0 6px;
   font: 400 clamp(16px, 1.16vw, 19px)/1.3 var(--font-sistema);
-  letter-spacing: -0.018em;
-  color: #383838;
+  letter-spacing: .02em;
+  color: inherit;
   width: max-content;
   max-width: 92vw;
-  background: white;
+  background: transparent;
 }
 .examples button {
   justify-content: flex-start;
@@ -304,15 +302,15 @@
   }
 }
 .examples button:first-child {
-  background: #eeeeff;
+  background: var(--velo);
   padding: 10px;
-  color: #1010c5;
+  color: inherit;
 }
 .examples button:first-child .full {
-  font-weight: 500;
+  font-weight: 400;
 }
 .examples button:not(:first-child) {
-  color: #383838;
+  color: inherit;
 }
 .examples button:not(:first-child) svg {
   color: var(--blue);
@@ -336,7 +334,7 @@
   }
   .examples button:not(:first-child) {
     color: var(--blue);
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--linea);
     border-radius: 0;
   }
   .examples button:last-child {
@@ -381,17 +379,18 @@
 .kicker {
   display: block;
   margin-bottom: clamp(16px,2vw,32px);
-  font: 500 14px/1.3 var(--font-geist-mono), monospace;
-  letter-spacing: .04em;
+  font: 700 14px/1.4 var(--font-sistema);
+  letter-spacing: .1em;
   text-transform: uppercase;
-  color: black;
+  color: inherit;
 }
 .center [role="heading"][id="consulta-titulo"] {
   font-family: var(--font-sistema);
-  font-weight: 800 !important;
-  letter-spacing: -.052em;
-  line-height: 1.025;
-  font-size: clamp(40px,5.35vw,82px);
+  font-weight: 700 !important;
+  letter-spacing: .02em;
+  line-height: 1.08;
+  text-transform: uppercase;
+  font-size: clamp(30px,3.6vw,52px);
   max-width: 100%;
 }
 .center [role="heading"] em { color: var(--blue); }
@@ -401,29 +400,30 @@
   font-size: clamp(18px,1.55vw,24px);
   font-weight: 400 !important;
   line-height: 1.3;
-  letter-spacing: -.02em;
-  color: black;
+  letter-spacing: .02em;
+  color: inherit;
   margin-block: 12px;
 }
-.root form { border: 1px solid black; border-radius: 5px; }
+.root form { border: 1px solid var(--control); border-radius: 4px; }
 .root form button[type='submit'] { border-radius: 4px; }
 .more { gap: 10px; flex-wrap: wrap; }
 .more a {
-  font: 500 13px/1.3 var(--font-geist-mono), monospace;
+  font: 700 14px/1.35 var(--font-sistema);
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .1em;
   padding: 13px 16px;
-  border: 1px solid black;
+  border: 1px solid var(--control);
   border-radius: 4px;
-  color: black;
+  color: inherit;
 }
-.more a:first-child, .more a:hover { color: white; background: var(--blue); border-color: var(--blue); }
-.more a:first-child:hover { background: black; border-color: black; }
+.more a:first-child { border-color: var(--estrella); }
+.more a:hover { background: var(--velo); border-color: var(--estrella); }
+.more a:first-child:hover { background: black; border-color: inherit; }
 @media (max-width:850px) {
-  .center [role="heading"][id="consulta-titulo"] { font-size: clamp(32px,9.23vw,54px); }
+  .center [role="heading"][id="consulta-titulo"] { font-size: clamp(28px,8vw,44px); }
   .center h2[id="alcance-mx"] { font-size: 17px; margin-block: 5px; }
   .center { padding-top: 26px; }
   .more { padding-right: 50px; justify-content: flex-start; }
-  .more a { padding: 12px 9px; font-size: 12px; }
+  .more a { padding: 12px 10px; }
   .center:has(.result) .kicker { display:none; }
 }

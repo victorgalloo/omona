@@ -137,7 +137,7 @@ function AlarmaTiendaActivo({ lang, children }: { lang: Lang; children: ReactNod
               </button>
             </div>
             <label className="mt-3 flex items-start gap-2.5 text-base leading-[1.45] text-charcoal">
-              <input type="checkbox" name="autorizo" checked={autorizo} onChange={(e) => setAutorizo(e.target.checked)} className="mt-1 h-4 w-4 accent-obsidian" />
+              <input type="checkbox" name="autorizo" checked={autorizo} onChange={(e) => setAutorizo(e.target.checked)} className="mt-1 h-4 w-4" />
               <span>{c.autorizo}</span>
             </label>
           </form>

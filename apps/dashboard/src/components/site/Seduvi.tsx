@@ -17,14 +17,14 @@ export function Seduvi(){
    const d:Data=await res.json();set(d);msg(d.total?`${d.total} registros · Página ${page}`:'Sin coincidencias en esta selección.');
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
- const cls='w-full min-w-0 border bg-white p-2 text-black';
+ const cls='campo w-full min-w-0 p-2';
  return <details id="seduvi" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Consultar anuncios publicitarios de la Ciudad de México →</summary>
   <p className="my-3">Consulta por alcaldía los anuncios registrados en julio de 2018. No muestra la situación actual.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-2">
     <label>Alcaldía<select className={cls} name="alcaldia"><option value="">Todas las alcaldías</option>{["AZCAPOTZALCO", "BENITO JUÁREZ", "COYOACÁN", "CUAJIMALPA DE MORELOS", "CUAUHTÉMOC", "GUSTAVO A. MADERO", "IZTACALCO", "IZTAPALAPA", "MAGDALENA CONTRERAS", "MIGUEL HIDALGO", "MILPA ALTA", "TLALPAN", "TLÁHUAC", "VENUSTIANO CARRANZA", "XOCHIMILCO", "ÁLVARO OBREGÓN"].map(y=><option key={y} value={y}>{y}</option>)}</select></label>
-    <button className="bg-black p-2 text-white">Consultar anuncios</button>
+    <button className="btn-fill">Consultar anuncios</button>
    </fieldset>
    <p role="status" className="my-3">{status}</p>
    {data&&<><p><a className="underline" href={data.fuente_url}>{data.fuente}</a> · Corte: {data.corte} · {data.licencia}</p><p>{data.aviso}</p>

@@ -29,7 +29,7 @@ export function Estimulos() {
       <label>RFC empresarial exacto (opcional)
         <input className="block w-full border p-2" name="rfc" autoComplete="off" disabled={ocupado} onChange={() => { mostrar(undefined); avisar(''); }} />
       </label>
-      <button disabled={ocupado} className="bg-black p-2 text-white">Ver apoyos</button>
+      <button disabled={ocupado} className="btn-fill">Ver apoyos</button>
     </form>
     <p role="status">{estado}</p>
     {datos && <>

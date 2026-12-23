@@ -59,14 +59,14 @@ export function AperturasVW({ lang }: { lang: Lang }) {
     citation: [beetle, mexico], description: t.answer,
     articleBody: [t.answer, ...t.events.map(([date, name, body], i) => `${date} · ${name}. ${body} ${i === 0 ? beetle : mexico}`), t.method, t.limits, t.checked, BASE + '/datos/avisos'].join('\n'),
   };
-  return <>
+  return <div className="md min-h-screen">
     <LandingNav lang={lang} />
-    <main className="editorial" lang={lang}>
+    <main lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }} />
       <Wrap>
         <article className="mx-auto max-w-[70ch] py-12 text-lg leading-relaxed">
           <p><a className="liga" href={t.hub}>{lang === 'es' ? 'Datos de México' : 'Mexico business data'}</a> · <a className="liga" href={t.other}>{t.switchTo}</a></p>
-          <h1 className="my-6 text-balance text-[length:clamp(36px,5vw,64px)] !leading-[1.04]">{t.question}</h1>
+          <h1 className="my-6 text-balance text-[length:clamp(36px,5vw,64px)] !leading-[1.1]">{t.question}</h1>
           <p className="mb-8 text-xl">{t.answer}</p>
           <table className="mb-8 w-full text-left text-base">
             <caption className="pb-2 text-left font-semibold">{lang === 'es' ? 'Nuevas fábricas en estos dos casos' : 'New factories in these two cases'}</caption>
@@ -89,5 +89,5 @@ export function AperturasVW({ lang }: { lang: Lang }) {
       </Wrap>
     </main>
     <HomeFooter />
-  </>;
+  </div>;
 }

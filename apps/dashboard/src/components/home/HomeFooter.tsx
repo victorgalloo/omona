@@ -161,7 +161,7 @@ export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?:
         <div className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
           <Link href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
             <Logo size={18} className="text-white" />
-            <span className="text-body font-medium tracking-[-0.03em] text-white">omona</span>
+            <span className="text-body font-medium text-white">omona</span>
           </Link>
           <p className="max-w-[60ch] text-balance text-base font-medium text-obsidian sm:text-right">
             {/* El lema se parte solo entre sus tres frases, nunca a media frase. */}

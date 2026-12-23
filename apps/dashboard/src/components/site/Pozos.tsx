@@ -17,7 +17,7 @@ export function Pozos(){
    const d:Data=await res.json();set(d);msg(d.total?`${d.total} registros · Página ${page}`:'Sin coincidencias en esta selección.');
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
- const cls='w-full min-w-0 border bg-white p-2 text-black';
+ const cls='campo w-full min-w-0 p-2';
  return <details id="pozos" className="my-4 border-b py-3 break-words">
   <summary className="cursor-pointer font-bold">Consultar producción mensual por pozo →</summary>
   <p className="my-3">De enero a octubre de 2026. Elige el mes y, si la conoces, escribe la clave de asignación.</p>
@@ -25,7 +25,7 @@ export function Pozos(){
    <fieldset disabled={busy} className="grid min-w-0 items-end gap-3 sm:grid-cols-3">
     <label>Mes<select className={cls} name="mes">{Array.from({length:10},(_,i)=>`2026-${String(i+1).padStart(2,'0')}`).map(m=><option key={m}>{m}</option>)}</select></label>
     <label>Asignación opcional<input className={cls} name="asignacion" maxLength={6} placeholder="A-0000"/></label>
-    <button className="bg-black p-2 text-white">Ver producción</button>
+    <button className="btn-fill">Ver producción</button>
    </fieldset>
    <p role="status" className="my-3">{status}</p>
    {data&&<><p><a className="underline" href={data.fuente_url}>{data.fuente}</a> · Corte: {data.corte} · <a href={data.licencia_url} className="underline">{data.licencia}</a> · <a className="underline" href={data.titulos_url}>Títulos de asignación (CSV)</a></p><p>{data.aviso}</p>

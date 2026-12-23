@@ -28,7 +28,7 @@ const h2Cls = 'max-w-[24em] text-balance text-titular text-obsidian';
 const parrafoCls = 'mt-5 text-pretty text-[18px] leading-[1.6] text-obsidian';
 const seccionCls = 'pb-[var(--section-gap)]';
 /** Número grande en tinta (las cifras del caso). */
-const numeroCls = 'block text-[length:clamp(40px,5vw,56px)] font-semibold leading-none tracking-[-0.045em] tabular-nums text-obsidian';
+const numeroCls = 'block text-[length:clamp(40px,5vw,56px)] font-semibold leading-none tabular-nums text-obsidian';
 
 const ALTERNOS = (es: string, en: string) => ({
   'es-US': `${BASE}${es}`,
@@ -169,7 +169,7 @@ export function CasoSuperLeadsPage({ lang }: { lang: Lang }) {
             <div className="grid gap-y-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-0 xl:gap-x-24">
               <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
                 <p className="eyebrow mb-3">{t.ceja}</p>
-                <h1 className="text-balance sm:max-w-[18ch] text-[28px] !leading-[1.06] !tracking-[-0.04em] text-obsidian sm:text-[40px] lg:text-[length:clamp(44px,4.2vw,60px)] lg:!tracking-[-0.05em]">
+                <h1 className="text-balance sm:max-w-[18ch] text-[28px] !leading-[1.1] text-obsidian sm:text-[40px] lg:text-[length:clamp(44px,4.2vw,60px)]">
                   {t.h1}
                 </h1>
               </div>
@@ -283,7 +283,7 @@ export function CasoSuperLeadsPage({ lang }: { lang: Lang }) {
                 className="block h-auto w-full max-w-[420px] rounded-[3px] lg:sticky lg:top-24 lg:max-w-none"
               />
               <div>
-                <p className="text-balance text-[length:clamp(28px,2.8vw,34px)] font-semibold leading-[1.15] tracking-[-0.03em] text-obsidian">
+                <p className="text-balance text-[length:clamp(28px,2.8vw,34px)] font-semibold leading-[1.15] text-obsidian">
                   {t.quienFrase}
                 </p>
                 <p className={`${parrafoCls} mt-8`}>{t.quienIntro}</p>
@@ -319,7 +319,7 @@ export function CasoSuperLeadsPage({ lang }: { lang: Lang }) {
                   {p}
                 </p>
               ))}
-              <p className="mt-8 border-l-2 border-white pl-5 text-pretty text-[length:clamp(22px,2.4vw,28px)] font-semibold leading-[1.3] tracking-[-0.02em] text-white">
+              <p className="mt-8 border-l-2 border-white pl-5 text-pretty text-[length:clamp(22px,2.4vw,28px)] font-semibold leading-[1.3] text-white">
                 {t.regla}
               </p>
               <p className={`${parrafoCls} mt-8 !text-white`}>{t.sigueCierre}</p>

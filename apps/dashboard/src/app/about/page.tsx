@@ -124,11 +124,11 @@ export default function AboutPage() {
               </div>
               <figure className="order-1 w-full max-w-[168px] sm:max-w-[280px] lg:order-2 lg:ml-auto lg:max-w-[340px]">
                 <div className="ring-card overflow-hidden p-1.5">
-                  {/* Retrato en trama a dos tintas (824 × 1024, pintado a ≤ 412 × 512): <img> normal, sin filtros. */}
+                  {/* Retrato en trama, blanco sobre negro (640 × 640). */}
                   <img
-                    src="/equipo/victor-trama.png"
-                    width={412}
-                    height={512}
+                    src="/equipo/victor-retrato-noche.png"
+                    width={640}
+                    height={640}
                     alt="Victor Gallo, two-tone halftone portrait"
                     style={{ imageRendering: 'auto' }}
                     className="block h-auto w-full rounded-[2px]"
@@ -222,7 +222,7 @@ export default function AboutPage() {
                               </>
                             ) : (
                               <>
-                                <span className="text-base font-semibold tracking-[-0.01em] group-hover:underline group-hover:underline-offset-2">{p.nombre}</span>
+                                <span className="text-base font-semibold group-hover:underline group-hover:underline-offset-2">{p.nombre}</span>
                                 <span className="text-base text-stone">{p.sub}</span>
                               </>
                             )}

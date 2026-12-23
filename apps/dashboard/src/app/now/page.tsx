@@ -82,7 +82,7 @@ export default function NowPage() {
               <ul className="mt-3 space-y-3">
                 {now.foco.map((f) => (
                   <li key={f.es} className="flex gap-2.5 text-body leading-[1.5] text-charcoal">
-                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-obsidian" />
+                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-estrella" />
                     {f.url ? <a href={f.url} className="liga">{f.es}</a> : f.es}
                   </li>
                 ))}

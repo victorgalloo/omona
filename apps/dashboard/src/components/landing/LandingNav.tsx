@@ -6,16 +6,14 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { OFERTA, agenda } from '@/lib/oferta';
+import { Cabeza } from './Cabeza';
 
 /**
  * La barra (DESIGN_SYSTEM.md). La usan la portada, el blog, /open-source,
  * /about y las páginas legales: lo que se arregle aquí se arregla en todas.
  *
- * Sistema «Trama»: 64 px, pegada arriba, en papel (sin desenfoque) con una
- * raya inferior eléctrica de 1 px. Marca a la izquierda (el glyph + `omona`
- * en eléctrico), enlaces de 16 px en tinta y 500 (el activo subrayado en
- * eléctrico; al pasar el cursor, subrayado) y a la derecha una liga de texto
- * y un solo botón lleno en eléctrico, rectangular y en MAYÚSCULAS.
+ * «Base negra»: 64 px, pegada arriba, sin caja ni raya, sobre el negro de la página. Marca a la izquierda, enlaces de
+ * 14 px en MAYÚSCULAS y un solo botón de contorno a la derecha. También pone la foto de cabeza (`Cabeza`).
  *
  * 22-nov-2026: omona.tech es el laboratorio open source de Victor, no un
  * producto. Sin Demo, sin Aplicar, sin «Cómo trabajo». v2: + Ahora (/now).
@@ -23,7 +21,7 @@ import { OFERTA, agenda } from '@/lib/oferta';
  * 7-dic-2026: + Showroom (/showroom, /en/showroom), primera. Con ella, ocho enlaces + «Agendar llamada» + el botón
  * ya no cabían en los 1184 px útiles a 1280 (≈1234 px en español): sale Ahora/Now de la barra (sigue en el pie).
  * 12-dic-2026 (sistema «Trama», giro a ciberseguridad): en TODAS las páginas «Seguridad» / «Security» es la primera
- * liga. Barra en papel con raya inferior eléctrica de 1 px; el glyph y «omona» en eléctrico. Portada: Seguridad, Qué
+ * liga. Portada: Seguridad, Qué
  * hacemos (#pasos), Todo lo que ya funciona (#todo), Notas + «Revisa mi negocio gratis» (#verificador). Demás páginas
  * en español: botón «Revisa tu negocio» → /#verificador; en inglés: «Check your business» → /en/security#diagnostico.
  */
@@ -73,12 +71,14 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
   const activo = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16 border-b border-noche bg-paper">
+    <>
+      <Cabeza ruta={pathname} />
+    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16">
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-6 lg:px-12">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[3px]" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>
-            <Logo size={20} className="shrink-0 text-electrico" />
-            <span className="text-[19px] font-medium leading-[1.2] tracking-[-0.03em] text-electrico">omona</span>
+            <Logo size={20} className="shrink-0" />
+            <span className="text-[21px] font-bold leading-[1.2] tracking-[0.04em]">omona</span>
           </Link>
           {/* Los enlaces de 16 px, la liga y el botón en MAYÚSCULAS caben juntos desde xl; abajo, menú. */}
           <div className="hidden items-center gap-1 xl:flex">
@@ -87,7 +87,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
                 key={l.href}
                 href={l.href}
                 aria-current={activo(l.href) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-[3px] px-2.5 py-2 text-base font-medium text-obsidian decoration-electrico decoration-1 underline-offset-[6px] ${
+                className={`whitespace-nowrap rounded-[3px] px-2.5 py-2 text-[14px] font-bold uppercase tracking-[0.1em] decoration-1 underline-offset-[6px] ${
                   activo(l.href) ? 'underline' : 'hover:underline'
                 }`}
               >
@@ -99,7 +99,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
 
         <div className="hidden shrink-0 items-center gap-5 xl:flex">
           {lang === 'en' && !oferta && (
-            <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[3px] py-2 text-base font-medium text-obsidian decoration-electrico decoration-1 underline-offset-[6px] hover:underline">
+            <a href={AGENDA_MAILTO} className="whitespace-nowrap rounded-[3px] py-2 text-[14px] font-bold uppercase tracking-[0.1em] decoration-1 underline-offset-[6px] hover:underline">
               {lang === 'en' ? 'Book review' : 'Agendar llamada'}
             </a>
           )}
@@ -111,7 +111,7 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] text-electrico transition-shadow hover:shadow-anillo motion-reduce:transition-none xl:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] transition-shadow hover:shadow-anillo motion-reduce:transition-none xl:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={lang === 'en' ? (open ? 'Close menu' : 'Open menu') : open ? 'Cerrar menú' : 'Abrir menú'}
@@ -121,15 +121,15 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
       </div>
 
       {open && (
-        <div id="menu-movil" className="border-b border-linea bg-paper px-6 pb-6 pt-2 xl:hidden">
+        <div id="menu-movil" className="border-b border-linea bg-black px-6 pb-6 pt-2 xl:hidden">
           <ul className="flex flex-col">
             {links.map((l) => (
-              <li key={l.href} className="border-b border-dotted border-linea last:border-b-0">
+              <li key={l.href} className="border-b border-linea last:border-b-0">
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
                   aria-current={activo(l.href) ? 'page' : undefined}
-                  className={`block py-3 text-body font-medium text-obsidian decoration-electrico decoration-1 underline-offset-[6px] ${activo(l.href) ? 'underline' : 'hover:underline'}`}
+                  className={`block py-3.5 text-[15px] font-bold uppercase tracking-[0.1em] decoration-1 underline-offset-[6px] ${activo(l.href) ? 'underline' : 'hover:underline'}`}
                 >
                   {l.label}
                 </Link>
@@ -149,5 +149,6 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
         </div>
       )}
     </nav>
+    </>
   );
 }

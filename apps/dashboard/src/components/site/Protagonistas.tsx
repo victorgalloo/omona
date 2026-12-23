@@ -99,7 +99,7 @@ export function EquipoFranja() {
         <div className="mt-4 border-t border-dotted border-white pt-6 lg:mt-10 xl:mt-12">
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <p className="sello rotulo-blanco">{t.rotulo}</p>
-            <h2 id="protagonistas-h" className="titular-cartel text-balance text-[length:clamp(30px,2.6vw,40px)] !leading-[0.95] text-white">
+            <h2 id="protagonistas-h" className="titular-cartel text-balance text-[length:clamp(30px,2.6vw,40px)] !leading-[1.1] text-white">
               {t.titular}
             </h2>
           </div>
@@ -139,7 +139,7 @@ function Ficha({ p, retrato }: { p: Protagonista; retrato: boolean }) {
       )}
       <div className="min-w-0 self-center sm:self-start">
         <p className="paso-num rotulo-blanco">{p.rotulo}</p>
-        <h3 id={`ficha-${p.id}`} className="titular-cartel mt-1 text-balance text-[length:clamp(32px,2.6vw,40px)] !leading-[0.95] text-white">
+        <h3 id={`ficha-${p.id}`} className="titular-cartel mt-1 text-balance text-[length:clamp(32px,2.6vw,40px)] !leading-[1.1] text-white">
           {p.nombre}
         </h3>
       </div>

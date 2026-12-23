@@ -34,7 +34,7 @@ export function StateBadge({ state }: { state: string }) {
 export function AuthorBox({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   return (
     <aside className="ring-card mt-16 flex gap-4 p-5" aria-label={lang === 'es' ? 'Autor' : 'Author'}>
-      <span aria-hidden className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-noche">
+      <span aria-hidden className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-linea">
         <Logo size={18} className="text-white" />
       </span>
       <div>

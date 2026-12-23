@@ -56,7 +56,7 @@ export function VideoCaso({
             <img src={poster} alt="" width={720} height={1280} fetchPriority="high" decoding="async" className="block h-full w-full object-cover" />
             {/* Botón abajo, sobre la foto: no tapa el titular del póster. */}
             <span className="absolute inset-0 flex items-end justify-center pb-[12%]">
-              <span className="btn-fill pointer-events-none min-h-[52px] gap-2 px-6 text-[17px] group-hover:bg-noche">
+              <span className="btn-fill pointer-events-none !bg-black">
                 <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 fill-current">
                   <path d="M4 2.5v11l9-5.5z" />
                 </svg>

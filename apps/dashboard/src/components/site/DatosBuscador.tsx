@@ -154,9 +154,9 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
 
       {(hay || cargando) && (
         <div className="mt-5" data-resultados={todas.length}>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[13px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[14px]">
             <button type="button" onClick={() => (window.matchMedia('(max-width: 1023px)').matches ? setCajon(true) : setVerFiltros(!verFiltros))}
-              className="border border-electrico px-3 py-1 font-mono text-[12px] uppercase tracking-[0.06em] text-electrico">
+              className="border border-electrico px-3 py-1 font-mono text-[14px] uppercase tracking-[0.06em] text-electrico">
               <span className="lg:hidden">{u.filtrosN(nFiltros)}</span><span className="hidden lg:inline">{verFiltros ? tx.ocultar : `${tx.mostrar}${nFiltros ? ` (${nFiltros})` : ''}`}</span>
             </button>
             <p className="font-mono" data-conteo>
@@ -169,38 +169,38 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
           {nFiltros > 0 && (
             <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={tx.filtros}>
               {GRUPOS.flatMap(({ k }) => est.f[k].map((v) => (
-                <li key={k + v} className="inline-flex items-center gap-1 bg-electrico py-[2px] pl-2 pr-1 text-[12px] text-white">
+                <li key={k + v} className="inline-flex items-center gap-1 rounded-[4px] border border-control py-[2px] pl-2 pr-1 text-[14px]">
                   <span className="max-w-[190px] break-words">{k === 'fuente' ? metas[v]?.nombre || v : v}</span>
                   <button type="button" onClick={() => alternar(k, v)} aria-label={`${u.quitarFiltro} ${v}`} className="px-1 leading-none">✕</button>
                 </li>
               )))}
-              <li className="lg:hidden"><button type="button" onClick={limpiar} className="liga text-[12px]">{tx.limpiar}</button></li>
+              <li className="lg:hidden"><button type="button" onClick={limpiar} className="liga text-[14px]">{tx.limpiar}</button></li>
             </ul>
           )}
 
           {marcadas.size > 0 && (
-            <div className="sticky top-0 z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 bg-obsidian px-3 py-2 text-[13px] text-white" role="region" aria-label={u.marcadas(marcadas.size)}>
+            <div className="sticky top-0 z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border border-current bg-black px-3 py-2 text-[14px]" role="region" aria-label={u.marcadas(marcadas.size)}>
               <strong>{u.marcadas(marcadas.size)}</strong>
-              <button type="button" onClick={descargar} className="bg-electrico px-3 py-1 font-mono text-[12px] uppercase tracking-[0.06em]">{u.csv}</button>
-              <button type="button" onClick={copiar} className="border border-white px-3 py-1 font-mono text-[12px] uppercase tracking-[0.06em]">{u.copiar}</button>
+              <button type="button" onClick={descargar} className="rounded-[4px] border border-current px-3 py-1 text-[14px] font-bold uppercase tracking-[0.1em]">{u.csv}</button>
+              <button type="button" onClick={copiar} className="border border-white px-3 py-1 font-mono text-[14px] uppercase tracking-[0.06em]">{u.copiar}</button>
               <button type="button" onClick={() => setMarcadas(new Set())} className="underline underline-offset-2">{u.quitar}</button>
               {aviso && <span role="status">{aviso}</span>}
             </div>
           )}
-          {marcadas.size === 0 && aviso && <p role="status" className="mt-2 text-[13px]">{aviso}</p>}
+          {marcadas.size === 0 && aviso && <p role="status" className="mt-2 text-[14px]">{aviso}</p>}
 
           <div className="mt-3 flex items-start gap-3">
             {verFiltros && <div className="sticky top-2 hidden max-h-[calc(100vh-16px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">{filtrosUI}</div>}
             <div className="min-w-0 flex-1">
               {/* escritorio y tableta: tabla densa */}
               <div className="hidden max-h-[72vh] overflow-auto border border-electrico md:block">
-                <table className="w-full min-w-[860px] border-collapse text-[13px] leading-[18px]">
+                <table className="w-full min-w-[860px] border-collapse text-[14px] leading-[18px]">
                   <thead className="sticky top-0 z-20 bg-paper">
                     <tr className="h-10 border-b border-electrico text-left">
-                      <th className="sticky left-0 z-30 w-10 bg-paper px-2"><input type="checkbox" aria-label={u.marcar} checked={todasPag} onChange={marcarPag} className="h-[14px] w-[14px] accent-[#1414E6]" /></th>
+                      <th className="sticky left-0 z-30 w-10 bg-paper px-2"><input type="checkbox" aria-label={u.marcar} checked={todasPag} onChange={marcarPag} className="h-[14px] w-[14px]" /></th>
                       {COLS.map((c, i) => (
                         <th key={c} scope="col" aria-sort={est.orden?.col === c ? (est.orden.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
-                          className={`whitespace-nowrap px-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[195px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}>
+                          className={`whitespace-nowrap px-2 font-mono text-[14px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[195px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}>
                           <button type="button" onClick={() => ordenarPor(c)} title={c === 'fuentes' ? (lang === 'es' ? 'En qué fuentes aparece' : 'Sources it appears in') : undefined} className="inline-flex items-center gap-1 uppercase">
                             {u.cols[c]}<span aria-hidden className="text-electrico">{est.orden?.col === c ? (est.orden.dir === 'asc' ? '↑' : '↓') : '↕'}</span>
                           </button>
@@ -220,14 +220,14 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
               <ul className="divide-y divide-dotted divide-electrico border-b border-electrico md:hidden">
                 {cargando ? Array.from({ length: 6 }, (_, i) => <li key={i} className="h-16 animate-pulse border-b border-dashed border-electrico" aria-hidden />) :
                   vista.map((e) => (
-                    <li key={e.id} className="flex items-start gap-2 py-2.5 text-[13px]">
-                      <input type="checkbox" aria-label={e.nombre} checked={marcadas.has(e.id)} onChange={() => marcar(e.id)} className="mt-1.5 h-[16px] w-[16px] shrink-0 accent-[#1414E6]" />
+                    <li key={e.id} className="flex items-start gap-2 py-2.5 text-[14px]">
+                      <input type="checkbox" aria-label={e.nombre} checked={marcadas.has(e.id)} onChange={() => marcar(e.id)} className="mt-1.5 h-[16px] w-[16px] shrink-0" />
                       <button type="button" onClick={() => setAbierta(e.id)} className="flex min-w-0 flex-1 items-start gap-2 text-left">
                         <Inicial n={e.nombre} />
                         <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                           <span className="block break-words font-semibold">{e.nombre}</span>
-                          <span className="block font-mono text-[12px]">{[e.rfc, e.estado, `${corto(e.fuentes[0], metas[e.fuentes[0]])}${e.fuentes.length > 1 ? ` +${e.fuentes.length - 1}` : ''}`].filter(Boolean).join(' · ')}</span>
-                          {e.situaciones[0] && <span className="mt-1 block"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="ml-1 font-mono text-[11px]">+{e.situaciones.length - 1}</span>}</span>}
+                          <span className="block font-mono text-[14px]">{[e.rfc, e.estado, `${corto(e.fuentes[0], metas[e.fuentes[0]])}${e.fuentes.length > 1 ? ` +${e.fuentes.length - 1}` : ''}`].filter(Boolean).join(' · ')}</span>
+                          {e.situaciones[0] && <span className="mt-1 block"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="ml-1 font-mono text-[14px]">+{e.situaciones.length - 1}</span>}</span>}
                         </span>
                       </button>
                     </li>
@@ -236,9 +236,9 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
               {!cargando && !vista.length && <div className="md:hidden"><Ninguna u={u} limpiar={limpiar} /></div>}
 
               {lista.length > 0 && (
-                <nav aria-label={u.pagina(pag, paginas)} className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+                <nav aria-label={u.pagina(pag, paginas)} className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[14px]">
                   <label className="flex items-center gap-2">{u.por}
-                    <select value={est.por} onChange={(ev) => setEst((e) => ({ ...e, pagina: 1, por: +ev.target.value as 25 | 50 | 100 }))} className="campo h-8 px-2 text-[13px]">
+                    <select value={est.por} onChange={(ev) => setEst((e) => ({ ...e, pagina: 1, por: +ev.target.value as 25 | 50 | 100 }))} className="campo h-8 px-2 text-[14px]">
                       {[25, 50, 100].map((n) => <option key={n} value={n}>{n}</option>)}
                     </select>
                   </label>
@@ -273,11 +273,11 @@ function Ninguna({ u, limpiar }: { u: (typeof UI)[Lang]; limpiar: () => void }) 
 
 function Renglon({ e, metas, marcada, marcar, abrir, activa }: { e: Empresa; metas: Record<string, FuenteMeta>; marcada: boolean; marcar: (id: string) => void; abrir: (id: string) => void; activa: boolean }) {
   // sin tintes de fondo (el sistema no tiene grises ni lavandas): la marca es una barra eléctrica a la izquierda
-  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_#1414E6]' : '';
+  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_#f0f0fa]' : '';
   return (
     <tr onClick={() => abrir(e.id)} className="group h-11 cursor-pointer border-b border-dotted border-electrico bg-paper" data-empresa={e.rfc || e.nombre}>
       <td className={`sticky left-0 z-10 w-10 bg-paper px-2 ${barra}`} onClick={(ev) => ev.stopPropagation()}>
-        <input type="checkbox" aria-label={e.nombre} checked={marcada} onChange={() => marcar(e.id)} className="h-[14px] w-[14px] accent-[#1414E6]" />
+        <input type="checkbox" aria-label={e.nombre} checked={marcada} onChange={() => marcar(e.id)} className="h-[14px] w-[14px]" />
       </td>
       <th scope="row" className="sticky left-10 z-10 min-w-[195px] max-w-[300px] bg-paper px-2 text-left font-normal">
         <span className="flex items-center gap-2"><Inicial n={e.nombre} />{e.rfc && e.ficha !== false ? (
@@ -285,12 +285,12 @@ function Renglon({ e, metas, marcada, marcar, abrir, activa }: { e: Empresa; met
             className={`break-words font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</a>
         ) : <button type="button" className={`break-words text-left font-semibold group-hover:text-electrico group-hover:underline ${activa ? 'text-electrico' : ''}`} title={e.nombre}>{e.nombre}</button>}</span>
       </th>
-      <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.rfc || <Raya />}</td>
-      <td className="max-w-[190px] px-2">{e.situaciones[0] ? <span className="flex items-center gap-1"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="font-mono text-[11px]">+{e.situaciones.length - 1}</span>}</span> : <Raya />}</td>
+      <td className="whitespace-nowrap px-2 font-mono text-[14px]">{e.rfc || <Raya />}</td>
+      <td className="max-w-[190px] px-2">{e.situaciones[0] ? <span className="flex items-center gap-1"><Etiqueta t={e.situaciones[0]} />{e.situaciones.length > 1 && <span className="font-mono text-[14px]">+{e.situaciones.length - 1}</span>}</span> : <Raya />}</td>
       <td className="px-2">{e.estado || <Raya />}</td>
-      <td className="px-2"><span className="flex items-center gap-1">{e.fuentes.slice(0, 1).map((s) => <FichaFuente key={s} s={s} metas={metas} />)}{e.fuentes.length > 1 && <span className="border border-electrico px-1 font-mono text-[11px] leading-[18px] text-electrico">+{e.fuentes.length - 1}</span>}</span></td>
+      <td className="px-2"><span className="flex items-center gap-1">{e.fuentes.slice(0, 1).map((s) => <FichaFuente key={s} s={s} metas={metas} />)}{e.fuentes.length > 1 && <span className="border border-electrico px-1 font-mono text-[14px] leading-[18px] text-electrico">+{e.fuentes.length - 1}</span>}</span></td>
       <td className="px-2 text-right font-mono">{e.registros.toLocaleString('es-MX')}</td>
-      <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.corte || <Raya />}</td>
+      <td className="whitespace-nowrap px-2 font-mono text-[14px]">{e.corte || <Raya />}</td>
     </tr>
   );
 }

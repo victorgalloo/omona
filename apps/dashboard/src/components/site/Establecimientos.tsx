@@ -40,7 +40,7 @@ export function Establecimientos(){
     <label>Entidad<input className="block w-24 border p-2" name="entidad" defaultValue="01" pattern="0[1-9]|[12][0-9]|3[012]" /></label>
     <label>SCIAN<input className="block w-32 border p-2" name="scian" pattern="[0-9]{2,6}" placeholder="Ej. 46" /></label>
     <label className="min-w-0">CLEE<input className="block w-full border p-2" name="clee" pattern="[0-9]{26}[A-Z][0-9]" maxLength={28} /></label>
-    <button className="bg-black p-3 text-white">Consultar</button>
+    <button className="btn-fill">Consultar</button>
    </fieldset>
    <p role="status">{mensaje}</p>
    {datos&&<><p className="my-3">Fuente: {datos.fuente}. Corte: {datos.corte}. {datos.nota} <a className="underline" href={datos.licencia_url}>{datos.licencia}</a> {datos.urls.map((u,i)=><a className="underline" key={u} href={u}> Archivo INEGI {i+1} (ZIP) </a>)}</p>

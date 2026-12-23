@@ -29,7 +29,7 @@ export default function Page() {
           <Wrap>
             <nav aria-label="Ruta" className="text-[14px]"><Link href="/datos" className="liga">Datos MX</Link> › Listados</nav>
             <div className="mt-4"><Eyebrow>Datos MX · Listados</Eyebrow></div>
-            <h1 id="titulo-listas" className="mt-2 max-w-[24ch] text-balance text-[length:clamp(36px,4.6vw,64px)] !leading-[1]">Listados de empresas en fuentes oficiales</h1>
+            <h1 id="titulo-listas" className="mt-2 max-w-[24ch] text-balance text-[length:clamp(36px,4.6vw,64px)] !leading-[1.1]">Listados de empresas en fuentes oficiales</h1>
             <p className="mt-4 max-w-[70ch] text-[17px] leading-[1.5]">
               Cada listado junta empresas (personas morales) que aparecen en una misma lista oficial, en una misma fuente o en un mismo estado. Cada
               empresa tiene su página con lo que publican las fuentes, su fecha de corte y su liga oficial. Los listados crecen por tandas; hoy traen{' '}
@@ -40,7 +40,7 @@ export default function Page() {
                 <h2 className="text-heading">{g.titulo}</h2>
                 <ul className="mt-3 grid max-w-[1100px] gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2 lg:grid-cols-3">
                   {ls.filter((l) => l.grupo === g.k).map((l) => (
-                    <li key={l.clave}><Link href={`/datos/listas/${l.clave}`} className="liga">{l.titulo}</Link> <span className="font-mono text-[12px]">{numero(l.rfcs.length)}</span></li>
+                    <li key={l.clave}><Link href={`/datos/listas/${l.clave}`} className="liga">{l.titulo}</Link> <span className="font-mono text-[14px]">{numero(l.rfcs.length)}</span></li>
                   ))}
                 </ul>
               </div>

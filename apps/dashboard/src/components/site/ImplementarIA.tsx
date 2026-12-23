@@ -21,7 +21,7 @@ import { EN_PATH, ES_PATH, T, type Lang } from '@/components/site/implementarTex
 const BOTON_LANG: Record<Lang, string> = { es: 'Revisa tu página gratis', en: 'Check your website free' };
 
 const h2Cls = 'max-w-[24em] text-balance text-titular text-obsidian';
-const respuestaCls = 'mt-4 max-w-[44em] text-pretty text-[18px] font-[450] leading-[1.5] text-obsidian sm:text-[20px]';
+const respuestaCls = 'mt-4 max-w-[44em] text-pretty text-[18px] font-normal leading-[1.5] text-obsidian sm:text-[20px]';
 const seccionCls = 'pb-[var(--section-gap)]';
 
 export function implementarMetadata(lang: Lang): Metadata {

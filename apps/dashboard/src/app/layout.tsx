@@ -1,20 +1,17 @@
-import type { Metadata } from 'next';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import type { Metadata, Viewport } from 'next';
 import { Toaster } from 'sonner';
 import { PHProvider } from '@/components/providers/PostHogProvider';
 import { GoogleAnalytics } from '@/components/providers/GoogleAnalytics';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
-import { cartel } from '@/lib/fuentes';
+import { dDin, signos } from '@/lib/fuentes';
 import './globals.css';
 
-// Sistema «Trama»: Geist Sans para leer (--font-geist-sans), Geist Mono para
-// rótulos, cejas, metadatos y paneles (--font-geist-mono) y la condensada de
-// cartel (Sofia Sans Extra Condensed, OFL, --font-cartel) para h1 y h2 del
-// marketing. Las tres son variables y self-hosted por next/font.
+// «Base negra» (DESIGN_SYSTEM.md): una sola letra, D-DIN en 400 y 700 (`lib/fuentes.ts`).
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://omona.tech';
+
+export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -80,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${cartel.variable}`}>
+    <html lang="es" data-theme="dark" suppressHydrationWarning className={`${dDin.variable} ${signos.variable}`}>
       <body className="font-sans antialiased">
         <ThemeScript />
         <GoogleAnalytics />
@@ -89,7 +86,7 @@ export default function RootLayout({
           {children}
           <BotonWhatsApp />
           <Toaster
-            richColors
+            theme="dark"
             position="top-right"
             toastOptions={{
               style: {
@@ -106,13 +103,11 @@ export default function RootLayout({
 }
 
 function ThemeScript() {
-  // Tema claro único (DESIGN_SYSTEM.md, 22-nov-2026). El oscuro se retiró del
-  // marketing junto con su interruptor: el sistema es papel blanco. Si algún
-  // navegador trae 'dark' guardado de antes, se ignora.
+  // Un solo tema, negro. Si algún navegador trae otro guardado de antes, se ignora.
   const script = `
     (function() {
       var root = document.documentElement;
-      root.setAttribute('data-theme', 'light');
+      root.setAttribute('data-theme', 'dark');
       // Marca que hay JavaScript, y por tanto que el IntersectionObserver de
       // components/home/Reveal.tsx va a poder revelar el contenido. Sólo con
       // esta clase presente esconde CSS los bloques [data-reveal]: el fallo

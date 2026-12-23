@@ -404,13 +404,13 @@ export function Directorio() {
       )}
       {(!fallo || nFiltros > 0) && (
         <div className="mt-5" data-resultados={vista.length}>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[13px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[14px]">
             <button
               type="button"
               onClick={() =>
                 window.matchMedia('(max-width: 1023px)').matches ? setCajon(true) : setVerFiltros(!verFiltros)
               }
-              className="border border-electrico px-3 py-1 font-mono text-[12px] uppercase tracking-[0.06em] text-electrico"
+              className="border border-electrico px-3 py-1 font-mono text-[14px] uppercase tracking-[0.06em] text-electrico"
             >
               <span className="lg:hidden">{u.filtrosN(nFiltros)}</span>
               <span className="hidden lg:inline">
@@ -448,7 +448,7 @@ export function Directorio() {
                 est.f[k].map((v) => (
                   <li
                     key={k + v}
-                    className="inline-flex items-center gap-1 bg-electrico py-[2px] pl-2 pr-1 text-[12px] text-white"
+                    className="inline-flex items-center gap-1 rounded-[4px] border border-control py-[2px] pl-2 pr-1 text-[14px]"
                   >
                     <span className="max-w-[190px] break-words">{k === 'fuente' ? metas[v]?.nombre || v : v}</span>
                     <button
@@ -463,7 +463,7 @@ export function Directorio() {
                 )),
               )}
               <li className="lg:hidden">
-                <button type="button" onClick={limpiar} className="liga text-[12px]">
+                <button type="button" onClick={limpiar} className="liga text-[14px]">
                   {tx.limpiar}
                 </button>
               </li>
@@ -472,7 +472,7 @@ export function Directorio() {
 
           {marcadas.size > 0 && (
             <div
-              className="sticky top-0 z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 bg-obsidian px-3 py-2 text-[13px] text-white"
+              className="sticky top-0 z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border border-current bg-black px-3 py-2 text-[14px]"
               role="region"
               aria-label={u.marcadas(marcadas.size)}
             >
@@ -517,7 +517,7 @@ export function Directorio() {
             <div className="min-w-0 flex-1">
               {/* escritorio y tableta: tabla densa */}
               <div className="hidden max-h-[72vh] overflow-auto border border-electrico md:block">
-                <table className="w-full min-w-[860px] border-collapse text-[13px] leading-[18px]">
+                <table className="w-full min-w-[860px] border-collapse text-[14px] leading-[18px]">
                   <thead className="sticky top-0 z-20 bg-paper">
                     <tr className="h-10 border-b border-electrico text-left">
                       <th className="sticky left-0 z-30 w-10 bg-paper px-2">
@@ -526,7 +526,7 @@ export function Directorio() {
                           aria-label={u.marcar}
                           checked={todasPag}
                           onChange={marcarPag}
-                          className="h-[14px] w-[14px] accent-[#1414E6]"
+                          className="h-[14px] w-[14px]"
                         />
                       </th>
                       {COLS.map((c, i) => (
@@ -536,7 +536,7 @@ export function Directorio() {
                           aria-sort={
                             est.orden?.col === c ? (est.orden.dir === 'asc' ? 'ascending' : 'descending') : 'none'
                           }
-                          className={`whitespace-nowrap px-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[195px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}
+                          className={`whitespace-nowrap px-2 font-mono text-[14px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[195px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}
                         >
                           <button
                             type="button"
@@ -602,13 +602,13 @@ export function Directorio() {
                       />
                     ))
                   : vista.map((e) => (
-                      <li key={e.id} className="flex items-start gap-2 py-2.5 text-[13px]">
+                      <li key={e.id} className="flex items-start gap-2 py-2.5 text-[14px]">
                         <input
                           type="checkbox"
                           aria-label={e.nombre}
                           checked={marcadas.has(e.id)}
                           onChange={() => marcar(e.id)}
-                          className="mt-1.5 h-[16px] w-[16px] shrink-0 accent-[#1414E6]"
+                          className="mt-1.5 h-[16px] w-[16px] shrink-0"
                         />
                         <button
                           type="button"
@@ -618,7 +618,7 @@ export function Directorio() {
                           <Inicial n={e.nombre} />
                           <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                             <span className="block break-words font-semibold">{e.nombre}</span>
-                            <span className="block font-mono text-[12px]">
+                            <span className="block font-mono text-[14px]">
                               {[
                                 e.rfc,
                                 e.estado,
@@ -634,7 +634,7 @@ export function Directorio() {
                               <span className="mt-1 block">
                                 <Etiqueta t={e.situaciones[0]} />
                                 {e.situaciones.length > 1 && (
-                                  <span className="ml-1 font-mono text-[11px]">+{e.situaciones.length - 1}</span>
+                                  <span className="ml-1 font-mono text-[14px]">+{e.situaciones.length - 1}</span>
                                 )}
                               </span>
                             )}
@@ -662,7 +662,7 @@ export function Directorio() {
               {!fallo && !cargando && total > 0 && (
                 <nav
                   aria-label={u.pagina(pag, paginas)}
-                  className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13px]"
+                  className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[14px]"
                 >
                   <label className="flex items-center gap-2">
                     {u.por}
@@ -671,7 +671,7 @@ export function Directorio() {
                       onChange={(ev) =>
                         setEst((e) => ({ ...e, pagina: 1, por: +ev.target.value as 25 | 50 | 100 }))
                       }
-                      className="campo h-8 px-2 text-[13px]"
+                      className="campo h-8 px-2 text-[14px]"
                     >
                       {[25, 50].map((n) => (
                         <option key={n} value={n}>
@@ -738,7 +738,7 @@ function Renglon({
   activa: boolean;
 }) {
   // sin tintes de fondo (el sistema no tiene grises ni lavandas): la marca es una barra eléctrica a la izquierda
-  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_#1414E6]' : '';
+  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_#f0f0fa]' : '';
   return (
     <tr
       onClick={() => abrir(e.id)}
@@ -751,7 +751,7 @@ function Renglon({
           aria-label={e.nombre}
           checked={marcada}
           onChange={() => marcar(e.id)}
-          className="h-[14px] w-[14px] accent-[#1414E6]"
+          className="h-[14px] w-[14px]"
         />
       </td>
       <th
@@ -769,13 +769,13 @@ function Renglon({
           </button>
         </span>
       </th>
-      <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.rfc || <Raya />}</td>
+      <td className="whitespace-nowrap px-2 font-mono text-[14px]">{e.rfc || <Raya />}</td>
       <td className="max-w-[190px] px-2">
         {e.situaciones[0] ? (
           <span className="flex items-center gap-1">
             <Etiqueta t={e.situaciones[0]} />
             {e.situaciones.length > 1 && (
-              <span className="font-mono text-[11px]">+{e.situaciones.length - 1}</span>
+              <span className="font-mono text-[14px]">+{e.situaciones.length - 1}</span>
             )}
           </span>
         ) : (
@@ -789,14 +789,14 @@ function Renglon({
             <FichaFuente key={s} s={s} metas={metas} />
           ))}
           {e.fuentes.length > 1 && (
-            <span className="border border-electrico px-1 font-mono text-[11px] leading-[18px] text-electrico">
+            <span className="border border-electrico px-1 font-mono text-[14px] leading-[18px] text-electrico">
               +{e.fuentes.length - 1}
             </span>
           )}
         </span>
       </td>
       <td className="px-2 text-right font-mono">{e.registros.toLocaleString('es-MX')}</td>
-      <td className="whitespace-nowrap px-2 font-mono text-[12px]">{e.corte || <Raya />}</td>
+      <td className="whitespace-nowrap px-2 font-mono text-[14px]">{e.corte || <Raya />}</td>
     </tr>
   );
 }

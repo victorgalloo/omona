@@ -347,7 +347,7 @@ function GeneradorPlanMarketingActivo({ lang }: { lang: Lang }) {
                           type="checkbox"
                           checked={fRedes.includes(r)}
                           onChange={(e) => setFRedes((xs) => (e.target.checked ? [...xs, r] : xs.filter((x) => x !== r)))}
-                          className="h-4 w-4 accent-obsidian"
+                          className="h-4 w-4"
                         />
                         {r}
                       </label>

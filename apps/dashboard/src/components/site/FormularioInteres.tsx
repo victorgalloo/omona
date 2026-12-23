@@ -316,12 +316,12 @@ function FormularioInteresActivo({
       <input name="sitio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {casilla && (
         <label className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal sm:col-span-2">
-          <input type="checkbox" name={casilla.name} required className="mt-1 h-4 w-4 accent-obsidian" />
+          <input type="checkbox" name={casilla.name} required className="mt-1 h-4 w-4" />
           <span>{casilla.label}</span>
         </label>
       )}
       <label className="flex items-start gap-2.5 text-base leading-[1.45] text-charcoal sm:col-span-2">
-        <input type="checkbox" name="privacidad" required className="mt-1 h-4 w-4 accent-obsidian" />
+        <input type="checkbox" name="privacidad" required className="mt-1 h-4 w-4" />
         <span>{t.privacidad}</span>
       </label>
       <div className="sm:col-span-2">

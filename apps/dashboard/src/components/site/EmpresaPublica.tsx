@@ -53,7 +53,7 @@ export function EmpresaPublica({ ficha }: { ficha: FichaEmpresa }) {
               {rel.lista && rel.miembro && <> › <Link href={`/datos/listas/${rel.lista.clave}`} className="liga">{rel.lista.titulo}</Link></>}
             </nav>
             <div className="mt-4"><Eyebrow>Datos MX · Empresa</Eyebrow></div>
-            <h1 id="titulo-empresa" className="mt-2 max-w-[30ch] text-balance text-[length:clamp(32px,4.2vw,56px)] !leading-[1.02]">{ficha.pregunta}</h1>
+            <h1 id="titulo-empresa" className="mt-2 max-w-[30ch] text-balance text-[length:clamp(32px,4.2vw,56px)] !leading-[1.1]">{ficha.pregunta}</h1>
             <p className="mt-3 font-mono text-[14px]">{ficha.nombre} · RFC {rfc} · datos al corte del {fechaCorte(ficha.corte)}</p>
             <div className="mt-6 max-w-[78ch] border-l-4 border-electrico pl-5" data-respuesta>
               <p className="sello">Respuesta corta, con las palabras de la fuente</p>
@@ -78,14 +78,14 @@ export function EmpresaPublica({ ficha }: { ficha: FichaEmpresa }) {
                   <p className="mt-1 text-[14px]">
                     {b.institucion} · <Link href={`/datos/fuentes/${b.fuente}`} className="liga">{b.nombreFuente}</Link>
                   </p>
-                  <p className="mt-0.5 font-mono text-[13px]">
+                  <p className="mt-0.5 font-mono text-[14px]">
                     corte {fechaCorte(b.corte)}{b.liga && <> · <a href={b.liga} className="liga" target="_blank" rel="nofollow noopener noreferrer">liga oficial</a></>}
                   </p>
                   {b.frases.map((x) => <p key={x} className="mt-2 max-w-[78ch] text-[16px] leading-[1.5]">{x}</p>)}
                   {b.datos.length > 0 && (
                     <dl className="mt-3 grid max-w-[720px] gap-x-4 gap-y-1 text-[14px] sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
                       {b.datos.map(([k, v]) => (
-                        <div key={k} className="contents"><dt className="font-mono text-[12px] uppercase tracking-[0.04em]">{k}</dt><dd className="m-0 mb-1 break-words sm:mb-0">{v}</dd></div>
+                        <div key={k} className="contents"><dt className="font-mono text-[14px] uppercase tracking-[0.04em]">{k}</dt><dd className="m-0 mb-1 break-words sm:mb-0">{v}</dd></div>
                       ))}
                     </dl>
                   )}
@@ -108,7 +108,7 @@ export function EmpresaPublica({ ficha }: { ficha: FichaEmpresa }) {
               {rel.vecinas.length > 0 && (
                 <ul className="mt-4 grid max-w-[1000px] gap-x-8 gap-y-2 text-[15px] sm:grid-cols-2">
                   {rel.vecinas.map((v) => (
-                    <li key={v.rfc} className="min-w-0"><a href={ruta(v.rfc)} className="liga">{v.nombre}</a> <span className="font-mono text-[12px]">{v.rfc}</span></li>
+                    <li key={v.rfc} className="min-w-0"><a href={ruta(v.rfc)} className="liga">{v.nombre}</a> <span className="font-mono text-[14px]">{v.rfc}</span></li>
                   ))}
                 </ul>
               )}

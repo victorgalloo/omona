@@ -110,7 +110,7 @@ export function FaroHero({ className = '', noche = false }: { className?: string
           width={ANCHO}
           height={ALTO}
           sizes="(min-width: 1024px) 400px, 62vw"
-          className="relative h-full w-full select-none mix-blend-multiply"
+          className="relative h-full w-full select-none invert mix-blend-screen"
           draggable={false}
         />
       </div>

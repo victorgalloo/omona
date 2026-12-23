@@ -73,15 +73,15 @@ export function LandingPricing() {
           >
             {/* Terminal header */}
             <div className="flex items-center gap-2 px-5 py-3 border-b border-border">
-              <div className="w-3 h-3 rounded-full bg-[#C9C9C9]" />
-              <div className="w-3 h-3 rounded-full bg-[#C9C9C9]" />
-              <div className="w-3 h-3 rounded-full bg-[#1414E6]" />
+              <div className="w-3 h-3 rounded-full bg-estrella" />
+              <div className="w-3 h-3 rounded-full bg-estrella" />
+              <div className="w-3 h-3 rounded-full bg-estrella" />
               <span className="ml-2 text-xs font-mono text-muted">plan_pro.config</span>
             </div>
 
             {/* Popular badge */}
             <div className="absolute top-3 right-4">
-              <span className="text-xs font-mono font-medium text-[#1414E6] bg-[#1414E6]/10 border border-[#1414E6]/20 rounded-[2px] px-3 py-1">
+              <span className="text-xs font-mono font-medium text-estrella bg-transparent border border-linea rounded-[2px] px-3 py-1">
                 popular
               </span>
             </div>
@@ -118,7 +118,7 @@ export function LandingPricing() {
               <ul className="space-y-3.5">
                 {PRO_FEATURES.map((feature) => (
                   <li key={feature.text} className="flex items-start gap-3">
-                    <feature.icon className="w-4 h-4 text-[#1414E6] mt-0.5 shrink-0" />
+                    <feature.icon className="w-4 h-4 text-estrella mt-0.5 shrink-0" />
                     <span className="text-sm text-muted-foreground">{feature.text}</span>
                   </li>
                 ))}
@@ -132,9 +132,9 @@ export function LandingPricing() {
           >
             {/* Terminal header */}
             <div className="flex items-center gap-2 px-5 py-3 border-b border-border">
-              <div className="w-3 h-3 rounded-full bg-[#C9C9C9]" />
-              <div className="w-3 h-3 rounded-full bg-[#C9C9C9]" />
-              <div className="w-3 h-3 rounded-full bg-[#1414E6]" />
+              <div className="w-3 h-3 rounded-full bg-estrella" />
+              <div className="w-3 h-3 rounded-full bg-estrella" />
+              <div className="w-3 h-3 rounded-full bg-estrella" />
               <span className="ml-2 text-xs font-mono text-muted">plan_custom.config</span>
             </div>
 

@@ -220,7 +220,7 @@ function DiagnosticoEmbudoActivo({
           </button>
         </div>
         <label className={`flex cursor-pointer items-start gap-2.5 text-base text-stone ${campo ? 'mt-3 text-left' : 'mt-4'} ${compacto ? 'text-left sm:justify-center' : ''}`}>
-          <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-azul" />
+          <input type="checkbox" checked={autorizado} onChange={(e) => setAutorizado(e.target.checked)} className="mt-0.5 h-4 w-4" />
           <span>{campo ? AUTH_CORTO[lang] : t.authLabel}</span>
         </label>
       </form>

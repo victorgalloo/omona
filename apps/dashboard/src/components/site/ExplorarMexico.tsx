@@ -30,7 +30,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
       <section
         id="empresas"
         aria-labelledby="titulo-datos"
-        className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6"
+        className="mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)] pb-6 pt-10"
       >
         <div className="flex items-center justify-between gap-4 font-mono text-sm">
           <a className="liga" href="/datos/fuentes">
@@ -40,7 +40,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
             English →
           </a>
         </div>
-        <h1 id="titulo-datos" className="mt-2 text-balance !text-[length:clamp(30px,3.4vw,46px)] !leading-[1]">
+        <h1 id="titulo-datos" className="mt-2 text-balance !text-[length:clamp(30px,3.4vw,46px)] !leading-[1.1]">
           {portada ? '¿Y si pudieras hacerle una query a México?' : 'Empresas de México'}
         </h1>
         <p className="mb-4 mt-3 text-base">

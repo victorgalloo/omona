@@ -19,17 +19,17 @@ export function HotelDemo({lang}: {lang: 'en' | 'es'}) {
   const fmt = (n:number) => n.toLocaleString('en-US');
   return <section id="demo" className="py-10 lg:py-16 text-black" aria-labelledby="demo-title">
     <p className="eyebrow">Datos MX · Guanajuato · {en ? 'Mexico' : 'México'}</p>
-    <h1 id="demo-title" className="mt-4 max-w-[20ch] text-balance text-[clamp(34px,5vw,68px)] !leading-[1.04]">{en ? 'Which hotels should you pitch first?' : '¿A qué hoteles les venderías primero?'}</h1>
+    <h1 id="demo-title" className="mt-4 max-w-[20ch] text-balance text-[clamp(34px,5vw,68px)] !leading-[1.1]">{en ? 'Which hotels should you pitch first?' : '¿A qué hoteles les venderías primero?'}</h1>
     <p className="mt-5 max-w-[62ch] text-lg">{en ? 'You sell hotel linens and have one sales trip. Omona brings scattered public data together to help you pick a destination. Change the hotel category and the answer changes.' : 'Vendes blancos para hoteles y solo puedes hacer un viaje. Omona reúne datos públicos dispersos para ayudarte a elegir destino. Cambia la categoría y cambia la respuesta.'}</p>
-    <div className="mt-7 flex flex-wrap gap-2">{[4,5].map(n=><button type="button" key={n} aria-pressed={n===stars} onClick={()=>setStars(n)} className="border border-black px-4 py-3 text-base font-semibold aria-pressed:bg-black aria-pressed:text-white">{n} {en?'stars':'estrellas'}</button>)}</div>
+    <div className="mt-7 flex flex-wrap gap-2">{[4,5].map(n=><button type="button" key={n} aria-pressed={n===stars} onClick={()=>setStars(n)} className="btn-ghost aria-pressed:!border-current aria-pressed:bg-[#26262b]">{n} {en?'stars':'estrellas'}</button>)}</div>
     <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-14">
       <div aria-live="polite">
-        <h2 className="text-[32px] !leading-tight" style={{color:'#1414E6'}}>{en?'Start in':'Empieza en'} {top.city}.</h2>
+        <h2 className="text-[32px] !leading-tight">{en?'Start in':'Empieza en'} {top.city}.</h2>
         <p className="mt-3 text-lg">{en?`Its ${stars}-star hotels recorded the most occupied rooms across six destinations in December 2024.`:`Sus hoteles de ${stars} estrellas registraron más cuartos ocupados que los de los otros cinco destinos en diciembre de 2024.`}</p>
         <p className="mt-4 font-semibold tabular-nums">{fmt(top.a)} + {fmt(top.b)} = {fmt(top.total)}</p>
         <p>{en?'Residents + non-residents.':'Residentes + no residentes.'}</p>
       </div>
-      <ol className="pr-16 lg:pr-0">{ranked.map(({city,total})=><li key={city} className="mb-3"><div className="flex justify-between gap-3"><span>{city}</span><strong className="tabular-nums">{fmt(total)}</strong></div><div className="mt-1 h-1.5" style={{width:`${100*total/top.total}%`,background:city===top.city?'#1414E6':'black'}} /></li>)}</ol>
+      <ol className="pr-16 lg:pr-0">{ranked.map(({city,total})=><li key={city} className="mb-3"><div className="flex justify-between gap-3"><span>{city}</span><strong className="tabular-nums">{fmt(total)}</strong></div><div className="mt-1 h-1.5" style={{width:`${100*total/top.total}%`,background:city===top.city?'#f0f0fa':'#6d6d76'}} /></li>)}</ol>
     </div>
     <p className="mt-5 max-w-[72ch] text-lg">{en?'Occupied rooms are a clue to linen use, not evidence of orders. Check recent occupancy and ask who buys linens before booking the trip.':'La ocupación da una pista del uso de blancos. No demuestra pedidos. Antes de viajar, revisa la ocupación reciente y confirma quién compra.'}</p>
     <p className="mt-4">SECTUR · DataTur · CC BY 4.0 · {en?'Omona calculations':'Cálculos de Omona'} · <a className="liga" href="/datos/fuentes/sectur-datatur">{en?'Source and column definitions':'Fuente y diccionario de columnas'} →</a></p>

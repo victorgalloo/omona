@@ -249,7 +249,7 @@ function DiagnosticoSaaSActivo({
             type="checkbox"
             checked={autorizado}
             onChange={(e) => setAutorizado(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-azul"
+            className="mt-0.5 h-4 w-4"
           />
           <span>{t.authLabel}</span>
         </label>
