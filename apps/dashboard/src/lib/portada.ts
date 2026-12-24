@@ -546,9 +546,9 @@ export const CIERRE_SEG = {
  * queda como pendiente en el repo de diseño (`resumen-whatsapp-12.md`).
  * (`app/page.tsx`).
  */
-export const TITULAR_EQUIPO = '3 genios trabajando para que tu startup escale mientras la nuestra gana tracción.';
+export const TITULAR_EQUIPO = 'Dedícate a tu producto. Nosotros vemos tus ventas, tus datos y tu marca.';
 export const PRODUCTO = 'El producto somos nosotros.';
-export const PORTADA_TITLE = '3 genios para escalar tu startup | Omona';
+export const PORTADA_TITLE = 'Nosotros vemos tus ventas, tus datos y tu marca | Omona';
 export const PORTADA_DESC = `${TITULAR_EQUIPO} ${PRODUCTO} Ventas, infraestructura de datos y marketing.`;
 
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
