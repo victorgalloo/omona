@@ -10,4 +10,5 @@ Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de
 | `ventanas*` | [Illuminated offices in Moscow](https://commons.wikimedia.org/wiki/File:Illuminated_offices_in_Moscow_(Unsplash).jpg) | Mike Kononov | CC0 1.0 |
 | `vigia*` | [Ceiling surveillance camera](https://commons.wikimedia.org/wiki/File:Ceiling_surveillance_camera_(Unsplash).jpg) | Alex Knight | CC0 1.0 |
 | `mexico*` | [iss073e0088816](https://images.nasa.gov/details/iss073e0088816), Ciudad de México y alrededores, 16-may-2025, girada 90° | NASA (JSC) | Sin derechos de autor en EE. UU. ([guía de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/)) |
-| `vidrio-*`, `azul-apoyos-*`, `og.jpg` | Cuadro fijo de los shaders propios (`vidrioLiquido.ts`, `cieloApoyos.ts`) | Omona | Propia |
+| `vidrio-*`, `og.jpg` | Cuadro fijo del shader propio (`vidrioLiquido.ts`) | Omona | Propia |
+| `../anillo/compu/*`, `../anillo/cel/*` | Render propio en Blender (Cycles): el anillo del logo en vidrio, 50 posturas; `anilloCuadros.json` dice cuál es cada una y la 36 es el anillo en su sitio | Omona | Propia |

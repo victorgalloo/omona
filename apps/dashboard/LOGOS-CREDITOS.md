@@ -90,7 +90,7 @@ Se quitó el fondo marino, se prolongó la escala y los rayos de la linterna son
 ## Entrada de la portada, «Con el apoyo de» (`APOYOS` en `src/components/site/Apoyos.tsx`; archivos en `public/logos/apoyos/`)
 
 Bajados el 23-dic-2026 del sitio de cada dueño. Son los archivos originales, **byte por byte**: sin recolorear, recortar ni
-deformar. Entran solo con opacidad, no se mueven y los puntos del fondo se apartan de ellos.
+deformar. Entran solo con opacidad, no se mueven y van sobre la parte desenfocada del anillo; el vidrio no los refracta.
 
 | Apoyo | Archivo | Fuente oficial | Licencia o guía | sha256 |
 |---|---|---|---|---|

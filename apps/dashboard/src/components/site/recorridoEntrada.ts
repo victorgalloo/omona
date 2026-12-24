@@ -1,4 +1,4 @@
-import { montarCielo } from './cieloApoyos';
+import { montarAnillo } from './anilloApoyos';
 
 /** La misma condición que activa el recorrido en `Portada.module.css`. Sin ella, los dos momentos son dos pantallas fijas. */
 const RECORRIDO = '(scripting: enabled) and (prefers-reduced-motion: no-preference)';
@@ -13,8 +13,8 @@ const suave = (a: number, b: number, x: number) => { const t = recta(a, b, x); r
  */
 export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLCanvasElement): () => void {
   if (!matchMedia(RECORRIDO).matches) return () => {};
-  let cielo = montarCielo(l);
-  const fila = escena.querySelector('section')!;
+  let anillo = montarAnillo(l, () => pintar());
+  const aro = escena.querySelector<HTMLElement>('[data-aro]')!;
   let [cuadro, antes, t, va] = [0, 0, 0, -1];
   const primera = entrada.firstElementChild as HTMLElement;
   // Si el titular no cabe en la pantalla (celular acostado), primero se termina de leer.
@@ -23,11 +23,16 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
   const pintar = () => {
     const azul = suave(0.07, 0.55, va), noche = recta(1.3, 2.35, va);
     poner('--texto', 1 - suave(0.1, 0.4, va));
-    poner('--vidrio', 1 - suave(0.1, 0.5, va));
+    poner('--vidrio', 1 - suave(0.08, 0.42, va));
     poner('--logos', suave(0.6, 0.8, va));
-    poner('--azul', azul * (1 - noche)); // la imagen fija: solo se ve si no hay WebGL
+    poner('--azul', azul * (1 - noche)); // el anillo fijo: solo se ve si no hay WebGL
     entrada.toggleAttribute('data-ido', va > 0.3); // el titular ya no recibe clics
-    cielo?.pintar({ azul, noche, filo: suave(0.4, 0.85, va), barre: recta(0.05, 0.7, va), abre: suave(0.42, 0.74, va) }, t);
+    // El anillo llega a su sitio en 0.88, con los logos ya a la vista; de ahí gira apenas con el scroll y, quieto, con una deriva.
+    const llega = recta(0.18, 0.88, va), reposo = suave(0.7, 0.95, va);
+    anillo?.pintar({
+      azul, noche, aro: suave(0.14, 0.42, va), baja: 0.34 * (1 - llega) ** 2 + 0.003 * Math.sin(t * 0.5) * reposo,
+      giro: llega + Math.max(0, va - 0.88) * 0.5 + 0.045 * Math.sin(t * 0.36) * reposo,
+    });
   };
   const correr = (ahora: number) => {
     const d = antes ? Math.min(ahora - antes, 50) / 1000 : 0;
@@ -40,8 +45,8 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
     cuadro = requestAnimationFrame(correr);
   };
   const medir = () => {
-    const [o, f] = [escena.getBoundingClientRect(), fila.getBoundingClientRect()];
-    cielo?.medir({ centro: f.top + f.height / 2 - o.top, medio: f.height / 2 + 26 });
+    const [o, c] = [escena.getBoundingClientRect(), aro.getBoundingClientRect()];
+    anillo?.medir({ x: c.left - o.left, y: c.top - o.top, w: c.width, h: c.height });
     if (va < 0) va = pantallas();
     pintar();
   };
@@ -51,8 +56,8 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
     if (x.isIntersecting) cuadro = requestAnimationFrame(correr);
   });
   const talla = new ResizeObserver(medir);
-  const perder = () => { cielo = null; l.hidden = true; };
-  if (!cielo) l.hidden = true;
+  const perder = () => { anillo = null; l.hidden = true; };
+  if (!anillo) l.hidden = true;
   l.addEventListener('webglcontextlost', perder);
   // Con teclado, una liga del titular que recibe el foco ya apagada trae de vuelta la primera pantalla.
   const enfocar = (x: FocusEvent) => {
@@ -61,9 +66,9 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
   primera.addEventListener('focusin', enfocar);
   entrada.setAttribute('data-listo', '');
   medir();
-  vigia.observe(entrada); talla.observe(escena); talla.observe(fila);
+  vigia.observe(entrada); talla.observe(escena); talla.observe(aro);
   return () => {
-    cancelAnimationFrame(cuadro); vigia.disconnect(); talla.disconnect();
+    cancelAnimationFrame(cuadro); vigia.disconnect(); talla.disconnect(); anillo?.soltar();
     l.removeEventListener('webglcontextlost', perder);
     primera.removeEventListener('focusin', enfocar);
     for (const a of ['data-listo', 'data-ido', 'style']) entrada.removeAttribute(a);

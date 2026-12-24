@@ -57,9 +57,10 @@ Nada de tracking negativo ni de pesos intermedios.
 - Sin cohetes ni planetas de adorno, y sin insinuar el respaldo de nadie.
 - Páginas interiores: `LandingNav` pone la foto con `Cabeza`, según la ruta. No hay que declararla.
 - Entrada de la portada: vidrio líquido negro (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo.
-- Apoyos (`Apoyos`): segundo momento de la entrada. Al bajar, el negro se abre a azul con grano y un campo de puntos se
-  aparta para descubrir los logos oficiales en blanco, que solo entran con opacidad (`recorridoEntrada.ts` dice cuándo,
-  `cieloApoyos.ts` dibuja). El azul es luz de esa imagen, no de la interfaz. Quitar uno es borrar su línea en `APOYOS`.
+- Apoyos (`Apoyos`): segundo momento de la entrada. Al bajar, el negro se abre a azul marino y el anillo de Omona, un tubo de
+  vidrio, gira y sube desde el desenfoque (`recorridoEntrada.ts` dice cuándo, `anilloApoyos.ts` funde los cuadros del render). Los
+  logos oficiales en blanco van delante, planos y quietos, sobre la parte desenfocada; solo entran con opacidad. El azul es luz de
+  esa imagen, no de la interfaz. La caja `.aro` dice dónde va el anillo. Quitar un apoyo es borrar su línea en `APOYOS`.
 - Logos de terceros: arte oficial, sin recolorear.
 
 ## 5. Movimiento

@@ -9,7 +9,8 @@ import s from './Portada.module.css';
 const SEGUNDO_FIJO = 14;
 
 /**
- * La entrada en dos momentos y una sola escena: el titular sobre vidrio líquido negro y, al bajar, los apoyos sobre azul
+ * La entrada en dos momentos y una sola escena: el titular sobre vidrio líquido negro y, al bajar, los apoyos sobre el
+ * anillo de Omona en vidrio azul
  * (`recorridoEntrada.ts`). Fuera de pantalla no se dibuja.
  */
 export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: ReactNode }) {
@@ -78,7 +79,7 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: Rea
         {children}
       </div>
       <div ref={escena} className={s.escena}>
-        <div aria-hidden="true" className={s.azul} />
+        <div aria-hidden="true" className={s.azul}><div data-aro className={s.aro} /></div>
         <canvas ref={cielo} aria-hidden="true" />
         {apoyos}
       </div>

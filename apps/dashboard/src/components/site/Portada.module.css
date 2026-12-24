@@ -12,10 +12,11 @@
 .primera > :not(.vidrio) { opacity: var(--texto, 1); }
 .entrada[data-ido] .primera { pointer-events: none; }
 
-.escena { position: relative; display: grid; align-items: center; height: var(--alto); overflow: clip; background: #000; }
+.escena { position: relative; display: grid; align-items: end; height: var(--alto); overflow: clip; background: #000; }
 .escena > canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
-.azul { position: absolute; inset: 0; background: url('/portada/base/azul-apoyos-ancho.webp') center / 100% 100%; mask-image: linear-gradient(transparent, #000 24%, #000 78%, transparent); opacity: var(--azul, 1); }
-@media (max-aspect-ratio: 1/1) { .azul { background-image: url('/portada/base/azul-apoyos-alto.webp'); } }
+.azul { position: absolute; inset: 0; background: #001a7a; mask-image: linear-gradient(transparent, #000 24%, #000 78%, transparent); opacity: var(--azul, 1); }
+/* El anillo: esta caja le dice al lienzo dónde dibujarlo y, sin lienzo, lo muestra quieto. Siempre completo y sin deformar. */
+.aro { --lado: calc(0.98 * var(--alto)); position: absolute; top: calc(-0.03 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -50%; background: url('/portada/anillo/compu/36.webp') center / 100% 100%; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 /* Con JS y movimiento la escena queda fija una pantalla y media mientras el scroll la recorre. Hasta que el script llega
    (o si no llega) los apoyos esperan completos en la segunda pantalla; el alto de la página es el mismo. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -39,23 +40,27 @@
 
 /* ── Apoyos: logos oficiales sin tocar. Nada entre `.escena` y el logo puede crear su propia capa (opacidad, transform,
    z-index): el blanco de NVIDIA viene sobre negro y ese negro se funde con el azul de atrás con `screen`. ── */
-.apoyos { width: 100%; padding-inline: var(--margen-web); font-size: clamp(10px, 1.1112vw, 16px); text-align: center; }
+.apoyos { position: relative; width: 100%; padding: 0 var(--margen-web) calc(0.085 * var(--alto)); font-size: clamp(10px, 1.1112vw, 16px); text-align: center; }
 .apoyos p, .rotulo { position: relative; opacity: var(--logos, 1); }
 .apoyos p { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
 .apoyos ul { display: flex; justify-content: center; gap: 13.75em; margin-top: 4.5em; }
-.apoyos li { display: grid; justify-items: center; }
+.apoyos li { display: grid; justify-items: center; min-width: 15em; } /* columnas parejas: el de en medio queda al centro */
 .logo { position: relative; display: block; width: calc(var(--ancha) * 1em); height: calc(var(--alta) * 1em); margin-block: calc((4.5em - var(--alta) * 1em) / 2); }
 .logo img { position: absolute; left: calc(var(--x) * -100%); top: calc(var(--y) * -100%); width: calc(var(--entero) * 100%); max-width: none; height: auto; opacity: var(--logos, 1); }
 .logo[data-sobre-negro] img { mix-blend-mode: screen; }
 .rotulo { margin-top: 24px; font-size: max(16px, 1.125em); line-height: 1.35; letter-spacing: 0.02em; white-space: nowrap; }
 /* Celular acostado: la fila cabe, apilados no. */
-@media (max-width: 899px) and (max-height: 520px) { .apoyos { font-size: clamp(8px, 1.1112vw, 10px); } .apoyos ul { gap: 7vw; } }
+@media (max-width: 899px) and (max-height: 520px) { .aro { --lado: calc(0.72 * var(--alto)); } .apoyos { font-size: clamp(8px, 1.1112vw, 10px); } .apoyos ul { gap: 7vw; } }
 @media (max-width: 899px) and (min-height: 521px) {
-  .apoyos { font-size: clamp(13px, 3.75vw, 17px); }
-  .apoyos ul { flex-direction: column; gap: 3.4em; margin-top: 3em; }
+  /* Apilados, los logos empiezan donde el anillo ya se perdió: su parte nítida queda completa arriba. */
+  .aro { --lado: min(116vw, 0.53 * var(--alto)); top: calc(0.19 * var(--alto) - 109px); }
+  .apoyos { padding-bottom: calc(0.075 * var(--alto)); font-size: clamp(13px, min(3.75vw, 0.02 * var(--alto)), 17px); }
+  .apoyos ul { flex-direction: column; gap: clamp(1.9em, 0.075 * var(--alto) - 1.1em, 3.4em); margin-top: clamp(2em, 0.05 * var(--alto), 3em); }
   .logo { margin-block: 0; }
   .rotulo { margin-top: 14px; }
 }
+/* Celular con las barras del navegador a la vista: el título libra el brillo de abajo de la ranura. */
+@media (max-width: 899px) and (min-height: 521px) and (max-height: 779px) { .aro { --lado: calc(0.5 * var(--alto)); top: 0; left: calc(50% - 10px); } .rotulo { margin-top: 10px; } }
 .equipo { display: grid; padding-block: 12px 20px; }
 .equipo::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: 10px; background: var(--linea); }
 @media (min-width: 1024px) { .equipo { grid-template-columns: repeat(3, 1fr); padding-bottom: 28px; } }
