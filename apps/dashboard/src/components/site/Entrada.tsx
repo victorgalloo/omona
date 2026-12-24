@@ -45,7 +45,7 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: Rea
         if (suma / cuenta > 26 && calidad > 0.6) { calidad *= 0.8; vidrio.medir(calidad, zonas()); }
         suma = cuenta = 0;
       }
-      vidrio.pintar(t);
+      if (!entrada.current?.hasAttribute('data-sin-vidrio')) vidrio.pintar(t);
       cuadro = requestAnimationFrame(pintar);
     };
     const vigia = new IntersectionObserver(([x]) => {

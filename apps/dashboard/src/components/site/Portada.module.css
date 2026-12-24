@@ -14,7 +14,7 @@
 
 .escena { position: relative; display: grid; align-items: end; height: var(--alto); overflow: clip; background: #000; }
 .escena > canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
-.azul { position: absolute; inset: 0; background: #001a7a; mask-image: linear-gradient(transparent, #000 24%, #000 78%, transparent); opacity: var(--azul, 1); }
+.azul { position: absolute; inset: 0; background: #001a7a; mask-image: linear-gradient(transparent, #000 5%, #000 84%, transparent); opacity: var(--azul, 1); }
 /* El anillo: esta caja le dice al lienzo dónde dibujarlo y, sin lienzo, lo muestra quieto. Siempre completo y sin deformar. */
 .aro { --lado: calc(0.98 * var(--alto)); position: absolute; top: calc(-0.03 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -50%; background: url('/portada/anillo/compu/36.webp') center / 100% 100%; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 /* Con JS y movimiento la escena queda fija una pantalla y media mientras el scroll la recorre. Hasta que el script llega

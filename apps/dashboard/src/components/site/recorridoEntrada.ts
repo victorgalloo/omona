@@ -27,6 +27,7 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
     poner('--logos', suave(0.6, 0.8, va));
     poner('--azul', azul * (1 - noche)); // el anillo fijo: solo se ve si no hay WebGL
     entrada.toggleAttribute('data-ido', va > 0.3); // el titular ya no recibe clics
+    entrada.toggleAttribute('data-sin-vidrio', va >= 0.42); // el vidrio negro ya no se ve: `Entrada` deja de dibujarlo
     // El anillo llega a su sitio en 0.88, con los logos ya a la vista; de ahí gira apenas con el scroll y, quieto, con una deriva.
     const llega = recta(0.18, 0.88, va), reposo = suave(0.7, 0.95, va);
     anillo?.pintar({
@@ -71,6 +72,6 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
     cancelAnimationFrame(cuadro); vigia.disconnect(); talla.disconnect(); anillo?.soltar();
     l.removeEventListener('webglcontextlost', perder);
     primera.removeEventListener('focusin', enfocar);
-    for (const a of ['data-listo', 'data-ido', 'style']) entrada.removeAttribute(a);
+    for (const a of ['data-listo', 'data-ido', 'data-sin-vidrio', 'style']) entrada.removeAttribute(a);
   };
 }
