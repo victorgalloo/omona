@@ -26,9 +26,9 @@ void main() {
   vec3 c = azul;
   // El render trae el mismo azul de fondo: la orilla se funde para que un escalón de la compresión no dibuje su marco.
   if (min(o.x, o.y) > 0.) c = mix(azul, mix(texture2D(uUno, v).rgb, texture2D(uDos, v).rgb, uMezcla), uAro * suave(0., .05, min(o.x, o.y)));
-  // El azul se abre desde el anillo hacia las orillas, y ahí queda apenas más hondo.
+  // El azul se abre desde el anillo hacia las orillas y termina parejo: es el mismo color del fondo que sigue abajo.
   float r = length((p - uCaja.xy - uCaja.zw * .5) / max(uRes.x, uRes.y));
-  c *= suave(0., 1., uAzul * 1.7 - r * 1.1) * (1. - .20 * suave(.25, .85, r));
+  c *= suave(0., 1., uAzul * 1.7 - r * 1.1);
   // Tramado de un nivel: sin él, un azul tan parejo hace escalones.
   c += (azar(gl_FragCoord.xy) + azar(gl_FragCoord.xy + 47.) - 1.) * 1.4 / 255. * min(1., uAzul * 3.);
   gl_FragColor = vec4(max(c, 0.), 1.);

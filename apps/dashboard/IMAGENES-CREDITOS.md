@@ -19,4 +19,4 @@ Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de
 | `mexico-dia*` | La misma foto de `mexico*`, pasada a globo blanco con las ciudades en trama de puntos | NASA (JSC); arreglo de Omona | Como `mexico*` |
 | `cuantica-dia*` | La misma imagen de `cuantica*`, pasada a tinta | Planet Volumes; arreglo de Omona | Como `cuantica*` |
 | `fibra-dia*` | El mismo render de `fibra*`, pasado a globo blanco | Omona; NASA Earth Observatory | Como `fibra*` |
-| `esmalte-*` | Cuadro fijo del shader propio (`esmalteBlanco.ts`) | Omona | Propia |
+| `esmalte-*`, `cambio-*` | Dibujados con shader propio y guardados como imagen | Omona | Propia |
