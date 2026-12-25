@@ -140,6 +140,8 @@ import fs from 'node:fs';import {createHash} from 'node:crypto';import assert fr
 import {CATALOGO} from './edge/privado/filas.mjs';
 const dir='edge/privado/filas/',out='edge/out/assets/',usa=new Set([CATALOGO]);
 const read=n=>{const b=fs.readFileSync(dir+n+'.bin');assert.equal(createHash('sha256').update(b).digest('hex').slice(0,24),n.slice(-24),n);assert(b.length<=25*1024**2);return b};
+// Lo ya publicado no se cae por compilar con un edge/privado viejo. Una fuente retirada sigue en el catálogo, sin tablas.
+for(const f of ['banxico-series','banxico-pagos-participante','banxico-remesas-municipio','banxico-tarjetas-cat-institucion'])assert(Object.hasOwn(JSON.parse(read(CATALOGO)).fuentes,f),'edge/privado/filas es anterior a '+f+': actualízalo antes de compilar.');
 for(const f of Object.values(JSON.parse(read(CATALOGO)).fuentes))for(const t of Object.values(f.tablas??{})){
  const m=JSON.parse(read(t.m));assert.equal(m.filas,t.filas);usa.add(t.m);
  for(const n of [...m.datos.archivos,...m.archivos_indice.archivos]){read(n);usa.add(n)}
