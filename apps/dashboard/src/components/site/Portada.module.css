@@ -42,8 +42,7 @@
 .titular h1 { max-width: 19ch; font-size: clamp(34px, 4.6vw, 66px); font-weight: 700; line-height: 1.06; letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
 .titular h2 { margin-top: 24px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 400; line-height: 1.4; letter-spacing: 0.04em; }
 
-/* ── Apoyos: logos oficiales sin tocar. Nada entre `.escena` y el logo puede crear su propia capa (opacidad, transform,
-   z-index): el blanco de NVIDIA viene sobre negro y ese negro se funde con el azul de atrás con `screen`. ── */
+/* ── Apoyos: logos oficiales sin tocar. Todos con fondo transparente: ninguno depende de mezclarse con el lienzo. ── */
 .apoyos { position: relative; width: 100%; padding: 0 var(--margen-web) calc(0.085 * var(--alto)); font-size: clamp(10px, 1.1112vw, 16px); text-align: center; }
 .apoyos p, .rotulo { position: relative; opacity: var(--logos, 1); }
 .apoyos p { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -51,7 +50,6 @@
 .apoyos li { display: grid; justify-items: center; min-width: 15em; } /* columnas parejas: el de en medio queda al centro */
 .logo { position: relative; display: block; width: calc(var(--ancha) * 1em); height: calc(var(--alta) * 1em); margin-block: calc((4.5em - var(--alta) * 1em) / 2); }
 .logo img { position: absolute; left: calc(var(--x) * -100%); top: calc(var(--y) * -100%); width: calc(var(--entero) * 100%); max-width: none; height: auto; opacity: var(--logos, 1); }
-.logo[data-sobre-negro] img { mix-blend-mode: screen; }
 .rotulo { margin-top: 24px; font-size: max(16px, 1.125em); line-height: 1.35; letter-spacing: 0.02em; white-space: nowrap; }
 /* Celular acostado: la fila cabe, apilados no. */
 @media (max-width: 899px) and (max-height: 520px) { .aro { --lado: calc(0.72 * var(--alto)); } .apoyos { font-size: clamp(8px, 1.1112vw, 10px); } .apoyos ul { gap: 7vw; } }
