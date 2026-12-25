@@ -79,6 +79,7 @@ export function GenioDatos({ tema }: { tema: Tema }) {
   return (
     <section id="datos" className={`${s.seccion} ${s.datos}`}>
       <Foto nombre="mexico" tema={tema} />
+      {tema === 'blanco' && <Luces foto="mexico" />}
       <div className={s.marco}>
         <div className={s.texto}>
           <p className={s.autor}>Juan José «Pepe» Cardona · Infraestructura de datos</p>

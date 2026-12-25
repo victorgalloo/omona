@@ -105,7 +105,7 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
       const brillo = centro ? suave(-0.2, 0.5, va - llega(1)) * (1 - suave(0.7, 2.2, va - llega(1))) : 0;
       if (centro && brillo > 0.01) {
         const r = 30 * d;
-        g.globalAlpha = 0.45 * brillo;
+        g.globalAlpha = 0.3 * brillo;
         g.drawImage(luz, x0 + centro[0] * z - r, y0 + centro[1] * z - r, 2 * r, 2 * r);
         g.globalAlpha = 1;
       }
@@ -114,14 +114,15 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
       const [fin, inicio] = [Math.min(t.largo, cabeza), Math.max(0, cabeza - estela)];
       if (inicio >= t.largo) return;
       const en = (x: number) => { const k = (x / t.largo) * PUNTOS; const i = Math.min(PUNTOS - 1, Math.floor(k)); const u = k - i; return [t.x[i] + (t.x[i + 1] - t.x[i]) * u, t.y[i] + (t.y[i + 1] - t.y[i]) * u, t.a[i]]; };
-      const PASOS = 28;
+      const PASOS = 32;
       g.lineCap = 'butt'; // con punta redonda los tramos translúcidos se enciman y parecen cuentas
-      for (const [grueso, color, fuerza] of [[5, '60 110 255', 0.13], [1.5, '20 70 255', 0.62]] as const) {
+      for (const [grueso, color, fuerza] of [[6, '60 110 255', 0.16], [1.5, '20 70 255', 0.7]] as const) {
         let p = en(inicio);
         for (let j = 1; j <= PASOS; j++) {
           const x = inicio + ((fin - inicio) * j) / PASOS;
           const q = en(x);
-          const f = (1 - (cabeza - x) / estela) ** 1.7 * fuerza * q[2];
+          const w = 1 - (cabeza - x) / estela; // 0 en la cola, 1 en la punta: se desvanece por los dos lados, no es una línea que avanza
+          const f = w ** 1.6 * (1 - suave(0.8, 1, w)) * fuerza * q[2];
           if (f > 0.01) {
             g.strokeStyle = `rgb(${color} / ${f.toFixed(3)})`;
             g.lineWidth = grueso * d;
@@ -130,16 +131,9 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
           p = q;
         }
       }
-      if (cabeza <= t.largo) {
-        const [x, y, a] = en(cabeza);
-        const r = 6 * d;
-        g.globalAlpha = 0.6 * a * suave(0, 0.06, cabeza / t.largo);
-        g.drawImage(luz, x - r, y - r, 2 * r, 2 * r);
-        g.globalAlpha = 1;
-      }
     };
 
-    // Un destello de orilla suave, dibujado una sola vez.
+    // El brillo del punto central: un destello de orilla suave, dibujado una sola vez.
     const luz = document.createElement('canvas');
     luz.width = luz.height = 96;
     const b = luz.getContext('2d')!;
