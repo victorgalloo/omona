@@ -15,7 +15,7 @@ import { Tarifas } from './Tarifas';
 import { Precios } from './Precios';
 import { Contratos } from './Contratos';
 import { Establecimientos } from './Establecimientos';
-import { Directorio } from './Directorio';
+import { Buscador } from './Buscador';
 import { ConsultaMexico } from './ConsultaMexico';
 
 export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
@@ -38,9 +38,9 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
           {portada ? '¿Y si pudieras hacerle una query a México?' : 'Empresas de México'}
         </h1>
         <p className="mb-4 mt-3 text-base">
-          Busca por nombre o RFC. Abre una empresa para ver sus fuentes y fechas de corte.
+          Busca por nombre o RFC. Primero salen las empresas y después los establecimientos y negocios que coinciden.
         </p>
-        <Directorio />
+        <Buscador />
         <Establecimientos />
         <Contratos />
         <Precios />

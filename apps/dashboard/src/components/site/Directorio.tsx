@@ -173,7 +173,7 @@ export function Detalle({ rfc, cerrar }: { rfc: string; cerrar: () => void }) {
   );
 }
 const u = {
-  campo: 'Empresa o RFC',
+  campo: 'Empresa, negocio o RFC',
   buscar: 'Buscar',
   de: 'de',
   empresas: 'empresas',
@@ -218,7 +218,7 @@ function Esqueleto() {
   );
 }
 
-export function Directorio() {
+export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void; otros: number | null }) {
   const [est, setEst] = useState<Estado>({ q: '', pagina: 1, por: 25, f: VACIO, orden: null });
   const [texto, setTexto] = useState('');
   const [datos, setDatos] = useState<Pagina | null>(null);
@@ -233,10 +233,14 @@ export function Directorio() {
   const buscar = (q: string) => {
     const rechazo = q.trim() && validaConsulta(q);
     setAviso(
-      rechazo
-        ? 'Usa una palabra de la empresa, una razón social con tipo de sociedad o un RFC empresarial de 12 caracteres. No buscamos personas.'
-        : '',
+      rechazo === 'persona'
+        ? 'Ese RFC es de una persona. No buscamos personas.'
+        : rechazo
+          ? 'Para empresas, usa una sola palabra, la razón social con su tipo de sociedad o un RFC de 12 caracteres. Los establecimientos y negocios se buscan más abajo.'
+          : '',
     );
+    // Un RFC solo identifica empresas; los negocios del INEGI se buscan por nombre.
+    alBuscar(rechazo === 'persona' || rfcValido(q.trim().toUpperCase()) ? '' : q.trim());
     if (rechazo) return;
     setMarcadas(new Set());
     setEst({ ...est, q: limpiarQ(q), f: VACIO, pagina: 1 });
@@ -375,12 +379,19 @@ export function Directorio() {
         </button>
       </form>
       <p id="consulta-limite" className="mt-2 max-w-[90ch] text-[14px]">
-        Solo empresas. No escribas datos personales.{' '}
+        No escribas datos personales.{' '}
         <a href="#mapa-mx" className="liga">
           Consultar el mapa por estado y giro ↓
         </a>
       </p>
       {aviso && <p role="alert">{aviso}</p>}
+      {otros !== null && otros > 0 && (
+        <p className="mt-2" role="status">
+          <a href="#negocios" className="liga">
+            {numero(otros)} {otros === 1 ? 'establecimiento o negocio coincide' : 'establecimientos y negocios coinciden'} ↓
+          </a>
+        </p>
+      )}
       {fallo && (
         <p role="alert">
           No se pudo consultar el directorio.{' '}
@@ -402,7 +413,7 @@ export function Directorio() {
           {datos.nota}
         </details>
       )}
-      {(!fallo || nFiltros > 0) && (
+      {!aviso && (!fallo || nFiltros > 0) && (
         <div className="mt-5" data-resultados={vista.length}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[14px]">
             <button
