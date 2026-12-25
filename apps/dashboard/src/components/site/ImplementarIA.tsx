@@ -17,8 +17,8 @@ import { EN_PATH, ES_PATH, T, type Lang } from '@/components/site/implementarTex
  * Sistema «Contraste»: blanco, tinta, titulares 600, líneas de 1 px en tinta, sin componentes nuevos de adorno.
  */
 
-/** Esta página corre el verificador de embudo: conserva «Revisa tu página gratis» (la portada cambió su `BOTON` el 7-dic-2026 al investigador). */
-const BOTON_LANG: Record<Lang, string> = { es: 'Revisa tu página gratis', en: 'Check your website free' };
+/** Lleva a la revisión de arriba, que se hace a mano mientras el verificador de embudo esté en pausa: no promete «gratis» ni un resultado. */
+const BOTON_LANG: Record<Lang, string> = { es: 'Revisa tu página en tu celular', en: 'Check your website on your phone' };
 
 const h2Cls = 'max-w-[24em] text-balance text-titular text-obsidian';
 const respuestaCls = 'mt-4 max-w-[44em] text-pretty text-[18px] font-normal leading-[1.5] text-obsidian sm:text-[20px]';
