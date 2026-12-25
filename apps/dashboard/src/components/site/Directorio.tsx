@@ -1,28 +1,20 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ligaPublica, rfcValido, excluido } from '@/lib/datosMxIdentidad';
 import type { Empresa, Estado, Filtros, Orden, FuenteMeta } from '@/lib/datosMxModelo';
 
 import { GRUPOS, VACIO, limpiarQ, corto } from '@/lib/datosMxModelo';
 import { validaConsulta } from '@/lib/datosMxIdentidad';
+import {
+  buscarRfc,
+  rfcEn,
+  validar as validarCon,
+  type EmpresaRfc,
+  type PorRfc,
+  type Registro,
+} from '@/lib/datosMxPorRfc';
 import { Etiqueta, FichaFuente, Inicial, PanelFiltros, Raya, TX } from './DatosBuscadorPartes';
 
-type Hecho = {
-  lei?: string;
-  fecha_inicial?: string;
-  tema: string;
-  institucion: string;
-  situacion?: string;
-  estado?: string;
-  anio?: number | string;
-  registros: number;
-  fuente: string;
-  licencia: string;
-  licencia_url?: string;
-  actualizado_al: string;
-  url: string;
-};
-type Registro = { nota?: string; rfc: string; nombre: string; hechos: Hecho[]; parcial?: boolean };
 type Cobertura = {
   parcial?: boolean;
   empresas: number;
@@ -51,13 +43,7 @@ async function leer<T>(ruta: string): Promise<T> {
   if (!r.ok) throw Error();
   return r.json();
 }
-function validar(e: Registro) {
-  if (!rfcValido(e.rfc) || !e.nombre || excluido(e.nombre) || !e.hechos?.length) throw Error();
-  for (const h of e.hechos)
-    if (!h.fuente || !h.institucion || !h.licencia || !h.actualizado_al || !Number.isSafeInteger(h.registros))
-      throw Error();
-  return e;
-}
+const validar = (e: Registro) => validarCon(e, excluido);
 function fila(e: Registro): Empresa {
   const h = validar(e).hechos;
   const estados = unicos(h.map((x) => x.estado));
@@ -79,16 +65,37 @@ function fila(e: Registro): Empresa {
     registros: h.reduce((n, x) => n + x.registros, 0),
   };
 }
-export function Detalle({ rfc, cerrar }: { rfc: string; cerrar: () => void }) {
+function Ventana({ rfc, cerrar, children }: { rfc: string; cerrar: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [dato, setDato] = useState<Registro | null>(null);
-  const [error, setError] = useState(false);
-  const [intento, repetir] = useState(0);
   useEffect(() => {
     const dlg = ref.current!;
     dlg.showModal();
     return () => dlg.close();
   }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-label="Ficha de empresa"
+      onCancel={cerrar}
+      data-private=""
+      className="m-auto max-h-[90dvh] w-[min(94vw,680px)] overflow-y-auto border border-electrico bg-white text-black backdrop:bg-black/50 [overflow-wrap:anywhere]"
+    >
+      <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-electrico bg-white p-4">
+        <button className="liga" onClick={cerrar}>
+          ← Volver
+        </button>
+        <span className="font-mono">{rfc}</span>
+      </div>
+      <div className="p-5" aria-live="polite">
+        {children}
+      </div>
+    </dialog>
+  );
+}
+export function Detalle({ rfc, cerrar }: { rfc: string; cerrar: () => void }) {
+  const [dato, setDato] = useState<Registro | null>(null);
+  const [error, setError] = useState(false);
+  const [intento, repetir] = useState(0);
   useEffect(() => {
     let vivo = true;
     setError(false);
@@ -105,71 +112,148 @@ export function Detalle({ rfc, cerrar }: { rfc: string; cerrar: () => void }) {
     };
   }, [rfc, intento]);
   return (
-    <dialog
-      ref={ref}
-      aria-label="Ficha de empresa"
-      onCancel={cerrar}
-      data-private=""
-      className="m-auto max-h-[90dvh] w-[min(94vw,680px)] overflow-y-auto border border-electrico bg-white text-black backdrop:bg-black/50 [overflow-wrap:anywhere]"
-    >
-      <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-electrico bg-white p-4">
-        <button className="liga" onClick={cerrar}>
-          ← Volver
-        </button>
-        <span className="font-mono">{rfc}</span>
-      </div>
-      <div className="p-5" aria-live="polite">
-        {error ? (
-          <p>
-            No se pudo consultar la ficha.{' '}
-            <button className="liga" onClick={() => repetir(intento + 1)}>
-              Reintentar
-            </button>
-          </p>
-        ) : !dato ? (
-          'Consultando…'
-        ) : (
-          <>
-            <h2 className="text-2xl font-bold">{dato.nombre}</h2>
-            <p>{dato.nota}</p>
-            {dato.parcial && <p>Ficha parcial</p>}
-            {dato.hechos.map((h, i) => (
-              <article className="mt-5 border-t border-electrico pt-4" key={i}>
-                <h3 className="font-bold">
-                  {h.tema} · {h.institucion}
-                </h3>
-                <p>{[h.situacion, h.estado, h.anio].filter(Boolean).join(' · ')}</p>
-                {h.lei && <p>LEI: {h.lei}</p>}
-                {h.fecha_inicial && <p>Fecha inicial del registro: {h.fecha_inicial}. No acredita vigencia.</p>}
-                <p>
-                  Registros: {numero(h.registros)} · Corte: {h.actualizado_al}
-                </p>
-                <p>
-                  Fuente:{' '}
-                  {ligaPublica(h.url) ? (
-                    <a className="liga" href={h.url} target="_blank" rel="noreferrer">
-                      {h.fuente} ↗
-                    </a>
-                  ) : (
-                    h.fuente
-                  )}
-                </p>
-                <p>
-                  Licencia:{' '}
-                  {ligaPublica(h.licencia_url) ? (
-                    <a className="liga" target="_blank" rel="noreferrer" href={h.licencia_url}>
-                      {h.licencia}
-                    </a>
-                  ) : (
-                    h.licencia
-                  )}
-                </p>
-              </article>
+    <Ventana rfc={rfc} cerrar={cerrar}>
+      {error ? (
+        <p>
+          No se pudo consultar la ficha.{' '}
+          <button className="liga" onClick={() => repetir(intento + 1)}>
+            Reintentar
+          </button>
+        </p>
+      ) : !dato ? (
+        'Consultando…'
+      ) : (
+        <>
+          <h2 className="text-2xl font-bold">{dato.nombre}</h2>
+          <p>{dato.nota}</p>
+          {dato.parcial && <p>Ficha parcial</p>}
+          {dato.hechos.map((h, i) => (
+            <article className="mt-5 border-t border-electrico pt-4" key={i}>
+              <h3 className="font-bold">
+                {h.tema} · {h.institucion}
+              </h3>
+              <p>{[h.situacion, h.estado, h.anio].filter(Boolean).join(' · ')}</p>
+              {h.lei && <p>LEI: {h.lei}</p>}
+              {h.fecha_inicial && <p>Fecha inicial del registro: {h.fecha_inicial}. No acredita vigencia.</p>}
+              <p>
+                Registros: {numero(h.registros)} · Corte: {h.actualizado_al}
+              </p>
+              <p>
+                Fuente:{' '}
+                {ligaPublica(h.url) ? (
+                  <a className="liga" href={h.url} target="_blank" rel="noreferrer">
+                    {h.fuente} ↗
+                  </a>
+                ) : (
+                  h.fuente
+                )}
+              </p>
+              <p>
+                Licencia:{' '}
+                {ligaPublica(h.licencia_url) ? (
+                  <a className="liga" target="_blank" rel="noreferrer" href={h.licencia_url}>
+                    {h.licencia}
+                  </a>
+                ) : (
+                  h.licencia
+                )}
+              </p>
+            </article>
+          ))}
+        </>
+      )}
+    </Ventana>
+  );
+}
+const Cita = ({ url, children }: { url?: string; children: string }) =>
+  ligaPublica(url) ? (
+    <a className="liga" href={url} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  ) : (
+    <>{children}</>
+  );
+const PARTE = { padrones: 'el buscador de padrones', directorio: 'el directorio de empresas' };
+function Falta({ falta, repetir }: { falta: PorRfc['falta']; repetir: () => void }) {
+  return (
+    <p className="mt-2" role="alert">
+      Falta una parte: no se pudo consultar {falta.map((x) => PARTE[x]).join(' ni ')}.{' '}
+      <button type="button" className="liga" onClick={repetir}>
+        Reintentar
+      </button>
+    </p>
+  );
+}
+/** Lo que juntó la búsqueda por RFC. La publicación y lo que consta a favor se ven igual: mismas palabras de la API, mismo estilo. */
+function FichaRfc({
+  e,
+  falta,
+  repetir,
+  cerrar,
+}: {
+  e: EmpresaRfc;
+  falta: PorRfc['falta'];
+  repetir: () => void;
+  cerrar: () => void;
+}) {
+  return (
+    <Ventana rfc={e.rfc} cerrar={cerrar}>
+      <h2 className="text-2xl font-bold">{e.nombre}</h2>
+      {e.avisoNombre && <p>{e.avisoNombre}</p>}
+      {e.otros.length > 0 && <p>También publicada como: {e.otros.join(' · ')}</p>}
+      {falta.length > 0 && <Falta falta={falta} repetir={repetir} />}
+      {e.aFavor.length > 0 && (
+        <section className="mt-5 border-t border-electrico pt-4" data-a-favor="">
+          <h3 className="font-bold">Consta a favor</h3>
+          <ul>
+            {e.aFavor.map((x) => (
+              <li key={x}>{x}</li>
             ))}
-          </>
-        )}
-      </div>
-    </dialog>
+          </ul>
+        </section>
+      )}
+      {e.avisos.map((x) => (
+        <p className="mt-4" key={x}>
+          {x}
+        </p>
+      ))}
+      {e.datos.map((d, i) => (
+        <article className="mt-5 border-t border-electrico pt-4" key={i} data-dato="">
+          <h3 className="font-bold">
+            {d.titulo} · {d.institucion}
+          </h3>
+          {d.situacion && (
+            <p className="mt-1">
+              <Etiqueta t={d.situacion} />
+            </p>
+          )}
+          {d.aclaracion && <p className="mt-1">{d.aclaracion}</p>}
+          {d.significado && <p className="mt-1">{d.significado}</p>}
+          <dl className="mt-2 grid gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
+            {d.campos.map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="font-mono text-[14px]">{k}</dt>
+                <dd className="m-0 mb-1 sm:mb-0">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2">
+            Corte: {d.corte} · Fuente:{' '}
+            <Cita url={d.url}>{(d.fuente === d.titulo ? 'liga oficial' : d.fuente) + ' ↗'}</Cita>
+          </p>
+          <p>
+            Licencia: <Cita url={d.licencia_url}>{d.licencia}</Cita>
+          </p>
+        </article>
+      ))}
+      <p className="mt-5 border-t border-electrico pt-4">{e.nota}</p>
+      <p className="mt-2">
+        {tx.error}{' '}
+        <a className="liga" href="/datos/avisos">
+          {tx.avisos}
+        </a>
+      </p>
+    </Ventana>
   );
 }
 const u = {
@@ -236,20 +320,26 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
   const [verFiltros, setVerFiltros] = useState(true);
   const [cajon, setCajon] = useState(false);
   const inicio = useRef<HTMLDivElement>(null);
+  const [porRfc, setPorRfc] = useState<PorRfc | null>(null);
+  const conteo = useRef<HTMLParagraphElement>(null);
   const buscar = (q: string) => {
-    const rechazo = q.trim() && validaConsulta(q);
+    const r = rfcEn(q),
+      rfc = r && typeof r === 'object' ? r.rfc : '';
+    const rechazo = typeof r === 'string' ? r : !rfc && q.trim() && validaConsulta(q);
     setAviso(
       rechazo === 'persona'
         ? 'Ese RFC es de una persona. No buscamos personas.'
-        : rechazo
-          ? 'Para empresas, usa una sola palabra, la razón social con su tipo de sociedad o un RFC de 12 caracteres. Los establecimientos y negocios se buscan más abajo.'
-          : '',
+        : rechazo === 'mal'
+          ? 'Ese RFC no pasa la revisión: comprueba la fecha y el último carácter.'
+          : rechazo
+            ? 'Para empresas, usa una sola palabra, la razón social con su tipo de sociedad o un RFC de 12 caracteres. Los establecimientos y negocios se buscan más abajo.'
+            : '',
     );
     // Un RFC solo identifica empresas; los negocios del INEGI se buscan por nombre.
-    alBuscar(rechazo === 'persona' || rfcValido(q.trim().toUpperCase()) ? '' : q.trim());
+    alBuscar(r ? '' : q.trim());
     if (rechazo) return;
     setMarcadas(new Set());
-    setEst({ ...est, q: limpiarQ(q), f: VACIO, pagina: 1 });
+    setEst({ ...est, q: rfc || limpiarQ(q), f: VACIO, pagina: 1 });
   };
   useEffect(() => {
     let vivo = true;
@@ -262,6 +352,19 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
     }
     setCargando(true);
     setFallo(false);
+    if (rfcValido(q)) {
+      // Por RFC se consultan las dos rutas y se abre la ficha: a lo más hay una empresa.
+      buscarRfc(q, leer).then((x) => {
+        if (!vivo) return;
+        setPorRfc(x);
+        setFallo(x.falta.length > 1 && !x.empresa);
+        setCargando(false);
+        setAbierta(x.empresa ? q : null);
+      });
+      return () => {
+        vivo = false;
+      };
+    }
     leer<Pagina>('buscar?' + p)
       .then((x) => {
         if (!vivo) return;
@@ -289,7 +392,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
     // Una liga compartida (/datos?q=…) abre con la búsqueda hecha. Un RFC de persona ni se escribe ni se queda en la dirección.
     const q = limpiarQ(new URLSearchParams(window.location.search).get('q') || '').slice(0, 80);
     if (!q) return;
-    if (validaConsulta(q) === 'persona') quitarQ();
+    if (rfcEn(q) === 'persona') quitarQ();
     else setTexto(q);
     buscar(q);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -315,12 +418,43 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
   const filtrosUI = (
     <PanelFiltros facetas={fac} f={est.f} alternar={alternar} limpiar={limpiar} metas={metas} lang={lang} />
   );
-  const vista = fallo || cargando ? [] : datos?.empresas.map(fila) || [];
-  const total = datos?.total || 0,
+  const enRfc = rfcValido(est.q),
+    hallado = enRfc && porRfc?.rfc === est.q ? porRfc : null,
+    falta = (!cargando && !fallo && hallado?.falta) || [];
+  const vista =
+    fallo || cargando
+      ? []
+      : enRfc
+        ? hallado?.empresa
+          ? [hallado.empresa.fila]
+          : []
+        : datos?.empresas.map(fila) || [];
+  const total = enRfc ? vista.length : datos?.total || 0,
     pag = est.pagina,
     paginas = Math.max(1, Math.ceil(total / est.por));
   const nFiltros = GRUPOS.filter(({ k }) => est.f[k].length).length;
-  const cob = datos?.cobertura;
+  const cob = hallado ? hallado.buscar?.cobertura : datos?.cobertura,
+    dir = hallado?.directorio;
+  const vacio = fallo ? null : enRfc ? (
+    falta.length ? (
+      'En la parte que sí contestó, ese RFC no aparece. La consulta quedó incompleta.'
+    ) : (
+      `El RFC ${est.q} no aparece en las fuentes incluidas. No prueba que la empresa no exista.`
+    )
+  ) : datos?.parcial ? (
+    'Sin filas recuperadas. Consulta incompleta.'
+  ) : nFiltros ? (
+    <button className="liga" onClick={limpiar}>
+      Sin coincidencias. Quitar filtros
+    </button>
+  ) : (
+    'Sin coincidencias en el directorio. Prueba otro nombre o RFC.'
+  );
+  function cerrarRfc() {
+    setAbierta(null);
+    // La ficha se abrió sola: al cerrarla, el foco pasa al resultado y no se pierde.
+    setTimeout(() => conteo.current?.focus({ preventScroll: true }));
+  }
   function alternar(k: keyof Filtros, v: string) {
     setMarcadas(new Set());
     setEst((e) => ({ ...e, pagina: 1, f: { ...e.f, [k]: e.f[k].includes(v) ? [] : [v] } }));
@@ -404,7 +538,8 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       {otros !== null && otros > 0 && (
         <p className="mt-2" role="status">
           <a href="#negocios" className="liga">
-            {numero(otros)} {otros === 1 ? 'establecimiento o negocio coincide' : 'establecimientos y negocios coinciden'} ↓
+            {numero(otros)}{' '}
+            {otros === 1 ? 'establecimiento o negocio coincide' : 'establecimientos y negocios coinciden'} ↓
           </a>
         </p>
       )}
@@ -416,14 +551,27 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           </button>
         </p>
       )}
-      {!fallo && cob && (
+      {falta.length > 0 && <Falta falta={falta} repetir={() => setEst({ ...est })} />}
+      {dir && (
+        <p className="mt-2 text-sm" data-cobertura-rfc="">
+          Cobertura{dir.cobertura.parcial ? ' parcial' : ''}: {numero(dir.cobertura.empresas)} empresas por RFC
+          {dir.cobertura.listas_sat && <> · Listas del SAT con corte {dir.cobertura.listas_sat.corte}</>}
+        </p>
+      )}
+      {!fallo && !dir && cob && (
         <p className="mt-2 text-sm">
           Cobertura{cob.parcial ? ' parcial' : ''}: {numero(cob.empresas)} empresas · {numero(cob.registros)}{' '}
           registros · {numero(cob.fuentes)} {cob.fuentes === 1 ? 'fuente' : 'fuentes'} · Último corte:{' '}
           {cob.actualizado_al}
         </p>
       )}
-      {datos?.nota && (
+      {dir?.nota && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-electrico">Qué prueba y qué no prueba esta búsqueda</summary>
+          {dir.nota}
+        </details>
+      )}
+      {!dir && datos?.nota && (
         <details className="text-sm">
           <summary className="cursor-pointer text-electrico">Qué significan la situación y el año</summary>
           {datos.nota}
@@ -432,19 +580,21 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       {!aviso && (!fallo || nFiltros > 0) && (
         <div className="mt-5" data-resultados={vista.length}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[14px]">
-            <button
-              type="button"
-              onClick={() =>
-                window.matchMedia('(max-width: 1023px)').matches ? setCajon(true) : setVerFiltros(!verFiltros)
-              }
-              className="border border-electrico px-3 py-1 font-mono text-[14px] uppercase tracking-[0.06em] text-electrico"
-            >
-              <span className="lg:hidden">{u.filtrosN(nFiltros)}</span>
-              <span className="hidden lg:inline">
-                {verFiltros ? tx.ocultar : `${tx.mostrar}${nFiltros ? ` (${nFiltros})` : ''}`}
-              </span>
-            </button>
-            <p className="font-mono" aria-live="polite" data-conteo>
+            {!enRfc && (
+              <button
+                type="button"
+                onClick={() =>
+                  window.matchMedia('(max-width: 1023px)').matches ? setCajon(true) : setVerFiltros(!verFiltros)
+                }
+                className="border border-electrico px-3 py-1 font-mono text-[14px] uppercase tracking-[0.06em] text-electrico"
+              >
+                <span className="lg:hidden">{u.filtrosN(nFiltros)}</span>
+                <span className="hidden lg:inline">
+                  {verFiltros ? tx.ocultar : `${tx.mostrar}${nFiltros ? ` (${nFiltros})` : ''}`}
+                </span>
+              </button>
+            )}
+            <p className="font-mono" aria-live="polite" data-conteo ref={conteo} tabIndex={-1}>
               {fallo ? (
                 'Consulta fallida'
               ) : cargando ? (
@@ -454,10 +604,11 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                   <strong>
                     {total ? `${(pag - 1) * est.por + 1} – ${(pag - 1) * est.por + vista.length}` : '0'}
                   </strong>{' '}
-                  {u.de} <strong>{total.toLocaleString('es-MX')}</strong> {u.empresas}
+                  {u.de} <strong>{total.toLocaleString('es-MX')}</strong>{' '}
+                  {enRfc && total === 1 ? 'empresa' : u.empresas}
                 </>
               )}
-              {!fallo && !cargando && datos?.parcial && (
+              {!fallo && !cargando && !enRfc && datos?.parcial && (
                 <span>
                   {' '}
                   · Resultados parciales.{' '}
@@ -513,30 +664,32 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
               </button>
             </div>
           )}
-          <label className="mt-2 flex items-center gap-2 md:hidden">
-            Ordenar
-            <select
-              className="campo min-w-0"
-              value={est.orden?.col || ''}
-              onChange={(e) => ordenarPor(e.target.value as Orden['col'])}
-            >
-              <option disabled value="">
-                Elige columna
-              </option>
-              {COLS.map((k) => (
-                <option key={k} value={k}>
-                  {u.cols[k]}
+          {!enRfc && (
+            <label className="mt-2 flex items-center gap-2 md:hidden">
+              Ordenar
+              <select
+                className="campo min-w-0"
+                value={est.orden?.col || ''}
+                onChange={(e) => ordenarPor(e.target.value as Orden['col'])}
+              >
+                <option disabled value="">
+                  Elige columna
                 </option>
-              ))}
-            </select>
-            {est.orden && (
-              <button aria-label="Invertir orden" onClick={() => ordenarPor(est.orden!.col)}>
-                {est.orden.dir === 'asc' ? '↑' : '↓'}
-              </button>
-            )}
-          </label>
+                {COLS.map((k) => (
+                  <option key={k} value={k}>
+                    {u.cols[k]}
+                  </option>
+                ))}
+              </select>
+              {est.orden && (
+                <button aria-label="Invertir orden" onClick={() => ordenarPor(est.orden!.col)}>
+                  {est.orden.dir === 'asc' ? '↑' : '↓'}
+                </button>
+              )}
+            </label>
+          )}
           <div className="mt-3 flex items-start gap-3">
-            {verFiltros && (
+            {verFiltros && !enRfc && (
               <div className="sticky top-2 hidden max-h-[calc(100vh-16px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">
                 {filtrosUI}
               </div>
@@ -561,27 +714,37 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                           key={c}
                           scope="col"
                           aria-sort={
-                            est.orden?.col === c ? (est.orden.dir === 'asc' ? 'ascending' : 'descending') : 'none'
+                            enRfc
+                              ? undefined
+                              : est.orden?.col === c
+                                ? est.orden.dir === 'asc'
+                                  ? 'ascending'
+                                  : 'descending'
+                                : 'none'
                           }
                           className={`whitespace-nowrap px-2 font-mono text-[14px] font-medium uppercase tracking-[0.06em] ${i === 0 ? 'sticky left-10 z-30 min-w-[195px] bg-paper' : ''} ${c === 'registros' ? 'text-right' : ''}`}
                         >
-                          <button
-                            type="button"
-                            onClick={() => ordenarPor(c)}
-                            title={
-                              c === 'fuentes'
-                                ? lang === 'es'
-                                  ? 'En qué fuentes aparece'
-                                  : 'Sources it appears in'
-                                : undefined
-                            }
-                            className="inline-flex items-center gap-1 uppercase"
-                          >
-                            {u.cols[c]}
-                            <span aria-hidden className="text-electrico">
-                              {est.orden?.col === c ? (est.orden.dir === 'asc' ? '↑' : '↓') : '↕'}
-                            </span>
-                          </button>
+                          {enRfc ? (
+                            u.cols[c]
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => ordenarPor(c)}
+                              title={
+                                c === 'fuentes'
+                                  ? lang === 'es'
+                                    ? 'En qué fuentes aparece'
+                                    : 'Sources it appears in'
+                                  : undefined
+                              }
+                              className="inline-flex items-center gap-1 uppercase"
+                            >
+                              {u.cols[c]}
+                              <span aria-hidden className="text-electrico">
+                                {est.orden?.col === c ? (est.orden.dir === 'asc' ? '↑' : '↓') : '↕'}
+                              </span>
+                            </button>
+                          )}
                         </th>
                       ))}
                     </tr>
@@ -594,7 +757,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                         <Renglon
                           key={e.id}
                           e={e}
-                          metas={metas}
+                          metas={hallado?.empresa?.metas || metas}
                           marcada={marcadas.has(e.id)}
                           marcar={marcar}
                           abrir={setAbierta}
@@ -604,19 +767,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                     </tbody>
                   )}
                 </table>
-                {!cargando && !vista.length && (
-                  <p className="p-4">
-                    {fallo ? null : datos?.parcial ? (
-                      'Sin filas recuperadas. Consulta incompleta.'
-                    ) : nFiltros ? (
-                      <button className="liga" onClick={limpiar}>
-                        Sin coincidencias. Quitar filtros
-                      </button>
-                    ) : (
-                      'Sin coincidencias en el directorio. Prueba otro nombre o RFC.'
-                    )}
-                  </p>
-                )}
+                {!cargando && !vista.length && <p className="p-4">{vacio}</p>}
               </div>
               {/* celular: lista compacta */}
               <ul className="divide-y divide-dotted divide-electrico border-b border-electrico md:hidden">
@@ -649,7 +800,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                               {[
                                 e.rfc,
                                 e.estado,
-                                `${corto(e.fuentes[0], metas[e.fuentes[0]])}${e.fuentes.length > 1 ? ` +${e.fuentes.length - 1}` : ''}`,
+                                `${corto(e.fuentes[0], (hallado?.empresa?.metas || metas)[e.fuentes[0]])}${e.fuentes.length > 1 ? ` +${e.fuentes.length - 1}` : ''}`,
                               ]
                                 .filter(Boolean)
                                 .join(' · ')}
@@ -672,21 +823,11 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
               </ul>
               {!cargando && !vista.length && (
                 <div className="md:hidden">
-                  <p className="p-4">
-                    {fallo ? null : datos?.parcial ? (
-                      'Sin filas recuperadas. Consulta incompleta.'
-                    ) : nFiltros ? (
-                      <button className="liga" onClick={limpiar}>
-                        Sin coincidencias. Quitar filtros
-                      </button>
-                    ) : (
-                      'Sin coincidencias en el directorio. Prueba otro nombre o RFC.'
-                    )}
-                  </p>
+                  <p className="p-4">{vacio}</p>
                 </div>
               )}
 
-              {!fallo && !cargando && total > 0 && (
+              {!fallo && !cargando && !enRfc && total > 0 && (
                 <nav
                   aria-label={u.pagina(pag, paginas)}
                   className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[14px]"
@@ -745,7 +886,18 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           </button>
         </div>
       )}
-      {abierta && <Detalle key={abierta} rfc={abierta} cerrar={() => setAbierta(null)} />}
+      {abierta &&
+        (hallado?.empresa ? (
+          <FichaRfc
+            key={abierta}
+            e={hallado.empresa}
+            falta={cargando ? [] : hallado.falta}
+            repetir={() => setEst({ ...est })}
+            cerrar={cerrarRfc}
+          />
+        ) : (
+          <Detalle key={abierta} rfc={abierta} cerrar={() => setAbierta(null)} />
+        ))}
     </div>
   );
 }
