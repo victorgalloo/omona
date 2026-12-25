@@ -41,6 +41,11 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
           Busca por nombre o RFC. Primero salen las empresas y después los establecimientos y negocios que coinciden.
         </p>
         <Buscador />
+        {!portada && (
+          <p className="mt-6 text-base">
+            ¿Buscas datos de un lugar? <a className="liga" href="/datos/mapa">Mira cómo está tu municipio</a>. Empezamos con Guanajuato.
+          </p>
+        )}
         <Establecimientos />
         <Contratos />
         <Precios />
