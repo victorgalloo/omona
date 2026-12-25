@@ -19,6 +19,7 @@ const FAMILIAS: [imagen: string, rutas: RegExp][] = [
 const RESTO = 'ventanas';
 
 export function Cabeza({ ruta }: { ruta: string }) {
+  if (ruta.startsWith('/datos/mapa')) return null; // ahí la imagen es el propio mapa
   const imagen = FAMILIAS.find(([, r]) => r.test(ruta))?.[0] ?? RESTO;
   return <div aria-hidden="true" className="cabeza" data-imagen={imagen} />;
 }

@@ -1,0 +1,71 @@
+/* Mapa por municipio. Celular: controles, mapa, renglón de lo elegido, leyenda y luego la ficha, en ese orden y sin
+   encimarse. Desde 960 px: el mapa se queda fijo a la izquierda y la ficha corre a la derecha. */
+.todo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.mapa { min-width: 0; }
+.controles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.controles label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+.controles :is(input, select) { width: 100%; padding: 0 12px; color: var(--estrella); text-overflow: ellipsis; }
+.elige select { appearance: none; padding-right: 32px; background: no-repeat right 12px center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.buscar { position: relative; }
+.buscar ul { position: absolute; z-index: 5; top: 100%; left: 0; width: max(100%, 280px); max-width: calc(100vw - 2 * var(--margen-web)); max-height: 300px; overflow-y: auto; margin-top: 6px; border: 1px solid var(--control); border-radius: 4px; background: #000; }
+.buscar li { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.buscar li[aria-selected='true'], .buscar li:hover { background: #23232c; }
+.lienzo { margin-top: 12px; }
+.lienzo svg { display: block; width: 100%; max-height: 62svh; overflow: visible; }
+.lienzo a { cursor: pointer; outline: none; }
+.lienzo a path { stroke: #000; stroke-width: 2.4; stroke-linejoin: round; }
+.marca path { fill: none; stroke: #fff; stroke-width: 6; stroke-linejoin: round; pointer-events: none; }
+.marca path[data-sombra] { stroke: #000; stroke-width: 14; }
+.marca path[data-encima] { stroke-width: 3; }
+.lienzo svg:has(a:focus-visible) .marca path:last-child { stroke-width: 9; }
+.nombres text { font-size: 44px; font-weight: 700; letter-spacing: 0.01em; fill: #fff; stroke: #000; stroke-width: 10; stroke-linejoin: round; paint-order: stroke; dominant-baseline: middle; pointer-events: none; }
+.nombres text:not([data-elegido]) { display: none; }
+.ahora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 19px; line-height: 1.35; }
+.ahora span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.leyenda { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
+.leyenda ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--estrella); }
+.leyenda li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.leyenda i { width: 20px; height: 14px; border: 1px solid var(--control); }
+.leyenda i[data-sin] { background: repeating-linear-gradient(135deg, #000 0 3px, #a8a8b3 3px 5px); }
+.ficha { min-width: 0; }
+.ficha header p { margin-top: 8px; }
+.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; overflow-wrap: anywhere; }
+.tema { padding: 20px 0; border-top: 1px solid var(--linea); }
+.ficha header + .tema { margin-top: 20px; }
+.tema p { margin-top: 4px; }
+.rotulo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rotulo h3 { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
+.rotulo button { min-height: 44px; padding: 0 0 0 12px; font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.rotulo button:disabled { color: var(--tenue); text-decoration: none; }
+.cifra { font-size: 18px; line-height: 1.3; }
+.cifra b { margin-right: 4px; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.giros { margin: 2px 0 0; }
+.giros li { display: flex; justify-content: space-between; gap: 16px; max-width: 460px; padding: 3px 0; }
+.giros b { font-variant-numeric: tabular-nums; }
+.tema .fuente { margin-top: 10px; font-size: 15px; color: var(--tenue); }
+.fuente b { color: var(--estrella); }
+.fuente a { display: inline-block; padding: 4px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nota { font-size: 15px; }
+.nota summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-weight: 400 !important; padding-block: 6px !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--tenue); }
+@media (min-width: 700px) {
+  .nombres text { font-size: 26px; stroke-width: 7; }
+  .nombres text:not([data-elegido]) { display: inline; font-size: 22px; font-weight: 400; }
+  .nombres text[data-visto] { font-weight: 700; }
+}
+@media (min-width: 960px) {
+  .todo { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
+  .mapa { position: sticky; top: 76px; }
+  .lienzo svg { max-height: calc(100svh - 445px); min-height: 380px; }
+}
+/* Tabla de todo el estado: se desliza de lado, con el municipio fijo. */
+.tabla { overflow-x: auto; margin-top: 20px; border-block: 1px solid var(--linea); }
+.tabla table { border-collapse: collapse; min-width: 1240px; width: 100%; font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.tabla :is(th, td) { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--linea); text-align: right; vertical-align: bottom; }
+.tabla thead th { font-weight: 700; vertical-align: top; }
+.tabla thead small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--tenue); }
+.tabla :is(th:first-child, tbody th) { position: sticky; left: 0; min-width: 150px; max-width: 190px; background: #000; text-align: left; }
+.tabla tbody th { font-weight: 400; }
+.tabla tbody a { display: inline-block; padding: 4px 0; }
+.lista { columns: 2 150px; column-gap: 28px; margin-top: 12px; }
+.lista a { display: inline-flex; align-items: center; min-height: 44px; }
+.creditos > li { padding: 14px 0; border-top: 1px solid var(--linea); }
