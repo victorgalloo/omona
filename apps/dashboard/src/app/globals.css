@@ -72,7 +72,7 @@
   [data-tema='blanco'] {
     color-scheme: light;
     --negro: #ffffff; --estrella: #0a0a0f; --tenue: #474b59; --linea: #aeb7cc; --control: #636b80; --velo: rgb(10 10 15 / 0.06);
-    --panel: rgb(255 255 255 / 0.8); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3);
+    --panel: rgb(255 255 255 / 0.92); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3);
     --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 71 75 89; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
     --neon-lime-rgb: 10 10 15; --neon-yellow-rgb: 10 10 15; --neon-cyan-rgb: 10 10 15; --neon-magenta-rgb: 10 10 15;
     --neon-orange-rgb: 10 10 15; --electric-blue-rgb: 10 10 15;

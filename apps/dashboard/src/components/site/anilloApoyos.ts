@@ -1,27 +1,22 @@
 import CUADROS from './anilloCuadros.json';
-import { LUZ } from './esmalteBlanco';
 
 /**
  * Lo que hay detrás de los apoyos: el negro se abre a azul marino y el anillo de Omona, un tubo de vidrio, gira y sube desde el
  * desenfoque. El vidrio, los reflejos y la lente vienen del render (`public/portada/anillo/`, ver `IMAGENES-CREDITOS.md`); aquí
- * solo se funden dos cuadros vecinos sobre el fondo. Todo sale de `Momento`, que a su vez sale del scroll. WebGL 1, sin dependencias.
+ * solo se funden dos cuadros vecinos sobre el fondo. WebGL 1, sin dependencias.
  */
 export type Momento = {
   /** Cuánto se abrió el azul, de 0 a 1. */ azul: number;
   /** Lugar en la secuencia: 0, perdido en el fondo; 1, en su sitio; de ahí sigue girando apenas. */ giro: number;
   /** Opacidad del anillo sobre el azul. */ aro: number;
   /** Cuánto le falta por subir, en altos del anillo. */ baja: number;
-  /** Cuánto volvió el negro, si lo que sigue es negro. */ noche: number;
-  /** Cuánto creció la luz del anillo, si lo que sigue es blanco: 1 es la pantalla entera en blanco puro. */ alba: number;
-  /** Alto en pixeles de la franja de abajo donde amanece. 0: la luz sale del anillo y llena la escena. */ franja: number;
 };
 /** Dónde va el anillo, en pixeles de CSS dentro del lienzo: la caja de `.aro`, que es también su imagen de respaldo. */
 export type Caja = { x: number; y: number; w: number; h: number };
 export type Escena = { medir: (aro: Caja) => void; pintar: (m: Momento) => void; soltar: () => void };
 
 const FONDO = `precision highp float;
-uniform vec2 uRes; uniform vec4 uCaja; uniform float uE, uAzul, uAro, uNoche, uAlba, uFranja, uMezcla; uniform sampler2D uUno, uDos;
-${LUZ}
+uniform vec2 uRes; uniform vec4 uCaja; uniform float uE, uAzul, uAro, uMezcla; uniform sampler2D uUno, uDos;
 float suave(float a, float b, float x) { x = clamp((x - a) / (b - a), 0., 1.); return x * x * (3. - 2. * x); }
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 void main() {
@@ -34,37 +29,13 @@ void main() {
   // El azul se abre desde el anillo hacia las orillas, y ahí queda apenas más hondo.
   float r = length((p - uCaja.xy - uCaja.zw * .5) / max(uRes.x, uRes.y));
   c *= suave(0., 1., uAzul * 1.7 - r * 1.1) * (1. - .20 * suave(.25, .85, r));
-  // De salida el negro sube desde abajo: la orilla de abajo ya es negra cuando la escena se suelta y se une con Ventas.
-  c *= 1. - suave(-.5, .5, max(0., uNoche - .2) * 2.5 - .5 - (1. - q.y));
-  c *= 1. - suave(.80, .985, q.y) * suave(0., .16, uNoche);
-  // De salida hacia el blanco crece la luz del propio anillo: primero se enciende el vidrio, luego se derrama y todo se sobreexpone.
-  // Va del azul al blanco sin pasar por gris (ver LUZ).
-  if (uAlba > 0. || uFranja > 0.) {
-    vec2 e = p - uCaja.xy - uCaja.zw * vec2(.47, .48);
-    float f;
-    if (uFranja > 0.) {
-      // En celular la escena sube con la página: amanece en su propia franja, abajo de los logos, con el arco del anillo.
-      float falta = uRes.y - p.y, x = p.x / uRes.x - .5;
-      f = min((uFranja * (.16 + mix(.10, .62, uAlba) * sqrt(max(0., 1. - x * x / .38))) - falta) / (uFranja * .115) + 1.2, 9.);
-      f = max(f, 7. - falta / uFranja * 26.);
-      c += max(c - azul, 0.) * .6 * uAlba;
-    } else {
-      // Dos luces que se juntan: el halo del anillo y, desde abajo, el mismo arco de los otros cambios de la página.
-      float x = q.x - .5;
-      float halo = max(0., abs(length(e) - uCaja.w * .30) - uCaja.w * .09) / length(uRes);
-      float arco = (1. - q.y) - (-.42 + 2.55 * uAlba) * sqrt(max(0., 1. - x * x / .60));
-      f = log(exp(min(9., (-.50 + 1.25 * uAlba - halo) / .11)) + exp(min(9., -arco / .10)));
-      c += max(c - azul, 0.) * 1.3 * suave(0., .3, uAlba);
-    }
-    c = 1. - (1. - min(c, 1.)) * (1. - luz(f) * suave(0., .06, uAlba + uFranja));
-  }
   // Tramado de un nivel: sin él, un azul tan parejo hace escalones.
   c += (azar(gl_FragCoord.xy) + azar(gl_FragCoord.xy + 47.) - 1.) * 1.4 / 255. * min(1., uAzul * 3.);
   gl_FragColor = vec4(max(c, 0.), 1.);
 }`;
 
-/** Con 3.2 millones de pixeles el anillo se ve nítido en una pantalla densa sin dibujar de más. */
-const MAX_PIXELES = 3_200_000;
+/** Los cuadros del anillo miden 1080 de alto: con más pixeles no se ve mejor y sí cuesta. */
+const MAX_PIXELES = 1_300_000;
 
 function compilar(gl: WebGLRenderingContext): WebGLProgram | null {
   const p = gl.createProgram();
@@ -97,7 +68,7 @@ export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void, desde
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['uRes', 'uCaja', 'uE', 'uAzul', 'uAro', 'uNoche', 'uAlba', 'uFranja', 'uMezcla', 'uUno', 'uDos'].map((n) => [n, gl.getUniformLocation(p, n)]));
+  const u = Object.fromEntries(['uRes', 'uCaja', 'uE', 'uAzul', 'uAro', 'uMezcla', 'uUno', 'uDos'].map((n) => [n, gl.getUniformLocation(p, n)]));
   gl.uniform1i(u.uUno, 0); gl.uniform1i(u.uDos, 1);
 
   // Dos texturas que se turnan: solo se sube un cuadro cuando el recorrido cambia de par.
@@ -155,7 +126,7 @@ export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void, desde
         gl.uniform1f(u.uMezcla, vuelta ? 1 - f : f);
       }
       gl.uniform4f(u.uCaja, caja.x, caja.y + caja.h * m.baja, caja.w, caja.h);
-      gl.uniform1f(u.uAzul, m.azul); gl.uniform1f(u.uAro, a < 0 ? 0 : m.aro); gl.uniform1f(u.uNoche, m.noche); gl.uniform1f(u.uAlba, m.alba); gl.uniform1f(u.uFranja, m.franja);
+      gl.uniform1f(u.uAzul, m.azul); gl.uniform1f(u.uAro, a < 0 ? 0 : m.aro);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     soltar: () => { corte.abort(); cuadros.forEach((x) => x?.close()); },

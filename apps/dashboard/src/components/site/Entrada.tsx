@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { seguirScroll } from './recorridoEntrada';
+import { animarQuieto, girarAnillo } from './recorridoEntrada';
 import type { Tema } from './Ritmo';
 import { montarVidrio, type Caja } from './vidrioLiquido';
 import s from './Portada.module.css';
@@ -10,12 +10,10 @@ import s from './Portada.module.css';
 const SEGUNDO_FIJO = 14;
 
 /**
- * La entrada en dos momentos y una sola escena: el titular sobre vidrio líquido negro y, al bajar, los apoyos sobre el
- * anillo de Omona en vidrio azul
- * (`recorridoEntrada.ts`). Fuera de pantalla no se dibuja.
+ * La entrada son dos pantallas que suben con la página: el titular sobre vidrio líquido negro y los apoyos sobre el anillo de
+ * Omona. Nada depende del scroll; mientras la página se mueve o quedan fuera de pantalla, los lienzos no se dibujan.
  */
 export function Entrada({ children, apoyos, sale }: { children: ReactNode; apoyos: ReactNode; /** El tema de lo que sigue. */ sale: Tema }) {
-  const entrada = useRef<HTMLDivElement>(null);
   const primera = useRef<HTMLDivElement>(null);
   const escena = useRef<HTMLDivElement>(null);
   const cielo = useRef<HTMLCanvasElement>(null);
@@ -35,33 +33,24 @@ export function Entrada({ children, apoyos, sale }: { children: ReactNode; apoyo
           .map((c): Caja => [c.left - o.left, c.top - o.top, c.right - o.left, c.bottom - o.top]);
       });
     };
-    let [cuadro, t, antes, calidad, cuenta, suma] = [0, SEGUNDO_FIJO, 0, 1, 0, 0];
-    const pintar = (ahora: number) => {
-      const paso = antes ? ahora - antes : 0;
-      antes = ahora;
-      t += Math.min(paso, 50) / 1000;
+    let [t, calidad, cuenta, suma] = [SEGUNDO_FIJO, 1, 0, 0];
+    const pintar = (paso: number) => {
+      t += Math.min(paso, 60) / 1000;
       // Equipo lento: baja la resolución del vidrio, no los cuadros.
-      if (paso && paso < 250) { suma += paso; cuenta++; }
-      if (cuenta === 45) {
-        if (suma / cuenta > 26 && calidad > 0.6) { calidad *= 0.8; vidrio.medir(calidad, zonas()); }
+      if (paso < 250) { suma += paso; cuenta++; }
+      if (cuenta === 30) {
+        if (suma / cuenta > 42 && calidad > 0.6) { calidad *= 0.8; vidrio.medir(calidad, zonas()); }
         suma = cuenta = 0;
       }
-      if (!entrada.current?.hasAttribute('data-sin-vidrio')) vidrio.pintar(t);
-      cuadro = requestAnimationFrame(pintar);
+      vidrio.pintar(t);
     };
-    const vigia = new IntersectionObserver(([x]) => {
-      cancelAnimationFrame(cuadro);
-      antes = 0;
-      if (x.isIntersecting) cuadro = requestAnimationFrame(pintar);
-    });
     // Con movimiento reducido se dibuja un solo cuadro, el mismo de la imagen fija.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vigia.observe(e);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches ? () => {} : animarQuieto(e, pintar);
     const talla = new ResizeObserver(() => { vidrio.medir(calidad, zonas()); vidrio.pintar(t); l.setAttribute('data-listo', ''); });
     talla.observe(l);
     e.querySelectorAll('h1').forEach((x) => talla.observe(x));
     const parar = () => {
-      cancelAnimationFrame(cuadro);
-      vigia.disconnect();
+      quieto();
       talla.disconnect();
       l.removeAttribute('data-listo'); // queda la imagen fija
     };
@@ -70,11 +59,11 @@ export function Entrada({ children, apoyos, sale }: { children: ReactNode; apoyo
   }, []);
 
   useEffect(() => {
-    if (entrada.current && escena.current && cielo.current) return seguirScroll(entrada.current, escena.current, cielo.current, sale);
-  }, [sale]);
+    if (escena.current && cielo.current) return girarAnillo(escena.current, cielo.current);
+  }, []);
 
   return (
-    <div ref={entrada} data-tema="negro" data-sale={sale} className={s.entrada}>
+    <div data-tema="negro" data-sale={sale} className={s.entrada}>
       <div ref={primera} data-entrada className={s.primera}>
         <div aria-hidden="true" className={s.vidrio}><canvas ref={lienzo} /></div>
         {children}

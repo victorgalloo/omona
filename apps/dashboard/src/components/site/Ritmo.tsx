@@ -9,7 +9,7 @@ export type Paso = [Tema, (p: { tema: Tema }) => ReactNode];
 /**
  * El ritmo de la página: cada renglón es una sección con su tema. Las vecinas del mismo tema comparten un solo fondo, sin línea
  * entre ellas, y donde el tema cambia el bloque blanco dibuja el cambio en su orilla. Mover o repintar una sección es mover o
- * cambiar su renglón. La entrada resuelve sola su salida (`une`).
+ * cambiar su renglón. El primero llega de los apoyos, que ya terminan en blanco (`une`).
  */
 export function Ritmo({ pasos }: { pasos: Paso[] }) {
   const bloques: { tema: Tema; pasos: Paso[] }[] = [];
@@ -19,8 +19,8 @@ export function Ritmo({ pasos }: { pasos: Paso[] }) {
     else bloques.push({ tema: paso[0], pasos: [paso] });
   }
   return bloques.map(({ tema, pasos: suyos }, i) => (
-    <div key={i} data-tema={tema} data-amanece={(tema === 'blanco' && i > 0) || undefined} data-anochece={(tema === 'blanco' && i < bloques.length - 1) || undefined} className={s.bloque}>
-      {tema === 'blanco' && <Esmalte une={i === 0} />}
+    <div key={i} data-tema={tema} data-amanece={(tema === 'blanco' && i > 0) || undefined} data-anochece={(tema === 'blanco' && i < bloques.length - 1) || undefined} data-une={(tema === 'blanco' && i === 0) || undefined} className={s.bloque}>
+      {tema === 'blanco' && <Esmalte />}
       {suyos.map(([, Seccion], k) => <Seccion key={k} tema={tema} />)}
     </div>
   ));

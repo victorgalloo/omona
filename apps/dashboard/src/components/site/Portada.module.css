@@ -5,46 +5,26 @@
 /* ── Entrada: dos momentos en una escena ── */
 .entrada { --alto: max(100svh, 420px); --franja: 0px; position: relative; isolation: isolate; }
 .primera { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 640px); padding-top: 96px; overflow: clip; }
-.vidrio { position: absolute; z-index: -1; inset: 0; background: #000 url('/portada/base/vidrio-ancho.webp') center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); opacity: var(--vidrio, 1); }
+.vidrio { position: absolute; z-index: -1; inset: 0; background: #000 url('/portada/base/vidrio-ancho.webp') center / 100% 100%; }
 .vidrio canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
 .vidrio canvas[data-listo] { opacity: 1; }
+.vidrio::after { content: ''; position: absolute; inset: 78% 0 0; background: linear-gradient(transparent, #000); }
 @media (max-aspect-ratio: 1/1) { .vidrio { background-image: url('/portada/base/vidrio-alto.webp'); } }
-.primera > :not(.vidrio) { opacity: var(--texto, 1); }
-.entrada[data-ido] .primera { pointer-events: none; }
 
 .escena { position: relative; display: grid; align-items: end; height: calc(var(--alto) + var(--franja)); padding-bottom: var(--franja); overflow: clip; background: #000; }
-.escena > canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
-.azul { position: absolute; inset: 0; background: #001a7a; mask-image: linear-gradient(transparent, #000 5%, #000 84%, transparent); opacity: var(--azul, 1); }
+.escena > canvas { position: absolute; inset: 0; display: none; width: 100%; height: calc(100% - var(--franja)); }
+.azul { position: absolute; inset: 0 0 var(--franja); background: #001a7a; }
 /* El anillo: esta caja le dice al lienzo dónde dibujarlo y, sin lienzo, lo muestra quieto. Siempre completo y sin deformar. */
-.entrada[data-sale='blanco'] .azul { mask-image: linear-gradient(transparent, #000 5%); } /* lo que sigue es blanco: corte limpio, sin pasar por negro */
 .aro { --lado: calc(0.98 * var(--alto)); position: absolute; top: calc(-0.03 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -50%; background: url('/portada/anillo/compu/36.webp') center / 100% 100%; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-/* Con JS y movimiento la escena queda fija una pantalla y media mientras el scroll la recorre. Hasta que el script llega
-   (o si no llega) los apoyos esperan completos en la segunda pantalla; el alto de la página es el mismo. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 521px) {
-  .entrada { height: calc(2.5 * var(--alto) + max(0px, 640px - var(--alto))); } /* lo segundo: en un celular acostado el titular mide más que la pantalla */
-  .primera { position: absolute; z-index: 1; inset: 0 0 auto; }
-  .escena { top: var(--alto); }
-  .entrada[data-listo] .escena { position: sticky; top: 0; }
-  /* Hacia el blanco espera un tercio de pantalla más: lo que tarda en crecer la luz del anillo. */
-  .entrada[data-sale='blanco'] { height: calc(2.85 * var(--alto) + max(0px, 640px - var(--alto))); }
-}
-/* Sin WebGL el blanco llega igual, por opacidad en compu y como degradado en la franja de celular. */
-.escena:has(> canvas[hidden])::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: var(--alba, 0); pointer-events: none; }
-.entrada[data-listo] .escena > canvas:not([hidden]) { display: block; }
-/* En celular son dos pantallas que suben con la página: el azul se funde arriba con el titular y abajo con Ventas. */
-@media (max-width: 899px), (max-height: 520px) { .escena > canvas { mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.12) 5%, rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.88) 21%, #000 27%, #000 84%, transparent); } }
-/* Hacia el blanco, en celular la escena trae abajo la franja donde amanece y ya no se pierde en el negro. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  @media (max-width: 899px), (max-height: 520px) {
-    .entrada[data-sale='blanco'] { --franja: calc(0.62 * var(--alto)); }
-    .entrada[data-sale='blanco'] .escena > canvas { mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.12) calc(0.05 * var(--alto)), rgb(0 0 0 / 0.5) calc(0.13 * var(--alto)), rgb(0 0 0 / 0.88) calc(0.21 * var(--alto)), #000 calc(0.27 * var(--alto))); }
-    .entrada[data-sale='blanco'] .azul { inset: 0 0 var(--franja); mask-image: linear-gradient(transparent, #000 5%); }
-    .entrada[data-sale='blanco'] .escena:has(> canvas[hidden])::after { inset: auto 0 0; height: var(--franja); background: linear-gradient(#001a7a, #1414e6 45%, #9db4ff 75%, #fff); opacity: 1; }
-  }
-}
-.entrada[data-listo] .escena > canvas:not([hidden]) { display: block; }
-/* En celular son dos pantallas que suben con la página: el azul se funde arriba con el titular y abajo con Ventas. */
-@media (max-width: 899px), (max-height: 520px) { .escena > canvas { mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.12) 5%, rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.88) 21%, #000 27%, #000 84%, transparent); } }
+/* Dos pantallas normales: suben con la página, sin escena fija. El azul nace del negro y, si lo que sigue es blanco, abajo
+   trae ya dibujado el amanecer. Degradados encima del lienzo y no máscaras: una máscara lo recompone completo en cada cuadro. */
+.escena[data-listo] > canvas:not([hidden]) { display: block; }
+.escena::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(0.27 * var(--alto)); background: linear-gradient(#000, rgb(0 0 0 / 0.88) 19%, rgb(0 0 0 / 0.5) 48%, rgb(0 0 0 / 0.12) 78%, transparent); pointer-events: none; }
+.escena > .apoyos { z-index: 2; }
+.entrada[data-sale='negro'] .escena::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, #000); }
+.entrada[data-sale='blanco'] { --franja: calc(0.5 * var(--alto)); }
+.entrada[data-sale='blanco'] .escena { background: #001a7a; }
+.entrada[data-sale='blanco'] .escena::after { content: ''; position: absolute; z-index: 1; inset: auto 0 -1px; height: calc(var(--franja) + 2px); background: url('/portada/base/cambio-alba.webp') center / 100% 100%; pointer-events: none; }
 /* Con dos apoyos el primero cae bajo el brillo de la ranura: el anillo sube y se achica un poco para librarlo. */
 @media (min-width: 900px) { .escena:has(li:nth-child(2):last-child) .aro { --lado: calc(0.9 * var(--alto)); top: calc(-0.045 * var(--alto)); } }
 
@@ -61,12 +41,12 @@
 
 /* ── Apoyos: logos oficiales sin tocar. Todos con fondo transparente: ninguno depende de mezclarse con el lienzo. ── */
 .apoyos { position: relative; width: 100%; padding: 0 var(--margen-web) calc(0.085 * var(--alto)); font-size: clamp(10px, 1.1112vw, 16px); text-align: center; }
-.apoyos p, .rotulo { position: relative; opacity: var(--logos, 1); }
+.apoyos p, .rotulo { position: relative; }
 .apoyos p { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
 .apoyos ul { display: flex; justify-content: center; gap: 13.75em; margin-top: 4.5em; }
 .apoyos li { display: grid; justify-items: center; min-width: 15em; } /* columnas parejas: el de en medio queda al centro */
 .logo { position: relative; display: block; width: calc(var(--ancha) * 1em); height: calc(var(--alta) * 1em); margin-block: calc((4.5em - var(--alta) * 1em) / 2); }
-.logo img { position: absolute; left: calc(var(--x) * -100%); top: calc(var(--y) * -100%); width: calc(var(--entero) * 100%); max-width: none; height: auto; opacity: var(--logos, 1); }
+.logo img { position: absolute; left: calc(var(--x) * -100%); top: calc(var(--y) * -100%); width: calc(var(--entero) * 100%); max-width: none; height: auto; }
 .rotulo { margin-top: 24px; font-size: max(16px, 1.125em); line-height: 1.35; letter-spacing: 0.02em; white-space: nowrap; }
 /* Celular acostado: la fila cabe, apilados no. */
 @media (max-width: 899px) and (max-height: 520px) { .aro { --lado: calc(0.72 * var(--alto)); } .apoyos { font-size: clamp(8px, 1.1112vw, 10px); } .apoyos ul { gap: 7vw; } }
@@ -87,18 +67,16 @@
 /* ── Ritmo: bloques de un mismo fondo (`Ritmo.tsx`) ──
    El bloque blanco lleva su esmalte detrás y, en la orilla donde cambia el tema, el espacio del cambio. */
 .bloque { position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
-.esmalte { position: absolute; z-index: -1; inset: 0; }
+.esmalte { position: absolute; z-index: -1; inset: -1px 0; }
 .esmalte > div { position: sticky; top: 0; height: min(100lvh, 100%); background: #fff url('/portada/base/esmalte-ancho.webp') center / cover; }
-.esmalte canvas { display: block; width: 100%; height: 100%; opacity: 0; }
-.esmalte canvas[data-listo] { opacity: 1; }
-/* Con el lienzo dibujado no queda blanco detrás: en una orilla a medio pixel se vería como una línea sobre el negro. */
-.bloque:has(> .esmalte canvas[data-listo]), .esmalte > div:has(canvas[data-listo]) { background: none; }
-.bloque:not([data-amanece]) > .esmalte { top: -1px; } /* se encima en la luz de los apoyos: blanco con blanco */
 @media (max-aspect-ratio: 1/1) { .esmalte > div { background-image: url('/portada/base/esmalte-alto.webp'); } }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .bloque[data-amanece] { padding-top: 34svh; }
-  .bloque[data-anochece] { padding-bottom: 34svh; }
-}
+/* Las orillas: el amanecer y el ocaso ocupan 34svh libres de texto y se terminan de perder sobre el esmalte. */
+.esmalte::before, .esmalte::after { position: absolute; z-index: 1; left: 0; right: 0; height: calc(1.6 * 34svh); background: center / 100% 100%; pointer-events: none; }
+.bloque[data-une] > .esmalte::before { content: ''; top: 0; background-image: linear-gradient(#fff, transparent); }
+.bloque[data-amanece] { padding-top: 34svh; }
+.bloque[data-amanece] > .esmalte::before { content: ''; top: 0; background-image: url('/portada/base/cambio-amanece.webp'); }
+.bloque[data-anochece] { padding-bottom: 34svh; }
+.bloque[data-anochece] > .esmalte::after { content: ''; bottom: 0; background-image: url('/portada/base/cambio-ocaso.webp'); }
 
 /* ── Sección con foto ── */
 .seccion { position: relative; isolation: isolate; overflow: clip; }
@@ -131,7 +109,7 @@
 .recado b { display: block; margin-top: 2px; }
 .trato { padding-top: 16px; border-top: 1px solid var(--estrella); font-size: 17px; line-height: 1.45; text-wrap: pretty; }
 .trato span { display: block; }
-/* Los recados llegan uno tras otro. Una vez, 2.4 s; si el script no llega en 5 s, se completa solo. */
+/* Los recados llegan uno tras otro. Una vez, 1.3 s; si el script no llega en 5 s, se completa solo. */
 [data-paso='espera'] :is(.recado, .trato) { opacity: 0; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .prueba:not([data-paso]) :is(.recado, .trato) { animation: ventas-respaldo 0.3s 5s both; }
@@ -140,12 +118,12 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-paso='entra'] .recado { animation: ventas-llega 0.4s ease-out var(--turno) both; }
   [data-paso='entra'] .cara circle { animation: ventas-prende 0.4s ease-out var(--turno) both; }
-  [data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 1.95s both; }
-  .prueba li { --turno: 0.1s; }
-  .prueba li:nth-child(2) { --turno: 0.45s; }
-  .prueba li:nth-child(3) { --turno: 0.8s; }
-  .prueba li:nth-child(4) { --turno: 1.15s; }
-  .prueba li:nth-child(5) { --turno: 1.5s; }
+  [data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 0.95s both; }
+  .prueba li { --turno: 0s; }
+  .prueba li:nth-child(2) { --turno: 0.2s; }
+  .prueba li:nth-child(3) { --turno: 0.4s; }
+  .prueba li:nth-child(4) { --turno: 0.6s; }
+  .prueba li:nth-child(5) { --turno: 0.8s; }
 }
 @keyframes ventas-llega { from { opacity: 0; translate: 0 6px; } }
 @keyframes ventas-prende { from { fill: var(--control); } }
@@ -156,7 +134,7 @@
   [data-tema='blanco'] .ventas .foto img { position: absolute; left: calc(50% - 50px); width: auto; max-width: none; height: 100%; aspect-ratio: 1.6; translate: -73.3%; }
   .ventas > .marco { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 72px; align-items: center; }
   .ventas .texto { max-width: 420px; }
-  .ventas .prueba { margin-top: 0; padding: 22px 28px; border-radius: 20px; background: var(--panel); box-shadow: var(--filo); backdrop-filter: blur(18px) saturate(1.3); }
+  .ventas .prueba { margin-top: 0; padding: 22px 28px; border-radius: 20px; background: var(--panel); box-shadow: var(--filo); }
 }
 
 /* ── Datos: conecta, une, protege y pregunta, unidos por una línea ── */
@@ -165,7 +143,7 @@
 .plataforma ol li::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: #1414e6; transform-origin: 0 0; }
 .plataforma ol b { display: block; font-size: 18px; }
 .plataforma ol span { display: block; text-wrap: pretty; }
-.consulta { padding: 18px 18px 20px; border-radius: 20px; background: var(--panel); box-shadow: var(--filo); backdrop-filter: blur(18px) saturate(1.3); font-size: 17px; line-height: 1.4; }
+.consulta { padding: 18px 18px 20px; border-radius: 20px; background: var(--panel); box-shadow: var(--filo); font-size: 17px; line-height: 1.4; }
 .cabeza { display: flex; justify-content: space-between; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 .cabeza span, .respuesta li span { color: var(--tenue); }
 .pregunta { width: fit-content; margin: 14px 0 18px auto; padding: 10px 16px; border-radius: 18px 18px 4px; background: #1414e6; color: #fff; }
@@ -175,15 +153,15 @@
 .respuesta li b:last-child { grid-area: 1 / 2 / span 2; align-self: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .respuesta li span, .fuente { font-size: 14px; }
 .fuente { padding-block: 10px 16px; border-top: 1px solid var(--linea); }
-/* El dato baja por la línea y al final llega la respuesta. Una vez, 2 s; sin script en 5 s, se completa solo. */
+/* El dato baja por la línea y al final llega la respuesta. Una vez, 1.3 s; sin script en 5 s, se completa solo. */
 [data-paso='espera'] :is(.respuesta, .consulta .trato) { opacity: 0; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .plataforma:not([data-paso]) :is(.respuesta, .trato) { animation: ventas-respaldo 0.3s 5s both; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .plataforma[data-paso='entra'] ol li::before { animation: datos-baja 0.4s ease-in-out calc(var(--turno) + 0.15s) both; }
-  .plataforma[data-paso='entra'] .respuesta { animation: ventas-llega 0.45s ease-out 1.1s both; }
-  .plataforma[data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 1.5s both; }
+  .plataforma[data-paso='entra'] .respuesta { animation: ventas-llega 0.45s ease-out 0.6s both; }
+  .plataforma[data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 0.85s both; }
   .plataforma ol li { --turno: 0s; }
   .plataforma ol li:nth-child(2) { --turno: 0.4s; }
   .plataforma ol li:nth-child(3) { --turno: 0.8s; }

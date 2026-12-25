@@ -37,7 +37,7 @@ export function MarketingVivo({ className, children }: { className: string; chil
         luego(ms + 180, () => { delete escena.dataset.clic; delete escena.dataset.va; });
       }
       luego(RECORRIDO[RECORRIDO.length - 1][0] + 260, soltar);
-    }, { threshold: Math.min(0.6, (0.6 * innerHeight) / escena.offsetHeight) });
+    }, { threshold: Math.min(0.12, (0.12 * innerHeight) / escena.offsetHeight) });
     escena.dataset.paso = 'espera';
     ojo.observe(escena);
     const eventos = ['pointerdown', 'keydown', 'focusin'] as const;
