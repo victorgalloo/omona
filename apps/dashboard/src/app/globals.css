@@ -8,7 +8,8 @@
 @layer base {
   :root,
   [data-theme='light'],
-  [data-theme='dark'] {
+  [data-theme='dark'],
+  [data-tema] {
     color-scheme: dark;
 
     /* ── El sistema ── */
@@ -17,6 +18,8 @@
     --tenue: #b4b4c0; /* texto secundario: 10.2:1 */
     --linea: #545457; /* filetes y contornos de panel; nunca texto */
     --control: #8a8a94; /* contorno de campos y botones secundarios: 6.1:1 */
+    --tenue-rgb: 180 180 192; --linea-rgb: 84 84 87; --control-rgb: 138 138 148;
+    --relleno: var(--negro); /* las caras de los dibujos de línea */
     --velo: rgb(240 240 250 / 0.1); /* el único relleno: al pasar el cursor o elegir */
 
     --font-sistema: var(--font-d-din), var(--font-signos), 'DIN Alternate', 'Arial Narrow', sans-serif;
@@ -62,6 +65,22 @@
     --chart-marker-background: #000; --chart-marker-border: #8a8a94; --chart-marker-foreground: #f0f0fa; --chart-label: #b4b4c0;
     --chart-scale-01: #17171b; --chart-scale-02: #2c2c30; --chart-scale-03: #545457; --chart-scale-04: #8a8a94; --chart-scale-05: #f0f0fa;
     --chart-scale-pattern-color: #17171b;
+  }
+
+  /* ── Tema blanco ── Los nombres dicen el papel que cumplen: `--negro` es el fondo y `--estrella`, la tinta. Una sección cambia de
+     tema con `data-tema` (`Ritmo.tsx`) y todo lo de adentro, botones y alias incluidos, toma la tinta que le toca. */
+  [data-tema='blanco'] {
+    color-scheme: light;
+    --negro: #ffffff; --estrella: #0a0a0f; --tenue: #474b59; --linea: #aeb7cc; --control: #636b80; --velo: rgb(10 10 15 / 0.06);
+    --relleno: #f7f9fd;
+    --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 71 75 89; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
+    --neon-lime-rgb: 10 10 15; --neon-yellow-rgb: 10 10 15; --neon-cyan-rgb: 10 10 15; --neon-magenta-rgb: 10 10 15;
+    --neon-orange-rgb: 10 10 15; --electric-blue-rgb: 10 10 15;
+    --background: #ffffff; --foreground: #0a0a0f; --background-rgb: 255 255 255; --foreground-rgb: 10 10 15;
+    --surface: #ffffff; --surface-2: #eef1f8; --surface-elevated: #ffffff; --muted: #474b59; --muted-foreground: #0a0a0f;
+    --border: #aeb7cc; --border-hover: #636b80; --border-strong: #0a0a0f; --md-syntax: #474b59; --accent-green: #0a0a0f; --accent-link: #0a0a0f;
+    --info: #0a0a0f; --info-muted: #eef1f8; --warning: #0a0a0f; --warning-muted: #eef1f8; --success: #0a0a0f; --success-muted: #eef1f8;
+    --error: #0a0a0f; --error-muted: #eef1f8; --focus-ring: #0a0a0f; --focus-ring-alpha: rgb(10 10 15 / 0.2);
   }
 
   * { border-color: var(--linea); scrollbar-width: thin; scrollbar-color: var(--linea) var(--negro); }
@@ -148,7 +167,7 @@ a:is(.ring-card, .tarjeta-blanca):hover { box-shadow: var(--anillo-fuerte); back
 }
 .btn-ghost { border-color: var(--control); }
 :is(.btn-fill, .btn-ghost):not(:disabled):hover { background: var(--velo); border-color: var(--estrella); }
-:is(.btn-fill, .btn-ghost):active { background: rgb(240 240 250 / 0.2); }
+:is(.btn-fill, .btn-ghost):active { background: rgb(var(--bone-rgb) / 0.2); }
 :is(.btn-fill, .btn-ghost):disabled { cursor: progress; border-style: dashed; }
 .btn-elegido { background: var(--velo); border-color: var(--estrella); }
 .btn-chico { min-height: 44px; padding: 8px 16px; }
@@ -169,6 +188,7 @@ a:is(.ring-card, .tarjeta-blanca):hover { box-shadow: var(--anillo-fuerte); back
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%23f0f0fa' stroke-width='1.8'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
 }
 :where(input[type='checkbox']):disabled { opacity: 0.5; cursor: not-allowed; }
+[data-tema='blanco'] :where(input[type='checkbox']):checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%230a0a0f' stroke-width='1.8'/%3E%3C/svg%3E"); }
 select:not([multiple]):not([size]) {
   -webkit-appearance: none; appearance: none; padding-right: 2.5rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.4'/%3E%3C/svg%3E");

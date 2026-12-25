@@ -2,11 +2,12 @@ import type { Config } from 'tailwindcss';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
 /** Negro, estrella y sus dos apoyos. No hay color de acento: el azul de Omona vive como luz dentro de las imágenes. */
-const NEGRO = '#000000';
-const ESTRELLA = '#f0f0fa';
-const TENUE = '#b4b4c0'; // texto secundario: 10.2:1 sobre negro
-const LINEA = '#545457'; // filetes entre renglones y contornos de panel; nunca texto
-const CONTROL = '#8a8a94'; // contorno de lo que se toca: 6.1:1
+/* Por variable, para que una sección en blanco (`data-tema`) cambie de tinta con las mismas clases. */
+const NEGRO = 'rgb(var(--ink-rgb) / <alpha-value>)'; // #000000
+const ESTRELLA = 'rgb(var(--bone-rgb) / <alpha-value>)'; // #f0f0fa
+const TENUE = 'rgb(var(--tenue-rgb) / <alpha-value>)'; // #b4b4c0: texto secundario: 10.2:1 sobre negro
+const LINEA = 'rgb(var(--linea-rgb) / <alpha-value>)'; // #545457: filetes entre renglones y contornos de panel; nunca texto
+const CONTROL = 'rgb(var(--control-rgb) / <alpha-value>)'; // #8a8a94: contorno de lo que se toca: 6.1:1
 
 /** Nombres heredados (papel, tinta, eléctrico…). Ya no distinguen color: distinguen si es texto o fondo. */
 const TINTAS = [

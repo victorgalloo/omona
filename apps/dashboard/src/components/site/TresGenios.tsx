@@ -1,17 +1,22 @@
 import { Logo } from '@/components/shared/Logo';
 import { AlEntrar } from './AlEntrar';
 import { DibujoBase, DibujoFicha, DibujoFuentes } from './TresGeniosDibujos';
+import type { Tema } from './Ritmo';
 import s from './Portada.module.css';
+
+/** La versión de cada foto para fondo blanco: recortada o pasada a tinta, sobre transparente. */
+const CLARA = { torre: 'torre-dia', mexico: 'mexico-dia', cuantica: 'cuantica-dia', fibra: 'fibra-dia' };
 
 /**
  * La foto de una sección, a sangre: vertical arriba del texto en celular y tableta, horizontal detrás en escritorio.
  * Procedencia y licencia de cada una: `IMAGENES-CREDITOS.md`.
  */
-export function Foto({ nombre }: { nombre: 'torre' | 'mexico' | 'cuantica' | 'fibra' }) {
+export function Foto({ nombre, tema }: { nombre: keyof typeof CLARA; tema: Tema }) {
+  const archivo = tema === 'blanco' ? CLARA[nombre] : nombre;
   return (
     <picture className={s.foto}>
-      <source media="(max-width: 899px)" srcSet={`/portada/base/${nombre}-alto.webp`} width={960} height={1080} />
-      <img src={`/portada/base/${nombre}.webp`} alt="" width={2400} height={1500} loading="lazy" decoding="async" />
+      <source media="(max-width: 899px)" srcSet={`/portada/base/${archivo}-alto.webp`} width={960} height={1080} />
+      <img src={`/portada/base/${archivo}.webp`} alt="" width={2400} height={1500} loading="lazy" decoding="async" />
     </picture>
   );
 }
@@ -24,10 +29,10 @@ const SEGUIMIENTO = [
 ];
 
 /** Ventas: el relato y, debajo, el seguimiento ya hecho que solo espera el visto bueno. */
-export function GenioVentas() {
+export function GenioVentas({ tema }: { tema: Tema }) {
   return (
     <section id="ventas" className={s.seccion}>
-      <Foto nombre="torre" />
+      <Foto nombre="torre" tema={tema} />
       <div className={s.marco}>
         <div className={s.texto}>
           <p className={s.autor}>Victor Jiménez Gallo · Ventas</p>
@@ -56,10 +61,10 @@ export function GenioVentas() {
 }
 
 /** Datos: México de noche desde órbita y, al pie, los tres pasos dibujados con línea de 1 px. */
-export function GenioDatos() {
+export function GenioDatos({ tema }: { tema: Tema }) {
   return (
     <section id="datos" className={`${s.seccion} ${s.datos}`}>
-      <Foto nombre="mexico" />
+      <Foto nombre="mexico" tema={tema} />
       <div className={s.marco}>
         <div className={s.texto}>
           <p className={s.autor}>Juan José «Pepe» Cardona · Infraestructura de datos</p>

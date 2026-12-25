@@ -14,3 +14,8 @@ Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de
 | `mexico*` | [iss073e0088816](https://images.nasa.gov/details/iss073e0088816), Ciudad de México y alrededores, 16-may-2025, girada 90° | NASA (JSC) | Sin derechos de autor en EE. UU. ([guía de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/)) |
 | `vidrio-*`, `og.jpg` | Cuadro fijo del shader propio (`vidrioLiquido.ts`) | Omona | Propia |
 | `../anillo/compu/*`, `../anillo/cel/*` | Render propio en Blender (Cycles): el anillo del logo en vidrio, 50 posturas; `anilloCuadros.json` dice cuál es cada una y la 36 es el anillo en su sitio | Omona | Propia |
+| `torre-dia*` | [Moscow, Evolution Tower (401)](https://commons.wikimedia.org/wiki/File:Moscow,_Evolution_Tower_(401).jpg), recortada y graduada | karel291 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0): exige crédito visible al autor: está al pie de la portada |
+| `mexico-dia*` | La misma foto de `mexico*`, pasada a globo blanco con las ciudades en trama de puntos | NASA (JSC); arreglo de Omona | Como `mexico*` |
+| `cuantica-dia*` | La misma imagen de `cuantica*`, pasada a tinta | Planet Volumes; arreglo de Omona | Como `cuantica*` |
+| `fibra-dia*` | El mismo render de `fibra*`, pasado a globo blanco | Omona; NASA Earth Observatory | Como `fibra*` |
+| `esmalte-*` | Cuadro fijo del shader propio (`esmalteBlanco.ts`) | Omona | Propia |

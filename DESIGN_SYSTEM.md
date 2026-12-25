@@ -23,6 +23,12 @@ letra. Contornos de 1 px. Ningún color de acento.
   negro (`tailwind.config.ts`, `backgroundColor`). No los uses en código nuevo.
 - El estado lo dice el texto (`.pildora`), no un color.
 
+### Tema blanco (muestra del 24-dic-2026, sin publicar)
+
+La portada alterna bloques negros y blancos (`RITMO` en `app/page.tsx`; `Ritmo.tsx`). `data-tema='blanco'` cambia los mismos
+nombres: `--negro` es el fondo (`#ffffff`) y `--estrella`, la tinta (`#0a0a0f`). El fondo es esmalte (`Esmalte`, `esmalteBlanco.ts`) y
+el cambio de tema es luz: negro, azul, blanco, nunca gris. Las fotos usan su versión clara (`CLARA` en `TresGenios.tsx`).
+
 ## 2. Letra
 
 D-DIN (Datto, SIL OFL 1.1), solo 400 y 700, en `lib/fuentes.ts`. Son los archivos originales: «D-DIN» es nombre

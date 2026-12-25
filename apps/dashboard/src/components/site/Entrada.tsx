@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { seguirScroll } from './recorridoEntrada';
+import type { Tema } from './Ritmo';
 import { montarVidrio, type Caja } from './vidrioLiquido';
 import s from './Portada.module.css';
 
@@ -13,7 +14,7 @@ const SEGUNDO_FIJO = 14;
  * anillo de Omona en vidrio azul
  * (`recorridoEntrada.ts`). Fuera de pantalla no se dibuja.
  */
-export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: ReactNode }) {
+export function Entrada({ children, apoyos, sale }: { children: ReactNode; apoyos: ReactNode; /** El tema de lo que sigue. */ sale: Tema }) {
   const entrada = useRef<HTMLDivElement>(null);
   const primera = useRef<HTMLDivElement>(null);
   const escena = useRef<HTMLDivElement>(null);
@@ -69,11 +70,11 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: Rea
   }, []);
 
   useEffect(() => {
-    if (entrada.current && escena.current && cielo.current) return seguirScroll(entrada.current, escena.current, cielo.current);
-  }, []);
+    if (entrada.current && escena.current && cielo.current) return seguirScroll(entrada.current, escena.current, cielo.current, sale);
+  }, [sale]);
 
   return (
-    <div ref={entrada} className={s.entrada}>
+    <div ref={entrada} data-tema="negro" data-sale={sale} className={s.entrada}>
       <div ref={primera} data-entrada className={s.primera}>
         <div aria-hidden="true" className={s.vidrio}><canvas ref={lienzo} /></div>
         {children}

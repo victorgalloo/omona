@@ -3,7 +3,7 @@
 .marco { position: relative; width: 100%; max-width: var(--ancho-web); margin-inline: auto; padding-inline: var(--margen-web); }
 
 /* ── Entrada: dos momentos en una escena ── */
-.entrada { --alto: max(100svh, 420px); position: relative; isolation: isolate; }
+.entrada { --alto: max(100svh, 420px); --franja: 0px; position: relative; isolation: isolate; }
 .primera { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 640px); padding-top: 96px; overflow: clip; }
 .vidrio { position: absolute; z-index: -1; inset: 0; background: #000 url('/portada/base/vidrio-ancho.webp') center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); opacity: var(--vidrio, 1); }
 .vidrio canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
@@ -12,10 +12,11 @@
 .primera > :not(.vidrio) { opacity: var(--texto, 1); }
 .entrada[data-ido] .primera { pointer-events: none; }
 
-.escena { position: relative; display: grid; align-items: end; height: var(--alto); overflow: clip; background: #000; }
+.escena { position: relative; display: grid; align-items: end; height: calc(var(--alto) + var(--franja)); padding-bottom: var(--franja); overflow: clip; background: #000; }
 .escena > canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
 .azul { position: absolute; inset: 0; background: #001a7a; mask-image: linear-gradient(transparent, #000 5%, #000 84%, transparent); opacity: var(--azul, 1); }
 /* El anillo: esta caja le dice al lienzo dónde dibujarlo y, sin lienzo, lo muestra quieto. Siempre completo y sin deformar. */
+.entrada[data-sale='blanco'] .azul { mask-image: linear-gradient(transparent, #000 5%); } /* lo que sigue es blanco: corte limpio, sin pasar por negro */
 .aro { --lado: calc(0.98 * var(--alto)); position: absolute; top: calc(-0.03 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -50%; background: url('/portada/anillo/compu/36.webp') center / 100% 100%; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 /* Con JS y movimiento la escena queda fija una pantalla y media mientras el scroll la recorre. Hasta que el script llega
    (o si no llega) los apoyos esperan completos en la segunda pantalla; el alto de la página es el mismo. */
@@ -24,6 +25,22 @@
   .primera { position: absolute; z-index: 1; inset: 0 0 auto; }
   .escena { top: var(--alto); }
   .entrada[data-listo] .escena { position: sticky; top: 0; }
+  /* Hacia el blanco espera un tercio de pantalla más: lo que tarda en crecer la luz del anillo. */
+  .entrada[data-sale='blanco'] { height: calc(2.85 * var(--alto) + max(0px, 640px - var(--alto))); }
+}
+/* Sin WebGL el blanco llega igual, por opacidad en compu y como degradado en la franja de celular. */
+.escena:has(> canvas[hidden])::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: var(--alba, 0); pointer-events: none; }
+.entrada[data-listo] .escena > canvas:not([hidden]) { display: block; }
+/* En celular son dos pantallas que suben con la página: el azul se funde arriba con el titular y abajo con Ventas. */
+@media (max-width: 899px), (max-height: 520px) { .escena > canvas { mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.12) 5%, rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.88) 21%, #000 27%, #000 84%, transparent); } }
+/* Hacia el blanco, en celular la escena trae abajo la franja donde amanece y ya no se pierde en el negro. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 899px), (max-height: 520px) {
+    .entrada[data-sale='blanco'] { --franja: calc(0.62 * var(--alto)); }
+    .entrada[data-sale='blanco'] .escena > canvas { mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.12) calc(0.05 * var(--alto)), rgb(0 0 0 / 0.5) calc(0.13 * var(--alto)), rgb(0 0 0 / 0.88) calc(0.21 * var(--alto)), #000 calc(0.27 * var(--alto))); }
+    .entrada[data-sale='blanco'] .azul { inset: 0 0 var(--franja); mask-image: linear-gradient(transparent, #000 5%); }
+    .entrada[data-sale='blanco'] .escena:has(> canvas[hidden])::after { inset: auto 0 0; height: var(--franja); background: linear-gradient(#001a7a, #1414e6 45%, #9db4ff 75%, #fff); opacity: 1; }
+  }
 }
 .entrada[data-listo] .escena > canvas:not([hidden]) { display: block; }
 /* En celular son dos pantallas que suben con la página: el azul se funde arriba con el titular y abajo con Ventas. */
@@ -66,6 +83,22 @@
 .equipo { display: grid; padding-block: 12px 20px; }
 .equipo::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: 10px; background: var(--linea); }
 @media (min-width: 1024px) { .equipo { grid-template-columns: repeat(3, 1fr); padding-bottom: 28px; } }
+
+/* ── Ritmo: bloques de un mismo fondo (`Ritmo.tsx`) ──
+   El bloque blanco lleva su esmalte detrás y, en la orilla donde cambia el tema, el espacio del cambio. */
+.bloque { position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
+.esmalte { position: absolute; z-index: -1; inset: 0; }
+.esmalte > div { position: sticky; top: 0; height: min(100lvh, 100%); background: #fff url('/portada/base/esmalte-ancho.webp') center / cover; }
+.esmalte canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+.esmalte canvas[data-listo] { opacity: 1; }
+/* Con el lienzo dibujado no queda blanco detrás: en una orilla a medio pixel se vería como una línea sobre el negro. */
+.bloque:has(> .esmalte canvas[data-listo]), .esmalte > div:has(canvas[data-listo]) { background: none; }
+.bloque:not([data-amanece]) > .esmalte { top: -1px; } /* se encima en la luz de los apoyos: blanco con blanco */
+@media (max-aspect-ratio: 1/1) { .esmalte > div { background-image: url('/portada/base/esmalte-alto.webp'); } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .bloque[data-amanece] { padding-top: 62svh; }
+  .bloque[data-anochece] { padding-bottom: 62svh; }
+}
 
 /* ── Sección con foto ── */
 .seccion { position: relative; isolation: isolate; overflow: clip; }
@@ -122,7 +155,7 @@
 .tarjeta span span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .flecha { display: none; }
 .esquema { display: block; width: 100%; height: auto; }
-.esquema :is(path, rect, circle) { fill: #000; stroke: var(--estrella); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.esquema :is(path, rect, circle) { fill: var(--relleno); stroke: var(--estrella); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .esquema .punto { fill: var(--estrella); stroke: none; }
 .esquema .cable { display: none; }
 @media (min-width: 900px) {
@@ -146,6 +179,8 @@
 .recursos nav a:hover, .plegado > summary:hover { border-color: var(--estrella); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .plegado > summary { width: calc(100% - 2 * var(--margen-web)); max-width: var(--columna); margin: 0 0 72px max(var(--margen-web), (100% - 1392px) / 2); border-bottom: 1px solid var(--linea); cursor: pointer; list-style: none; }
 .plegado > summary::-webkit-details-marker { display: none; }
+.credito { max-width: var(--ancho-web); margin-inline: auto; padding: 0 var(--margen-web) 32px; color: var(--tenue); font-size: 14px; }
+.credito a { text-decoration: underline; text-underline-offset: 3px; }
 .plegado > summary::after { content: ''; width: 9px; height: 9px; margin-right: 4px; border: solid var(--estrella); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; }
 .plegado[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 .recursos > .marco { padding-bottom: 0; }
@@ -161,3 +196,6 @@
 @media (min-width: 900px) and (max-width: 1279px) {
   .foto img { mask-image: linear-gradient(90deg, transparent 44%, #000 82%), linear-gradient(transparent, #000 14%, #000 74%, transparent); mask-composite: intersect; }
 }
+/* Sobre blanco las fotos ya vienen recortadas o en tinta, con su salida al papel: no se funden con máscara. */
+[data-tema='blanco'] .foto img { mask-image: none; }
+@media (min-width: 900px) and (max-width: 1279px) { [data-tema='blanco'] .foto img { mask-image: linear-gradient(90deg, transparent 40%, #000 72%); } }
