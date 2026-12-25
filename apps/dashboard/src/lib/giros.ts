@@ -387,7 +387,7 @@ export const SEGUROS: Record<GiroLang, GiroTexto> = {
     },
     sub: 'Esta recepcionista es un programa de inteligencia artificial: si no alcanzas a contestar, le escribe al cliente en menos de 60 segundos, en español o inglés. Así no tiene que buscar otra oficina. No habla por teléfono: manda mensajes. Te llega el resumen y tú das precios, pólizas y consejos. Desde USD 250 al mes, con la instalación incluida.',
     ctaTool: { href: '/verificador-embudo-bilingue', label: 'Ver 7 puntos para revisar tu página →' },
-    ctaMail: { href: MAIL_SEG_ES, label: 'Escríbele un correo a Victor, fundador de Omona →' },
+    ctaMail: { href: MAIL_SEG_ES, label: 'Escríbele un correo a Victor, cofundador de Omona →' },
     dataEyebrow: 'Lo medimos nosotros · noviembre de 2026',
     dataSub: 'Son miembros de dos grupos de negocios hispanos, uno en Fort Worth, Texas, y otro en Nueva Jersey. También hay bancos y cooperativas. Leímos solo su página principal.',
     metrics: [
@@ -525,7 +525,7 @@ export const SEGUROS: Record<GiroLang, GiroTexto> = {
     },
     sub: 'This receptionist is an AI program. When you can’t pick up, it texts your client in under 60 seconds, in English or Spanish, so they don’t have to try another office. It doesn’t talk on the phone. It sends you a summary. Prices, policies and advice come from you. From USD 250 a month, setup included.',
     ctaTool: { href: '/en/speed-to-lead-checker', label: 'See 7 things to check on your website →' },
-    ctaMail: { href: MAIL_SEG_EN, label: 'Email Victor, Omona’s founder →' },
+    ctaMail: { href: MAIL_SEG_EN, label: 'Email Victor, Omona’s co-founder →' },
     dataEyebrow: 'Our own count · November 2026',
     dataSub: 'These businesses are members of two Hispanic business groups, one in Fort Worth, Texas, and one in New Jersey. Banks and credit unions are included. We only read their homepages.',
     metrics: [
