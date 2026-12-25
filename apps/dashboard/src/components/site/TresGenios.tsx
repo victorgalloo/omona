@@ -47,9 +47,13 @@ export function GenioVentas({ tema }: { tema: Tema }) {
         <AlEntrar className={s.prueba}>
           <figcaption><b>Tu equipo de agentes</b> <span>Ejemplo</span></figcaption>
           <ol>
-            {EQUIPO.map(({ puesto, cuando, trazo, dice, toca }) => (
+            {EQUIPO.map(({ puesto, cuando, trazo, dice, toca }, i) => (
               <li key={puesto}>
-                <svg aria-hidden="true" viewBox="-8 -8 40 40" className={s.cara}><circle cx="12" cy="12" r="20" /><path d={trazo} /></svg>
+                <svg aria-hidden="true" viewBox="-8 -8 40 40" className={s.cara}>
+                  {/* El contorno que se enciende cuando le toca a este agente (`Luces.tsx`): medio aro que se desvanece hacia la cola. */}
+                  {i === 0 && <defs><linearGradient id="luz-agente" gradientUnits="userSpaceOnUse" x1="30.8" y1="12" x2="-6.8" y2="12"><stop stopColor="#8fb0ff" stopOpacity="0" /><stop offset="0.85" stopColor="#8fb0ff" /><stop offset="1" stopColor="#8fb0ff" stopOpacity="0" /></linearGradient></defs>}
+                  <circle cx="12" cy="12" r="20" /><path d={trazo} /><path d="M30.8 12a18.8 18.8 0 0 1-37.6 0" className={s.contorno} />
+                </svg>
                 <p className={s.puesto}><b>Agente de {puesto}</b> <span>{cuando}</span></p>
                 <p className={s.recado}>{dice} <b>{toca}</b></p>
               </li>

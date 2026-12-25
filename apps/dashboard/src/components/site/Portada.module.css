@@ -115,6 +115,7 @@
 .prueba li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding-block: 14px; border-top: 1px solid var(--linea); }
 .cara { grid-row: span 2; width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .cara circle { fill: #1414e6; stroke: none; }
+.contorno { stroke-width: 1.4; stroke: url('#luz-agente'); stroke-linecap: butt; opacity: 0; transform-origin: 12px 12px; }
 .puesto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; font-size: 17px; line-height: 1.35; }
 .puesto span { font-size: 14px; letter-spacing: 0.04em; white-space: nowrap; }
 .recado { margin-top: 3px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
@@ -131,6 +132,8 @@
   [data-paso='entra'] .recado { animation: ventas-llega 0.4s ease-out var(--turno) both; }
   [data-paso='entra'] .cara circle { animation: ventas-prende 0.4s ease-out var(--turno) both; }
   [data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 0.95s both; }
+  /* El turno pasa de un agente al siguiente: una luz da una vuelta al contorno de su círculo. */
+  .prueba li[data-luz] .contorno { animation: ventas-turno 3.2s linear; }
   .prueba li { --turno: 0s; }
   .prueba li:nth-child(2) { --turno: 0.2s; }
   .prueba li:nth-child(3) { --turno: 0.4s; }
@@ -138,6 +141,7 @@
   .prueba li:nth-child(5) { --turno: 0.8s; }
 }
 @keyframes ventas-llega { from { opacity: 0; translate: 0 6px; } }
+@keyframes ventas-turno { from { opacity: 0; transform: rotate(-90deg); } 20%, 75% { opacity: 1; } to { opacity: 0; transform: rotate(330deg); } }
 @keyframes ventas-prende { from { fill: var(--control); } }
 /* Con ancho de sobra, el equipo va a la derecha del relato, sobre la torre. */
 @media (min-width: 1360px) {

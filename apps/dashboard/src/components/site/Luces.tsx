@@ -8,7 +8,7 @@ import s from './Portada.module.css';
 /** Segundos: lo que tarda una vuelta por un contorno, un viaje entre puntos, y el respiro después de cada uno. */
 const [CONTORNO, VIAJE, PAUSA] = [8, 4.5, 1.8];
 /** Cuántas vueltas da el dibujo antes de pasarle la luz a la lista, y cuánto se queda la luz en cada renglón (igual que en el CSS). */
-const RITMO = { torre: { vueltas: Infinity, renglon: 3 }, mexico: { vueltas: 3, renglon: 2.2 } };
+const RITMO = { torre: { vueltas: 1, renglon: 3.6 }, mexico: { vueltas: 3, renglon: 2.2 } };
 const PUNTOS = 160;
 
 const suave = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
