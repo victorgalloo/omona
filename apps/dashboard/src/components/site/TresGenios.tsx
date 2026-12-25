@@ -7,7 +7,7 @@ import s from './Portada.module.css';
  * La foto de una sección, a sangre: vertical arriba del texto en celular y tableta, horizontal detrás en escritorio.
  * Procedencia y licencia de cada una: `IMAGENES-CREDITOS.md`.
  */
-export function Foto({ nombre }: { nombre: 'torre' | 'mexico' | 'chispas' | 'ventanas' }) {
+export function Foto({ nombre }: { nombre: 'torre' | 'mexico' | 'cuantica' | 'fibra' }) {
   return (
     <picture className={s.foto}>
       <source media="(max-width: 899px)" srcSet={`/portada/base/${nombre}-alto.webp`} width={960} height={1080} />

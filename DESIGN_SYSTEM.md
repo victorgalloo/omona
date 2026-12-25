@@ -52,7 +52,8 @@ Nada de tracking negativo ni de pesos intermedios.
 - A sangre, de orilla a orilla. El texto va encima sin tarjeta. En celular la foto va arriba y el texto debajo.
 - Propia o de dominio público, con fuente comprobada en `apps/dashboard/IMAGENES-CREDITOS.md` **antes** de publicar.
 - Con sentido para la sección: torre (ventas), México de noche (datos), tráfico (marketing), chispas (lo que se
-  construye), oficinas encendidas (agentes y recursos), cámara (seguridad).
+  construye), oficinas encendidas (agentes y recursos), cámara (seguridad),
+  computadora cuántica («¿Necesitas más manos?») y red mundial de fibra (recursos de la portada).
 - Graduadas a una sola voz: casi monocromas y frías, negro a 0. Los archivos van en `public/portada/base/`.
 - Sin cohetes ni planetas de adorno, y sin insinuar el respaldo de nadie.
 - Páginas interiores: `LandingNav` pone la foto con `Cabeza`, según la ruta. No hay que declararla.

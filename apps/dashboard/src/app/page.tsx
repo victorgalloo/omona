@@ -58,7 +58,7 @@ export default function LandingPage() {
         <GenioDatos />
         <BloqueMarketing />
         <section className={s.seccion}>
-          <Foto nombre="chispas" />
+          <Foto nombre="cuantica" />
           <div className={s.marco}>
             <div className={s.texto}>
               <p><strong className={s.grito}>¿Necesitas más manos?</strong> Tenemos aliados: setters, closers, ingenieros de datos, diseñadores gráficos, fotógrafos y videógrafos.</p>
@@ -67,7 +67,7 @@ export default function LandingPage() {
           </div>
         </section>
         <div className={`${s.seccion} ${s.recursos}`}>
-          <Foto nombre="ventanas" />
+          <Foto nombre="fibra" />
           <div className={s.marco}>
             <nav aria-label="Recursos">
               <a href="/datos" id="empresas">Directorio de empresas</a><a href="/datos#mapa-mx" id="mapa-mx">Mapa de México</a>
