@@ -161,6 +161,9 @@ const dir='edge/privado/directorio/',out='edge/out/assets/',sha=b=>createHash('s
 const manifiesto=fs.readFileSync(dir+'dirmanifiesto.bin');assert.equal(sha(manifiesto),SELLO);
 assert.equal(sha(names.filter(n=>n!=='dirmanifiesto.bin').map(n=>n+' '+sha(fs.readFileSync(dir+n))+'\n').join('')),JSON.parse(manifiesto).huella);
 for(const n of names){assert(/^dir[a-z0-9]{2,60}\.bin$/.test(n)&&!fs.existsSync(out+n));fs.copyFileSync(dir+n,out+n)}
+// Con la recarga mensual del SAT, un edge/privado de otro mes regresaría a un corte viejo: quien salió de una lista volvería a aparecer.
+const corte=JSON.parse(manifiesto).fuentes.find(f=>f.slug==='sat-lista-69').corte,vig=process.env.HOME+'/.hermes/omona/encargos/mas-grande-2312/directorio/recarga/vigente.json';
+if(fs.existsSync(vig)){const v=JSON.parse(fs.readFileSync(vig));assert(corte>=v.corte,`edge/privado trae las listas del SAT del ${corte} y en línea están las del ${v.corte}: cópialo de ${v.edge}/privado`)}
 assert(fs.readdirSync(out).length<=19000);console.log('Directorio:',names.length,'archivos');
 JS
 fi
