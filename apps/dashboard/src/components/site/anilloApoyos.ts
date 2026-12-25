@@ -56,14 +56,14 @@ function compilar(gl: WebGLRenderingContext): WebGLProgram | null {
 
 /** Orden de descarga: primero el anillo en su sitio, luego salteados, para que el recorrido exista completo desde el inicio. */
 const ENTERO = CUADROS.indexOf(1);
-const orden = () => {
+const orden = (desde: number) => {
   const o = [ENTERO];
-  for (const salto of [8, 4, 2, 1]) for (let i = 0; i < CUADROS.length; i += salto) if (!o.includes(i)) o.push(i);
+  for (const salto of [8, 4, 2, 1]) for (let i = 0; i < CUADROS.length; i += salto) if (!o.includes(i) && CUADROS[i] >= desde) o.push(i);
   return o;
 };
 
-/** `listo` avisa cada vez que llega un cuadro. */
-export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void): Escena | null {
+/** `listo` avisa cada vez que llega un cuadro; `desde` es el primer lugar de la secuencia que se va a usar. */
+export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void, desde: number): Escena | null {
   const gl = lienzo.getContext('webgl', { alpha: false, antialias: false, depth: false });
   const p = gl && compilar(gl);
   if (!gl || !p) return null;
@@ -84,7 +84,7 @@ export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void): Esce
   const cuadros: (ImageBitmap | undefined)[] = [];
   const corte = new AbortController();
   const bajar = async () => {
-    const cola = orden(), carpeta = innerWidth < 700 ? 'cel' : 'compu';
+    const cola = orden(desde), carpeta = innerWidth < 700 ? 'cel' : 'compu';
     await Promise.all([1, 2, 3, 4].map(async () => {
       for (let i = cola.shift(); i !== undefined; i = cola.shift()) {
         try {

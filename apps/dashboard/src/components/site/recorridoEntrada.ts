@@ -3,6 +3,9 @@ import { montarAnillo } from './anilloApoyos';
 /** La misma condición que activa el recorrido en `Portada.module.css`. Sin ella, los dos momentos son dos pantallas fijas. */
 const RECORRIDO = '(scripting: enabled) and (prefers-reduced-motion: no-preference)';
 
+/** Donde cabe el recorrido fijo. En celular no: al parar a medio camino solo se veía el anillo borroso, sin titular ni logos. */
+const AMPLIA = '(min-width: 900px) and (min-height: 521px)';
+
 const recta = (a: number, b: number, x: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 const suave = (a: number, b: number, x: number) => { const t = recta(a, b, x); return t * t * (3 - 2 * t); };
 
@@ -13,7 +16,9 @@ const suave = (a: number, b: number, x: number) => { const t = recta(a, b, x); r
  */
 export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLCanvasElement): () => void {
   if (!matchMedia(RECORRIDO).matches) return () => {};
-  let anillo = montarAnillo(l, () => pintar());
+  const amplia = matchMedia(AMPLIA);
+  // En celular el anillo nunca pasa por el desenfoque: esos cuadros no se bajan.
+  let anillo = montarAnillo(l, () => pintar(), amplia.matches ? 0 : 0.8);
   const aro = escena.querySelector<HTMLElement>('[data-aro]')!;
   let [cuadro, antes, t, va] = [0, 0, 0, -1];
   const primera = entrada.firstElementChild as HTMLElement;
@@ -21,6 +26,13 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
   const pantallas = () => Math.max(0, (-entrada.getBoundingClientRect().top - Math.max(0, primera.offsetHeight - escena.offsetHeight)) / escena.offsetHeight);
   const poner = (n: string, x: number) => entrada.style.setProperty(n, x.toFixed(4));
   const pintar = () => {
+    if (!amplia.matches) {
+      // Dos pantallas normales: titular y logos siempre a la vista, el anillo nítido y girando apenas con el scroll.
+      for (const n of ['--texto', '--vidrio', '--logos', '--azul']) entrada.style.removeProperty(n);
+      for (const a of ['data-ido', 'data-sin-vidrio']) entrada.removeAttribute(a);
+      anillo?.pintar({ azul: 1, noche: 0, aro: 1, baja: 0.003 * Math.sin(t * 0.5), giro: 0.88 + 0.28 * Math.max(0, va) + 0.045 * Math.sin(t * 0.36) });
+      return;
+    }
     const azul = suave(0.07, 0.55, va), noche = recta(1.3, 2.35, va);
     poner('--texto', 1 - suave(0.1, 0.4, va));
     poner('--vidrio', 1 - suave(0.08, 0.42, va));
@@ -62,7 +74,7 @@ export function seguirScroll(entrada: HTMLElement, escena: HTMLElement, l: HTMLC
   l.addEventListener('webglcontextlost', perder);
   // Con teclado, una liga del titular que recibe el foco ya apagada trae de vuelta la primera pantalla.
   const enfocar = (x: FocusEvent) => {
-    if ((x.target as Element).matches(':focus-visible')) setTimeout(() => { if (pantallas() > 0.1) scrollTo({ top: scrollY + entrada.getBoundingClientRect().top }); });
+    if ((x.target as Element).matches(':focus-visible')) setTimeout(() => { if (amplia.matches && pantallas() > 0.1) scrollTo({ top: scrollY + entrada.getBoundingClientRect().top }); });
   };
   primera.addEventListener('focusin', enfocar);
   entrada.setAttribute('data-listo', '');
