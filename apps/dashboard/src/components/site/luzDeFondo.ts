@@ -21,6 +21,7 @@ export function luzDeFondo(seccion: HTMLElement, l: HTMLCanvasElement, turno: Tu
 
   const escoger = () => {
     const [o, b, e] = [seccion.getBoundingClientRect(), bloque.getBoundingClientRect(), getComputedStyle(bloque, '::before')];
+    if (!e.backgroundImage.includes('esmalte')) return null; // en fondo negro no hay cintas
     const { w, h, lineas } = CINTAS[e.backgroundImage.includes('esmalte-alto') ? 'alto' : 'ancho'];
     // El fondo se estira al bloque; el del final de la página conserva su proporción y se pierde hacia abajo (`Portada.module.css`).
     const [alto, y0] = [parseFloat(e.height), b.top - o.top + parseFloat(e.top)];

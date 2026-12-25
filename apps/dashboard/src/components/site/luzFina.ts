@@ -8,9 +8,9 @@ export type Trazo = { x: Float32Array; y: Float32Array; a: Float32Array; largo: 
 
 /** De una línea `x, y, x, y…` a un trazo. `lugar` la lleva a su sitio en el lienzo y dice cuánto se ve ahí; `aparta` la corre
  *  esos pixeles a la derecha de su avance. */
-export function trazo(p: number[], lugar: (x: number, y: number) => [x: number, y: number, seVe: number], aparta = 0): Trazo {
+export function trazo(p: number[], lugar: (x: number, y: number, i: number) => [x: number, y: number, seVe: number], aparta = 0): Trazo {
   const q: [number, number, number][] = [];
-  for (let i = 0; i < p.length; i += 2) q.push(lugar(p[i], p[i + 1]));
+  for (let i = 0; i < p.length; i += 2) q.push(lugar(p[i], p[i + 1], i / 2));
   const tramos = [0];
   for (let i = 1; i < q.length; i++) tramos.push(tramos[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]));
   const largo = tramos[tramos.length - 1];
