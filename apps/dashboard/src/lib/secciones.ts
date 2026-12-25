@@ -13,7 +13,7 @@ export const SECCIONES_PORTADA: Pagina[] = [
   { href: '#ventas', label: 'Ventas' },
   { href: '#datos', label: 'Datos' },
   { href: '#marketing', label: 'Marketing' },
-  { href: '/datos#mapa-mx', label: 'Mapa' },
+  { href: '#mapa', label: 'Mapa' },
 ];
 
 /** Las dos páginas que el encabezado ya llevaba. */

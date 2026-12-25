@@ -72,12 +72,13 @@ function Hechos({ t, m, d }: { t: TemaId; m: Municipio; d: Datos }) {
   return <><p className={s.cifra}><b>Sin dato</b></p><p>La fuente no trae registros de este municipio en ese periodo. No quiere decir que sea cero.</p></>;
 }
 
-function Bloque({ t, m, d, activo, ver }: { t: Tema; m: Municipio; d: Datos; activo: boolean; ver: (t: TemaId) => void }) {
+function Bloque({ t, m, d, activo, ver }: { t: Tema; m: Municipio; d: Datos; activo: boolean; /** Sin él, la ficha solo trae el tema del mapa y no hay a cuál cambiar. */ ver?: (t: TemaId) => void }) {
+  const T = ver ? 'h3' : 'h5';
   return (
     <section className={s.tema} data-tema-ficha={t.id} data-activo={activo || undefined} aria-labelledby={`t-${t.id}`}>
       <div className={s.rotulo}>
-        <h3 id={`t-${t.id}`}>{t.nombre}</h3>
-        <button type="button" onClick={() => ver(t.id)} disabled={activo}>{activo ? 'En el mapa' : 'Ver en el mapa'}</button>
+        <T id={`t-${t.id}`}>{t.nombre}</T>
+        {ver && <button type="button" onClick={() => ver(t.id)} disabled={activo}>{activo ? 'En el mapa' : 'Ver en el mapa'}</button>}
       </div>
       <Hechos t={t.id} m={m} d={d} />
       {t.aviso && <p>{t.aviso}</p>}
@@ -124,7 +125,8 @@ function Buscar({ d, elegir }: { d: Datos; elegir: (m: Municipio) => void }) {
   );
 }
 
-export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; inicial: string; /** En la página de un municipio, su nombre es el h1. */ titular: 'h1' | 'h2' }) {
+/** `enPortada`: no toca la dirección ni el título de la página, y la ficha trae solo el tema elegido con la liga a la completa. */
+export function MapaMunicipal({ datos: d, inicial, titular, enPortada = false }: { datos: Datos; inicial: string; /** En la página de un municipio, su nombre es el h1. */ titular: 'h1' | 'h2' | 'h4'; enPortada?: boolean }) {
   const [sel, setSel] = useState(inicial), [tema, setTema] = useState<TemaId>('neg'), [encima, setEncima] = useState<string | null>(null), [copiado, setCopiado] = useState('');
   const svg = useRef<SVGSVGElement>(null);
   const m = d.municipios.find((x) => x.s === sel) ?? d.municipios[0], t = TEMAS.find((x) => x.id === tema)!;
@@ -135,6 +137,7 @@ export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; in
   /** Lo que se ve queda en la dirección: se puede compartir y Atrás funciona. */
   const espera = useRef<ReturnType<typeof setTimeout>>();
   const apunta = useCallback((slug: string, tm: TemaId, modo: 'push' | 'replace') => {
+    if (enPortada) return;
     const x = d.municipios.find((y) => y.s === slug)!, c = TEMAS.find((y) => y.id === tm)!.clave;
     document.title = `${tituloDe(d, x)} | Omona`;
     // Safari rechaza más de 100 cambios seguidos y, por la vía de Next, eso tumba la página: se escribe directo,
@@ -144,12 +147,13 @@ export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; in
     };
     clearTimeout(espera.current);
     if (modo === 'push') escribe(); else espera.current = setTimeout(escribe, 200);
-  }, [d]);
+  }, [d, enPortada]);
   const elegir = (x: Municipio, modo: 'push' | 'replace' = 'push') => { setCopiado(''); if (x.s === sel) return; setSel(x.s); apunta(x.s, tema, modo); };
   const ver = (id: TemaId) => { setCopiado(''); setTema(id); apunta(sel, id, 'replace'); };
   /** Desde la ficha, en celular el mapa quedó arriba: se regresa a él. */
   const enMapa = (id: TemaId) => { ver(id); const r = svg.current?.getBoundingClientRect(); if (r && r.bottom < 200) svg.current!.scrollIntoView({ block: 'center' }); };
   useEffect(() => {
+    if (enPortada) return;
     const lee = () => {
       clearTimeout(espera.current);
       const p = window.location.pathname.split('/')[4] ?? INICIAL[d.slug], q = new URLSearchParams(window.location.search).get('tema');
@@ -158,7 +162,7 @@ export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; in
     };
     lee(); window.addEventListener('popstate', lee);
     return () => { clearTimeout(espera.current); window.removeEventListener('popstate', lee); };
-  }, [d]);
+  }, [d, enPortada]);
 
   /** Con las flechas se pasa al vecino más cercano en esa dirección. */
   const flecha = (e: React.KeyboardEvent) => {
@@ -230,9 +234,11 @@ export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; in
         <header>
           <T id="ficha-municipio">{m.n}</T>
           <p>{num(m.pob)} habitantes en el Censo de 2020. Con esa población calculamos las cifras por habitante.{m.of && ` Nombre oficial: ${m.of}.`}</p>
-          <p className={s.compartir}><button type="button" className="btn-ghost btn-chico" onClick={compartir}>Compartir {m.n}</button> <span role="status">{copiado}</span></p>
+          {enPortada
+            ? <p className={s.compartir}><a href={ruta(d, m)} className="btn-ghost btn-chico">Ver todo de {m.n}</a></p>
+            : <p className={s.compartir}><button type="button" className="btn-ghost btn-chico" onClick={compartir}>Compartir {m.n}</button> <span role="status">{copiado}</span></p>}
         </header>
-        {TEMAS.map((x) => <Bloque key={x.id} t={x} m={m} d={d} activo={x.id === tema} ver={enMapa} />)}
+        {TEMAS.filter((x) => !enPortada || x.id === tema).map((x) => <Bloque key={x.id} t={x} m={m} d={d} activo={x.id === tema} ver={enPortada ? undefined : enMapa} />)}
       </article>
     </div>
   );

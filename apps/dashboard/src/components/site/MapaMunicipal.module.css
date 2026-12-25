@@ -34,7 +34,7 @@
 .ficha header + .tema { margin-top: 20px; }
 .tema p { margin-top: 4px; }
 .rotulo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.rotulo h3 { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
+.rotulo :is(h3, h5) { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
 .rotulo button { min-height: 44px; padding: 0 0 0 12px; font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .rotulo button:disabled { color: var(--tenue); text-decoration: none; }
 .cifra { font-size: 18px; line-height: 1.3; }

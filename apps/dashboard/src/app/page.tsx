@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ComoTrabajan, LoDemas, PlanesPortada, Wrap } from '@/components/site/Home';
+import { MapaPortada } from '@/components/site/MapaPortada';
 import { Menu } from '@/components/site/Menu';
 import { Paginas } from '@/components/site/Paginas';
 import { Pasos } from '@/components/site/Pasos';
@@ -84,6 +85,7 @@ const RITMO: Paso[] = [
   ['blanco', GenioVentas],
   ['blanco', GenioDatos],
   ['negro', BloqueMarketing],
+  ['negro', MapaPortada],
   ['negro', Manos],
   ['blanco', Ligas],
 ];
