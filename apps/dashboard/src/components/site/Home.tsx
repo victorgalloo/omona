@@ -41,7 +41,6 @@ import {
   HERO_PRODUCTOS,
   HERO_SUB,
   IMPLEMENTAR,
-  INCLUIDO_PLANES,
   PLANES,
   PLANES_INCLUYE,
   PLANES_INTRO,
@@ -1083,51 +1082,33 @@ export function Profundo() {
   );
 }
 
-/**
- * f · Lo que ya operamos (papel): rótulo, h2 y frase; debajo, en este orden, los planes (`#planes`), «Todo lo que ya
- * funciona» (`#todo`), el investigador con la frase literal de Victor (`HERO_CAMPO_INTRO`, ancla `#investigar`, el
- * `BOTON` de siempre) y un plegado «Cómo trabajan, paso a paso» con las secciones de la portada anterior, en su orden
- * (sus anclas siguen en el HTML: el navegador abre el plegado al llegar a una).
- */
-export function Operamos() {
+/** Los planes y, debajo, el investigador de dominio que los recomienda. */
+export function PlanesPortada() {
   return (
-    <section
-      data-seccion="operamos-planes"
-      aria-label="Planes y todo lo que ya funciona"
-      className="scroll-mt-24 pt-[calc(var(--section-gap)/2)]"
-    >
-      {/* Corrida 6: el rótulo, el titular y la frase de «Lo que ya operamos» viven en el mar del iceberg (`Profundo`);
-          aquí quedan los planes, «Todo lo que ya funciona», el investigador y el plegado. */}
+    <div className="pt-10">
       <Planes sub />
-      <Todo sub />
       <Wrap className="pb-12">
         <div className="max-w-[600px]">
           <p className="mb-2 text-pretty text-base font-semibold text-obsidian">{HERO_CAMPO_INTRO}</p>
           <InvestigadorDominio lang="es" id="investigar" boton={BOTON} llamado={PLANES_LLAMADO} />
         </div>
       </Wrap>
-      <details className="group/plegado border-y border-dotted border-linea">
-        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-          <Wrap className="flex min-h-[72px] items-center justify-between gap-4 py-5">
-            <span className="titular-cartel text-[length:clamp(32px,3.4vw,44px)] text-electrico">{OPERAMOS.plegado}</span>
-            <ChevronDown
-              aria-hidden
-              strokeWidth={2}
-              className="h-6 w-6 shrink-0 text-electrico transition-transform duration-200 motion-reduce:transition-none group-open/plegado:rotate-180"
-            />
-          </Wrap>
-        </summary>
-        <div className="pb-[var(--section-gap)]">
-          <CasoFranja />
-          <Encuentran />
-          <Pestanas />
-          <Prueba />
-          <ParaQuien />
-          <Metodo />
-          <LaIdea />
-        </div>
-      </details>
-    </section>
+    </div>
+  );
+}
+
+/** El recorrido completo de los empleados digitales, en su orden. */
+export function ComoTrabajan() {
+  return (
+    <div className="pb-[var(--section-gap)] pt-10">
+      <CasoFranja />
+      <Encuentran />
+      <Pestanas />
+      <Prueba />
+      <ParaQuien />
+      <Metodo />
+      <LaIdea />
+    </div>
   );
 }
 
@@ -1622,165 +1603,6 @@ export function LaIdea() {
               <p className="text-pretty text-[20px] leading-[1.45] text-white sm:text-[22px]">«{cita}»</p>
             </blockquote>
           </div>
-        </div>
-      </Wrap>
-    </section>
-  );
-}
-
-/** 8 · Todo lo que ya funciona: una tarjeta por cosa viva, con lo que hace y el precio pegado al nombre. */
-const GRATIS: { href: string; label: string; linea: string }[] = [
-  { href: '/verificador-embudo-bilingue', label: '¿Te pueden escribir?', linea: 'Revisa si te pueden escribir al momento.' },
-  { href: '/verificador-visibilidad-ia', label: '¿Te encuentran?', linea: 'Lo que Google y ChatGPT ven de tu sitio.' },
-  { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón', linea: 'Tu buzón saluda en los dos idiomas.' },
-  { href: '/mensaje-confirmacion-cita', label: 'Recordatorio de cita', linea: 'Para que tus clientes sí lleguen.' },
-];
-/**
- * Los dos agentes de mensualidad ya no se venden sueltos (Victor, 2-dic-2026 ~10:45: «Los absorben»): son empleados
- * digitales de los planes. Van sin precio, con su página.
- */
-const EN_PLANES: { href: string; label: string; linea: string }[] = [
-  { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento', linea: 'Para que no te dejen en visto.' },
-  { href: '/agente-ficha-google', label: 'Agente de tu ficha', linea: 'Contesta cada reseña en el idioma del cliente.' },
-  { href: '/agente-recordatorio-de-pago', label: 'Agente de cobranza', linea: 'Te dice a quién cobrarle hoy, con el mensaje listo.' },
-  { href: '/agente-contratos-mantenimiento', label: 'Agente de planes de mantenimiento', linea: 'Te avisa cada visita y cada renovación.' },
-  { href: '/agente-documentos-taxes', label: 'Agente de documentos para taxes', linea: 'Te dice qué papel le falta a cada cliente.' },
-  { href: '/agente-contratos-de-limpieza', label: 'Agente de contratos de limpieza', linea: 'Cada lunes, las licitaciones que sí te convienen.' },
-  { href: '/agente-de-anuncios', label: 'Agente de anuncios', linea: 'Te dice en qué se fue el dinero y te deja cada cambio listo.' },
-  { href: '/plan-de-marketing', label: 'Agente de marketing y contenido', linea: 'Cada lunes, tus publicaciones listas para tu visto bueno.' },
-];
-/** Lo de pago único: una fila de 4 (como «Gratis»). */
-const CON_PRECIO: { href: string; label: string; precio: string; linea: string }[] = [
-  { href: '/kit-visibilidad-ia', label: 'Kit de visibilidad en IA', precio: 'USD 149 una vez', linea: 'Los archivos corregidos de tu sitio.' },
-  { href: '/perfil-google-suspendido', label: 'Perfil suspendido', precio: 'USD 49 una vez', linea: 'La carta para pedirle a Google que te regrese tu ficha, en español e inglés.' },
-  { href: '/kit-whatsapp-business', label: 'Kit de WhatsApp Business', precio: 'USD 49 una vez', linea: 'Tu WhatsApp listo en dos idiomas, con link y QR.' },
-  { href: '/kit-fichas-bing-apple-yelp', label: 'Kit de fichas en Bing, Apple y Yelp', precio: 'USD 79 una vez', linea: 'Para que ChatGPT también te encuentre.' },
-  { href: '/kit-seo-contratistas', label: 'Kit de SEO para contratistas', precio: 'USD 149 una vez', linea: 'Tus páginas por servicio y ciudad, para aparecer en Google, en dos idiomas.' },
-  { href: '/cambiar-direccion-negocio-google', label: 'Cambio de dirección en Google', precio: 'USD 49 una vez', linea: 'Plan para mudarte o cambiar de nombre en Google.' },
-  { href: '/bookkeeping-en-espanol', label: 'Contabilidad mensual en español', precio: 'USD 250 al mes', linea: 'Cada mes sabes cuánto entró, salió y te quedó.' },
-  { href: '/quitar-resena-yelp', label: 'Reseña falsa en Yelp', precio: 'USD 49 una vez', linea: 'El texto del reporte, listo para mandarlo tú.' },
-  { href: '/quitar-resena-falsa-google', label: 'Reseña falsa en Google', precio: 'USD 49 una vez', linea: 'El reporte y la apelación, listos para mandarlos tú.' },
-  { href: '/informe-de-anuncios', label: 'Informe de tus anuncios', precio: 'USD 79 una vez', linea: 'Qué parte de tus anuncios no trajo clientes.' },
-];
-const PAGOS: { href: string; label: string }[] = [
-  { href: '/seguridad-tienda-en-linea', label: 'Alarma de tu tienda en línea, gratis' },
-  { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC, gratis' },
-  { href: '/verificador-registro-spf', label: 'Registro SPF, gratis' },
-  { href: '/verificador-cabeceras-seguridad', label: 'Cabeceras de seguridad, gratis' },
-  { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos' },
-  { href: '/seguridad', label: 'Qué cubrimos' },
-];
-
-/**
- * Una tarjeta de «Todo lo que ya funciona»: toda la tarjeta es la liga (flecha arriba a la derecha), el nombre,
- * lo que hace y, si tiene, el precio pegado abajo en mono. El grupo («Gratis» / «En los planes» / «Con precio») lo
- * dice su sello. Cada grupo mide lo que su contenido (sin altura mínima común: las «Gratis» no heredan el alto de las
- * de precio); dentro de una fila, `h-full` las empareja.
- */
-function TarjetaProducto({ href, label, linea, precio }: { href: string; label: string; linea: string; precio?: string }) {
-  return (
-    <li className="min-w-0">
-      <Link href={href} className="tarjeta-blanca group flex h-full flex-col gap-2 p-5">
-        <span className="flex items-start justify-between gap-3">
-          <span className="text-body font-semibold text-obsidian">{label}</span>
-          <ArrowRight
-            aria-hidden
-            strokeWidth={2}
-            className="mt-[3px] h-4 w-4 shrink-0 text-obsidian transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-0.5"
-          />
-        </span>
-        <span className="text-pretty text-body text-charcoal">{linea}</span>
-        {precio ? <span className="mt-auto whitespace-nowrap pt-3 font-mono text-[16px] font-medium tabular-nums text-obsidian">{precio}</span> : null}
-      </Link>
-    </li>
-  );
-}
-
-/** Un grupo de tarjetas: su sello a la izquierda (arriba en celular y tableta) y sus cuatro tarjetas. */
-function GrupoTodo({ sello, children }: { sello: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-3 lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-6">
-      <p className="sello flex items-center gap-1.5 lg:items-start lg:pt-5">{sello}</p>
-      {children}
-    </div>
-  );
-}
-
-export function Todo({ sub = false }: { sub?: boolean } = {}) {
-  return (
-    <section data-seccion="todo" aria-labelledby="todo" className={sub ? 'pb-12' : 'pb-[var(--section-gap)]'}>
-      <Wrap>
-        {/* `sub`: subsección de «Lo que ya operamos» (título un paso abajo, en tinta; mismo id y texto). */}
-        <h2 id="todo" className={`scroll-mt-24 ${sub ? 'text-heading !text-electrico' : 'text-titular text-obsidian'}`}>
-          {SECCIONES.todo}
-        </h2>
-        {/* «Gratis» (fila de 4), «En los planes» (los dos agentes, sin precio, con la línea que manda a #planes) y
-            «Con precio» (lo de pago único, fila de 4). */}
-        <div className="mt-8 grid gap-8">
-          <GrupoTodo
-            sello={
-              <span className="flex items-center gap-1.5 text-verde">
-                <Hecho />
-                Gratis
-              </span>
-            }
-          >
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {GRATIS.map((g) => (
-                <TarjetaProducto key={g.href} {...g} />
-              ))}
-            </ul>
-          </GrupoTodo>
-          <GrupoTodo sello="En los planes">
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {EN_PLANES.map((g) => (
-                <TarjetaProducto key={g.href} {...g} />
-              ))}
-              {/* La tercera ficha no es un producto: es la puerta a los planes. Invertida, para que se lea distinta. */}
-              <li className="min-w-0 sm:col-span-2 lg:col-span-1">
-                <a href="#planes" className="group flex h-full flex-col gap-2 rounded-[4px] border border-control p-5 transition-colors hover:border-current">
-                  <span className="flex items-start justify-between gap-3">
-                    <span className="text-body font-semibold">Ver los planes</span>
-                    <ArrowRight aria-hidden strokeWidth={2} className="mt-[3px] h-4 w-4 shrink-0" />
-                  </span>
-                  <span className="text-pretty text-body">{INCLUIDO_PLANES.es}.</span>
-                </a>
-              </li>
-            </ul>
-          </GrupoTodo>
-          <GrupoTodo sello="Con precio">
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {CON_PRECIO.map((g) => (
-                <TarjetaProducto key={g.href} {...g} />
-              ))}
-            </ul>
-          </GrupoTodo>
-        </div>
-        <div className="mt-10 divide-y divide-linea border-y border-linea">
-          <details className={`${GRUPO[2]}`}>
-            <summary className={`${sumCls} flex min-h-[56px] flex-wrap items-center py-3 text-body font-medium text-obsidian`}>
-              Pagos seguros: que no te desvíen un pago con un correo falso
-              <VerMas nivel={2} />
-            </summary>
-            <ul className="grid gap-1.5 pb-6">
-              {PAGOS.map((g) => (
-                <Vin key={g.href}>
-                  <Link href={g.href} className={ligaCls}>
-                    {g.label}
-                  </Link>
-                </Vin>
-              ))}
-            </ul>
-          </details>
-          <details className={`${GRUPO[3]}`}>
-            <summary className={`${sumCls} flex min-h-[56px] flex-wrap items-center py-3 text-body font-medium text-obsidian`}>
-              Quién está detrás
-              <VerMas nivel={3} />
-            </summary>
-            <div className="pb-4">
-              <LoDemas interno />
-            </div>
-          </details>
         </div>
       </Wrap>
     </section>

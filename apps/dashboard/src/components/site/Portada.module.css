@@ -24,12 +24,9 @@
 .aro canvas[data-listo] { opacity: 1; }
 .aro:has(canvas[data-listo])::before { display: none; }
 
-.menu, .equipo { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.menu { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 96px; }
-.menu nav { display: flex; gap: clamp(20px, 2.5vw, 36px); }
-.menu a, .equipo a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.menu a:hover, .equipo a:hover { text-decoration-line: underline; }
-.menu .marca { gap: 10px; font-size: 22px; letter-spacing: 0.04em; text-transform: none; }
+.equipo { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.equipo a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.equipo a:hover { text-decoration-line: underline; }
 
 .titular { align-self: center; padding-block: 56px; }
 .titular h1 { max-width: 19ch; font-size: clamp(34px, 4.6vw, 66px); font-weight: 700; line-height: 1.06; letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
@@ -71,7 +68,7 @@
 .bloque { display: flow-root; position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
 .bloque[data-tema='blanco'] { background: #fcfdff; }
 .bloque[data-tema='blanco']::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url('/portada/base/esmalte-ancho.webp') center / 100% 100%; }
-.bloque:last-child::before { bottom: auto; height: min(100%, 100svh + var(--franja)); background-size: 100% auto; background-position: top; mask-image: linear-gradient(#000 70%, transparent); } /* con las herramientas abiertas crece mucho: el esmalte no se estira */
+.bloque:last-child::before { bottom: auto; height: min(100%, 100svh + var(--franja)); background-size: 100% auto; background-position: top; mask-image: linear-gradient(#000 70%, transparent); } /* con lo plegado abierto crece mucho: el esmalte no se estira */
 @media (max-aspect-ratio: 1/1) { .bloque[data-tema='blanco']::before { background-image: url('/portada/base/esmalte-alto.webp'); } }
 .arco { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(1.8 * var(--franja)); pointer-events: none; }
 .bloque[data-amanece] { padding-top: var(--franja); }
@@ -215,25 +212,47 @@
 /* ── Aliados, recursos y herramientas ── */
 .grito { display: block; margin-bottom: 20px; }
 .emoji { filter: grayscale(1) brightness(1.3); }
-.recursos nav { display: grid; max-width: var(--columna); }
-.recursos nav a, .plegado > summary {
-  display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-top: 1px solid var(--linea);
-  font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: border-color 0.15s;
+/* Todas las páginas: el título junto al globo y, debajo, los grupos. En celular van en dos columnas y sin la frase de apoyo. */
+.recursos > .marco.paginas { display: block; min-height: 0; padding-block: 96vw 48px; }
+.paginas h2 { font-size: clamp(30px, 3.6vw, 52px); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
+.grupos { margin-top: 36px; }
+.grupo { padding-block: 18px 14px; border-top: 1px solid var(--linea); }
+.grupo h3 { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
+.grupo ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 6px; }
+.grupo li a { display: grid; align-content: center; min-height: 48px; padding-block: 6px; line-height: 1.3; }
+.grupo b { font-size: 16px; font-weight: 400; text-wrap: pretty; text-decoration: underline transparent 1px; text-underline-offset: 4px; transition: text-decoration-color 0.15s; }
+.grupo a:hover b { text-decoration-color: currentColor; }
+.linea { display: none; }
+.precio { color: var(--tenue); font-size: 14px; }
+.legales { display: flex; flex-wrap: wrap; gap: 0 24px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.legales a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tenue); font-size: 16px; }
+.legales a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 720px) {
+  .grupo { display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 24px; padding-block: 26px 18px; }
+  .grupo ul { margin-top: -4px; column-gap: 32px; }
+  .grupo li a { align-content: start; min-height: 0; padding-block: 4px 16px; }
+  .grupo b { font-size: 18px; font-weight: 700; }
+  .linea { display: block; margin-top: 2px; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+  .precio { margin-top: 2px; }
 }
-.recursos nav a:hover, .plegado > summary:hover { border-color: var(--estrella); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.plegado > summary { width: calc(100% - 2 * var(--margen-web)); max-width: var(--columna); margin: 0 0 72px max(var(--margen-web), (100% - 1392px) / 2); border-bottom: 1px solid var(--linea); cursor: pointer; list-style: none; }
+@media (min-width: 900px) { .recursos > .marco.paginas { padding-top: max(60svh, 540px); } .paginas h2 { max-width: 12ch; } }
+@media (min-width: 1100px) { .grupo { grid-template-columns: 240px minmax(0, 1fr); } .grupo ul { grid-template-columns: repeat(3, 1fr); } }
+
+.plegados { padding-bottom: 72px; }
+.plegado > summary {
+  display: flex; align-items: center; justify-content: space-between; width: calc(100% - 2 * var(--margen-web)); max-width: 1392px; min-height: 60px;
+  margin-inline: auto; border-top: 1px solid var(--linea); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; list-style: none; transition: border-color 0.15s;
+}
+.plegado:last-child > summary { border-bottom: 1px solid var(--linea); }
+.plegado > summary:hover { border-color: var(--estrella); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .plegado > summary::-webkit-details-marker { display: none; }
 .plegado > summary::after { content: ''; width: 9px; height: 9px; margin-right: 4px; border: solid var(--estrella); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; }
 .plegado[open] > summary::after { rotate: 225deg; translate: 0 2px; }
-.recursos > .marco { padding-bottom: 0; }
-@media (min-width: 900px) {
-  .recursos > .marco { align-content: end; min-height: max(76svh, 620px); }
-  .recursos nav { max-width: calc(var(--columna) + 2 * var(--margen-web)); }
-  .recursos nav a { max-width: var(--columna); }
-}
 .plegado :global(.mx-auto.max-w-\[1280px\]) { max-width: var(--ancho-web); padding-inline: var(--margen-web); }
-/* La portada no tiene barra fija: cada ancla cae al inicio exacto de su foto. */
+/* Cada ancla cae al inicio exacto de su foto: el menú flota sobre la foto y el texto queda más abajo. */
 .portada .seccion { scroll-margin-top: 0; }
+:where(.portada) [id] { scroll-margin-top: 96px; }
 /* Entre 900 y 1279 la foto se recorta más y su parte clara llega al texto: ahí se apaga por la izquierda. */
 @media (min-width: 900px) and (max-width: 1279px) {
   [data-tema='negro'] .foto::after { background: linear-gradient(90deg, #000 44%, transparent 82%), linear-gradient(#000, transparent 14%, transparent 74%, #000); }

@@ -1,6 +1,6 @@
 /* Marketing: el lienzo donde una marca de ejemplo toma personalidad. El color vive solo dentro de sus piezas; la interfaz es blanco sobre negro. */
 .marketing { --sale: cubic-bezier(.16, 1, .3, 1); container-type: inline-size; position: relative; overflow: clip; }
-.marketing[id] { scroll-margin-top: 0; } /* le gana a la regla general de las secciones con ancla */
+.marketing[id] { scroll-margin-top: 48px; } /* le gana a la regla general de las secciones con ancla */
 .lienzo { display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; width: min(1392px, 100% - 2 * var(--margen-web)); margin-inline: auto; padding-block: 40px 56px; }
 
 /* ── Escena ── */

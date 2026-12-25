@@ -21,8 +21,8 @@ export function Ritmo({ pasos }: { pasos: Paso[] }) {
     const [amanece, anochece] = [tema === 'blanco', tema === 'blanco' && i < bloques.length - 1];
     return (
       <div key={i} data-tema={tema} data-amanece={amanece || undefined} data-anochece={anochece || undefined} className={s.bloque}>
-        {amanece && <div aria-hidden="true" className={`${s.arco} ${s.amanece}`} />}
-        {anochece && <div aria-hidden="true" className={`${s.arco} ${s.anochece}`} />}
+        {amanece && <div aria-hidden="true" data-arco="amanece" className={`${s.arco} ${s.amanece}`} />}
+        {anochece && <div aria-hidden="true" data-arco="anochece" className={`${s.arco} ${s.anochece}`} />}
         {suyos.map(([, Seccion], k) => <Seccion key={k} tema={tema} />)}
       </div>
     );

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { Logo } from '@/components/shared/Logo';
-import { Operamos } from '@/components/site/Home';
+import { ComoTrabajan, LoDemas, PlanesPortada, Wrap } from '@/components/site/Home';
+import { Menu } from '@/components/site/Menu';
+import { Paginas } from '@/components/site/Paginas';
 import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
-import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
+import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
 import { Apoyos } from '@/components/site/Apoyos';
 import { Entrada } from '@/components/site/Entrada';
 import { BloqueMarketing } from '@/components/site/BloqueMarketing';
@@ -51,23 +52,29 @@ function Manos({ tema }: { tema: Tema }) {
   );
 }
 
-/** La lista de ligas y las herramientas plegadas: el pie de la portada. */
+/** Lo que se abre a un lado del directorio. Al llegar por su ancla (`/#planes`, `/#verificador`…) `Menu.tsx` lo abre. */
+const PLEGADOS: [string, () => React.ReactNode][] = [
+  ['Planes', () => <PlanesPortada />],
+  [PASOS.es.rotulo, () => <Pasos verificador="verificador" />],
+  [OPERAMOS.plegado, () => <ComoTrabajan />],
+  ['Quién está detrás', () => <Wrap className="py-10"><LoDemas interno /></Wrap>],
+];
+
+/** Todas las páginas y lo plegado: el pie de la portada. */
 function Ligas({ tema }: { tema: Tema }) {
   return (
     <div className={`${s.seccion} ${s.recursos}`}>
       <Foto nombre="fibra" tema={tema} />
       <RedViva />
-      <div className={s.marco}>
-        <nav aria-label="Recursos">
-          <a href="/datos" id="empresas">Directorio de empresas</a><a href="/datos#mapa-mx" id="mapa-mx">Mapa de México</a>
-          <a href="/seguridad">Seguridad</a><a href="/comercial-ia">Agentes</a><a href="/privacidad">Privacidad</a>
-        </nav>
+      <Paginas />
+      <div className={s.plegados}>
+        {PLEGADOS.map(([titulo, ver]) => (
+          <details key={titulo} className={s.plegado}>
+            <summary>{titulo}</summary>
+            {ver()}
+          </details>
+        ))}
       </div>
-      <details className={s.plegado}>
-        <summary>Herramientas y planes</summary>
-        <Pasos verificador="verificador" />
-        <Operamos />
-      </details>
     </div>
   );
 }
@@ -85,10 +92,7 @@ export default function LandingPage() {
   return (
     <div className={s.portada}>
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ ...ORG, description: DESC }, PERSON] }} />
-      <header data-entrada className={`${s.marco} ${s.menu}`}>
-        <a href="/" className={s.marca}><Logo />omona</a>
-        <nav><a href="/datos">Datos MX</a><a href="/blog">Blog</a></nav>
-      </header>
+      <Menu />
       <main id="heroe">
         <Entrada apoyos={<Apoyos />}>
           <div className={`${s.marco} ${s.titular}`}>

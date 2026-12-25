@@ -1,0 +1,115 @@
+/* El menú de la portada: vidrio de área chica, fijo arriba. Una sola pieza de vidrio cambia de alto; lo demás va encima, nítido.
+   La tinta y el tono salen del fondo que tiene detrás (`data-tema`, lo pone `Menu.tsx`). Con el tono más el oscurecido del filtro, la
+   letra pasa AA aunque atrás haya blanco pleno (tema negro) o negro pleno (tema blanco): el cambio de tema no deja un hueco ilegible. */
+.barra {
+  --alto-barra: 56px; --arriba: calc(12px + env(safe-area-inset-top)); --orilla: max(8px, var(--margen-web) - 20px);
+  --sale: cubic-bezier(.3, 1.18, .4, 1); --dura: .5s;
+  --tono: rgb(12 13 22 / .47); --filtro: saturate(1.8) brightness(.6); --tono-panel: rgb(8 9 16 / .62);
+  --luz: rgb(255 255 255 / .85); --luz-baja: rgb(255 255 255 / .34); --luz-nada: rgb(255 255 255 / .08); --adentro: rgb(255 255 255 / .16);
+  --sombra: 0 12px 32px -12px rgb(0 0 0 / .7); --toque: rgb(255 255 255 / .1); --raya: rgb(255 255 255 / .18);
+  position: fixed; z-index: 50; top: var(--arriba); left: max(var(--orilla), (100% - 1432px) / 2); right: max(var(--orilla), (100% - 1432px) / 2);
+  height: var(--alto-barra); color: var(--estrella); transition: color .12s;
+}
+.barra[data-tema='blanco'] {
+  --tono: linear-gradient(rgb(240 245 255 / .56), rgb(222 231 255 / .6)); --filtro: saturate(2.1); --tono-panel: rgb(247 250 255 / .78);
+  --luz: #fff; --luz-baja: rgb(255 255 255 / .85); --luz-nada: rgb(92 118 220 / .38); --adentro: #fff;
+  --sombra: 0 14px 30px -12px rgb(20 36 140 / .4), 0 2px 6px -2px rgb(20 36 140 / .18), 0 0 0 1px rgb(60 84 190 / .16); --toque: rgb(20 40 160 / .09); --raya: rgb(20 30 90 / .16);
+}
+.filtro { position: absolute; }
+
+/* ── El vidrio ── */
+.vidrio {
+  position: absolute; inset: 0 0 auto; height: var(--alto-barra); border-radius: 28px; background: var(--tono); box-shadow: var(--sombra);
+  backdrop-filter: blur(9px) var(--filtro);
+  transition: height var(--dura) var(--sale), box-shadow .2s;
+}
+.vidrio[data-lente] { backdrop-filter: url('#lente') var(--filtro); }
+/* Filo de luz: entra por arriba a la izquierda, se apaga y vuelve a salir abajo a la derecha. */
+.vidrio::before {
+  content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+  background: linear-gradient(115deg, var(--luz), var(--luz-baja) 12%, var(--luz-nada) 34%, var(--luz-nada) 62%, var(--luz-baja) 88%, var(--luz));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* El grueso del vidrio: la luz que se junta por dentro, pegada al filo. */
+.vidrio::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 1.5px 1px -.5px var(--adentro), inset 0 10px 14px -12px var(--adentro), inset 0 -12px 16px -14px var(--adentro), inset 14px 0 18px -16px var(--adentro), inset -14px 0 18px -16px var(--adentro);
+}
+[data-abierto] > .vidrio {
+  height: calc(var(--alto-barra) + var(--alto-panel, 0px)); background: var(--tono-panel);
+  backdrop-filter: blur(22px) var(--filtro);
+}
+/* iPhone con iOS 17 o anterior. Aparte, porque la compilación borra el prefijo si va junto a la propiedad sin él. */
+@supports (not (backdrop-filter: blur(1px))) and (-webkit-backdrop-filter: blur(1px)) {
+  .vidrio { -webkit-backdrop-filter: blur(9px) var(--filtro); }
+  [data-abierto] > .vidrio { -webkit-backdrop-filter: blur(22px) var(--filtro); }
+}
+
+/* ── La barra ── */
+.fila { position: relative; display: flex; align-items: center; height: 100%; padding: 0 6px 0 20px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.fila a, .boton { display: inline-flex; align-items: center; min-height: 44px; border-radius: 22px; }
+.fila .marca { gap: 10px; padding-right: 12px; font-size: 22px; letter-spacing: .04em; text-transform: none; }
+.secciones, .directas { display: none; }
+.secciones a, .directas a { padding-inline: 14px; transition: background-color .2s; }
+.boton:focus-visible { outline-offset: -2px; }
+.boton { gap: 12px; margin-left: auto; padding: 0 18px; border: 0; background: var(--toque); color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.palabras { display: grid; text-align: right; }
+.palabras span { grid-area: 1 / 1; transition: opacity .2s; }
+.palabras [aria-hidden='true'] { opacity: 0; }
+.rayas { position: relative; width: 16px; height: 9px; }
+.rayas::before, .rayas::after { content: ''; position: absolute; inset: 0 0 auto; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .35s var(--sale); }
+.rayas::after { inset: auto 0 0; }
+[data-abierto] .rayas::before { transform: translateY(3.75px) rotate(45deg); }
+[data-abierto] .rayas::after { transform: translateY(-3.75px) rotate(-45deg); }
+@media (min-width: 720px) {
+  .secciones { display: flex; margin-left: clamp(0px, 2vw, 28px); }
+  .secciones [aria-current] { background: var(--toque); }
+}
+@media (min-width: 1000px) { .directas { display: flex; margin-left: auto; } .directas + .boton { margin-left: 10px; } }
+@media (hover: hover) { :is(.secciones, .directas, .fichas, .grupo li) a:hover { background: var(--toque); } }
+
+/* ── El panel: siempre medido, visible solo abierto ── */
+.panel {
+  position: absolute; inset: var(--alto-barra) 0 auto; max-height: calc(100vh - var(--alto-barra) - 2 * var(--arriba)); max-height: calc(100dvh - var(--alto-barra) - 2 * var(--arriba));
+  overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px 20px; border-top: 1px solid var(--raya); border-radius: 0 0 28px 28px;
+  visibility: hidden; opacity: 0; translate: 0 -10px; transition: opacity .12s, translate .12s, visibility 0s .12s; scrollbar-color: var(--control) transparent;
+}
+[data-abierto] > .panel { visibility: visible; opacity: 1; translate: 0; transition: opacity .28s .12s, translate .45s .06s var(--sale), visibility 0s; }
+.titulo { display: flex; align-items: center; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: left; }
+.grupo li a { display: flex; align-items: center; min-height: 44px; margin-inline: -10px; padding: 4px 10px; border-radius: 12px; font-size: 16px; line-height: 1.25; }
+/* Celular: las secciones en fichas y un grupo abierto a la vez. */
+.fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.fichas a { display: flex; align-items: center; min-height: 52px; padding-inline: 16px; border-radius: 16px; background: var(--toque); font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.grupo + .grupo { border-top: 1px solid var(--raya); }
+.grupo .titulo { width: 100%; min-height: 48px; }
+.grupo button.titulo { justify-content: space-between; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
+.grupo button.titulo::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .25s, translate .25s; }
+.grupo[data-abierto] button.titulo::after { rotate: 225deg; translate: 0 2px; }
+.grupo ul { padding-bottom: 8px; }
+@media (max-width: 719px) { .grupo:not([data-abierto]) ul { display: none; } }
+@media (min-width: 720px) {
+  .fichas { display: none; }
+  .panel { padding: 22px 28px 26px; }
+  .grupos { columns: 228px; column-gap: 28px; }
+  .grupo { break-inside: avoid; padding-bottom: 18px; }
+  .grupo + .grupo { border-top: 0; }
+  .grupo .titulo { min-height: 32px; color: var(--tenue); }
+  .grupo a.titulo { color: inherit; }
+  .grupo ul { padding: 0; }
+  .grupo li a { min-height: 34px; }
+}
+@media (min-width: 720px) and (pointer: coarse) { .grupo li a, .grupo a.titulo { min-height: 44px; } }
+
+/* Un toque fuera lo cierra; en celular la página de atrás no se mueve. */
+.telon { position: fixed; z-index: 49; inset: 0; background: rgb(6 10 48 / .22); opacity: 0; visibility: hidden; touch-action: none; transition: opacity .25s, visibility 0s .25s; }
+.telon[data-abierto] { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
+
+/* Sin vidrio: quien pide menos transparencia o un navegador sin `backdrop-filter` ve una barra sólida. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .barra, .barra[data-tema] { --tono: var(--negro); --tono-panel: var(--negro); } }
+@media (prefers-reduced-transparency: reduce) {
+  .barra, .barra[data-tema] { --tono: var(--negro); --tono-panel: var(--negro); }
+  .vidrio, .vidrio[data-lente], [data-abierto] > .vidrio { backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { .barra, .barra[data-tema] { --tono: var(--negro); --tono-panel: var(--negro); --luz: var(--estrella); --luz-baja: var(--estrella); --luz-nada: var(--estrella); } }
+@media (prefers-reduced-motion: reduce) { .barra, .barra *, .barra *::before, .barra *::after, .telon { transition: none !important; } }
+@media print { .barra, .telon { display: none; } }
