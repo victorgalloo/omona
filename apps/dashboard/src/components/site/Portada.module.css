@@ -49,7 +49,10 @@
 @media (max-width: 899px) and (min-height: 521px) {
   /* La escena mide lo que miden el anillo y los tres logos, no una pantalla. El aire es 1.6 veces el de antes, contado del último
      rótulo a la primera línea de Ventas (su foto mide 96vw). */
-  .portada { --aire: calc(57.6vw + 0.12 * var(--alto) + 6px); }
+  .portada { --aire: calc(38vw + 0.12 * var(--alto) + 6px); }
+  /* La torre asoma y enseguida viene el texto: sin una parada donde solo se vea la foto. */
+  .portada .ventas .foto { height: 84vw; }
+  .portada .ventas > .marco { padding-top: 74vw; }
   .escena { --anillo-alto: min(72vw, 0.44 * var(--alto)); --letra: clamp(13px, min(3.75vw, 0.02 * var(--alto)), 17px); height: auto; }
   .aro { --lado: var(--anillo-alto); top: 0; }
   .apoyos { padding-top: calc(0.94 * var(--anillo-alto)); padding-bottom: 0; }
