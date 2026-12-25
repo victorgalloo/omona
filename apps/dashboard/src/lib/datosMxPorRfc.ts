@@ -314,11 +314,14 @@ export function unir(
 export async function buscarRfc(rfc: string, leer: <T>(ruta: string) => Promise<T>): Promise<PorRfc> {
   const q = 'q=' + encodeURIComponent(rfc);
   const [a, b] = await Promise.allSettled([
-    leer<PaginaBuscar>(`buscar?${q}&offset=0&limite=25`).then((x) => {
-      const e = x.empresas.map((y) => validar(y)).find((y) => y.rfc === rfc) || null;
-      if (!x.cobertura || !Number.isSafeInteger(x.total) || (!e && x.total > 0 && !x.parcial)) throw Error();
-      return { x, e };
-    }),
+    // Los padrones solo tienen RFC que pasan el dígito verificador; el directorio trae algunos que no, tal como los publica la fuente.
+    rfcValido(rfc)
+      ? leer<PaginaBuscar>(`buscar?${q}&offset=0&limite=25`).then((x) => {
+          const e = x.empresas.map((y) => validar(y)).find((y) => y.rfc === rfc) || null;
+          if (!x.cobertura || !Number.isSafeInteger(x.total) || (!e && x.total > 0 && !x.parcial)) throw Error();
+          return { x, e };
+        })
+      : null,
     leer<PaginaDir>(`directorio?${q}`).then((x) => {
       const e = x.resultados.find((y) => y.tipo === 'empresa' && y.rfc === rfc) || null;
       if (!x.cobertura || !Number.isSafeInteger(x.total) || !!e !== x.total > 0) throw Error();
@@ -333,7 +336,7 @@ export async function buscarRfc(rfc: string, leer: <T>(ruta: string) => Promise<
     rfc,
     empresa: unir(rfc, viejo?.e || null, dir?.e || null, dir?.x),
     falta: [
-      ...(!viejo || viejo.x.parcial ? (['padrones'] as const) : []),
+      ...(a.status === 'rejected' || viejo?.x.parcial ? (['padrones'] as const) : []),
       ...(!dir ? (['directorio'] as const) : []),
     ],
     buscar: viejo?.x,

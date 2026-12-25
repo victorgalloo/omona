@@ -155,6 +155,8 @@ fi
 if grep -q "'/datos/v1/directorio'" edge/worker.mjs; then
   # La ruta ya es pública: sin sus datos, este build la quitaría sin aviso. Vienen con edge/privado.
   [ -f edge/privado/directorio.mjs ] || { echo 'Falta edge/privado/directorio.mjs: actualiza edge/privado antes de compilar.' >&2; exit 1; }
+  # La caja de /datos busca por nombre con vista=lista: con un directorio.mjs anterior, ninguna búsqueda por nombre contestaría.
+  grep -q "enum: \['lista'\]" edge/privado/directorio.mjs || { echo 'edge/privado/directorio.mjs es anterior a la búsqueda por nombre: actualiza edge/privado antes de compilar.' >&2; exit 1; }
   node --input-type=module <<'JS'
 import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {SELLO} from './edge/privado/directorio.mjs';

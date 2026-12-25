@@ -43,6 +43,13 @@ export const tema = (slug: string) => TEMAS.find(([r]) => r.test(slug))?.[1] ?? 
 
 const CORTOS: Record<string, string> = {
   'sat-empresa': 'SAT ficha', 'sat-lista-69': 'SAT art. 69', 'sat-lista-69b': 'SAT 69-B', 'sat-lista-69b-bis': 'SAT 69-B bis',
+  'sat-donatarias': 'SAT donatarias', 'gleif-lei-mexico': 'GLEIF', 'cdmx-padron-proveedores': 'CDMX proveedores', 'cdmx-contratos-covid': 'CDMX COVID-19',
+  'puebla-capital-padron-proveedores': 'Puebla proveedores', 'puebla-capital-contratos-cgtma': 'Puebla contratos', 'puebla-capital-estimulos': 'Puebla estímulos',
+  'slp-contratistas': 'SLP contratistas', 'guadalajara-ocds-proveedores': 'Guadalajara proveedores', 'inai-ocds-proveedores': 'INAI proveedores',
+  'infocdmx-ocds-proveedores': 'INFOCDMX proveedores', 'infoem-ocds-proveedores': 'INFOEM proveedores', 'nl-cotai-ocds-proveedores': 'COTAI NL proveedores',
+  'nl-movilidad-ocds-proveedores': 'Movilidad NL proveedores', 'oaxaca-iaip-ocds-proveedores': 'IAIP Oaxaca proveedores', 'puebla-itaipue-ocds-proveedores': 'ITAIPUE proveedores',
+  'sinaloa-ceaip-ocds-proveedores': 'CEAIP Sinaloa proveedores', 'veracruz-ivai-ocds-proveedores': 'IVAI proveedores', 'yucatan-inaip-ocds-proveedores': 'INAIP Yucatán proveedores',
+  'durango-idaip-ocds-proveedores': 'IDAIP proveedores',
   'inegi-denue': 'DENUE', 'comprasmx-contratos': 'ComprasMX', 'compras-empresa': 'Compras gob.', 'profeco-quejas': 'Profeco quejas',
   'concesiones-permisos': 'Concesiones', 'asf-auditorias': 'ASF', 'ifecom-concursos-mercantiles': 'IFECOM',
 };
