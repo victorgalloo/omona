@@ -20,13 +20,21 @@ export function MarketingVivo({ className, children }: { className: string; chil
     const quieta = !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (quieta) return anunciar();
     const relojes: number[] = [];
-    const soltar = () => { relojes.forEach(clearTimeout); delete escena.dataset.va; delete escena.dataset.clic; anunciar(); };
+    const soltar = () => { relojes.forEach(clearTimeout); clearTimeout(calma); removeEventListener('scroll', esperar); delete escena.dataset.va; delete escena.dataset.clic; anunciar(); };
     const alto = () => { soltar(); ojo.disconnect(); escena.dataset.paso = 'entra'; };
+    // El recorrido repinta el tablero entero: espera a que la página se quede quieta para no trabar el scroll.
+    let calma = 0;
+    const esperar = () => { clearTimeout(calma); calma = window.setTimeout(demostrar, 350); };
     const luego = (ms: number, fn: () => void) => relojes.push(window.setTimeout(fn, ms));
     const ojo = new IntersectionObserver(([{ isIntersecting }]) => {
       if (!isIntersecting) return;
       ojo.disconnect();
       escena.dataset.paso = 'entra';
+      addEventListener('scroll', esperar, { passive: true });
+      esperar();
+    }, { threshold: Math.min(0.12, (0.12 * innerHeight) / escena.offsetHeight) });
+    const demostrar = () => {
+      removeEventListener('scroll', esperar);
       for (const [ms, valor] of RECORRIDO) {
         luego(ms - VIAJE, () => { escena.dataset.va = valor; });
         luego(ms, () => {
@@ -37,7 +45,7 @@ export function MarketingVivo({ className, children }: { className: string; chil
         luego(ms + 180, () => { delete escena.dataset.clic; delete escena.dataset.va; });
       }
       luego(RECORRIDO[RECORRIDO.length - 1][0] + 260, soltar);
-    }, { threshold: Math.min(0.12, (0.12 * innerHeight) / escena.offsetHeight) });
+    };
     escena.dataset.paso = 'espera';
     ojo.observe(escena);
     const eventos = ['pointerdown', 'keydown', 'focusin'] as const;

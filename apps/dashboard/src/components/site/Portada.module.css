@@ -77,13 +77,16 @@
 @media (min-width: 900px) { .bloque[data-amanece] { --franja: 26svh; } .bloque[data-amanece] > .recursos { margin-top: -8svh; } }
 /* Después de la entrada no hay espacio aparte: la luz crece en el aire de los apoyos, encima de sus líneas, con la curva del anillo. */
 .entrada + .bloque[data-amanece] { --franja: 34svh; margin-top: calc(-1 * var(--aire)); padding-top: var(--aire); background: none; }
-.entrada + .bloque::before { mask-image: radial-gradient(90vw calc(1.3 * var(--aire)) at 50% calc(-0.6 * var(--aire)), transparent 108%, #000 116%); }
-.entrada + .bloque > .amanece { height: calc(2 * var(--aire)); background: radial-gradient(90vw calc(1.3 * var(--aire)) at 50% calc(-0.6 * var(--aire)), rgb(0 0 0 / 0) 62.8%, rgb(20 25 255 / 0.070) 69.3%, rgb(20 26 255 / 0.125) 74.1%, rgb(21 27 255 / 0.199) 78.2%, rgb(23 28 255 / 0.307) 82.2%, rgb(25 31 255 / 0.454) 86.3%, rgb(29 37 255 / 0.632) 90.3%, rgb(37 46 255 / 0.807) 94.3%, rgb(50 62 255 / 0.934) 98.4%, rgb(74 89 255 / 0.989) 102.4%, rgb(109 129 255 / 0.999) 106.5%, rgb(162 184 255 / 1.000) 111.3%, rgb(255 255 255 / 1.000) 116.2%, rgb(255 255 255 / 0) 142.0%); }
+/* El esmalte empieza donde la luz ya es opaca de orilla a orilla: así no necesita máscara, que en celular costaría memoria. */
+.entrada + .bloque[data-tema='blanco']::before { top: calc(0.76 * var(--aire)); }
+.entrada + .bloque > .amanece { height: calc(2 * var(--aire)); background: radial-gradient(90vw calc(1.3 * var(--aire)) at 50% calc(-0.6 * var(--aire)), rgb(0 0 0 / 0) 62.8%, rgb(20 25 255 / 0.070) 69.3%, rgb(20 26 255 / 0.125) 74.1%, rgb(21 27 255 / 0.199) 78.2%, rgb(23 28 255 / 0.307) 82.2%, rgb(25 31 255 / 0.454) 86.3%, rgb(29 37 255 / 0.632) 90.3%, rgb(37 46 255 / 0.807) 94.3%, rgb(50 62 255 / 0.934) 98.4%, rgb(74 89 255 / 0.989) 102.4%, rgb(109 129 255 / 0.999) 106.5%, rgb(162 184 255 / 1.000) 111.3%, rgb(255 255 255 / 1.000) 116.2%, #fff 122%, rgb(255 255 255 / 0) 148%); mask-image: linear-gradient(transparent, #000 24%); }
 
 /* ── Sección con foto ── */
 .seccion { position: relative; isolation: isolate; overflow: clip; }
 .foto { position: absolute; z-index: -1; inset: 0 0 auto; height: 104vw; }
-.foto img { display: block; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(transparent, #000 10%, #000 62%, transparent 92%); }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Sobre negro la foto se pierde con un degradado encima y no con máscara: junto a algo en movimiento, la máscara se recompone en cada cuadro. */
+[data-tema='negro'] .foto::after { content: ''; position: absolute; inset: -1px 0; background: linear-gradient(#000, transparent 10%, transparent 62%, #000 92%); }
 .seccion > .marco { padding-block: 96vw 56px; }
 .autor { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
 .autor a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -93,7 +96,8 @@
 .boton { margin-top: 32px; }
 @media (min-width: 900px) {
   .foto { height: max(100svh, 760px); }
-  .foto img { object-position: 70% 50%; mask-image: linear-gradient(transparent, #000 14%, #000 74%, transparent); }
+  .foto img { object-position: 70% 50%; }
+  [data-tema='negro'] .foto::after { background: linear-gradient(#000, transparent 14%, transparent 74%, #000); }
   .seccion > .marco { display: grid; align-content: center; min-height: max(100svh, 760px); padding-block: 96px; }
   .texto { max-width: var(--columna); }
 }
@@ -208,7 +212,7 @@
 .portada .seccion { scroll-margin-top: 0; }
 /* Entre 900 y 1279 la foto se recorta más y su parte clara llega al texto: ahí se apaga por la izquierda. */
 @media (min-width: 900px) and (max-width: 1279px) {
-  .foto img { mask-image: linear-gradient(90deg, transparent 44%, #000 82%), linear-gradient(transparent, #000 14%, #000 74%, transparent); mask-composite: intersect; }
+  [data-tema='negro'] .foto::after { background: linear-gradient(90deg, #000 44%, transparent 82%), linear-gradient(#000, transparent 14%, transparent 74%, #000); }
 }
 /* Sobre blanco las fotos ya vienen recortadas o en tinta, con su salida al papel: no se funden con máscara. */
 [data-tema='blanco'] .foto img { mask-image: none; }
