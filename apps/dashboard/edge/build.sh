@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 export NEXT_PUBLIC_READ_ONLY=1 OMONA_EDGE_BUILD=1 NEXT_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false FICHAS_NEXT=1
 export VERCEL_GIT_COMMIT_SHA=$(git rev-parse HEAD)
 export NODE_OPTIONS="--require=$PWD/edge/offline.cjs"
+rm -rf .next/cache/fetch-cache  # aquí queda el catálogo de fuentes anterior y las fichas salen viejas
 ../../node_modules/.bin/next build
 node edge/pack.mjs
 unset NODE_OPTIONS
