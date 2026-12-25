@@ -93,6 +93,7 @@
 [data-tema='negro'] .foto::after { content: ''; position: absolute; inset: -1px 0; background: linear-gradient(#000, transparent 10%, transparent 62%, #000 92%); }
 .red { width: 100%; pointer-events: none; }
 .luces { position: absolute; z-index: -1; pointer-events: none; } /* su lugar lo da `Luces.tsx`: el del dibujo en la foto */
+.reflejo { z-index: -2; visibility: hidden; } /* va detrás de la foto, sobre las cintas del fondo */
 .seccion > .marco { padding-block: 96vw 56px; }
 .autor { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
 .autor a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }

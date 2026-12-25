@@ -2,45 +2,41 @@
 
 import { useEffect, useRef } from 'react';
 import { latir, quieto } from './latir';
+import { luzDeFondo } from './luzDeFondo';
+import { cometa, suave, trazo, turnos, type Tono, type Trazo } from './luzFina';
 import { TRAZOS, type Encuadre, type Vuelta } from './trazosLuz';
 import s from './Portada.module.css';
 
 /** Segundos: lo que tarda una vuelta por un contorno, un viaje entre puntos, y el respiro después de cada uno. */
 const [CONTORNO, VIAJE, PAUSA] = [8, 4.5, 1.8];
-/** Cuántas vueltas da el dibujo antes de pasarle la luz a la lista, y cuánto se queda la luz en cada renglón (igual que en el CSS). */
+/** Cuántas vueltas da el dibujo antes de pasar la luz, y cuánto se queda la luz en cada renglón (igual que en el CSS). */
 const RITMO = { torre: { vueltas: 1, renglon: 3.6 }, mexico: { vueltas: 3, renglon: 2.2 } };
-const PUNTOS = 160;
-
-const suave = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-
-type Trazo = { x: Float32Array; y: Float32Array; a: Float32Array; largo: number; vuelta: Vuelta };
+/** La luz del dibujo: azul Omona, delgada, con un halo apenas. */
+const TONO: Tono = [[6, '60 110 255', 0.16], [1.5, '20 70 255', 0.7]];
 
 /**
  * Una luz fina que recorre lo que la foto ya tiene dibujado: los contornos de la torre, el filo del globo, el camino entre sus puntos.
- * Hay una sola luz por sección: al terminar su vuelta pasa a la lista de junto (`data-luz` en cada renglón; el CSS la dibuja) y regresa.
+ * Hay una sola luz por sección: al terminar su vuelta pasa a las cintas del fondo (`luzDeFondo.ts`), de ahí a la lista de junto (`data-luz`
+ * en cada renglón; el CSS la dibuja) y regresa.
  * Va después de `Foto`, solo con su versión para fondo blanco. Sin JS o con movimiento reducido queda la foto sola.
  */
 export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
   const lienzo = useRef<HTMLCanvasElement>(null);
+  const fondo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const l = lienzo.current;
     const g = l?.getContext('2d');
     const seccion = l?.parentElement;
     const [img, figura, lista] = ['picture img', 'figure', 'figure ol'].map((q) => seccion?.querySelector<HTMLElement>(q));
-    if (!l || !g || !seccion || !img || !figura || !lista || quieto()) return;
+    if (!l || !fondo.current || !g || !seccion || !img || !figura || !lista || quieto()) return;
     const [celular, escritorio] = ['(max-width: 899px)', '(min-width: 1100px)'].map((q) => matchMedia(q));
     const ritmo = RITMO[foto];
 
-    // De quién es el turno. Si el otro no está en pantalla, la luz se queda con quien sí se ve.
-    const visibles = new Set<Element>();
-    const vigia = new IntersectionObserver((xs) => xs.forEach((x) => visibles[x.isIntersecting ? 'add' : 'delete'](x.target)));
-    vigia.observe(l);
-    vigia.observe(lista);
-    let turno: Element = l;
-    const toca = (yo: Element, otro: Element) => { if (turno !== yo && !visibles.has(otro)) turno = yo; return turno === yo; };
+    const turno = turnos([l, seccion, lista], [fondo.current]);
+    const pararFondo = luzDeFondo(seccion, fondo.current, turno);
 
-    let trazos: Trazo[] = [];
+    let trazos: (Trazo & { vuelta: Vuelta })[] = [];
     let [z, x0, y0, d] = [1, 0, 0, 1]; // de pixeles de la foto a pixeles del lienzo
     const medir = () => {
       const e: Encuadre = celular.matches ? TRAZOS[foto].alto : (escritorio.matches && TRAZOS[foto].escritorio) || TRAZOS[foto].ancho;
@@ -61,23 +57,11 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
       l.width = Math.round(w * d);
       l.height = Math.round(h * d);
       [z, x0, y0] = [escala * d, (fx - izq) * d, (fy - arriba) * d];
-      trazos = e.vueltas.map((vuelta) => {
-        const p = vuelta.linea;
-        const tramos = [0];
-        for (let i = 2; i < p.length; i += 2) tramos.push(tramos[tramos.length - 1] + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]));
-        const largo = tramos[tramos.length - 1];
-        const t: Trazo = { x: new Float32Array(PUNTOS + 1), y: new Float32Array(PUNTOS + 1), a: new Float32Array(PUNTOS + 1), largo: largo * z, vuelta };
-        for (let i = 0, k = 1; i <= PUNTOS; i++) {
-          const va = (i / PUNTOS) * largo;
-          while (k < tramos.length - 1 && tramos[k] < va) k++;
-          const u = (va - tramos[k - 1]) / (tramos[k] - tramos[k - 1] || 1);
-          const [x, y] = [0, 1].map((q) => p[2 * k - 2 + q] + (p[2 * k + q] - p[2 * k - 2 + q]) * u);
-          t.x[i] = x0 + x * z;
-          t.y[i] = y0 + y * z;
-          t.a[i] = (e.pie ? 1 - suave(e.pie[0], e.pie[1], y / e.h) : 1) * (e.orilla ? suave(e.orilla[0], e.orilla[1], (fx + x * escala) / o.width) : 1);
-        }
-        return t;
-      });
+      trazos = e.vueltas.map((vuelta) => ({
+        vuelta,
+        ...trazo(vuelta.linea, (x, y) => [x0 + x * z, y0 + y * z,
+          (e.pie ? 1 - suave(e.pie[0], e.pie[1], y / e.h) : 1) * (e.orilla ? suave(e.orilla[0], e.orilla[1], (fx + x * escala) / o.width) : 1)]),
+      }));
     };
 
     let [cual, va, dadas, sucio] = [0, 0, 0, false];
@@ -110,27 +94,7 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
         g.globalAlpha = 1;
       }
 
-      const cabeza = (va / dura) * (t.largo + estela);
-      const [fin, inicio] = [Math.min(t.largo, cabeza), Math.max(0, cabeza - estela)];
-      if (inicio >= t.largo) return;
-      const en = (x: number) => { const k = (x / t.largo) * PUNTOS; const i = Math.min(PUNTOS - 1, Math.floor(k)); const u = k - i; return [t.x[i] + (t.x[i + 1] - t.x[i]) * u, t.y[i] + (t.y[i + 1] - t.y[i]) * u, t.a[i]]; };
-      const PASOS = 32;
-      g.lineCap = 'butt'; // con punta redonda los tramos translúcidos se enciman y parecen cuentas
-      for (const [grueso, color, fuerza] of [[6, '60 110 255', 0.16], [1.5, '20 70 255', 0.7]] as const) {
-        let p = en(inicio);
-        for (let j = 1; j <= PASOS; j++) {
-          const x = inicio + ((fin - inicio) * j) / PASOS;
-          const q = en(x);
-          const w = 1 - (cabeza - x) / estela; // 0 en la cola, 1 en la punta: se desvanece por los dos lados, no es una línea que avanza
-          const f = w ** 1.6 * (1 - suave(0.8, 1, w)) * fuerza * q[2];
-          if (f > 0.01) {
-            g.strokeStyle = `rgb(${color} / ${f.toFixed(3)})`;
-            g.lineWidth = grueso * d;
-            g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
-          }
-          p = q;
-        }
-      }
+      cometa(g, t, (va / dura) * (t.largo + estela), estela, d, TONO);
     };
 
     // El brillo del punto central: un destello de orilla suave, dibujado una sola vez.
@@ -146,13 +110,13 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
     const pararDibujo = latir(l, (t) => {
       const paso = t - antes;
       antes = t;
-      if (!toca(l, lista)) { if (sucio) { va = 0; pintar(); } return; }
+      if (!turno.toca(l)) { if (sucio) { va = 0; pintar(); } return; }
       va += paso;
       pintar();
       if (va < (trazos[cual % trazos.length]?.vuelta.centro ? VIAJE : CONTORNO) + PAUSA) return;
       va = 0;
       cual++;
-      if (++dadas % ritmo.vueltas === 0) turno = lista;
+      if (++dadas % ritmo.vueltas === 0) turno.sigue(l);
     });
 
     // La lista: un renglón a la vez, cuando ya terminó de entrar.
@@ -161,20 +125,25 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
     const pararLista = latir(lista, (t) => {
       const paso = t - previo;
       previo = t;
-      if (!toca(lista, l) || figura.dataset.paso !== 'entra') return;
+      if (!turno.toca(lista) || figura.dataset.paso !== 'entra') return;
       espera -= paso;
       if (espera > 0) return;
       renglones[renglon]?.removeAttribute('data-luz');
       renglon++;
       if (renglon < renglones.length) { renglones[renglon].setAttribute('data-luz', ''); espera = ritmo.renglon; return; }
       [renglon, espera] = [-1, PAUSA];
-      turno = l;
+      turno.sigue(lista);
     });
 
     const talla = new ResizeObserver(() => { medir(); pintar(); });
     [img, seccion].forEach((x) => talla.observe(x));
-    return () => { pararDibujo(); pararLista(); vigia.disconnect(); talla.disconnect(); renglones.forEach((x) => x.removeAttribute('data-luz')); };
+    return () => { pararDibujo(); pararLista(); pararFondo(); turno.soltar(); talla.disconnect(); renglones.forEach((x) => x.removeAttribute('data-luz')); };
   }, [foto]);
 
-  return <canvas ref={lienzo} aria-hidden="true" className={s.luces} />;
+  return (
+    <>
+      <canvas ref={fondo} aria-hidden="true" className={`${s.luces} ${s.reflejo}`} />
+      <canvas ref={lienzo} aria-hidden="true" className={s.luces} />
+    </>
+  );
 }
