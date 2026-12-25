@@ -35,7 +35,7 @@ export function girarAnillo(escena: HTMLElement, l: HTMLCanvasElement): () => vo
   let t = 0;
   let anillo = montarAnillo(l, () => pintar(), 0.88);
   const aro = escena.querySelector<HTMLElement>('[data-aro]')!;
-  const pintar = () => anillo?.pintar({ azul: 1, aro: 1, baja: 0.003 * Math.sin(t * 0.5), giro: 1.4 - 0.4 * Math.cos(t * 0.16) });
+  const pintar = () => anillo?.pintar({ azul: 1.3, aro: 1, baja: 0.003 * Math.sin(t * 0.5), giro: 1.4 - 0.4 * Math.cos(t * 0.16) });
   const medir = () => {
     const [o, c] = [l.getBoundingClientRect(), aro.getBoundingClientRect()];
     anillo?.medir({ x: c.left - o.left, y: c.top - o.top, w: c.width, h: c.height });

@@ -6,7 +6,7 @@ import CUADROS from './anilloCuadros.json';
  * solo se funden dos cuadros vecinos sobre el fondo. WebGL 1, sin dependencias.
  */
 export type Momento = {
-  /** Cuánto se abrió el azul, de 0 a 1. */ azul: number;
+  /** Cuánto se abrió el azul: desde 1.3 llega parejo a todas las orillas. */ azul: number;
   /** Lugar en la secuencia: 0, perdido en el fondo; 1, en su sitio; de ahí sigue girando apenas. */ giro: number;
   /** Opacidad del anillo sobre el azul. */ aro: number;
   /** Cuánto le falta por subir, en altos del anillo. */ baja: number;
