@@ -2,7 +2,7 @@
  * Dibuja a 30 cuadros por segundo mientras el lienzo está en pantalla y la página quieta: el movimiento es lento, la pausa no se nota
  * y todo el equipo queda para el dedo. Lo único que mueve el dibujo es el tiempo. `lento` avisa si el equipo no da ni para eso.
  */
-export function latir(lienzo: HTMLCanvasElement, pintar: (segundos: number) => void, lento?: () => void): () => void {
+export function latir(lienzo: Element, pintar: (segundos: number) => void, lento?: () => void): () => void {
   let [cuadro, antes, t, cuenta, suma, movio] = [0, 0, 0, 0, 0, -1e4];
   const alMover = () => { movio = performance.now(); };
   const correr = (ahora: number) => {

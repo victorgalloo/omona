@@ -1,4 +1,5 @@
 import { AlEntrar } from './AlEntrar';
+import { Luces } from './Luces';
 import type { Tema } from './Ritmo';
 import s from './Portada.module.css';
 
@@ -36,6 +37,7 @@ export function GenioVentas({ tema }: { tema: Tema }) {
   return (
     <section id="ventas" className={`${s.seccion} ${s.ventas}`}>
       <Foto nombre="torre" tema={tema} />
+      {tema === 'blanco' && <Luces foto="torre" />}
       <div className={s.marco}>
         <div className={s.texto}>
           <p className={s.autor}>Victor Jiménez Gallo · Ventas</p>

@@ -1,6 +1,7 @@
 # Créditos de las fotos (`public/portada/base/`)
 
 Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de NASA. Revisado el 24-dic-2026.
+`torre-dia*` y `mexico-dia*` tienen encima una luz que sigue su dibujo (`Luces.tsx`): si una de esas fotos cambia, se vuelven a medir sus recorridos en `trazosLuz.ts`.
 
 | Archivo | Original | Autor | Licencia |
 |---|---|---|---|
