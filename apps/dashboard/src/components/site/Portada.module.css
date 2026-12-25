@@ -5,10 +5,10 @@
 /* ── Entrada: dos momentos en una escena ── */
 .entrada { --alto: max(100svh, 420px); position: relative; isolation: isolate; }
 .primera { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 640px); padding-top: 96px; overflow: clip; }
-.vidrio { position: absolute; z-index: -1; inset: 0; background: #000 url('/portada/base/vidrio-genios-ancho.webp') center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); opacity: var(--vidrio, 1); }
+.vidrio { position: absolute; z-index: -1; inset: 0; background: #000 url('/portada/base/vidrio-ancho.webp') center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); opacity: var(--vidrio, 1); }
 .vidrio canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
 .vidrio canvas[data-listo] { opacity: 1; }
-@media (max-aspect-ratio: 1/1) { .vidrio { background-image: url('/portada/base/vidrio-genios-alto.webp'); } }
+@media (max-aspect-ratio: 1/1) { .vidrio { background-image: url('/portada/base/vidrio-alto.webp'); } }
 .primera > :not(.vidrio) { opacity: var(--texto, 1); }
 .entrada[data-ido] .primera { pointer-events: none; }
 

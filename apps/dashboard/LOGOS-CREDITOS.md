@@ -105,5 +105,5 @@ deformar. Entran solo con opacidad, no se mueven y van sobre la parte desenfocad
   negro, no en blanco. La guía prefiere dos colores y deja el blanco de un color para cuando no se puede reproducir. Exige
   autorización escrita y contraste de 10:1. El archivo viene sobre negro opaco: al pintarse, ese negro se
   funde con el fondo (`mix-blend-mode: screen`) y el blanco queda igual. **Permiso escrito: pendiente.**
-- **PostHog.** Permite el logo blanco sobre fondo oscuro, sin animarlo ni sugerir que patrocina o respalda. **Falta que Victor
-  confirme este apoyo**; quitarlo es borrar su línea.
+- **PostHog.** Permite el logo blanco sobre fondo oscuro, sin animarlo ni sugerir que patrocina o respalda. Victor pidió
+  publicarlo el 24-dic-2026; falta archivar la constancia del programa a nombre de Omona. Quitarlo es borrar su línea.

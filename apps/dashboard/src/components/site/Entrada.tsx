@@ -5,7 +5,7 @@ import { seguirScroll } from './recorridoEntrada';
 import { montarVidrio, type Caja } from './vidrioLiquido';
 import s from './Portada.module.css';
 
-/** Segundo del que sale la imagen fija de respaldo (`public/portada/base/vidrio-genios-*.webp`): el shader arranca ahí y no salta. */
+/** Segundo del que sale la imagen fija de respaldo (`public/portada/base/vidrio-*.webp`): el shader arranca ahí y no salta. */
 const SEGUNDO_FIJO = 14;
 
 /**

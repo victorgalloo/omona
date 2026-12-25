@@ -68,7 +68,7 @@ void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, float px) {
 
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 
-// Detrás del texto blanco los brillos se atenúan: contraste mínimo de 4.9:1 con el texto estrella en todo momento.
+// Detrás del texto blanco los brillos se atenúan: contraste mínimo de 5:1 en todo momento.
 float calma(vec2 q) {
   float m = 0.;
   for (int i = 0; i < 14; i++) {
@@ -89,13 +89,13 @@ void main() {
   float k = dot(esquina, cruza), px = 1. / lado, paso = 1.;
   vec3 luz = vec3(0.);
   capa(p, luz, paso, vec4(-.80 * k, .10, .4, .100), px);
-  capa(p, luz, paso, vec4( .88 * k, .12, 2.1, .115), px);
-  capa(p, luz, paso, vec4(1.03 * k, .12, 5.6, .150), px);
+  capa(p, luz, paso, vec4( .58 * k, .13, 2.1, .120), px);
+  capa(p, luz, paso, vec4( .80 * k, .12, 5.6, .150), px);
   capa(p, luz, paso, vec4(-1.0 * k, .10, 3.3, .160), px);
   capa(p, luz, paso, vec4( .98 * k, .11, 0.9, .200), px);
   vec3 c = luz + paso * fondo(p);
   float brillo = dot(c, vec3(.2126, .7152, .0722));
-  c *= mix(1., min(1., .13 / max(brillo, 1e-4)), calma(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)));
+  c *= mix(1., min(1., .15 / max(brillo, 1e-4)), calma(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)));
   c = pow(clamp(c, 0., 1.), vec3(1. / 2.2));
   c += (azar(gl_FragCoord.xy) - .5) * .024;
   gl_FragColor = vec4(c, 1.);

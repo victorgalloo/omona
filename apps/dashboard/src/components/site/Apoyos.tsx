@@ -10,7 +10,7 @@ import s from './Portada.module.css';
 const APOYOS = [
   { rotulo: 'AWS for Startups', alt: 'Logotipo de AWS', archivo: 'powered-by-aws-white.png', talla: [200, 72], tinta: [0, 0, 200, 72], mide: 200 },
   { rotulo: 'NVIDIA Inception', alt: 'Logotipo de NVIDIA', archivo: 'nvidia-logo-horiz-1cwht-16x9-prv.png', talla: [1920, 1080], tinta: [276, 410, 1368, 260], mide: 240, sobreNegro: true },
-  { rotulo: 'PostHog', alt: 'Logotipo de PostHog', archivo: 'posthog-logo-white.svg', talla: [160, 28], tinta: [0, 0, 160, 28], mide: 240 }, // falta que Victor lo confirme
+  { rotulo: 'PostHog', alt: 'Logotipo de PostHog', archivo: 'posthog-logo-white.svg', talla: [160, 28], tinta: [0, 0, 160, 28], mide: 240 },
 ];
 
 /** El segundo momento de la entrada. Los logos no se mueven ni cambian: solo entran con opacidad (`Entrada.tsx`). */
