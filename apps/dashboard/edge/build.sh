@@ -166,5 +166,17 @@ const corte=JSON.parse(manifiesto).fuentes.find(f=>f.slug==='sat-lista-69').cort
 if(fs.existsSync(vig)){const v=JSON.parse(fs.readFileSync(vig));assert(corte>=v.corte,`edge/privado trae las listas del SAT del ${corte} y en línea están las del ${v.corte}: cópialo de ${v.edge}/privado`)}
 assert(fs.readdirSync(out).length<=19000);console.log('Directorio:',names.length,'archivos');
 JS
+  # Los demás negocios del DENUE (tipo=negocio) envuelven al directorio: mismo control.
+  if [ ! -f edge/privado/negocios.mjs ] || ! grep -q "'./negocios.mjs'" edge/privado/api.mjs; then echo 'Falta edge/privado/negocios.mjs: actualiza edge/privado antes de compilar.' >&2; exit 1; fi
+  node --input-type=module <<'JS'
+import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+import {SELLO_NEG} from './edge/privado/negocios.mjs';
+const dir='edge/privado/negocios/',out='edge/out/assets/',sha=b=>createHash('sha256').update(b).digest('hex'),names=fs.readdirSync(dir).sort();
+const manifiesto=fs.readFileSync(dir+'negmanifiesto.bin'),m=JSON.parse(manifiesto);assert.equal(sha(manifiesto),SELLO_NEG);
+assert.equal(sha(names.filter(n=>!['negmanifiesto.bin','negretiros.bin'].includes(n)).map(n=>n+' '+sha(fs.readFileSync(dir+n))+'\n').join('')),m.huella);
+assert.equal(JSON.parse(fs.readFileSync(dir+'negretiros.bin')).v,m.v);
+for(const n of names){assert(/^neg[a-z0-9]{2,60}\.bin$/.test(n)&&!fs.existsSync(out+n));fs.copyFileSync(dir+n,out+n)}
+assert(fs.readdirSync(out).length<=19000);console.log('Negocios:',names.length,'archivos');
+JS
 fi
 edge/node_modules/.bin/wrangler deploy --dry-run --config edge/wrangler.jsonc
