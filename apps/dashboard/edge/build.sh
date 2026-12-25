@@ -149,4 +149,17 @@ for(const n of usa){assert(/^[a-z0-9]{2,64}$/.test(n)&&!fs.existsSync(out+n+'.bi
 assert(fs.readdirSync(out).length<=19000);console.log('Filas:',usa.size,'archivos');
 JS
 fi
+if grep -q "'/datos/v1/directorio'" edge/worker.mjs; then
+  # La ruta ya es pública: sin sus datos, este build la quitaría sin aviso. Vienen con edge/privado.
+  [ -f edge/privado/directorio.mjs ] || { echo 'Falta edge/privado/directorio.mjs: actualiza edge/privado antes de compilar.' >&2; exit 1; }
+  node --input-type=module <<'JS'
+import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+import {SELLO} from './edge/privado/directorio.mjs';
+const dir='edge/privado/directorio/',out='edge/out/assets/',sha=b=>createHash('sha256').update(b).digest('hex'),names=fs.readdirSync(dir).sort();
+const manifiesto=fs.readFileSync(dir+'dirmanifiesto.bin');assert.equal(sha(manifiesto),SELLO);
+assert.equal(sha(names.filter(n=>n!=='dirmanifiesto.bin').map(n=>n+' '+sha(fs.readFileSync(dir+n))+'\n').join('')),JSON.parse(manifiesto).huella);
+for(const n of names){assert(/^dir[a-z0-9]{2,60}\.bin$/.test(n)&&!fs.existsSync(out+n));fs.copyFileSync(dir+n,out+n)}
+assert(fs.readdirSync(out).length<=19000);console.log('Directorio:',names.length,'archivos');
+JS
+fi
 edge/node_modules/.bin/wrangler deploy --dry-run --config edge/wrangler.jsonc

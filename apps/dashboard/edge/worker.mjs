@@ -33,7 +33,7 @@ function baja(req,u,fuente){
 }
 async function route(req,env,u){
  if(u.host!=='www.omona.tech'&&u.protocol==='https:'){const f=retirada(u.pathname);if(f)return baja(req,u,f)}
- if(u.host==='omona.tech'&&['/datos/v1/buscar','/datos/v1/empresa','/datos/v1/establecimientos','/datos/v1/contratos','/datos/v1/precios','/datos/v1/tarifas','/datos/v1/estimulos','/datos/v1/plantas','/datos/v1/usdot','/datos/v1/zapopan','/datos/v1/cgtma','/datos/v1/seduvi','/datos/v1/srft','/datos/v1/crt','/datos/v1/expendio','/datos/v1/logistica','/datos/v1/buro','/datos/v1/matrices','/datos/v1/actos','/datos/v1/filas','/datos/v1/filas/fuentes','/datos/mcp'].includes(u.pathname)){
+ if(u.host==='omona.tech'&&['/datos/v1/buscar','/datos/v1/empresa','/datos/v1/establecimientos','/datos/v1/contratos','/datos/v1/precios','/datos/v1/tarifas','/datos/v1/estimulos','/datos/v1/plantas','/datos/v1/usdot','/datos/v1/zapopan','/datos/v1/cgtma','/datos/v1/seduvi','/datos/v1/srft','/datos/v1/crt','/datos/v1/expendio','/datos/v1/logistica','/datos/v1/buro','/datos/v1/matrices','/datos/v1/actos','/datos/v1/filas','/datos/v1/filas/fuentes','/datos/v1/directorio','/datos/mcp'].includes(u.pathname)){
   if(u.pathname==='/datos/mcp'&&req.method!=='POST')return err(405);
   const ip=req.headers.get('cf-connecting-ip');if(!ip||!env.CUPO_EMPRESAS)return err(503);
   if(!(await env.CUPO_EMPRESAS.limit({key:ip})).success)return Response.json({error:'Límite temporal.'},{status:429,headers:{'retry-after':'60'}});
