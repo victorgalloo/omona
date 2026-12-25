@@ -9,13 +9,15 @@ export type Anillo = { medir: () => void; pintar: (segundos: number) => void; so
 /** El nombre del archivo de cada postura y su lugar en el giro: 1 es el anillo en su sitio, la misma de `quieto.webp`. */
 const POSTURAS: [archivo: number, giro: number][] = [[34, 0.9087], [35, 0.955], [36, 1], [37, 1.07], [38, 1.14], [39, 1.21], [40, 1.28]];
 
+/** Un reflejo recorre los filos del tubo, de una punta a la otra del anillo, en 12 segundos, y descansa 4. De 0 a 1.25: la cola sale después. */
+const reflejo = (t: number) => Math.min(1.25, ((t % 16) / 12) * 1.25);
 /** Va y viene entre las posturas en 24 segundos y arranca en su sitio, así que no salta al tomar el lugar de la imagen quieta. */
 const giro = (t: number) => 1.095 + 0.18 * Math.sin((t * Math.PI) / 12 - Math.asin(0.095 / 0.18));
 
 // Cada cuadro trae dos pisos: arriba el anillo sobre negro y abajo, a la mitad, su silueta. Juntos son color con alfa premultiplicado,
 // y así se funden y así los compone la página.
 const ANILLO = `precision highp float;
-uniform vec2 uRes; uniform float uMezcla; uniform sampler2D uUno, uDos;
+uniform vec2 uRes; uniform float uMezcla, uReflejo; uniform sampler2D uUno, uDos;
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec4 cuadro(sampler2D s, vec2 v) {
   vec3 c = texture2D(s, vec2(v.x, v.y / 1.52)).rgb;
@@ -25,6 +27,10 @@ vec4 cuadro(sampler2D s, vec2 v) {
 void main() {
   vec2 v = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uRes, o = min(v, 1. - v); // 0, 0 arriba a la izquierda
   vec4 c = mix(cuadro(uUno, v), cuadro(uDos, v), uMezcla) * smoothstep(0., .03, min(o.x, o.y));
+  // El reflejo: aclara un poco lo que ya brilla, por fuera y por dentro del tubo, en el tramo por donde va pasando. No pinta nada nuevo.
+  vec2 q = (v - vec2(.47, .48)) * uRes;
+  float w = (uReflejo - fract(atan(q.y, q.x) / 6.2832 - .43)) / .25; // 0 en la punta, 1 en la cola
+  c.rgb *= 1. + .6 * smoothstep(0., .3, w) * smoothstep(1., .3, w) * smoothstep(.1, .45, max(c.r, max(c.g, c.b)));
   // Tramado de un nivel: sin él, lo desenfocado hace escalones sobre el negro.
   c.rgb += (azar(gl_FragCoord.xy) + azar(gl_FragCoord.xy + 47.) - 1.) * 1.4 / 255. * c.a;
   gl_FragColor = vec4(clamp(c.rgb, 0., c.a), c.a);
@@ -53,7 +59,7 @@ export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void): Anil
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const [uRes, uMezcla, uUno, uDos] = ['uRes', 'uMezcla', 'uUno', 'uDos'].map((n) => gl.getUniformLocation(p, n));
+  const [uRes, uMezcla, uReflejo, uUno, uDos] = ['uRes', 'uMezcla', 'uReflejo', 'uUno', 'uDos'].map((n) => gl.getUniformLocation(p, n));
   gl.uniform1i(uUno, 0); gl.uniform1i(uDos, 1);
 
   // Una textura por postura, subida una sola vez: al animar solo se elige cuáles dos se funden.
@@ -85,6 +91,7 @@ export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void): Anil
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texturas[i]);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texturas[i + 1]);
       gl.uniform1f(uMezcla, Math.min(1, Math.max(0, (g - POSTURAS[i][1]) / (POSTURAS[i + 1][1] - POSTURAS[i][1]))));
+      gl.uniform1f(uReflejo, reflejo(t));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     soltar: () => corte.abort(),
