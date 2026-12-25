@@ -71,14 +71,14 @@
      tema con `data-tema` (`Ritmo.tsx`) y todo lo de adentro, botones y alias incluidos, toma la tinta que le toca. */
   [data-tema='blanco'] {
     color-scheme: light;
-    --negro: #ffffff; --estrella: #0a0a0f; --tenue: #474b59; --linea: #aeb7cc; --control: #636b80; --velo: rgb(10 10 15 / 0.06);
-    --panel: rgb(255 255 255 / 0.92); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3);
-    --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 71 75 89; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
+    --negro: #ffffff; --estrella: #0a0a0f; --tenue: #3e4251; --linea: #aeb7cc; --control: #636b80; --velo: rgb(10 10 15 / 0.06);
+    --panel: rgb(253 254 255 / 0.93); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3);
+    --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 62 66 81; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
     --neon-lime-rgb: 10 10 15; --neon-yellow-rgb: 10 10 15; --neon-cyan-rgb: 10 10 15; --neon-magenta-rgb: 10 10 15;
     --neon-orange-rgb: 10 10 15; --electric-blue-rgb: 10 10 15;
     --background: #ffffff; --foreground: #0a0a0f; --background-rgb: 255 255 255; --foreground-rgb: 10 10 15;
-    --surface: #ffffff; --surface-2: #eef1f8; --surface-elevated: #ffffff; --muted: #474b59; --muted-foreground: #0a0a0f;
-    --border: #aeb7cc; --border-hover: #636b80; --border-strong: #0a0a0f; --md-syntax: #474b59; --accent-green: #0a0a0f; --accent-link: #0a0a0f;
+    --surface: #ffffff; --surface-2: #eef1f8; --surface-elevated: #ffffff; --muted: #3e4251; --muted-foreground: #0a0a0f;
+    --border: #aeb7cc; --border-hover: #636b80; --border-strong: #0a0a0f; --md-syntax: #3e4251; --accent-green: #0a0a0f; --accent-link: #0a0a0f;
     --info: #0a0a0f; --info-muted: #eef1f8; --warning: #0a0a0f; --warning-muted: #eef1f8; --success: #0a0a0f; --success-muted: #eef1f8;
     --error: #0a0a0f; --error-muted: #eef1f8; --focus-ring: #0a0a0f; --focus-ring-alpha: rgb(10 10 15 / 0.2);
   }

@@ -9,8 +9,9 @@ const VERTICES = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
 export const FRAGMENTO = `precision highp float;
 uniform vec2 uRes; // pixeles del lienzo
+uniform vec2 uVista; // la primera pantalla, en pixeles del lienzo: ahí se compone la luz y de ahí las cintas siguen hacia abajo
 uniform float uT;  // segundos
-uniform vec4 uZonas[14]; // cajas de texto en pixeles del lienzo: x0, y0, x1, y1 desde arriba
+uniform vec4 uZonas[18]; // cajas de texto y logos en pixeles del lienzo: x0, y0, x1, y1 desde arriba
 uniform float uBorde; // difuminado de esas cajas
 
 const vec3 AZUL = vec3(.0070, .0070, .791); // #1414E6 en luz lineal
@@ -71,7 +72,7 @@ float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33
 // Detrás del texto blanco los brillos se atenúan: contraste mínimo de 5:1 en todo momento.
 float calma(vec2 q) {
   float m = 0.;
-  for (int i = 0; i < 14; i++) {
+  for (int i = 0; i < 18; i++) {
     vec4 z = uZonas[i];
     vec2 d = max(z.xy - q, q - z.zw);
     if (z.z > 0.) m = max(m, 1. - smoothstep(uBorde * .08, uBorde, length(max(d, 0.))));
@@ -80,10 +81,9 @@ float calma(vec2 q) {
 }
 
 void main() {
-  float lado = min(uRes.x, uRes.y);
-  vec2 p = (gl_FragCoord.xy - .5 * uRes) / lado;
-  p.y = -p.y;
-  esquina = .5 * uRes / lado;
+  float lado = min(uVista.x, uVista.y);
+  vec2 q = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y), p = (q - .5 * uVista) / lado;
+  esquina = .5 * uVista / lado;
   cruza = normalize(esquina.yx + .3);
   corre = vec2(-cruza.y, cruza.x);
   float k = dot(esquina, cruza), px = 1. / lado, paso = 1.;
@@ -93,22 +93,31 @@ void main() {
   capa(p, luz, paso, vec4( .80 * k, .12, 5.6, .150), px);
   capa(p, luz, paso, vec4(-1.0 * k, .10, 3.3, .160), px);
   capa(p, luz, paso, vec4( .98 * k, .11, 0.9, .200), px);
-  vec3 c = luz + paso * fondo(p);
+  float baja = q.y / uVista.y, fin = uRes.y / uVista.y;
+  if (baja > .7) { // las que acompañan al anillo
+    capa(p, luz, paso, vec4(1.30 * k, .12, 4.4, .130), px);
+    capa(p, luz, paso, vec4(1.72 * k, .13, 1.3, .170), px);
+    capa(p, luz, paso, vec4(2.16 * k, .10, 3.0, .110), px);
+  }
+  vec3 c = luz + paso * fondo(p) * smoothstep(1.5, .9, baja);
   float brillo = dot(c, vec3(.2126, .7152, .0722));
-  c *= mix(1., min(1., .15 / max(brillo, 1e-4)), calma(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)));
-  c = pow(clamp(c, 0., 1.), vec3(1. / 2.2));
+  c *= mix(1., min(1., .13 / max(brillo, 1e-4)), calma(q));
+  // Detrás del anillo acompañan, no compiten; al atenuarse, el filo casi blanco se vería gris: se queda en lavanda. Al pie se vuelven a encender.
+  float lejos = smoothstep(.78, 1.12, baja), pie = smoothstep(fin - .34, fin - .06, baja);
+  c *= mix(vec3(1.), vec3(.55, .60, 1.), lejos);
+  c = pow(clamp(c, 0., 1.), vec3(1. / 2.2)) * mix(1., mix(.27, .92, pie), lejos);
   c += (azar(gl_FragCoord.xy) - .5) * .024;
   gl_FragColor = vec4(c, 1.);
 }`;
 
 /** Caja de texto en pixeles de CSS, medida desde la esquina superior izquierda del lienzo. */
 export type Caja = [x0: number, y0: number, x1: number, y1: number];
-export type Vidrio = { pintar: (segundos: number) => void; medir: (calidad: number, zonas: Caja[]) => void };
+export type Vidrio = { pintar: (segundos: number) => void; /** `vista`: alto de la primera pantalla, en pixeles de CSS. */ medir: (calidad: number, vista: number, zonas: Caja[]) => void };
 
 /** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
-const MAX_PIXELES = 900_000;
+const MAX_PIXELES = 1_700_000;
 /** El tamaño de `uZonas` en el shader. */
-const MAX_ZONAS = 14;
+const MAX_ZONAS = 18;
 
 export function montarVidrio(lienzo: HTMLCanvasElement): Vidrio | null {
   const gl = lienzo.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
@@ -133,23 +142,23 @@ export function montarVidrio(lienzo: HTMLCanvasElement): Vidrio | null {
   const uRes = gl.getUniformLocation(programa, 'uRes');
   const uT = gl.getUniformLocation(programa, 'uT');
   const uZonas = gl.getUniformLocation(programa, 'uZonas');
+  const uVista = gl.getUniformLocation(programa, 'uVista');
   const uBorde = gl.getUniformLocation(programa, 'uBorde');
 
-  const medir = (calidad: number, zonas: Caja[]) => {
-    const { clientWidth: w, clientHeight: h } = lienzo;
-    if (!w || !h) return;
-    const escala = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * h))) * calidad;
-    const [an, al] = [Math.round(w * escala), Math.round(h * escala)];
-    if (lienzo.width !== an || lienzo.height !== al) { lienzo.width = an; lienzo.height = al; }
-    gl.viewport(0, 0, an, al);
-    gl.uniform2f(uRes, an, al);
-    const datos = new Float32Array(MAX_ZONAS * 4);
-    zonas.slice(0, MAX_ZONAS).forEach((z, i) => datos.set(z.map((n) => n * escala), i * 4));
-    gl.uniform4fv(uZonas, datos);
-    gl.uniform1f(uBorde, Math.min(110, Math.max(40, w * 0.075)) * escala);
-  };
   return {
-    medir,
+    medir: (calidad, vista, zonas) => {
+      const { clientWidth: w, clientHeight: h } = lienzo;
+      if (!w || !h) return;
+      const escala = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * h))) * calidad;
+      const [an, al] = [Math.round(w * escala), Math.round(h * escala)];
+      if (lienzo.width !== an || lienzo.height !== al) { lienzo.width = an; lienzo.height = al; }
+      gl.viewport(0, 0, an, al);
+      gl.uniform2f(uRes, an, al); gl.uniform2f(uVista, an, vista * escala);
+      const datos = new Float32Array(MAX_ZONAS * 4);
+      zonas.slice(0, MAX_ZONAS).forEach((z, i) => datos.set(z.map((n) => n * escala), i * 4));
+      gl.uniform4fv(uZonas, datos);
+      gl.uniform1f(uBorde, Math.min(110, Math.max(40, w * 0.075)) * escala);
+    },
     pintar: (segundos) => { gl.uniform1f(uT, segundos); gl.drawArrays(gl.TRIANGLES, 0, 3); },
   };
 }

@@ -17,7 +17,7 @@ const APOYOS = [
 /** El segundo momento de la entrada. Los logos no se mueven ni cambian: solo entran con opacidad (`Entrada.tsx`). */
 export function Apoyos() {
   return (
-    <section aria-labelledby="apoyos" className={s.apoyos}>
+    <section data-apoyos aria-labelledby="apoyos" className={s.apoyos}>
       <p id="apoyos">Con el apoyo de</p>
       <ul>
         {APOYOS.map(({ rotulo, alt, archivo, talla: [w, h], tinta: [x, y, tw, th], mide }) => (

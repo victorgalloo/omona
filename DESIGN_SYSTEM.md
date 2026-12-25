@@ -26,9 +26,10 @@ letra. Contornos de 1 px. Ningún color de acento.
 ### Tema blanco
 
 La portada alterna bloques negros y blancos (`RITMO` en `app/page.tsx`; `Ritmo.tsx`). `data-tema='blanco'` cambia los mismos
-nombres: `--negro` es el fondo (`#ffffff`) y `--estrella`, la tinta (`#0a0a0f`). El fondo es esmalte en imagen fija (`Esmalte`) y
-el cambio de tema es luz ya dibujada (`cambio-*.webp`): negro, azul, blanco, nunca gris. **Ningún fondo se pinta según el scroll**, sin
-escenas fijas ni `backdrop-filter`: traban la página en celular. Los lienzos se detienen mientras la página se mueve. Las fotos usan su versión clara (`CLARA` en `TresGenios.tsx`).
+nombres: `--negro` es el fondo (`#ffffff`) y `--estrella`, la tinta (`#0a0a0f`). El fondo es esmalte (`esmalte-*.webp`)
+y el cambio de tema es luz: negro, azul, blanco, nunca gris. Ninguno de los dos lleva código: el arco es un degradado (`.arco`). **Ningún
+fondo se pinta según el scroll**, sin escenas fijas ni `backdrop-filter`: traban la página en celular. Los lienzos se detienen
+mientras la página se mueve. Las fotos usan su versión clara (`CLARA` en `TresGenios.tsx`).
 
 ## 2. Letra
 
@@ -65,15 +66,16 @@ Nada de tracking negativo ni de pesos intermedios.
 - Sin cohetes ni planetas de adorno, y sin insinuar el respaldo de nadie.
 - Páginas interiores: `LandingNav` pone la foto con `Cabeza`, según la ruta. No hay que declararla.
 - Entrada de la portada: vidrio líquido negro (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo.
-- Apoyos (`Apoyos`): segundo momento de la entrada. El negro se abre a azul marino y el anillo de Omona, un tubo de
-  vidrio, gira apenas con el tiempo (`recorridoEntrada.ts` dice cuándo, `anilloApoyos.ts` funde los cuadros del render). Los
-  logos oficiales en blanco van delante, planos y quietos, sobre la parte desenfocada. El azul es luz de
-  esa imagen, no de la interfaz. La caja `.aro` dice dónde va el anillo. Quitar un apoyo es borrar su línea en `APOYOS`.
+- Apoyos (`Apoyos`): la segunda pantalla de la entrada, también sobre negro. Las líneas son un solo lienzo que baja desde la entrada y
+  se atenúa detrás del anillo de Omona, un tubo del mismo vidrio negro con filos casi blancos (`anilloApoyos.ts` funde las posturas
+  del render). Los logos oficiales van debajo, planos y quietos. `--aire` dice cuánto se separan de Ventas; ahí mismo crece la luz.
+  Quitar un apoyo es borrar su línea en `APOYOS`.
 - Logos de terceros: arte oficial, sin recolorear.
 
 ## 5. Movimiento
 
-Lo que está bajo el pliegue aparece una vez. El vidrio se detiene fuera de pantalla. Con `prefers-reduced-motion` todo
+Lo que está bajo el pliegue aparece una vez. Ningún fondo se dibuja según el scroll ni se queda
+fijo: la página sube y ya. El vidrio y el anillo se mueven con el tiempo y se detienen fuera de pantalla o mientras la página se mueve. Con `prefers-reduced-motion` todo
 queda quieto y completo.
 
 ## 6. Antes de publicar

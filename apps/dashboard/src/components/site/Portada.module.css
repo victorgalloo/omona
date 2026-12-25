@@ -2,31 +2,27 @@
 .portada { --columna: 480px; --omona-edicion: base-negra-2312; position: relative; background: var(--negro); color: var(--estrella); font-size: 18px; line-height: 1.6; }
 .marco { position: relative; width: 100%; max-width: var(--ancho-web); margin-inline: auto; padding-inline: var(--margen-web); }
 
-/* ── Entrada: dos momentos en una escena ── */
-.entrada { --alto: max(100svh, 420px); --franja: 0px; position: relative; isolation: isolate; }
-.primera { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 640px); padding-top: 96px; overflow: clip; }
-.vidrio { position: absolute; z-index: -1; inset: 0; background: #000 url('/portada/base/vidrio-ancho.webp') center / 100% 100%; }
-.vidrio canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
+/* ── Entrada: dos pantallas normales sobre un solo fondo ── */
+/* Nada de aquí depende del scroll: la página sube y ya. Las líneas y el anillo se mueven con el tiempo (`Entrada.tsx`).
+   `--aire`: lo que separa los apoyos de Ventas; ahí mismo crece la luz del cambio a blanco. */
+.portada { --alto: max(100svh, 420px); --aire: calc(0.16 * var(--alto)); --franja: 34svh; }
+.entrada { position: relative; isolation: isolate; padding-bottom: var(--aire); overflow: clip; background: #000; }
+.primera { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 640px); padding-top: 96px; }
+/* Las líneas: un lienzo del alto de toda la entrada. Sin él queda la imagen fija en la primera pantalla y el anillo va sobre negro. */
+.vidrio { position: absolute; z-index: -1; inset: 0; }
+.vidrio::before { content: ''; position: absolute; inset: 0 0 auto; height: max(100svh, 640px); background: url('/portada/base/vidrio-ancho.webp') center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); }
+.vidrio canvas { position: relative; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
 .vidrio canvas[data-listo] { opacity: 1; }
-.vidrio::after { content: ''; position: absolute; inset: 78% 0 0; background: linear-gradient(transparent, #000); }
-@media (max-aspect-ratio: 1/1) { .vidrio { background-image: url('/portada/base/vidrio-alto.webp'); } }
+@media (max-aspect-ratio: 1/1) { .vidrio::before { background-image: url('/portada/base/vidrio-alto.webp'); } }
 
-.escena { position: relative; display: grid; align-items: end; height: calc(var(--alto) + var(--franja)); padding-bottom: var(--franja); overflow: clip; background: #000; }
-.escena > canvas { position: absolute; inset: 0; display: none; width: 100%; height: calc(100% - var(--franja)); }
-.azul { position: absolute; inset: 0 0 var(--franja); background: #001a7a; }
-/* El anillo: esta caja le dice al lienzo dónde dibujarlo y, sin lienzo, lo muestra quieto. Siempre completo y sin deformar. */
-.aro { --lado: calc(0.98 * var(--alto)); position: absolute; top: calc(-0.03 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -50%; background: url('/portada/anillo/compu/36.webp') center / 100% 100%; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-/* Dos pantallas normales: suben con la página, sin escena fija. El azul nace del negro y, si lo que sigue es blanco, abajo
-   trae ya dibujado el amanecer. Degradados encima del lienzo y no máscaras: una máscara lo recompone completo en cada cuadro. */
-.escena[data-listo] > canvas:not([hidden]) { display: block; }
-.escena::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(0.27 * var(--alto)); background: linear-gradient(#000, rgb(0 0 0 / 0.88) 19%, rgb(0 0 0 / 0.5) 48%, rgb(0 0 0 / 0.12) 78%, transparent); pointer-events: none; }
-.escena > .apoyos { z-index: 2; }
-.entrada[data-sale='negro'] .escena::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, #000); }
-.entrada[data-sale='blanco'] { --franja: calc(0.5 * var(--alto)); }
-.entrada[data-sale='blanco'] .escena { background: #001a7a; }
-.entrada[data-sale='blanco'] .escena::after { content: ''; position: absolute; z-index: 1; inset: auto 0 -1px; height: calc(var(--franja) + 2px); background: url('/portada/base/cambio-alba.webp') center / 100% 100%; pointer-events: none; }
-/* Con dos apoyos el primero cae bajo el brillo de la ranura: el anillo sube y se achica un poco para librarlo. */
-@media (min-width: 900px) { .escena:has(li:nth-child(2):last-child) .aro { --lado: calc(0.9 * var(--alto)); top: calc(-0.045 * var(--alto)); } }
+.escena { --letra: clamp(10px, 1.1112vw, 16px); position: relative; display: grid; align-items: end; height: var(--alto); }
+/* El anillo: la imagen quieta y, encima, el lienzo que lo mece. Siempre completo, sin deformar y arriba
+   de los logos: sus filos son casi blancos y detrás de letra blanca no se leería ninguno de los dos. */
+.aro { --lado: min(0.75 * var(--alto), (0.895 * var(--alto) - 57px - 10.5 * var(--letra)) / 0.89); position: absolute; top: calc(-0.02 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -46.8%; }
+.aro::before { content: ''; position: absolute; inset: 0; background: url('/portada/anillo-negro/quieto.webp') center / 100% 100%; mask-image: radial-gradient(closest-side, #000 92%, transparent); }
+.aro canvas { position: relative; display: block; width: 100%; height: 100%; opacity: 0; }
+.aro canvas[data-listo] { opacity: 1; }
+.aro:has(canvas[data-listo])::before { display: none; }
 
 .menu, .equipo { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .menu { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 96px; }
@@ -40,7 +36,7 @@
 .titular h2 { margin-top: 24px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 400; line-height: 1.4; letter-spacing: 0.04em; }
 
 /* ── Apoyos: logos oficiales sin tocar. Todos con fondo transparente: ninguno depende de mezclarse con el lienzo. ── */
-.apoyos { position: relative; width: 100%; padding: 0 var(--margen-web) calc(0.085 * var(--alto)); font-size: clamp(10px, 1.1112vw, 16px); text-align: center; }
+.apoyos { position: relative; width: 100%; padding: 0 var(--margen-web) calc(0.11 * var(--alto)); font-size: var(--letra); text-align: center; }
 .apoyos p, .rotulo { position: relative; }
 .apoyos p { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
 .apoyos ul { display: flex; justify-content: center; gap: 13.75em; margin-top: 4.5em; }
@@ -49,34 +45,40 @@
 .logo img { position: absolute; left: calc(var(--x) * -100%); top: calc(var(--y) * -100%); width: calc(var(--entero) * 100%); max-width: none; height: auto; }
 .rotulo { margin-top: 24px; font-size: max(16px, 1.125em); line-height: 1.35; letter-spacing: 0.02em; white-space: nowrap; }
 /* Celular acostado: la fila cabe, apilados no. */
-@media (max-width: 899px) and (max-height: 520px) { .aro { --lado: calc(0.72 * var(--alto)); } .apoyos { font-size: clamp(8px, 1.1112vw, 10px); } .apoyos ul { gap: 7vw; } }
+@media (max-width: 899px) and (max-height: 520px) { .escena { --letra: clamp(8px, 1.1112vw, 10px); } .apoyos ul { gap: 7vw; } }
 @media (max-width: 899px) and (min-height: 521px) {
-  /* Apilados, los logos empiezan donde el anillo ya se perdió: su parte nítida queda completa arriba. */
-  .aro { --lado: min(100vw, 0.44 * var(--alto)); top: calc(0.2 * var(--alto) - 100px); }
-  .apoyos { padding-bottom: calc(0.075 * var(--alto)); font-size: clamp(13px, min(3.75vw, 0.02 * var(--alto)), 17px); }
-  .apoyos ul { flex-direction: column; gap: clamp(1.9em, 0.075 * var(--alto) - 1.1em, 3.4em); margin-top: clamp(2em, 0.05 * var(--alto), 3em); }
+  /* La escena mide lo que miden el anillo y los tres logos, no una pantalla. El aire es 1.6 veces el de antes, contado del último
+     rótulo a la primera línea de Ventas (su foto mide 96vw). */
+  .portada { --aire: calc(57.6vw + 0.12 * var(--alto) + 6px); }
+  .escena { --anillo-alto: min(72vw, 0.44 * var(--alto)); --letra: clamp(13px, min(3.75vw, 0.02 * var(--alto)), 17px); height: auto; }
+  .aro { --lado: var(--anillo-alto); top: 0; }
+  .apoyos { padding-top: calc(0.94 * var(--anillo-alto)); padding-bottom: 0; }
+  .apoyos ul { flex-direction: column; gap: 2.7em; margin-top: 2.4em; }
   .logo { margin-block: 0; }
   .rotulo { margin-top: 14px; }
 }
-/* Celular con las barras del navegador a la vista: el título libra el brillo de abajo de la ranura. */
-@media (max-width: 899px) and (min-height: 521px) and (max-height: 779px) { .aro { --lado: calc(0.42 * var(--alto)); top: calc(0.015 * var(--alto)); left: calc(50% - 10px); } .rotulo { margin-top: 10px; } }
 .equipo { display: grid; padding-block: 12px 20px; }
 .equipo::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: 10px; background: var(--linea); }
 @media (min-width: 1024px) { .equipo { grid-template-columns: repeat(3, 1fr); padding-bottom: 28px; } }
 
 /* ── Ritmo: bloques de un mismo fondo (`Ritmo.tsx`) ──
-   El bloque blanco lleva su esmalte detrás y, en la orilla donde cambia el tema, el espacio del cambio. */
-.bloque { position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
-.esmalte { position: absolute; z-index: -1; inset: -1px 0; }
-.esmalte > div { position: sticky; top: 0; height: min(100lvh, 100%); background: #fff url('/portada/base/esmalte-ancho.webp') center / cover; }
-@media (max-aspect-ratio: 1/1) { .esmalte > div { background-image: url('/portada/base/esmalte-alto.webp'); } }
-/* Las orillas: el amanecer y el ocaso ocupan 34svh libres de texto y se terminan de perder sobre el esmalte. */
-.esmalte::before, .esmalte::after { position: absolute; z-index: 1; left: 0; right: 0; height: calc(1.6 * 34svh); background: center / 100% 100%; pointer-events: none; }
-.bloque[data-une] > .esmalte::before { content: ''; top: 0; background-image: linear-gradient(#fff, transparent); }
-.bloque[data-amanece] { padding-top: 34svh; }
-.bloque[data-amanece] > .esmalte::before { content: ''; top: 0; background-image: url('/portada/base/cambio-amanece.webp'); }
-.bloque[data-anochece] { padding-bottom: 34svh; }
-.bloque[data-anochece] > .esmalte::after { content: ''; bottom: 0; background-image: url('/portada/base/cambio-ocaso.webp'); }
+   El bloque blanco lleva su esmalte y, en la orilla donde cambia el tema, un arco de luz: negro, azul y blanco, sin grises. Todo está
+   ya dibujado (una imagen y un degradado), así que bajar no cuesta nada. Los pasos del arco salen de sobreexponer el azul Omona. */
+.bloque { display: flow-root; position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
+.bloque[data-tema='blanco'] { background: #fcfdff; }
+.bloque[data-tema='blanco']::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url('/portada/base/esmalte-ancho.webp') center / 100% 100%; }
+.bloque:last-child::before { bottom: auto; height: min(100%, 100svh + var(--franja)); background-size: 100% auto; background-position: top; mask-image: linear-gradient(#000 70%, transparent); } /* con las herramientas abiertas crece mucho: el esmalte no se estira */
+@media (max-aspect-ratio: 1/1) { .bloque[data-tema='blanco']::before { background-image: url('/portada/base/esmalte-alto.webp'); } }
+.arco { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(1.8 * var(--franja)); pointer-events: none; }
+.bloque[data-amanece] { padding-top: var(--franja); }
+.bloque[data-anochece] { padding-bottom: var(--franja); }
+.amanece { background: radial-gradient(90vw calc(1.3 * var(--franja)) at 50% calc(1.8 * var(--franja)), rgb(255 255 255 / 0) 58.0%, #ffffff 83.8%, #a2b8ff 88.7%, #6c81ff 93.5%, #4958fc 97.6%, #2f3aee 101.6%, #1e25ce 105.7%, #1217a1 109.7%, #0b0e74 113.7%, #07094e 117.8%, #040533 121.8%, #030320 125.9%, #010212 130.7%, #000 137.2%); }
+.anochece { inset: auto 0 0; background: radial-gradient(90vw calc(1.3 * var(--franja)) at 50% calc(100% + 0.82 * var(--franja)), #000 77.4%, #010212 83.8%, #030320 88.7%, #040533 92.7%, #07094e 96.8%, #0b0e74 100.8%, #1217a1 104.8%, #1e25ce 108.9%, #2f3aee 112.9%, #4958fc 117.0%, #6c81ff 121.0%, #a2b8ff 125.9%, #ffffff 130.7%, rgb(255 255 255 / 0) 156.6%); }
+@media (min-width: 900px) { .bloque[data-amanece] { --franja: 26svh; } .bloque[data-amanece] > .recursos { margin-top: -8svh; } }
+/* Después de la entrada no hay espacio aparte: la luz crece en el aire de los apoyos, encima de sus líneas, con la curva del anillo. */
+.entrada + .bloque[data-amanece] { --franja: 34svh; margin-top: calc(-1 * var(--aire)); padding-top: var(--aire); background: none; }
+.entrada + .bloque::before { mask-image: radial-gradient(90vw calc(1.3 * var(--aire)) at 50% calc(-0.6 * var(--aire)), transparent 108%, #000 116%); }
+.entrada + .bloque > .amanece { height: calc(2 * var(--aire)); background: radial-gradient(90vw calc(1.3 * var(--aire)) at 50% calc(-0.6 * var(--aire)), rgb(0 0 0 / 0) 62.8%, rgb(20 25 255 / 0.070) 69.3%, rgb(20 26 255 / 0.125) 74.1%, rgb(21 27 255 / 0.199) 78.2%, rgb(23 28 255 / 0.307) 82.2%, rgb(25 31 255 / 0.454) 86.3%, rgb(29 37 255 / 0.632) 90.3%, rgb(37 46 255 / 0.807) 94.3%, rgb(50 62 255 / 0.934) 98.4%, rgb(74 89 255 / 0.989) 102.4%, rgb(109 129 255 / 0.999) 106.5%, rgb(162 184 255 / 1.000) 111.3%, rgb(255 255 255 / 1.000) 116.2%, rgb(255 255 255 / 0) 142.0%); }
 
 /* ── Sección con foto ── */
 .seccion { position: relative; isolation: isolate; overflow: clip; }

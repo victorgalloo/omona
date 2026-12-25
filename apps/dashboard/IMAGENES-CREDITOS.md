@@ -1,6 +1,6 @@
 # Créditos de las fotos (`public/portada/base/`)
 
-Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de NASA. Revisado el 23-dic-2026.
+Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de NASA. Revisado el 24-dic-2026.
 
 | Archivo | Original | Autor | Licencia |
 |---|---|---|---|
@@ -13,10 +13,10 @@ Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de
 | `vigia*` | [Ceiling surveillance camera](https://commons.wikimedia.org/wiki/File:Ceiling_surveillance_camera_(Unsplash).jpg) | Alex Knight | CC0 1.0 |
 | `mexico*` | [iss073e0088816](https://images.nasa.gov/details/iss073e0088816), Ciudad de México y alrededores, 16-may-2025, girada 90° | NASA (JSC) | Sin derechos de autor en EE. UU. ([guía de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/)) |
 | `vidrio-*`, `og.jpg` | Cuadro fijo del shader propio (`vidrioLiquido.ts`) | Omona | Propia |
-| `../anillo/compu/*`, `../anillo/cel/*` | Render propio en Blender (Cycles): el anillo del logo en vidrio, 50 posturas; `anilloCuadros.json` dice cuál es cada una y la 36 es el anillo en su sitio | Omona | Propia |
+| `../anillo-negro/quieto.webp`, `../anillo-negro/compu/*`, `../anillo-negro/cel/*` | Render propio en Blender (Cycles): el anillo del logo en vidrio negro con filos casi blancos, 7 posturas con su silueta abajo; `quieto.webp` es la imagen de respaldo y la 36, el anillo en su sitio | Omona | Propia |
 | `torre-dia.webp` | [Turning Torso, Malmö](https://commons.wikimedia.org/wiki/File:Turning_Torso.jpg), 22-jun-2008, recortada y pasada a tinta azul | Felivet | Dominio público, cedida por su autor |
 | `torre-dia-alto.webp` | [Turning Torso 2013](https://commons.wikimedia.org/wiki/File:Turning_Torso_2013.JPG), 28-sep-2013, recortada y pasada a tinta azul | Kurt Stabl | Dominio público, cedida por su autor |
 | `mexico-dia*` | La misma foto de `mexico*`, pasada a globo blanco con las ciudades en trama de puntos | NASA (JSC); arreglo de Omona | Como `mexico*` |
 | `cuantica-dia*` | La misma imagen de `cuantica*`, pasada a tinta | Planet Volumes; arreglo de Omona | Como `cuantica*` |
 | `fibra-dia*` | El mismo render de `fibra*`, pasado a globo blanco | Omona; NASA Earth Observatory | Como `fibra*` |
-| `esmalte-*`, `cambio-*` | Dibujados con shader propio y guardados como imagen | Omona | Propia |
+| `esmalte-*` | Cuadro fijo de un shader propio (`esmalteBlanco.ts`, última versión con código en el commit 40ef930) | Omona | Propia |

@@ -88,7 +88,7 @@ export default function LandingPage() {
         <nav><a href="/datos">Datos MX</a><a href="/blog">Blog</a></nav>
       </header>
       <main id="heroe">
-        <Entrada apoyos={<Apoyos />} sale={RITMO[0][0]}>
+        <Entrada apoyos={<Apoyos />}>
           <div className={`${s.marco} ${s.titular}`}>
             <h1>{TITULAR_EQUIPO}</h1>
             <h2>{PRODUCTO}</h2>
