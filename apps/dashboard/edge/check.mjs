@@ -40,9 +40,18 @@ for(const p of ['/?a=1','/blog?x=%2B','/datos','/datos/v1/fuentes','/sitemap.xml
  const a=await publicGet(p);assert.equal(a.status,200);assert(!a.headers.has('x-robots-tag'),p);
 }
 assert.match(await (await publicGet('/robots.txt')).text(),/Allow: \//);
-assert.equal((await publicGet('/login')).status,503);
 assert.equal((await publicGet('/datos/mcp')).status,405);
-assert.equal((await publicGet('/datos/v1/sectur-datatur/ocupacion_hotelera')).status,503);
+// Lo que ya no existe se dice con su código: un 503 queda solo para fallas.
+const va=async(path,status,location,opts)=>{const r=await publicGet(path,opts);assert.equal(r.status,status,path);assert.equal(r.headers.get('location'),location??null,path);return r};
+for(const p of ['/login','/signup','/admin/x','/api/x','/api/query-mx?id=x','/ingest/s','/auth/callback','/datos/d/x','/datos/v1/nunca','/datos/v1/filas/x'])await va(p,404);
+for(const p of ['/datos/listas','/datos/listas/sat-69-firmes/2','/datos/v1/uso','/datos/v1/sectur-datatur/ocupacion_hotelera','/mcp/server-card'])await va(p,410);
+await va('/mcp',308,'/datos/mcp');await va('/mcp',308,'/datos/mcp',{method:'POST',body:'{}'});
+await va('/datos/empresa/bim011108dj5',302,'/datos?q=BIM011108DJ5');await va('/datos/empresa/BIM011108DJ5.json',302,'/datos?q=BIM011108DJ5');
+await va('/datos/v1/empresa/BIM011108DJ5',308,'/datos/v1/empresa?rfc=BIM011108DJ5');
+await va('/datos/buscar?q=pan+bimbo',308,'/datos?q=pan%20bimbo');await va('/en/data/buscar?q=%2F%2Fmalo.example',308,'/datos?q=%2F%2Fmalo.example');
+for(const p of ['/datos?q=bimbo','/datos?q=','/datos?q=//malo.example'])await va(p,200);
+for(const p of ['/datos/empresa/GOPR800101AB1','/datos/empresa/GOPR800101AB1/','/datos/empresa/x'])for(const accept of ['*/*','text/html']){const r=await va(p,410,null,{headers:{accept}});assert(!(await r.text()).includes('GOPR'),p)}
+{const roto=await worker.fetch(new Request('https://omona.tech/datos'),{ASSETS:{fetch(){throw Error('red')}}});assert.equal(roto.status,503);assert.equal(roto.headers.get('retry-after'),'60')}
 assert.equal((await publicGet('/datos',{method:'HEAD'})).body,null);
 const links=new Set();let htmlCount=0;
 for(const [k,[id,type]] of Object.entries(routes)){

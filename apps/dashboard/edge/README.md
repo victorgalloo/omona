@@ -12,5 +12,7 @@ El directorio (/datos/v1/directorio, herramienta MCP directorio) sale de edge/pr
 
 tipo=negocio suma los demás negocios del DENUE y los establecimientos educativos. Sale de edge/privado/negocios.mjs, que envuelve a directorio.mjs sin cambiarlo, y de edge/privado/negocios. SELLO_NEG fija su manifiesto. Los que no son sociedad van sin CLEE, id, domicilio ni contacto; los protegidos muestran solo el giro, con al menos cinco iguales. Para quitar un negocio por su ref se agrega a negretiros.bin y se publica; el build exige que ese archivo sea de la misma versión de datos.
 
+Un 503 significa falla (archivo ilegible, excepción o limitador ausente) y pide reintentar en 60 s. Las rutas retiradas viven en edge/viejas.mjs: redirigen si tienen reemplazo, dan 410 si existieron y 404 si nunca existieron.
+
 GET/HEAD para búsqueda y ficha por RFC; POST solo para MCP de lectura en /datos/mcp. No confundir catálogo y cobertura. Comprobar retiro por fuente en réplica antes de desplegar y verificar tanto el código privado como el público. Sin conexión al backend histórico.
 En padrones históricos la fecha inicial y el territorio corresponden al registro, no a la fundación ni al domicilio de la empresa. Verificar también la retirada de cada padrón en la interfaz y la continuidad de RFC compartidos.

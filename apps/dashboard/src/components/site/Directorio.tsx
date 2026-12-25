@@ -218,6 +218,12 @@ function Esqueleto() {
   );
 }
 
+/** La búsqueda nueva no se escribe en el historial: se quita la de la liga con que se abrió. */
+function quitarQ() {
+  if (new URLSearchParams(window.location.search).has('q'))
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.hash);
+}
+
 export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void; otros: number | null }) {
   const [est, setEst] = useState<Estado>({ q: '', pagina: 1, por: 25, f: VACIO, orden: null });
   const [texto, setTexto] = useState('');
@@ -279,6 +285,15 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       vivo = false;
     };
   }, [est]);
+  useEffect(() => {
+    // Una liga compartida (/datos?q=…) abre con la búsqueda hecha. Un RFC de persona ni se escribe ni se queda en la dirección.
+    const q = limpiarQ(new URLSearchParams(window.location.search).get('q') || '').slice(0, 80);
+    if (!q) return;
+    if (validaConsulta(q) === 'persona') quitarQ();
+    else setTexto(q);
+    buscar(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) =>
       document.documentElement.toggleAttribute('data-datos-tabla', e.isIntersecting),
@@ -355,6 +370,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
         role="search"
         onSubmit={(ev) => {
           ev.preventDefault();
+          quitarQ();
           buscar(texto);
         }}
         className="flex max-w-[860px] gap-2"
