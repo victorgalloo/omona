@@ -69,7 +69,8 @@ export type Dato = {
   situacion?: string;
   significado?: string;
   aclaracion?: string;
-  campos: [string, string][];
+  /** Etiqueta, valor y, si hace falta, un aviso de la API que se lee junto al valor. */
+  campos: [string, string, string?][];
   corte: string;
   fuente: string;
   url: string;
@@ -158,7 +159,7 @@ const CAMPOS: [string, string][] = [
 ];
 // Van en el título, en la cita o en su propio renglón. `registro` repite la situación con una clave interna.
 const APARTE = new Set(
-  'lista lista_descripcion situacion significado aclaracion registro fuente institucion conjunto corte licencia licencia_url url'.split(
+  'lista lista_descripcion situacion significado aclaracion aviso_constitucion registro fuente institucion conjunto corte licencia licencia_url url'.split(
     ' ',
   ),
 );
@@ -187,9 +188,11 @@ function datoDir(h: HechoDir): Dato {
       .filter((k) => !conocidos.has(k) && !APARTE.has(k))
       .map((k): [string, string] => [k, k.replace(/_/g, ' ')]),
   ]
-    .map(([k, n]): [string, string] => [
-      n,
+    .map(([k, n]): [string, string, string?] => [
+      // Una fecha de constitución es la que da esa institución: se dice cuál.
+      k === 'constitucion' ? `${n} según ${h.institucion.split(/ [—(·]/)[0].trim()}` : n,
       k === 'monto' && typeof h[k] === 'number' ? (h[k] as number).toLocaleString('es-MX') : texto(h[k]),
+      k === 'constitucion' ? texto(h.aviso_constitucion) || undefined : undefined,
     ])
     .filter(([, v]) => v);
   return {

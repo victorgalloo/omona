@@ -112,10 +112,17 @@ function FichaRfc({ e, falta, repetir }: { e: EmpresaRfc; falta: PorRfc['falta']
           {d.aclaracion && <p className="mt-1">{d.aclaracion}</p>}
           {d.significado && <p className="mt-1">{d.significado}</p>}
           <dl className="mt-2 grid gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
-            {d.campos.map(([k, v]) => (
+            {d.campos.map(([k, v, aviso]) => (
               <div key={k} className="contents">
                 <dt className="font-mono text-[14px]">{k}</dt>
-                <dd className="m-0 mb-1 sm:mb-0">{v}</dd>
+                <dd className="m-0 mb-1 sm:mb-0">
+                  {v}
+                  {aviso && (
+                    <span className="block" data-aviso-fecha="">
+                      {aviso}
+                    </span>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
