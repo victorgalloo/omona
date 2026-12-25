@@ -16,7 +16,9 @@ function abrirAncla(alLlegar?: boolean) {
   for (let d = x?.closest('details'); d; d = d.parentElement?.closest('details')) {
     if (!d.open) abrio = d.open = true;
   }
-  if (abrio || (alLlegar && x)) x?.scrollIntoView({ behavior: alLlegar ? 'instant' : undefined });
+  // Un ancla puede ser un contenedor sin caja propia (`display: contents`): se va a su encabezado.
+  const meta = x?.getClientRects().length ? x : x?.firstElementChild;
+  if (abrio || (alLlegar && x)) meta?.scrollIntoView({ behavior: alLlegar ? 'instant' : undefined });
 }
 
 /**

@@ -252,7 +252,7 @@
 .plegado :global(.mx-auto.max-w-\[1280px\]) { max-width: var(--ancho-web); padding-inline: var(--margen-web); }
 /* Cada ancla cae al inicio exacto de su foto: el menú flota sobre la foto y el texto queda más abajo. */
 .portada .seccion { scroll-margin-top: 0; }
-:where(.portada) [id] { scroll-margin-top: 96px; }
+:where(.portada) :is([id], [id] > summary) { scroll-margin-top: 96px; }
 /* Entre 900 y 1279 la foto se recorta más y su parte clara llega al texto: ahí se apaga por la izquierda. */
 @media (min-width: 900px) and (max-width: 1279px) {
   [data-tema='negro'] .foto::after { background: linear-gradient(90deg, #000 44%, transparent 82%), linear-gradient(#000, transparent 14%, transparent 74%, #000); }
