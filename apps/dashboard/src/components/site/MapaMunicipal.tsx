@@ -133,10 +133,17 @@ export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; in
   const grandes = useMemo(() => new Set([...d.municipios].sort((a, b) => b.pob - a.pob).slice(0, GRANDES).map((x) => x.s)), [d]);
 
   /** Lo que se ve queda en la dirección: se puede compartir y Atrás funciona. */
+  const espera = useRef<ReturnType<typeof setTimeout>>();
   const apunta = useCallback((slug: string, tm: TemaId, modo: 'push' | 'replace') => {
     const x = d.municipios.find((y) => y.s === slug)!, c = TEMAS.find((y) => y.id === tm)!.clave;
-    window.history[modo === 'push' ? 'pushState' : 'replaceState'](null, '', ruta(d, x) + (tm === 'neg' ? '' : `?tema=${c}`));
     document.title = `${tituloDe(d, x)} | Omona`;
+    // Safari rechaza más de 100 cambios seguidos y, por la vía de Next, eso tumba la página: se escribe directo,
+    // con el estado de Next intacto, y al dejar una flecha oprimida solo se guarda el último.
+    const escribe = () => {
+      try { History.prototype[modo === 'push' ? 'pushState' : 'replaceState'].call(window.history, window.history.state, '', ruta(d, x) + (tm === 'neg' ? '' : `?tema=${c}`)); } catch { /* el mapa sigue; solo no cambia la dirección */ }
+    };
+    clearTimeout(espera.current);
+    if (modo === 'push') escribe(); else espera.current = setTimeout(escribe, 200);
   }, [d]);
   const elegir = (x: Municipio, modo: 'push' | 'replace' = 'push') => { setCopiado(''); if (x.s === sel) return; setSel(x.s); apunta(x.s, tema, modo); };
   const ver = (id: TemaId) => { setCopiado(''); setTema(id); apunta(sel, id, 'replace'); };
@@ -144,12 +151,13 @@ export function MapaMunicipal({ datos: d, inicial, titular }: { datos: Datos; in
   const enMapa = (id: TemaId) => { ver(id); const r = svg.current?.getBoundingClientRect(); if (r && r.bottom < 200) svg.current!.scrollIntoView({ block: 'center' }); };
   useEffect(() => {
     const lee = () => {
+      clearTimeout(espera.current);
       const p = window.location.pathname.split('/')[4] ?? INICIAL[d.slug], q = new URLSearchParams(window.location.search).get('tema');
       if (d.municipios.some((x) => x.s === p)) setSel(p);
       setTema(TEMAS.find((x) => x.clave === q)?.id ?? 'neg');
     };
     lee(); window.addEventListener('popstate', lee);
-    return () => window.removeEventListener('popstate', lee);
+    return () => { clearTimeout(espera.current); window.removeEventListener('popstate', lee); };
   }, [d]);
 
   /** Con las flechas se pasa al vecino más cercano en esa dirección. */
