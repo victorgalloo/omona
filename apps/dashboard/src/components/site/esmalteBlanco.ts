@@ -35,14 +35,20 @@ vec3 esmalte(vec2 p) {
   vec3 n = normalize(vec3(-g * .42, 1.));
   float a = dot(n.xy, normalize(vec2(.46, .89))), b = dot(n.xy, normalize(vec2(.90, -.44)));
   // El cuarto: casi blanco, un poco más frío donde la superficie deja de mirar a la luz.
-  vec3 c = mix(vec3(.970, .981, .994), vec3(.868, .904, .962), smoothstep(-.10, .46, a));
+  vec3 c = mix(vec3(.966, .979, .996), vec3(.850, .894, .978), smoothstep(-.04, .40, a));
   // Azul Omona, solo reflejado: una franja ancha y tenue junto a la sombra.
-  c = mix(c, vec3(.58, .70, 1.), .11 * smoothstep(.12, .30, a) * smoothstep(.52, .34, a));
-  // Dos cajas de luz: de un lado la orilla es limpia, del otro se desvanece. Eso es lo que se lee como pulido.
-  float caja = smoothstep(.0215, .0185, a) * smoothstep(-.40, -.06, a);
-  float tira = smoothstep(.2395, .2415, a + .10 * b) * smoothstep(.40, .30, a + .10 * b);
-  c = mix(c, vec3(1.), .96 * caja);
-  c = mix(c, vec3(1.), .90 * tira);
+  c = mix(c, vec3(.44, .58, 1.), .13 * smoothstep(.10, .30, a) * smoothstep(.54, .33, a));
+  // Junto a la orilla limpia de cada luz el azul se hace más hondo: el salto de blanco puro a azul es lo que se lee como brillo.
+  float t = a + .10 * b;
+  c = mix(c, vec3(.52, .65, 1.), .46 * smoothstep(.0190, .0205, a) * exp(-max(0., a - .02) / .042));
+  c = mix(c, vec3(.42, .56, 1.), .50 * smoothstep(.2415, .2405, t) * exp(-max(0., .24 - t) / .034));
+  // Cajas de luz: de un lado la orilla es limpia, del otro se desvanece. Y un filo delgado, el tubo de luz del cuarto.
+  float caja = smoothstep(.0204, .0190, a) * smoothstep(-.40, -.06, a);
+  float tira = smoothstep(.2400, .2412, t) * smoothstep(.40, .28, t);
+  float ancho = .0035 + .0045 * sin(b * 9. + 1.), filo = smoothstep(ancho + .0009, ancho - .0003, abs(a - .040)) * smoothstep(.0002, .003, ancho);
+  c = mix(c, vec3(1.), caja);
+  c = mix(c, vec3(1.), .96 * tira);
+  c = mix(c, vec3(1.), .95 * filo);
   return c;
 }
 

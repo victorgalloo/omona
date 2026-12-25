@@ -96,8 +96,8 @@
 .bloque:not([data-amanece]) > .esmalte { top: -1px; } /* se encima en la luz de los apoyos: blanco con blanco */
 @media (max-aspect-ratio: 1/1) { .esmalte > div { background-image: url('/portada/base/esmalte-alto.webp'); } }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .bloque[data-amanece] { padding-top: 62svh; }
-  .bloque[data-anochece] { padding-bottom: 62svh; }
+  .bloque[data-amanece] { padding-top: 34svh; }
+  .bloque[data-anochece] { padding-bottom: 34svh; }
 }
 
 /* ── Sección con foto ── */
@@ -118,54 +118,90 @@
   .texto { max-width: var(--columna); }
 }
 
-/* ── Ventas: el seguimiento ya hecho, dibujado con filetes ── */
+/* ── Ventas: el equipo de agentes, cada uno con su puesto y su entrega ── */
 .prueba { max-width: var(--columna); margin-top: 40px; }
-.prueba figcaption { padding-bottom: 12px; color: var(--tenue); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
-.prueba li { display: grid; grid-template-columns: 20px 1fr auto; gap: 12px; align-items: center; padding-block: 12px; border-top: 1px solid var(--linea); }
-.palomita { width: 20px; height: 20px; fill: none; stroke: var(--estrella); stroke-width: 1.6; }
-.palomita path { stroke-dasharray: 1; }
-.dato { min-width: 0; font-size: 17px; line-height: 1.35; }
-.origen { color: var(--tenue); font-size: 14px; letter-spacing: 0.04em; white-space: nowrap; }
-.aviso { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding-block: 16px; border-block: 1px solid var(--estrella); }
-.aviso p { font-size: 17px; line-height: 1.5; }
-.aviso :is(b, p span) { display: block; }
-.avatar { padding-top: 3px; }
-/* Se completa fila por fila y al final avisa el agente. Una vez, 1.7 s; si el script no llega en 5 s, se completa solo. */
-[data-paso='espera'] :is(.palomita, .origen, .aviso) { opacity: 0; }
+.prueba figcaption { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.prueba figcaption span, .puesto span { color: var(--tenue); }
+.prueba li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding-block: 14px; border-top: 1px solid var(--linea); }
+.cara { grid-row: span 2; width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cara circle { fill: #1414e6; stroke: none; }
+.puesto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; font-size: 17px; line-height: 1.35; }
+.puesto span { font-size: 14px; letter-spacing: 0.04em; white-space: nowrap; }
+.recado { margin-top: 3px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.recado b { display: block; margin-top: 2px; }
+.trato { padding-top: 16px; border-top: 1px solid var(--estrella); font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.trato span { display: block; }
+/* Los recados llegan uno tras otro. Una vez, 2.4 s; si el script no llega en 5 s, se completa solo. */
+[data-paso='espera'] :is(.recado, .trato) { opacity: 0; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .prueba:not([data-paso]) :is(.palomita, .origen, .aviso) { animation: ventas-respaldo 0.3s 5s both; }
+  .prueba:not([data-paso]) :is(.recado, .trato) { animation: ventas-respaldo 0.3s 5s both; }
 }
 @keyframes ventas-respaldo { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  [data-paso='entra'] .palomita { animation: ventas-llega 0.2s ease-out var(--turno) both; }
-  [data-paso='entra'] .palomita path { animation: ventas-traza 0.25s ease-out calc(var(--turno) + 0.08s) both; }
-  [data-paso='entra'] .origen { animation: ventas-llega 0.3s ease-out calc(var(--turno) + 0.1s) both; }
-  [data-paso='entra'] .aviso { animation: ventas-llega 0.45s ease-out 1.25s both; }
+  [data-paso='entra'] .recado { animation: ventas-llega 0.4s ease-out var(--turno) both; }
+  [data-paso='entra'] .cara circle { animation: ventas-prende 0.4s ease-out var(--turno) both; }
+  [data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 1.95s both; }
   .prueba li { --turno: 0.1s; }
   .prueba li:nth-child(2) { --turno: 0.45s; }
   .prueba li:nth-child(3) { --turno: 0.8s; }
+  .prueba li:nth-child(4) { --turno: 1.15s; }
+  .prueba li:nth-child(5) { --turno: 1.5s; }
 }
-@keyframes ventas-traza { from { stroke-dashoffset: 1; } }
-@keyframes ventas-llega { from { opacity: 0; } }
+@keyframes ventas-llega { from { opacity: 0; translate: 0 6px; } }
+@keyframes ventas-prende { from { fill: var(--control); } }
+/* Con ancho de sobra, el equipo va a la derecha del relato, sobre la torre. */
+@media (min-width: 1360px) {
+  /* La torre va al centro del hueco entre el texto y el panel, que siempre queda 50 px a la izquierda del centro de la página. */
+  [data-tema='negro'] .ventas .foto { translate: -20.5%; mask-image: linear-gradient(90deg, #000 72%, transparent 84%); }
+  [data-tema='blanco'] .ventas .foto img { position: absolute; left: calc(50% - 50px); width: auto; max-width: none; height: 100%; aspect-ratio: 1.6; translate: -73.3%; }
+  .ventas > .marco { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 72px; align-items: center; }
+  .ventas .texto { max-width: 420px; }
+  .ventas .prueba { margin-top: 0; padding: 22px 28px; border-radius: 20px; background: var(--panel); box-shadow: var(--filo); backdrop-filter: blur(18px) saturate(1.3); }
+}
 
-/* ── Datos: tres pasos en línea ── */
-.flujo { display: grid; margin-top: 48px; }
-.tarjeta { display: grid; grid-template-columns: 38% 1fr; gap: 20px; align-items: center; padding-block: 12px; border-top: 1px solid var(--linea); }
-.tarjeta > span { display: block; font-size: 17px; line-height: 1.4; }
-.tarjeta span span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.flecha { display: none; }
-.esquema { display: block; width: 100%; height: auto; }
-.esquema :is(path, rect, circle) { fill: var(--relleno); stroke: var(--estrella); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.esquema .punto { fill: var(--estrella); stroke: none; }
-.esquema .cable { display: none; }
-@media (min-width: 900px) {
-  .datos > .marco { grid-template-rows: 1fr auto; min-height: max(118svh, 940px); padding-bottom: 72px; }
+/* ── Datos: conecta, une, protege y pregunta, unidos por una línea ── */
+.plataforma { max-width: var(--columna); margin-top: 40px; }
+.plataforma ol li { position: relative; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding-bottom: 26px; font-size: 17px; line-height: 1.4; }
+.plataforma ol li::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: #1414e6; transform-origin: 0 0; }
+.plataforma ol b { display: block; font-size: 18px; }
+.plataforma ol span { display: block; text-wrap: pretty; }
+.consulta { padding: 18px 18px 20px; border-radius: 20px; background: var(--panel); box-shadow: var(--filo); backdrop-filter: blur(18px) saturate(1.3); font-size: 17px; line-height: 1.4; }
+.cabeza { display: flex; justify-content: space-between; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.cabeza span, .respuesta li span { color: var(--tenue); }
+.pregunta { width: fit-content; margin: 14px 0 18px auto; padding: 10px 16px; border-radius: 18px 18px 4px; background: #1414e6; color: #fff; }
+.respuesta ul { margin-top: 10px; }
+.respuesta li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding-block: 9px; border-top: 1px solid var(--linea); }
+.respuesta li b { font-weight: 400; }
+.respuesta li b:last-child { grid-area: 1 / 2 / span 2; align-self: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.respuesta li span, .fuente { font-size: 14px; }
+.fuente { padding-block: 10px 16px; border-top: 1px solid var(--linea); }
+/* El dato baja por la línea y al final llega la respuesta. Una vez, 2 s; sin script en 5 s, se completa solo. */
+[data-paso='espera'] :is(.respuesta, .consulta .trato) { opacity: 0; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .plataforma:not([data-paso]) :is(.respuesta, .trato) { animation: ventas-respaldo 0.3s 5s both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plataforma[data-paso='entra'] ol li::before { animation: datos-baja 0.4s ease-in-out calc(var(--turno) + 0.15s) both; }
+  .plataforma[data-paso='entra'] .respuesta { animation: ventas-llega 0.45s ease-out 1.1s both; }
+  .plataforma[data-paso='entra'] .trato { animation: ventas-llega 0.45s ease-out 1.5s both; }
+  .plataforma ol li { --turno: 0s; }
+  .plataforma ol li:nth-child(2) { --turno: 0.4s; }
+  .plataforma ol li:nth-child(3) { --turno: 0.8s; }
+}
+@keyframes datos-baja { from { scale: 1 0; } }
+/* En escritorio los pasos van en fila y la línea entra al panel; México queda arriba, libre. */
+@media (min-width: 1100px) {
+  .datos > .marco { grid-template-rows: 1fr auto; min-height: max(118svh, 980px); padding-bottom: 72px; }
+  /* Las luces de las ciudades se apagan antes de llegar a los pasos. */
+  .portada .datos .foto img { mask-image: linear-gradient(90deg, transparent 30%, #000 62%), linear-gradient(transparent, #000 12%, #000 42%, transparent 68%); mask-composite: intersect; }
   .datos .texto { align-self: center; padding-block: 40px; }
-  .flujo { grid-template-columns: 1fr auto 1fr auto 1fr; gap: 24px; align-items: end; margin-top: 0; }
-  .tarjeta { grid-template-columns: 1fr; gap: 0; padding: 0; border: 0; }
-  .tarjeta > span { padding-top: 16px; border-top: 1px solid var(--estrella); }
-  .esquema { max-width: 260px; margin-bottom: 12px; }
-  .flecha { display: block; padding-bottom: 42px; }
+  .plataforma { display: grid; grid-template-columns: minmax(0, 1fr) 440px; align-items: center; max-width: none; margin-top: 0; }
+  .plataforma ol { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .plataforma ol li { display: block; padding: 0 28px 0 0; }
+  .plataforma ol li::before { left: 40px; right: 0; top: 19px; bottom: auto; width: auto; height: 2px; }
+  .plataforma ol p { margin-top: 16px; }
+  .consulta { padding: 22px 24px; }
+  @keyframes datos-baja { from { scale: 0 1; } }
 }
 
 /* ── Aliados, recursos y herramientas ── */
@@ -179,8 +215,6 @@
 .recursos nav a:hover, .plegado > summary:hover { border-color: var(--estrella); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .plegado > summary { width: calc(100% - 2 * var(--margen-web)); max-width: var(--columna); margin: 0 0 72px max(var(--margen-web), (100% - 1392px) / 2); border-bottom: 1px solid var(--linea); cursor: pointer; list-style: none; }
 .plegado > summary::-webkit-details-marker { display: none; }
-.credito { max-width: var(--ancho-web); margin-inline: auto; padding: 0 var(--margen-web) 32px; color: var(--tenue); font-size: 14px; }
-.credito a { text-decoration: underline; text-underline-offset: 3px; }
 .plegado > summary::after { content: ''; width: 9px; height: 9px; margin-right: 4px; border: solid var(--estrella); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; }
 .plegado[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 .recursos > .marco { padding-bottom: 0; }

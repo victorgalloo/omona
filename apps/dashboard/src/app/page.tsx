@@ -66,8 +66,6 @@ function Ligas({ tema }: { tema: Tema }) {
         <Pasos verificador="verificador" />
         <Operamos />
       </details>
-      {/* La licencia de `torre-dia` obliga a que este crédito se vea (`IMAGENES-CREDITOS.md`). */}
-      <p className={s.credito}>Foto de la torre: <a href="https://commons.wikimedia.org/wiki/File:Moscow,_Evolution_Tower_(401).jpg">karel291</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.es">CC BY 3.0</a>, recortada y con el color ajustado.</p>
     </div>
   );
 }

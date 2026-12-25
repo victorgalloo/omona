@@ -19,7 +19,7 @@
     --linea: #545457; /* filetes y contornos de panel; nunca texto */
     --control: #8a8a94; /* contorno de campos y botones secundarios: 6.1:1 */
     --tenue-rgb: 180 180 192; --linea-rgb: 84 84 87; --control-rgb: 138 138 148;
-    --relleno: var(--negro); /* las caras de los dibujos de línea */
+    --panel: #05050a; --filo: inset 0 0 0 1px rgb(255 255 255 / 0.16); /* un panel sobre una foto */
     --velo: rgb(240 240 250 / 0.1); /* el único relleno: al pasar el cursor o elegir */
 
     --font-sistema: var(--font-d-din), var(--font-signos), 'DIN Alternate', 'Arial Narrow', sans-serif;
@@ -72,7 +72,7 @@
   [data-tema='blanco'] {
     color-scheme: light;
     --negro: #ffffff; --estrella: #0a0a0f; --tenue: #474b59; --linea: #aeb7cc; --control: #636b80; --velo: rgb(10 10 15 / 0.06);
-    --relleno: #f7f9fd;
+    --panel: rgb(255 255 255 / 0.8); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3);
     --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 71 75 89; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
     --neon-lime-rgb: 10 10 15; --neon-yellow-rgb: 10 10 15; --neon-cyan-rgb: 10 10 15; --neon-magenta-rgb: 10 10 15;
     --neon-orange-rgb: 10 10 15; --electric-blue-rgb: 10 10 15;
