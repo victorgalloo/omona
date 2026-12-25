@@ -14,6 +14,7 @@ ${require('./privado/api.mjs').documentar({info:{},paths:{}})}
   text('/datos/llms.txt', docs);
   for (const path of ['/llms.txt','/llms-full.txt']) text(path, docs + `
 - [Omona](${root}/)
+- [Mapa por municipio](${root}/datos/mapa): los 46 municipios de Guanajuato, por ahora. Negocios, empleo formal, personas ocupadas, remesas, pobreza, sequía, dos fondos federales y vivienda, cada dato con periodo, institución y liga oficial. Una página por municipio, por ejemplo ${root}/datos/mapa/guanajuato/leon. Lo que la fuente no trae dice «sin dato».
 - [Blog](${root}/blog)
 - [Seguridad](${root}/seguridad)
 - [Mapa del sitio](${root}/sitemap.xml)
