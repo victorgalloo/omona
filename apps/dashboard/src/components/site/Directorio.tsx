@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ligaPublica, rfcValido } from '@/lib/datosMxIdentidad';
 import type { Empresa, Filtros, FuenteMeta, Orden } from '@/lib/datosMxModelo';
 import { GRUPOS, VACIO, limpiarQ, corto } from '@/lib/datosMxModelo';
@@ -8,6 +9,7 @@ import {
   datoPersonal,
   filaDe,
   metasDe,
+  NOTA,
   POR_PAGINA,
   type EstadoNombre,
   type PaginaNombre,
@@ -225,18 +227,23 @@ function Esqueleto() {
   );
 }
 
-const qDeLaLiga = () => limpiarQ(new URLSearchParams(window.location.search).get('q') || '').slice(0, 80);
-/** La búsqueda nueva no se escribe en el historial: se quita la de la liga con que se abrió. */
-function quitarQ() {
-  if (new URLSearchParams(window.location.search).has('q'))
-    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.hash);
+const SIN_BUSCAR: EstadoNombre = { q: '', pagina: 1, por: 25, f: VACIO, orden: null };
+/** Avisa cuando cambia el ?q= de la dirección: al abrir una liga, con atrás y adelante, o con otra liga a /datos. */
+function Direccion({ alCambiar }: { alCambiar: (q: string) => void }) {
+  const q = limpiarQ(useSearchParams().get('q') || '').slice(0, 80);
+  useEffect(() => {
+    alCambiar(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
+  return null;
 }
 
 export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void; otros: number | null }) {
-  const [est, setEst] = useState<EstadoNombre>({ q: '', pagina: 1, por: 25, f: VACIO, orden: null });
+  const [est, setEst] = useState<EstadoNombre>(SIN_BUSCAR);
   const [texto, setTexto] = useState('');
   const [datos, setDatos] = useState<PaginaNombre | null>(null);
-  const [cargando, setCargando] = useState(true);
+  const [cargando, setCargando] = useState(false);
+  const [listo, setListo] = useState(false);
   const [fallo, setFallo] = useState(false);
   const [aviso, setAviso] = useState('');
   const [marcadas, setMarcadas] = useState<Set<string>>(new Set());
@@ -246,9 +253,38 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
   const inicio = useRef<HTMLDivElement>(null);
   const [porRfc, setPorRfc] = useState<PorRfc | null>(null);
   const conteo = useRef<HTMLParagraphElement>(null);
-  const arranque = useRef(false);
+  const enDireccion = useRef('');
   const alConteo = useRef(false);
+  /** Quita el ?q= de la dirección. Lo que se escribe nunca va al historial; con atrás se regresa a la liga que se abrió. */
+  function quitarQ(sinRastro = false) {
+    enDireccion.current = '';
+    if (!new URLSearchParams(window.location.search).has('q')) return;
+    const limpia = window.location.pathname + window.location.hash;
+    if (sinRastro) window.history.replaceState(null, '', limpia);
+    else window.history.pushState(null, '', limpia);
+  }
+  /** Sin búsqueda no se lista a nadie ni se consulta nada: la página queda como al abrirla. */
+  function borrar() {
+    if (!est.q && !aviso) return;
+    setEst(SIN_BUSCAR);
+    setAviso('');
+    setMarcadas(new Set());
+    setAbierta(null);
+    setCajon(false);
+    alBuscar('');
+  }
+  function deLaDireccion(q: string) {
+    if (q === enDireccion.current) return;
+    enDireccion.current = q;
+    // Un RFC de persona ni se escribe ni se queda en la dirección.
+    const persona = rfcEn(q) === 'persona';
+    if (persona) quitarQ(true);
+    setTexto(persona ? '' : q);
+    setAbierta(null);
+    buscar(q);
+  }
   const buscar = (q: string) => {
+    if (!limpiarQ(q)) return borrar();
     const r = rfcEn(q),
       rfc = r && typeof r === 'object' ? r.rfc : '';
     const rechazo = typeof r === 'string' ? r : !rfc && datoPersonal(q) && 'datos';
@@ -263,23 +299,24 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
     );
     // Un RFC solo identifica empresas; los negocios del INEGI se buscan por nombre.
     alBuscar(r || rechazo ? '' : q.trim());
-    if (rechazo) return false;
+    if (rechazo) return;
     setMarcadas(new Set());
     // El campo admite 80 letras: si el nombre pegado se cortó a media palabra, ese pedazo no se busca.
     const nombre = q.length < 80 ? limpiarQ(q) : limpiarQ(q).replace(/\s+\S*$/, '');
+    setCargando(true);
     setEst({ ...est, q: rfc || nombre, f: VACIO, pagina: 1, dentro: undefined });
-    return true;
   };
+  useEffect(() => setListo(true), []);
   useEffect(() => {
-    // Con una liga compartida (/datos?q=…) la primera consulta ya es la de la liga.
-    if (!arranque.current) {
-      arranque.current = true;
-      if (qDeLaLiga()) return;
-    }
     let vivo = true;
     const { q } = est;
-    setCargando(true);
+    setCargando(!!q);
     setFallo(false);
+    if (!q) {
+      setDatos(null);
+      setPorRfc(null);
+      return;
+    }
     if (rfcValido(q)) {
       // Por RFC se consultan las dos rutas y se abre la ficha: a lo más hay una empresa.
       buscarRfc(q, leer).then((x) => {
@@ -297,7 +334,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       .then((x) => {
         if (!vivo) return;
         // Nada empieza así: se busca también a mitad de palabra antes de decir que no hay.
-        if (!x.total && q && !est.dentro && !est.f.estado.length && !est.f.fuente.length)
+        if (!x.total && !est.dentro && !est.f.estado.length && !est.f.fuente.length)
           return setEst({ ...est, dentro: 'auto' });
         setDatos(x);
         setCargando(false);
@@ -312,15 +349,6 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       vivo = false;
     };
   }, [est]);
-  useEffect(() => {
-    // Una liga compartida (/datos?q=…) abre con la búsqueda hecha. Un RFC de persona ni se escribe ni se queda en la dirección.
-    const q = qDeLaLiga();
-    if (!q) return;
-    if (rfcEn(q) === 'persona') quitarQ();
-    else setTexto(q);
-    if (!buscar(q)) setEst({ ...est });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   useEffect(() => {
     // Al pasar de página los botones se redibujan: el foco va al conteo y no se pierde.
     if (cargando || !alConteo.current) return;
@@ -359,7 +387,8 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       <p className="mt-3 text-[14px]">Las listas del SAT no se usan como filtro.</p>
     </>
   );
-  const enRfc = rfcValido(est.q),
+  const sinBuscar = !est.q,
+    enRfc = rfcValido(est.q),
     hallado = enRfc && porRfc?.rfc === est.q ? porRfc : null,
     falta = (!cargando && !fallo && hallado?.falta) || [];
   const vista =
@@ -434,6 +463,9 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
   return (
     <div className="text-obsidian ph-no-capture" ref={inicio} data-buscador data-ph-no-capture="" data-private="">
       <style>{'html[data-datos-tabla] a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
+      <Suspense fallback={null}>
+        <Direccion alCambiar={deLaDireccion} />
+      </Suspense>
       <form
         role="search"
         onSubmit={(ev) => {
@@ -451,14 +483,19 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           aria-describedby="consulta-limite"
           type="search"
           value={texto}
-          onChange={(e) => setTexto(e.target.value)}
+          onChange={(e) => {
+            setTexto(e.target.value);
+            if (e.target.value) return;
+            quitarQ();
+            borrar();
+          }}
           placeholder={u.campo}
           maxLength={80}
           autoComplete="off"
           spellCheck={false}
           className="campo h-12 min-w-0 flex-1 px-4 text-[17px]"
         />
-        <button type="submit" disabled={cargando} className="btn-fill h-12 shrink-0 px-3 sm:px-6">
+        <button type="submit" disabled={!listo || cargando} className="btn-fill h-12 shrink-0 px-3 sm:px-6">
           {u.buscar}
         </button>
       </form>
@@ -499,14 +536,19 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           {cob.actualizado_al}
         </p>
       )}
-      {!fallo && dir?.nota && (
+      {!fallo && !dir && !cob && (sinBuscar || cargando) && (
+        <p className="mt-2 text-sm" data-cobertura-rfc="">
+          Cobertura parcial: cerca de 200 mil empresas por RFC · Cada resultado trae su fecha de corte
+        </p>
+      )}
+      {!fallo && (dir?.nota || sinBuscar || cargando) && (
         <details className="text-sm">
           <summary className="cursor-pointer text-electrico">Qué prueba y qué no prueba esta búsqueda</summary>
           Busca en los RFC de 12 que publican el SAT, GLEIF y padrones y contrataciones de algunos gobiernos. No son todas
-          las empresas de México. {dir.nota}
+          las empresas de México. {dir?.nota || NOTA}
         </details>
       )}
-      {!aviso && (!fallo || nFiltros > 0) && (
+      {!sinBuscar && !aviso && (!fallo || nFiltros > 0) && (
         <div className="mt-5" data-resultados={vista.length}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[14px]">
             {!enRfc && (
@@ -538,7 +580,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                 </>
               )}
             </p>
-            {!fallo && !cargando && !enRfc && est.q && (
+            {!fallo && !cargando && !enRfc && (
               <p data-dentro={est.dentro || ''}>
                 {est.dentro && total > 0 && (
                   <>
@@ -616,7 +658,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
                 value={est.orden?.dir || ''}
                 onChange={(e) => ordenar(e.target.value as Orden['dir'] | '')}
               >
-                <option value="">{est.q ? 'Más parecidas' : 'Nombre más corto'}</option>
+                <option value="">Más parecidas</option>
                 <option value="asc">RFC, de la A a la Z</option>
                 <option value="desc">RFC, de la Z a la A</option>
               </select>

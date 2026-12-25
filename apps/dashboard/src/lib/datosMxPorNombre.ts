@@ -6,6 +6,9 @@ import { RFC12 } from './datosMxIdentidad';
 import type { Empresa, Estado, FuenteMeta } from './datosMxModelo';
 
 export const POR_PAGINA = 20;
+/** La misma nota que da la API con cada resultado, para leerla antes de buscar. */
+export const NOTA =
+  'Una empresa se identifica por RFC de 12; un establecimiento, por CLEE. No se unen por nombre: el mismo nombre no prueba que sean la misma sociedad. Que no aparezca no prueba que no exista ni que esté al corriente. Datos públicos transformados por Omona, sin aval oficial.';
 type Cita = { institucion: string; conjunto: string; corte: string; licencia: string; licencia_url?: string; url: string };
 type RenglonDir = {
   tipo: string;
@@ -46,8 +49,8 @@ export const datoPersonal = (q: string) =>
 export async function buscarNombre(e: EstadoNombre, leer: <T>(ruta: string) => Promise<T>): Promise<PaginaNombre> {
   const desde = (e.pagina - 1) * POR_PAGINA,
     p = new URLSearchParams({ tipo: 'empresa', vista: 'lista', limite: String(POR_PAGINA), desde: String(desde) });
-  if (e.q) p.set('q', e.q);
-  if (e.q && e.dentro) p.set('dentro', 'si');
+  p.set('q', e.q);
+  if (e.dentro) p.set('dentro', 'si');
   for (const k of ['estado', 'fuente'] as const) if (e.f[k].length) p.set(k, e.f[k][0]);
   if (e.orden) {
     p.set('orden', 'rfc');
