@@ -6,7 +6,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
 import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
 import { Entrada } from '@/components/site/Entrada';
-import { Foto, GenioDatos, GenioMarketing, GenioVentas } from '@/components/site/TresGenios';
+import { BloqueMarketing } from '@/components/site/BloqueMarketing';
+import { Foto, GenioDatos, GenioVentas } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
 
 export const metadata: Metadata = {
@@ -54,7 +55,7 @@ export default function LandingPage() {
         </Entrada>
         <GenioVentas />
         <GenioDatos />
-        <GenioMarketing />
+        <BloqueMarketing />
         <section className={s.seccion}>
           <Foto nombre="chispas" />
           <div className={s.marco}>

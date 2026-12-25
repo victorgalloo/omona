@@ -1,5 +1,4 @@
 import { Logo } from '@/components/shared/Logo';
-import { agenda } from '@/lib/oferta';
 import { AlEntrar } from './AlEntrar';
 import { DibujoBase, DibujoFicha, DibujoFuentes } from './TresGeniosDibujos';
 import s from './Portada.module.css';
@@ -8,7 +7,7 @@ import s from './Portada.module.css';
  * La foto de una sección, a sangre: vertical arriba del texto en celular y tableta, horizontal detrás en escritorio.
  * Procedencia y licencia de cada una: `IMAGENES-CREDITOS.md`.
  */
-export function Foto({ nombre }: { nombre: 'torre' | 'mexico' | 'trafico' | 'chispas' | 'ventanas' }) {
+export function Foto({ nombre }: { nombre: 'torre' | 'mexico' | 'chispas' | 'ventanas' }) {
   return (
     <picture className={s.foto}>
       <source media="(max-width: 899px)" srcSet={`/portada/base/${nombre}-alto.webp`} width={960} height={1080} />
@@ -74,24 +73,6 @@ export function GenioDatos() {
           <li aria-hidden="true" className={s.flecha}><span>→</span></li>
           <li className={s.tarjeta}><DibujoFicha /><span><span>Tu producto</span>Ficha con historial de pagos</span></li>
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/** Marketing: mucho tráfico que pasa de largo, y un solo botón. */
-export function GenioMarketing() {
-  return (
-    <section id="marketing" className={s.seccion}>
-      <Foto nombre="trafico" />
-      <div className={s.marco}>
-        <div className={s.texto}>
-          <p className={s.autor}>Iván Juárez · <a href="https://www.astranexgen.com/">Astra NexGen</a> · Marketing</p>
-          <h3>¿Muchos clics<br />y pocas citas?</h3>
-          <p>Diseña la identidad de tu marca y crea campañas digitales.</p>
-          <p>Trae tu anuncio. Te mostramos qué cambiaríamos en la oferta para que te pidan una demo.</p>
-          <a className={`btn-fill ${s.boton}`} href={agenda('equipo')}>Hablemos de tu startup</a>
-        </div>
       </div>
     </section>
   );

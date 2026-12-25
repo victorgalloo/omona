@@ -114,8 +114,8 @@ export function htmlAMarkdown(html: string, base: string): string {
     const tag = m[2].toLowerCase();
     const vacio = /\/\s*>$/.test(tok) || ['br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'wbr'].includes(tag);
 
-    // Elementos ocultos a la vista (aria-hidden / hidden): fuera, con su contenido.
-    if (!cierre && !vacio && (/\saria-hidden\s*=\s*["']?true/i.test(tok) || /\shidden(\s|>|=)/i.test(tok))) {
+    // Elementos ocultos a la vista (aria-hidden / hidden) y escenas con datos ficticios (data-ficticio): fuera, con su contenido.
+    if (!cierre && !vacio && (/\saria-hidden\s*=\s*["']?true/i.test(tok) || /\s(hidden|data-ficticio)(\s|>|=)/i.test(tok))) {
       oculto++;
       pilaOculto.push(tag);
       continue;

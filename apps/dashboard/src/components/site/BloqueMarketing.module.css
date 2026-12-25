@@ -1,0 +1,205 @@
+/* Marketing: el lienzo donde una marca de ejemplo toma personalidad. El color vive solo dentro de sus piezas; la interfaz es blanco sobre negro. */
+.marketing { --sale: cubic-bezier(.16, 1, .3, 1); container-type: inline-size; position: relative; overflow: clip; }
+.marketing[id] { scroll-margin-top: 0; } /* le gana a la regla general de las secciones con ancla */
+.lienzo { display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; width: min(1392px, 100% - 2 * var(--margen-web)); margin-inline: auto; padding-block: 40px 56px; }
+
+/* ── Escena ── */
+.escena {
+  position: relative; display: grid; margin-top: 52px;
+  /* El logotipo: ancho, esquina superior y el nodo de la tilde donde trabaja Iván, en partes de ese ancho. */
+  --dw: 224px; --dt: 42px; --dl: calc(50% - var(--dw) / 2); --ax: .245; --ay: .02;
+  /* El selector: orilla izquierda, ancho y renglón al que va el cursor. */
+  --cl: 4px; --cw: calc(100% - 8px); --cy: 220px;
+  --x: calc(var(--dl) + var(--dw) * var(--ax)); --y: calc(var(--dt) + var(--dw) * var(--ay));
+}
+.escena:has([value='precisa']:checked) { --ax: .233; --ay: .07; }
+.escena:has([value='atrevida']:checked) { --ax: .28; --ay: 0; }
+.piezas { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 48px 12px; }
+.pieza { position: relative; z-index: 1; }
+.nombre { position: absolute; left: 0; bottom: calc(100% + 10px); color: var(--tenue); font-size: 14px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.marco { position: relative; overflow: hidden; height: 100%; border-radius: 16px; }
+/* La orilla de 1 px separa del fondo negro lo que en la pieza también es negro. */
+.pieza:not(.logotipo) .marco::after { content: ''; position: absolute; z-index: 2; inset: 0; border: 1px solid rgb(240 240 250 / .3); border-radius: inherit; }
+.publicacion, .historia, .paleta .nombre { display: none; }
+.logotipo { grid-column: 1 / -1; height: 266px; margin-inline: -8px; }
+.logotipo .marco { border-radius: 24px; }
+.logotipo .nombre { left: 8px; bottom: calc(100% + 12px); color: var(--estrella); font-weight: 700; }
+.pagina { height: 540px; }
+
+.paleta { order: 1; height: 340px; }
+@media (max-width: 379px) { .piezas { grid-template-columns: minmax(0, 1fr); } .paleta { display: none; } }
+
+/* Las tres personalidades. Cada capa trae sus tintas; las piezas solo las usan. */
+.capa { position: absolute; inset: 0; background: var(--piel, var(--fondo)); color: var(--letra, var(--tinta)); letter-spacing: 0; clip-path: circle(0 at var(--de, 60% 100%)); transition: clip-path 0s .7s; }
+.capa[data-p='calida'] { --fondo: #ffc6d3; --tinta: #4a0f26; --acento: #f75f3c; --hoja: #1f7a4d; --hoja2: #9cc23c; --luz: #ffe9d2; }
+.capa[data-p='precisa'] { --fondo: #ddefe6; --tinta: #0a3a2d; --acento: #0b7a57; --hoja: #0a3a2d; --hoja2: #9fd0bb; --luz: #f6fbf8; }
+.capa[data-p='atrevida'] { --fondo: #ffdc00; --tinta: #111; --acento: #6f22f5; --hoja: #111; --hoja2: #6f22f5; --luz: #fff; }
+.escena:has([value='calida']:checked) .capa[data-p='calida'],
+.escena:has([value='precisa']:checked) .capa[data-p='precisa'],
+.escena:has([value='atrevida']:checked) .capa[data-p='atrevida'] { z-index: 1; clip-path: circle(150% at var(--de, 60% 100%)); transition: clip-path .7s var(--sale) var(--turno, 0s); }
+.pagina { --turno: .06s; --de: 70% 0%; }
+.historia { --turno: .1s; --de: 30% 0%; }
+.publicacion, .paleta { --turno: .14s; --de: 100% 0%; }
+.leido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.leido [data-p] { display: none; }
+.escena:has([value='calida']:checked) .leido [data-p='calida'],
+.escena:has([value='precisa']:checked) .leido [data-p='precisa'],
+.escena:has([value='atrevida']:checked) .leido [data-p='atrevida'] { display: inline; }
+
+/* La planta crece y el logotipo se asienta cuando su personalidad llega. Letras y logotipos no se enciman: los que salen se apagan antes de que lleguen los nuevos. */
+.planta, .dibujo > svg:first-child { scale: .86; transition: scale 0s .7s; }
+:is(.lema, .barra, .dibujo, .accion, .medidas, .semana) { opacity: 0; transition: opacity .09s linear; }
+.escena:has([value='calida']:checked) [data-p='calida'] :is(.planta, .dibujo > svg),
+.escena:has([value='precisa']:checked) [data-p='precisa'] :is(.planta, .dibujo > svg),
+.escena:has([value='atrevida']:checked) [data-p='atrevida'] :is(.planta, .dibujo > svg) { scale: 1; transition: scale .9s var(--sale) var(--turno, 0s); }
+.escena:has([value='calida']:checked) [data-p='calida'] :is(.lema, .barra, .dibujo, .accion, .medidas, .semana),
+.escena:has([value='precisa']:checked) [data-p='precisa'] :is(.lema, .barra, .dibujo, .accion, .medidas, .semana),
+.escena:has([value='atrevida']:checked) [data-p='atrevida'] :is(.lema, .barra, .dibujo, .accion, .medidas, .semana) { opacity: 1; transition: opacity .16s linear .12s; }
+
+/* Dentro de las piezas */
+.lema { position: relative; font-weight: 700; line-height: 1.04; text-wrap: balance; }
+.planta { position: absolute; transform-origin: 50% 100%; }
+[data-p='precisa'] .lema { font-weight: 400; line-height: 1.16; }
+[data-p='atrevida'] .lema { line-height: .98; text-transform: uppercase; }
+.dibujo { position: absolute; left: calc(50% - var(--dw) / 2); top: var(--dt); width: var(--dw); }
+.dibujo svg { display: block; width: 100%; }
+.dibujo .nodos { position: absolute; inset: 0; height: 100%; }
+
+.pagina .marco { border-radius: 28px; }
+.pagina .capa { padding: 16px 20px; }
+.barra { position: relative; display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 16px; }
+.barra + .barra { margin-top: 14px; }
+.barra > svg:first-child { height: 34px; }
+.accion { position: relative; display: inline-block; padding: 12px 20px; font-size: 16px; font-weight: 700; line-height: 20px; letter-spacing: .02em; }
+.pagina [data-p='calida'] { --piel: var(--luz); }
+.pagina [data-p='calida'] .lema { margin-top: 24px; font-size: 40px; }
+.pagina [data-p='calida'] .accion { margin-top: 16px; border-radius: 50px; background: var(--tinta); color: var(--luz); }
+.pagina [data-p='calida'] .planta { left: 0; right: 0; bottom: 16px; width: 216px; margin-inline: auto; }
+.sol { position: absolute; left: -24px; right: -24px; bottom: -130px; aspect-ratio: 1; border-radius: 50%; background: var(--fondo); }
+.pagina [data-p='precisa'] { --piel: var(--luz); }
+.plano {
+  position: relative; height: 252px; margin: 12px -20px 0; border-block: 1px solid var(--hoja2);
+  background: linear-gradient(var(--hoja2) 1px, transparent 1px) 0 -1px / 100% 36px, linear-gradient(90deg, var(--hoja2) 1px, transparent 1px) 8px 0 / 36px 100%, var(--fondo);
+}
+.plano .planta { left: 0; right: 0; bottom: 16px; height: 222px; margin: auto; }
+.pagina [data-p='precisa'] .lema { margin-top: 16px; font-size: 27px; }
+.medidas { display: flex; gap: 12px; margin-top: 12px; font-size: 14px; line-height: 20px; }
+.medidas span { flex: 1; padding-top: 6px; border-top: 1px solid; }
+.pagina [data-p='precisa'] .accion { display: block; margin-top: 14px; padding-block: 10px; border: 1.5px solid; border-radius: 6px; font-weight: 400; text-align: center; }
+.pagina [data-p='atrevida'] { --piel: #6f22f5; --letra: #ffdc00; --hoja2: #ffdc00; --tilde: #fff; }
+.pagina [data-p='atrevida'] .lema { margin-top: 24px; font-size: 63px; white-space: nowrap; }
+.pagina [data-p='atrevida'] .planta { right: -284px; bottom: -290px; width: 544px; transform-origin: 50% 50%; }
+.pagina [data-p='atrevida'] .accion { position: absolute; inset: auto 0 0; padding: 20px; background: #111; font-size: 18px; }
+
+.historia .capa { padding: 14px; }
+.avance { position: relative; display: block; height: 3px; border-radius: 3px; background: linear-gradient(90deg, currentColor 32%, transparent 0 34%, color-mix(in srgb, currentColor 40%, transparent) 0 66%, transparent 0 68%, color-mix(in srgb, currentColor 40%, transparent) 0); }
+.historia [data-p='calida'] { --piel: var(--hoja2); }
+.historia [data-p='calida'] .lema { max-width: 4.6em; margin-top: 20px; font-size: 47px; line-height: .98; }
+.historia [data-p='calida'] .planta { left: 0; bottom: 0; width: 95%; transform-origin: 0 100%; }
+.historia [data-p='precisa'] { --piel: var(--tinta); --letra: var(--luz); }
+.historia [data-p='precisa'] .lema { position: absolute; left: 14px; bottom: 16px; font-size: 24px; }
+.semana { position: relative; display: flex; justify-content: space-between; margin-top: 18px; font-size: 14px; line-height: 26px; }
+.semana span { width: 26px; text-align: center; }
+.semana span:nth-child(4) { border-radius: 50%; background: var(--luz); color: var(--tinta); font-weight: 700; }
+.nivel { position: absolute; inset: 58% 0 0; border-top: 1px solid var(--luz); background: var(--acento); }
+.nivel::after { content: ''; position: absolute; right: 0; bottom: 0; width: 12px; height: 340px; background: repeating-linear-gradient(var(--luz) 0 1px, transparent 0 20px); }
+.historia [data-p='atrevida'] { --piel: #111; --letra: #ffdc00; }
+.historia [data-p='atrevida'] .lema { margin-top: 22px; font-size: 74px; }
+.historia [data-p='atrevida'] .planta { left: 50%; bottom: -34px; width: 118px; margin-left: -59px; }
+
+.publicacion .lema { position: absolute; left: 20px; bottom: 20px; }
+.publicacion [data-p='calida'] .lema { inset: auto 0 0; padding: 18px 20px 22px; background: var(--tinta); color: var(--luz); font-size: 38px; }
+.publicacion [data-p='calida'] .planta { left: 0; right: 0; bottom: 112px; width: 262px; margin-inline: auto; }
+.publicacion [data-p='precisa'] .lema { font-size: 29px; }
+.publicacion [data-p='precisa'] .planta { left: 0; right: 0; top: 22px; height: 288px; margin-inline: auto; }
+.publicacion [data-p='atrevida'] .lema { font-size: 58px; white-space: nowrap; }
+.publicacion [data-p='atrevida'] .planta { left: -12px; top: -126px; width: 324px; rotate: 180deg; transform-origin: 50% 50%; }
+
+.paleta .capa { display: grid; }
+.paleta .capa span { font-size: 0; }
+
+/* ── Interfaz del lienzo: contorno de 1 px, blanco sobre negro ── */
+.seleccion { position: absolute; z-index: 2; inset: -1px; border: 1px solid var(--estrella); }
+.seleccion i { position: absolute; width: 11px; height: 11px; margin: -6px; border: 1px solid var(--estrella); background: var(--negro); }
+.seleccion i:nth-child(1) { inset: 0 auto auto 0; }
+.seleccion i:nth-child(2) { inset: 0 0 auto auto; }
+.seleccion i:nth-child(3) { inset: auto 0 0 auto; }
+.seleccion i:nth-child(4) { inset: auto auto 0 0; }
+.control { position: absolute; z-index: 4; left: var(--cl); top: calc(var(--cy) - 50px); width: var(--cw); min-width: 0; }
+.control legend { display: block; height: 28px; padding: 0; color: #111; font-size: 16px; font-weight: 700; line-height: 20px; }
+.opciones { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 4px; background: var(--negro); }
+.opciones label { position: relative; min-width: 0; cursor: pointer; }
+.opciones label + label { border-left: 1px solid var(--linea); }
+.opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.opciones span { display: grid; place-items: center; min-height: 52px; color: var(--tenue); font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: .08em; text-transform: uppercase; transition: background-color .15s, color .15s; }
+.opciones label:hover span { background: var(--velo); color: var(--estrella); }
+.opciones input:checked + span { background: var(--velo); color: var(--estrella); }
+.opciones input:checked + span::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--estrella); border-radius: 4px; }
+.opciones input:focus-visible + span { outline: 2px solid #111; outline-offset: 3px; }
+.cursor { position: absolute; z-index: 5; left: var(--x); top: var(--y); pointer-events: none; transition: left .5s var(--sale), top .5s var(--sale); }
+.cursor svg { display: block; width: 19px; fill: var(--negro); stroke: var(--estrella); stroke-width: 2; stroke-linejoin: round; transform-origin: 0 0; transition: scale .12s; }
+/* El nombre va arriba: abajo taparía el punto de la i. */
+.cursor b { position: absolute; left: 12px; top: -36px; padding: 4px 9px; border: 1px solid var(--estrella); border-radius: 4px; background: var(--negro); font-size: 14px; line-height: 18px; letter-spacing: .04em; }
+.escena[data-clic] .cursor svg { scale: .8; }
+
+@media (min-width: 640px) {
+  .escena { --dw: 330px; --dt: 54px; --cw: 420px; --cl: calc(50% - 210px); --cy: 288px; }
+  .piezas { grid-template-columns: 272px 220px 1fr; gap: 56px 24px; }
+  .logotipo { height: 350px; margin: 0; }
+  .logotipo .nombre { left: 0; }
+  .historia { display: block; height: 400px; }
+  .pagina [data-p='calida'] .lema { font-size: 37px; max-width: 5.8em; }
+  .pagina [data-p='calida'] .planta { width: 190px; }
+  .control { text-align: center; }
+  .cursor svg { width: 25px; }
+  .cursor b { left: 16px; top: -38px; }
+  .paleta .nombre { display: block; }
+}
+@media (min-width: 768px) { .paleta .capa span { padding: 9px 10px; font-size: 14px; line-height: 16px; } }
+
+@media (min-width: 1000px) {
+  .lienzo { grid-template-rows: auto 1fr; padding-block: 56px 72px; }
+  .relato, .oferta { z-index: 3; grid-area: 1 / 1; width: min(480px, 38cqw); }
+  .oferta { grid-row: 2; }
+  .escena { grid-area: 1 / 1 / -1 / -1; margin-top: 28px; height: 920px; --dw: 300px; --dt: 60px; --eje: calc(50% + 249px); --dl: calc(var(--eje) - var(--dw) / 2); --cw: 372px; --cl: calc(var(--eje) - var(--cw) / 2); --cy: 308px; }
+  .piezas { display: block; }
+  .pagina .nombre { color: #111; } /* cae sobre el lienzo del logotipo */
+  .pieza { position: absolute; }
+  .logotipo { left: 498px; right: 0; top: 0; height: 440px; }
+  .pagina { left: 536px; top: 392px; width: 272px; height: 528px; }
+  .paleta { right: 0; top: 500px; width: 92px; height: 320px; }
+  .historia { display: none; }
+  .publicacion { display: block; left: 0; top: 500px; width: 300px; height: 420px; }
+}
+@media (min-width: 1200px) {
+  .escena { --eje: calc(75% - 23px); --dw: 388px; --dt: 52px; --cw: 420px; }
+  .logotipo { left: calc(50% - 47px); }
+  .pagina { left: calc(50% - 13px); top: 396px; height: 524px; }
+  .historia { display: block; left: auto; right: 20px; top: 496px; width: 240px; height: 424px; }
+  .publicacion { width: 312px; }
+  .paleta { z-index: 3; left: 336px; right: auto; top: 640px; width: min(204px, 50% - 390px); height: 280px; }
+  .paleta .capa { grid-template-columns: 1fr 1fr; }
+}
+/* La escena crece completa con la pantalla: conserva su acomodo y llega a la misma orilla que el resto de la página. */
+@media (min-width: 1400px) { .escena { zoom: 1.08; } .historia { width: 256px; } }
+@media (min-width: 1536px) { .escena { zoom: 1.14; } }
+
+/* Entrada, una vez: el tablero, sus piezas y al final Iván. Sin script no hay espera y todo está a la vista. */
+[data-paso='espera'] .pieza { opacity: 0; translate: 0 32px; }
+[data-paso='espera'] :is(.control, .seleccion, .nodos, .cursor) { opacity: 0; }
+[data-paso='espera'] .cursor { translate: 140px 180px; }
+[data-paso='entra'] .pieza { transition: opacity .4s ease-out var(--llega, 0s), translate .8s var(--sale) var(--llega, 0s); }
+[data-paso='entra'] .pagina { --llega: .12s; }
+[data-paso='entra'] .historia { --llega: .2s; }
+[data-paso='entra'] :is(.paleta, .publicacion) { --llega: .28s; }
+[data-paso='entra'] .control { transition: opacity .3s ease-out .25s; }
+[data-paso='entra'] :is(.seleccion, .nodos) { transition: opacity .25s ease-out .5s; }
+[data-paso='entra'] .cursor { transition: left .5s var(--sale), top .5s var(--sale), translate .6s var(--sale) .2s, opacity .2s .2s; }
+
+/* En la demostración, el cursor va a la opción que está por elegir, abajo de su nombre. */
+.escena[data-paso][data-va] { --y: calc(var(--cy) + 10px); }
+.escena[data-paso][data-va='calida'] { --x: calc(var(--cl) + var(--cw) * .2); }
+.escena[data-paso][data-va='precisa'] { --x: calc(var(--cl) + var(--cw) * .53); }
+.escena[data-paso][data-va='atrevida'] { --x: calc(var(--cl) + var(--cw) * .86); }
+
+@media (prefers-reduced-motion: reduce) { .escena * { transition: none !important; } }
