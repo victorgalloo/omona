@@ -8,6 +8,7 @@ import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, TITULAR_EQUIPO, PRODUCTO 
 import { Apoyos } from '@/components/site/Apoyos';
 import { Entrada } from '@/components/site/Entrada';
 import { BloqueMarketing } from '@/components/site/BloqueMarketing';
+import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
 import { Foto, GenioDatos, GenioVentas } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
@@ -55,6 +56,7 @@ function Ligas({ tema }: { tema: Tema }) {
   return (
     <div className={`${s.seccion} ${s.recursos}`}>
       <Foto nombre="fibra" tema={tema} />
+      <RedViva />
       <div className={s.marco}>
         <nav aria-label="Recursos">
           <a href="/datos" id="empresas">Directorio de empresas</a><a href="/datos#mapa-mx" id="mapa-mx">Mapa de México</a>

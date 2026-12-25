@@ -9,7 +9,7 @@ Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de
 | `chispas*` | [Sparks](https://commons.wikimedia.org/wiki/File:Sparks_(Unsplash).jpg) | Jakub Skafiriak | CC0 1.0 |
 | `ventanas*` | [Illuminated offices in Moscow](https://commons.wikimedia.org/wiki/File:Illuminated_offices_in_Moscow_(Unsplash).jpg) | Mike Kononov | CC0 1.0 |
 | `cuantica*` | [Quantum Computer](https://unsplash.com/photos/quantum-computer-with-gold-plates-7dRmpT3vxV8), imagen 3D publicada el 19-abr-2023 | Planet Volumes | [Unsplash License](https://unsplash.com/license) (gratis, uso comercial). Decorativa: no dice que Omona tenga ni use una |
-| `fibra*` | Render propio sobre [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/night-lights-maps/) | Omona; luces nocturnas de NASA Earth Observatory | Propia sobre dominio público. Los arcos son ilustración, no cables reales |
+| `fibra*` | Render propio sobre [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/night-lights-maps/) | Omona; luces nocturnas de NASA Earth Observatory | Propia sobre dominio público. Los arcos son ilustración, no cables reales. `RedViva.tsx` pone la luz encima con este mismo encuadre: si la imagen cambia, cambian los dos |
 | `vigia*` | [Ceiling surveillance camera](https://commons.wikimedia.org/wiki/File:Ceiling_surveillance_camera_(Unsplash).jpg) | Alex Knight | CC0 1.0 |
 | `mexico*` | [iss073e0088816](https://images.nasa.gov/details/iss073e0088816), Ciudad de México y alrededores, 16-may-2025, girada 90° | NASA (JSC) | Sin derechos de autor en EE. UU. ([guía de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/)) |
 | `vidrio-*`, `og.jpg` | Cuadro fijo del shader propio (`vidrioLiquido.ts`) | Omona | Propia |
