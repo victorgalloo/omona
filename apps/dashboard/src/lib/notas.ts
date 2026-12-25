@@ -13,6 +13,8 @@
  *   prs: owner/repo#123, owner/repo#456
  *   image: /blog/<slug>/visual.svg   (visual original de la nota)
  *   imageAlt: …
+ *   imageMovil: …       (opcional, el mismo visual en vertical para pantallas de hasta 640 px)
+ *   imageCompartir: …   (opcional, PNG 1200×630 que reemplaza la tarjeta de texto al compartir)
  *   lang: es | en       (opcional, default es; en = nota en inglés en-US)
  *   alternate: <slug>   (opcional, la misma nota en el otro idioma → hreflang recíproco)
  *   dataset: /datos/x.csv (opcional, estudio con datos agregados → nodo Dataset en JSON-LD)
@@ -36,6 +38,8 @@ export interface Nota {
   prs: { repo: string; number: number; url: string; key: string }[];
   image: string | null;
   imageAlt: string;
+  imageMovil: string | null;
+  imageCompartir: string | null;
   /** Idioma de la nota (frontmatter `lang`, default es). */
   lang: 'es' | 'en';
   /** Slug de la misma nota en el otro idioma (frontmatter `alternate`). */
@@ -87,6 +91,8 @@ function parse(file: string): Nota {
     prs,
     image: meta.image || null,
     imageAlt: meta.imageAlt || '',
+    imageMovil: meta.imageMovil || null,
+    imageCompartir: meta.imageCompartir || null,
     lang: meta.lang === 'en' ? 'en' : 'es',
     alternate: meta.alternate || null,
     dataset: meta.dataset || null,

@@ -157,7 +157,9 @@ export function notaJsonLd(n: Nota): string {
 }
 
 export function NotaView({ n }: { n: Nota }) {
-  const html = markdownToHtml(n.body);
+  const html = markdownToHtml(n.body).replace(/<img src="([^"]+)"[^>]*>/g, (img, src) =>
+    n.imageMovil && src === n.image ? `<picture><source media="(max-width: 640px)" srcset="${n.imageMovil}" />${img}</picture>` : img,
+  );
   const min = Math.max(1, Math.round(n.palabras / 200));
   const en = n.lang === 'en';
   const video = getVideo(n.slug);
