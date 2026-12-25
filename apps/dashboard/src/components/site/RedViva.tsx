@@ -88,15 +88,15 @@ export function RedViva() {
 
     const aro = (p: { x: number; y: number; a: number }, edad: number, radio: number) => {
       if (edad < 0 || edad > 1 || !p.a) return;
-      g.strokeStyle = `rgb(20 20 230 / ${(0.5 * p.a * (1 - edad) ** 1.6).toFixed(3)})`;
-      g.lineWidth = 1.5 * k;
+      g.strokeStyle = `rgb(20 20 230 / ${(0.38 * p.a * (1 - edad) ** 1.6).toFixed(3)})`;
+      g.lineWidth = 1.2 * k;
       g.beginPath();
       g.arc(p.x, p.y, (3 + radio * (1 - (1 - edad) ** 3)) * k, 0, 7);
       g.stroke();
     };
     const pintar = () => {
       g.clearRect(0, 0, l.width, l.height);
-      g.lineCap = 'round';
+      g.lineCap = 'butt'; // con punta redonda los tramos translúcidos se enciman y parecen cuentas
       for (let n = Math.max(0, Math.floor((t - FIN) / ONDA)); n * ONDA <= t; n++) {
         const onda = t - n * ONDA;
         const mexico = rutas[VIAJES.findIndex((v) => v.de === 'cdmx')]?.[0];
@@ -113,7 +113,7 @@ export function RedViva() {
           if (cola >= PUNTOS) return;
           const en1 = (x: number) => { const [i0, z] = [Math.min(PUNTOS - 1, Math.floor(x)), x - Math.min(PUNTOS - 1, Math.floor(x))]; const [p, q] = [r[i0], r[i0 + 1]]; return { x: p.x + (q.x - p.x) * z, y: p.y + (q.y - p.y) * z, a: Math.min(p.a, q.a) }; };
           const PASOS = 18;
-          for (const [grueso, color, fuerza] of [[5.5, '70 120 255', 0.22], [2.2, '24 60 255', 1]] as const) {
+          for (const [grueso, color, fuerza] of [[6, '50 130 255', 0.22], [2.4, '0 96 255', 1]] as const) {
             let p = en1(cola);
             for (let j = 1; j <= PASOS; j++) {
               const q = en1(cola + ((cabeza - cola) * j) / PASOS);
@@ -129,7 +129,7 @@ export function RedViva() {
           if (u <= 1) {
             const p = en1(cabeza);
             g.globalAlpha = p.a;
-            g.drawImage(luz, p.x - 11 * k, p.y - 11 * k, 22 * k, 22 * k);
+            g.drawImage(luz, p.x - 12 * k, p.y - 12 * k, 24 * k, 24 * k);
             g.globalAlpha = 1;
           }
         });
@@ -141,7 +141,7 @@ export function RedViva() {
     luz.width = luz.height = 96;
     const d = luz.getContext('2d')!;
     const brillo = d.createRadialGradient(48, 48, 0, 48, 48, 48);
-    for (const [x, c] of [[0, '#fff'], [0.1, '#fff'], [0.2, 'rgb(150 190 255)'], [0.3, 'rgb(40 80 255 / 0.9)'], [0.5, 'rgb(60 110 255 / 0.35)'], [1, 'rgb(90 140 255 / 0)']] as const) brillo.addColorStop(x, c);
+    for (const [x, c] of [[0, 'rgb(0 96 255)'], [0.16, 'rgb(0 96 255)'], [0.26, 'rgb(20 110 255 / 0.7)'], [0.5, 'rgb(50 130 255 / 0.28)'], [1, 'rgb(90 150 255 / 0)']] as const) brillo.addColorStop(x, c);
     d.fillStyle = brillo;
     d.fillRect(0, 0, 96, 96);
 
