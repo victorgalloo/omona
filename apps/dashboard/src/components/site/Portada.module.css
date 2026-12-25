@@ -51,7 +51,8 @@
      rótulo a la primera línea de Ventas (su foto mide 96vw). */
   .portada { --aire: calc(38vw + 0.12 * var(--alto) + 6px); }
   /* La torre asoma y enseguida viene el texto: sin una parada donde solo se vea la foto. */
-  .portada .ventas .foto { height: 84vw; }
+  .portada .ventas .foto { height: 88vw; }
+  .portada .ventas .foto img { object-fit: contain; }
   .portada .ventas > .marco { padding-top: 74vw; }
   .escena { --anillo-alto: min(72vw, 0.44 * var(--alto)); --letra: clamp(13px, min(3.75vw, 0.02 * var(--alto)), 17px); height: auto; }
   .aro { --lado: var(--anillo-alto); top: 0; }
