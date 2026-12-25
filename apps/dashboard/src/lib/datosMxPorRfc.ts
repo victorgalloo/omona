@@ -4,6 +4,7 @@
  * idéntico, nunca por nombre. Todo se muestra con las palabras de la API: aquí no se califica a nadie.
  */
 import { RFC12, RFC13, rfcValido } from './datosMxIdentidad';
+import { entidadLei, FUENTE_LEI, significadoLei, situacionLei } from './datosMxLei';
 import type { Empresa, FuenteMeta } from './datosMxModelo';
 
 export type Hecho = {
@@ -179,6 +180,12 @@ const llano = (s: string) =>
     .replace(/[^A-Z0-9]/g, '');
 const unicos = (a: (string | undefined)[]) => Array.from(new Set(a.filter((v): v is string => !!v)));
 
+const situacionDir = (h: HechoDir) =>
+  h.fuente === FUENTE_LEI ? situacionLei(texto(h.situacion)) : texto(h.situacion);
+// En los padrones la fuente llega con su nombre, no con su clave.
+const deGleif = (h: Hecho) => h.institucion === 'GLEIF';
+const situacionPadron = (h: Hecho) => (h.situacion && deGleif(h) ? situacionLei(h.situacion) : h.situacion);
+
 function datoDir(h: HechoDir): Dato {
   if (!h.fuente || !h.institucion || !h.corte || !h.licencia || !h.url) throw Error();
   const conocidos = new Set(CAMPOS.map(([k]) => k));
@@ -189,17 +196,22 @@ function datoDir(h: HechoDir): Dato {
       .map((k): [string, string] => [k, k.replace(/_/g, ' ')]),
   ]
     .map(([k, n]): [string, string, string?] => [
-      // Una fecha de constitución es la que da esa institución: se dice cuál.
-      k === 'constitucion' ? `${n} según ${h.institucion.split(/ [—(·]/)[0].trim()}` : n,
-      k === 'monto' && typeof h[k] === 'number' ? (h[k] as number).toLocaleString('es-MX') : texto(h[k]),
+      // La fecha de constitución y el estado de la entidad son los que da esa institución: se dice cuál.
+      k === 'constitucion' || k === 'estado_entidad' ? `${n} según ${h.institucion.split(/ [—(·]/)[0].trim()}` : n,
+      k === 'monto' && typeof h[k] === 'number'
+        ? (h[k] as number).toLocaleString('es-MX')
+        : k === 'estado_entidad'
+          ? entidadLei(texto(h[k]))
+          : texto(h[k]),
       k === 'constitucion' ? texto(h.aviso_constitucion) || undefined : undefined,
     ])
     .filter(([, v]) => v);
   return {
     titulo: texto(h.lista_descripcion) || texto(h.lista) || h.conjunto,
     institucion: h.institucion,
-    situacion: texto(h.situacion) || undefined,
-    significado: texto(h.significado) || undefined,
+    situacion: situacionDir(h) || undefined,
+    significado:
+      texto(h.significado) || (h.fuente === FUENTE_LEI && h.situacion ? significadoLei(texto(h.situacion)) : undefined),
     aclaracion: texto(h.aclaracion) || undefined,
     campos,
     corte: h.corte,
@@ -213,7 +225,8 @@ function datoPadron(h: Hecho): Dato {
   return {
     titulo: h.tema,
     institucion: h.institucion,
-    situacion: h.situacion,
+    situacion: situacionPadron(h),
+    significado: h.situacion && deGleif(h) ? significadoLei(h.situacion) : undefined,
     campos: (
       [
         ['LEI', h.lei],
@@ -246,7 +259,7 @@ const repetido = (h: Hecho, dir: HechoDir[]) =>
 // Cómo se lee una situación fuera de su ficha: con el nombre de la lista delante.
 const situacionDe = (h: HechoDir) => {
   const lista = texto(h.lista_descripcion) || texto(h.lista),
-    s = texto(h.situacion);
+    s = situacionDir(h);
   return lista && s ? `${lista} · ${s}` : lista || s;
 };
 const FAVORABLE = /Desvirtuado|Sentencia Favorable|Ya no aparece/;
@@ -266,7 +279,7 @@ export function unir(
   const otros = [...(dir?.otros_nombres || []).map((x) => x.nombre), ...(viejo ? [viejo.nombre] : [])].filter(
     (n) => !vistos.has(llano(n)) && vistos.add(llano(n)),
   );
-  const situaciones = unicos([...hechos.map(situacionDe), ...sueltos.map((h) => h.situacion)]);
+  const situaciones = unicos([...hechos.map(situacionDe), ...sueltos.map(situacionPadron)]);
   const metas: Record<string, FuenteMeta> = Object.create(null);
   for (const h of hechos)
     metas[h.fuente] = {

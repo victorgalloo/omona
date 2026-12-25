@@ -3,6 +3,7 @@
  * Un renglón por RFC, nunca unido por nombre. Totales, filtros y orden son de la API y cubren todo el resultado.
  */
 import { RFC12 } from './datosMxIdentidad';
+import { FUENTE_LEI, situacionLei } from './datosMxLei';
 import type { Empresa, Estado, FuenteMeta } from './datosMxModelo';
 
 export const POR_PAGINA = 20;
@@ -75,7 +76,7 @@ export const filaDe = (r: RenglonDir): Empresa => ({
   nombre: r.nombre || 'Nombre no publicado',
   ficha: false,
   detalle: [],
-  situaciones: r.situaciones,
+  situaciones: r.fuentes.includes(FUENTE_LEI) ? r.situaciones.map(situacionLei) : r.situaciones,
   estado: r.estados.join(', ') || null,
   fuentes: r.fuentes,
   temas: [],
