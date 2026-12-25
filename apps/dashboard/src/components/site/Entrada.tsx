@@ -17,7 +17,7 @@ function latir(lienzo: HTMLCanvasElement, pintar: (segundos: number) => void, le
   const alMover = () => { movio = performance.now(); };
   const correr = (ahora: number) => {
     cuadro = requestAnimationFrame(correr);
-    if (performance.now() - movio < 140) { antes = 0; return; }
+    if (performance.now() - movio < 260) { antes = 0; return; }
     const paso = antes ? ahora - antes : 34;
     if (paso < 30) return;
     antes = ahora;

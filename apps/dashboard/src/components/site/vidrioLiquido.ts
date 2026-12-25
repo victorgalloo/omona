@@ -115,7 +115,7 @@ export type Caja = [x0: number, y0: number, x1: number, y1: number];
 export type Vidrio = { pintar: (segundos: number) => void; /** `vista`: alto de la primera pantalla, en pixeles de CSS. */ medir: (calidad: number, vista: number, zonas: Caja[]) => void };
 
 /** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
-const MAX_PIXELES = 1_700_000;
+const MAX_PIXELES = 1_050_000;
 /** El tamaño de `uZonas` en el shader. */
 const MAX_ZONAS = 18;
 
