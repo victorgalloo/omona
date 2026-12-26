@@ -64,7 +64,7 @@ const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function Tabla({ id, primera, filas }: { id: string; primera: string; filas: { href?: string; n: string; pob: number | null; celdas: string[] }[] }) {
   const cuerpoTabla = filas.map((f) => `<tr><th scope="row">${f.href ? `<a href="${f.href}" class="liga">${esc(f.n)}</a>` : esc(f.n)}</th><td>${f.pob === null ? 'sin dato' : num(f.pob)}</td>${f.celdas.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
   const cab = `<th scope="col">${primera}</th><th scope="col">Habitantes<small>Censo 2020</small><small>INEGI</small></th>${TEMAS.map((t) => `<th scope="col">${COLUMNA[t.id]}<small>${t.periodo}</small><small>${t.institucion}</small></th>`).join('')}`;
-  return <div className={s.tabla} role="region" aria-labelledby={id} tabIndex={0} dangerouslySetInnerHTML={{ __html: `<table><thead><tr>${cab}</tr></thead><tbody>${cuerpoTabla}</tbody></table>` }} />;
+  return <div className={s.tabla} data-larga={filas.length > 60 ? '' : undefined} role="region" aria-labelledby={id} tabIndex={0} dangerouslySetInnerHTML={{ __html: `<table><thead><tr>${cab}</tr></thead><tbody>${cuerpoTabla}</tbody></table>` }} />;
 }
 const COMO = 'Van en orden alfabético y son totales: donde hay más gente casi siempre salen números más grandes. Para comparar parejo, usa el mapa, que divide entre la población. Las columnas no son de la misma fecha.';
 

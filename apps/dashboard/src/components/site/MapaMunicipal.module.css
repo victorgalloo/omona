@@ -17,7 +17,7 @@
 .estado { margin-top: 12px; }
 .mide { margin-top: 14px; font-size: 16px; line-height: 1.35; }
 .lienzo { position: relative; margin-top: 10px; }
-.lienzo svg { display: block; width: 100%; max-height: 52svh; overflow: visible; }
+.lienzo svg { display: block; width: 100%; max-height: 49svh; overflow: visible; }
 .lienzo svg[data-cerca] { overflow: hidden; }
 .cargando { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--tenue); }
 .cargando button { min-height: 44px; color: var(--estrella); text-decoration: underline; text-underline-offset: 4px; }
@@ -31,7 +31,7 @@
 .nombres text:not([data-elegido]) { display: none; }
 .ahora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 19px; line-height: 1.35; }
 .ahora span { font-weight: 700; font-variant-numeric: tabular-nums; }
-.ahora button { min-height: 44px; padding: 0 0 0 12px; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ahora button { margin-left: auto; min-height: 44px; padding: 0 0 0 12px; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .leyenda { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
 .leyenda ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--estrella); }
 .leyenda li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
@@ -68,6 +68,8 @@
   .mapa { position: sticky; top: 76px; }
   .lienzo svg { max-height: calc(100svh - 445px); min-height: 380px; }
 }
+/* Las ligas a un título lo dejan debajo del encabezado, no detrás. */
+.pagina :is(h2, section)[id] { scroll-margin-top: 80px; }
 /* Tabla de todo el estado: se desliza de lado, con el municipio fijo. */
 .tabla { overflow-x: auto; margin-top: 20px; border-block: 1px solid var(--linea); }
 .tabla table { border-collapse: collapse; min-width: 1240px; width: 100%; font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
@@ -87,5 +89,10 @@
 .migas { font-size: 15px; }
 .migas a { display: inline-block; padding: 6px 0; }
 .ficha header .deEstado { margin-top: 2px; font-size: 18px; }
+/* Con muchos renglones la tabla corre por dentro, con los títulos a la vista: Oaxaca medía 40 pantallas. */
+.tabla[data-larga] { max-height: 80svh; overflow: auto; }
+.tabla[data-larga] table { border-collapse: separate; border-spacing: 0; }
+.tabla[data-larga] thead th { position: sticky; top: 0; z-index: 1; padding-top: 12px; background: #000; }
+.tabla[data-larga] thead th:first-child { z-index: 2; }
 .notas { display: grid; gap: 8px; margin-top: 16px; font-size: 15px; }
 .creditos > li { padding: 14px 0; border-top: 1px solid var(--linea); }
