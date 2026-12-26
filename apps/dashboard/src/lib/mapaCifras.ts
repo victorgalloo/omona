@@ -14,6 +14,9 @@ export const voz = (ent: string) =>
 export const primero = (d: Datos) => d.municipios.reduce((a, b) => ((b.pob ?? 0) > (a.pob ?? 0) ? b : a));
 export const marcoDe = (d: Datos): Marco => ({ ent: d.ent, slug: d.slug, alto: d.alto, total: d.municipios.length, estado: d.estado, imssSuelto: d.imssSuelto, vivSuelto: d.vivSuelto, notas: d.notas });
 
+/** «Datos al 25 de noviembre de 2026», «Datos de 2020», «Datos de octubre de 2025 a septiembre de 2026». */
+export const alDia = (periodo: string) => (/^\d/.test(periodo) ? `Datos al ${periodo}` : `Datos de ${periodo.replace(/^año /, '')}`);
+
 const POR = { neg: 'por cada mil', emp: 'por cada 100', eco: 'por cada 100', viv: 'por cada 10 mil' };
 type ConCifras = Omit<Pick<Municipio, TemaId>, 'seq'>;
 /** Una tasa que redondea a cero sin serlo no se escribe como cero. */
@@ -54,10 +57,11 @@ export function clase(d: Pick<Datos, 'cortes'>, m: Municipio, t: TemaId): number
   const v = valorDe(m, t);
   return v === null ? -1 : t === 'seq' ? Math.min(v + 1, 4) : grupo(d.cortes[t] ?? [], v);
 }
+/** Cada grupo empieza en su límite y termina justo antes del siguiente: `grupo` usa >=. */
 function renglones(c: number[], t: TemaId): { clase: number; texto: string }[] {
   if (!c.length) return [];
-  const dec = c.some((x) => x % 1) ? 1 : 0, f = (x: number) => `${t === 'fed' ? '$' : ''}${num(x, dec)}${t === 'pbz' ? ' %' : ''}`;
-  return [...c, null].map((x, i) => ({ clase: tono(i, c.length), texto: i === 0 ? `Menos de ${f(c[0])}` : x === null ? `${f(c[i - 1])} o más` : `${f(c[i - 1])} a ${f(x)}` }));
+  const por = t === 'pbz' ? ' %' : '', n = (x: number) => `${t === 'fed' ? '$' : ''}${num(x, x % 1 ? 1 : 0)}`, f = (x: number) => n(x) + por;
+  return [...c, null].map((x, i) => ({ clase: tono(i, c.length), texto: i === 0 ? `Menos de ${f(c[0])}` : x === null ? `${f(c[i - 1])} o más` : `${n(c[i - 1])} a menos de ${f(x)}` }));
 }
 /** Los renglones de la leyenda, de menos a más. En sequía solo salen los que hay, más el primero que sí es sequía. */
 export function leyenda(d: Datos, t: TemaId): { clase: number; texto: string }[] {
@@ -71,7 +75,7 @@ export const medidaPais = (t: Tema) => (t.id === 'seq' ? 'Porcentaje de municipi
 export const valorPais = (e: EstadoPais, t: TemaId) => (t === 'seq' ? `${num(e.seq.v, 1)} %` : cifra(e as unknown as ConCifras, t) ?? 'sin dato');
 export const clasePais = (p: Pais, e: EstadoPais, t: TemaId) => (e[t] ? grupo(p.cortes[t], e[t]!.v) : -1);
 export const leyendaPais = (p: Pais, t: TemaId) =>
-  t === 'seq' ? ['Ninguno', 'Menos de 10 %', '10 a 20 %', '20 a 40 %', '40 % o más'].map((texto, i) => ({ clase: i, texto })) : renglones(p.cortes[t], t);
+  t === 'seq' ? ['Ninguno', 'Menos de 10 %', '10 a menos de 20 %', '20 a menos de 40 %', '40 % o más'].map((texto, i) => ({ clase: i, texto })) : renglones(p.cortes[t], t);
 
 export const nombreCompleto = (d: Pick<Marco, 'estado'>, m: Pick<Municipio, 'n'>) => `${m.n}, ${d.estado.n}`;
 export const tituloDe = (d: Pick<Marco, 'estado'>, m: Pick<Municipio, 'n'>) => `${nombreCompleto(d, m)}: datos oficiales`;

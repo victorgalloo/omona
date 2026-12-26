@@ -1,7 +1,7 @@
 'use client';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TEMAS, type Datos, type EstadoPais, type Marco, type Municipio, type TemaId } from '@/lib/mapaMunicipal';
-import { COLOR, RAIZ, cargaEstado, clase, leyenda, mayus, ruta, rutaEstado, tituloDe, tituloEstado, valor, valorDe, voz } from '@/lib/mapaCifras';
+import { COLOR, RAIZ, alDia, cargaEstado, clase, leyenda, ruta, rutaEstado, tituloDe, tituloEstado, valor, valorDe, voz } from '@/lib/mapaCifras';
 import { MapaBuscar, type Hallado } from './MapaBuscar';
 import { Habitantes, Temas } from './MapaFicha';
 import { Alzado, Placa, Satin, cajaDe, type Caja } from './MapaPlaca';
@@ -24,7 +24,7 @@ export const Elige = ({ tema, ver }: { tema: TemaId; ver: (t: TemaId) => void })
 export const Mide = ({ medida }: { medida: string }) => <p className={s.mide} data-mide="">El color muestra <b>{medida[0].toLowerCase() + medida.slice(1)}</b></p>;
 export const Leyenda = ({ renglones, sin, periodo, nota }: { renglones: { clase: number; texto: string }[]; sin: boolean; periodo: string; nota?: string }) => (
   <div className={s.leyenda}>
-    <p>{mayus(periodo)}.{nota && ` ${nota}`}</p>
+    <p>{alDia(periodo)}.{nota && ` ${nota}`}</p>
     <ul>
       {renglones.map((x) => <li key={x.texto}><i data-c={x.clase} />{x.texto}</li>)}
       {sin && <li><i data-sin="" />Sin dato</li>}

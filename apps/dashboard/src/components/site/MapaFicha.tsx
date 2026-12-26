@@ -1,5 +1,5 @@
 import { TEMAS, type Marco, type Municipio, type Tema, type TemaId } from '@/lib/mapaMunicipal';
-import { SEQUIA, mayus, num, tasa, voz } from '@/lib/mapaCifras';
+import { SEQUIA, alDia, mayus, num, tasa, voz } from '@/lib/mapaCifras';
 import s from './MapaMunicipal.module.css';
 
 const signo = (n: number) => `${num(Math.abs(n))} ${n >= 0 ? 'más' : 'menos'}`;
@@ -95,7 +95,7 @@ export function Bloque({ t, m, d, activo, ver }: { t: Tema; m: Municipio; d: Mar
       {m[t.id] && 'j' in m[t.id]! && m.fam && <p>La cifra por habitante junta a {y([m.n, ...m.fam])}: se separaron, y el censo o la fuente todavía los cuenta juntos.</p>}
       {t.aviso && m[t.id] && <p>{voz(d.ent).uno === 'alcaldía' ? t.aviso.replace('el municipio', 'la alcaldía') : t.aviso}</p>}
       <p className={s.fuente}>
-        <b>{mayus(t.periodo)}</b> · <a href={t.url} target="_blank" rel="noopener noreferrer nofollow">{t.institucion}: ver la fuente</a>
+        <b>{alDia(t.periodo)}</b> · <a href={t.url} target="_blank" rel="noopener noreferrer nofollow">{t.institucion}: ver la fuente</a>
       </p>
       <details className={s.nota}><summary>Cómo leerlo</summary><p>{t.nota}<Aparte t={t.id} d={d} /></p></details>
     </section>
