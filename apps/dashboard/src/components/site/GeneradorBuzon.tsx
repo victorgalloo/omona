@@ -30,75 +30,73 @@ const TXT = {
     negocio: 'Nombre del negocio',
     negocioPh: 'Plomería Rivera',
     vacio: '[Nombre del negocio]',
-    giro: 'Giro',
+    giro: 'Tipo de negocio',
     momento: 'Cuándo suena este saludo',
-    orden: 'Idiomas y orden',
-    promesa: 'Cuándo devuelve la llamada',
-    promesaAyuda: 'Lo eliges tú; la herramienta no promete nada por ti.',
-    horario: 'Horario (opcional)',
+    orden: 'En qué idioma',
+    promesa: 'Cuándo regresas la llamada',
+    promesaAyuda: 'El saludo lo va a prometer. Escoge lo que sí puedas cumplir.',
+    horario: 'Tu horario (opcional)',
     horarioPh: 'Mon–Fri 8am–6pm',
-    web: 'Sitio web (opcional)',
+    web: 'Tu página web (opcional)',
     webPh: 'riveraplumbing.com',
-    texto: 'También mando un texto automático a cada llamada perdida',
-    saludoH: 'Guion del saludo',
-    smsH: 'Texto de llamada perdida (SMS)',
+    texto: 'Que el saludo diga: «Le mandamos un mensaje de texto en un momento». Quita la palomita si no lo vas a mandar. Esta página lo escribe, pero no lo manda.',
+    saludoH: 'Tu saludo, listo para grabar',
+    smsH: 'Tu mensaje de texto: cópialo y mándalo tú',
     lang: { es: 'Español', en: 'English' } as Record<Idioma, string>,
-    bilingue: 'Español + inglés en un solo SMS',
-    separados: 'No caben los dos idiomas en 3 segmentos: manda el del idioma del cliente.',
-    palabras: 'palabras',
-    seg: 's',
-    estimado: 'estimado a ~150 palabras por minuto',
-    total: 'Grabación completa',
-    largo: 'Recórtalo: lo que no cabe en 30 s mejor mándalo por texto.',
-    caracteres: 'caracteres',
-    segmentos: (n: number) => (n === 1 ? '1 segmento' : `${n} segmentos`),
-    culpables: 'Lo que lo pasa a UCS-2:',
-    sinAcentos: 'Versión sin acentos que encarecen el SMS',
-    ocultar: 'Ocultar versión sin acentos',
-    sinAcentosH: 'Sin acentos que encarecen (é, ñ, ¿ y ¡ se quedan: son GSM-7)',
+    bilingue: 'Español e inglés en un solo mensaje',
+    separados: 'Juntos, los dos idiomas pasan de 3 mensajes. Manda solo el del idioma de tu cliente.',
+    cuenta: (p: number, s: number) => `${p} palabras · unos ${s} segundos`,
+    estimado: 'a 150 palabras por minuto',
+    total: 'Todo el saludo',
+    largo: 'Pasa de los 30 segundos que recomendamos. Escoge un solo idioma, o quita varias frases de cada uno al grabarlo.',
+    cuentaSms: (c: number, n: number) =>
+      n === 1 ? `${c} letras y espacios · es ${n} mensaje` : `${c} letras y espacios · si lo manda un programa, te lo cobran como ${n} mensajes`,
+    culpables: 'Lo que lo hace costar más:',
+    sinAcentos: 'Ver versión sin los acentos que cuestan más',
+    ocultar: 'Ocultar esta versión',
+    sinAcentosH: 'Sin los acentos que cuestan más. La é y la ñ se quedan porque no encarecen.',
     copiar: 'Copiar',
     copiado: 'Copiado',
-    descargar: 'Descargar .txt',
-    privado: 'Nada sale de tu navegador: no se envía ni se guarda ningún dato.',
+    descargar: 'Guardar todo en un archivo',
+    privado: 'Lo que escribes aquí no se manda ni se guarda en ningún lado.',
     archivo: 'saludo-buzon.txt',
-    stopNota: 'El SMS lleva la instrucción STOP para darse de baja.',
+    stopNota: 'Mándalo a quien no alcanzaste a contestar. Si ya no quiere mensajes, te contesta STOP. Si lo manda un programa, te cobran cada mensaje.',
   },
   en: {
     negocio: 'Business name',
     negocioPh: 'Rivera Plumbing',
     vacio: '[Business name]',
-    giro: 'Industry',
+    giro: 'Type of business',
     momento: 'When this greeting plays',
-    orden: 'Languages and order',
-    promesa: 'When you call back',
-    promesaAyuda: 'You choose it; the tool does not promise anything for you.',
-    horario: 'Business hours (optional)',
+    orden: 'Which language',
+    promesa: 'When you’ll call back',
+    promesaAyuda: 'Your greeting will promise this, so pick one you can keep.',
+    horario: 'Your hours (optional)',
     horarioPh: 'Mon–Fri 8am–6pm',
-    web: 'Website (optional)',
+    web: 'Your website (optional)',
     webPh: 'riveraplumbing.com',
-    texto: 'I also send an automatic text to every missed call',
-    saludoH: 'Greeting script',
-    smsH: 'Missed call text back (SMS)',
+    texto: 'Have the greeting say, “We’ll also send you a text right away.” Uncheck this if you won’t be sending one. This page writes the text but doesn’t send it.',
+    saludoH: 'Your greeting, ready to record',
+    smsH: 'Your text: copy it and send it yourself',
     lang: { es: 'Español', en: 'English' } as Record<Idioma, string>,
-    bilingue: 'English + Spanish in one SMS',
-    separados: 'Both languages do not fit in 3 segments: send the one in the caller’s language.',
-    palabras: 'words',
-    seg: 's',
-    estimado: 'estimated at ~150 words per minute',
-    total: 'Full recording',
-    largo: 'Trim it: whatever does not fit in 30 s is better sent by text.',
-    caracteres: 'characters',
-    segmentos: (n: number) => (n === 1 ? '1 segment' : `${n} segments`),
-    culpables: 'What switches it to UCS-2:',
-    sinAcentos: 'Version without the accents that make the SMS cost more',
-    ocultar: 'Hide version without accents',
-    sinAcentosH: 'Without costly accents (é, ñ, ¿ and ¡ stay: they are GSM-7)',
+    bilingue: 'English and Spanish in one text',
+    separados: 'Together, the two languages run past 3 texts. Send only the one your customer speaks.',
+    cuenta: (p: number, s: number) => `${p} words · about ${s} seconds`,
+    estimado: 'at 150 words per minute',
+    total: 'Whole greeting',
+    largo: 'That’s over the 30 seconds we recommend. Pick one language, or skip a few lines in each when you record it.',
+    cuentaSms: (c: number, n: number) =>
+      n === 1 ? `${c} letters and spaces · that’s ${n} text` : `${c} letters and spaces · if you use a program to send it, you pay for ${n} texts`,
+    culpables: 'What makes it cost more:',
+    sinAcentos: 'See the version without the accents that cost more',
+    ocultar: 'Hide this version',
+    sinAcentosH: 'Without á, í, ó, ú. The é and ñ stay because they don’t cost more.',
     copiar: 'Copy',
     copiado: 'Copied',
-    descargar: 'Download .txt',
-    privado: 'Nothing leaves your browser: no data is sent or stored.',
+    descargar: 'Save it all to a file',
+    privado: 'What you type here isn’t sent or saved anywhere.',
     archivo: 'voicemail-greeting.txt',
-    stopNota: 'The SMS includes the STOP opt-out instruction.',
+    stopNota: 'Send it to anyone whose call you missed. If they don’t want more texts, they reply STOP. If a program sends it, you pay for each text.',
   },
 };
 
@@ -133,7 +131,7 @@ function ContadorSms({ texto, lang }: { texto: string; lang: 'es' | 'en' }) {
   const c = codificacionSms(texto);
   return (
     <p className="mt-2 text-base tabular-nums text-graphite">
-      {c.caracteres} {t.caracteres} · {c.codificacion} · {t.segmentos(c.segmentos)}
+      {t.cuentaSms(c.caracteres, c.segmentos)}
       {c.codificacion === 'UCS-2' && (
         <span className="block text-base text-charcoal">
           {t.culpables}{' '}
@@ -219,25 +217,25 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
     L.push(`${t.saludoH} — ${negocio.trim() || t.vacio}`);
     L.push('');
     for (const p of partes) {
-      L.push(`[${t.lang[p.l]} · ${contarPalabras(p.txt)} ${t.palabras} · ~${segundosEstimados(p.txt)} ${t.seg}]`);
+      L.push(`[${t.lang[p.l]} · ${t.cuenta(contarPalabras(p.txt), segundosEstimados(p.txt))}]`);
       L.push(p.txt);
       L.push('');
     }
-    L.push(`${t.total}: ${contarPalabras(completo)} ${t.palabras} · ~${segTotal} ${t.seg} (${t.estimado})`);
+    L.push(`${t.total}: ${t.cuenta(contarPalabras(completo), segTotal)} (${t.estimado})`);
     if (smsLista.length) {
       L.push('');
       L.push(t.smsH);
       for (const s of smsLista) {
         const c = codificacionSms(s.texto);
         L.push('');
-        L.push(`[${s.titulo} · ${c.caracteres} ${t.caracteres} · ${c.codificacion} · ${t.segmentos(c.segmentos)}]`);
+        L.push(`[${s.titulo} · ${t.cuentaSms(c.caracteres, c.segmentos)}]`);
         L.push(s.texto);
         if (c.codificacion === 'UCS-2') {
           const b = sinAcentosSms(s.texto);
           if (b !== s.texto) {
             const cb = codificacionSms(b);
             L.push('');
-            L.push(`[${t.sinAcentosH} · ${cb.caracteres} ${t.caracteres} · ${cb.codificacion} · ${t.segmentos(cb.segmentos)}]`);
+            L.push(`[${t.sinAcentosH} · ${t.cuentaSms(cb.caracteres, cb.segmentos)}]`);
             L.push(b);
           }
         }
@@ -356,13 +354,13 @@ export function GeneradorBuzon({ lang }: { lang: 'es' | 'en' }) {
                 {p.txt}
               </p>
               <p className="mt-2 text-base tabular-nums text-graphite">
-                {contarPalabras(p.txt)} {t.palabras} · ~{segundosEstimados(p.txt)} {t.seg}
+                {t.cuenta(contarPalabras(p.txt), segundosEstimados(p.txt))}
               </p>
             </div>
           ))}
           <div className="py-3">
             <p className="text-base font-semibold tabular-nums text-obsidian">
-              {t.total}: {contarPalabras(completo)} {t.palabras} · ~{segTotal} {t.seg}{' '}
+              {t.total}: {t.cuenta(contarPalabras(completo), segTotal)}{' '}
               <span className="font-normal text-stone">({t.estimado})</span>
             </p>
             {segTotal > 30 && <p className="mt-1.5 text-base font-medium text-obsidian">{t.largo}</p>}

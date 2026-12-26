@@ -20,6 +20,8 @@ export type DatosBuzon = {
   horario?: string;
   web?: string;
   textoDeVuelta: boolean;
+  /** Texto propio en español de qué dejar, en lugar del que trae el giro (lo usa el ejemplo de la portada). */
+  dejar?: { usted: string; tu: string };
 };
 
 type Opcion<K extends string> = { id: K; es: string; en: string };
@@ -39,8 +41,8 @@ type DefGiro = Opcion<Giro> & {
 export const GIROS: readonly DefGiro[] = [
   {
     id: 'general',
-    es: 'General / otro giro',
-    en: 'General / other',
+    es: 'Otro giro: salón, jardinería, taller…',
+    en: 'Other: salon, landscaping, auto shop…',
     dejarUsted: 'su nombre, su número y en qué le podemos ayudar',
     dejarTu: 'tu nombre y en qué te podemos ayudar',
     dejarEn: 'your name, your number and how we can help',
@@ -55,16 +57,16 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'plomeria',
-    es: 'Plomería, HVAC o eléctrico',
-    en: 'Plumbing, HVAC or electrical',
-    dejarUsted: 'su dirección y si el agua sigue saliendo',
-    dejarTu: 'tu dirección y si el agua sigue saliendo',
-    dejarEn: 'your address and whether water is still running',
+    es: 'Plomería, aire acondicionado, calefacción o electricidad',
+    en: 'Plumbing, heating and air, or electrical',
+    dejarUsted: 'su dirección y qué está fallando',
+    dejarTu: 'tu dirección y qué está fallando',
+    dejarEn: 'your address and what you need fixed',
   },
   {
     id: 'impuestos',
     es: 'Impuestos y contabilidad',
-    en: 'Tax and accounting',
+    en: 'Taxes and accounting',
     dejarUsted: 'su nombre y si es declaración personal o de negocio',
     dejarTu: 'tu nombre y si es declaración personal o de negocio',
     dejarEn: 'your name and whether it is a personal or business return',
@@ -82,8 +84,8 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'legal',
-    es: 'Legal o inmigración',
-    en: 'Legal or immigration',
+    es: 'Abogados o inmigración',
+    en: 'Law office or immigration',
     dejarUsted: 'su nombre y el tema',
     dejarTu: 'tu nombre y el tema',
     dejarEn: 'your name and the topic',
@@ -101,7 +103,7 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'restaurante',
-    es: 'Restaurante o catering',
+    es: 'Restaurante o banquetes',
     en: 'Restaurant or catering',
     dejarUsted: 'la fecha, el número de personas y su nombre',
     dejarTu: 'la fecha, el número de personas y tu nombre',
@@ -110,8 +112,8 @@ export const GIROS: readonly DefGiro[] = [
 ];
 
 export const MOMENTOS: readonly Opcion<Momento>[] = [
-  { id: 'ocupado', es: 'En horario, pero ocupado', en: 'Open, but busy' },
-  { id: 'fuera', es: 'Fuera de horario', en: 'After hours' },
+  { id: 'ocupado', es: 'Estás abierto, pero ocupado', en: 'You’re open but busy' },
+  { id: 'fuera', es: 'Ya cerraste', en: 'You’re closed for the day' },
   { id: 'finde', es: 'Fin de semana o día festivo', en: 'Weekend or holiday' },
 ];
 
@@ -124,7 +126,7 @@ export const ORDENES: readonly Opcion<Orden>[] = [
 
 export const PROMESAS: readonly Opcion<Promesa>[] = [
   { id: 'hora', es: 'En menos de 1 hora', en: 'Within 1 hour' },
-  { id: 'hoy', es: 'Hoy mismo, en horario', en: 'Later today, during business hours' },
+  { id: 'hoy', es: 'Hoy mismo, en tu horario', en: 'Later today, during business hours' },
   { id: 'siguiente', es: 'El siguiente día hábil', en: 'The next business day' },
 ];
 
@@ -139,7 +141,7 @@ const RAZON: Record<Momento, Record<Idioma, string>> = {
   },
   finde: {
     es: 'Hoy estamos cerrados por fin de semana o día festivo.',
-    en: 'We are closed today for the weekend or a holiday.',
+    en: 'We are closed today.',
   },
 };
 
@@ -185,7 +187,7 @@ function guion(d: DatosBuzon, l: Idioma, puente: boolean, cierre: boolean): stri
   p.push(es ? `Gracias por llamar a ${negocio}.` : `Thank you for calling ${negocio}.`);
   p.push(RAZON[d.momento][l]);
   if (horario) p.push(es ? `Nuestro horario es ${sinPunto(horario)}.` : `Our hours are ${sinPunto(horario)}.`);
-  p.push(es ? `Por favor déjenos ${g.dejarUsted}.` : `Please leave ${g.dejarEn}.`);
+  p.push(es ? `Por favor déjenos ${d.dejar?.usted ?? g.dejarUsted}.` : `Please leave ${g.dejarEn}.`);
   const aviso = es ? g.avisoUsted : g.avisoEn;
   if (aviso) p.push(aviso);
   p.push(DEVOLVEMOS[d.promesa][l]);
@@ -219,7 +221,7 @@ function sms(d: DatosBuzon, l: Idioma, conStop: boolean): string {
   const es = l === 'es';
   const p: string[] = [];
   p.push(es ? `Hola, soy de ${negocio}. Vimos tu llamada perdida.` : `Hi, this is ${negocio}. Sorry we missed your call.`);
-  p.push(es ? `Responde con ${g.dejarTu}.` : `Reply with ${g.dejarEn}.`);
+  p.push(es ? `Responde con ${d.dejar?.tu ?? g.dejarTu}.` : `Reply with ${g.dejarEn}.`);
   const aviso = es ? g.avisoTu : g.avisoEn;
   if (aviso) p.push(aviso);
   if (conStop) p.push(es ? 'Responde STOP para no recibir mensajes.' : 'Reply STOP to opt out.');

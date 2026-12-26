@@ -8,7 +8,6 @@ import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
 import {
   armarSaludo,
   armarTexto,
-  codificacionSms,
   contarPalabras,
   segundosEstimados,
   type DatosBuzon,
@@ -32,6 +31,8 @@ const EN_PATH = '/en/voicemail-greeting-generator';
 const FUENTE_TWILIO_LIMITE = 'https://www.twilio.com/docs/glossary/what-sms-character-limit';
 const FUENTE_TWILIO_GSM = 'https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding';
 const FUENTE_CTIA = 'https://www.ctia.org/the-wireless-industry/industry-commitments/messaging-interoperability-sms-mms';
+const FUENTE_APPLE_ES = 'https://support.apple.com/es-us/guide/iphone/ipha113f4a15/ios';
+const FUENTE_APPLE_EN = 'https://support.apple.com/guide/iphone/change-voicemail-greeting-and-settings-ipha113f4a15/ios';
 const FUENTE_HBR = 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads';
 
 type Faq = { q: string; a: string; liga?: { href: string; label: string } };
@@ -41,158 +42,168 @@ const T = {
     path: ES_PATH,
     title: 'Generador de saludo de buzón de voz bilingüe | Omona',
     desc: 'Arma gratis el saludo de tu buzón de voz en español e inglés y el texto de llamada perdida, con segundos y segmentos SMS. En tu navegador.',
-    eyebrow: 'Herramienta gratuita · Área 01 · En tu navegador · 0 tokens',
+    eyebrow: 'Gratis · Sin cuenta ni correo',
     h1: 'Generador gratuito de saludo de buzón de voz, en español e inglés.',
-    sub: 'Escribe el nombre de tu negocio, elige giro y momento, y sale el guion del buzón en español, inglés o ambos, más el SMS que mandas a cada llamada perdida, con segundos y segmentos contados. Plantillas fijas, sin IA: nada sale de tu navegador.',
+    sub: 'Tú sigue trabajando: quien te llama deja sus datos y sabe cuándo le regresas la llamada. Esta página te escribe el saludo de tu buzón y un mensaje de texto para quien no alcanzaste a contestar. Pon el nombre de tu negocio, escoge las opciones, copia el saludo y grábalo en tu buzón.',
     app: 'Generador de saludo de buzón de voz bilingüe y texto de llamada perdida',
     area: 'Procesos comerciales + IA',
     areaHref: '/comercial-ia',
     ejemplosH: 'Ejemplos listos de saludo de buzón de voz',
-    ejemplosSub: 'Seis guiones armados con las mismas plantillas del generador, para un taller de plomería y HVAC y para una oficina de impuestos. Rivera Plumbing & HVAC y Garza Tax Services son negocios de ejemplo, no clientes.',
-    giroEj: { plomeria: 'plomería y HVAC', impuestos: 'impuestos' } as Record<string, string>,
+    ejemplosSub: 'Tres para plomería y tres para impuestos. Usa el que más se parezca a lo tuyo y cámbiale el nombre. Rivera Plumbing & HVAC y Garza Tax Services son negocios inventados. Si no vas a mandar el mensaje de texto, quita esa frase.',
+    giroEj: { plomeria: 'plomería, aire y calefacción', impuestos: 'impuestos' } as Record<string, string>,
     momentoEj: {
       ocupado: 'Saludo de buzón con la línea ocupada',
       fuera: 'Saludo de buzón fuera de horario',
       finde: 'Saludo de buzón de fin de semana o día festivo',
     } as Record<Momento, string>,
-    smsEj: 'SMS de llamada perdida',
-    palabras: 'palabras',
-    caracteres: 'caracteres',
-    seg: (n: number) => (n === 1 ? '1 segmento' : `${n} segmentos`),
-    datosH: 'Cuando nadie contesta: qué les queda a 593 negocios hispanos',
-    datosSub: 'Portadas públicas de 593 miembros de las cámaras hispanas de Fort Worth (TX) y New Jersey, leídas el 26-nov-2026; misma medición del verificador de respuesta rápida.',
-    datosCols: ['Qué tiene la portada', 'Negocios'],
+    smsEj: 'Mensaje de texto',
+    cuenta: (p: number, s: number) => `${p} palabras · unos ${s} segundos`,
+    datosH: 'Qué tienen 593 negocios en su página para que los contacten',
+    datosSub: 'Vimos sus páginas principales el 26 de noviembre de 2026. Son miembros de dos grupos de negocios hispanos: uno en Fort Worth, Texas, y otro en Nueva Jersey.',
+    datosCols: ['Qué tiene su página', 'De los 593 negocios'],
     datos: [
-      ['Botón para llamar (tel:)', '42.2 %'],
-      ['El teléfono es su único canal rápido', '35.4 %'],
-      ['Sin canal de contacto visible', '25.6 %'],
-      ['Algún canal de texto inmediato (chat, sms:, WhatsApp)', '11.3 %'],
-      ['Enlace sms:', '2.5 %'],
+      ['Botón para llamar', '42.2 %'],
+      ['Solo el teléfono para que les respondan al momento', '35.4 %'],
+      ['Sin botón, formulario ni liga para contactarlos', '25.6 %'],
+      ['Chat, mensaje de texto o WhatsApp', '11.3 %'],
+      ['Link para mandar un mensaje de texto', '2.5 %'],
     ],
-    lectura: 'En 1 de cada 3 negocios la llamada es la única vía rápida. Si nadie contesta, el buzón y el texto de vuelta son lo único que queda.',
-    smsH: 'Cuánto cuesta un SMS en español',
-    smsSub: 'Una sola «á» pasa todo el mensaje de GSM-7 a UCS-2 y lo parte en más segmentos. Cada segmento se cobra como un mensaje.',
-    smsCols: ['Codificación', '1 SMS', 'Por segmento si son varios', 'Cuándo se usa'],
+    lectura: 'En 1 de cada 3, el teléfono es la única forma de recibir respuesta al momento. Si es tu caso, tu buzón recibe al cliente cuando no contestas.',
+    smsH: 'Por qué un mensaje de texto en español puede costar el doble',
+    smsSub: 'Esto importa si los manda un programa: te cobran cada mensaje, y uno largo se cobra como 2 o más. Algunos acentos hacen que quepa menos.',
+    smsCols: ['Tu mensaje', 'Lo que cabe en uno', 'Qué más saber'],
     smsRows: [
-      ['GSM-7', '160', '153', 'Letras sin acento, números, é, ñ, ü, ¿ y ¡ (y ^ { } [ ] ~ | € \\ que cuentan 2)'],
-      ['UCS-2', '70', '67', 'Basta un carácter fuera de GSM-7: á, í, ó, ú, comillas tipográficas, raya (—) o emoji'],
+      ['Sin á, í, ó, ú', '160 letras', 'La é, la ñ, la ü, el ¿ y el ¡ no cuestan más.'],
+      ['Con alguna á, í, ó o ú', '70 letras', 'Basta un acento de esos. Pasa igual con un emoji o con signos como “ ” y —'],
     ],
     faqH: 'Preguntas frecuentes sobre el buzón de voz y el texto de llamada perdida',
     faqs: [
       {
         q: '¿Cómo se dice voicemail en español?',
-        a: '«Buzón de voz» (también «correo de voz»). «Leave a message» es «deje un mensaje» y «after the beep» es «después del tono». En un saludo de negocio en EE. UU. conviene hablar de «usted»: «Por favor déjenos su nombre y su número».',
+        a: '«Buzón de voz» o «correo de voz». «Leave a message» es «deje un mensaje» y «after the beep» es «después del tono». En el saludo de un negocio, habla de usted: «Por favor déjenos su nombre y su número».',
       },
       {
         q: '¿Cuánto debe durar el saludo del buzón de un negocio?',
-        a: 'Recomendamos menos de 30 segundos: unas 75 palabras a ~150 palabras por minuto. Es una recomendación práctica, no una estadística. Lo que no cabe (dirección, enlaces, detalles) mejor mándalo por texto. Un saludo bilingüe completo suele pasar de 30 s: recorta en los dos idiomas.',
+        a: 'Menos de 30 segundos, unas 75 palabras. Es consejo nuestro, no una estadística. En dos idiomas suele pasarse: quita frases en los dos. ¿Tienes iPhone? Al final está la guía de Apple para grabarlo.',
       },
       {
         q: '¿Qué es el texto de llamada perdida (missed call text back)?',
-        a: 'Un SMS automático que sale a cada llamada que no contestaste. En EE. UU., el número de negocio que manda SMS desde una aplicación debe estar registrado en A2P 10DLC, y el mensaje debe decir cómo darse de baja (responder STOP), según los principios de mensajería de CTIA.',
+        a: 'Es un mensaje para quien te llamó y no alcanzaste a contestar. En inglés le dicen «missed call text back». Esta página lo escribe. Tú lo mandas a mano, o un programa lo manda solo. Si lo manda un programa, en Estados Unidos hay un trámite: registrar el número de tu negocio con las compañías de teléfono. Para un número local se llama A2P 10DLC. Pregunta por él a quien te ponga el programa. El mensaje también debe decir cómo dejar de recibirlos: contestar STOP.',
       },
       {
         q: '¿Va primero el inglés o el español?',
-        a: 'Primero el idioma de la mayoría de quienes te llaman. Si no lo sabes, el del letrero o el anuncio por el que te encontraron. Después mídelo con el idioma en que te llegan los mensajes y ajusta el orden.',
+        a: 'Primero el idioma de la mayoría de quienes te llaman. Si no lo sabes, usa el de tu letrero o tu anuncio. Si luego te escriben más en el otro, cambia el orden.',
       },
       {
         q: '¿Por qué mi texto en español cuenta como dos mensajes?',
-        a: 'Porque un solo carácter fuera del alfabeto GSM-7 (á, í, ó, ú, comillas tipográficas, raya o emoji) pasa todo el SMS a UCS-2: 70 caracteres por mensaje en vez de 160, y 67 en vez de 153 por segmento cuando son varios. La é, la ñ, la ü, ¿ y ¡ sí están en GSM-7. El generador te dice qué carácter lo encareció y te da una versión sin esos acentos.',
+        a: 'Porque es largo o porque lleva ciertos acentos. En un mensaje caben 160 letras; con una sola á, í, ó o ú caben 70. Lo que no cabe se cobra como otro mensaje. La é, la ñ, la ü, el ¿ y el ¡ no cuestan más; un emoji sí. Si tu mensaje lleva acentos que cuestan más, aquí te damos una versión sin ellos.',
       },
       {
         q: '¿Qué pasa después del buzón?',
-        a: 'La venta se va con quien contesta primero. Harvard Business Review auditó 2,241 empresas de EE. UU.: las que contestaron en menos de 1 hora tuvieron casi 7 veces más probabilidad de calificar al prospecto que las que tardaron una hora más. El buzón y el texto solo ganan tiempo: devuelve la llamada en el plazo que prometiste.',
-        liga: { href: '/verificador-embudo-bilingue', label: 'Revisa tu sitio con el verificador de respuesta rápida' },
+        a: 'Regresa la llamada pronto, cuando dijiste que lo harías. Harvard Business Review publicó un estudio sobre clientes que preguntan por internet. Buscarlos en menos de una hora dio casi 7 veces más probabilidad de platicar con quien decide la compra que tardar una hora más. ¿No quieres mandar los mensajes a mano? Omona tiene un programa que le escribe solo a quien no alcanzaste a contestar. Viene en los planes de empleados digitales, desde USD 250 al mes. Así les decimos a los programas que hacen una sola tarea por su cuenta.',
+        liga: { href: '/comercial-ia', label: 'Conoce los empleados digitales de Omona' },
       },
     ] as Faq[],
     fuentes: 'Fuentes:',
-    linksLabel: 'Guías y áreas relacionadas:',
+    fuentesSms: ['cuántas letras caben en un mensaje, según Twilio, una compañía que los manda para negocios', 'qué letras no cuestan más, también de Twilio'],
+    fuentesFaq: [
+      'Asociación de las compañías de celular de Estados Unidos: reglas para mandar mensajes',
+      'Harvard Business Review, marzo de 2011: qué pasa cuando tardas en contestar a quien pregunta por internet',
+      'Twilio: cuántas letras caben en un mensaje',
+      'Apple: cambiar el saludo del buzón en iPhone',
+    ],
+    linksLabel: 'También te puede servir:',
     links: [
-      { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
-      { href: '/comercial-ia', label: 'Área 01 · Procesos comerciales + IA' },
-      { href: '/comercial-ia/contratistas', label: 'Recepcionista bilingüe para contratistas' },
-      { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Recepcionista bilingüe con IA (593 sitios)' },
-      { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Traspaso a humano sin inventar precios' },
-      { href: EN_PATH, label: 'English version (US)' },
+      { href: '/verificador-embudo-bilingue', label: '7 cosas que revisar en tu página' },
+      { href: '/comercial-ia', label: 'Empleados digitales: qué hacen por tu negocio' },
+      { href: '/comercial-ia/contratistas', label: 'Para contratistas: quién contesta mientras trabajas' },
+      { href: '/blog/recepcionista-bilingue-ia-negocios-latinos', label: 'Guía: recepcionista en español e inglés' },
+      { href: '/blog/traspaso-ia-a-vendedor-humano-candados-precios', label: 'Guía: cuándo el programa te pasa al cliente' },
+      { href: EN_PATH, label: 'This page in English' },
     ],
   },
   en: {
     path: EN_PATH,
     title: 'Voicemail Greeting Generator: English & Spanish | Omona',
     desc: 'Free voicemail greeting examples and generator in English and Spanish, plus a missed call text back SMS with segment count. Runs in your browser.',
-    eyebrow: 'Free tool · Area 01 · Runs in your browser · 0 tokens',
+    eyebrow: 'Free · No account, no email',
     h1: 'Free voicemail greeting generator, in English and Spanish.',
-    sub: 'Type your business name, pick your trade and the moment, and get the voicemail script in English, Spanish or both, plus the text you send to every missed call, with seconds and SMS segments counted. Fixed templates, no AI: nothing leaves your browser.',
+    sub: 'Stay on the job. Callers leave their details and know when you’ll call back. This page writes your voicemail greeting, plus a text for anyone whose call you missed. Type your business name, pick your options, copy the greeting and record it on your voicemail.',
     app: 'Bilingual Voicemail Greeting & Missed Call Text Back Generator',
     area: 'Bilingual commercial AI',
     areaHref: '/en/commercial-ai',
     ejemplosH: 'Voicemail greeting examples',
-    ejemplosSub: 'Six scripts built with the same templates as the generator, for a plumbing and HVAC shop and for a tax office. Rivera Plumbing & HVAC and Garza Tax Services are sample businesses, not clients.',
+    ejemplosSub: 'Three for plumbing and three for taxes. Use the one closest to yours and swap in your name. Rivera Plumbing & HVAC and Garza Tax Services are made-up businesses. If you won’t be sending a text, take that line out.',
     giroEj: { plomeria: 'plumbing & HVAC', impuestos: 'tax services' } as Record<string, string>,
     momentoEj: {
       ocupado: 'Busy-line voicemail greeting',
       fuera: 'After-hours voicemail greeting',
       finde: 'Weekend and holiday voicemail greeting',
     } as Record<Momento, string>,
-    smsEj: 'Missed call text back',
-    palabras: 'words',
-    caracteres: 'characters',
-    seg: (n: number) => (n === 1 ? '1 segment' : `${n} segments`),
-    datosH: 'When nobody answers: what 593 Hispanic businesses have left',
-    datosSub: 'Public homepages of 593 member businesses of the Fort Worth (TX) and New Jersey Hispanic chambers, read on Nov 26, 2026; same measurement as the speed-to-lead checker.',
-    datosCols: ['What the homepage has', 'Businesses'],
+    smsEj: 'Text message',
+    cuenta: (p: number, s: number) => `${p} words · about ${s} seconds`,
+    datosH: 'How customers can reach 593 businesses from their websites',
+    datosSub: 'We looked at their homepages on November 26, 2026. They are members of two Hispanic business groups, one in Fort Worth, Texas, and one in New Jersey.',
+    datosCols: ['What the homepage has', 'Out of 593 businesses'],
     datos: [
-      ['Click-to-call button (tel:)', '42.2%'],
-      ['Phone is the only fast channel', '35.4%'],
-      ['No visible contact channel', '25.6%'],
-      ['Any instant text channel (chat, sms:, WhatsApp)', '11.3%'],
-      ['sms: link', '2.5%'],
+      ['A button to call', '42.2%'],
+      ['Phone is the only way to get a quick answer', '35.4%'],
+      ['No contact button, form or link', '25.6%'],
+      ['Chat, text or WhatsApp', '11.3%'],
+      ['A link to send a text', '2.5%'],
     ],
-    lectura: 'For 1 in 3 businesses, a phone call is the only fast way in. If nobody answers, the voicemail and the text back are all that is left.',
-    smsH: 'Why Spanish texts can cost double',
-    smsSub: 'A single «á» switches the whole message from GSM-7 to UCS-2 and splits it into more segments. Each segment is billed as one message.',
-    smsCols: ['Encoding', '1 SMS', 'Per segment if several', 'When it applies'],
+    lectura: 'For 1 in 3, the phone is the only way to get a quick answer. If that’s you, your voicemail greets the customer when you can’t pick up.',
+    smsH: 'Why a text in Spanish can cost double',
+    smsSub: 'This matters if a program sends them: you pay for each text, and a long one is billed as 2 or more. A text with certain Spanish accents holds fewer letters.',
+    smsCols: ['Your text', 'What fits in one', 'Good to know'],
     smsRows: [
-      ['GSM-7', '160', '153', 'Unaccented letters, digits, é, ñ, ü, ¿ and ¡ (plus ^ { } [ ] ~ | € \\, which count as 2)'],
-      ['UCS-2', '70', '67', 'One character outside GSM-7 is enough: á, í, ó, ú, curly quotes, em dash (—) or emoji'],
+      ['No á, í, ó or ú', '160 letters', 'é, ñ, ü, ¿ and ¡ don’t cost more.'],
+      ['Any á, í, ó or ú', '70 letters', 'Just one of those accents does it. So does an emoji, or marks like “ ” and —'],
     ],
     faqH: 'Voicemail greeting and missed call text back FAQ',
     faqs: [
       {
         q: 'How do you say voicemail in Spanish?',
-        a: '“Buzón de voz” (also “correo de voz”). “Leave a message” is “deje un mensaje” and “after the beep” is “después del tono”. For a US business greeting, use the formal “usted”: “Por favor déjenos su nombre y su número”.',
+        a: '“Buzón de voz” or “correo de voz”. “Leave a message” is “deje un mensaje” and “after the beep” is “después del tono”. In a business greeting, use the polite form: “Por favor déjenos su nombre y su número”.',
       },
       {
         q: 'How long should a business voicemail greeting be?',
-        a: 'We recommend under 30 seconds: about 75 words at ~150 words per minute. This is a practical recommendation, not a statistic. Whatever does not fit (address, links, details) is better sent by text. A full bilingual greeting often runs past 30 s, so trim both languages.',
+        a: 'Under 30 seconds, or about 75 words. That’s our advice, not a statistic. A greeting in two languages often runs longer, so cut a few lines from each. Have an iPhone? Apple’s guide to recording it is at the end.',
       },
       {
         q: 'What is missed call text back?',
-        a: 'An automatic SMS sent to every call you could not pick up. In the US, a business number that sends SMS from an application must be registered for A2P 10DLC, and the message must say how to opt out (reply STOP), under the CTIA messaging principles.',
+        a: 'It’s a text to someone who called when you couldn’t pick up. This page writes it. You send it yourself, or a program sends it for you. If a program sends it, there’s one extra step in the US: registering your business number with the phone companies. For a local number it’s called A2P 10DLC. Ask whoever sets up the program about it. The text also has to say how to stop getting messages: reply STOP.',
       },
       {
         q: 'Should the greeting be English first or Spanish first?',
-        a: 'Lead with the language most of your callers speak. If you do not know, use the language of the sign or ad they found you through. Then measure it with the language your incoming messages arrive in, and adjust the order.',
+        a: 'Start with the language most of your callers speak. If you’re not sure, use the one on your sign or your ad. If more people text you in the other one, switch the order.',
       },
       {
         q: 'Why does my Spanish text count as two messages?',
-        a: 'Because a single character outside the GSM-7 alphabet (á, í, ó, ú, curly quotes, em dash or emoji) switches the whole SMS to UCS-2: 70 characters per message instead of 160, and 67 instead of 153 per segment when there are several. é, ñ, ü, ¿ and ¡ are in GSM-7. The generator shows which character made it cost more and gives you a version without those accents.',
+        a: 'It’s long, or it has certain accents. One text holds 160 letters. With a single á, í, ó or ú, it holds 70. Whatever doesn’t fit is billed as another text. The letters é, ñ and ü and the marks ¿ and ¡ don’t cost more; an emoji does. If your text has the costly accents, this page gives you a version without them.',
       },
       {
         q: 'What happens after the voicemail?',
-        a: 'The sale goes to whoever answers first. Harvard Business Review audited 2,241 US companies: those that answered within 1 hour were nearly 7 times as likely to qualify the lead as those that waited one more hour. The voicemail and the text only buy time: call back within the window you promised.',
-        liga: { href: '/en/speed-to-lead-checker', label: 'Check your website with the speed-to-lead checker' },
+        a: 'Call back soon, within the time you promised. A study published in Harvard Business Review looked at customers who asked online. Some companies reached out within an hour; others took an hour longer. The fast ones were nearly 7 times as likely to end up talking with the person who makes the decision. Don’t want to send the texts yourself? Omona has a program that texts the people you couldn’t answer. It’s included in our digital employee plans, from $250 a month. A digital employee is a program that does one job on its own.',
+        liga: { href: '/en/commercial-ai', label: 'Meet Omona’s digital employees' },
       },
     ] as Faq[],
     fuentes: 'Sources:',
-    linksLabel: 'Related guides & areas:',
+    fuentesSms: ['how many letters fit in a text, from Twilio, a company that sends them for businesses', 'which letters don’t cost more, also from Twilio'],
+    fuentesFaq: [
+      'US wireless industry association: rules for sending texts',
+      'Harvard Business Review, March 2011: “The Short Life of Online Sales Leads”',
+      'Twilio: how many letters fit in a text',
+      'Apple: change your voicemail greeting on iPhone',
+    ],
+    linksLabel: 'You may also like:',
     links: [
-      { href: '/en/speed-to-lead-checker', label: 'Speed-to-lead checker' },
-      { href: '/en/commercial-ai', label: 'Area 01 · Bilingual Commercial AI' },
-      { href: '/en/commercial-ai/contractors', label: 'Contractor answering service' },
-      { href: '/blog/bilingual-answering-service-ai-small-business', label: 'Bilingual answering service guide (593 sites)' },
-      { href: '/blog/ai-to-human-handoff-sales-guardrails', label: 'AI-to-human handoff without invented prices' },
-      { href: ES_PATH, label: 'Versión en español (EE. UU.)' },
+      { href: '/en/speed-to-lead-checker', label: '7 things to check on your website' },
+      { href: '/en/commercial-ai', label: 'Digital employees: what they do for your business' },
+      { href: '/en/commercial-ai/contractors', label: 'For contractors: who answers while you work' },
+      { href: '/blog/bilingual-answering-service-ai-small-business', label: 'Guide: a receptionist in English and Spanish' },
+      { href: '/blog/ai-to-human-handoff-sales-guardrails', label: 'Guide: when the program passes a customer to you' },
+      { href: ES_PATH, label: 'Esta página en español' },
     ],
   },
 };
@@ -342,19 +353,15 @@ export function SaludoBuzonPage({ lang }: { lang: Lang }) {
                   <div className="mt-4 grid gap-6 lg:grid-cols-2">
                     {idiomas.map((l) => {
                       const x = ejemplo(e, l);
-                      const c = codificacionSms(x.sms);
                       return (
                         <div key={l} lang={l === 'es' ? 'es-US' : 'en-US'}>
                           <p className="mono-label text-graphite">{l === 'es' ? 'Español' : 'English'}</p>
                           <p className="mt-2 text-pretty text-body leading-[1.5] text-obsidian">{x.saludo}</p>
                           <p className="mt-1.5 text-base tabular-nums text-graphite">
-                            {contarPalabras(x.saludo)} {t.palabras} · ~{segundosEstimados(x.saludo)} s
+                            {t.cuenta(contarPalabras(x.saludo), segundosEstimados(x.saludo))}
                           </p>
                           <p className="mt-4 mono-label text-graphite">{t.smsEj}</p>
                           <p className="mt-1.5 border-l border-hair pl-3 text-body leading-[1.5] text-charcoal">{x.sms}</p>
-                          <p className="mt-1.5 text-base tabular-nums text-graphite">
-                            {c.caracteres} {t.caracteres} · {c.codificacion} · {t.seg(c.segmentos)}
-                          </p>
                         </div>
                       );
                     })}
@@ -400,21 +407,19 @@ export function SaludoBuzonPage({ lang }: { lang: Lang }) {
             </h2>
             <p className="mt-2 max-w-[72ch] text-base leading-[1.5] text-stone">{t.smsSub}</p>
             <div className="mt-6 overflow-x-auto border-y border-hair">
-              <table className="w-full min-w-[640px] border-collapse text-left text-base tabular-nums">
+              <table className="w-full min-w-[480px] border-collapse text-left text-base tabular-nums">
                 <thead>
                   <tr className="border-b border-hair text-graphite">
                     <th className={thCls}>{t.smsCols[0]}</th>
                     <th className={`${thCls} text-right`}>{t.smsCols[1]}</th>
-                    <th className={`${thCls} text-right`}>{t.smsCols[2]}</th>
-                    <th className={`${thCls} pr-0`}>{t.smsCols[3]}</th>
+                    <th className={`${thCls} pr-0`}>{t.smsCols[2]}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-hair">
-                  {t.smsRows.map(([cod, uno, varios, cuando]) => (
+                  {t.smsRows.map(([cod, uno, cuando]) => (
                     <tr key={cod}>
                       <td className="whitespace-nowrap py-3.5 pr-6 align-top font-medium text-obsidian">{cod}</td>
                       <td className="py-3.5 pr-6 text-right align-top tabular-nums text-obsidian">{uno}</td>
-                      <td className="py-3.5 pr-6 text-right align-top tabular-nums text-obsidian">{varios}</td>
                       <td className="py-3.5 align-top leading-[1.5] text-charcoal">{cuando}</td>
                     </tr>
                   ))}
@@ -424,11 +429,11 @@ export function SaludoBuzonPage({ lang }: { lang: Lang }) {
             <p className="mt-4 text-base leading-[1.5] text-stone">
               {t.fuentes}{' '}
               <a href={FUENTE_TWILIO_LIMITE} rel="noopener noreferrer" className={ligaCls}>
-                Twilio, «What is the SMS character limit?»
+                {t.fuentesSms[0]}
               </a>
               {' · '}
               <a href={FUENTE_TWILIO_GSM} rel="noopener noreferrer" className={ligaCls}>
-                Twilio, «What is GSM-7 character encoding?»
+                {t.fuentesSms[1]}
               </a>
               .
             </p>
@@ -461,15 +466,19 @@ export function SaludoBuzonPage({ lang }: { lang: Lang }) {
             <p className="mt-4 text-base leading-[1.5] text-stone">
               {t.fuentes}{' '}
               <a href={FUENTE_CTIA} rel="noopener noreferrer" className={ligaCls}>
-                CTIA, Messaging Principles and Best Practices
+                {t.fuentesFaq[0]}
               </a>
               {' · '}
               <a href={FUENTE_HBR} rel="noopener noreferrer" className={ligaCls}>
-                Oldroyd, McElheran &amp; Elkington, «The Short Life of Online Sales Leads», Harvard Business Review (2011)
+                {t.fuentesFaq[1]}
               </a>
               {' · '}
               <a href={FUENTE_TWILIO_LIMITE} rel="noopener noreferrer" className={ligaCls}>
-                Twilio
+                {t.fuentesFaq[2]}
+              </a>
+              {' · '}
+              <a href={en ? FUENTE_APPLE_EN : FUENTE_APPLE_ES} rel="noopener noreferrer" className={ligaCls}>
+                {t.fuentesFaq[3]}
               </a>
               .
             </p>

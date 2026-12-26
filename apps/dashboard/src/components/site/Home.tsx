@@ -458,7 +458,8 @@ const SEGUIMIENTO_EJEMPLO = MUESTRA_SEGUIMIENTO.items.find((x) => x.idioma === '
 const RESENA_EJEMPLO = (MUESTRA_FICHA as { tipo: string; idioma?: string; estrellas?: number; resena?: string; respuesta?: string }[]).find(
   (x) => x.tipo === 'resena' && x.idioma === 'es' && (x.estrellas ?? 0) >= 4,
 );
-const BUZON_EJEMPLO: DatosBuzon = { negocio: 'Rivera Plumbing & HVAC', giro: 'plomeria', momento: 'ocupado', promesa: 'hora', orden: 'es', textoDeVuelta: true };
+const BUZON_EJEMPLO: DatosBuzon = { negocio: 'Rivera Plumbing & HVAC', giro: 'plomeria', momento: 'ocupado', promesa: 'hora', orden: 'es', textoDeVuelta: true,
+  dejar: { usted: 'su dirección y si el agua sigue saliendo', tu: 'tu dirección y si el agua sigue saliendo' } };
 const CITA_EJEMPLO: DatosRecordatorio = {
   negocio: 'Clínica Dental Sonrisa',
   giro: 'clinica',
