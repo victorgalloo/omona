@@ -1,27 +1,37 @@
+/* Aquí el encabezado es negro parejo: con el degradado del resto del sitio se leía el texto que pasa detrás. */
+.pagina.pagina > nav:global(.sticky)::before { background: #000; }
 /* Mapa por municipio. Celular: controles, mapa, renglón de lo elegido, leyenda y luego la ficha, en ese orden y sin
    encimarse. Desde 960 px: el mapa se queda fijo a la izquierda y la ficha corre a la derecha. */
 .todo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .mapa { min-width: 0; }
 .controles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.controles label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
-.controles :is(input, select) { width: 100%; padding: 0 12px; color: var(--estrella); text-overflow: ellipsis; }
-.elige select { appearance: none; padding-right: 32px; background: no-repeat right 12px center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.6'/%3E%3C/svg%3E"); }
+:is(.controles, .estado) label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+:is(.controles, .estado) :is(input, select) { width: 100%; padding: 0 12px; color: var(--estrella); text-overflow: ellipsis; }
+:is(.elige, .estado) select { appearance: none; padding-right: 32px; background: no-repeat right 12px center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.6'/%3E%3C/svg%3E"); }
 .buscar { position: relative; }
 .buscar ul { position: absolute; z-index: 5; top: 100%; left: 0; width: max(100%, 280px); max-width: calc(100vw - 2 * var(--margen-web)); max-height: 300px; overflow-y: auto; margin-top: 6px; border: 1px solid var(--control); border-radius: 4px; background: #000; }
 .buscar li { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.buscar li small { display: block; font-size: 14px; color: var(--tenue); }
+.buscar li[aria-disabled] { cursor: default; color: var(--tenue); }
 .buscar li[aria-selected='true'], .buscar li:hover { background: #23232c; }
-.lienzo { margin-top: 12px; }
-.lienzo svg { display: block; width: 100%; max-height: 62svh; overflow: visible; }
+.estado { margin-top: 12px; }
+.mide { margin-top: 14px; font-size: 16px; line-height: 1.35; }
+.lienzo { position: relative; margin-top: 10px; }
+.lienzo svg { display: block; width: 100%; max-height: 52svh; overflow: visible; }
+.lienzo svg[data-cerca] { overflow: hidden; }
+.cargando { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--tenue); }
+.cargando button { min-height: 44px; color: var(--estrella); text-decoration: underline; text-underline-offset: 4px; }
 .lienzo a { cursor: pointer; outline: none; }
-.lienzo a path { stroke: #000; stroke-width: 2.4; stroke-linejoin: round; }
-.marca path { fill: none; stroke: #fff; stroke-width: 6; stroke-linejoin: round; pointer-events: none; }
-.marca path[data-sombra] { stroke: #000; stroke-width: 14; }
-.marca path[data-encima] { stroke-width: 3; }
-.lienzo svg:has(a:focus-visible) .marca path:last-child { stroke-width: 9; }
-.nombres text { font-size: 44px; font-weight: 700; letter-spacing: 0.01em; fill: #fff; stroke: #000; stroke-width: 10; stroke-linejoin: round; paint-order: stroke; dominant-baseline: middle; pointer-events: none; }
+.lienzo :is(a, g[data-e]) path { stroke: #000; stroke-width: calc(1.6px * var(--raya) * var(--u)); stroke-linejoin: round; }
+.marca path { fill: none; stroke: #fff; stroke-width: calc(3px * var(--u)); stroke-linejoin: round; pointer-events: none; }
+.marca path[data-sombra] { stroke: #000; stroke-width: calc(7px * var(--u)); }
+.marca path[data-encima] { stroke-width: calc(2px * var(--u)); }
+.lienzo svg:has(a:focus-visible) .marca path:last-child { stroke-width: calc(5px * var(--u)); }
+.nombres text { font-size: calc(16px * var(--u)); font-weight: 700; letter-spacing: 0.01em; fill: #fff; stroke: #000; stroke-width: calc(4px * var(--u)); stroke-linejoin: round; paint-order: stroke; dominant-baseline: middle; pointer-events: none; }
 .nombres text:not([data-elegido]) { display: none; }
 .ahora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 19px; line-height: 1.35; }
 .ahora span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ahora button { min-height: 44px; padding: 0 0 0 12px; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .leyenda { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
 .leyenda ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--estrella); }
 .leyenda li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
@@ -48,12 +58,13 @@
 .nota { font-size: 15px; }
 .nota summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-weight: 400 !important; padding-block: 6px !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--tenue); }
 @media (min-width: 700px) {
-  .nombres text { font-size: 26px; stroke-width: 7; }
-  .nombres text:not([data-elegido]) { display: inline; font-size: 22px; font-weight: 400; }
+  .nombres text { font-size: calc(18px * var(--u)); stroke-width: calc(5px * var(--u)); }
+  .nombres text:not([data-elegido]) { display: inline; font-size: calc(15px * var(--u)); font-weight: 400; }
   .nombres text[data-visto] { font-weight: 700; }
 }
 @media (min-width: 960px) {
   .todo { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
+  .todo[data-solo] { grid-template-columns: minmax(0, 860px); }
   .mapa { position: sticky; top: 76px; }
   .lienzo svg { max-height: calc(100svh - 445px); min-height: 380px; }
 }
@@ -66,6 +77,15 @@
 .tabla :is(th:first-child, tbody th) { position: sticky; left: 0; min-width: 150px; max-width: 190px; background: #000; text-align: left; }
 .tabla tbody th { font-weight: 400; }
 .tabla tbody a { display: inline-block; padding: 4px 0; }
-.lista { columns: 2 150px; column-gap: 28px; margin-top: 12px; }
-.lista a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Los 32 estados, junto al mapa del país. */
+.estados li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+.estados li > :first-child { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 9px 0; }
+.estados li > :last-child { flex: none; text-align: right; }
+.estados a b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.estados small { font-size: 14px; color: var(--tenue); }
+.estados > p { margin-bottom: 10px; font-weight: 700; }
+.migas { font-size: 15px; }
+.migas a { display: inline-block; padding: 6px 0; }
+.ficha header .deEstado { margin-top: 2px; font-size: 18px; }
+.notas { display: grid; gap: 8px; margin-top: 16px; font-size: 15px; }
 .creditos > li { padding: 14px 0; border-top: 1px solid var(--linea); }

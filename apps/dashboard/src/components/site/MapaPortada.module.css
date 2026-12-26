@@ -1,11 +1,11 @@
 /* El mapa en la portada: sobre negro, sin foto. Su diseño es el de `MapaMunicipal.module.css`. */
 .seccion { position: relative; padding-block: 88px 64px; background: var(--negro); }
 .seccion[id] { scroll-margin-top: 0; }
-/* Lo que mide el mapa con su ficha: el dibujo crece con el ancho y lo demás no. */
-.hueco { min-height: calc(900px + 80vw); margin-top: 36px; }
+/* Lo que mide el mapa del país: el dibujo crece con el ancho y lo demás no. */
+.hueco { min-height: calc(332px + 67vw); margin-top: 36px; }
 .hueco[data-listo] { min-height: 0; }
+.volver { min-height: 44px; margin-bottom: 12px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hueco :is(h4, h5) { font-weight: 700; }
 .hueco h4 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; }
-@media (max-width: 375px) { .hueco { min-height: calc(960px + 80vw); } }
-@media (min-width: 600px) { .hueco { min-height: calc(790px + 80vw); } }
-@media (min-width: 960px) { .seccion { padding-block: 120px 96px; } .hueco { min-height: 640px; margin-top: 48px; } }
+@media (min-width: 600px) { .hueco { min-height: calc(290px + 66vw); } }
+@media (min-width: 960px) { .seccion { padding-block: 120px 96px; } .hueco { min-height: calc(309px + clamp(380px, 100svh - 445px, 582px)); margin-top: 48px; } }

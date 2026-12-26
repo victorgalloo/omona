@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getNotas, notaLanguages } from '@/lib/notas';
 import fuentesDatos from '../../data/datos-mx/fuentes.json';
-import { ruta } from '@/lib/mapaMunicipal';
+import { ruta, rutaEstado } from '@/lib/mapaCifras';
 import { ESTADOS } from '@/lib/mapaMunicipalDatos';
 
 /** Slugs de las fuentes de Datos MX en línea (data/datos-mx/fuentes.json, copia de /datos/v1/fuentes). */
@@ -641,6 +641,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
     { url: `${baseUrl}/datos/mapa`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
+    ...Object.values(ESTADOS).map((d) => ({ url: `${baseUrl}${rutaEstado(d.slug)}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...Object.values(ESTADOS).flatMap((d) => d.municipios.map((m) => ({ url: `${baseUrl}${ruta(d, m)}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 }))),
     ...['', ...FUENTES_DATOS.map((s) => `/${s}`)].map((s) => ({
       url: `${baseUrl}/datos/fuentes${s}`,

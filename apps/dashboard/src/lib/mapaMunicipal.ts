@@ -1,20 +1,35 @@
 /**
- * Mapa por municipio (/datos/mapa). Aquí viven los textos, las fuentes y las cuentas de pantalla; los datos de cada
- * estado están en data/mapa/<clave>.json (los arma construir.py y los coteja cotejar.py, fuera de la página).
- * Otro estado = otro JSON con la misma forma y un renglón en mapaMunicipalDatos.ts.
+ * Mapa por municipio (/datos/mapa). Aquí viven los textos, las fuentes y las cuentas de pantalla. Los datos están en data/mapa: un archivo por
+ * estado que se baja al abrirlo, `pais.json` (los 32 estados) e `indice.json` (nombres para el buscador). Los arma construir.py, los coteja
+ * cotejar.py y los pone poner.py, fuera de la página. Abrir otro estado = poner su archivo; no hay que tocar código.
  * `null` es «sin dato»: la fuente no lo trae. Nunca se dibuja ni se escribe como cero.
+ * `j`: municipios que se separaron y que el censo o la fuente todavía cuenta juntos; la tasa es de todos ellos (`fam`).
  */
-type Neg = { v: number; n: number; giros: [string, number][] };
-type Emp = { v: number; n: number; antes: number; sal: number };
-type Eco = { v: number; n: number; ue: number; sec?: string; secn?: number };
-type Rem = { v: number; n: number; antes: number };
-type Pbz = { v: number; n: number; ext: number; a15: number | null; a10: number | null };
-type Fed = { v: number; n: number; obra: number; fort: number };
-type Viv = { v: number; n: number; nueva: number; usada: number; mejora: number; otros: number };
-type Comunes = { n: string; pob: number; neg: Neg | null; emp: Emp | null; eco: Eco | null; rem: Rem | null; pbz: Pbz | null; fed: Fed | null; viv: Viv | null };
-export type Municipio = Comunes & { c: string; s: string; of?: string; seq: { v: number; d1: number } | null; d: string; x: number; y: number };
-export type Estado = Comunes & { seq: { sin: number; d0: number; d1: number } };
-export type Datos = { ent: string; slug: string; estado: Estado; alto: number; cortes: Record<string, number[]>; imssSuelto: [string, number][]; municipios: Municipio[] };
+type Neg = { v: number; n: number; giros: [string, number][]; j?: 1 };
+type Emp = { v: number; n: number; antes: number | null; sal: number | null; j?: 1 };
+type Eco = { v: number; n: number; ue: number; sec?: string; secn?: number; j?: 1 };
+type Rem = { v: number; n: number; antes: number; j?: 1 };
+type Pbz = { v: number; n: number; ext: number; a15: number | null; a10: number | null; j?: undefined };
+type Fed = { v: number; n: number; obra: number; fort: number; j?: 1 };
+type Viv = { v: number; n: number; nueva: number; usada: number; mejora: number; otros: number; j?: 1 };
+type Cifras = { neg: Neg | null; emp: Emp | null; eco: Eco | null; rem: Rem | null; pbz: Pbz | null; fed: Fed | null; viv: Viv | null };
+export type Municipio = Cifras & {
+  c: string; n: string; s: string; /** `null` si se creó después del Censo 2020. */ pob: number | null; /** Nombre oficial, si se muestra otro. */ of?: string;
+  /** Municipios de los que se separó. */ de?: string[]; fam?: string[]; /** Por qué falta un tema. */ nd?: Partial<Record<TemaId, string>>;
+  seq: { v: number; d1: number } | null; d: string; x: number; y: number;
+};
+export type Estado = Cifras & { n: string; pob: number; seq: { sin: number; d0: number; d1: number } };
+export type Datos = {
+  ent: string; slug: string; estado: Estado; alto: number; cortes: Record<string, number[]>; imssSuelto: [string, number][]; vivSuelto?: number;
+  /** Por qué falta un tema en todo el estado. */ notas?: Partial<Record<TemaId, string>>; municipios: Municipio[];
+};
+/** Lo que la página de un municipio lleva de su estado; el resto se baja aparte. */
+export type Marco = Pick<Datos, 'ent' | 'slug' | 'alto' | 'estado' | 'imssSuelto' | 'vivSuelto' | 'notas'> & { total: number };
+type Cifra = { v: number; n: number } | null;
+export type EstadoPais = Record<Exclude<TemaId, 'seq'>, Cifra> & { c: string; s: string; n: string; /** Cuántos municipios. */ m: number; pob: number; seq: { v: number; sin: number; d0: number; d1: number }; d: string; x: number; y: number };
+export type Pais = { alto: number; cortes: Record<string, number[]>; estados: EstadoPais[] };
+/** Nombres por estado para el buscador: [nombre, slug, nombre oficial si es otro]. */
+export type Indice = Record<string, [string, string, string?][]>;
 
 export type TemaId = 'neg' | 'emp' | 'eco' | 'rem' | 'pbz' | 'seq' | 'fed' | 'viv';
 export type Tema = {
@@ -61,9 +76,9 @@ export const TEMAS: Tema[] = [
     cambios: 'Redondeamos a un decimal.',
   },
   {
-    id: 'seq', clave: 'sequia', nombre: 'Sequía', medida: 'Situación en el Monitor de Sequía', periodo: '30 de noviembre de 2026',
+    id: 'seq', clave: 'sequia', nombre: 'Sequía', medida: 'Situación en el Monitor de Sequía', periodo: '15 de diciembre de 2026',
     institucion: 'Servicio Meteorológico Nacional (SMN), CONAGUA', producto: 'Monitor de Sequía en México', url: 'https://smn.conagua.gob.mx/es/climatologia/monitor-de-sequia/monitor-de-sequia-en-mexico',
-    terminos: 'https://smn.conagua.gob.mx/es/terminos-y-condiciones', consultado: '12 de diciembre de 2026',
+    terminos: 'https://smn.conagua.gob.mx/es/terminos-y-condiciones', consultado: '25 de diciembre de 2026',
     nota: '«Anormalmente seco» es un aviso, todavía no es sequía. El Monitor no mide el agua de las presas ni de los pozos.',
     cambios: 'Contamos en cuántos reportes de los últimos 12 meses hubo sequía.',
   },
@@ -71,7 +86,7 @@ export const TEMAS: Tema[] = [
     id: 'fed', clave: 'dinero-federal', nombre: 'Dinero federal', medida: 'Pesos por habitante de dos fondos federales', periodo: 'año 2025',
     institucion: 'Secretaría de Hacienda (SHCP)', producto: 'Transparencia Presupuestaria, recursos federales transferidos 2025, informe definitivo', url: 'https://www.transparenciapresupuestaria.gob.mx/Datos-Abiertos', terminos: 'https://www.transparenciapresupuestaria.gob.mx/Datos-Abiertos', consultado: '11 de diciembre de 2026',
     aviso: 'Es lo que el estado le pagó al municipio de dos fondos: FAISMUN y FORTAMUN.',
-    nota: 'Elegimos estos dos porque llegan a todos los municipios y se pueden comparar. No es todo el dinero federal: faltan las participaciones y los apoyos directos a personas, como pensiones y becas. Son pesos de 2025 y no dicen en qué se gastó.',
+    nota: 'Elegimos estos dos porque llegan a todos los municipios y se pueden comparar. No es todo el dinero federal: faltan las participaciones y los apoyos directos a personas, como pensiones y becas. Son pesos de 2025 y no dicen en qué se gastó. Solo entran los estados donde lo que reportaron cuadra con lo que Hacienda les pagó.',
     cambios: 'Sumamos los dos fondos una sola vez y dividimos entre la población.',
   },
   {
@@ -82,43 +97,6 @@ export const TEMAS: Tema[] = [
   },
 ];
 export const BASES = [
-  { nombre: 'Población', institucion: 'INEGI', producto: 'Censo de Población y Vivienda 2020', periodo: 'marzo de 2020', url: 'https://www.inegi.org.mx/programas/ccpv/2020/', terminos: INEGI, cambios: 'Con esta población calculamos las cifras por habitante.' },
-  { nombre: 'Límites del mapa', institucion: 'INEGI', producto: 'Marco Geoestadístico', periodo: 'diciembre de 2025', url: 'https://www.inegi.org.mx/temas/mg/', terminos: INEGI, cambios: 'Simplificamos el contorno para que el mapa pese poco. No sirve para deslindar terrenos.' },
+  { nombre: 'Población', institucion: 'INEGI', producto: 'Censo de Población y Vivienda 2020', periodo: 'marzo de 2020', url: 'https://www.inegi.org.mx/programas/ccpv/2020/', terminos: INEGI, cambios: 'Con esta población calculamos las cifras por habitante. Si un municipio se separó de otro y el censo o la fuente los cuenta juntos, la cifra se calcula junta y la ficha lo dice.' },
+  { nombre: 'Límites del mapa', institucion: 'INEGI', producto: 'Marco Geoestadístico', periodo: 'diciembre de 2025', url: 'https://www.inegi.org.mx/temas/mg/', terminos: INEGI, cambios: 'Simplificamos el contorno para que el mapa pese poco. No sirve para deslindar terrenos. Las islas lejanas, como Guadalupe y las Revillagigedo, no se dibujan.' },
 ];
-
-export const num = (v: number, d = 0) => v.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
-export const SEQUIA = ['Sin sequía', 'Anormalmente seco', 'Sequía moderada', 'Sequía severa', 'Sequía extrema', 'Sequía excepcional'];
-export const ruta = (d: Pick<Datos, 'slug'>, m: Pick<Municipio, 's'>) => `/datos/mapa/${d.slug}/${m.s}`;
-export const INICIAL: Record<string, string> = { guanajuato: 'leon' };
-
-const POR = { neg: 'por cada mil', emp: 'por cada 100', eco: 'por cada 100', viv: 'por cada 10 mil' };
-/** El valor que pinta el mapa, con su unidad. */
-export function valor(t: TemaId, v: number): string {
-  if (t === 'seq') return SEQUIA[v + 1];
-  if (t === 'pbz') return `${num(v, 1)} %`;
-  if (t === 'rem') return `${num(v)} dólares`; // por habitante: lo dice la leyenda
-  if (t === 'fed') return `$${num(v)}`;
-  return `${num(v, 1)} ${POR[t]}`;
-}
-export const valorDe = (m: Comunes & { seq: unknown }, t: TemaId) => (m[t] as { v: number } | null)?.v ?? null;
-/** 0 a 4, de menos a más; -1 es «sin dato». */
-export function clase(d: Datos, m: Municipio, t: TemaId): number {
-  const v = valorDe(m, t);
-  if (v === null) return -1;
-  return t === 'seq' ? Math.min(v + 1, 4) : d.cortes[t].filter((c) => v >= c).length;
-}
-/** Los renglones de la leyenda, de menos a más. En sequía solo salen los que hay, más el primero que sí es sequía. */
-export function leyenda(d: Datos, t: TemaId): { clase: number; texto: string }[] {
-  if (t === 'seq') {
-    const max = Math.max(1, ...d.municipios.map((m) => m.seq?.v ?? -1));
-    return SEQUIA.slice(0, max + 2).map((texto, i) => ({ clase: Math.min(i, 4), texto }));
-  }
-  const c = d.cortes[t], dec = c.some((x) => x % 1) ? 1 : 0, f = (x: number) => `${t === 'fed' ? '$' : ''}${num(x, dec)}${t === 'pbz' ? ' %' : ''}`;
-  return [...c, null].map((x, i) => ({ clase: i, texto: i === 0 ? `Menos de ${f(c[0])}` : x === null ? `${f(c[i - 1])} o más` : `${f(c[i - 1])} a ${f(x)}` }));
-}
-export const nombreCompleto = (d: Datos, m: Municipio) => `${m.n}, ${d.estado.n}`;
-export const tituloDe = (d: Datos, m: Municipio) => `${nombreCompleto(d, m)}: datos oficiales`;
-export function descripcionDe(m: Municipio) {
-  const p = [m.neg && `${num(m.neg.n)} negocios y locales (nov 2026)`, m.emp && `${num(m.emp.n)} empleos en el IMSS (nov 2026)`, m.pbz && `${num(m.pbz.v, 1)} % en pobreza (2020)`].filter(Boolean);
-  return `${m.n}: ${p.join(', ')} y más, con fuente y fecha.`;
-}

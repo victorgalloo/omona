@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { MapaPagina, mapaMetadata } from '@/components/site/MapaPagina';
+import { MunicipioPagina, metadataMunicipio } from '@/components/site/MapaPaginas';
 import { ESTADOS } from '@/lib/mapaMunicipalDatos';
 
 type P = { params: { estado: string; municipio: string } };
@@ -10,10 +10,10 @@ const busca = ({ params: p }: P) => { const d = ESTADOS[p.estado], m = d?.munici
 
 export function generateMetadata(p: P) {
   const x = busca(p);
-  return x ? mapaMetadata(x.d, x.m) : {};
+  return x ? metadataMunicipio(x.d, x.m) : {};
 }
 export default function Page(p: P) {
   const x = busca(p);
   if (!x) notFound();
-  return <MapaPagina d={x.d} m={x.m} />;
+  return <MunicipioPagina d={x.d} m={x.m} />;
 }
