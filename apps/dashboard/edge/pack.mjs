@@ -27,7 +27,7 @@ for(const name of tracked){
  if(fs.lstatSync(name).isSymbolicLink()||!/^public\/(?:\.well-known\/|(?:blog|casos|cursos|datos|deck|equipo|images|logos|marca|portada|showroom|victor|video)\/|[a-f0-9]{32}\.txt$|favicon\.ico$|logo-mark|og-image\.png$)/.test(name))throw Error(name);
  if(name.startsWith('public/.well-known/agent-skills/'))continue;
  const path=name.slice(6);if(!/\.(?:jpg|jpeg|webp|avif|png|svg|ico|txt|pdf|csv|mp4|webm|md|gif|woff2|vtt|srt)$/i.test(path)&&path!=='/.well-known/mcp-registry-auth')throw Error(path);
- save(path,fs.readFileSync(name),require('next/dist/compiled/send').mime.lookup(name)||'text/plain');
+ save(path,fs.readFileSync(name),name.endsWith('.avif')?'image/avif':require('next/dist/compiled/send').mime.lookup(name)||'text/plain');
 }
 for(const f of walk('.next/static')){
  if(!/\.(?:js|css|woff2?|ttf|otf|png|jpg|webp|svg|avif)$/.test(f)||/\/app\/(?:\(dashboard\)|\(auth\)|auth|onboarding|datos\/(?:empresa|listas|buscar)|en\/data\/buscar)\//.test(f))continue;
