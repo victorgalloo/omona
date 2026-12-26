@@ -20,7 +20,7 @@ export function Placa({ clave, alto, caja = cajaDe(alto), arriba, children }: { 
   const W = 1012 + SALE.izq + SALE.der, H = alto + 12 + SALE.arr + SALE.aba, pct = (v: number) => `${Math.round(1e4 * v) / 100}%`, prop = 1012 / (alto + 12);
   useEffect(() => { if (img.current?.complete && img.current.naturalWidth) setLista(true); }, []);
   const mide = (v: string) => `calc(${v} * ${Math.round((1000 * cerca * parte * W) / 1012) / 1000})`;
-  const tope = alto > 850 ? 31 : 49;
+  const tope = alto > 850 ? 30 : 45;
   const sizes = `(min-width: 960px) ${mide(`min(48vw, max(360px, 100vh - 490px) * ${Math.round(1000 * prop) / 1000})`)}, ${mide(`min(100vw - 40px, ${tope}vh * ${Math.round(1000 * prop) / 1000})`)}`;
   const liga = (a: number, f: string) => `/images/mapa/${clave}-${a}.${f}`;
   return (

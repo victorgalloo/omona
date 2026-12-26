@@ -15,11 +15,11 @@
 .buscar li[aria-disabled] { cursor: default; color: var(--tenue); }
 .buscar li[aria-selected='true'], .buscar li:hover { background: #23232c; }
 .estado { margin-top: 12px; }
-.mide { margin-top: 14px; font-size: 16px; line-height: 1.35; }
+.mide { margin-top: 10px; font-size: 16px; line-height: 1.35; }
 .lienzo { position: relative; margin-top: 10px; }
 /* La placa mide justo lo que el dibujo: así el trazo, la imagen de la luz y los nombres caen en el mismo lugar a cualquier ancho. */
-.placa { --tope: 49svh; position: relative; width: min(100%, calc(var(--tope) * var(--prop))); margin-inline: auto; aspect-ratio: var(--prop); margin-bottom: 18px; }
-.placa[data-alta] { --tope: 31svh; }
+.placa { --tope: 45svh; position: relative; width: min(100%, calc(var(--tope) * var(--prop))); margin-inline: auto; aspect-ratio: var(--prop); margin-bottom: 10px; }
+.placa[data-alta] { --tope: 30svh; }
 .placa[data-cerca] { overflow: hidden; }
 .placa svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 .placa .arriba { pointer-events: none; }
@@ -45,13 +45,16 @@
 .cargando { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--tenue); }
 .cargando button { min-height: 44px; color: var(--estrella); text-decoration: underline; text-underline-offset: 4px; }
 .lienzo a { cursor: pointer; outline: none; }
-.lienzo :is(a, g[data-e]) path { stroke: #000; stroke-width: calc(1.6px * var(--raya) * var(--u)); stroke-linejoin: round; }
+/* La raya del mapa plano deja ver el color por debajo: en una franja angosta (la frontera de Tamaulipas) una raya negra se la comía.
+   Con la imagen de la luz no hace falta: la junta viene en ella. */
+.lienzo :is(a, g[data-e]) path { stroke: rgb(0 0 0 / 0.45); stroke-width: calc(1.1px * var(--raya) * var(--u)); stroke-linejoin: round; }
+.placa[data-luz] :is(a, g[data-e]) path { stroke: none; }
 .nombres text { font-size: calc(16px * var(--u)); font-weight: 700; letter-spacing: 0.01em; fill: #fff; stroke: #000; stroke-width: calc(4px * var(--u)); stroke-linejoin: round; paint-order: stroke; dominant-baseline: middle; pointer-events: none; }
 .nombres text:not([data-elegido]) { display: none; }
 .ahora { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 19px; line-height: 1.35; }
 .ahora span { font-weight: 700; font-variant-numeric: tabular-nums; }
 .ahora button { margin-left: auto; min-height: 44px; padding: 0 0 0 12px; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.leyenda { min-height: 78px; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
+.leyenda { min-height: 102px; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
 .leyenda ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--estrella); }
 .leyenda li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
 .leyenda i { width: 20px; height: 14px; border: 1px solid var(--control); }
@@ -77,11 +80,14 @@
 .nota { font-size: 15px; }
 .nota summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-weight: 400 !important; padding-block: 6px !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--tenue); }
 @media (min-width: 700px) {
+  .leyenda { min-height: 78px; }
   .nombres text { font-size: calc(18px * var(--u)); stroke-width: calc(5px * var(--u)); }
   .nombres text:not([data-elegido]) { display: inline; font-size: calc(15px * var(--u)); font-weight: 400; }
   .nombres text[data-visto] { font-weight: 700; }
 }
 @media (min-width: 960px) {
+  .mide { margin-top: 14px; }
+  .placa { margin-bottom: 18px; }
   .todo { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
   .todo[data-solo] { grid-template-columns: minmax(0, 860px); }
   .mapa { position: sticky; top: 76px; }
