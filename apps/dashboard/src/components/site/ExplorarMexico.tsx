@@ -43,7 +43,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Buscador />
         {!portada && (
           <p className="mt-6 text-base">
-            ¿Buscas datos de un lugar? <a className="liga" href="/datos/mapa">Mira cómo está tu municipio</a>. Empezamos con Guanajuato.
+            ¿Buscas datos de un lugar? <a className="liga" href="/datos/mapa">Mira cómo está tu municipio</a>.
           </p>
         )}
         <Establecimientos />

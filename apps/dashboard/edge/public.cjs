@@ -4,6 +4,7 @@ module.exports = function publish({save, json}) {
   const text = (k, s, type = 'text/plain') => save(k, Buffer.from(s), type + '; charset=utf-8');
   const info = 'Consulta empresarial parcial por RFC o razón social. Verifica la fuente, licencia y corte de cada hecho. Figurar en un padrón histórico no acredita un contrato ni vigencia actual. El catálogo es de metadatos.';
   const catalog = root + '/datos/v1/fuentes';
+  const abiertos = Object.values(require('../data/mapa/indice.json')), mapa = `${abiertos.reduce((n, x) => n + x.length, 0)} municipios de ${abiertos.length === 32 ? 'los 32 estados' : abiertos.length + ' estados, por ahora'}`;
   const docs = `# Omona · Datos MX
 ${info}
 ${require('./privado/api.mjs').documentar({info:{},paths:{}})}
@@ -14,7 +15,7 @@ ${require('./privado/api.mjs').documentar({info:{},paths:{}})}
   text('/datos/llms.txt', docs);
   for (const path of ['/llms.txt','/llms-full.txt']) text(path, docs + `
 - [Omona](${root}/)
-- [Mapa por municipio](${root}/datos/mapa): los 46 municipios de Guanajuato, por ahora. Negocios, empleo formal, personas ocupadas, remesas, pobreza, sequía, dos fondos federales y vivienda, cada dato con periodo, institución y liga oficial. Una página por municipio, por ejemplo ${root}/datos/mapa/guanajuato/leon. Lo que la fuente no trae dice «sin dato».
+- [Mapa por municipio](${root}/datos/mapa): ${mapa}. Negocios, empleo formal, personas ocupadas, remesas, pobreza, sequía, dos fondos federales y vivienda, cada dato con periodo, institución y liga oficial. Una página por municipio, por ejemplo ${root}/datos/mapa/guanajuato/leon. Lo que la fuente no trae dice «sin dato».
 - [Blog](${root}/blog)
 - [Seguridad](${root}/seguridad)
 - [Mapa del sitio](${root}/sitemap.xml)
