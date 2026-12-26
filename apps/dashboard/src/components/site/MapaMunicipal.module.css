@@ -17,22 +17,41 @@
 .estado { margin-top: 12px; }
 .mide { margin-top: 14px; font-size: 16px; line-height: 1.35; }
 .lienzo { position: relative; margin-top: 10px; }
-.lienzo svg { display: block; width: 100%; max-height: 49svh; overflow: visible; }
-.lienzo svg[data-cerca] { overflow: hidden; }
+/* La placa mide justo lo que el dibujo: así el trazo, la imagen de la luz y los nombres caen en el mismo lugar a cualquier ancho. */
+.placa { --tope: 49svh; position: relative; width: min(100%, calc(var(--tope) * var(--prop))); margin-inline: auto; aspect-ratio: var(--prop); margin-bottom: 18px; }
+.placa[data-alta] { --tope: 31svh; }
+.placa[data-cerca] { overflow: hidden; }
+.placa svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.placa .arriba { pointer-events: none; }
+.luz { position: absolute; max-width: none; opacity: 0; pointer-events: none; user-select: none; }
+.placa[data-luz] .luz { opacity: 1; transition: opacity 0.35s ease-out; }
+/* Los cinco tonos, de menos a más: --cN pinta el bloque y --lN la leyenda. Sin la imagen de la luz van los planos; con ella, el color de abajo
+   está compensado y la leyenda lleva el tono que resulta en el mapa, medido en las 33 vistas (render/medidas.json). */
+.mapa { --c0: #25307a; --c1: #3f52c6; --c2: #6a80ea; --c3: #a3b5f8; --c4: #e6ecff; --l0: var(--c0); --l1: var(--c1); --l2: var(--c2); --l3: var(--c3); --l4: var(--c4); }
+.mapa:has([data-luz]) { --c0: #1d2a63; --c1: #2d43bd; --c2: #5f78e4; --c3: #a2b2f3; --c4: #e7eaf8; --l0: #212e6b; --l1: #3045bf; --l2: #5e77e3; --l3: #9dadf1; --l4: #dee1f6; }
+@media (scripting: none) { .mapa { --c0: #1d2a63; --c1: #2d43bd; --c2: #5f78e4; --c3: #a2b2f3; --c4: #e7eaf8; --l0: #212e6b; --l1: #3045bf; --l2: #5e77e3; --l3: #9dadf1; --l4: #dee1f6; } .placa .luz { opacity: 1; } }
+.mapa path[data-c='0'] { fill: var(--c0); } .mapa path[data-c='1'] { fill: var(--c1); } .mapa path[data-c='2'] { fill: var(--c2); } .mapa path[data-c='3'] { fill: var(--c3); } .mapa path[data-c='4'] { fill: var(--c4); }
+.leyenda i[data-c='0'] { background: var(--l0); } .leyenda i[data-c='1'] { background: var(--l1); } .leyenda i[data-c='2'] { background: var(--l2); } .leyenda i[data-c='3'] { background: var(--l3); } .leyenda i[data-c='4'] { background: var(--l4); }
+/* Lo elegido o lo que está bajo el cursor se levanta un poco de la placa. */
+.alzado { filter: drop-shadow(0 calc(2px * var(--u)) calc(5px * var(--u)) #3a48ff); }
+.alzado path { stroke-linejoin: round; }
+.alzado path[data-base] { fill: #0b1150; stroke: #000; stroke-width: calc(3.4px * var(--u)); }
+.alzado > g { transform: translateY(calc(-3px * var(--u))); animation: alza 0.18s ease-out; }
+.alzado path[data-filo] { stroke: #cfd8ff; stroke-width: calc(1.4px * var(--u)); }
+.alzado[data-elegido] path[data-filo] { stroke: #fff; stroke-width: calc(1.9px * var(--u)); }
+.placa:has(a:focus-visible) .alzado:not([data-elegido] ~ *) path[data-filo] { stroke: #fff; stroke-width: calc(4.5px * var(--u)); }
+@keyframes alza { from { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .alzado > g { animation: none; } .placa[data-luz] .luz { transition: none; } }
 .cargando { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--tenue); }
 .cargando button { min-height: 44px; color: var(--estrella); text-decoration: underline; text-underline-offset: 4px; }
 .lienzo a { cursor: pointer; outline: none; }
 .lienzo :is(a, g[data-e]) path { stroke: #000; stroke-width: calc(1.6px * var(--raya) * var(--u)); stroke-linejoin: round; }
-.marca path { fill: none; stroke: #fff; stroke-width: calc(3px * var(--u)); stroke-linejoin: round; pointer-events: none; }
-.marca path[data-sombra] { stroke: #000; stroke-width: calc(7px * var(--u)); }
-.marca path[data-encima] { stroke-width: calc(2px * var(--u)); }
-.lienzo svg:has(a:focus-visible) .marca path:last-child { stroke-width: calc(5px * var(--u)); }
 .nombres text { font-size: calc(16px * var(--u)); font-weight: 700; letter-spacing: 0.01em; fill: #fff; stroke: #000; stroke-width: calc(4px * var(--u)); stroke-linejoin: round; paint-order: stroke; dominant-baseline: middle; pointer-events: none; }
 .nombres text:not([data-elegido]) { display: none; }
-.ahora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 19px; line-height: 1.35; }
+.ahora { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 19px; line-height: 1.35; }
 .ahora span { font-weight: 700; font-variant-numeric: tabular-nums; }
 .ahora button { margin-left: auto; min-height: 44px; padding: 0 0 0 12px; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.leyenda { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
+.leyenda { min-height: 78px; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tenue); }
 .leyenda ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--estrella); }
 .leyenda li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
 .leyenda i { width: 20px; height: 14px; border: 1px solid var(--control); }
@@ -66,7 +85,7 @@
   .todo { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: start; }
   .todo[data-solo] { grid-template-columns: minmax(0, 860px); }
   .mapa { position: sticky; top: 76px; }
-  .lienzo svg { max-height: calc(100svh - 445px); min-height: 380px; }
+  .placa, .placa[data-alta] { --tope: max(360px, calc(100svh - 490px)); }
 }
 /* Las ligas a un título lo dejan debajo del encabezado, no detrás. */
 .pagina :is(h2, section)[id] { scroll-margin-top: 80px; }

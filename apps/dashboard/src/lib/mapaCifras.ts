@@ -45,6 +45,7 @@ export function celda(m: { [K in Exclude<TemaId, 'seq'>]: { v: number; n: number
 
 /** De menos a más en un solo tono, de oscuro a claro: se distingue sin ver colores. */
 export const COLOR = ['#25307a', '#3f52c6', '#6a80ea', '#a3b5f8', '#e6ecff'];
+/* Sobre el mapa va un render de Blender con la luz (metal satinado); los tonos con esa luz, y los de la leyenda, están en MapaMunicipal.module.css. */
 /** Con menos de cinco grupos, los que hay se reparten en toda la escala. */
 const tono = (i: number, cortes: number) => (cortes ? Math.round((i * 4) / cortes) : 2);
 const grupo = (c: number[], v: number) => tono(c.filter((x) => v >= x).length, c.length);

@@ -4,6 +4,7 @@ import { TEMAS, type Pais, type TemaId } from '@/lib/mapaMunicipal';
 import { COLOR, RAIZ, clasePais, leyendaPais, medidaPais, rutaEstado, valorPais, voz } from '@/lib/mapaCifras';
 import { MapaBuscar, type Hallado } from './MapaBuscar';
 import { Elige, Leyenda, Mide, SinDatoTrama, conTema, temaDeLiga, useEscala } from './MapaEstado';
+import { Alzado, Placa, Satin, cajaDe } from './MapaPlaca';
 import s from './MapaMunicipal.module.css';
 
 /** El país: se elige un estado (en el mapa, en la lista o en la caja) o se busca un municipio. En la portada el estado abre ahí mismo (`alEstado`). */
@@ -41,16 +42,19 @@ export function MapaPais({ pais, abiertos, tema: tema0 = 'neg', enPortada, alEst
         </div>
         <Mide medida={medidaPais(t)} />
         <div className={s.lienzo}>
-          <svg ref={svg} viewBox={`-6 -6 1012 ${pais.alto + 12}`} role="group" data-mapa="pais" aria-label={`Mapa de México por estado. ${medidaPais(t)}.`} onPointerLeave={() => setEncima(null)} style={{ '--u': u, '--raya': 0.8 } as React.CSSProperties}>
+          <Placa clave="00" alto={pais.alto} arriba={visto && (
+            <svg className={s.arriba} viewBox={cajaDe(pais.alto).join(' ')} aria-hidden="true" style={{ '--u': u } as React.CSSProperties}><Satin /><Alzado key={visto.c} d={visto.d} clase={clasePais(pais, visto, tema)} /></svg>
+          )}>
+          <svg ref={svg} viewBox={cajaDe(pais.alto).join(' ')} role="group" data-mapa="pais" aria-label={`Mapa de México por estado. ${medidaPais(t)}.`} onPointerLeave={() => setEncima(null)} style={{ '--u': u, '--raya': 0.8 } as React.CSSProperties}>
             <SinDatoTrama />
             {pais.estados.map((e) => {
-              const c = clasePais(pais, e, tema), pieza = <path d={e.d} fill={c < 0 ? 'url(#sin-dato)' : COLOR[c]} />;
+              const c = clasePais(pais, e, tema), pieza = <path d={e.d} data-c={c} fill={c < 0 ? 'url(#sin-dato)' : COLOR[c]} />;
               return abre(e.c)
                 ? <a key={e.c} data-e={e.c} aria-label={`${e.n}: ${valorPais(e, tema)}. Abrir`} {...liga(e)}>{pieza}</a>
                 : <g key={e.c} data-e={e.c} data-pronto="" role="img" aria-label={`${e.n}: ${valorPais(e, tema)}. Pronto`} onPointerEnter={() => setEncima(e.c)}>{pieza}</g>;
             })}
-            {visto && <g className={s.marca} aria-hidden="true"><path d={visto.d} data-sombra="" /><path d={visto.d} /></g>}
           </svg>
+          </Placa>
         </div>
         <div className={s.ahora}>
           <p><b>{visto ? visto.n : 'Toca un estado para abrirlo'}</b> {visto && <span>{valorPais(visto, tema)}</span>}</p>

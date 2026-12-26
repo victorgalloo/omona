@@ -4,6 +4,7 @@ import { TEMAS, type Datos, type EstadoPais, type Marco, type Municipio, type Te
 import { COLOR, RAIZ, cargaEstado, clase, leyenda, mayus, ruta, rutaEstado, tituloDe, tituloEstado, valor, valorDe, voz } from '@/lib/mapaCifras';
 import { MapaBuscar, type Hallado } from './MapaBuscar';
 import { Habitantes, Temas } from './MapaFicha';
+import { Alzado, Placa, Satin, cajaDe, type Caja } from './MapaPlaca';
 import s from './MapaMunicipal.module.css';
 
 export const SinDatoTrama = () => (
@@ -25,7 +26,7 @@ export const Leyenda = ({ renglones, sin, periodo, nota }: { renglones: { clase:
   <div className={s.leyenda}>
     <p>{mayus(periodo)}.{nota && ` ${nota}`}</p>
     <ul>
-      {renglones.map((x) => <li key={x.texto}><i style={{ background: COLOR[x.clase] }} />{x.texto}</li>)}
+      {renglones.map((x) => <li key={x.texto}><i data-c={x.clase} />{x.texto}</li>)}
       {sin && <li><i data-sin="" />Sin dato</li>}
     </ul>
   </div>
@@ -46,11 +47,26 @@ export function useEscala(svg: React.RefObject<SVGSVGElement>, alto: number) {
   return u;
 }
 
-type Caja = [x: number, y: number, w: number, h: number];
+/** Alto y ancho de un trazo, del texto mismo: `M x y l dx dy …`. */
+function orillas(d: string): [x0: number, y0: number, x1: number, y1: number] {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const t of d.split('z')) {
+    const v = t.match(/-?(?:\d+\.?\d*|\.\d+)/g)?.map(Number) ?? [];
+    for (let i = 0, x = 0, y = 0; i + 1 < v.length; i += 2) { x += v[i]; y += v[i + 1]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  }
+  return [x0, y0, x1, y1];
+}
+/** A qué altura va el nombre: al centro si cabe dentro del municipio; si lo taparía, arriba de él (o abajo, si arriba ya no hay mapa). */
+function alturaDe(x: Municipio, c: Caja, letra: number) {
+  if (!x.d) return x.y;
+  const [x0, y0, x1, y1] = orillas(x.d);
+  if (x1 - x0 > x.n.length * letra * 0.62 && y1 - y0 > letra * 2.6) return x.y;
+  return y0 - letra * 1.15 > c[1] ? y0 - letra * 0.95 : y1 + letra * 1.1;
+}
 /** Nombres que caben: primero el elegido, luego los de más gente, y ninguno encima de otro. */
 function letreros(d: Datos, m: Municipio, c: Caja, letra: number): Municipio[] {
   const ancho = (x: Municipio, f: number) => x.n.length * f * 0.56, ancla = (x: Municipio) => anclaDe(x, c);
-  const rect = (x: Municipio, f: number) => { const w = ancho(x, f), a = ancla(x), x0 = a === 'start' ? x.x : a === 'end' ? x.x - w : x.x - w / 2; return [x0, x.y - f * 0.8, x0 + w, x.y + f * 0.8]; };
+  const rect = (x: Municipio, f: number) => { const w = ancho(x, f), a = ancla(x), y = x === m ? alturaDe(x, c, f) : x.y, x0 = a === 'start' ? x.x : a === 'end' ? x.x - w : x.x - w / 2; return [x0, y - f * 0.8, x0 + w, y + f * 0.8]; };
   const puestos = [rect(m, letra * 1.2)], sale: Municipio[] = [];
   for (const x of [...d.municipios].sort((a, b) => (b.pob ?? 0) - (a.pob ?? 0)).slice(0, 60)) {
     if (sale.length >= 10) break;
@@ -75,7 +91,7 @@ const Piezas = memo(function Piezas({ d, tema, sel, elegir, encima }: { d: Datos
             onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); elegir(x); }}
             onPointerEnter={(e) => { if (e.pointerType === 'mouse') encima(x.s); }}
           >
-            <path d={x.d} fill={c < 0 ? 'url(#sin-dato)' : COLOR[c]} />
+            <path d={x.d} data-c={c} fill={c < 0 ? 'url(#sin-dato)' : COLOR[c]} />
           </a>
         );
       })}
@@ -157,12 +173,13 @@ export function MapaEstado({ marco, inicial, estados, titular, tema: tema0 = 'ne
   const puedeCerca = marco.total >= 50, zoom = cerca && puedeCerca && d ? Math.min(0.6, 5 / Math.sqrt(marco.total)) : 1;
   const caja = useMemo<Caja>(() => {
     const W = 1012, H = marco.alto + 12;
-    if (zoom === 1) return [-6, -6, W, H];
+    if (zoom === 1) return cajaDe(marco.alto);
+    // sin redondear el tamaño: la imagen de la luz lleva el mismo encuadre y debe caer exacta
     const w = W * zoom, h = H * zoom, entre = (v: number, a: number, b: number) => Math.round(Math.max(a, Math.min(v, b)));
-    return [entre(m.x - w / 2, -6, W - 6 - w), entre(m.y - h / 2, -6, H - 6 - h), Math.round(w), Math.round(h)];
+    return [entre(m.x - w / 2, -6, W - 6 - w), entre(m.y - h / 2, -6, H - 6 - h), w, h];
   }, [zoom, m, marco.alto]);
   const u = useEscala(svg, marco.alto) * zoom, nombres = useMemo(() => (d ? letreros(d, m, caja, 15 * u) : []), [d, m, caja, u]);
-  const texto = (x: Municipio, extra?: object) => <text key={x.c} x={x.x} y={x.y} textAnchor={anclaDe(x, caja)} {...extra}>{x.n}</text>;
+  const texto = (x: Municipio, extra?: object) => <text key={x.c} x={x.x} y={extra ? alturaDe(x, caja, 17 * u) : x.y} textAnchor={anclaDe(x, caja)} {...extra}>{x.n}</text>;
 
   return (
     <div className={s.todo}>
@@ -173,33 +190,33 @@ export function MapaEstado({ marco, inicial, estados, titular, tema: tema0 = 'ne
         </div>
         <Mide medida={t.medida} />
         <div className={s.lienzo}>
-          <svg
-            ref={svg} data-cerca={zoom < 1 ? '' : undefined} viewBox={caja.join(' ')} role="group" data-mapa={d ? marco.slug : undefined} aria-busy={!d} aria-label={`Mapa de ${marco.estado.n} por ${V.uno}. ${t.medida}. Usa las flechas para cambiar de ${V.uno}.`} onKeyDown={flecha} onPointerLeave={() => setEncima(null)}
-            style={{ '--u': u, '--raya': Math.max(0.25, Math.min(1, Math.sqrt(46 / marco.total))) } as React.CSSProperties}
-          >
-            <SinDatoTrama />
-            {d && (
-              <>
-                <Piezas d={d} tema={tema} sel={m.s} elegir={elegir} encima={setEncima} />
-                <g className={s.marca} aria-hidden="true">
-                  {visto && visto !== m && <path d={visto.d} data-encima="" />}
-                  <path d={m.d} data-sombra="" /><path d={m.d} />
-                </g>
-                <g className={s.nombres} aria-hidden="true">
-                  {nombres.filter((x) => x !== visto).map((x) => texto(x))}
-                  {visto && visto !== m && texto(visto, { 'data-visto': '' })}
-                  {texto(m, { 'data-elegido': '' })}
-                </g>
-              </>
-            )}
-          </svg>
+          <Placa clave={marco.ent} alto={marco.alto} caja={caja} arriba={d && (
+            <svg className={s.arriba} viewBox={caja.join(' ')} aria-hidden="true" style={{ '--u': u } as React.CSSProperties}>
+              <Satin />
+              <Alzado key={`e${m.s}`} d={m.d} clase={clase(d, m, tema)} elegido />
+              {visto && visto !== m && <Alzado key={visto.s} d={visto.d} clase={clase(d, visto, tema)} />}
+              <g className={s.nombres}>
+                {nombres.filter((x) => x !== visto).map((x) => texto(x))}
+                {visto && visto !== m && texto(visto, { 'data-visto': '' })}
+                {texto(m, { 'data-elegido': '' })}
+              </g>
+            </svg>
+          )}>
+            <svg
+              ref={svg} viewBox={caja.join(' ')} role="group" data-mapa={d ? marco.slug : undefined} aria-busy={!d} aria-label={`Mapa de ${marco.estado.n} por ${V.uno}. ${t.medida}. Usa las flechas para cambiar de ${V.uno}.`} onKeyDown={flecha} onPointerLeave={() => setEncima(null)}
+              style={{ '--u': u, '--raya': Math.max(0.25, Math.min(1, Math.sqrt(46 / marco.total))) } as React.CSSProperties}
+            >
+              <SinDatoTrama />
+              {d && <Piezas d={d} tema={tema} sel={m.s} elegir={elegir} encima={setEncima} />}
+            </svg>
+          </Placa>
           {!d && <p className={s.cargando} role="status">{falla ? <>No se pudo cargar el mapa. <button type="button" onClick={baja}>Intentar otra vez</button></> : 'Cargando el mapa…'}</p>}
         </div>
         <div className={s.ahora}>
           <p aria-live="polite"><b>{ahora.n}</b> <span>{valor(ahora, tema) ?? 'Sin dato'}</span></p>
           {puedeCerca && <button type="button" aria-pressed={cerca} onClick={() => setCerca(!cerca)}>{cerca ? 'Ver todo' : 'Acercar'}</button>}
         </div>
-        {d && <Leyenda renglones={leyenda(d, tema)} sin={d.municipios.some((x) => valorDe(x, tema) === null)} periodo={t.periodo} nota={marco.notas?.[tema]} />}
+        {d ? <Leyenda renglones={leyenda(d, tema)} sin={d.municipios.some((x) => valorDe(x, tema) === null)} periodo={t.periodo} nota={marco.notas?.[tema]} /> : <div className={s.leyenda} />}
       </div>
       <article className={s.ficha} aria-labelledby="ficha-municipio">
         <header>
