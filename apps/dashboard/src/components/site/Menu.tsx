@@ -18,7 +18,11 @@ function abrirAncla(alLlegar?: boolean) {
   }
   // Un ancla puede ser un contenedor sin caja propia (`display: contents`): se va a su encabezado.
   const meta = x?.getClientRects().length ? x : x?.firstElementChild;
-  if (abrio || (alLlegar && x)) meta?.scrollIntoView({ behavior: alLlegar ? 'instant' : undefined });
+  if (!meta) return;
+  if (!alLlegar) { if (abrio) meta.scrollIntoView(); return; }
+  // Al llegar, el navegador ya viene bajando con suavidad y un solo salto arrastra lo que le faltaba: se repite unos cuadros.
+  const fijar = (veces: number) => { meta.scrollIntoView({ behavior: 'instant' }); if (veces) requestAnimationFrame(() => fijar(veces - 1)); };
+  fijar(6);
 }
 
 /**
