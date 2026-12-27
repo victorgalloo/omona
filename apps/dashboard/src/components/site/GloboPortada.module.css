@@ -18,7 +18,9 @@
 .espera { position: relative; display: grid; place-content: center; height: var(--alto-globo); margin-top: 64px; text-align: center; }
 .espera i { position: absolute; top: 50%; left: 50%; height: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); opacity: 0.7; }
 .espera p { position: relative; max-width: 24ch; }
-@media (min-width: 600px) and (max-width: 899px) { .hueco { min-height: calc(var(--alto-globo) + 208px); } }
+/* Lo que el globo ocupa además del planeta, medido por ancho (`capas`, avisos y créditos). Si falta un pixel, al cargar empuja la página. */
+@media (max-width: 355px) { .hueco { min-height: calc(var(--alto-globo) + 310px); } }
+@media (min-width: 700px) and (max-width: 899px) { .hueco { min-height: calc(var(--alto-globo) + 208px); } }
 @media (min-width: 900px) {
   .seccion { --alto-globo: clamp(420px, 62svh, 780px); }
   .marco { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 4vw, 72px); padding-block: 96px 64px; }
@@ -28,6 +30,6 @@
   .normas > div { grid-template-columns: 104px minmax(0, 1fr); padding-block: 14px; }
   .texto .aparte.aparte { padding-top: 14px; }
   .vivo { margin-top: 0; }
-  .hueco { min-height: calc(var(--alto-globo) + 200px); }
+  .hueco { min-height: calc(var(--alto-globo) + 206px); }
 }
-@media (min-width: 900px) and (max-width: 1199px) { .hueco { min-height: calc(var(--alto-globo) + 246px); } }
+@media (min-width: 900px) and (max-width: 1279px) { .hueco { min-height: calc(var(--alto-globo) + 248px); } }
