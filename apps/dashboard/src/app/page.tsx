@@ -6,7 +6,7 @@ import { Paginas } from '@/components/site/Paginas';
 import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
-import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS, TITULAR_EQUIPO, PRODUCTO } from '@/lib/portada';
+import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS, EXPLICA_SEG, TITULAR_EQUIPO, TITULAR_SEG, PRODUCTO } from '@/lib/portada';
 import { Apoyos } from '@/components/site/Apoyos';
 import { Entrada } from '@/components/site/Entrada';
 import { BloqueMarketing } from '@/components/site/BloqueMarketing';
@@ -99,8 +99,13 @@ export default function LandingPage() {
       <main id="heroe">
         <Entrada apoyos={<Apoyos />}>
           <div className={`${s.marco} ${s.titular}`}>
-            <h1>{TITULAR_EQUIPO}</h1>
-            <h2>{PRODUCTO}</h2>
+            <h1><span>{TITULAR_SEG[0]}</span> <span>{TITULAR_SEG[1].replace(/(SOC|ISO) /g, '$1\u00a0')}</span></h1>
+            <p>{EXPLICA_SEG}</p>
+            <a className={`btn-fill ${s.boton}`} href="#ciberseguridad">Ver cómo te preparamos</a>
+          </div>
+          <div className={`${s.marco} ${s.tambien}`}>
+            <h2>{TITULAR_EQUIPO}</h2>
+            <p>{PRODUCTO}</p>
           </div>
           <nav aria-label="Equipo" className={`${s.marco} ${s.equipo}`}>
             <a href="#ventas">Victor — Ventas ↓</a>

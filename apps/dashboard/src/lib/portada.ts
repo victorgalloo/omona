@@ -548,8 +548,17 @@ export const CIERRE_SEG = {
  */
 export const TITULAR_EQUIPO = 'Dedícate a tu producto. Nosotros vemos tus ventas, tus datos y tu marca.';
 export const PRODUCTO = 'El producto somos nosotros.';
-export const PORTADA_TITLE = 'Nosotros vemos tus ventas, tus datos y tu marca | Omona';
-export const PORTADA_DESC = `${TITULAR_EQUIPO} ${PRODUCTO} Ventas, infraestructura de datos y marketing.`;
+/**
+ * El h1 de la portada (Victor, 27-dic-2026: «ponlo en la landing de entrada de Omona.tech en el h1 como Ciber seguridad que se entienda a
+ * lo que nos referimos»). Son dos partes del mismo h1: la primera manda y la segunda va más chica. `EXPLICA_SEG` lo dice para quien no
+ * conoce las siglas. Omona prepara: no certifica ni tiene estos informes o certificados (reglas en `Seguridad.tsx`).
+ */
+export const TITULAR_SEG = ['Ciberseguridad:', 'te preparamos para SOC 2, ISO 27001 e ISO 42001.'] as const;
+export const EXPLICA_SEG =
+  'Son las pruebas que una empresa grande puede pedirte antes de contratarte: cómo cuidas la información, tus sistemas y tus agentes de IA.';
+export const TAMBIEN = 'También vemos tus ventas, tus datos y tu marketing.';
+export const PORTADA_TITLE = 'Ciberseguridad, ventas, datos y marketing | Omona';
+export const PORTADA_DESC = `${TITULAR_SEG.join(' ')} ${TAMBIEN}`;
 
 /** Texto alternativo de la imagen compartida, armado con lo mismo que se dibuja. */
 export const ALT_IMAGEN = `Omona: ${HERO_SEG.rotulo}. ${HERO_SEG.titular} ${HERO_SEG.pie}`;

@@ -1,10 +1,10 @@
 import { ogCard, OG_SIZE } from '@/lib/og';
-import { TITULAR_EQUIPO, PRODUCTO, versionImagen } from '@/lib/portada';
+import { PORTADA_DESC, TAMBIEN, TITULAR_SEG, versionImagen } from '@/lib/portada';
 
 export function generateImageMetadata() {
-  return [{ id: versionImagen(), alt: `${TITULAR_EQUIPO} ${PRODUCTO}`, size: OG_SIZE, contentType: 'image/png' }];
+  return [{ id: versionImagen(), alt: PORTADA_DESC, size: OG_SIZE, contentType: 'image/png' }];
 }
 
 export default function Image() {
-  return ogCard({ eyebrow: 'Ventas · Infraestructura de datos · Marketing', title: TITULAR_EQUIPO.replace('tus datos y tu marca', 'tus\u00a0datos y\u00a0tu\u00a0marca'), footer: PRODUCTO });
+  return ogCard({ eyebrow: 'Ciberseguridad · Ventas · Datos · Marketing', title: TITULAR_SEG.join(' ').replace(/(te|SOC|ISO|e) /g, '$1\u00a0'), footer: TAMBIEN });
 }
