@@ -48,7 +48,7 @@ for(const [,slug] of read(root+'/datos/fuentes.html').matchAll(/href="(\/datos\/
 for(const key of pages)if(/^\/datos\/(listas|empresa)(\/|$)/.test(key))pages.delete(key);
 const server=spawn(process.execPath,['../../node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','32489'],{stdio:'inherit'});
 async function get(p,rsc=false){
- const r=await fetch(origin+p,{redirect:'manual',headers:rsc?{RSC:'1'}:{}});
+ let r;for(let i=0;!r;i++)try{r=await fetch(origin+p,{redirect:'manual',headers:rsc?{RSC:'1'}:{},signal:AbortSignal.timeout(60000)})}catch(e){if(i>3)throw e;await sleep(500*(i+1))} // next cierra conexiones ociosas
  if(!r.ok)throw Error(`${p} ${r.status}`);return [Buffer.from(await r.arrayBuffer()),r.headers.get('content-type')];
 }
 async function batch(arr,fn){const queue=[...arr];await Promise.all(Array.from({length:4},async()=>{while(queue.length)await fn(queue.shift())}))}
