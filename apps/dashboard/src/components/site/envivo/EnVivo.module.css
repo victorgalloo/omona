@@ -98,7 +98,7 @@
 .ejemplos small { flex: none; font-size: 15px; }
 
 /* En celular, el control va pegado al dibujo que mueve y los créditos al final. */
-@media (max-width: 959px) { .dos { gap: 14px; } .dos > div:first-child:has([data-sombra]) { display: contents; } .dos [data-sombra] { order: 5; margin: 0; } .dos .chico { margin: 0; } .dos .lienzo { margin-top: 0; } .dos > div > .buscar { margin-top: 0; } }
+@media (max-width: 959px) { .dos { gap: 14px; } .dos > div:first-child:has([data-sombra]) { display: contents; } .dos > .panel { order: 3; } .dos [data-sombra] { order: 5; margin: 0; } .dos .chico { margin: 0; } .dos > div:first-child > .chico { order: 4; } .dos .lienzo { margin-top: 0; } .dos > div > .buscar { margin-top: 0; } }
 @media (min-width: 960px) {
   .modos { max-width: 720px; }
   .lienzo { margin-inline: 0; height: min(59svh, 760px); border-radius: 4px; }

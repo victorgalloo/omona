@@ -2,6 +2,7 @@
   "name": "omona-en-vivo",
   "main": "src/motor.mjs",
   "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "omona.tech/datos/en-vivo/api/*", "zone_name": "omona.tech" }],
