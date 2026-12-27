@@ -45,9 +45,9 @@ function textos(lienzo: HTMLElement, raiz: Element): Caja[] {
  * El shader baja después del texto y se detiene fuera de la pantalla, al bajar, con el menú abierto y mientras un globo se mueve
  * (`latir.ts`). Con movimiento reducido se dibuja una vez y queda quieto.
  */
-export function Fondo({ hasta = 'cabeza' }: { hasta?: 'cabeza' | 'globo' }) {
+export function Fondo({ hasta = 'cabeza', n: suya }: { hasta?: 'cabeza' | 'globo'; n?: number }) {
   const ruta = usePathname() || '/';
-  const n = composicionDe(ruta);
+  const n = suya ?? composicionDe(ruta);
   const lienzo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

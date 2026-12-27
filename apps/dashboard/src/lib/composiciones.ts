@@ -53,7 +53,7 @@ export const COMPOSICIONES: Composicion[] = [
   { cintas: [{ pasa: [-0.42, 0.05, 0.9, 0.09], forma: [0.68, 0.8, 0.3, -0.42] }, { pasa: [-0.74, 0.05, 1.5, 0.15], forma: [0.68, 0.8, 0.3, -0.36] }, { pasa: [0.62, 0.05, 3.2, 0.08], forma: [0.6, 0.8, 0.3, 0.34] }, { pasa: [0.92, 0.06, 4.1, 0.17], forma: [0.6, 0.8, 0.3, 0.28] }], focos: [0.3, -1.3, -0.2, 1.3], luz: 0.4, tope: 0.05 },
 ];
 
-/** Qué composición lleva cada familia de páginas (el número de la hoja). Lo más específico va primero. */
+/** Datos MX: cada familia lleva la suya. Lo más específico va primero. */
 const FAMILIAS: [rutas: RegExp, n: number][] = [
   [/^\/datos\/en-vivo\/sombra/, 8],
   [/^\/datos\/en-vivo\/antes-y-despues/, 3],
@@ -64,13 +64,37 @@ const FAMILIAS: [rutas: RegExp, n: number][] = [
   [/^\/datos\/empresa/, 5],
   [/^\/datos/, 4],
 ];
-const RESTO = 10;
-export const composicionDe = (ruta: string) => FAMILIAS.find(([r]) => r.test(ruta))?.[1] ?? RESTO;
+/**
+ * El resto del sitio, página por página. Repartidas para que no repitan las que van juntas en el menú, una página y su versión en el otro
+ * idioma, ni una página y la que cuelga de ella. Página nueva = su ruta en el renglón de una composición que sus vecinas no lleven.
+ */
+const PAGINAS: [n: number, rutas: string][] = [
+  [1, '/agente-contratos-de-limpieza /comercial-ia/seguros-e-impuestos /en/ai-implementation-services /en/how-to-remove-google-reviews /en/roofing-seo-kit /now /quitar-resena-yelp /verificador-registro-spf /verificador-visibilidad-ia'],
+  [2, '/casos /comercial-ia/contratistas /en/quote-follow-up-agent /en/showroom /en/wire-fraud-protection-kit /generador-saludo-buzon-de-voz /informe-de-anuncios /seguridad /terminos /verificacion-google-mi-negocio'],
+  [3, '/casos/superleads /en/ai-seo-agency /en/appointment-reminder-template /en/change-business-address-on-google /en/ecommerce-security /en/open-source /en/small-business-marketing-plan /implementar-inteligencia-artificial-en-tu-negocio /kit-visibilidad-ia /privacidad'],
+  [4, '/agente-recordatorio-de-pago /conocimiento /en/ai-visibility-checker /en/case-studies /en/commercial-ai/insurance-agencies /en/how-to-get-cleaning-contracts /en/spf-record-checker /perfil-google-suspendido /posicionamiento-en-ia /verificador-cabeceras-seguridad'],
+  [5, '/agente-ficha-google /cursos/prompts /en/bing-places-listing-kit /en/tax-organizer-agent /en/whatsapp-business-kit /kit-anti-desvio-pagos /kit-seo-contratistas /quitar-resena-falsa-google /verificador-embudo-bilingue'],
+  [6, '/agente-seguimiento-whatsapp /cursos /en/dmarc-spf-checker /en/how-to-remove-yelp-review /en/invoice-reminder-agent /en/monthly-bookkeeping-services /kit-whatsapp-business /mensaje-confirmacion-cita /seguridad/autorizacion'],
+  [7, '/agente-de-anuncios /cambiar-direccion-negocio-google /en/ai-visibility-fix-kit /en/data /en/google-my-business-verification /en/hvac-maintenance-agreement /en/knowledge /en/security/authorization /en/speed-to-lead-checker /plantas-volkswagen-silao-puebla'],
+  [8, '/agente-contratos-mantenimiento /blog /bookkeeping-en-espanol /cursos/nivel-0 /en/case-studies/superleads /en/commercial-ai/contractors /en/security /seguridad/autorizacion/confirmar /verificador-dmarc-spf'],
+  [9, '/agente-documentos-taxes /en/ai-marketing-agent /en/commercial-ai /en/security-headers-checker /en/security/authorization/confirm /en/voicemail-greeting-generator /en/volkswagen-plants-silao-puebla /kit-fichas-bing-apple-yelp /open-source'],
+  [10, '/about /comercial-ia /cursos/biblioteca /en/google-ads-audit /en/google-my-business-management /en/suspended-google-business-profile /plan-de-marketing /seguridad-tienda-en-linea /showroom'],
+];
+const TABLA = new Map(PAGINAS.flatMap(([n, rutas]) => rutas.split(' ').map((r) => [r, n] as const)));
+
+/** Un número fijo por dirección. */
+const huella = (ruta: string) => { let h = 2166136261; for (const c of ruta) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const limpia = (ruta: string) => ruta.replace(/(.)\/+$/, '$1');
+
+/** La que lleva una ruta. Una que nadie apuntó también recibe siempre la misma. */
+export const composicionDe = (ruta: string) => TABLA.get(limpia(ruta)) ?? FAMILIAS.find(([r]) => r.test(ruta))?.[1] ?? (huella(limpia(ruta)) % COMPOSICIONES.length) + 1;
+
+/** Las notas del blog, de la más vieja a la más nueva: dan la vuelta a las diez de tres en tres, así que dos seguidas nunca se parecen. */
+export const fondoDeNota = (lugar: number) => ((Math.max(lugar, 0) * 3) % COMPOSICIONES.length) + 1;
 
 /** Un corrimiento chico y fijo según la dirección: dos páginas de la misma familia no salen calcadas, y la misma sale siempre igual. */
 export function conAjuste(n: number, ruta: string): Composicion {
-  let h = 2166136261;
-  for (const c of ruta.replace(/\/+$/, '')) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const h = huella(ruta.replace(/\/+$/, ''));
   const de = (i: number) => (((h >>> (i * 8)) & 255) / 255) * 2 - 1;
   const c = COMPOSICIONES[n - 1];
   return {
