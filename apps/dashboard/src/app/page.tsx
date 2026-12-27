@@ -12,7 +12,6 @@ import { Entrada } from '@/components/site/Entrada';
 import { Alcance, Normas, Reporte } from '@/components/site/Pentest';
 import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
-import { GloboPortada } from '@/components/site/GloboPortada';
 import { Foto } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
 
@@ -88,15 +87,12 @@ export default function LandingPage() {
       <Menu />
       <main id="heroe">
         <Entrada>
-          <div className={`${s.marco} ${s.doble}`}>
-            <div className={s.titular}>
-              <p className={s.abre}>{PENTEST.pregunta}</p>
-              <h1><span>{PENTEST.titular[0]}</span> <span>{PENTEST.titular[1]}</span></h1>
-              <p>{PENTEST.explica}</p>
-              <a className={`btn-fill ${s.boton}`} href={agendaPentest('entrada')}>{PENTEST.boton}</a>
-              <p className={s.llamada}>{PENTEST.llamada}</p>
-            </div>
-            <GloboPortada />
+          <div className={`${s.marco} ${s.titular} ${s.sola}`}>
+            <p className={s.abre}>{PENTEST.pregunta}</p>
+            <h1><span>{PENTEST.titular[0]}</span> <span>{PENTEST.titular[1]}</span></h1>
+            <p>{PENTEST.explica}</p>
+            <a className={`btn-fill ${s.boton}`} href={agendaPentest('entrada')}>{PENTEST.boton}</a>
+            <p className={s.llamada}>{PENTEST.llamada}</p>
           </div>
         </Entrada>
         <Ritmo pasos={RITMO} />

@@ -28,8 +28,7 @@
 .equipo a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .equipo a:hover { text-decoration-line: underline; }
 
-/* El titular y el globo: juntos en compu; en celular, el globo enseguida del botón y asomado en la primera pantalla. */
-.doble { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
+/* El titular de la entrada. */
 .titular { padding-block: 16px 32px; }
 .titular h1 { font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
 /* «Pentesting:» manda; en celular llena el renglón. Lo que sigue es el mismo h1, más chico. */
@@ -43,17 +42,10 @@
 /* Entrada sin apoyos y seguida de negro: el vidrio se apaga antes de la orilla. */
 .entrada:has(+ [data-tema='negro']) { padding-bottom: 0; }
 .entrada:has(+ [data-tema='negro']) .vidrio::after { content: ''; position: absolute; inset: auto 0 0; height: 36%; background: linear-gradient(transparent, #000 92%); }
-@media (min-width: 900px) {
-  .doble { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3.4vw, 56px); padding-bottom: 36px; }
-  /* Centrado contra el planeta, no contra la columna entera, que sigue más abajo. */
-  .titular { align-self: start; display: grid; align-content: center; justify-items: start; min-height: calc(clamp(340px, min(100svh - 246px, 46vw), 720px) + 62px); padding-block: 0; }
-  .titular h1 > span { font-size: clamp(22px, 2.6vw, 38px); }
-  .titular h1 > span:first-child { font-size: clamp(42px, 5.2vw, 80px); }
-}
-/* Sin nada al lado, el vidrio es la imagen: el titular queda al centro de lo alto y crece. Con el renglón del equipo, ese va al pie. */
+/* El vidrio es la imagen: el titular queda al centro de lo alto y crece. Con el renglón del equipo, ese va al pie. */
 .primera:has(> .sola:only-child) { align-content: center; padding-bottom: 48px; }
 .primera:has(> .sola + .equipo) { grid-template-rows: 1fr auto; }
-.titular.sola { align-self: center; min-height: 0; }
+.titular.sola { align-self: center; }
 .sola h1 > span:only-child { max-width: 24ch; font-size: clamp(30px, 4.6vw, 68px); line-height: 1.1; }
 @media (min-width: 900px) {
   .sola h1 > span { font-size: clamp(28px, 3.3vw, 50px); }

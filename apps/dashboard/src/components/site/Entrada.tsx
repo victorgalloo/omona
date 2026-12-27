@@ -22,13 +22,13 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos?: Re
     const [e, l] = [entrada.current, lineas.current];
     const vidrio = l && !quieto() && montarVidrio(l);
     if (!e || !l || !vidrio) return;
-    // Detrás de cada texto (hasta `MAX_ZONAS`), de cada logo y de los dos bloques del globo (`data-zona`: el rótulo y lo que va debajo del planeta) el brillo se atenúa: el shader recibe sus cajas.
+    // Detrás de cada texto (hasta `MAX_ZONAS`) y de cada logo el brillo se atenúa: el shader recibe sus cajas.
     const zonas = (): Caja[] => {
       const o = l.getBoundingClientRect();
-      return [...document.querySelectorAll('[data-entrada] :is(a, h1 > span, h2, p):not(#en-vivo *), [data-zona], [data-apoyos] :is(p, li > span)')].map((x) => {
+      return [...document.querySelectorAll('[data-entrada] :is(a, h1 > span, h2, p), [data-apoyos] :is(p, li > span)')].map((x) => {
         const g = document.createRange();
         g.selectNodeContents(x);
-        const c = x.matches('[data-zona]') || x.querySelector('img') ? x.getBoundingClientRect() : g.getBoundingClientRect();
+        const c = x.querySelector('img') ? x.getBoundingClientRect() : g.getBoundingClientRect();
         return [c.left - o.left, c.top - o.top, c.right - o.left, c.bottom - o.top];
       });
     };
