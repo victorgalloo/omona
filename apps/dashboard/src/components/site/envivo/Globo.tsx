@@ -69,10 +69,11 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
   activas.current = si;
 
   const pinta = useCallback((c: Capa) => { mapa.current?.getSource(c)?.setData(geo(c, datos.current[c]?.datos ?? [])); }, []);
+  // `no-store`: Cloudflare le pone cuatro horas de caché a lo que el motor contesta desde su copia, y el navegador enseñaría barcos viejos.
   const pide = useCallback(async (c: Capa) => {
     pedidos.current[c] = Date.now();
     let r: Estado;
-    try { const x = await fetch(`${API}/${c}${c === 'aviones' ? `?${zona.current}` : ''}`, { signal: AbortSignal.timeout(25000) }); r = x.ok ? await x.json() : { datos: [], hora: null, error: 'fuente' }; } catch { r = { datos: [], hora: null, error: 'red' }; }
+    try { const x = await fetch(`${API}/${c}${c === 'aviones' ? `?${zona.current}` : ''}`, { cache: 'no-store', signal: AbortSignal.timeout(25000) }); r = x.ok ? await x.json() : { datos: [], hora: null, error: 'fuente' }; } catch { r = { datos: [], hora: null, error: 'red' }; }
     // Una falla pasajera no borra lo que sigue siendo reciente; lo viejo sí se quita.
     const v = datos.current[c];
     if (r.error && !r.datos?.length && v?.datos.length && v.hora && Date.now() - v.hora < 3e5 && r.error !== 'cuota' && r.error !== 'apagado') r = { ...v, error: r.error };
@@ -155,7 +156,7 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
   useEffect(() => {
     setCam({}); if (!foto) return;
     let u = '', fuera = false;
-    fetch(foto, { signal: AbortSignal.timeout(25000) }).then(async (r) => { if (!r.ok) throw Error(); const b = await r.blob(); if (fuera) return; u = URL.createObjectURL(b); setCam({ src: u, t: Number(r.headers.get('x-hora')) * 1000 || undefined }); }).catch(() => { if (!fuera) setCam({ mal: true }); });
+    fetch(foto, { cache: 'no-store', signal: AbortSignal.timeout(25000) }).then(async (r) => { if (!r.ok) throw Error(); const b = await r.blob(); if (fuera) return; u = URL.createObjectURL(b); setCam({ src: u, t: Number(r.headers.get('x-hora')) * 1000 || undefined }); }).catch(() => { if (!fuera) setCam({ mal: true }); });
     return () => { fuera = true; if (u) URL.revokeObjectURL(u); };
   }, [foto]);
 
