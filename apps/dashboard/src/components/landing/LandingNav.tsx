@@ -76,10 +76,10 @@ export function LandingNav({ lang = 'es', portada = false }: { lang?: 'es' | 'en
     <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="sticky top-0 z-50 h-16">
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-6 lg:px-12">
         <div className="flex min-w-0 items-center gap-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[3px]" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>
+          <a href="/" className="flex shrink-0 items-center gap-2 rounded-[3px]" aria-label={lang === 'en' ? 'Omona — home' : 'Omona — inicio'}>
             <Logo size={20} className="shrink-0" />
             <span className="text-[21px] font-bold leading-[1.2] tracking-[0.04em]">omona</span>
-          </Link>
+          </a>
           {/* Los enlaces de 16 px, la liga y el botón en MAYÚSCULAS caben juntos desde xl; abajo, menú. */}
           <div className="hidden items-center gap-1 xl:flex">
             {links.map((l) => (

@@ -95,6 +95,8 @@ export default {async fetch(req,env){
  h.set('referrer-policy','no-referrer');
  if(!u.pathname.startsWith('/_next/static/')||!r.ok)h.set('cache-control','private, no-store');
  h.set('content-security-policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'");
+ // La portada lleva el mismo globo, sin el buscador: solo las calles, sin ubicación.
+ if(u.pathname==='/'&&r.ok)h.set('content-security-policy',h.get('content-security-policy').replace("connect-src 'self'","connect-src 'self' https://tiles.openfreemap.org"));
  // El globo pide sus calles a OpenFreeMap y, si la persona lo toca, su ubicación. Solo en esas tres páginas.
  if(/^\/datos\/en-vivo(\/(sombra|antes-y-despues))?$/.test(u.pathname)&&r.ok){
   h.set('content-security-policy',h.get('content-security-policy').replace("connect-src 'self'","connect-src 'self' https://tiles.openfreemap.org"));

@@ -159,10 +159,10 @@ export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?:
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
         {/* El filo superior va dentro de la caja (no a sangre), como los demás filetes del pie. */}
         <div className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
-          <Link href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
+          <a href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
             <Logo size={18} className="text-white" />
             <span className="text-body font-medium text-white">omona</span>
-          </Link>
+          </a>
           <p className="max-w-[60ch] text-balance text-base font-medium text-obsidian sm:text-right">
             {/* El lema se parte solo entre sus tres frases, nunca a media frase. */}
             {LEMA.es.split(/(?<=\.)\s+/).map((f, i) => [

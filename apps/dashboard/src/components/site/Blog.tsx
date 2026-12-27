@@ -166,7 +166,7 @@ export function NotaView({ n }: { n: Nota }) {
   return (
     <article className="mx-auto w-full max-w-[1280px] px-6 pb-8 pt-12 lg:px-12">
       <nav aria-label={en ? 'Breadcrumb' : 'Ruta'} className="mb-10 text-base text-stone">
-        <Link href="/" className="hover:text-azul">{en ? 'Home' : 'Inicio'}</Link>
+        <a href="/" className="hover:text-azul">{en ? 'Home' : 'Inicio'}</a>
         <span aria-hidden className="mx-2 text-grafito">/</span>
         <Link href="/blog" className="hover:text-azul">Blog</Link>
         <span aria-hidden className="mx-2 text-grafito">/</span>
