@@ -32,6 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    ...['/servicios', '/soc-2-iso-27001'].map((p) => ({
+      url: `${baseUrl}${p}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      alternates: { languages: { 'es-US': `${baseUrl}${p}`, 'es-MX': `${baseUrl}${p}`, 'x-default': `${baseUrl}${p}` } },
+    })),
     ...['/open-source', '/en/open-source'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,

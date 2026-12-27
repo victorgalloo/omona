@@ -32,6 +32,15 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
     ],
   },
   {
+    titulo: 'Más servicios',
+    links: [
+      { href: '/servicios#ventas', label: 'Ventas' },
+      { href: '/servicios#datos', label: 'Datos' },
+      { href: '/servicios#marketing', label: 'Marketing' },
+      { href: '/soc-2-iso-27001', label: 'SOC 2 e ISO 27001' },
+    ],
+  },
+  {
     titulo: 'Laboratorio',
     links: [
       { href: '/open-source', label: 'Open source' },
@@ -138,7 +147,7 @@ function Grupo({ c, sinCaso }: { c: (typeof COLUMNAS)[number]; sinCaso?: boolean
 }
 
 // Orden de los renglones: lo que más se busca primero.
-const ORDEN = ['Seguridad', 'Herramientas', 'In English', 'Laboratorio', 'Victor', 'Feeds'];
+const ORDEN = ['Seguridad', 'Más servicios', 'Herramientas', 'In English', 'Laboratorio', 'Victor', 'Feeds'];
 const GRUPOS = ORDEN.map((t) => COLUMNAS.find((c) => c.titulo === t)).filter((c): c is (typeof COLUMNAS)[number] => Boolean(c));
 
 /**

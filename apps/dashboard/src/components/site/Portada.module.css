@@ -32,20 +32,33 @@
 .doble { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
 .titular { padding-block: 16px 32px; }
 .titular h1 { font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
-/* «Ciberseguridad:» manda; en celular llena el renglón. Lo que sigue es el mismo h1, más chico. */
-.titular h1 > span { display: block; max-width: 26ch; font-size: clamp(20px, 2.9vw, 42px); line-height: 1.16; text-wrap: balance; }
-.titular h1 > span:first-child { max-width: none; margin-bottom: 0.14em; font-size: clamp(30px, 9.9vw, 60px); line-height: 1.06; }
+/* «Pentesting:» manda; en celular llena el renglón. Lo que sigue es el mismo h1, más chico. */
+.titular h1 > span { display: block; max-width: 26ch; font-size: clamp(21px, 6.3vw, 42px); line-height: 1.16; text-wrap: balance; }
+.titular h1 > span:first-child { max-width: none; margin-bottom: 0.14em; font-size: clamp(38px, 13.4vw, 84px); line-height: 1.06; }
 .titular p { max-width: 58ch; margin-top: 18px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; text-wrap: balance; }
-.titular .boton { margin-top: 24px; }
-/* Lo de siempre, en segundo renglón y pegado a quién lo lleva. */
-.tambien { padding-bottom: 16px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; }
-.tambien h2 { font-weight: 700; text-wrap: balance; }
+.titular .boton { margin-top: 24px; padding-inline: 24px; font-size: 16px; }
+.titular .llamada { margin-top: 14px; }
+/* La pregunta que abre: se lee antes que el titular, con peso y sin mayúsculas. */
+.titular .abre { max-width: none; margin: 0 0 18px; font-size: clamp(20px, 2.5vw, 36px); font-weight: 700; line-height: 1.2; }
+/* Entrada sin apoyos y seguida de negro: el vidrio se apaga antes de la orilla. */
+.entrada:has(+ [data-tema='negro']) { padding-bottom: 0; }
+.entrada:has(+ [data-tema='negro']) .vidrio::after { content: ''; position: absolute; inset: auto 0 0; height: 36%; background: linear-gradient(transparent, #000 92%); }
 @media (min-width: 900px) {
   .doble { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3.4vw, 56px); padding-bottom: 36px; }
   /* Centrado contra el planeta, no contra la columna entera, que sigue más abajo. */
   .titular { align-self: start; display: grid; align-content: center; justify-items: start; min-height: calc(clamp(340px, min(100svh - 246px, 46vw), 720px) + 62px); padding-block: 0; }
   .titular h1 > span { font-size: clamp(22px, 2.6vw, 38px); }
   .titular h1 > span:first-child { font-size: clamp(42px, 5.2vw, 80px); }
+}
+/* Sin nada al lado, el vidrio es la imagen: el titular queda al centro de lo alto y crece. Con el renglón del equipo, ese va al pie. */
+.primera:has(> .sola:only-child) { align-content: center; padding-bottom: 48px; }
+.primera:has(> .sola + .equipo) { grid-template-rows: 1fr auto; }
+.titular.sola { align-self: center; min-height: 0; }
+.sola h1 > span:only-child { max-width: 24ch; font-size: clamp(30px, 4.6vw, 68px); line-height: 1.1; }
+@media (min-width: 900px) {
+  .sola h1 > span { font-size: clamp(28px, 3.3vw, 50px); }
+  .sola h1 > span:first-child { font-size: clamp(64px, 7.6vw, 116px); }
+  .sola h1 > span:first-child:only-child { font-size: clamp(40px, 4.6vw, 68px); }
 }
 
 /* ── Apoyos: logos oficiales sin tocar. Todos con fondo transparente: ninguno depende de mezclarse con el lienzo. ── */

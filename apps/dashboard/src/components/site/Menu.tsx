@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/shared/Logo';
-import { DIRECTAS, GRUPOS, SECCIONES_PORTADA } from '@/lib/secciones';
+import { DIRECTAS, GRUPOS, type Pagina } from '@/lib/secciones';
 import { doblaLuz, mapaDeLente } from './lente';
 import s from './Menu.module.css';
 
@@ -26,11 +26,15 @@ function abrirAncla(alLlegar?: boolean) {
 }
 
 /**
- * El menú de la portada: una barra de vidrio que acompaña al bajar y se estira hacia abajo con todas las páginas. El vidrio es una sola
+ * El menú de la portada, /servicios y /soc-2-iso-27001: una barra de vidrio que acompaña al bajar y se estira hacia abajo con todas las páginas. El vidrio es una sola
  * pieza (`.vidrio`) que cambia de alto; las animaciones de la página se detienen mientras está abierto (`latir.ts`). Toma la tinta del
- * fondo que tiene detrás. Sin JavaScript, el botón es una liga al directorio de la portada.
+ * fondo que tiene detrás. Sin JavaScript, el botón es una liga al directorio de la portada. `secciones`: las anclas de la página, si las lleva;
+ * entonces las páginas a la vista son menos, para que quepan.
  */
-export function Menu() {
+const SIN: Pagina[] = [];
+export function Menu({ secciones: suyas = SIN }: { secciones?: Pagina[] }) {
+  const directas = suyas.length ? DIRECTAS.slice(2) : DIRECTAS;
+  const fichas = suyas.length ? [...suyas, ...DIRECTAS.slice(1)] : DIRECTAS;
   const barra = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -67,7 +71,7 @@ export function Menu() {
         mitad(x.querySelector('[data-arco="amanece"]')) ?? 0,
         mitad(x.querySelector('[data-arco="anochece"]')) ?? Infinity,
       ]);
-      secciones = SECCIONES_PORTADA.flatMap(({ href }) => {
+      secciones = suyas.flatMap(({ href }) => {
         const c = href.startsWith('#') && document.getElementById(href.slice(1))?.getBoundingClientRect();
         return c ? [...b.querySelectorAll(`a[href="${href}"]`)].map((liga) => ({ liga, de: c.top + scrollY, a: c.bottom + scrollY })) : [];
       });
@@ -89,7 +93,7 @@ export function Menu() {
       removeEventListener('hashchange', alCambiar);
       document.removeEventListener('click', alTocar);
     };
-  }, []);
+  }, [suyas]);
 
   // Con ancho de sobra los grupos van en columnas; en celular, uno a la vez.
   useEffect(() => {
@@ -157,16 +161,16 @@ export function Menu() {
         <div aria-hidden="true" className={s.vidrio} data-lente={(lente && !abierto) || undefined} />
         <div className={s.fila}>
           <a href="/" className={s.marca}><Logo />omona</a>
-          <nav aria-label="Secciones" className={s.secciones}>{SECCIONES_PORTADA.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
-          <nav aria-label="Principal" className={s.directas}>{DIRECTAS.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
+          {suyas.length > 0 && <nav aria-label="Secciones" className={s.secciones}>{suyas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>}
+          <nav aria-label="Principal" className={s.directas}>{directas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
           {listo ? (
             <button ref={boton} type="button" className={s.boton} aria-expanded={abierto} aria-controls="menu-paginas" onClick={() => setAbierto(!abierto)}>{rotulo}</button>
           ) : (
-            <a href="#todo" className={s.boton}>{rotulo}</a>
+            <a href="/#todo" className={s.boton}>{rotulo}</a>
           )}
         </div>
         <div ref={panel} id="menu-paginas" className={s.panel}>
-          <nav aria-label="Secciones de la portada" className={s.fichas}>{SECCIONES_PORTADA.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
+          <nav aria-label="A la vista" className={s.fichas}>{fichas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
           <nav aria-label="Todas las páginas" className={s.grupos}>
             {GRUPOS.map(({ titulo, paginas }) => (
               <div key={titulo} className={s.grupo} data-abierto={grupo === titulo || undefined}>

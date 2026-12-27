@@ -1,4 +1,4 @@
-/* El menú de la portada: vidrio de área chica, fijo arriba. Una sola pieza de vidrio cambia de alto; lo demás va encima, nítido.
+/* El menú de la portada y de las páginas con su diseño: vidrio de área chica, fijo arriba. Una sola pieza de vidrio cambia de alto; lo demás va encima, nítido.
    La tinta y el tono salen del fondo que tiene detrás (`data-tema`, lo pone `Menu.tsx`). Con el tono más el oscurecido del filtro, la
    letra pasa AA aunque atrás haya blanco pleno (tema negro) o negro pleno (tema blanco): el cambio de tema no deja un hueco ilegible. */
 .barra {

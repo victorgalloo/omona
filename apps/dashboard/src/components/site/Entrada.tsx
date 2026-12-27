@@ -10,10 +10,10 @@ import s from './Portada.module.css';
 const SEGUNDO_FIJO = 14;
 
 /**
- * La entrada: el titular sobre vidrio líquido negro y, en la pantalla siguiente, los apoyos con el anillo de Omona en ese mismo
- * vidrio. Las líneas son un solo lienzo de principio a fin que sube con la página.
+ * La entrada: el titular sobre vidrio líquido negro y, si la página los lleva, en la pantalla siguiente los apoyos con el anillo de Omona en ese
+ * mismo vidrio. Las líneas son un solo lienzo de principio a fin que sube con la página.
  */
-export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: ReactNode }) {
+export function Entrada({ children, apoyos }: { children: ReactNode; apoyos?: ReactNode }) {
   const entrada = useRef<HTMLDivElement>(null);
   const lineas = useRef<HTMLCanvasElement>(null);
   const anillo = useRef<HTMLCanvasElement>(null);
@@ -64,10 +64,12 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos: Rea
   return (
     <div ref={entrada} data-tema="negro" className={s.entrada}>
       <div data-entrada className={s.primera}>{children}</div>
-      <div className={s.escena}>
-        <div aria-hidden="true" className={s.aro}><canvas ref={anillo} /></div>
-        {apoyos}
-      </div>
+      {apoyos && (
+        <div className={s.escena}>
+          <div aria-hidden="true" className={s.aro}><canvas ref={anillo} /></div>
+          {apoyos}
+        </div>
+      )}
       <div aria-hidden="true" className={s.vidrio}><canvas ref={lineas} /></div>
     </div>
   );

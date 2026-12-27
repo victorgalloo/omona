@@ -8,21 +8,52 @@
 export type Pagina = { href: string; label: string; linea?: string; precio?: string; id?: string };
 export type Grupo = { titulo: string; paginas: Pagina[] };
 
-/** Las secciones de la portada, en el orden en que salen al bajar. */
-export const SECCIONES_PORTADA: Pagina[] = [
+/** Las secciones de /servicios, en el orden en que salen al bajar. */
+export const SECCIONES_SERVICIOS: Pagina[] = [
   { href: '#ventas', label: 'Ventas' },
   { href: '#datos', label: 'Datos' },
   { href: '#marketing', label: 'Marketing' },
-  { href: '#mapa', label: 'Mapa' },
 ];
 
-/** Las dos páginas que el encabezado ya llevaba. */
+/** Las anclas que la portada tuvo hasta el 27-dic-2026 y la página donde está hoy cada sección. */
+export const MUDADAS: Record<string, string> = {
+  ventas: '/servicios#ventas',
+  datos: '/servicios#datos',
+  marketing: '/servicios#marketing',
+  ciberseguridad: '/soc-2-iso-27001',
+  mapa: '/datos/mapa',
+};
+
+/** Las páginas que el encabezado lleva a la vista. */
 export const DIRECTAS: Pagina[] = [
+  { href: '/servicios', label: 'Más servicios' },
+  { href: '/datos/en-vivo', label: 'Globo en vivo' },
   { href: '/datos', label: 'Datos MX' },
   { href: '/blog', label: 'Blog' },
 ];
 
 export const GRUPOS: Grupo[] = [
+  {
+    titulo: 'Seguridad',
+    paginas: [
+      { href: '/seguridad', label: 'Ciberseguridad', linea: 'Qué cubrimos, en cuatro pasos.' },
+      { href: '/seguridad/autorizacion', label: 'Autoriza una revisión', linea: 'De tu dominio, en línea y con tu firma.' },
+      { href: '/seguridad-tienda-en-linea', label: 'Alarma de tu tienda en línea', precio: 'Gratis' },
+      { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC', precio: 'Gratis' },
+      { href: '/verificador-registro-spf', label: 'Registro SPF', precio: 'Gratis' },
+      { href: '/verificador-cabeceras-seguridad', label: 'Cabeceras de seguridad', precio: 'Gratis' },
+      { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos', linea: 'Que no te desvíen un pago con un correo falso.', precio: 'USD 199 una vez' },
+    ],
+  },
+  {
+    titulo: 'Más servicios',
+    paginas: [
+      { href: '/servicios#ventas', label: 'Ventas', id: 'ventas' },
+      { href: '/servicios#datos', label: 'Datos', id: 'datos' },
+      { href: '/servicios#marketing', label: 'Marketing', id: 'marketing' },
+      { href: '/soc-2-iso-27001', label: 'SOC 2 e ISO 27001', id: 'ciberseguridad' },
+    ],
+  },
   {
     titulo: 'Agentes',
     paginas: [
@@ -38,7 +69,7 @@ export const GRUPOS: Grupo[] = [
       { href: '/agente-contratos-mantenimiento', label: 'Agente de planes de mantenimiento', linea: 'Te avisa cada visita y cada renovación.' },
       { href: '/agente-contratos-de-limpieza', label: 'Agente de contratos de limpieza', linea: 'Cada lunes, las licitaciones que sí te convienen.' },
       { href: '/agente-documentos-taxes', label: 'Agente de documentos para taxes', linea: 'Te dice qué papel le falta a cada cliente.' },
-      { href: '#planes', label: 'Ver los planes', linea: 'Incluyen a los agentes, desde USD 250 al mes.' },
+      { href: '/#planes', label: 'Ver los planes', linea: 'Incluyen a los agentes, desde USD 250 al mes.' },
     ],
   },
   {
@@ -73,22 +104,10 @@ export const GRUPOS: Grupo[] = [
     ],
   },
   {
-    titulo: 'Seguridad',
-    paginas: [
-      { href: '/seguridad', label: 'Ciberseguridad', linea: 'Qué cubrimos, en cuatro pasos.' },
-      { href: '/seguridad/autorizacion', label: 'Autoriza una revisión', linea: 'De tu dominio, en línea y con tu firma.' },
-      { href: '/seguridad-tienda-en-linea', label: 'Alarma de tu tienda en línea', precio: 'Gratis' },
-      { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC', precio: 'Gratis' },
-      { href: '/verificador-registro-spf', label: 'Registro SPF', precio: 'Gratis' },
-      { href: '/verificador-cabeceras-seguridad', label: 'Cabeceras de seguridad', precio: 'Gratis' },
-      { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos', linea: 'Que no te desvíen un pago con un correo falso.', precio: 'USD 199 una vez' },
-    ],
-  },
-  {
     titulo: 'Datos MX',
     paginas: [
       { href: '/datos', label: 'Directorio de empresas', linea: 'Busca por nombre o RFC en fuentes oficiales.', id: 'empresas' },
-      { href: '/datos/mapa', label: 'Mapa por municipio', linea: 'Busca el tuyo por nombre.' },
+      { href: '/datos/mapa', label: 'Mapa por municipio', linea: 'Busca el tuyo por nombre.', id: 'mapa' },
       { href: '/datos/en-vivo', label: 'Globo en vivo', linea: 'Barcos, sismos, cámaras, sombras y satélite.' },
       { href: '/datos#mapa-mx', label: 'Mapa de México', linea: 'Por estado y giro.', id: 'mapa-mx' },
       { href: '/datos/fuentes', label: 'Directorio de fuentes oficiales' },
