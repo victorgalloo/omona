@@ -4,7 +4,7 @@ import type { Tema } from './Ritmo';
 import s from './Portada.module.css';
 
 /** La versión de cada foto para fondo blanco: recortada o pasada a tinta, sobre transparente. */
-const CLARA = { torre: 'torre-dia', mexico: 'mexico-dia', cuantica: 'cuantica-dia', fibra: 'fibra-dia' };
+const CLARA = { torre: 'torre-dia', mexico: 'mexico-dia', fibra: 'fibra-dia' };
 
 /**
  * La foto de una sección, a sangre: vertical arriba del texto en celular y tableta, horizontal detrás en escritorio.
