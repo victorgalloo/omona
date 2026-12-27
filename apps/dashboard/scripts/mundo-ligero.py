@@ -1,7 +1,9 @@
 """Arma src/lib/envivo/mundo.json: mares, fronteras y nombres de países para ver el globo de lejos sin bajar mosaicos de calles.
 Fuente: Natural Earth (dominio público, https://www.naturalearthdata.com/about/terms-of-use/), de github.com/nvkelso/natural-earth-vector/geojson:
 ne_50m_ocean, ne_50m_lakes, ne_50m_admin_0_boundary_lines_land y ne_110m_admin_0_countries, guardados como .json en la carpeta de trabajo. Antes, con mapshaper:
-  mapshaper ne_50m_ocean.json -simplify visvalingam weighted interval=15000 keep-shapes -clean -o o.json precision=0.05 format=geojson
+  mapshaper ne_50m_ocean.json -simplify visvalingam weighted interval=15000 keep-shapes -clean -o s.json format=geojson
+  mapshaper rejilla.json -clip s.json -explode -clean -o o.json precision=0.05 format=geojson
+(rejilla.json: 72 cuadros de 30 grados. El mar entero es un polígono con cientos de huecos y, visto de lejos, el mapa lo pintaba encima de América.)
   mapshaper ne_50m_lakes.json -filter 'scalerank<=1' -simplify visvalingam weighted interval=15000 keep-shapes -o l.json precision=0.05 format=geojson
   mapshaper ne_50m_admin_0_boundary_lines_land.json -simplify visvalingam weighted interval=15000 keep-shapes -o f.json precision=0.05 format=geojson"""
 import json,gzip,io

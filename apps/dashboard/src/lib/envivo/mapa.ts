@@ -65,7 +65,7 @@ export function estilo(globo: boolean, mundo?: Mundo | null) {
   return {
     ...e,
     sources: {
-      ...e.sources, 'mundo-agua': pon(mundo.agua.map((p) => suelto('Polygon', p))), 'mundo-fronteras': pon([suelto('MultiLineString', mundo.fronteras)]),
+      ...e.sources, 'mundo-agua': { ...pon(mundo.agua.map((p) => suelto('Polygon', p))), tolerance: 0 }, 'mundo-fronteras': pon([suelto('MultiLineString', mundo.fronteras)]),
       'mundo-nombres': pon(mundo.nombres.map(([n, x, y, r]) => suelto('Point', [x, y], { n, r }))),
     },
     layers: [
