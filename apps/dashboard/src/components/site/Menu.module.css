@@ -1,4 +1,4 @@
-/* El menú de la portada y de las páginas con su diseño: vidrio de área chica, fijo arriba. Una sola pieza de vidrio cambia de alto; lo demás va encima, nítido.
+/* El menú de la portada y de las páginas que lo llevan: vidrio de área chica, fijo arriba. Una sola pieza de vidrio cambia de alto; lo demás va encima, nítido.
    La tinta y el tono salen del fondo que tiene detrás (`data-tema`, lo pone `Menu.tsx`). Con el tono más el oscurecido del filtro, la
    letra pasa AA aunque atrás haya blanco pleno (tema negro) o negro pleno (tema blanco): el cambio de tema no deja un hueco ilegible. */
 .barra {
@@ -8,7 +8,7 @@
   --luz: rgb(255 255 255 / .85); --luz-baja: rgb(255 255 255 / .34); --luz-nada: rgb(255 255 255 / .08); --adentro: rgb(255 255 255 / .16);
   --sombra: 0 12px 32px -12px rgb(0 0 0 / .7); --toque: rgb(255 255 255 / .1); --raya: rgb(255 255 255 / .18);
   position: fixed; z-index: 50; top: var(--arriba); left: max(var(--orilla), (100% - 1432px) / 2); right: max(var(--orilla), (100% - 1432px) / 2);
-  height: var(--alto-barra); color: var(--estrella); transition: color .12s;
+  height: var(--alto-barra); color: var(--estrella); font-size: 16px; line-height: 1.6; letter-spacing: .02em; transition: color .12s;
 }
 .barra[data-tema='blanco'] {
   --tono: linear-gradient(rgb(240 245 255 / .56), rgb(222 231 255 / .6)); --filtro: saturate(2.1); --tono-panel: rgb(247 250 255 / .78);
@@ -75,13 +75,15 @@
   visibility: hidden; opacity: 0; translate: 0 -10px; transition: opacity .12s, translate .12s, visibility 0s .12s; scrollbar-color: var(--control) transparent;
 }
 [data-abierto] > .panel { visibility: visible; opacity: 1; translate: 0; transition: opacity .28s .12s, translate .45s .06s var(--sale), visibility 0s; }
-.titulo { display: flex; align-items: center; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: left; }
+/* `.barra` va en el selector porque `.md h2` pesa más que una clase sola. */
+.barra .grupo :where(h2) { font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: .02em; text-transform: none; text-wrap: wrap; }
+.barra .titulo { display: flex; align-items: center; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; text-align: left; }
 .grupo li a { display: flex; align-items: center; min-height: 44px; margin-inline: -10px; padding: 4px 10px; border-radius: 12px; font-size: 16px; line-height: 1.25; }
 /* Celular: las secciones en fichas y un grupo abierto a la vez. */
 .fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .fichas a { display: flex; align-items: center; min-height: 52px; padding-inline: 16px; border-radius: 16px; background: var(--toque); font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .grupo + .grupo { border-top: 1px solid var(--raya); }
-.grupo .titulo { width: 100%; min-height: 48px; }
+.barra .grupo .titulo { width: 100%; min-height: 48px; }
 .grupo button.titulo { justify-content: space-between; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
 .grupo button.titulo::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .25s, translate .25s; }
 .grupo[data-abierto] button.titulo::after { rotate: 225deg; translate: 0 2px; }
@@ -93,12 +95,12 @@
   .grupos { columns: 228px; column-gap: 28px; }
   .grupo { break-inside: avoid; padding-bottom: 18px; }
   .grupo + .grupo { border-top: 0; }
-  .grupo .titulo { min-height: 32px; color: var(--tenue); }
-  .grupo a.titulo { color: inherit; }
+  .barra .grupo .titulo { min-height: 32px; color: var(--tenue); }
+  .barra .grupo a.titulo { color: inherit; }
   .grupo ul { padding: 0; }
   .grupo li a { min-height: 34px; }
 }
-@media (min-width: 720px) and (pointer: coarse) { .grupo li a, .grupo a.titulo { min-height: 44px; } }
+@media (min-width: 720px) and (pointer: coarse) { .grupo li a, .barra .grupo a.titulo { min-height: 44px; } }
 
 /* Un toque fuera lo cierra; en celular la página de atrás no se mueve. */
 .telon { position: fixed; z-index: 49; inset: 0; background: rgb(6 10 48 / .22); opacity: 0; visibility: hidden; touch-action: none; transition: opacity .25s, visibility 0s .25s; }

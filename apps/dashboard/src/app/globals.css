@@ -302,6 +302,8 @@ select:not([multiple]):not([size]) {
   .cabeza[data-imagen='vidrio-ancho'] { background-image: url('/portada/base/vidrio-alto.webp'); }
   .md:has(> .cabeza) > main { padding-top: 52vw; }
 }
+/* `.md` aísla sus capas: con el menú abierto sube entera, para que nada de fuera le quede encima. */
+.md:has(> header[data-abierto]) { z-index: 50; }
 .md > nav.sticky { background: transparent; border-color: transparent; }
 .md > nav.sticky::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--negro) 55%, transparent); }
 .md > nav.sticky > div:first-child,

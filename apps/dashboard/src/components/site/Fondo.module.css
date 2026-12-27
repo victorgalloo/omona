@@ -1,0 +1,13 @@
+/* El vidrio detrás del encabezado de una página interior: mismo material que la portada, otras líneas. Se funde a negro hacia abajo. */
+.fondo { position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(440px, 62svh, 640px); overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000 32%, rgb(0 0 0 / 0.62) 58%, rgb(0 0 0 / 0.16) 84%, transparent); }
+/* Con un globo en la entrada: baja hasta sus fuentes. */
+.fondo[data-hasta='globo'] { height: max(100svh, 820px); mask-image: linear-gradient(#000 66%, transparent); }
+/* La imagen fija, con el brillo ya bajo, es lo que queda sin JavaScript o sin WebGL. */
+.fondo::before { content: ''; position: absolute; inset: 0; background: var(--ancho) center / 100% 100%; }
+.fondo canvas { position: relative; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
+.fondo canvas[data-listo] { opacity: 1; }
+@media (max-aspect-ratio: 1/1) { .fondo::before { background-image: var(--alto); } }
+@media (prefers-reduced-motion: reduce) { .fondo canvas { transition: none; } }
+@media (prefers-contrast: more), print { .fondo { display: none; } }
+/* Lo que la barra fija ocupa arriba. */
+.aire { height: calc(68px + env(safe-area-inset-top)); }

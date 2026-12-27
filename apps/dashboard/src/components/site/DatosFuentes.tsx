@@ -1,7 +1,7 @@
 import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { LandingNav } from '@/components/landing/LandingNav';
+import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
@@ -41,7 +41,7 @@ export async function FuentesPage() {
   const fuentes = [...(lista?.fuentes || [])].sort((a, b) => a.institucion.localeCompare(b.institucion, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
   return (
     <div lang="es-MX" className="md min-h-screen bg-paper text-obsidian">
-      <LandingNav lang="es" />
+      <Encabezado />
       <main>
         <section className="py-[clamp(32px,4vw,64px)]">
           <Wrap>
@@ -118,7 +118,7 @@ export async function FuentePage({ slug }: { slug: string }) {
   return (
     <div lang="es-MX" className="md min-h-screen bg-paper text-obsidian">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
-      <LandingNav lang="es" />
+      <Encabezado />
       <main>
         <section className="py-[clamp(32px,4vw,64px)]">
           <Wrap>

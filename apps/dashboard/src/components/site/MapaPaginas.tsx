@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LandingNav } from '@/components/landing/LandingNav';
+import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
 import { CORREO_CORRECCIONES } from '@/lib/datosMx';
@@ -50,7 +50,7 @@ function Hoja({ url, nombre, desc, lugar, clave, migas, children }: { url: strin
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       {/* el botón flotante de WhatsApp tapaba «Ver en el mapa» y las cifras; solo se quita aquí */}
       <style>{'a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
-      <LandingNav lang="es" />
+      <Encabezado />
       <main>{children}</main>
       <HomeFooter />
     </div>

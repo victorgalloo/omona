@@ -2,7 +2,7 @@ import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { LandingNav } from '@/components/landing/LandingNav';
+import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from '@/components/site/Home';
 import { DatosBuscador } from '@/components/site/DatosBuscador';
@@ -48,7 +48,7 @@ export default async function Page({ params }: P) {
   const hermanas = listas().filter((x) => x.grupo === l.grupo && x.clave !== l.clave);
   return (
     <div lang="es-MX" className="md min-h-screen bg-paper text-obsidian">
-      <LandingNav lang="es" />
+      <Encabezado />
       <main>
         <section className="pb-[clamp(32px,4vw,56px)] pt-6" aria-labelledby="titulo-lista">
           <div className="mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)]">

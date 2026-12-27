@@ -1,6 +1,6 @@
 import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
-import { LandingNav } from '@/components/landing/LandingNav';
+import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from '@/components/site/Home';
 import { ORG_ID } from '@/lib/entidad';
@@ -44,7 +44,7 @@ export function EmpresaPublica({ ficha }: { ficha: FichaEmpresa }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       {/* en celular el botón flotante de WhatsApp tapaba la liga de corrección */}
       <style>{'@media (max-width: 767px){a.fixed[data-evento="whatsapp"]{display:none!important}}'}</style>
-      <LandingNav lang="es" />
+      <Encabezado />
       <main>
         <section className="pb-8 pt-[clamp(24px,3vw,48px)]" aria-labelledby="titulo-empresa">
           <Wrap>

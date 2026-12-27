@@ -64,7 +64,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Expendio />
         <Logistica />
       </section>
-      <div id="mapa-mx">
+      <div id="mapa-mx" className="scroll-mt-20">
         <ConsultaMexico />
       </div>
     </>

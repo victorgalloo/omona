@@ -1,5 +1,4 @@
 /* Aquí el encabezado es negro parejo: con el degradado del resto del sitio se leía el texto que pasa detrás. */
-.pagina.pagina > nav:global(.sticky)::before { background: #000; }
 /* Mapa por municipio. Celular: controles, mapa, renglón de lo elegido, leyenda y luego la ficha, en ese orden y sin
    encimarse. Desde 960 px: el mapa se queda fijo a la izquierda y la ficha corre a la derecha. */
 .todo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
