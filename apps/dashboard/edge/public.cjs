@@ -14,7 +14,9 @@ ${require('./privado/api.mjs').documentar({info:{},paths:{}})}
 `;
   text('/datos/llms.txt', docs);
   for (const path of ['/llms.txt','/llms-full.txt']) text(path, docs + `
-- [Omona](${root}/)
+- [Omona · Pentesting](${root}/): un simulacro de hackeo para tu empresa. Con permiso firmado, intentamos entrar a tu página, tu app o tu nube como lo haría un hacker. Te decimos por dónde se puede y cómo cerrarlo, con un reporte por cada falla comprobada. Se empieza con una llamada gratis de 30 minutos. Es un servicio aparte de la revisión defensiva de /seguridad.
+- [Preparación para SOC 2, ISO 27001 e ISO 42001](${root}/soc-2-iso-27001)
+- [Más servicios](${root}/servicios): ventas, datos y marketing.
 - [Mapa por municipio](${root}/datos/mapa): ${mapa}. Negocios, empleo formal, personas ocupadas, remesas, pobreza, sequía, dos fondos federales y vivienda, cada dato con periodo, institución y liga oficial. Una página por municipio, por ejemplo ${root}/datos/mapa/guanajuato/leon. Lo que la fuente no trae dice «sin dato».
 - [Globo en vivo](${root}/datos/en-vivo): barcos, sismos, cámaras públicas y puntos de calor con la hora de cada dato. [La hora por la sombra](${root}/datos/en-vivo/sombra): con lugar, fecha y dirección de la sombra dice a qué hora se tomó una foto. [Antes y después](${root}/datos/en-vivo/antes-y-despues): el mismo lugar en dos años desde 2017, con fotos Sentinel-2 de 10 metros.
 - [Blog](${root}/blog)
