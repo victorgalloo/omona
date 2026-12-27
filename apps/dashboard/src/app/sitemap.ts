@@ -640,6 +640,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    ...['', '/sombra', '/antes-y-despues'].map((r) => ({ url: `${baseUrl}/datos/en-vivo${r}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${baseUrl}/datos/mapa`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
     ...Object.values(ESTADOS).map((d) => ({ url: `${baseUrl}${rutaEstado(d.slug)}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...Object.values(ESTADOS).flatMap((d) => d.municipios.map((m) => ({ url: `${baseUrl}${ruta(d, m)}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 }))),

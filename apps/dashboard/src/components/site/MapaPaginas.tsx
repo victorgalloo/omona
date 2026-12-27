@@ -98,7 +98,7 @@ export function PaisPagina() {
     <Hoja url={`${BASE}${RAIZ}`} nombre="Municipios de México en datos oficiales" desc={DESC} lugar="México" migas={[]}>
       <section className={cabeza}>
         <Wrap>
-          <Migas de={[{ n: 'Datos MX', u: '/datos' }]} />
+          <Migas de={[{ n: 'Datos MX', u: '/datos' }, { n: 'Globo en vivo', u: '/datos/en-vivo' }]} />
           <h1 className={titular}>Así está tu municipio</h1>
           <p className="!mb-5 !mt-2 !text-base">
             {COMPLETO

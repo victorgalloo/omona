@@ -89,6 +89,7 @@ export const GRUPOS: Grupo[] = [
     paginas: [
       { href: '/datos', label: 'Directorio de empresas', linea: 'Busca por nombre o RFC en fuentes oficiales.', id: 'empresas' },
       { href: '/datos/mapa', label: 'Mapa por municipio', linea: 'Busca el tuyo por nombre.' },
+      { href: '/datos/en-vivo', label: 'Globo en vivo', linea: 'Aviones, sismos, sombras y fotos de satélite.' },
       { href: '/datos#mapa-mx', label: 'Mapa de México', linea: 'Por estado y giro.', id: 'mapa-mx' },
       { href: '/datos/fuentes', label: 'Directorio de fuentes oficiales' },
       { href: '/plantas-volkswagen-silao-puebla', label: 'Volkswagen: aperturas en Silao y Puebla' },

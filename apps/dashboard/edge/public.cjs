@@ -16,6 +16,7 @@ ${require('./privado/api.mjs').documentar({info:{},paths:{}})}
   for (const path of ['/llms.txt','/llms-full.txt']) text(path, docs + `
 - [Omona](${root}/)
 - [Mapa por municipio](${root}/datos/mapa): ${mapa}. Negocios, empleo formal, personas ocupadas, remesas, pobreza, sequía, dos fondos federales y vivienda, cada dato con periodo, institución y liga oficial. Una página por municipio, por ejemplo ${root}/datos/mapa/guanajuato/leon. Lo que la fuente no trae dice «sin dato».
+- [Globo en vivo](${root}/datos/en-vivo): aviones de aerolínea, barcos, sismos y puntos de calor con la hora de cada dato. [La hora por la sombra](${root}/datos/en-vivo/sombra): con lugar, fecha y dirección de la sombra dice a qué hora se tomó una foto. [Antes y después](${root}/datos/en-vivo/antes-y-despues): el mismo lugar en dos años desde 2017, con fotos Sentinel-2 de 10 metros.
 - [Blog](${root}/blog)
 - [Seguridad](${root}/seguridad)
 - [Mapa del sitio](${root}/sitemap.xml)
