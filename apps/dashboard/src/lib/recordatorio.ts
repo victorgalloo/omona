@@ -53,8 +53,8 @@ type DefGiro = Opcion<Giro> & {
 export const GIROS: readonly DefGiro[] = [
   {
     id: 'general',
-    es: 'General / otro giro',
-    en: 'General / other',
+    es: 'Otro negocio',
+    en: 'Other business',
     usted: false,
     citaEs: 'cita',
     citaEn: 'appointment',
@@ -63,8 +63,8 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'clinica',
-    es: 'Clínica, dental o terapia',
-    en: 'Clinic, dental or therapy',
+    es: 'Consultorio, dentista o terapia',
+    en: 'Doctor, dentist or therapist',
     usted: true,
     citaEs: 'cita',
     citaEn: 'appointment',
@@ -99,7 +99,7 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'domicilio',
-    es: 'Plomería, aire acondicionado o limpieza (visita a domicilio)',
+    es: 'Plomería, aire o limpieza a domicilio',
     en: 'Plumbing, HVAC or cleaning (home visit)',
     usted: false,
     citaEs: 'visita',
@@ -112,7 +112,7 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'impuestos',
-    es: 'Contador o preparador de impuestos',
+    es: 'Contador o impuestos',
     en: 'Accountant or tax preparer',
     usted: true,
     citaEs: 'cita',
@@ -124,8 +124,8 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'legal',
-    es: 'Abogado o consultoría',
-    en: 'Lawyer or consulting',
+    es: 'Abogado o asesor',
+    en: 'Lawyer or consultant',
     usted: true,
     citaEs: 'consulta',
     citaEn: 'consultation',
@@ -136,8 +136,8 @@ export const GIROS: readonly DefGiro[] = [
   },
   {
     id: 'inmobiliaria',
-    es: 'Inmobiliaria (visita a una propiedad)',
-    en: 'Real estate (property showing)',
+    es: 'Inmobiliaria',
+    en: 'Real estate',
     usted: true,
     citaEs: 'visita',
     citaEn: 'showing',
@@ -149,15 +149,15 @@ export const GIROS: readonly DefGiro[] = [
 ];
 
 export const MOMENTOS: readonly Opcion<Momento>[] = [
-  { id: 'confirmacion', es: 'Confirmación (al agendar)', en: 'Confirmation (at booking)' },
+  { id: 'confirmacion', es: 'Confirmación', en: 'Confirmation' },
   { id: 'dia-antes', es: 'Recordatorio un día antes', en: 'Reminder one day before' },
   { id: 'mismo-dia', es: 'Recordatorio 2 horas antes', en: 'Reminder 2 hours before' },
-  { id: 'no-llego', es: 'No llegó (ofrecer otro horario)', en: 'No-show (offer a new time)' },
-  { id: 'politica', es: 'Política de cancelación y de no presentarse', en: 'Cancellation and no-show policy' },
+  { id: 'no-llego', es: 'No llegó', en: 'No-show' },
+  { id: 'politica', es: 'Regla de cancelación', en: 'Cancellation policy' },
 ];
 
 export const CANALES: readonly Opcion<Canal>[] = [
-  { id: 'sms', es: 'SMS (mensaje de texto)', en: 'Text message (SMS)' },
+  { id: 'sms', es: 'Mensaje de texto', en: 'Text message' },
   { id: 'whatsapp', es: 'WhatsApp', en: 'WhatsApp' },
   { id: 'correo', es: 'Correo', en: 'Email' },
 ];
@@ -166,28 +166,28 @@ export const CANALES: readonly Opcion<Canal>[] = [
 export const CUANDO: readonly { momento: Momento; es: { cuando: string; para: string }; en: { cuando: string; para: string } }[] = [
   {
     momento: 'confirmacion',
-    es: { cuando: 'Al agendar', para: 'Que el cliente tenga por escrito la fecha, la hora y el lugar.' },
-    en: { cuando: 'At booking', para: 'The client has the date, time and place in writing.' },
+    es: { cuando: 'Al agendar', para: 'Que tenga el día y la hora por escrito.' },
+    en: { cuando: 'When they book', para: 'So they have the day and time in writing.' },
   },
   {
     momento: 'dia-antes',
-    es: { cuando: 'Un día antes', para: 'Que confirme o cambie a tiempo, y puedas dar el horario a otra persona.' },
-    en: { cuando: 'One day before', para: 'They confirm or reschedule in time, so you can give the slot to someone else.' },
+    es: { cuando: 'El día anterior', para: 'Que confirme, o puedas darle esa hora a otro.' },
+    en: { cuando: 'The day before', para: 'So they can confirm, or you can fill the spot.' },
   },
   {
     momento: 'mismo-dia',
-    es: { cuando: '2 horas antes', para: 'Que salga a tiempo y no se le olvide.' },
-    en: { cuando: '2 hours before', para: 'They leave on time and do not forget.' },
+    es: { cuando: 'El mismo día', para: 'Que no se le olvide.' },
+    en: { cuando: 'The same day', para: 'So it’s fresh in their mind.' },
   },
   {
     momento: 'no-llego',
-    es: { cuando: 'El mismo día, si no llegó', para: 'Recuperar la cita sin regañar a nadie.' },
-    en: { cuando: 'Same day, if they did not show', para: 'Win the appointment back without blaming anyone.' },
+    es: { cuando: 'Ya que pasó la hora', para: 'Ofrecerle otra, sin regaños.' },
+    en: { cuando: 'After a missed appointment', para: 'Offer a new time, no hard feelings.' },
   },
   {
     momento: 'politica',
-    es: { cuando: 'Al agendar, junto con la confirmación', para: 'Que conozca la regla antes de faltar, no después.' },
-    en: { cuando: 'At booking, with the confirmation', para: 'They know the rule before missing, not after.' },
+    es: { cuando: 'Con la confirmación', para: 'Que la sepa desde el principio.' },
+    en: { cuando: 'With the confirmation', para: 'So they know the policy up front.' },
   },
 ];
 

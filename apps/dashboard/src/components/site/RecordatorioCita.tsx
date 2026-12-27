@@ -5,7 +5,6 @@ import { HomeFooter } from '@/components/home/HomeFooter';
 import { GeneradorRecordatorio } from '@/components/site/GeneradorRecordatorio';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, ORG_DESC_ES, ORG_ID, PERSON } from '@/lib/entidad';
-import { codificacionSms, sinAcentosSms } from '@/lib/buzon';
 import { CUANDO, MOMENTOS, armarMensaje, type DatosRecordatorio } from '@/lib/recordatorio';
 
 /**
@@ -34,22 +33,22 @@ const T = {
     path: ES_PATH,
     title: 'Mensaje de confirmación de cita: plantillas | Omona',
     desc: 'Plantillas gratis de mensaje de confirmación y recordatorio de cita por WhatsApp, SMS o correo, en español e inglés. Se arman en tu navegador.',
-    tension: 'Cada cita que no llega es una hora que ya pagaste y no cobras.',
+    tension: 'Gratis · Que tu cliente de las 10 llegue, o te avise a tiempo y le des esa hora a otro.',
     h1: 'Mensaje de confirmación de cita y recordatorio, listos para que sí lleguen',
-    dato: 'De 593 negocios hispanos en EE. UU. que revisamos el 26-nov-2026, solo el 4.7 % (28 de 593) deja apartar cita en línea. Esa herramienta manda el recordatorio sola. En los demás, depende de que alguien se acuerde.',
-    datoLiga: { href: '/verificador-embudo-bilingue', label: 'ver la medición' },
-    ahora: 'Elige tu giro, escribe fecha y hora, y sale el mensaje listo para copiar o abrir en WhatsApp. Nada sale de tu navegador.',
-    cta: 'Arma tu mensaje',
+    dato: 'En una revisión de citas médicas, con recordatorio por mensaje llegó el 78.6 % de los pacientes; sin recordatorio, el 67.8 %.',
+    datoLiga: { href: FUENTE_COCHRANE, label: 'Ver el estudio' },
+    ahora: 'Escoge tu tipo de negocio y pon fecha y hora. La página escribe el mensaje; tú lo mandas por mensaje de texto, WhatsApp o correo. Sin abrir cuenta.',
+    cta: 'Escribe tu mensaje gratis',
     app: 'Generador de mensaje de confirmación y recordatorio de cita',
     area: 'Procesos comerciales + IA',
     areaHref: '/comercial-ia',
     cuandoH: 'Qué mandar y cuándo',
     cuandoCols: ['Mensaje', 'Cuándo', 'Para qué'],
     ejemplosH: 'Ejemplos de mensaje de confirmación y recordatorio de cita',
-    ejemplosSub: 'Armados con las mismas plantillas del generador. Clínica Dental Sonrisa y Taller Hernández son negocios de ejemplo, no clientes.',
+    ejemplosSub: 'Los negocios y los clientes son inventados.',
     ejemplos: [
       {
-        titulo: 'Recordatorio un día antes por SMS (clínica dental en Houston)',
+        titulo: 'Recordatorio un día antes, por mensaje de texto (dentista)',
         d: {
           negocio: 'Clínica Dental Sonrisa',
           giro: 'clinica',
@@ -61,111 +60,112 @@ const T = {
         },
       },
       {
-        titulo: 'Confirmación al agendar por WhatsApp (taller mecánico en Monterrey)',
+        titulo: 'Confirmación al agendar, por WhatsApp (taller)',
         d: {
           negocio: 'Taller Hernández',
           giro: 'taller',
           momento: 'confirmacion',
           canal: 'whatsapp',
           cliente: 'Luis',
-          fecha: 'jueves 11 de diciembre',
+          fecha: 'jueves 14 de enero',
           hora: '9:00',
           direccion: 'Av. Constitución 100, Monterrey, N. L.',
         },
       },
       {
-        titulo: 'Política de cancelación con cuota de $25, por SMS',
-        d: { negocio: 'Clínica Dental Sonrisa', giro: 'clinica', momento: 'politica', canal: 'sms', horasAviso: 24, cuota: '25' },
+        titulo: 'Política de cancelación con cuota de $25 (salón)',
+        d: { negocio: 'Salón Rosy', giro: 'salon', momento: 'politica', canal: 'sms', horasAviso: 24, cuota: '25' },
       },
     ] as Ejemplo[],
-    caracteres: 'caracteres',
-    seg: (n: number) => (n === 1 ? '1 segmento' : `${n} segmentos`),
-    sinAcentos: 'sin á, í, ó, ú',
-    escalaH: 'Cuántos negocios hispanos dejan apartar cita en línea, por giro',
-    escalaSub: 'Misma medición: portadas públicas de 593 miembros de las cámaras hispanas de Fort Worth (TX) y New Jersey.',
-    escalaCols: ['Giro', 'Deja apartar cita en línea'],
+    escalaH: '¿Tu página deja apartar cita? Solo 28 de 593 lo permiten',
+    escalaSub: 'Abrimos la página principal de 593 negocios el 26 de noviembre de 2026. Son miembros de dos grupos de negocios hispanos, en Fort Worth, Texas, y Nueva Jersey.',
+    escalaCols: ['Tipo de negocio', 'Deja apartar cita'],
     escala: [
       ['Salud', '12.9 % (4 de 31)'],
       ['Restaurantes', '13.8 % (4 de 29)'],
       ['Finanzas y seguros', '9.1 % (8 de 88)'],
       ['Servicios profesionales', '7.8 % (5 de 64)'],
-      ['Construcción y contratistas', '1.3 % (1 de 75)'],
-      ['Total', '4.7 % (28 de 593)'],
+      ['Construcción', '1.3 % (1 de 75)'],
+      ['Todos, con otros giros', '4.7 % (28 de 593)'],
     ],
-    escalaPie: 'Lectura pasiva de la portada pública, 26-nov-2026; lo que se pinta solo con JavaScript no se ve, así que es un piso.',
-    smsH: 'Cuánto cuesta un SMS en español',
-    smsSub: 'Una sola «á» pasa todo el mensaje de GSM-7 a UCS-2 y lo parte en más segmentos. Cada segmento se cobra como un mensaje.',
-    smsCols: ['Codificación', '1 SMS', 'Por segmento si son varios', 'Cuándo se usa'],
+    escalaPie: 'Es lo que se veía al abrir la página; puede haber algunos más que no alcanzamos a ver.',
+    smsH: '¿Usas un programa que manda mensajes? Cuida los acentos',
+    smsSub: 'Si los mandas tú a mano, sáltate esta parte. El programa cobra cada mensaje, y uno largo cuenta como 2 o más. Por WhatsApp o correo no aplica.',
+    smsCols: ['Tu mensaje', 'Lo que cabe', 'Ojo'],
     smsRows: [
-      ['GSM-7', '160', '153', 'Letras sin acento, números, é, ñ, ü, ¿ y ¡ (y ^ { } [ ] ~ | € \\ que cuentan 2)'],
-      ['UCS-2', '70', '67', 'Basta un carácter fuera de GSM-7: á, í, ó, ú, comillas tipográficas, raya (—) o emoji'],
+      ['Sin á, í, ó, ú', '160 letras', 'La é y la ñ no encarecen.'],
+      ['Con á, í, ó o ú', '70 letras', 'Basta un acento de esos, o un emoji.'],
     ],
     unoH: 'Por qué «Responda 1» y no «Responda SÍ»',
-    uno: 'La «Í» de «SÍ» no está en GSM-7: con ella el SMS entero pasa a UCS-2 y cabe en 70 caracteres en vez de 160. Un «1» se entiende igual, se contesta con un dedo y no encarece el mensaje.',
+    uno: 'La «Í» de «SÍ» baja lo que cabe a 70 letras. El «1» no.',
     faqH: 'Preguntas frecuentes sobre el recordatorio de cita',
     faqs: [
       {
         q: '¿Cuándo mando el recordatorio de cita?',
-        a: 'Manda la confirmación al agendar. Después, un recordatorio un día antes y otro 2 horas antes. Si no llegó, escribe ese mismo día para ofrecer otro horario.',
+        a: 'Confirma al agendar y recuérdale un día antes y 2 horas antes. Si no llegó, escríbele ese mismo día.',
       },
       {
         q: '¿De verdad sirve un recordatorio por mensaje?',
-        a: 'Una revisión Cochrane juntó 7 estudios con 5,841 pacientes. Con recordatorio por mensaje llegó el 78.6 %; sin recordatorio, el 67.8 %. Y costó menos que llamar.',
-        liga: { href: FUENTE_COCHRANE, label: 'Ver el estudio en PubMed', ext: true },
+        a: 'En citas médicas, sí. Una revisión de 2013 juntó varios experimentos con miles de pacientes de consultorios y hospitales. Con mensaje llegó el 78.6 %; con llamada, el 80.3 %; sin recordatorio, el 67.8 %. En dos de esos estudios el mensaje costó menos de la mitad que la llamada.',
+        liga: { href: FUENTE_COCHRANE, label: 'Ver el estudio', ext: true },
       },
       {
         q: '¿Puedo cobrar por no presentarse (no-show fee)?',
-        a: 'Sí, si el cliente la aceptó por escrito antes de agendar y la ve en la confirmación. Revisa las reglas de tu estado y de tu procesador de tarjetas. Si atiendes con seguro médico, revisa también las de la aseguradora. Esto no es asesoría legal.',
+        a: 'Depende de tu estado y de la compañía con la que cobras tarjetas: revisa sus reglas. Pide que el cliente acepte la cuota por escrito antes de agendar y repítela en la confirmación. Si recibes seguro médico, revisa también las del seguro. Esto no es asesoría legal.',
       },
       {
         q: '¿Por qué «Responda 1» y no «Responda SÍ»?',
-        a: 'Porque la «Í» saca el SMS del alfabeto barato (GSM-7): el mensaje pasa de 160 a 70 caracteres y se cobra en más partes. Con «1» el cliente contesta igual de fácil.',
+        a: 'Se contesta con un dedo y no encarece el mensaje.',
       },
       {
         q: '¿Necesito permiso para mandar SMS desde mi negocio?',
-        a: 'El cliente debe haberte dado su número para recibir mensajes. En EE. UU., el número que manda desde una aplicación va registrado en A2P 10DLC, y el mensaje dice cómo darse de baja (responder STOP), según la asociación de la industria celular de EE. UU. (CTIA). En WhatsApp, el cliente es quien guarda tu número o te escribe primero.',
-        liga: { href: FUENTE_CTIA, label: 'Principios de mensajería de CTIA', ext: true },
+        a: 'El cliente tiene que haberte dado su número y aceptado que le escribas. Si usas un programa que los manda, en Estados Unidos hay que registrar tu número con las compañías de teléfono; pregúntale a quien te ponga el programa. Esos mensajes también deben decir cómo dejar de recibirlos: para eso es STOP.',
+        liga: { href: FUENTE_CTIA, label: 'Ver las reglas', ext: true },
       },
       {
         q: '¿Y si quiero que se mande solo?',
-        a: 'Un programa de agenda en línea lo manda solo. Si tus citas llegan por WhatsApp, el agente de seguimiento te deja cada mañana a quién escribir y su mensaje ya escrito.',
-        liga: { href: '/agente-seguimiento-whatsapp', label: 'Ver el agente de seguimiento' },
+        a: 'Muchas agendas en línea lo mandan solas. Omona, la empresa que hizo esta página, tiene otra cosa: un programa que te deja escritos la confirmación y el recordatorio de cada cita. Tú solo les das enviar. Le decimos empleado digital y se paga: viene en los planes, desde USD 250 al mes.',
+        liga: { href: '/comercial-ia', label: 'Conoce los empleados digitales' },
       },
     ] as Faq[],
     fuentes: 'Fuentes:',
-    cochrane: 'Gurol-Urganci y otros, «Mobile phone messaging reminders for attendance at healthcare appointments», Cochrane (2013)',
-    linksLabel: 'Guías relacionadas:',
+    fuentesSms: ['cuántas letras caben', 'qué letras no encarecen'],
+    fuentesFaq: [
+      'revisión de 2013 sobre recordatorios de citas médicas',
+      'reglas de la asociación de compañías de celular de Estados Unidos',
+    ],
+    linksLabel: 'También te sirve:',
     links: [
-      { href: '/blog/recordatorio-y-mensaje-de-confirmacion-de-cita', label: 'Mensaje de confirmación de cita: 13 ejemplos por momento y por giro' },
-      { href: '/blog/politicas-de-cancelacion-para-negocios', label: 'Políticas de cancelación listas para copiar, por giro' },
-      { href: '/generador-saludo-buzon-de-voz', label: 'Generador de saludo de buzón de voz' },
-      { href: '/agente-seguimiento-whatsapp', label: 'Agente de seguimiento por WhatsApp' },
-      { href: '/agente-contratos-mantenimiento', label: 'Agente de contratos de mantenimiento' },
-      { href: '/agente-documentos-taxes', label: 'Agente de documentos para hacer taxes' },
-      { href: '/verificador-embudo-bilingue', label: 'Verificador de respuesta rápida' },
-      { href: EN_PATH, label: 'English version (US)' },
+      { href: '/blog/recordatorio-y-mensaje-de-confirmacion-de-cita', label: '13 ejemplos de confirmación' },
+      { href: '/blog/politicas-de-cancelacion-para-negocios', label: 'Reglas de cancelación por tipo de negocio' },
+      { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón de voz' },
+      { href: '/agente-seguimiento-whatsapp', label: 'Seguimiento a clientes por WhatsApp' },
+      { href: '/agente-contratos-mantenimiento', label: 'Para aire acondicionado: contratos de mantenimiento' },
+      { href: '/agente-documentos-taxes', label: 'Para contadores: juntar los papeles de impuestos' },
+      { href: '/verificador-embudo-bilingue', label: '7 cosas que revisar en tu página' },
+      { href: EN_PATH, label: 'English' },
     ],
   },
   en: {
     path: EN_PATH,
     title: 'Appointment Reminder Text Templates (Free) | Omona',
     desc: 'Free appointment reminder templates for text, WhatsApp and email, in English and Spanish, plus a no-show policy. Built in your browser, no sign-up.',
-    tension: "Every no-show is an hour you already paid for and can't bill.",
+    tension: 'Free · Help your 10 o’clock show up, or tell you in time to fill the spot.',
     h1: 'Appointment reminder text templates that cut no-shows',
-    dato: 'Of 593 Hispanic-owned businesses in the US we checked on Nov 26, 2026, only 4.7 % (28 of 593) let clients book online. That kind of tool sends the reminder for you. Everywhere else, it depends on someone remembering.',
-    datoLiga: { href: '/en/speed-to-lead-checker', label: 'see the data' },
-    ahora: 'Pick your industry, type the date and time, and get a message ready to copy or open in WhatsApp. Nothing leaves your browser.',
-    cta: 'Build your message',
+    dato: 'In a review of medical appointments, 78.6% of patients showed up when they got a text reminder. With no reminder, 67.8% did.',
+    datoLiga: { href: FUENTE_COCHRANE, label: 'See the study' },
+    ahora: 'Pick your type of business and add the date and time. This page writes the message; you send it by text, WhatsApp or email. No sign-up.',
+    cta: 'Write my free message',
     app: 'Appointment Confirmation & Reminder Text Generator',
     area: 'Bilingual commercial AI',
     areaHref: '/en/commercial-ai',
     cuandoH: 'What to send and when',
     cuandoCols: ['Message', 'When', 'Why'],
     ejemplosH: 'Appointment reminder text examples',
-    ejemplosSub: 'Built with the same templates as the generator. Sonrisa Dental Clinic and Rivera Plumbing & HVAC are sample businesses, not clients.',
+    ejemplosSub: 'The businesses and clients are made up.',
     ejemplos: [
       {
-        titulo: 'Text reminder one day before (dental clinic in Houston)',
+        titulo: 'Appointment reminder one day before, by text (dentist)',
         d: {
           negocio: 'Sonrisa Dental Clinic',
           giro: 'clinica',
@@ -177,7 +177,7 @@ const T = {
         },
       },
       {
-        titulo: 'WhatsApp reminder 2 hours before (plumbing & HVAC home visit)',
+        titulo: 'Appointment reminder 2 hours before, by WhatsApp (plumber)',
         d: {
           negocio: 'Rivera Plumbing & HVAC',
           giro: 'domicilio',
@@ -189,76 +189,74 @@ const T = {
         },
       },
       {
-        titulo: 'No-show policy with a $25 fee, by text',
-        d: { negocio: 'Sonrisa Dental Clinic', giro: 'clinica', momento: 'politica', canal: 'sms', horasAviso: 24, cuota: '25' },
+        titulo: 'No-show policy with a $25 fee (hair salon)',
+        d: { negocio: "Rosy's Hair Salon", giro: 'salon', momento: 'politica', canal: 'sms', horasAviso: 24, cuota: '25' },
       },
     ] as Ejemplo[],
-    caracteres: 'characters',
-    seg: (n: number) => (n === 1 ? '1 segment' : `${n} segments`),
-    sinAcentos: 'without á, í, ó, ú',
-    escalaH: 'How many Hispanic-owned businesses let clients book online, by industry',
-    escalaSub: 'Same measurement: public homepages of 593 member businesses of the Fort Worth (TX) and New Jersey Hispanic chambers.',
-    escalaCols: ['Industry', 'Lets clients book online'],
+    escalaH: 'Can clients book on your website? Only 28 of 593 businesses let them',
+    escalaSub: 'We opened the homepages of 593 businesses on November 26, 2026. They belong to two Hispanic business groups, one in Fort Worth, Texas, and one in New Jersey.',
+    escalaCols: ['Type of business', 'Lets clients book'],
     escala: [
-      ['Health care', '12.9 % (4 of 31)'],
-      ['Restaurants', '13.8 % (4 of 29)'],
-      ['Finance & insurance', '9.1 % (8 of 88)'],
-      ['Professional services', '7.8 % (5 of 64)'],
-      ['Construction & contractors', '1.3 % (1 of 75)'],
-      ['Total', '4.7 % (28 of 593)'],
+      ['Health care', '12.9% (4 of 31)'],
+      ['Restaurants', '13.8% (4 of 29)'],
+      ['Finance and insurance', '9.1% (8 of 88)'],
+      ['Professional services', '7.8% (5 of 64)'],
+      ['Construction', '1.3% (1 of 75)'],
+      ['All, with other types', '4.7% (28 of 593)'],
     ],
-    escalaPie: 'Passive read of the public homepage, Nov 26, 2026; anything drawn only with JavaScript is not seen, so this is a floor.',
-    smsH: 'Why Spanish texts can cost double',
-    smsSub: 'A single «á» switches the whole message from GSM-7 to UCS-2 and splits it into more segments. Each segment is billed as one message.',
-    smsCols: ['Encoding', '1 SMS', 'Per segment if several', 'When it applies'],
+    escalaPie: 'We only checked homepages, so we may have missed a few.',
+    smsH: 'Texting in Spanish with a program? Watch the accents',
+    smsSub: 'If you text clients yourself, or only in English, skip this part. The program bills each text, and a long one counts as 2 or more. It doesn’t apply to WhatsApp or email.',
+    smsCols: ['Your text', 'What fits in one', 'Good to know'],
     smsRows: [
-      ['GSM-7', '160', '153', 'Unaccented letters, digits, é, ñ, ü, ¿ and ¡ (plus ^ { } [ ] ~ | € \\, which count as 2)'],
-      ['UCS-2', '70', '67', 'One character outside GSM-7 is enough: á, í, ó, ú, curly quotes, em dash (—) or emoji'],
+      ['No á, í, ó or ú', '160 characters', 'é and ñ don’t cost more.'],
+      ['Any á, í, ó or ú', '70 characters', 'Just one does it. So does an emoji.'],
     ],
-    unoH: 'Why “Reply 1” and not “Reply YES”',
-    uno: 'In Spanish, “SÍ” carries an “Í” that is not in GSM-7: the whole text switches to UCS-2 and fits 70 characters instead of 160. A “1” works in both languages, takes one tap and costs nothing extra.',
+    unoH: 'Why “Reply 1” and not a word',
+    uno: 'It takes one tap and works in English and Spanish.',
     faqH: 'Appointment reminder text FAQ',
     faqs: [
       {
         q: 'When should I send an appointment reminder?',
-        a: 'Send the confirmation at booking. Then send one reminder a day before and another 2 hours before. If they did not show, write the same day to offer another time.',
+        a: 'Confirm when they book, then remind them the day before and 2 hours before. If they don’t show, message them that same day.',
       },
       {
         q: 'Do text reminders really work?',
-        a: 'A Cochrane review pooled 7 studies with 5,841 patients. With a text reminder, 78.6 % showed up; with no reminder, 67.8 %. And it cost less than calling.',
-        liga: { href: FUENTE_COCHRANE, label: 'See the study on PubMed', ext: true },
+        a: 'For medical appointments, yes. A 2013 review combined several experiments with thousands of patients at clinics and hospitals. With a text, 78.6% showed up; with a call, 80.3%; with no reminder, 67.8%. In two of those studies, the text cost less than half as much as the call.',
+        liga: { href: FUENTE_COCHRANE, label: 'See the study', ext: true },
       },
       {
         q: 'Can I charge a no-show fee?',
-        a: 'Yes, if the client accepted it in writing before booking and sees it in the confirmation. Check the rules of your state and your card processor. If you take health insurance, check the insurer’s rules too. This is not legal advice.',
+        a: 'It depends on your state and the company that handles your card payments, so check their rules. Have the client agree to the fee in writing before they book, and repeat it in the confirmation. If you take health insurance, check the insurer’s rules too. This is not legal advice.',
       },
       {
         q: 'Why “Reply 1” and not “Reply SÍ” in Spanish?',
-        a: 'Because the “Í” takes the text out of the cheap alphabet (GSM-7): the message drops from 160 to 70 characters and is billed in more parts. With “1” the client replies just as easily.',
+        a: 'The “Í” in “SÍ” cuts a text from 160 characters to 70. “YES” in English doesn’t.',
       },
       {
         q: 'Do I need permission to text clients from my business?',
-        a: 'The client must have given you their number to receive messages. In the US, a number that sends from an application is registered for A2P 10DLC, and the message says how to opt out (reply STOP), under the rules of the US wireless industry association (CTIA). On WhatsApp, the client saves your number or writes to you first.',
-        liga: { href: FUENTE_CTIA, label: 'CTIA messaging principles', ext: true },
+        a: 'The client has to have given you their number and agreed to get messages from you. If you use a program that sends texts, in the US your number has to be registered with the phone companies; ask whoever sets up the program. Those texts also have to say how to stop them. That’s what STOP is for.',
+        liga: { href: FUENTE_CTIA, label: 'See the rules', ext: true },
       },
       {
         q: 'What if I want reminders to go out on their own?',
-        a: 'An online booking app sends them on its own. If your appointments come in through WhatsApp, the follow-up agent gives you, every morning, who to write to and the message already written.',
-        liga: { href: '/en/quote-follow-up-agent', label: 'See the follow-up agent' },
+        a: 'Many online booking tools send them for you. Omona, the company behind this page, has something different: a program that writes the confirmation and the reminder for every appointment. You just hit send. We call it a digital employee, and it’s paid: it comes with our plans, from $250 a month.',
+        liga: { href: '/en/commercial-ai', label: 'Meet the digital employees' },
       },
     ] as Faq[],
     fuentes: 'Sources:',
-    cochrane: 'Gurol-Urganci et al., “Mobile phone messaging reminders for attendance at healthcare appointments”, Cochrane (2013)',
-    linksLabel: 'Related guides:',
+    fuentesSms: ['how many characters fit in one text', 'which letters don’t cost more'],
+    fuentesFaq: ['2013 review of medical appointment reminders', 'texting rules from the US wireless industry association'],
+    linksLabel: 'You may also like:',
     links: [
-      { href: '/blog/appointment-reminder-text-templates', label: 'Guide: when to send each reminder, plus a no-show policy text' },
-      { href: '/blog/no-show-policy-template', label: 'No-show and cancellation policy templates, by type of business' },
+      { href: '/blog/appointment-reminder-text-templates', label: 'When to send each reminder' },
+      { href: '/blog/no-show-policy-template', label: 'Cancellation policies by type of business' },
       { href: '/en/voicemail-greeting-generator', label: 'Voicemail greeting generator' },
-      { href: '/en/quote-follow-up-agent', label: 'Quote follow-up agent' },
-      { href: '/en/hvac-maintenance-agreement', label: 'HVAC maintenance agreement agent' },
-      { href: '/en/tax-organizer-agent', label: 'Tax Organizer and Missing Documents Agent' },
-      { href: '/en/speed-to-lead-checker', label: 'Speed-to-lead checker' },
-      { href: ES_PATH, label: 'Versión en español (EE. UU.)' },
+      { href: '/en/quote-follow-up-agent', label: 'WhatsApp follow-up' },
+      { href: '/en/hvac-maintenance-agreement', label: 'For HVAC: maintenance agreements' },
+      { href: '/en/tax-organizer-agent', label: 'For tax preparers: collecting paperwork' },
+      { href: '/en/speed-to-lead-checker', label: '7 things to check on your website' },
+      { href: ES_PATH, label: 'Español' },
     ],
   },
 };
@@ -372,9 +370,9 @@ export function RecordatorioCitaPage({ lang }: { lang: Lang }) {
             </h1>
             <p className="mt-4 max-w-[68ch] text-pretty text-body leading-[1.5] text-charcoal">
               {t.dato}{' '}
-              <Link href={t.datoLiga.href} className={ligaCls}>
+              <a href={t.datoLiga.href} rel="noopener noreferrer" className={ligaCls}>
                 {t.datoLiga.label}
-              </Link>
+              </a>
             </p>
             <p className="mt-4 max-w-[68ch] text-pretty text-sub leading-[1.38] text-charcoal">{t.ahora}</p>
             <div className="mt-6">
@@ -428,27 +426,12 @@ export function RecordatorioCitaPage({ lang }: { lang: Lang }) {
             <div className="mt-6 divide-y divide-hair border-y border-hair">
               {t.ejemplos.map((e) => {
                 const texto = armarMensaje({ ...e.d, orden: lang })[lang] ?? '';
-                const sms = e.d.canal === 'sms';
-                const c = codificacionSms(texto);
-                const barato = sinAcentosSms(texto);
-                const cb = codificacionSms(barato);
                 return (
                   <article key={e.titulo} className="py-6">
                     <h3 className="text-sub font-semibold text-obsidian">{e.titulo}</h3>
                     <p className="mt-3 max-w-[72ch] whitespace-pre-line border-l border-hair pl-3 text-body leading-[1.5] text-obsidian">
                       {texto}
                     </p>
-                    {sms && (
-                      <p className="mt-1.5 text-base tabular-nums text-graphite">
-                        {c.caracteres} {t.caracteres} · {c.codificacion} · {t.seg(c.segmentos)}
-                        {barato !== texto && cb.segmentos < c.segmentos && (
-                          <>
-                            {' '}
-                            ({t.sinAcentos}: {t.seg(cb.segmentos)})
-                          </>
-                        )}
-                      </p>
-                    )}
                   </article>
                 );
               })}
@@ -494,21 +477,19 @@ export function RecordatorioCitaPage({ lang }: { lang: Lang }) {
             </h2>
             <p className="mt-2 max-w-[72ch] text-base leading-[1.5] text-stone">{t.smsSub}</p>
             <div className="mt-6 overflow-x-auto border-y border-hair">
-              <table className="w-full min-w-[640px] border-collapse text-left text-base tabular-nums">
+              <table className="w-full min-w-[480px] border-collapse text-left text-base tabular-nums">
                 <thead>
                   <tr className="border-b border-hair text-graphite">
                     <th className={thCls}>{t.smsCols[0]}</th>
                     <th className={`${thCls} text-right`}>{t.smsCols[1]}</th>
-                    <th className={`${thCls} text-right`}>{t.smsCols[2]}</th>
-                    <th className={`${thCls} pr-0`}>{t.smsCols[3]}</th>
+                    <th className={`${thCls} pr-0`}>{t.smsCols[2]}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-hair">
-                  {t.smsRows.map(([cod, uno, varios, cuando]) => (
+                  {t.smsRows.map(([cod, uno, cuando]) => (
                     <tr key={cod}>
                       <td className="whitespace-nowrap py-3.5 pr-6 align-top font-medium text-obsidian">{cod}</td>
                       <td className="py-3.5 pr-6 text-right align-top tabular-nums text-obsidian">{uno}</td>
-                      <td className="py-3.5 pr-6 text-right align-top tabular-nums text-obsidian">{varios}</td>
                       <td className="py-3.5 align-top leading-[1.5] text-charcoal">{cuando}</td>
                     </tr>
                   ))}
@@ -520,11 +501,11 @@ export function RecordatorioCitaPage({ lang }: { lang: Lang }) {
             <p className="mt-4 text-base leading-[1.5] text-stone">
               {t.fuentes}{' '}
               <a href={FUENTE_TWILIO_LIMITE} rel="noopener noreferrer" className={ligaCls}>
-                Twilio, «What is the SMS character limit?»
+                {t.fuentesSms[0]}
               </a>
               {' · '}
               <a href={FUENTE_TWILIO_GSM} rel="noopener noreferrer" className={ligaCls}>
-                Twilio, «What is GSM-7 character encoding?»
+                {t.fuentesSms[1]}
               </a>
               .
             </p>
@@ -563,11 +544,11 @@ export function RecordatorioCitaPage({ lang }: { lang: Lang }) {
             <p className="mt-4 text-base leading-[1.5] text-stone">
               {t.fuentes}{' '}
               <a href={FUENTE_COCHRANE} rel="noopener noreferrer" className={ligaCls}>
-                {t.cochrane}
+                {t.fuentesFaq[0]}
               </a>
               {' · '}
               <a href={FUENTE_CTIA} rel="noopener noreferrer" className={ligaCls}>
-                CTIA, Messaging Principles and Best Practices
+                {t.fuentesFaq[1]}
               </a>
               .
             </p>
