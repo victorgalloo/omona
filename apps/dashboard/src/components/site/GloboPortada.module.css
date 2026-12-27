@@ -9,6 +9,8 @@
 .espera { position: relative; display: grid; place-content: center; height: var(--alto-globo); text-align: center; }
 .espera i { position: absolute; top: 50%; left: 50%; height: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); }
 .espera p { position: relative; max-width: 24ch; }
+.espera a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (scripting: none) { .hueco { min-height: 0; } }
 /* `--resto`: lo que miden las capas, el aviso y los créditos por ancho, también con los aviones prendidos (`qa/reserva.mjs`). Si falta un
    pixel, al cargar empuja la página. */
 @media (max-width: 355px) { .vivo { --resto: 254px; } }

@@ -48,7 +48,7 @@ export function GloboPortada() {
         {Pieza && !falla ? <Pieza enPortada alFallar={() => setFalla(true)} /> : (
           <div className={s.espera}>
             <i aria-hidden="true" />
-            {falla && <p>El globo no cargó. Ábrelo en su página.</p>}
+            {falla && <p>El globo no cargó. <a href="/datos/en-vivo">Ábrelo en su página</a>.</p>}
             <noscript><p>El globo necesita JavaScript.</p></noscript>
           </div>
         )}
