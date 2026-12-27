@@ -210,6 +210,9 @@
 }
 
 /* ── Aliados, recursos y herramientas ── */
+.manos > .marco { padding-block: 0 72px; }
+.manos .texto { max-width: none; padding-top: 48px; border-top: 1px solid var(--linea); }
+@media (min-width: 900px) { .manos .texto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: clamp(32px, 4vw, 72px); } .manos .texto p { max-width: 52ch; } }
 .grito { display: block; margin-bottom: 20px; }
 .emoji { filter: grayscale(1) brightness(1.3); }
 /* Todas las páginas: el título junto al globo y, debajo, los grupos. En celular van en dos columnas y sin la frase de apoyo. */

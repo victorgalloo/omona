@@ -12,6 +12,7 @@ import { Entrada } from '@/components/site/Entrada';
 import { BloqueMarketing } from '@/components/site/BloqueMarketing';
 import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
+import { GloboPortada } from '@/components/site/GloboPortada';
 import { Foto, GenioDatos, GenioVentas } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
 
@@ -38,11 +39,10 @@ export const metadata: Metadata = {
   },
 };
 
-/** Los aliados. */
-function Manos({ tema }: { tema: Tema }) {
+/** Los aliados: aparte del globo, con su propia línea arriba y sin foto. */
+function Manos() {
   return (
-    <section className={s.seccion}>
-      <Foto nombre="cuantica" tema={tema} />
+    <section className={s.manos}>
       <div className={s.marco}>
         <div className={s.texto}>
           <p><strong className={s.grito}>¿Necesitas más manos?</strong> Tenemos aliados: setters, closers, ingenieros de datos, diseñadores gráficos, fotógrafos y videógrafos.</p>
@@ -86,6 +86,7 @@ const RITMO: Paso[] = [
   ['blanco', GenioDatos],
   ['negro', BloqueMarketing],
   ['negro', MapaPortada],
+  ['negro', GloboPortada],
   ['negro', Manos],
   ['blanco', Ligas],
 ];

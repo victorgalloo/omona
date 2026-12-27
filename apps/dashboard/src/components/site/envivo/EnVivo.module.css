@@ -108,4 +108,16 @@
   .lienzo[data-cuadro] { margin-inline: 0; height: min(60svh, 620px); }
   .compara, .barra { margin-inline: 0; }
 }
+/* Dentro de la portada: sin marco, entero sobre el negro. El aviso de gestos que trae el mapa taparía el globo cada vez que alguien baja. */
+.enPortada .capas { justify-content: flex-start; }
+.enPortada .lienzo { height: calc(var(--alto-globo) + 58px); min-height: 0; }
+.enPortada .mapa { bottom: 58px; }
+.enPortada .saltos { bottom: 0; }
+@media (max-width: 400px) { .enPortada .saltos button { padding-inline: 11px; } }
+.enPortada .mapa :global(.maplibregl-cooperative-gesture-screen) { display: none; }
+.modo { margin-top: 10px; font-size: 16px; line-height: 1.4; }
+.modo span:nth-child(2), .dedo { display: none; }
+@media (hover: none) and (pointer: coarse) { .modo span:first-child { display: none; } .modo span:nth-child(2) { display: inline; } .dedo { display: block; } }
+.dedo[aria-pressed='true'] { background: var(--estrella) !important; color: #000 !important; }
+@media (min-width: 900px) { .enPortada :is(.capas, .lienzo) { margin-inline: 0; } .enPortada .capas { padding-inline: 0; } .enPortada .saltos { left: 0; } }
 @media (prefers-reduced-motion: reduce) { .mapa, .compara img { transition: none; } }

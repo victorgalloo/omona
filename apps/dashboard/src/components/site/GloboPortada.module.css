@@ -1,0 +1,14 @@
+/* El globo en vivo: el texto a la izquierda y el planeta a la derecha; en celular, texto, planeta y liga. */
+.seccion { --alto-globo: min(100vw, 62svh); position: relative; overflow: clip; }
+.marco { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 72px 56px; }
+.hueco { min-width: 0; min-height: calc(var(--alto-globo) + 268px); margin-top: 32px; }
+.espera { position: relative; display: grid; place-content: center; height: var(--alto-globo); margin-top: 64px; text-align: center; }
+.espera i { position: absolute; top: 50%; left: 50%; height: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); opacity: 0.7; }
+.espera p { position: relative; max-width: 24ch; }
+@media (max-width: 899px) { .texto.texto { display: contents; } .texto > a { order: 2; justify-self: start; margin-top: 24px; } }
+@media (min-width: 600px) and (max-width: 899px) { .hueco { min-height: calc(var(--alto-globo) + 208px); } }
+@media (min-width: 900px) {
+  .seccion { --alto-globo: clamp(420px, 66svh, 780px); }
+  .marco { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 72px); padding-block: 88px 64px; }
+  .hueco { min-height: calc(var(--alto-globo) + 200px); margin-top: 0; }
+}
