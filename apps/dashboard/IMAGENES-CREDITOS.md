@@ -19,3 +19,4 @@ Graduadas y recortadas por Omona. Ninguna insinúa respaldo de sus autores ni de
 | `mexico-dia*` | La misma foto de `mexico*`, pasada a globo blanco con las ciudades en trama de puntos | NASA (JSC); arreglo de Omona | Como `mexico*` |
 | `fibra-dia*` | El mismo render de `fibra*`, pasado a globo blanco | Omona; NASA Earth Observatory | Como `fibra*` |
 | `esmalte-*` | Cuadro fijo de un shader propio (`esmalteBlanco.ts`, última versión con código en el commit 40ef930) | Omona | Propia |
+| `src/lib/envivo/mundo.json` | Mares, lagos, fronteras y nombres de países de [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), simplificados con `scripts/mundo-ligero.py` | Natural Earth | Dominio público |

@@ -43,8 +43,42 @@ const via = (id: string, clases: string[], min: number, color: string, ancho: un
 });
 const crece = (...p: number[]) => ['interpolate', ['exponential', 1.5], ['zoom'], ...p];
 
-/** Fondo negro con luces de noche; al acercarse aparecen agua, calles y casas. */
-export function estilo(globo: boolean) {
+/** Mares y lagos, fronteras y nombres [nombre, lon, lat, rango] de todo el mundo en 50 KB: Natural Earth, dominio público (`scripts/mundo-ligero.py`). */
+export type Mundo = { agua: number[][][][]; fronteras: number[][][]; nombres: [string, number, number, number][] };
+/** Desde aquí se piden las calles cuando el mundo ya viene dibujado. */
+const CERCA = 4;
+const suelto = (type: string, coordinates: unknown, properties = {}) => ({ type: 'Feature', geometry: { type, coordinates }, properties });
+const pon = (features: unknown[]) => ({ type: 'geojson', data: { type: 'FeatureCollection', features } });
+type Capa = { id: string; source?: string; minzoom?: number; layout?: object; [k: string]: unknown };
+
+/**
+ * Fondo negro con luces de noche; al acercarse aparecen agua, calles y casas. Con `mundo`, los mares y los países salen de ese archivo y
+ * los mosaicos de calles no bajan hasta acercarse: de lejos pesan casi 6 MB en compu, demasiado para la entrada del sitio.
+ */
+export function estilo(globo: boolean, mundo?: Mundo | null) {
+  const e = base(globo);
+  if (!mundo) return e;
+  const capas = (e.layers as Capa[]).map((c): Capa => (c.source !== 'calles' ? c : {
+    ...c, minzoom: Math.max(CERCA, c.minzoom ?? 0), ...(c.id === 'agua' && { paint: { 'fill-color': '#0a1140', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], CERCA, 0, 5, 0.7, 8, 1] } }),
+  }));
+  const { 'source-layer': _capa, filter: _filtro, ...letras } = capas.find((c) => c.id === 'paises-nombre')!, agua = capas.findIndex((c) => c.id === 'agua');
+  return {
+    ...e,
+    sources: {
+      ...e.sources, 'mundo-agua': pon(mundo.agua.map((p) => suelto('Polygon', p))), 'mundo-fronteras': pon([suelto('MultiLineString', mundo.fronteras)]),
+      'mundo-nombres': pon(mundo.nombres.map(([n, x, y, r]) => suelto('Point', [x, y], { n, r }))),
+    },
+    layers: [
+      ...capas.slice(0, agua),
+      { id: 'mundo-agua', type: 'fill', source: 'mundo-agua', maxzoom: 5, paint: { 'fill-color': '#0a1140', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], CERCA, 0.62, 5, 0], 'fill-antialias': false } },
+      { id: 'mundo-fronteras', type: 'line', source: 'mundo-fronteras', maxzoom: CERCA + 0.4, paint: { 'line-color': '#8e98f0', 'line-width': crece(1, 0.6, 6, 1.6) } },
+      ...capas.slice(agua),
+      { ...letras, id: 'mundo-nombres', source: 'mundo-nombres', minzoom: 0, maxzoom: CERCA, layout: { ...letras.layout, 'text-field': ['get', 'n'], 'symbol-sort-key': ['get', 'r'] } },
+    ],
+  };
+}
+
+function base(globo: boolean) {
   return {
     version: 8, projection: { type: globo ? 'globe' : 'mercator' }, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     ...(globo && { sky: { 'sky-color': '#000', 'horizon-color': '#1414e6', 'fog-color': '#000', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.55, 5, 0.25, 7, 0] } }),

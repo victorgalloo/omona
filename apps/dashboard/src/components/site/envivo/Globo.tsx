@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { API, cargaMapa, estilo, quieto, type Mapa } from '@/lib/envivo/mapa';
+import { API, cargaMapa, estilo, quieto, type Mapa, type Mundo } from '@/lib/envivo/mapa';
 import { rumbo } from '@/lib/envivo/sol';
 import { Compartir, deLiga, enLiga } from './Buscador';
 import s from './EnVivo.module.css';
@@ -111,10 +111,10 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
     let fuera = false;
     (async () => {
       try {
-        const m = await cargaMapa(); if (fuera || !caja.current) return;
+        const [m, mundo] = await Promise.all([cargaMapa(), enPortada ? import('@/lib/envivo/mundo.json').then((x) => x.default as unknown as Mundo, () => null) : null]); if (fuera || !caja.current) return;
         const [la, lo, z] = enPortada ? [null, null, null] : [deLiga('lat', -80, 84), deLiga('lon', -180, 180), deLiga('z', 1, 16)], ancho = caja.current.clientWidth, gira = enPortada && !quieto();
         if (enPortada) inicio.current = { center: MEXICO.center, zoom: entero(ancho, caja.current.clientHeight), espera: gira };
-        const x: Mapa = new m.Map({ container: caja.current, style: estilo(true), center: la !== null && lo !== null ? [lo, la] : gira ? [-28, 12] : MEXICO.center, zoom: enPortada ? inicio.current.zoom : z ?? (ancho < 600 ? 1.9 : MEXICO.zoom), minZoom: enPortada ? 0.5 : 1, cooperativeGestures: enPortada, canvasContextAttributes: { antialias: enPortada && devicePixelRatio < 2 }, maxZoom: 16, pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: false, dragRotate: false, pitchWithRotate: false, fadeDuration: quieto() ? 0 : 200, locale: { 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Map.Title': enPortada ? 'Globo con datos en vivo' : 'Globo con aviones, barcos, cámaras y sismos' } });
+        const x: Mapa = new m.Map({ container: caja.current, style: estilo(true, mundo), center: la !== null && lo !== null ? [lo, la] : gira ? [-28, 12] : MEXICO.center, zoom: enPortada ? inicio.current.zoom : z ?? (ancho < 600 ? 1.9 : MEXICO.zoom), minZoom: enPortada ? 0.5 : 1, cooperativeGestures: enPortada, canvasContextAttributes: { antialias: enPortada && devicePixelRatio < 2 }, maxZoom: 16, pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: false, dragRotate: false, pitchWithRotate: false, fadeDuration: quieto() ? 0 : 200, locale: { 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Map.Title': enPortada ? 'Globo con datos en vivo' : 'Globo con aviones, barcos, cámaras y sismos' } });
         mapa.current = x; x.touchZoomRotate.disableRotation(); x.addControl(new m.NavigationControl({ showCompass: false }), 'top-right');
         if (process.env.NODE_ENV !== 'production' || location.search.includes('qa=1')) (window as unknown as { mapaQa: Mapa }).mapaQa = x;
         x.on('load', () => {
