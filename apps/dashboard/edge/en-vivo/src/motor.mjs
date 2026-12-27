@@ -9,17 +9,30 @@ export const UA = 'OmonaBot/0.1 (+https://omona.tech/datos/en-vivo; victor@omona
 const json = (o, s = 200, cc = 'no-store', x = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cc, ...x } });
 const num = (v, a, b) => { const n = Number(v); return v !== null && v !== '' && Number.isFinite(n) && n >= a && n <= b ? n : null; };
 
-/** Un solo objeto para todo el sitio: lleva la cuota del día y la última copia de cada capa, solo en memoria. */
+/** Un solo objeto para todo el sitio: lleva la cuota del día y la última copia de cada capa. La copia también va a la caché de Cloudflare
+ * (5 minutos los aviones, una hora lo demás), porque este objeto se apaga a los pocos segundos sin visitas y volvería a preguntar. */
 export class Reparto extends DurableObject {
   copias = new Map(); vuelos = new Map();
 
+  async lee(clave) {
+    if (this.copias.has(clave)) return this.copias.get(clave);
+    const r = await caches.default.match('https://copia.omona.tech/' + clave); if (!r) return undefined;
+    const n = await r.json(); if (!this.copias.has(clave)) this.copias.set(clave, n);
+    return this.copias.get(clave);
+  }
+  async guarda(clave, n) {
+    this.copias.set(clave, n);
+    await caches.default.put('https://copia.omona.tech/' + clave, new Response(JSON.stringify(n), { headers: { 'content-type': 'application/json', 'cache-control': `max-age=${clave[0] === 'a' ? 300 : 3600}` } }));
+    return n;
+  }
+
   /** Una petición por capa a la vez; las demás esperan la misma respuesta. */
   async capa(clave, vida, traer) {
-    const c = this.copias.get(clave), ahora = Date.now();
+    const c = await this.lee(clave), ahora = Date.now();
     if (c && ahora - c.pedido < vida) return c;
     if (!this.vuelos.has(clave)) this.vuelos.set(clave, (async () => {
-      try { const d = await traer(); const n = { ...d, pedido: Date.now(), error: null }; this.copias.set(clave, n); return n; }
-      catch (e) { const n = { ...(c ?? { datos: [], hora: null }), pedido: Date.now(), error: String(e?.message ?? e).slice(0, 120) }; this.copias.set(clave, n); return n; }
+      try { const d = await traer(); return await this.guarda(clave, { ...d, pedido: Date.now(), error: null }); }
+      catch (e) { return this.guarda(clave, { ...(c ?? { datos: [], hora: null }), pedido: Date.now(), error: String(e?.message ?? e).slice(0, 120) }); }
       finally { this.vuelos.delete(clave); }
     })());
     return this.vuelos.get(clave);
@@ -33,7 +46,7 @@ export class Reparto extends DurableObject {
     if (gasta) { q.usadas += gasta; await this.ctx.storage.put(k, q); }
     return { ...q, k, tope, resta: Date.now() < q.espera ? 0 : Math.max(0, tope - q.usadas), abre: (dia + 1) * 864e5 };
   }
-  /** La fuente dijo «demasiadas»: no se le insiste durante una hora. */
+  /** La fuente dijo «demasiadas» o «no con esa llave»: no se le insiste durante una hora. */
   async cierra() { const q = await this.cuota(); await this.ctx.storage.put(q.k, { dia: q.dia, usadas: q.usadas, espera: Date.now() + 36e5 }); }
 
   async aviones(ids) {
@@ -41,11 +54,11 @@ export class Reparto extends DurableObject {
     // Si el día se gasta más rápido que el reloj, se pregunta por menos zonas y menos seguido.
     const ritmo = ini.usadas / ini.tope - (1 - (ini.abre - Date.now()) / 864e5), [cuantas, vida] = ritmo < 0.1 ? [9, 9e4] : ritmo < 0.2 ? [3, 12e4] : [1, 24e4];
     for (const [i, id] of ids.entries()) {
-      const r = REGIONES.get(id) ?? id.split(',').map(Number), c = this.copias.get('a' + id), fresca = c && Date.now() - c.pedido < vida;
+      const r = REGIONES.get(id) ?? id.split(',').map(Number), c = await this.lee('a' + id), fresca = c && Date.now() - c.pedido < vida;
       if (!fresca && (i >= cuantas || (await this.cuota()).resta < 1)) { partes.push({ id, hora: c?.hora ?? null, datos: c?.datos ?? [], error: 'cuota' }); continue; }
       partes.push({ id, ...(await this.capa('a' + id, vida, async () => {
         await this.cuota(1);
-        try { return await aviones(r, this.env); } catch (e) { if (e.message === '429') await this.cierra(); throw e; }
+        try { return await aviones(r, this.env); } catch (e) { if (/^4(01|03|29)$/.test(e.message)) await this.cierra(); throw e; }
       })) });
     }
     // Lo viejo se retira: una posición de más de 5 minutos ya no dice dónde está el avión.
@@ -88,7 +101,7 @@ async function ruta(req, env, ctx) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'solo lectura' }, 405, 'no-store', { allow: 'GET, HEAD' });
   const ip = req.headers.get('cf-connecting-ip') ?? 'local';
   if (env.CUPO && !(await env.CUPO.limit({ key: ip })).success) return json({ error: 'limite' }, 429, 'no-store', { 'retry-after': '60' });
-  if (env.APAGADO?.split(',').includes(p.split('/')[0])) return json({ error: 'apagado', datos: [], hora: null }, 503, 'no-store', { 'retry-after': '3600' });
+  if (env.APAGADO?.split(',').includes(p.split('/')[0])) return json({ error: 'apagado', datos: [], hora: null });
   const reparto = () => env.REPARTO.get(env.REPARTO.idFromName('unico'));
 
   if (p === 'aviones') {

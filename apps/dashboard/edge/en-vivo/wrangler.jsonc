@@ -10,6 +10,6 @@
   "durable_objects": { "bindings": [{ "name": "REPARTO", "class_name": "Reparto" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reparto"] }],
   "ratelimits": [{ "name": "CUPO", "namespace_id": "27122026", "simple": { "limit": 240, "period": 60 } }],
-  "vars": { "TOPE_AVIONES": "450", "APAGADO": "" },
+  "vars": { "TOPE_AVIONES": "450", "APAGADO": "aviones" },
   "observability": { "enabled": false }
 }

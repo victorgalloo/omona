@@ -1,7 +1,7 @@
 // Lectores de cada fuente. Devuelven {datos, hora, consultado}; nada inventado: si la fuente no contesta, lanzan.
 import { AEROLINEAS } from './aerolineas.mjs';
 const UA = 'OmonaBot/0.1 (+https://omona.tech/datos/en-vivo; victor@omona.tech)';
-const pide = async (u, h = {}) => { const r = await fetch(u, { headers: { 'user-agent': UA, ...h }, signal: AbortSignal.timeout(12000) }); if (!r.ok) throw Error(String(r.status)); return r; };
+const pide = async (u, h = {}) => { const r = await fetch(u, { headers: { 'user-agent': UA, ...h }, signal: AbortSignal.timeout(12000) }); if (!r.ok) { console.log('fuente', new URL(u).host, r.status, (await r.text()).slice(0, 200)); throw Error(String(r.status)); } return r; };
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
 /** Círculos de 250 millas náuticas (lo más que da adsb.lol por consulta), en el orden en que se cuidan si la cuota aprieta. */
