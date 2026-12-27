@@ -12,6 +12,7 @@ import { Entrada } from '@/components/site/Entrada';
 import { BloqueMarketing } from '@/components/site/BloqueMarketing';
 import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
+import { Ciberseguridad } from '@/components/site/Ciberseguridad';
 import { GloboPortada } from '@/components/site/GloboPortada';
 import { Foto, GenioDatos, GenioVentas } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Los aliados: aparte del globo, con su propia línea arriba y sin foto. */
+/** Los aliados: con su propia línea arriba y sin foto. */
 function Manos() {
   return (
     <section className={s.manos}>
@@ -82,11 +83,11 @@ function Ligas({ tema }: { tema: Tema }) {
 
 /** El ritmo de la portada después de la entrada, que es negra: blanco y negro de dos en dos. Mover una sección o cambiarle el fondo es un renglón. */
 const RITMO: Paso[] = [
+  ['blanco', Ciberseguridad],
   ['blanco', GenioVentas],
   ['blanco', GenioDatos],
   ['negro', BloqueMarketing],
   ['negro', MapaPortada],
-  ['negro', GloboPortada],
   ['negro', Manos],
   ['blanco', Ligas],
 ];
@@ -98,10 +99,13 @@ export default function LandingPage() {
       <Menu />
       <main id="heroe">
         <Entrada apoyos={<Apoyos />}>
-          <div className={`${s.marco} ${s.titular}`}>
-            <h1><span>{TITULAR_SEG[0]}</span> <span>{TITULAR_SEG[1].replace(/(SOC|ISO) /g, '$1\u00a0')}</span></h1>
-            <p>{EXPLICA_SEG}</p>
-            <a className={`btn-fill ${s.boton}`} href="#ciberseguridad">Ver cómo te preparamos</a>
+          <div className={`${s.marco} ${s.doble}`}>
+            <div className={s.titular}>
+              <h1><span>{TITULAR_SEG[0]}</span> <span>{TITULAR_SEG[1].replace(/(SOC|ISO) /g, '$1\u00a0')}</span></h1>
+              <p>{EXPLICA_SEG}</p>
+              <a className={`btn-fill ${s.boton}`} href="#ciberseguridad">Ver cómo te preparamos</a>
+            </div>
+            <GloboPortada />
           </div>
           <div className={`${s.marco} ${s.tambien}`}>
             <h2>{TITULAR_EQUIPO}</h2>

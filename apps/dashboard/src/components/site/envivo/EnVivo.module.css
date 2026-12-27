@@ -109,15 +109,21 @@
   .compara, .barra { margin-inline: 0; }
 }
 /* Dentro de la portada: sin marco, entero sobre el negro. El aviso de gestos que trae el mapa taparía el globo cada vez que alguien baja. */
-.enPortada .capas { justify-content: flex-start; }
-.enPortada .lienzo { height: calc(var(--alto-globo) + 58px); min-height: 0; }
-.enPortada .mapa { bottom: 58px; }
+/* Primero el planeta y debajo sus capas. Alrededor es transparente: se ve el vidrio de la entrada. */
+.enPortada .capas { justify-content: flex-start; margin-top: 12px; margin-bottom: 0; }
+.enPortada .capas button { background: #000; }
+.enPortada .lienzo { height: calc(var(--alto-globo) + var(--tira)); min-height: 0; background: none; }
+.enPortada .mapa { bottom: var(--tira); }
+/* Mientras el mapa llega, el mismo planeta que ya estaba dibujado (`GloboPortada.module.css`): nada parpadea. */
+.enPortada .lienzo::before { content: ''; position: absolute; top: calc(var(--alto-globo) / 2); left: 50%; height: calc(0.92 * var(--alto-globo)); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); transition: opacity 0.5s; }
+.enPortada .lienzo[data-modo='listo']::before { opacity: 0; }
+.enPortada .cargando { bottom: var(--tira); }
 .enPortada .saltos { bottom: 0; }
-@media (max-width: 400px) { .enPortada .saltos button { padding-inline: 11px; } }
 .enPortada .mapa :global(.maplibregl-cooperative-gesture-screen) { display: none; }
 .modo { margin-top: 10px; font-size: 16px; line-height: 1.4; }
-.modo span:nth-child(2), .dedo { display: none; }
-@media (hover: none) and (pointer: coarse) { .modo span:first-child { display: none; } .modo span:nth-child(2) { display: inline; } .dedo { display: block; } }
-.dedo[aria-pressed='true'] { background: var(--estrella) !important; color: #000 !important; }
-@media (min-width: 900px) { .enPortada :is(.capas, .lienzo) { margin-inline: 0; } .enPortada .capas { padding-inline: 0; } .enPortada .saltos { left: 0; } }
+.modo span:nth-child(2) { display: none; }
+@media (hover: none) and (pointer: coarse) { .modo span:first-child { display: none; } .modo span:nth-child(2) { display: inline; } }
+@media (min-width: 900px) { .enPortada :is(.capas, .lienzo) { margin-inline: 0; } .enPortada .capas { padding-inline: 0; } .enPortada .saltos { left: 0; flex-direction: column; } }
+@media (min-width: 900px) and (max-width: 1279px) { .enPortada .capas { flex-wrap: wrap; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .enPortada .capas button { padding-inline: 8px 9px; } .enPortada .capas { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .mapa, .compara img { transition: none; } }

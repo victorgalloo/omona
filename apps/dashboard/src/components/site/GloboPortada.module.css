@@ -1,37 +1,22 @@
-/* Ciberseguridad a la izquierda y el globo en vivo a la derecha, con su rótulo; en celular, uno debajo del otro. */
-.seccion { --alto-globo: min(100vw, 62svh); position: relative; overflow: clip; }
-.seccion[id] { scroll-margin-top: 0; }
-.marco { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 100px 56px; }
-/* El título principal: la misma letra que el de la entrada; en celular llena el renglón. */
-.texto h2 { font-size: clamp(30px, 10.6vw, 44px); font-weight: 700; line-height: 1.06; letter-spacing: 0.02em; text-transform: uppercase; }
-.normas { margin-top: 20px; font-size: 16px; line-height: 1.45; }
-.normas > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; padding-block: 11px; border-top: 1px solid var(--linea); }
-.normas dt { font-weight: 700; white-space: nowrap; }
-.normas dd { text-wrap: pretty; }
-.texto.texto h3 { margin-top: 22px; font-size: 18px; line-height: 1.35; letter-spacing: 0; text-transform: none; }
-.pasos { margin-top: 10px; font-size: 16px; line-height: 1.45; counter-reset: paso; }
-.pasos li { position: relative; padding: 9px 0 9px 28px; border-top: 1px solid var(--linea); text-wrap: pretty; counter-increment: paso; }
-.pasos li::before { content: counter(paso); position: absolute; left: 0; font-weight: 700; }
-.texto > a { margin-top: 24px; }
-.vivo { min-width: 0; margin-top: 48px; }
-.vivo > h3 { font-size: 18px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
-.vivo > p { margin-top: 4px; font-size: 16px; line-height: 1.45; }
-.hueco { min-width: 0; min-height: calc(var(--alto-globo) + 268px); margin-top: 20px; }
+/* El globo en vivo dentro de la entrada: junto al titular en compu, enseguida de él en celular. `--alto-globo` es el alto del planeta y
+   `--tira`, el renglón de botones que en celular va debajo; en compu caben en la esquina. */
+.vivo { --alto-globo: min(100vw, 62svh); --tira: 58px; --resto: 232px; position: relative; min-width: 0; }
+.rotulo h2 { font-size: 18px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.rotulo p { margin-top: 2px; font-size: 16px; line-height: 1.45; }
+.hueco { position: relative; min-width: 0; min-height: calc(var(--alto-globo) + var(--tira) + var(--resto)); margin-top: 8px; }
+.bajo { position: absolute; z-index: -1; inset: calc(var(--alto-globo) + var(--tira)) 0 -52px; pointer-events: none; }
 .completo { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.espera { position: relative; display: grid; place-content: center; height: var(--alto-globo); margin-top: 64px; text-align: center; }
-.espera i { position: absolute; top: 50%; left: 50%; height: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); opacity: 0.7; }
+.espera { position: relative; display: grid; place-content: center; height: var(--alto-globo); text-align: center; }
+.espera i { position: absolute; top: 50%; left: 50%; height: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); }
 .espera p { position: relative; max-width: 24ch; }
-/* Lo que el globo ocupa además del planeta, medido por ancho (`capas`, avisos y créditos). Si falta un pixel, al cargar empuja la página. */
-@media (max-width: 355px) { .hueco { min-height: calc(var(--alto-globo) + 310px); } }
-@media (min-width: 700px) and (max-width: 899px) { .hueco { min-height: calc(var(--alto-globo) + 208px); } }
+/* `--resto`: lo que miden las capas, el aviso y los créditos por ancho, también con los aviones prendidos (`qa/reserva.mjs`). Si falta un
+   pixel, al cargar empuja la página. */
+@media (max-width: 355px) { .vivo { --resto: 254px; } }
+@media (min-width: 430px) and (max-width: 699px) { .vivo { --resto: 212px; } }
+@media (min-width: 700px) { .vivo { --resto: 149px; } }
 @media (min-width: 900px) {
-  .seccion { --alto-globo: clamp(420px, 62svh, 780px); }
-  .marco { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 4vw, 72px); padding-block: 96px 64px; }
-  .texto.texto { max-width: 600px; }
-  .texto h2 { font-size: clamp(34px, 4.6vw, 66px); }
-  .normas, .pasos { font-size: 17px; }
-  .normas > div { grid-template-columns: 104px minmax(0, 1fr); padding-block: 14px; }
-  .vivo { margin-top: 0; }
-  .hueco { min-height: calc(var(--alto-globo) + 206px); }
+  /* El rótulo, el planeta y las capas caben en la primera pantalla sin bajar, también a 720 de alto. */
+  .vivo { --alto-globo: clamp(340px, min(100svh - 246px, 46vw), 720px); --tira: 0px; }
 }
-@media (min-width: 900px) and (max-width: 1279px) { .hueco { min-height: calc(var(--alto-globo) + 248px); } }
+@media (min-width: 900px) and (max-width: 1279px) { .vivo { --resto: 252px; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .vivo { --resto: 190px; } }
