@@ -69,7 +69,7 @@ export function Globo() {
     try { const x = await fetch(`${API}/${c}${c === 'aviones' ? `?${zona.current}` : ''}`, { signal: AbortSignal.timeout(25000) }); r = x.ok ? await x.json() : { datos: [], hora: null, error: 'fuente' }; } catch { r = { datos: [], hora: null, error: 'red' }; }
     // Una falla pasajera no borra lo que sigue siendo reciente; lo viejo sí se quita.
     const v = datos.current[c];
-    if (r.error && !r.datos?.length && v?.datos.length && v.hora && Date.now() - v.hora < 3e5 && r.error !== 'cuota') r = { ...v, error: r.error };
+    if (r.error && !r.datos?.length && v?.datos.length && v.hora && Date.now() - v.hora < 3e5 && r.error !== 'cuota' && r.error !== 'apagado') r = { ...v, error: r.error };
     datos.current = { ...datos.current, [c]: r }; setE(datos.current); setAhora(Date.now()); pinta(c);
   }, [pinta]);
 
@@ -149,18 +149,20 @@ export function Globo() {
     const e = E[c]; if (!si[c]) return 'apagado'; if (!e) return 'cargando…';
     if (c === 'camaras') return e.error ? 'no contestan' : `${e.datos.length}`;
     if (c === 'aviones' && e.error === 'cuota') return `en pausa hasta las ${hora(e.abre ?? ahora)}`;
+    if (e.error === 'apagado') return 'en pausa';
     if (e.error && !e.datos.length) return 'sin datos ahora';
     const t = c === 'sismos' || c === 'incendios' ? (e.consultado ?? e.hora) : e.hora;
     return `${num(e.datos.length)}${t ? ` · ${hace(t, ahora)}` : ''}`;
   };
   const notas: string[] = [];
+  if (E.aviones?.error === 'apagado') notas.push('Los aviones están en pausa: falta que la red de antenas nos dé una llave a nombre de Omona.');
   if (si.aviones && E.aviones?.error === 'cuota') notas.push('La fuente gratuita de aviones llegó a su límite. No mostramos posiciones viejas.');
   else if (si.aviones && E.aviones?.vivas && E.aviones.zonas && E.aviones.vivas < E.aviones.zonas) notas.push(`Aviones: se ve ${E.aviones.vivas} de ${E.aviones.zonas} zonas de México en este momento.`);
 
   return (
     <div>
       <ul className={s.capas} aria-label="Qué se ve en el globo">
-        {CAPAS.filter((c) => c.id !== 'camaras' || E.camaras?.datos.length).map((c) => (
+        {CAPAS.filter((c) => c.id !== 'camaras' || E.camaras?.datos.length).sort((a, b) => Number(E[a.id]?.error === 'apagado') - Number(E[b.id]?.error === 'apagado')).map((c) => (
           <li key={c.id}><button type="button" aria-pressed={si[c.id]} data-capa={c.id} onClick={() => cambia(c.id)}><i aria-hidden="true" /><b>{c.n}</b><small>{texto(c.id)}</small></button></li>
         ))}
       </ul>
@@ -185,7 +187,7 @@ export function Globo() {
         </div>
       ) : <p className={s.sin}>Tu navegador no puede dibujar el globo. Aquí está lo mismo en lista.</p>}
       <p className={s.credito}>Aviones: <a href="https://www.adsb.lol/" target="_blank" rel="noopener noreferrer nofollow">adsb.lol</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer nofollow">ODbL</a> · Barcos: <a href="https://www.digitraffic.fi/" target="_blank" rel="noopener noreferrer nofollow">Fintraffic / digitraffic.fi</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer nofollow">CC BY 4.0</a> · Sismos: USGS · Cámaras: NOAA, Caltrans y USGS · Calor y luces: NASA · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer nofollow">OpenFreeMap</a> © OpenMapTiles, datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer nofollow">OpenStreetMap</a></p>
-      <div className={s.pie}>{notas.map((n) => <p key={n} role="status">{n}</p>)}<p>Toca un punto para ver qué es. Solo salen vuelos de aerolíneas: nada de aviones particulares ni militares. Barcos en vivo hay por ahora en Finlandia y el Báltico: para México no existe una fuente abierta.</p><Compartir /></div>
+      <div className={s.pie}>{notas.map((n) => <p key={n} role="status">{n}</p>)}<p>Toca un punto para ver qué es. Barcos en vivo hay por ahora en Finlandia y el Báltico: para México no encontramos una fuente que permita publicarlos.</p><Compartir /></div>
       <details className={s.lista} open={modo === 'sin' || undefined}>
         <summary>Verlo en lista</summary>
         {LISTAS.filter((c) => si[c.id] && E[c.id]?.datos.length).map((c) => {
