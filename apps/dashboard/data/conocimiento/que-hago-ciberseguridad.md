@@ -13,7 +13,8 @@ fondo_texto: Ciberseguridad defensiva, completo
   - Acceso y nube: mínimo privilegio y secretos en una bóveda.
   - Agentes de IA: defensa contra prompt injection y servidores MCP seguros.
 - Solo defensiva: sistemas del cliente, con autorización por escrito.
-  - Sin pentest ofensivo ni red team contra terceros.
+  - Esta revisión no incluye pentest: se contrata aparte y siempre con permiso firmado.
+  - Sin red team contra terceros.
 - Servicio nuevo: todavía no hay proyectos con clientes.
 - Lo que puedes comprobar
   - [Verificador SPF/DMARC](/verificador-dmarc-spf) y [diagnóstico de dominio](/#diagnostico): 0 tokens.

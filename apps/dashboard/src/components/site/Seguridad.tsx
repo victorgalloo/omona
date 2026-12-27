@@ -85,6 +85,8 @@ const T = {
       'Engañar a tu gente para probarla.',
       'Tocar producción sin un acuerdo por escrito.',
     ],
+    // Aparte de esta revisión, que no cambia. No se liga a /seguridad/autorizacion: esa hoja no cubre un pentest.
+    pentest: ['¿Quieres que intentemos entrar?', 'Eso es un pentest, un servicio aparte.'],
     howH: 'Cómo trabajamos',
     howSub: 'Las reglas van en el contrato. Si una no se cumple, no se empieza.',
     how: [
@@ -351,6 +353,7 @@ export function SeguridadPage({ lang }: { lang: Lang }) {
                   </li>
                 ))}
               </ul>
+              {'pentest' in t && <p className="mt-5 text-base leading-[1.5] text-obsidian">{t.pentest[0]} <a href="/" className="liga">{t.pentest[1]}</a></p>}
             </div>
           </Wrap>
         </section>

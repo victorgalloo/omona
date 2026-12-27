@@ -13,7 +13,8 @@ fondo_texto: Defensive cybersecurity, in full
   - Access and cloud: least privilege and secrets in a vault.
   - AI agents: defense against prompt injection and secure MCP servers.
 - Defensive only: customer-owned systems, with written authorization.
-  - No offensive pentest and no red team against third parties.
+  - This review does not include a pentest: that is a separate service, always with signed permission.
+  - No red team against third parties.
 - New service: there are no customer engagements yet.
 - What you can check
   - [SPF/DMARC checker](/en/dmarc-spf-checker) and [domain diagnostic](/en/security#diagnostico): 0 tokens.
