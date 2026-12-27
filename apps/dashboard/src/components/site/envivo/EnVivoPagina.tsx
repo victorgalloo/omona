@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LandingNav } from '@/components/landing/LandingNav';
+import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
 import { CORREO_CORRECCIONES } from '@/lib/datosMx';
@@ -83,14 +83,18 @@ export function EnVivoPagina({ modo }: { modo: Modo }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       {/* el botón flotante tapaba los controles del globo; solo se quita aquí, igual que en el mapa */}
       <style>{'a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
-      <LandingNav lang="es" />
+      <Encabezado hasta="globo" />
       <main>
-        <section className="pb-[clamp(40px,5vw,72px)] pt-3 lg:pt-6">
+        <section className="pb-[clamp(40px,5vw,72px)] pt-5">
           <Wrap>
-            <p className="text-base"><a href="/datos" className="liga">Datos MX</a></p>
-            <h1 className="titular-cartel !text-[length:clamp(26px,3vw,42px)] !leading-[1.1]">{m.h1}</h1>
-            <p className="!mb-0 !mt-2 !text-base">{m.sub}</p>
-            <nav className={s.modos} aria-label="Modos">{MODOS.map((x) => <a key={x.id} href={x.u} aria-current={x.id === modo ? 'page' : undefined}>{x.n}</a>)}</nav>
+            <div className={s.titulo}>
+              <div>
+                <p className="text-base"><a href="/datos" className="liga">Datos MX</a></p>
+                <h1 className="titular-cartel !text-[length:clamp(26px,3vw,42px)] !leading-[1.1]">{m.h1}</h1>
+                <p className="!mb-0 !mt-2 !text-base">{m.sub}</p>
+              </div>
+              <nav className={s.modos} aria-label="Modos">{MODOS.map((x) => <a key={x.id} href={x.u} aria-current={x.id === modo ? 'page' : undefined}>{x.n}</a>)}</nav>
+            </div>
             <noscript><p className="mb-4">Esta herramienta necesita JavaScript. Abajo se explica qué hace y de dónde salen los datos.</p></noscript>
             {modo === 'vivo' ? <Globo /> : modo === 'sombra' ? <Sombra /> : <AntesDespues />}
           </Wrap>

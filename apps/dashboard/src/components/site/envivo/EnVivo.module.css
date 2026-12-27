@@ -1,5 +1,4 @@
 /* En vivo, sombra y antes/después: negro, D-DIN, contornos. El color solo está en los datos. */
-.pagina.pagina > nav:global(.sticky)::before { background: #000; }
 .modos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0 16px; border: 1px solid var(--control); border-radius: 4px; }
 .modos a { display: grid; place-content: center; min-height: 52px; padding: 6px 8px; font-size: clamp(15px, 4vw, 18px); font-weight: 700; line-height: 1.15; text-align: center; color: var(--estrella); text-decoration: none; }
 .modos a + a { border-left: 1px solid var(--control); }
@@ -21,6 +20,18 @@
 
 .lienzo { position: relative; height: min(56svh, 720px); min-height: 340px; margin-inline: calc(-1 * var(--margen-web)); overflow: hidden; background: #000; }
 .lienzo[data-cuadro] { width: 100%; height: min(calc(100vw - 2 * var(--margen-web)), 40svh); min-height: 260px; margin-inline: auto; margin-top: 12px; border: 1px solid var(--linea); border-radius: 4px; }
+/* El globo de /datos/en-vivo: entero al abrir y con aire. `--alto` es la caja del planeta, que no pasa de lo que deja la primera pantalla;
+   arriba y abajo queda `margin`, también cuando alguien se acerca y el mapa llena la caja. En la tira van los botones: no lo tapan. */
+.entero.entero { --tira: 52px; --alto: max(min(100vw, 420px), min(100vw, 100svh - 437px)); height: calc(var(--alto) + var(--tira)); min-height: 0; margin-block: 32px 20px; overflow: visible; background: none; }
+.entero .mapa { bottom: var(--tira); overflow: visible; }
+.entero .cargando { bottom: var(--tira); }
+.entero .saltos { bottom: 0; flex-wrap: nowrap; }
+.entero .saltos button { padding-inline: 12px; white-space: nowrap; }
+.entero .mapa :global(.maplibregl-ctrl-top-right) { top: auto; right: var(--margen-web); bottom: calc(-1 * var(--tira)); }
+.entero .mapa :global(.maplibregl-ctrl-group) { margin: 0; }
+/* Mientras el mapa llega, un planeta del mismo tamaño: nada parpadea. */
+.entero::before { content: ''; position: absolute; top: calc(var(--alto) / 2); left: 50%; width: min(0.965 * var(--alto), 96.5%); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #02030f 78%, #0a0c4a 93%, #1414e6 99%, transparent); transition: opacity 0.5s; }
+.entero[data-modo='listo']::before { opacity: 0; }
 .mapa { position: absolute !important; inset: 0; opacity: 0; transition: opacity 0.5s; }
 .lienzo[data-modo='listo'] .mapa { opacity: 1; }
 .mapa :global(.maplibregl-ctrl-group) { background: #000; border: 1px solid var(--control); border-radius: 4px; box-shadow: none; }
@@ -101,12 +112,22 @@
 @media (max-width: 959px) { .dos { gap: 14px; } .dos > div:first-child:has([data-sombra]) { display: contents; } .dos > .panel { order: 3; } .dos [data-sombra] { order: 5; margin: 0; } .dos .chico { margin: 0; } .dos > div:first-child > .chico { order: 4; } .dos .lienzo { margin-top: 0; } .dos > div > .buscar { margin-top: 0; } }
 @media (min-width: 960px) {
   .modos { max-width: 720px; }
+  .entero.entero { --tira: 0px; --alto: max(400px, min(100svh - 420px, 760px)); height: var(--alto); margin-block: 48px; }
+  .entero .saltos { bottom: 14px; flex-direction: column; align-items: flex-start; }
+  .entero .mapa :global(.maplibregl-ctrl-top-right) { top: 14px; right: 14px; bottom: auto; }
   .lienzo { margin-inline: 0; height: min(59svh, 760px); border-radius: 4px; }
   .saltos { left: 14px; }
   .ficha { left: auto; right: 14px; bottom: 14px; width: 380px; }
   .dos { grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: 40px; }
   .lienzo[data-cuadro] { margin-inline: 0; height: min(60svh, 620px); }
   .compara, .barra { margin-inline: 0; }
+}
+/* Con ancho de sobra los modos van junto al título: el planeta cabe entero en la primera pantalla sin hacerse chico. */
+@media (min-width: 1200px) {
+  .titulo { display: grid; grid-template-columns: minmax(0, 1fr) 540px; align-items: end; gap: 24px; margin-bottom: 16px; }
+  .modos { margin: 0; }
+  .modos a { font-size: 16px; }
+  .entero.entero { --alto: max(400px, min(100svh - 326px, 760px)); }
 }
 /* Dentro de la portada: sin marco, entero sobre el negro. El aviso de gestos que trae el mapa taparía el globo cada vez que alguien baja. */
 /* Primero el planeta y debajo sus capas. Alrededor es transparente: se ve el vidrio de la entrada. */
@@ -126,4 +147,4 @@
 @media (min-width: 900px) { .enPortada :is(.capas, .lienzo) { margin-inline: 0; } .enPortada .capas { padding-inline: 0; } .enPortada .saltos { left: 0; flex-direction: column; } }
 @media (min-width: 900px) and (max-width: 1279px) { .enPortada .capas { flex-wrap: wrap; } }
 @media (min-width: 1280px) and (max-width: 1439px) { .enPortada .capas button { padding-inline: 8px 9px; } .enPortada .capas { gap: 6px; } }
-@media (prefers-reduced-motion: reduce) { .mapa, .compara img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mapa, .entero::before, .compara img { transition: none; } }

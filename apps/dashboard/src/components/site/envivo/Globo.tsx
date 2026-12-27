@@ -14,8 +14,9 @@ const CAPAS: { id: Capa; n: string; cada: number }[] = [
 const LISTAS = CAPAS.filter((c) => c.id !== 'camaras');
 const MEXICO = { center: [-101.5, 23.2] as [number, number], zoom: 2.6 };
 const BALTICO = { center: [22.5, 59.6] as [number, number], zoom: 4.6 };
-/** En la portada el globo se ve entero; abre un poco al este y gira una vez hasta México. El 1.24 es lo que la perspectiva lo encoge. */
-const entero = (w: number, h: number) => Math.log2((Math.min(w * 0.94, h * 0.94) * 1.24 * Math.PI * Math.cos((MEXICO.center[1] * Math.PI) / 180)) / 512);
+/** Al abrir, el globo se ve entero; en la portada abre un poco al este y gira una vez hasta México. El 1.24 es lo que la perspectiva lo encoge. */
+/** `llena`: cuánto de su caja; en su página el aire ya lo pone la caja y el planeta casi la toca. */
+const entero = (w: number, h: number, llena = 1.03) => Math.log2((Math.min(w, h) * llena * 1.24 * Math.PI * Math.cos((MEXICO.center[1] * Math.PI) / 180)) / 512);
 const TOPE_MIN = 20; // tras veinte minutos sin tocar nada se deja de preguntar
 
 const hace = (t: number, ahora: number) => { const m = Math.max(0, Math.round((ahora - t) / 60000)); return m < 1 ? 'hace menos de un minuto' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
@@ -59,13 +60,13 @@ const geo = (c: Capa, P: Punto[]) => ({ type: 'FeatureCollection', features: P.m
 
 /**
  * `enPortada`: dentro de otra página. No toca la dirección, un dedo y la rueda SIEMPRE bajan la página, y fuera de la pantalla no se
- * mueve ni pregunta. Mientras se mueve avisa (`data-globo`) y el vidrio de la entrada le deja el equipo (`latir.ts`). Qué capas hay lo dice el motor en cada respuesta: una capa apagada no se anuncia y aparece sola al prenderla.
+ * mueve ni pregunta. Mientras se mueve avisa (`data-globo`) y el vidrio del fondo le deja el equipo (`latir.ts`). Qué capas hay lo dice el motor en cada respuesta: una capa apagada no se anuncia y aparece sola al prenderla.
  */
 export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; alFallar?: () => void }) {
   const tope = enPortada ? 4 : 12, avisa = useRef(alFallar), huboAviones = useRef(false), raiz = useRef<HTMLDivElement>(null), caja = useRef<HTMLDivElement>(null), mapa = useRef<Mapa>(null), datos = useRef<Partial<Record<Capa, Estado>>>({});
   const [E, setE] = useState<Partial<Record<Capa, Estado>>>({}), [si, setSi] = useState<Record<Capa, boolean>>({ aviones: true, barcos: true, camaras: true, sismos: true, incendios: false });
   const [abierta, setAbierta] = useState<Ficha | null>(null), [modo, setModo] = useState<'carga' | 'listo' | 'sin'>('carga'), [falla, setFalla] = useState(false), [ahora, setAhora] = useState(() => 0), [pausa, setPausa] = useState(false), [cam, setCam] = useState<{ src?: string; t?: number; mal?: boolean }>({});
-  const activas = useRef(si), toque = useRef(0), pausado = useRef(false), zona = useRef('z=mx'), pedidos = useRef<Partial<Record<Capa, number>>>({}), visto = useRef(!enPortada), inicio = useRef({ ...MEXICO, espera: false });
+  const activas = useRef(si), toque = useRef(0), pausado = useRef(false), zona = useRef('z=mx'), pedidos = useRef<Partial<Record<Capa, number>>>({}), visto = useRef(!enPortada), deFabrica = useRef(true), inicio = useRef({ ...MEXICO, espera: false });
   activas.current = si;
 
   const pinta = useCallback((c: Capa) => { mapa.current?.getSource(c)?.setData(geo(c, datos.current[c]?.datos ?? [])); }, []);
@@ -114,8 +115,8 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
       try {
         const [m, mundo] = await Promise.all([cargaMapa(), enPortada ? import('@/lib/envivo/mundo.json').then((x) => x.default as unknown as Mundo, () => null) : null]); if (fuera || !caja.current) return;
         const [la, lo, z] = enPortada ? [null, null, null] : [deLiga('lat', -80, 84), deLiga('lon', -180, 180), deLiga('z', 1, 16)], ancho = caja.current.clientWidth, gira = enPortada && !quieto();
-        if (enPortada) inicio.current = { center: MEXICO.center, zoom: entero(ancho, caja.current.clientHeight), espera: gira };
-        const x: Mapa = new m.Map({ container: caja.current, style: estilo(true, mundo), center: la !== null && lo !== null ? [lo, la] : gira ? [-28, 12] : MEXICO.center, zoom: enPortada ? inicio.current.zoom : z ?? (ancho < 600 ? 1.9 : MEXICO.zoom), minZoom: enPortada ? 0.5 : 1, cooperativeGestures: enPortada, canvasContextAttributes: { antialias: enPortada && devicePixelRatio < 2 }, maxZoom: 16, pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: false, dragRotate: false, pitchWithRotate: false, fadeDuration: quieto() ? 0 : 200, locale: { 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Map.Title': enPortada ? 'Globo con datos en vivo' : 'Globo con aviones, barcos, cámaras y sismos' } });
+        if (enPortada) inicio.current = { center: MEXICO.center, zoom: entero(ancho, caja.current.clientHeight, 0.94), espera: gira };
+        const x: Mapa = new m.Map({ container: caja.current, style: estilo(true, mundo), center: la !== null && lo !== null ? [lo, la] : gira ? [-28, 12] : MEXICO.center, zoom: enPortada ? inicio.current.zoom : z ?? entero(ancho, caja.current.clientHeight), minZoom: enPortada ? 0.5 : 1, cooperativeGestures: enPortada, canvasContextAttributes: { antialias: enPortada && devicePixelRatio < 2 }, maxZoom: 16, pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: false, dragRotate: false, pitchWithRotate: false, fadeDuration: quieto() ? 0 : 200, locale: { 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Map.Title': enPortada ? 'Globo con datos en vivo' : 'Globo con aviones, barcos, cámaras y sismos' } });
         mapa.current = x; x.touchZoomRotate.disableRotation(); x.addControl(new m.NavigationControl({ showCompass: false }), 'top-right');
         if (process.env.NODE_ENV !== 'production' || location.search.includes('qa=1')) (window as unknown as { mapaQa: Mapa }).mapaQa = x;
         x.on('load', () => {
@@ -138,11 +139,13 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
           const p = mejor && datos.current[mejor.c]?.datos[mejor.i];
           setAbierta(p ? ficha(mejor!.c, p) : null);
         });
-        const mueve = document.documentElement.dataset;
-        if (enPortada) { x.on('movestart', () => { mueve.globo = ''; }); x.on('moveend', () => { delete mueve.globo; }); }
+        // Mientras se mueve, el fondo de vidrio le deja el equipo (`latir.ts`). Mientras nadie lo toque, sigue entero al girar el teléfono.
+        const mueve = document.documentElement.dataset; deFabrica.current = !enPortada && la === null && z === null;
+        x.on('movestart', (e: { originalEvent?: Event }) => { mueve.globo = ''; if (e.originalEvent) deFabrica.current = false; }); x.on('moveend', () => { delete mueve.globo; });
+        x.on('resize', () => { const c = caja.current; if (c && deFabrica.current) x.jumpTo({ center: MEXICO.center, zoom: entero(c.clientWidth, c.clientHeight) }); });
         x.on('moveend', () => {
           const c = x.getCenter(), zz = x.getZoom();
-          if (!enPortada) enLiga({ lat: c.lat.toFixed(2), lon: c.lng.toFixed(2), z: zz.toFixed(1) });
+          if (!enPortada && !deFabrica.current) enLiga({ lat: c.lat.toFixed(2), lon: c.lng.toFixed(2), z: zz.toFixed(1) });
           const enMx = c.lat > 13 && c.lat < 34 && c.lng > -119 && c.lng < -85, n = enMx && zz < 5 ? 'z=mx' : zz < 3.4 ? null : `lat=${c.lat.toFixed(1)}&lon=${c.lng.toFixed(1)}`;
           if (n && n !== zona.current) { zona.current = n; pedidos.current.aviones = Date.now() - 58500; }
         });
@@ -165,7 +168,7 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
     if (v) pedidos.current[c] = 0;
     if (!v && abierta?.capa === c) setAbierta(null);
   };
-  const ve = (d: { center: [number, number]; zoom: number }) => { inicio.current.espera = false; return mapa.current?.[quieto() ? 'jumpTo' : 'flyTo']({ ...d, duration: 2200 }); };
+  const ve = (d: { center: [number, number]; zoom: number }) => { inicio.current.espera = deFabrica.current = false; return mapa.current?.[quieto() ? 'jumpTo' : 'flyTo']({ ...d, duration: 2200 }); };
   const texto = (c: Capa) => {
     const e = E[c]; if (!si[c]) return 'apagado'; if (!e) return 'cargando…';
     if (c === 'camaras') return e.error ? 'no contestan' : `${e.datos.length}`;
@@ -194,7 +197,7 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
     <div ref={raiz} className={enPortada ? s.enPortada : undefined}>
       {!enPortada && capas}
       {modo !== 'sin' ? (
-        <div className={s.lienzo} data-modo={modo}>
+        <div className={enPortada ? s.lienzo : `${s.lienzo} ${s.entero}`} data-modo={modo}>
           <div ref={caja} className={s.mapa} />
           {modo === 'carga' && <p className={s.cargando}>Cargando el globo…</p>}
           <div className={s.saltos}><button type="button" onClick={() => ve(MEXICO)}>México</button>{si.barcos && <button type="button" onClick={() => ve(BALTICO)}>{enPortada ? 'Barcos' : 'Barcos: mar Báltico'}</button>}</div>
