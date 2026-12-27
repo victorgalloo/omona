@@ -18,7 +18,7 @@ export function Paginas() {
           <div key={titulo} className={s.grupo}>
             <h3>{titulo}</h3>
             <ul>
-              {paginas.map(({ href, label, linea, precio, id }) => (
+              {paginas.filter((x) => !x.soloMenu).map(({ href, label, linea, precio, id }) => (
                 <li key={href}>
                   <a href={href} id={id}>
                     <b>{label}</b>

@@ -132,7 +132,7 @@ function Liga({ l }: { l: { href: string; label: string; ext?: boolean } }) {
 function Grupo({ c, sinCaso }: { c: (typeof COLUMNAS)[number]; sinCaso?: boolean }) {
   const links = sinCaso ? c.links.filter((l) => !CASO.test(l.href)) : c.links;
   return (
-    <div className="grid gap-y-2 border-b border-dotted !border-white py-4 last:border-b-0 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
+    <div id={c.titulo === 'In English' ? 'in-english' : undefined} className="grid gap-y-2 border-b border-dotted !border-white py-4 last:border-b-0 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
       {/* Rótulo de un renglón (nunca se parte: «// HERRAMIENTAS» cabe en 12rem), en blanco sobre la banda negra. */}
       <p className="sello whitespace-nowrap pt-[2px] !text-[14px] !text-white">{c.titulo}</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-1">

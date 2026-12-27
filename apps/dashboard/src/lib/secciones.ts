@@ -3,9 +3,9 @@
  * Página pública nueva = un renglón aquí, en el grupo de lo que la persona busca, con el nombre que la página ya tiene.
  *
  * Fuera a propósito: /cursos/biblioteca (noindex, material del curso), /seguridad/autorizacion/confirmar (paso que llega por correo),
- * el panel con contraseña y las versiones en inglés, que se abren desde su página en español.
+ * el panel con contraseña y las versiones en inglés, que llevan su menú (`seccionesEn.ts`) y se abren desde su página en español.
  */
-export type Pagina = { href: string; label: string; linea?: string; precio?: string; id?: string };
+export type Pagina = { href: string; label: string; linea?: string; precio?: string; id?: string; /** Es un ancla de la portada: va en el menú y no en su directorio. */ soloMenu?: boolean };
 export type Grupo = { titulo: string; paginas: Pagina[] };
 
 /** Las secciones de /servicios, en el orden en que salen al bajar. */
@@ -38,6 +38,7 @@ export const GRUPOS: Grupo[] = [
     titulo: 'Seguridad',
     paginas: [
       { href: '/seguridad', label: 'Ciberseguridad', linea: 'Qué cubrimos, en cuatro pasos.' },
+      { href: '/#pasos', label: 'Qué hacemos', soloMenu: true },
       { href: '/seguridad/autorizacion', label: 'Autoriza una revisión', linea: 'De tu dominio, en línea y con tu firma.' },
       { href: '/seguridad-tienda-en-linea', label: 'Alarma de tu tienda en línea', precio: 'Gratis' },
       { href: '/verificador-dmarc-spf', label: 'Revisión de SPF y DMARC', precio: 'Gratis' },
@@ -76,6 +77,7 @@ export const GRUPOS: Grupo[] = [
   {
     titulo: 'Herramientas gratis',
     paginas: [
+      { href: '/#verificador', label: 'Revisa mi negocio gratis', soloMenu: true },
       { href: '/verificador-visibilidad-ia', label: '¿Te encuentran?', linea: 'Lo que Google y ChatGPT ven de tu sitio.' },
       { href: '/verificador-embudo-bilingue', label: '¿Te pueden escribir?', linea: 'Revisa si te pueden escribir al momento.' },
       { href: '/generador-saludo-buzon-de-voz', label: 'Saludo de buzón', linea: 'Tu buzón saluda en los dos idiomas.' },
@@ -133,6 +135,7 @@ export const GRUPOS: Grupo[] = [
       { href: '/open-source', label: 'Open source', linea: 'Aportes a los agentes que uso en producción.' },
       { href: '/now', label: 'Ahora', linea: 'Qué estoy haciendo, actualizado a diario.' },
       { href: '/about', label: 'Victor Gallo (EN)' },
+      { href: '/#todo', label: 'Todo lo que ya funciona', soloMenu: true },
     ],
   },
 ];

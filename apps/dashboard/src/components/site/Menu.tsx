@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/shared/Logo';
 import { DIRECTAS, GRUPOS, type Pagina } from '@/lib/secciones';
+import { DIRECTAS_EN, GRUPOS_EN } from '@/lib/seccionesEn';
 import { doblaLuz, mapaDeLente } from './lente';
 import s from './Menu.module.css';
 
@@ -26,15 +27,21 @@ function abrirAncla(alLlegar?: boolean) {
 }
 
 /**
- * El menú de la portada, /servicios y /soc-2-iso-27001: una barra de vidrio que acompaña al bajar y se estira hacia abajo con todas las páginas. El vidrio es una sola
+ * El menú de todo el sitio público (las páginas interiores lo reciben de `Encabezado.tsx`): una barra de vidrio que acompaña al bajar y se estira hacia abajo con todas las páginas. El vidrio es una sola
  * pieza (`.vidrio`) que cambia de alto; las animaciones de la página se detienen mientras está abierto (`latir.ts`). Toma la tinta del
  * fondo que tiene detrás. Sin JavaScript, el botón es una liga al directorio de la portada. `secciones`: las anclas de la página, si las lleva;
- * entonces las páginas a la vista son menos, para que quepan.
+ * entonces las páginas a la vista son menos, para que quepan. `lang`: en inglés cambian los rótulos y las ligas, no la interfaz.
  */
 const SIN: Pagina[] = [];
-export function Menu({ secciones: suyas = SIN }: { secciones?: Pagina[] }) {
-  const directas = suyas.length ? DIRECTAS.slice(2) : DIRECTAS;
-  const fichas = suyas.length ? [...suyas, ...DIRECTAS.slice(1)] : DIRECTAS;
+const TEXTOS = {
+  es: { menu: 'Menú', cerrar: 'Cerrar', secciones: 'Secciones', principal: 'Principal', vista: 'A la vista', todas: 'Todas las páginas', sinJs: '/#todo', directas: DIRECTAS, grupos: GRUPOS },
+  // La portada es en español: sin JavaScript, el botón baja a las ligas en inglés del pie.
+  en: { menu: 'Menu', cerrar: 'Close', secciones: 'Sections', principal: 'Main', vista: 'At a glance', todas: 'All pages', sinJs: '#in-english', directas: DIRECTAS_EN, grupos: GRUPOS_EN },
+};
+export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagina[]; lang?: 'es' | 'en' }) {
+  const t = TEXTOS[lang];
+  const directas = suyas.length ? t.directas.slice(2) : t.directas;
+  const fichas = suyas.length ? [...suyas, ...t.directas.slice(1)] : t.directas;
   const barra = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -140,7 +147,7 @@ export function Menu({ secciones: suyas = SIN }: { secciones?: Pagina[] }) {
 
   const rotulo = (
     <>
-      <span className={s.palabras}><span aria-hidden={abierto}>Menú</span><span aria-hidden={!abierto}>Cerrar</span></span>
+      <span className={s.palabras}><span aria-hidden={abierto}>{t.menu}</span><span aria-hidden={!abierto}>{t.cerrar}</span></span>
       <span aria-hidden="true" className={s.rayas} />
     </>
   );
@@ -161,18 +168,18 @@ export function Menu({ secciones: suyas = SIN }: { secciones?: Pagina[] }) {
         <div aria-hidden="true" className={s.vidrio} data-lente={(lente && !abierto) || undefined} />
         <div className={s.fila}>
           <a href="/" className={s.marca}><Logo />omona</a>
-          {suyas.length > 0 && <nav aria-label="Secciones" className={s.secciones}>{suyas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>}
-          <nav aria-label="Principal" className={s.directas}>{directas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
+          {suyas.length > 0 && <nav aria-label={t.secciones} className={s.secciones}>{suyas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>}
+          <nav aria-label={t.principal} className={s.directas}>{directas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
           {listo ? (
             <button ref={boton} type="button" className={s.boton} aria-expanded={abierto} aria-controls="menu-paginas" onClick={() => setAbierto(!abierto)}>{rotulo}</button>
           ) : (
-            <a href="/#todo" className={s.boton}>{rotulo}</a>
+            <a href={t.sinJs} className={s.boton}>{rotulo}</a>
           )}
         </div>
         <div ref={panel} id="menu-paginas" className={s.panel}>
-          <nav aria-label="A la vista" className={s.fichas}>{fichas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
-          <nav aria-label="Todas las páginas" className={s.grupos}>
-            {GRUPOS.map(({ titulo, paginas }) => (
+          <nav aria-label={t.vista} className={s.fichas}>{fichas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
+          <nav aria-label={t.todas} className={s.grupos}>
+            {t.grupos.map(({ titulo, paginas }) => (
               <div key={titulo} className={s.grupo} data-abierto={grupo === titulo || undefined}>
                 {ancho ? (
                   <h2 className={s.titulo}>{titulo}</h2>
