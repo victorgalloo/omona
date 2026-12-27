@@ -14,13 +14,18 @@ export function GloboPortada() {
 
   useEffect(() => {
     if (!hueco.current) return;
+    // Se espera un momento a que siga cerca: quien pasa de largo no baja nada.
+    let espera: ReturnType<typeof setTimeout> | undefined;
     const vigia = new IntersectionObserver((xs) => {
-      if (!xs.some((x) => x.isIntersecting)) return;
-      vigia.disconnect();
-      import('./envivo/Globo').then((m) => setPieza(() => m.Globo), () => setFalla(true));
+      clearTimeout(espera);
+      if (!xs[xs.length - 1].isIntersecting) return;
+      espera = setTimeout(() => {
+        vigia.disconnect();
+        import('./envivo/Globo').then((m) => setPieza(() => m.Globo), () => setFalla(true));
+      }, 350);
     }, { rootMargin: '700px 0px' });
     vigia.observe(hueco.current);
-    return () => vigia.disconnect();
+    return () => { clearTimeout(espera); vigia.disconnect(); };
   }, []);
 
   return (
@@ -33,7 +38,7 @@ export function GloboPortada() {
           <a className={`btn-fill ${base.boton}`} href="/datos/en-vivo">Abrir el globo completo</a>
         </div>
         <div ref={hueco} className={s.hueco}>
-          {Pieza ? <Pieza enPortada /> : (
+          {Pieza && !falla ? <Pieza enPortada alFallar={() => setFalla(true)} /> : (
             <div className={s.espera}>
               <i aria-hidden="true" />
               {falla && <p>El globo no cargó. Ábrelo en su página.</p>}

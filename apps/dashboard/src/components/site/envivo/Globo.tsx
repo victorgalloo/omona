@@ -61,8 +61,8 @@ const geo = (c: Capa, P: Punto[]) => ({ type: 'FeatureCollection', features: P.m
  * `enPortada`: dentro de otra página. No toca la dirección, deja que un dedo y la rueda bajen la página, y fuera de la pantalla no se
  * mueve ni pregunta. Qué capas hay lo dice el motor en cada respuesta: una capa apagada no se anuncia y aparece sola al prenderla.
  */
-export function Globo({ enPortada = false }: { enPortada?: boolean }) {
-  const tope = enPortada ? 4 : 12, raiz = useRef<HTMLDivElement>(null), caja = useRef<HTMLDivElement>(null), mapa = useRef<Mapa>(null), datos = useRef<Partial<Record<Capa, Estado>>>({});
+export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; alFallar?: () => void }) {
+  const tope = enPortada ? 4 : 12, avisa = useRef(alFallar), huboAviones = useRef(false), raiz = useRef<HTMLDivElement>(null), caja = useRef<HTMLDivElement>(null), mapa = useRef<Mapa>(null), datos = useRef<Partial<Record<Capa, Estado>>>({});
   const [E, setE] = useState<Partial<Record<Capa, Estado>>>({}), [si, setSi] = useState<Record<Capa, boolean>>({ aviones: true, barcos: true, camaras: true, sismos: true, incendios: false });
   const [abierta, setAbierta] = useState<Ficha | null>(null), [modo, setModo] = useState<'carga' | 'listo' | 'sin'>('carga'), [falla, setFalla] = useState(false), [libre, setLibre] = useState(false), [ahora, setAhora] = useState(() => 0), [pausa, setPausa] = useState(false), [cam, setCam] = useState<{ src?: string; t?: number; mal?: boolean }>({});
   const activas = useRef(si), toque = useRef(0), pausado = useRef(false), zona = useRef('z=mx'), pedidos = useRef<Partial<Record<Capa, number>>>({}), visto = useRef(!enPortada), inicio = useRef({ ...MEXICO, espera: false });
@@ -144,7 +144,7 @@ export function Globo({ enPortada = false }: { enPortada?: boolean }) {
           const enMx = c.lat > 13 && c.lat < 34 && c.lng > -119 && c.lng < -85, n = enMx && zz < 5 ? 'z=mx' : zz < 3.4 ? null : `lat=${c.lat.toFixed(1)}&lon=${c.lng.toFixed(1)}`;
           if (n && n !== zona.current) { zona.current = n; pedidos.current.aviones = Date.now() - 58500; }
         });
-      } catch (e) { if (!fuera) { setFalla((e as Error)?.message !== 'webgl'); setModo('sin'); } }
+      } catch (e) { if (!fuera) { const red = (e as Error)?.message !== 'webgl'; if (red && avisa.current) avisa.current(); else { setFalla(red); setModo('sin'); } } }
     })();
     return () => { fuera = true; document.removeEventListener('visibilitychange', llega); mapa.current?.remove(); mapa.current = null; };
   }, [enPortada, llega]);
@@ -173,7 +173,9 @@ export function Globo({ enPortada = false }: { enPortada?: boolean }) {
     const t = c === 'sismos' || c === 'incendios' ? (e.consultado ?? e.hora) : e.hora;
     return `${num(e.datos.length)}${t ? ` · ${hace(t, ahora)}` : ''}`;
   };
-  const notas: string[] = [], hayAviones = !!E.aviones && E.aviones.error !== 'apagado';
+  // Solo el motor con la capa prendida dice de cuántas zonas; ya vista, si luego falla la capa se queda y lo dice.
+  if (E.aviones?.zonas !== undefined) huboAviones.current = true; else if (E.aviones?.error === 'apagado') huboAviones.current = false;
+  const notas: string[] = [], hayAviones = huboAviones.current;
   if (!enPortada && E.aviones?.error === 'apagado') notas.push('Los aviones están en pausa: falta que la red de antenas nos dé una llave a nombre de Omona.');
   if (si.aviones && E.aviones?.error === 'cuota') notas.push('La fuente gratuita de aviones llegó a su límite. No mostramos posiciones viejas.');
   else if (si.aviones && E.aviones?.vivas && E.aviones.zonas && E.aviones.vivas < E.aviones.zonas) notas.push(`Aviones: se ve ${E.aviones.vivas} de ${E.aviones.zonas} zonas de México en este momento.`);

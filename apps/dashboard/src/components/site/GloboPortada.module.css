@@ -1,5 +1,6 @@
 /* El globo en vivo: el texto a la izquierda y el planeta a la derecha; en celular, texto, planeta y liga. */
 .seccion { --alto-globo: min(100vw, 62svh); position: relative; overflow: clip; }
+.seccion[id] { scroll-margin-top: 0; }
 .marco { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 72px 56px; }
 .hueco { min-width: 0; min-height: calc(var(--alto-globo) + 268px); margin-top: 32px; }
 .espera { position: relative; display: grid; place-content: center; height: var(--alto-globo); margin-top: 64px; text-align: center; }
