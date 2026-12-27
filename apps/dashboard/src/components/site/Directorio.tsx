@@ -636,7 +636,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
 
           {marcadas.size > 0 && (
             <div
-              className="sticky top-0 z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border border-current bg-black px-3 py-2 text-[14px]"
+              className="sticky top-[76px] z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border border-current bg-black px-3 py-2 text-[14px]"
               role="region"
               aria-label={u.marcadas(marcadas.size)}
             >
@@ -666,7 +666,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           )}
           <div className="mt-3 flex items-start gap-3">
             {verFiltros && !enRfc && (
-              <div className="sticky top-2 hidden max-h-[calc(100vh-16px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">
+              <div className="sticky top-[76px] hidden max-h-[calc(100vh-92px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">
                 {filtrosUI}
               </div>
             )}

@@ -2,6 +2,7 @@ import { NotaView, notaJsonLd } from '@/components/site/Blog';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { getNota, getNotas, notaLanguages } from '@/lib/notas';
+import { fondoDeNota } from '@/lib/composiciones';
 import { BASE } from '@/lib/entidad';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -54,7 +55,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   return (
     <div className="md min-h-screen bg-paper text-obsidian" lang={n.lang === 'en' ? 'en' : undefined}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: notaJsonLd(n) }} />
-      <LandingNav lang={n.lang} />
+      <LandingNav lang={n.lang} fondo={fondoDeNota(getNotas().map((x) => x.slug).reverse().indexOf(n.slug))} />
       <main>
         <NotaView n={n} />
       </main>

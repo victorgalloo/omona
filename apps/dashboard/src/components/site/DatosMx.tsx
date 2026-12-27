@@ -1,7 +1,6 @@
 import { CorreoTexto } from '@/components/site/CorreoTexto';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { LandingNav } from '@/components/landing/LandingNav';
 import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
@@ -181,7 +180,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
   return (
     <div lang={lang === 'es' ? 'es-MX' : 'en-US'} className="md min-h-screen bg-paper text-obsidian">
       {!q && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
-      {lang === 'es' ? <Encabezado /> : <LandingNav lang={lang} />}
+      <Encabezado lang={lang} />
       <main>
         {!q && lang === 'es' ? <ExplorarMexico /> : <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-6'} aria-labelledby="titulo-datos">
           <div className={q ? 'mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)]' : ''}>

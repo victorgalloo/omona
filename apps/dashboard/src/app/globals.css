@@ -135,7 +135,7 @@ section[id], header[id], article[id] { scroll-margin-top: 5rem; }
 
 /* ── Superficies: todas son la misma, negro ──
    `banda`, `panel-noche`, `tarjeta-negra`, `hoja`… fueron fondos distintos. Hoy no pintan nada: las secciones se
-   separan con aire, y solo la imagen de cabeza pasa por detrás. */
+   separan con aire, y solo el vidrio del encabezado (`Fondo`) pasa por detrás. */
 .banda, .banda-tinta, .cierre-negro, .panel-noche, .tarjeta-negra, .panel-lavanda, .panel-arte, .hoja, .banda-bruma {
   background: transparent; color: var(--estrella);
 }
@@ -277,36 +277,12 @@ select:not([multiple]):not([size]) {
   --omona-edicion: base-negra-2312;
   position: relative; isolation: isolate; font-size: 17px; line-height: 1.65; letter-spacing: 0.02em;
 }
-/* Imagen de cabeza: una por familia de páginas (`Cabeza`, en LandingNav). Va detrás del texto y se pierde en el negro. */
-.cabeza { position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(420px, 40vw, 720px); background: no-repeat right 30% / cover; pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent 46%, #000 84%), linear-gradient(transparent 60px, #000 280px, #000 60%, transparent); mask-composite: intersect; opacity: 0.86; }
-.cabeza[data-imagen='mexico'] { background-image: url('/portada/base/mexico.webp'); }
-.cabeza[data-imagen='vigia'] { background-image: url('/portada/base/vigia.webp'); }
-.cabeza[data-imagen='trafico'] { background-image: url('/portada/base/trafico.webp'); }
-.cabeza[data-imagen='chispas'] { background-image: url('/portada/base/chispas.webp'); }
-.cabeza[data-imagen='ventanas'] { background-image: url('/portada/base/ventanas.webp'); }
-.cabeza[data-imagen='vidrio-ancho'] { background-image: url('/portada/base/vidrio-ancho.webp'); }
-/* La cámara está al centro de su foto: entra antes que las demás. */
-@media (min-width: 1200px) { .cabeza[data-imagen='vigia'] { opacity: 1 !important; mask-image: linear-gradient(90deg, transparent 46%, #000 66%), linear-gradient(transparent 60px, #000 240px, #000 60%, transparent); } }
-/* Si el encabezado ya trae su propia muestra o figura, la foto baja y le deja el lugar. */
-@media (min-width: 768px) { .md:has(> main > :first-child figure, .portada-agente) > .cabeza { opacity: 0.45; } }
-/* En tableta el texto ocupa todo el ancho y pasa por encima de la foto. */
-@media (min-width: 768px) and (max-width: 1199px) { .cabeza { opacity: 0.4; } }
-@media (max-width: 767px) {
-  .cabeza { height: 88vw; background-position: right top; background-size: 100% auto; mask-image: linear-gradient(transparent 40px, #000 110px, #000 34%, transparent 78%); }
-  .cabeza[data-imagen='mexico'] { background-image: url('/portada/base/mexico-alto.webp'); }
-  .cabeza[data-imagen='vigia'] { background-image: url('/portada/base/vigia-alto.webp'); }
-  .cabeza[data-imagen='trafico'] { background-image: url('/portada/base/trafico-alto.webp'); }
-  .cabeza[data-imagen='chispas'] { background-image: url('/portada/base/chispas-alto.webp'); }
-  .cabeza[data-imagen='ventanas'] { background-image: url('/portada/base/ventanas-alto.webp'); }
-  .cabeza[data-imagen='vidrio-ancho'] { background-image: url('/portada/base/vidrio-alto.webp'); }
-  .md:has(> .cabeza) > main { padding-top: 52vw; }
-}
 /* `.md` aísla sus capas: con el menú abierto sube entera, para que nada de fuera le quede encima. */
 .md:has(> header[data-abierto]) { z-index: 50; }
-.md > nav.sticky { background: transparent; border-color: transparent; }
-.md > nav.sticky::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--negro) 55%, transparent); }
-.md > nav.sticky > div:first-child,
+/* El botón flotante va después en la página y taparía el menú abierto. */
+html[data-menu] a[data-evento='whatsapp'] { visibility: hidden; }
+/* La barra es fija y flota: lo que llega por un ancla se detiene debajo de ella. Una utilidad `scroll-mt-*` le gana. */
+:where(.md [id]) { scroll-margin-top: 84px; }
 .md :is(main, footer) .mx-auto.max-w-\[1280px\].px-6 { max-width: var(--ancho-web); padding-inline: var(--margen-web); }
 .md main > section > .mx-auto.max-w-\[1080px\].px-6 { max-width: 1256px; padding-inline: var(--margen-web); }
 .md main > section:has(> div.grid h1) { padding-block: clamp(40px, 5vw, 76px); }

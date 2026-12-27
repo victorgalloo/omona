@@ -179,7 +179,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
           )}
 
           {marcadas.size > 0 && (
-            <div className="sticky top-0 z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border border-current bg-black px-3 py-2 text-[14px]" role="region" aria-label={u.marcadas(marcadas.size)}>
+            <div className="sticky top-[76px] z-30 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border border-current bg-black px-3 py-2 text-[14px]" role="region" aria-label={u.marcadas(marcadas.size)}>
               <strong>{u.marcadas(marcadas.size)}</strong>
               <button type="button" onClick={descargar} className="rounded-[4px] border border-current px-3 py-1 text-[14px] font-bold uppercase tracking-[0.1em]">{u.csv}</button>
               <button type="button" onClick={copiar} className="border border-white px-3 py-1 font-mono text-[14px] uppercase tracking-[0.06em]">{u.copiar}</button>
@@ -190,7 +190,7 @@ export function DatosBuscador({ lang, inicial, metas, base, porInicial = 25, not
           {marcadas.size === 0 && aviso && <p role="status" className="mt-2 text-[14px]">{aviso}</p>}
 
           <div className="mt-3 flex items-start gap-3">
-            {verFiltros && <div className="sticky top-2 hidden max-h-[calc(100vh-16px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">{filtrosUI}</div>}
+            {verFiltros && <div className="sticky top-[76px] hidden max-h-[calc(100vh-92px)] w-[232px] shrink-0 overflow-y-auto pr-1 lg:block">{filtrosUI}</div>}
             <div className="min-w-0 flex-1">
               {/* escritorio y tableta: tabla densa */}
               <div className="hidden max-h-[72vh] overflow-auto border border-electrico md:block">

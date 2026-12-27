@@ -3,7 +3,7 @@
 > Fuente de verdad del sitio público (omona.tech) desde el 23-dic-2026, por orden de Victor. Reemplaza a «Trama» y a
 > los estilos por sección. El panel privado hereda los tokens por alias. Los sistemas anteriores están en el historial.
 
-Negro en toda página, una foto a sangre que manda en cada sección, y el texto directo encima, a la izquierda. Una sola
+Negro en toda página, una imagen a sangre que manda en cada sección, y el texto directo encima, a la izquierda. Una sola
 letra. Contornos de 1 px. Ningún color de acento.
 
 ## 1. Color
@@ -59,18 +59,33 @@ Nada de tracking negativo ni de pesos intermedios.
 
 - A sangre, de orilla a orilla. El texto va encima sin tarjeta. En celular la foto va arriba y el texto debajo.
 - Propia o de dominio público, con fuente comprobada en `apps/dashboard/IMAGENES-CREDITOS.md` **antes** de publicar.
-- Con sentido para la sección: torre (ventas), México de noche (datos), tráfico (marketing), chispas (lo que se
-  construye), oficinas encendidas (agentes y recursos), cámara (seguridad),
-  computadora cuántica («¿Necesitas más manos?») y red mundial de fibra (recursos de la portada).
+- Con sentido para la sección: torre (ventas), México de noche (datos) y red mundial de fibra (recursos de la portada).
 - Graduadas a una sola voz: casi monocromas y frías, negro a 0. Los archivos van en `public/portada/base/`.
 - Sin cohetes ni planetas de adorno, y sin insinuar el respaldo de nadie.
-- Páginas interiores: `LandingNav` pone la foto con `Cabeza`, según la ruta. No hay que declararla.
+- Páginas interiores: no llevan foto de cabeza. Llevan el vidrio de la portada detrás del encabezado (ver «Encabezado»).
 - Entrada de la portada: vidrio líquido negro (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo.
 - Apoyos (`Apoyos`): la segunda pantalla de la entrada, también sobre negro. Las líneas son un solo lienzo que baja desde la entrada y
   se atenúa detrás del anillo de Omona, un tubo del mismo vidrio negro con filos casi blancos (`anilloApoyos.ts` funde las posturas
   del render). Los logos oficiales van debajo, planos y quietos. `--aire` dice cuánto se separan de Ventas; ahí mismo crece la luz.
   Quitar un apoyo es borrar su línea en `APOYOS`.
 - Logos de terceros: arte oficial, sin recolorear.
+
+### Encabezado: el mismo en todo el sitio (Fer, 27-dic-2026)
+
+Toda página pública abre con el menú y el vidrio de la portada. Los pone `Encabezado` (`LandingNav` es el mismo, con el nombre que ya usaban
+las páginas). Una página nueva nace así:
+
+1. `<div className="md …"><LandingNav lang="en"? /><main>…</main><HomeFooter /></div>`. Nada de barras ni fotos de cabeza propias.
+2. Un renglón en `lib/secciones.ts` (español) o `lib/seccionesEn.ts` (inglés): es el único menú y de ahí sale su directorio.
+3. Su ruta en `PAGINAS` de `lib/composiciones.ts`, con un dibujo que no lleven sus vecinas del menú ni su versión en el otro idioma. Las
+   notas del blog lo reciben solas (`fondoDeNota`). El dibujo cambia de líneas, inicios y finales, nunca de material ni de color, y no se
+   usa el de la portada. Uno nuevo se agrega a `COMPOSICIONES` y se revisa con `scripts/fondos.mjs hoja`.
+
+- El vidrio se funde a negro antes de media pantalla: notas, tablas y legales se leen sobre negro. Detrás de cada texto baja su brillo.
+- Un solo lienzo por página. Baja después del texto, se detiene fuera de pantalla y tiene imagen fija para quien no trae WebGL, JavaScript o
+  pidió menos movimiento.
+- La barra es fija y flota: ocupa 68 px. Lo que se pega arriba (`sticky`) va a 76 px o más; las anclas ya se detienen debajo.
+- El panel con contraseña tiene su propia barra y no lleva nada de esto.
 
 ## 5. Movimiento
 
