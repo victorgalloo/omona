@@ -8,7 +8,10 @@
 .normas > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; padding-block: 11px; border-top: 1px solid var(--linea); }
 .normas dt { font-weight: 700; white-space: nowrap; }
 .normas dd { text-wrap: pretty; }
-.texto .aparte.aparte { margin-top: 0; padding-top: 11px; border-top: 1px solid var(--linea); font-size: 16px; line-height: 1.45; }
+.texto.texto h3 { margin-top: 22px; font-size: 18px; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.pasos { margin-top: 10px; font-size: 16px; line-height: 1.45; counter-reset: paso; }
+.pasos li { position: relative; padding: 9px 0 9px 28px; border-top: 1px solid var(--linea); text-wrap: pretty; counter-increment: paso; }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; font-weight: 700; }
 .texto > a { margin-top: 24px; }
 .vivo { min-width: 0; margin-top: 48px; }
 .vivo > h3 { font-size: 18px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
@@ -26,9 +29,8 @@
   .marco { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 4vw, 72px); padding-block: 96px 64px; }
   .texto.texto { max-width: 600px; }
   .texto h2 { font-size: clamp(34px, 4.6vw, 66px); }
-  .normas { font-size: 17px; }
+  .normas, .pasos { font-size: 17px; }
   .normas > div { grid-template-columns: 104px minmax(0, 1fr); padding-block: 14px; }
-  .texto .aparte.aparte { padding-top: 14px; }
   .vivo { margin-top: 0; }
   .hueco { min-height: calc(var(--alto-globo) + 206px); }
 }
