@@ -94,10 +94,11 @@ void main() {
   capa(p, luz, paso, vec4(-1.0 * k, .10, 3.3, .160), px);
   capa(p, luz, paso, vec4( .98 * k, .11, 0.9, .200), px);
   float baja = q.y / uVista.y, fin = uRes.y / uVista.y;
-  if (baja > .7) { // las que acompañan al anillo
+  if (baja > .7) { // las que acompañan al anillo; se reparten en lo que mida la entrada, que en celular es mucho más larga
+    float reparto = max(1., (fin - 1.) / 1.2);
     capa(p, luz, paso, vec4(1.30 * k, .12, 4.4, .130), px);
-    capa(p, luz, paso, vec4(1.72 * k, .13, 1.3, .170), px);
-    capa(p, luz, paso, vec4(2.16 * k, .10, 3.0, .110), px);
+    capa(p, luz, paso, vec4((1. + .72 * reparto) * k, .13, 1.3, .170), px);
+    capa(p, luz, paso, vec4((1. + 1.16 * reparto) * k, .10, 3.0, .110), px);
   }
   vec3 c = luz + paso * fondo(p) * smoothstep(1.5, .9, baja);
   float brillo = dot(c, vec3(.2126, .7152, .0722));
