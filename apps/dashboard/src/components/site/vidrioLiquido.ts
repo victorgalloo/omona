@@ -4,7 +4,12 @@
  * Son cintas de vidrio con canto redondo (perfil de cuarto de círculo). Por cada pixel se recorren de la más cercana
  * a la más lejana: cada una desvía la mirada según su normal (refracción real, índice 1.46), suma su reflejo y deja
  * pasar lo de atrás. Al fondo hay dos focos azules en esquinas opuestas y el centro en negro, donde va el titular.
+ *
+ * El material es uno solo; el dibujo es una `Composicion` (`lib/composiciones.ts`): por dónde pasa cada cinta, cuánto se curva y dónde
+ * están los focos. Sin ella sale la de la portada.
  */
+import { PORTADA, type Composicion } from '@/lib/composiciones';
+
 const VERTICES = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
 export const FRAGMENTO = `precision highp float;
@@ -13,6 +18,13 @@ uniform vec2 uVista; // la primera pantalla, en pixeles del lienzo: ahí se comp
 uniform float uT;  // segundos
 uniform vec4 uZonas[18]; // cajas de texto y logos en pixeles del lienzo: x0, y0, x1, y1 desde arriba
 uniform float uBorde; // difuminado de esas cajas
+uniform float uTope; // brillo máximo detrás de un texto
+uniform vec4 uCintas[5]; // de la más cercana a la más lejana: lugar (1 = la esquina), vaivén, fase, medio ancho; 0 = no hay
+uniform vec4 uFormas[5]; // giro contra la diagonal, ritmo de la curva, peso de la onda corta, arco
+uniform vec4 uFocos; // los dos focos, en medias pantallas
+uniform vec2 uLuz; // hacia dónde está la caja de luz
+uniform float uLado; // -1: las cintas bajan por la otra diagonal
+uniform float uSigue; // 1: la entrada sigue más abajo de la primera pantalla, con sus cintas
 
 const vec3 AZUL = vec3(.0070, .0070, .791); // #1414E6 en luz lineal
 
@@ -23,12 +35,12 @@ float foco(vec2 p, vec2 q, float r) { vec2 d = (p - q) / r; return exp(-dot(d, d
 
 // La luz que hay detrás del vidrio: dos focos en esquinas opuestas, centro negro.
 vec3 fondo(vec2 p) {
-  return AZUL * (.065 * foco(p, -esquina * 1.1, .46) + .08 * foco(p, esquina * 1.1, .52));
+  return AZUL * (.065 * foco(p, uFocos.xy * esquina, .46) + .08 * foco(p, uFocos.zw * esquina, .52));
 }
 
 // Lo que el vidrio refleja según hacia dónde mira la superficie: una caja de luz larga y un relleno azul.
 vec3 estudio(vec3 n, float u, float fase) {
-  float w = dot(n.xy, normalize(vec2(.50, .86)));
+  float w = dot(n.xy, uLuz);
   float vida = .5 + .5 * sin(u * 2.7 + fase * 3.1 + uT * .17);
   float otra = .5 + .5 * sin(u * 2.2 - fase * 1.9 - uT * .14);
   // El brillo engorda y adelgaza a lo largo; el azul se abre un poco más que el blanco, como en un canto pulido.
@@ -40,12 +52,12 @@ vec3 estudio(vec3 n, float u, float fase) {
   return c;
 }
 
-// Una cinta de vidrio: x lugar, y vaivén, z fase, w medio ancho.
-void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, float px) {
+// Una cinta de vidrio: f como en uCintas, con el lugar ya en medidas de p; g como en uFormas.
+void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, vec4 g, float px) {
   float u = dot(p, corre);
-  float a = u * 2.3 + f.z + uT * .14, b = u * 4.7 - f.z * 1.7 - uT * .11;
-  float c = f.x + f.y * (sin(a) + .38 * sin(b));
-  float pend = f.y * (2.3 * cos(a) + .38 * 4.7 * cos(b));
+  float a = u * 2.3 * g.y + f.z + uT * .14, b = u * 4.7 * g.y - f.z * 1.7 - uT * .11;
+  float c = f.x + f.y * (sin(a) + g.z * sin(b)) + g.w * u * u;
+  float pend = f.y * g.y * (2.3 * cos(a) + g.z * 4.7 * cos(b)) + 2. * g.w * u;
   float largo = sqrt(1. + pend * pend);
   float medio = f.w * (1. + .42 * sin(u * 2. + f.z * 2.3 - uT * .12));
   float s = (dot(p, cruza) - c) / largo / medio; // -1 y 1 son las orillas
@@ -69,7 +81,7 @@ void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, float px) {
 
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 
-// Detrás del texto blanco los brillos se atenúan: contraste mínimo de 5:1 en todo momento.
+// Detrás del texto blanco los brillos se atenúan: con .13 el blanco queda en 5:1 o más en todo momento.
 float calma(vec2 q) {
   float m = 0.;
   for (int i = 0; i < 18; i++) {
@@ -84,25 +96,31 @@ void main() {
   float lado = min(uVista.x, uVista.y);
   vec2 q = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y), p = (q - .5 * uVista) / lado;
   esquina = .5 * uVista / lado;
-  cruza = normalize(esquina.yx + .3);
-  corre = vec2(-cruza.y, cruza.x);
-  float k = dot(esquina, cruza), px = 1. / lado, paso = 1.;
+  p.x *= uLado;
+  vec2 eje = normalize(esquina.yx + .3);
+  float px = 1. / lado, paso = 1.;
   vec3 luz = vec3(0.);
-  capa(p, luz, paso, vec4(-.80 * k, .10, .4, .100), px);
-  capa(p, luz, paso, vec4( .58 * k, .13, 2.1, .120), px);
-  capa(p, luz, paso, vec4( .80 * k, .12, 5.6, .150), px);
-  capa(p, luz, paso, vec4(-1.0 * k, .10, 3.3, .160), px);
-  capa(p, luz, paso, vec4( .98 * k, .11, 0.9, .200), px);
+  for (int i = 0; i < 5; i++) {
+    vec4 f = uCintas[i], g = uFormas[i];
+    if (f.w <= 0.) continue;
+    float co = cos(g.x), si = sin(g.x);
+    cruza = vec2(eje.x * co - eje.y * si, eje.x * si + eje.y * co);
+    corre = vec2(-cruza.y, cruza.x);
+    capa(p, luz, paso, vec4(f.x * dot(esquina, abs(cruza)), f.yzw), g, px);
+  }
   float baja = q.y / uVista.y, fin = uRes.y / uVista.y;
-  if (baja > .7) { // las que acompañan al anillo; se reparten en lo que mida la entrada, que en celular es mucho más larga
-    float reparto = max(1., (fin - 1.) / 1.2);
-    capa(p, luz, paso, vec4(1.30 * k, .12, 4.4, .130), px);
-    capa(p, luz, paso, vec4((1. + .72 * reparto) * k, .13, 1.3, .170), px);
-    capa(p, luz, paso, vec4((1. + 1.16 * reparto) * k, .10, 3.0, .110), px);
+  if (uSigue > 0. && baja > .7) { // las que acompañan al anillo; se reparten en lo que mida la entrada, que en celular es mucho más larga
+    float reparto = max(1., (fin - 1.) / 1.2), k = dot(esquina, eje);
+    vec4 g = vec4(0., 1., .38, 0.);
+    cruza = eje;
+    corre = vec2(-eje.y, eje.x);
+    capa(p, luz, paso, vec4(1.30 * k, .12, 4.4, .130), g, px);
+    capa(p, luz, paso, vec4((1. + .72 * reparto) * k, .13, 1.3, .170), g, px);
+    capa(p, luz, paso, vec4((1. + 1.16 * reparto) * k, .10, 3.0, .110), g, px);
   }
   vec3 c = luz + paso * fondo(p) * smoothstep(1.5, .9, baja);
   float brillo = dot(c, vec3(.2126, .7152, .0722));
-  c *= mix(1., min(1., .13 / max(brillo, 1e-4)), calma(q));
+  c *= mix(1., min(1., uTope / max(brillo, 1e-4)), calma(q));
   // Detrás del anillo acompañan, no compiten; al atenuarse, el filo casi blanco se vería gris: se queda en lavanda. Al pie se vuelven a encender.
   float lejos = smoothstep(.78, 1.12, baja), pie = smoothstep(fin - .34, fin - .06, baja);
   c *= mix(vec3(1.), vec3(.55, .60, 1.), lejos);
@@ -120,7 +138,7 @@ const MAX_PIXELES = 1_050_000;
 /** El tamaño de `uZonas` en el shader. */
 const MAX_ZONAS = 18;
 
-export function montarVidrio(lienzo: HTMLCanvasElement): Vidrio | null {
+export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PORTADA): Vidrio | null {
   const gl = lienzo.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
   if (!gl) return null;
   const programa = gl.createProgram();
@@ -145,6 +163,16 @@ export function montarVidrio(lienzo: HTMLCanvasElement): Vidrio | null {
   const uZonas = gl.getUniformLocation(programa, 'uZonas');
   const uVista = gl.getUniformLocation(programa, 'uVista');
   const uBorde = gl.getUniformLocation(programa, 'uBorde');
+  const en = (n: string) => gl.getUniformLocation(programa, n);
+  const giro = dibujo.luz ?? 0, [lx, ly] = [0.5 / Math.hypot(0.5, 0.86), 0.86 / Math.hypot(0.5, 0.86)];
+  const cinco = (l: number[][]) => new Float32Array(20).map((_, i) => l[i >> 2]?.[i % 4] ?? 0);
+  gl.uniform4fv(en('uCintas'), cinco(dibujo.cintas.map((x) => x.pasa)));
+  gl.uniform4fv(en('uFormas'), cinco(dibujo.cintas.map((x) => x.forma ?? [0, 1, 0.38, 0])));
+  gl.uniform4f(en('uFocos'), ...dibujo.focos);
+  gl.uniform2f(en('uLuz'), lx * Math.cos(giro) - ly * Math.sin(giro), lx * Math.sin(giro) + ly * Math.cos(giro));
+  gl.uniform1f(en('uLado'), dibujo.espejo ? -1 : 1);
+  gl.uniform1f(en('uSigue'), dibujo.sigue ? 1 : 0);
+  gl.uniform1f(en('uTope'), dibujo.tope);
 
   return {
     medir: (calidad, vista, zonas) => {
