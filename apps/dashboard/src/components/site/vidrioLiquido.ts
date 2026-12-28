@@ -25,24 +25,37 @@ uniform vec4 uFocos; // los dos focos, en medias pantallas
 uniform vec2 uLuz; // hacia dónde está la caja de luz
 uniform float uLado; // -1: las cintas bajan por la otra diagonal
 uniform float uSigue; // 1: la entrada sigue más abajo de la primera pantalla, con sus cintas
+uniform vec2 uEje; // a lo ancho de las cintas, si su inclinación no depende de la proporción de la pantalla; 0 = la diagonal
+uniform float uLargo; // 1: las cintas bajan por una página entera, serpenteando
+uniform float uDesde; // pixeles que hay arriba de este lienzo: una página larga se pinta por tramos
+uniform vec2 uCalma; // en una página larga: hasta dónde se mueve y desde dónde queda quieta, en pixeles del dibujo
 
 const vec3 AZUL = vec3(.0070, .0070, .791); // #1414E6 en luz lineal
 
-vec2 cruza, corre, esquina; // ejes: a lo ancho y a lo largo de las cintas; media pantalla
+vec2 cruza, corre, esquina, haz; // ejes: a lo ancho y a lo largo de las cintas; media pantalla; hacia dónde está la luz
+float T; // el segundo de este pixel
 
 float raya(float x, float c, float w) { float d = (x - c) / w; return exp(-d * d); }
 float foco(vec2 p, vec2 q, float r) { vec2 d = (p - q) / r; return exp(-dot(d, d)); }
 
 // La luz que hay detrás del vidrio: dos focos en esquinas opuestas, centro negro.
 vec3 fondo(vec2 p) {
+  if (uLargo > 0.) { // focos a los dos lados, a pasos desiguales: ninguno se repite
+    float l = 0.;
+    for (int i = 0; i < 12; i++) {
+      float k = float(i);
+      l += (.050 + .030 * sin(k * 1.7)) * foco(p, vec2(sin(k * 2.4 + 2.2) * .95 * esquina.x, k * .86 - .35 + .22 * sin(k * 3.1)), .50);
+    }
+    return AZUL * l;
+  }
   return AZUL * (.065 * foco(p, uFocos.xy * esquina, .46) + .08 * foco(p, uFocos.zw * esquina, .52));
 }
 
 // Lo que el vidrio refleja según hacia dónde mira la superficie: una caja de luz larga y un relleno azul.
 vec3 estudio(vec3 n, float u, float fase) {
-  float w = dot(n.xy, uLuz);
-  float vida = .5 + .5 * sin(u * 2.7 + fase * 3.1 + uT * .17);
-  float otra = .5 + .5 * sin(u * 2.2 - fase * 1.9 - uT * .14);
+  float w = dot(n.xy, haz);
+  float vida = .5 + .5 * sin(u * 2.7 + fase * 3.1 + T * .17);
+  float otra = .5 + .5 * sin(u * 2.2 - fase * 1.9 - T * .14);
   // El brillo engorda y adelgaza a lo largo; el azul se abre un poco más que el blanco, como en un canto pulido.
   float g = .024 + .024 * vida;
   vec3 c = (vec3(.78, .85, 1.) * raya(w, -.83, g) + vec3(.05, .10, .62) * raya(w, -.82, g * 2.3)) * (.10 + .84 * vida);
@@ -55,22 +68,23 @@ vec3 estudio(vec3 n, float u, float fase) {
 // Una cinta de vidrio: f como en uCintas, con el lugar ya en medidas de p; g como en uFormas.
 void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, vec4 g, float px) {
   float u = dot(p, corre);
-  float a = u * 2.3 * g.y + f.z + uT * .14, b = u * 4.7 * g.y - f.z * 1.7 - uT * .11;
+  float a = u * 2.3 * g.y + f.z + T * .14, b = u * 4.7 * g.y - f.z * 1.7 - T * .11;
   float c = f.x + f.y * (sin(a) + g.z * sin(b)) + g.w * u * u;
   float pend = f.y * g.y * (2.3 * cos(a) + g.z * 4.7 * cos(b)) + 2. * g.w * u;
   float largo = sqrt(1. + pend * pend);
-  float medio = f.w * (1. + .42 * sin(u * 2. + f.z * 2.3 - uT * .12));
+  float medio = f.w * (1. + .42 * sin(u * 2. + f.z * 2.3 - T * .12));
   float s = (dot(p, cruza) - c) / largo / medio; // -1 y 1 son las orillas
   float m = smoothstep(px, -px, (abs(s) - 1.) * medio);
   if (m <= 0.) { // luz que el vidrio junta y derrama junto a su orilla de abajo
     float fuera = (abs(s) - 1.) * medio;
-    if (s > 0.) luz += paso * AZUL * .075 * exp(-fuera / .035) * (.4 + .6 * sin(u * 2.2 - f.z * 1.9 - uT * .14));
+    if (s > 0.) luz += paso * AZUL * .075 * exp(-fuera / .035) * (.4 + .6 * sin(u * 2.2 - f.z * 1.9 - T * .14));
     return;
   }
   vec2 lado = (cruza - corre * pend) / largo;
   s = clamp(s, -.999, .999);
   float h = sqrt(1. - s * s);
   vec3 n = vec3(lado * s, h);
+  haz = uLargo > 0. ? lado : uLuz; // al serpentear, el canto dobla: la luz lo acompaña o se apagaría en cada vuelta
   float fres = pow(1. - h, 3.);
   luz += paso * m * (estudio(n, u, f.z) + vec3(.34, .44, 1.) * fres * .10);
   float k = clamp(s, -.965, .965); // en el filo la mirada se quiebra tanto que saldría ruido; el pixel de la orilla no desvía
@@ -94,10 +108,11 @@ float calma(vec2 q) {
 
 void main() {
   float lado = min(uVista.x, uVista.y);
-  vec2 q = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y), p = (q - .5 * uVista) / lado;
+  vec2 q = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y + uDesde), p = (q - .5 * uVista) / lado;
   esquina = .5 * uVista / lado;
   p.x *= uLado;
-  vec2 eje = normalize(esquina.yx + .3);
+  vec2 eje = uEje.x > 0. ? uEje : normalize(esquina.yx + .3);
+  T = uLargo > 0. ? 14. + (uT - 14.) * smoothstep(uCalma.y, uCalma.x, q.y) : uT;
   float px = 1. / lado, paso = 1.;
   vec3 luz = vec3(0.);
   for (int i = 0; i < 5; i++) {
@@ -118,11 +133,11 @@ void main() {
     capa(p, luz, paso, vec4((1. + .72 * reparto) * k, .13, 1.3, .170), g, px);
     capa(p, luz, paso, vec4((1. + 1.16 * reparto) * k, .10, 3.0, .110), g, px);
   }
-  vec3 c = luz + paso * fondo(p) * smoothstep(1.5, .9, baja);
+  vec3 c = luz + paso * fondo(p) * (uLargo > 0. ? 1. : smoothstep(1.5, .9, baja));
   float brillo = dot(c, vec3(.2126, .7152, .0722));
   c *= mix(1., min(1., uTope / max(brillo, 1e-4)), calma(q));
   // Detrás del anillo acompañan, no compiten; al atenuarse, el filo casi blanco se vería gris: se queda en lavanda. Al pie se vuelven a encender.
-  float lejos = smoothstep(.78, 1.12, baja), pie = smoothstep(fin - .34, fin - .06, baja);
+  float lejos = uLargo > 0. ? 0. : smoothstep(.78, 1.12, baja), pie = smoothstep(fin - .34, fin - .06, baja);
   c *= mix(vec3(1.), vec3(.55, .60, 1.), lejos);
   c = pow(clamp(c, 0., 1.), vec3(1. / 2.2)) * mix(1., mix(.27, .92, pie), lejos);
   c += (azar(gl_FragCoord.xy) - .5) * .024;
@@ -131,7 +146,9 @@ void main() {
 
 /** Caja de texto en pixeles de CSS, medida desde la esquina superior izquierda del lienzo. */
 export type Caja = [x0: number, y0: number, x1: number, y1: number];
-export type Vidrio = { pintar: (segundos: number) => void; /** `vista`: alto de la primera pantalla, en pixeles de CSS. */ medir: (calidad: number, vista: number, zonas: Caja[]) => void };
+export type Vidrio = { pintar: (segundos: number) => void; /** `vista`: alto de la primera pantalla, en pixeles de CSS. */ medir: (calidad: number, vista: number, zonas: Caja[], tramo?: Tramo) => void };
+/** Un pedazo de una página larga, en pixeles de CSS: lo que mide, cuánto hay arriba, pixeles por pixel y la franja donde el dibujo se aquieta. */
+export type Tramo = { w: number; h: number; desde: number; escala: number; calma: [hasta: number, quieto: number] };
 
 /** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
 const MAX_PIXELES = 1_050_000;
@@ -173,16 +190,22 @@ export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PO
   gl.uniform1f(en('uLado'), dibujo.espejo ? -1 : 1);
   gl.uniform1f(en('uSigue'), dibujo.sigue ? 1 : 0);
   gl.uniform1f(en('uTope'), dibujo.tope);
+  gl.uniform1f(en('uLargo'), dibujo.largo ? 1 : 0);
+  const recta = ((dibujo.inclina ?? 0) * Math.PI) / 180;
+  gl.uniform2f(en('uEje'), Math.sin(recta), dibujo.inclina ? Math.cos(recta) : 0);
+  const [uDesde, uCalma] = [en('uDesde'), en('uCalma')];
 
   return {
-    medir: (calidad, vista, zonas) => {
-      const { clientWidth: w, clientHeight: h } = lienzo;
+    medir: (calidad, vista, zonas, tramo) => {
+      const { w, h } = tramo ?? { w: lienzo.clientWidth, h: lienzo.clientHeight };
       if (!w || !h) return;
-      const escala = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * h))) * calidad;
+      const escala = tramo?.escala ?? Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * h))) * calidad;
       const [an, al] = [Math.round(w * escala), Math.round(h * escala)];
       if (lienzo.width !== an || lienzo.height !== al) { lienzo.width = an; lienzo.height = al; }
       gl.viewport(0, 0, an, al);
       gl.uniform2f(uRes, an, al); gl.uniform2f(uVista, an, vista * escala);
+      gl.uniform1f(uDesde, (tramo?.desde ?? 0) * escala);
+      if (tramo) gl.uniform2f(uCalma, tramo.calma[0] * escala, tramo.calma[1] * escala);
       const datos = new Float32Array(MAX_ZONAS * 4);
       zonas.slice(0, MAX_ZONAS).forEach((z, i) => datos.set(z.map((n) => n * escala), i * 4));
       gl.uniform4fv(uZonas, datos);
