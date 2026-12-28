@@ -68,7 +68,16 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
   ...(process.env.OMONA_EDGE_BUILD === '1' ? {
-    webpack(config) {
+    webpack(config, { isServer, dev }) {
+      // Lo que toda página pinta arriba (sistema, letra, menú y fondo) va en una sola hoja. CssChunkingPlugin, que no se apaga por opción,
+      // juntaba ahí estilos de los mapas y todas las páginas los descargaban antes de pintar el titular.
+      if (!isServer && !dev) {
+        config.plugins = config.plugins.filter((x) => x.constructor.name !== 'CssChunkingPlugin');
+        config.optimization.splitChunks.cacheGroups.marco = {
+          name: 'marco', chunks: 'all', enforce: true, priority: 100,
+          test: (m) => m.type === 'css/mini-extract' && /globals\.css|(Menu|Fondo)\.module\.css|next\/font/.test(m.identifier()),
+        };
+      }
       config.module.rules.push({test: /\.json$/, include: path.join(__dirname,'data'), enforce: 'pre', loader: path.join(__dirname,'edge/public-json.cjs')});
       return config;
     },
