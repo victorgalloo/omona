@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { latir, quieto } from './latir';
-import { luzDeFondo } from './luzDeFondo';
 import { cometa, suave, trazo, turnos, type Tono, type Trazo } from './luzFina';
 import { TRAZOS, type Encuadre, type Vuelta } from './trazosLuz';
 import s from './Portada.module.css';
@@ -16,25 +15,22 @@ const TONO: Tono = [[6, '60 110 255', 0.16], [1.5, '20 70 255', 0.7]];
 
 /**
  * Una luz fina que recorre lo que la foto ya tiene dibujado: los contornos de la torre, el filo del globo, el camino entre sus puntos.
- * Hay una sola luz por sección: al terminar su vuelta pasa a las cintas del fondo (`luzDeFondo.ts`), de ahí a la lista de junto (`data-luz`
- * en cada renglón; el CSS la dibuja) y regresa.
+ * Hay una sola luz por sección: al terminar su vuelta pasa a la lista de junto (`data-luz` en cada renglón; el CSS la dibuja) y regresa.
  * Va después de `Foto`, solo con su versión para fondo blanco. Sin JS o con movimiento reducido queda la foto sola.
  */
 export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
   const lienzo = useRef<HTMLCanvasElement>(null);
-  const fondo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const l = lienzo.current;
     const g = l?.getContext('2d');
     const seccion = l?.parentElement;
     const [img, figura, lista] = ['picture img', 'figure', 'figure ol'].map((q) => seccion?.querySelector<HTMLElement>(q));
-    if (!l || !fondo.current || !g || !seccion || !img || !figura || !lista || quieto()) return;
+    if (!l || !g || !seccion || !img || !figura || !lista || quieto()) return;
     const [celular, escritorio] = ['(max-width: 899px)', '(min-width: 1100px)'].map((q) => matchMedia(q));
     const ritmo = RITMO[foto];
 
-    const turno = turnos([l, seccion, lista], [fondo.current]);
-    const pararFondo = luzDeFondo(seccion, fondo.current, turno);
+    const turno = turnos([l, lista]);
 
     let trazos: (Trazo & { vuelta: Vuelta })[] = [];
     let [z, x0, y0, d] = [1, 0, 0, 1]; // de pixeles de la foto a pixeles del lienzo
@@ -137,13 +133,10 @@ export function Luces({ foto }: { foto: keyof typeof TRAZOS }) {
 
     const talla = new ResizeObserver(() => { medir(); pintar(); });
     [img, seccion].forEach((x) => talla.observe(x));
-    return () => { pararDibujo(); pararLista(); pararFondo(); turno.soltar(); talla.disconnect(); renglones.forEach((x) => x.removeAttribute('data-luz')); };
+    return () => { pararDibujo(); pararLista(); turno.soltar(); talla.disconnect(); renglones.forEach((x) => x.removeAttribute('data-luz')); };
   }, [foto]);
 
   return (
-    <>
-      <canvas ref={fondo} aria-hidden="true" className={`${s.luces} ${s.reflejo}`} />
-      <canvas ref={lienzo} aria-hidden="true" className={s.luces} />
-    </>
+    <canvas ref={lienzo} aria-hidden="true" className={s.luces} />
   );
 }

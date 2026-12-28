@@ -7,7 +7,7 @@
    `--aire`: lo que separa los apoyos de Ventas; ahí mismo crece la luz del cambio a blanco. */
 .portada { --alto: max(100svh, 420px); --aire: calc(0.16 * var(--alto)); --franja: 34svh; }
 .entrada { position: relative; isolation: isolate; padding-bottom: var(--aire); overflow: clip; background: var(--fondo-bloque); }
-.portada, .portada [data-tema='blanco'] { --fondo-bloque: #fcfdff; } /* el blanco de los bloques: la entrada sigue en ellos sin costura */
+.portada, .portada [data-tema='blanco'] { --fondo-bloque: #ffffff; } /* el blanco de los bloques: la entrada sigue en ellos sin costura */
 .portada [data-tema='negro'] { --fondo-bloque: #000; }
 .primera { position: relative; display: grid; align-content: space-between; min-height: max(100svh, 640px); padding-top: 96px; }
 /* Las líneas: un lienzo del alto de toda la entrada. Sin él queda la imagen fija en la primera pantalla y el anillo va solo. */
@@ -89,15 +89,10 @@
 @media (min-width: 1024px) { .equipo { grid-template-columns: repeat(3, 1fr); padding-bottom: 28px; } }
 
 /* ── Ritmo: bloques de un mismo fondo (`Ritmo.tsx`) ──
-   El bloque blanco lleva su esmalte y, en la orilla donde cambia el tema, un arco de luz: negro, azul y blanco, sin grises. Todo está
+   El bloque blanco es blanco limpio y, en la orilla donde cambia el tema, lleva un arco de luz: negro, azul y blanco, sin grises. Todo está
    ya dibujado (una imagen y un degradado), así que bajar no cuesta nada. Los pasos del arco salen de sobreexponer el azul Omona. */
-.bloque { --esmalte: url('/portada/base/esmalte-ancho.webp'); display: flow-root; position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
-.bloque[data-tema='blanco'] { background: #fcfdff; }
-.bloque[data-tema='blanco']::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--esmalte) center / 100% 100%; }
-/* Después de la entrada el esmalte aparece poco a poco: es el mismo blanco y no lleva costura. Un degradado encima, no una máscara. */
-.entrada + .bloque[data-tema='blanco']::before { background-image: linear-gradient(var(--fondo-bloque), transparent), var(--esmalte); background-size: 100% min(46svh, 60%), 100% 100%; background-position: top, center; background-repeat: no-repeat; }
-.bloque:last-child::before { bottom: auto; height: min(100%, 100svh + var(--franja)); background-size: 100% auto; background-position: top; mask-image: linear-gradient(#000 70%, transparent); } /* con lo plegado abierto crece mucho: el esmalte no se estira */
-@media (max-aspect-ratio: 1/1) { .bloque { --esmalte: url('/portada/base/esmalte-alto.webp'); } }
+.bloque { display: flow-root; position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
+.bloque[data-tema='blanco'] { background: var(--fondo-bloque); }
 .arco { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(1.8 * var(--franja)); pointer-events: none; }
 .bloque[data-amanece] { padding-top: var(--franja); }
 .bloque[data-anochece] { padding-bottom: var(--franja); }
@@ -113,7 +108,10 @@
 [data-tema='negro'] .foto::after { content: ''; position: absolute; inset: -1px 0; background: linear-gradient(#000, transparent 10%, transparent 62%, #000 92%); }
 .red { width: 100%; pointer-events: none; }
 .luces { position: absolute; z-index: -1; pointer-events: none; } /* su lugar lo da `Luces.tsx`: el del dibujo en la foto */
-.reflejo { z-index: -2; visibility: hidden; } /* va detrás de la foto, sobre las cintas del fondo */
+/* Las cintas del esmalte solo viven con la foto, donde no hay texto (Victor, 28-dic-2026: blanco brilloso detrás de la letra). Apenas se perciben:
+   el filo no pasa de 1.25 contra el blanco. Los degradados de encima las pierden hacia el texto y hacia las orillas. */
+[data-tema='blanco'] picture.foto { --f: var(--fondo-bloque); --n: rgb(255 255 255 / 0); background: linear-gradient(var(--f), var(--n) 22%, var(--n) 74%, var(--f)), url('/portada/base/esmalte-alto.webp') 50% 24% / 100% auto; }
+@media (min-width: 900px) { [data-tema='blanco'] picture.foto { background: linear-gradient(90deg, var(--f) 38%, var(--n) 72%), linear-gradient(var(--f), var(--n) 22%, var(--n) 70%, var(--f)), url('/portada/base/esmalte-ancho.webp') 50% 66% / 100% auto; } }
 /* La foto siempre en su propia capa: si solo la tuviera cuando el brillo pasa por detrás, al aparecer se correría medio pixel. */
 [data-tema='blanco'] picture.foto { will-change: transform; }
 .seccion > .marco { padding-block: 96vw 56px; }

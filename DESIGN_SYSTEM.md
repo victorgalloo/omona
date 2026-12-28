@@ -75,6 +75,8 @@ Nada de tracking negativo ni de pesos intermedios.
 - Páginas interiores: no llevan foto de cabeza. Llevan el vidrio de la portada detrás del encabezado (ver «Encabezado»).
 - Entrada de la portada: vidrio líquido sobre blanco (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo. En la portada el único bloque
   negro es el reporte, donde la hoja blanca se luce (`RITMO` en `app/page.tsx`); en `/servicios`, Marketing y lo que sigue.
+- **Detrás de letra, blanco limpio** (Victor, 28-dic-2026): las líneas y las cintas viven donde no hay texto y apenas se perciben (tope 1.25:1). En la
+  portada, el esmalte va solo con la foto de cada sección y se pierde hacia el texto (`picture.foto` en `Portada.module.css`).
 - Buscador (`/datos`): abre con la Tierra de noche en un bloque negro, con el título y el campo; los resultados van sobre blanco
   (`Explorar.module.css`). Globo en vivo: bloque negro con sus capas; lo que se lee, sobre blanco.
 - Apoyos (`Apoyos`): la segunda pantalla de la entrada, sobre el mismo blanco. Las líneas son un solo lienzo que baja desde la entrada y

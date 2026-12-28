@@ -60,13 +60,13 @@ export function cometa(g: CanvasRenderingContext2D, t: Trazo, cabeza: number, es
   }
 }
 
-export type Turnos = { toca: (yo: Element) => boolean; sigue: (yo: Element) => void; seVe: (x: Element) => boolean; soltar: () => void };
+export type Turnos = { toca: (yo: Element) => boolean; sigue: (yo: Element) => void; soltar: () => void };
 
-/** Una sola luz a la vez: cada quien avisa cuando termina y pasa al siguiente que esté en pantalla. `tambien`: otros de los que se pregunta si se ven. */
-export function turnos(orden: Element[], tambien: Element[] = []): Turnos {
+/** Una sola luz a la vez: cada quien avisa cuando termina y pasa al siguiente que esté en pantalla. */
+export function turnos(orden: Element[]): Turnos {
   const visibles = new Set<Element>();
   const vigia = new IntersectionObserver((xs) => xs.forEach((x) => visibles[x.isIntersecting ? 'add' : 'delete'](x.target)));
-  [...orden, ...tambien].forEach((x) => vigia.observe(x));
+  orden.forEach((x) => vigia.observe(x));
   let turno = orden[0];
   const sigue = (yo: Element) => {
     const i = orden.indexOf(yo);
@@ -75,7 +75,6 @@ export function turnos(orden: Element[], tambien: Element[] = []): Turnos {
   return {
     toca: (yo) => { if (turno !== yo && !visibles.has(turno)) turno = yo; return turno === yo; },
     sigue,
-    seVe: (x) => visibles.has(x),
     soltar: () => vigia.disconnect(),
   };
 }

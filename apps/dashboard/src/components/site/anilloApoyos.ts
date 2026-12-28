@@ -35,8 +35,8 @@ void main() {
   // Sobre blanco el vidrio no suma luz, la tiñe: el cuerpo deja pasar el papel con un velo azul y cada filo claro se vuelve azul de Omona.
   if (uClaro > 0.) {
     float b = clamp(max(c.r, max(c.g, c.b)), 0., 1.), filo = smoothstep(.10, .85, b);
-    float tinta = clamp(.10 * c.a + .34 * smoothstep(.0, .30, b) + .52 * filo, 0., .96);
-    c = vec4(mix(vec3(.36, .50, 1.), vec3(.078, .078, .902), filo) * tinta, tinta);
+    float tinta = clamp(.05 * c.a + .17 * smoothstep(.0, .30, b) + .36 * filo, 0., .60);
+    c = vec4(mix(vec3(.36, .50, 1.), vec3(.14, .18, .95), filo) * tinta, tinta);
   }
   // Tramado de un nivel: sin él, lo desenfocado hace escalones sobre el negro.
   c.rgb += (azar(gl_FragCoord.xy) + azar(gl_FragCoord.xy + 47.) - 1.) * 1.4 / 255. * c.a;

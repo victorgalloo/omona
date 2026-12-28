@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { latir, quieto } from './latir';
-import { luzDeFondo } from './luzDeFondo';
 import { cometa, suave, trazo, turnos, type Tono, type Trazo } from './luzFina';
 import s from './Portada.module.css';
 
@@ -49,18 +48,16 @@ const CAMINOS: Tramo[][] = (() => {
   return puntas.map((_, i) => puntas[(i * 7) % puntas.length]);
 })();
 
-/** La luz que recorre la red de fibra, encima de la foto, por turnos con la de las cintas del fondo. Sin JS o con movimiento reducido queda la foto sola. */
+/** La luz que recorre la red de fibra, encima de la foto. Sin JS o con movimiento reducido queda la foto sola. */
 export function RedViva() {
   const lienzo = useRef<HTMLCanvasElement>(null);
-  const fondo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const l = lienzo.current;
     const g = l?.getContext('2d');
     const seccion = l?.parentElement;
-    if (!l || !g || !seccion || !fondo.current || quieto()) return;
-    const turno = turnos([l, seccion], [fondo.current]);
-    const pararFondo = luzDeFondo(seccion, fondo.current, turno);
+    if (!l || !g || !seccion || quieto()) return;
+    const turno = turnos([l]);
     const vertical = matchMedia('(max-width: 899px)');
     let caminos: (Trazo & { dura: number })[] = [];
     let d = 1;
@@ -121,13 +118,10 @@ export function RedViva() {
       vuelta++;
       turno.sigue(l);
     });
-    return () => { parar(); pararFondo(); turno.soltar(); talla.disconnect(); };
+    return () => { parar(); turno.soltar(); talla.disconnect(); };
   }, []);
 
   return (
-    <>
-      <canvas ref={fondo} aria-hidden="true" className={`${s.luces} ${s.reflejo}`} />
-      <canvas ref={lienzo} aria-hidden="true" className={`${s.foto} ${s.red}`} />
-    </>
+    <canvas ref={lienzo} aria-hidden="true" className={`${s.foto} ${s.red}`} />
   );
 }
