@@ -41,7 +41,7 @@ a.placa:focus-visible { outline: 2px solid var(--estrella); outline-offset: 4px;
 .pieza[data-lista] .vidrio { backdrop-filter: none; }
 .numeros { grid-area: numeros; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 6px; }
 .numeros li { display: flex; }
-.numeros .fondo { position: absolute; z-index: -1; inset: 0; }
+.numeros .fondo { position: absolute; z-index: -1; inset: 0; border-radius: inherit; }
 .numeros a { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 22px; font-variant-numeric: tabular-nums; transition: background-color .2s; }
 .numeros a[aria-current] { background: var(--estrella); color: var(--negro); font-weight: 700; }
 .puntos { flex: 1; justify-content: center; min-width: 12px; }

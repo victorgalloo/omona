@@ -117,7 +117,7 @@ export function Menu({ secciones: suyas = SIN, lang = 'es', tema = 'negro' }: { 
     const talla = new ResizeObserver(() => {
       b.style.setProperty('--alto-panel', `${p.offsetHeight}px`);
       const [w, h] = [b.offsetWidth, b.offsetHeight];
-      if (doblaLuz()) setLente((x) => (x?.w === w && x.h === h ? x : { w, h, mapa: mapaDeLente(w, h, h / 2, ORILLA) }));
+      if (w && doblaLuz()) setLente((x) => (x?.w === w && x.h === h ? x : { w, h, mapa: mapaDeLente(w, h, h / 2, ORILLA) }));
     });
     talla.observe(p);
     talla.observe(b);

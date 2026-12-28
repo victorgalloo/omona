@@ -111,7 +111,7 @@ void capaClara(inout vec2 p, inout vec3 luz, vec4 f, vec4 g, float px) {
   float vida = .5 + .5 * sin(u * 2.7 + f.z * 3.1 + T * .17), otra = .5 + .5 * sin(u * 2.2 - f.z * 1.9 - T * .14);
   if (m < 1. && s > 0.) pasa *= mix(vec3(1.), mix(vec3(1.), HONDO, .15 + .24 * otra), (1. - m) * exp(-max(d, 0.) / (.030 + .035 * otra))); // su sombra
   if (m <= 0.) return;
-  float w = s * .5 + .5; // 0 en la orilla de la luz, 1 en la de la sombra
+  float w = clamp(s * .5 + .5, 0., 1.); // 0 en la orilla de la luz, 1 en la de la sombra
   // El cuerpo casi no tiñe donde le pega la luz y se carga hacia la otra orilla.
   vec3 tono = mix(vec3(1.), HONDO, (.01 + .08 * otra) * smoothstep(0., .7, w) + (.12 + .36 * vida) * pow(w, 5.));
   tono *= mix(vec3(1.), HONDO, .22 * exp(-w * medio / .010)); // la otra orilla, apenas dibujada
