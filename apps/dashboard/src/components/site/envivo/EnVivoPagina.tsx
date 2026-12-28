@@ -79,11 +79,11 @@ export function EnVivoPagina({ modo }: { modo: Modo }) {
     ],
   };
   return (
-    <div lang="es-MX" data-pagina="negro" data-tema="negro" className={`md min-h-screen bg-paper text-obsidian ${s.pagina}`}>
+    <div lang="es-MX" className={`md min-h-screen bg-paper text-obsidian ${s.pagina}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       {/* el botón flotante tapaba los controles del globo; solo se quita aquí, igual que en el mapa */}
       <style>{'a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
-      <Encabezado hasta="globo" tema="negro" />
+      <Encabezado />
       <main>
         <section className="pb-[clamp(40px,5vw,72px)] pt-5">
           <Wrap>
@@ -96,8 +96,9 @@ export function EnVivoPagina({ modo }: { modo: Modo }) {
               <nav className={s.modos} aria-label="Modos">{MODOS.map((x) => <a key={x.id} href={x.u} aria-current={x.id === modo ? 'page' : undefined}>{x.n}</a>)}</nav>
             </div>
             <noscript><p className="mb-4">Esta herramienta necesita JavaScript. Abajo se explica qué hace y de dónde salen los datos.</p></noscript>
-            {modo === 'vivo' ? <Globo /> : modo === 'sombra' ? <Sombra /> : <AntesDespues />}
+            {modo === 'sombra' ? <Sombra /> : modo === 'antes' && <AntesDespues />}
           </Wrap>
+          {modo === 'vivo' && <Globo />}
         </section>
         <section className="pb-[clamp(48px,6vw,88px)]">
           <Wrap>
@@ -105,7 +106,7 @@ export function EnVivoPagina({ modo }: { modo: Modo }) {
           </Wrap>
         </section>
       </main>
-      <HomeFooter trasBanda />
+      <HomeFooter />
     </div>
   );
 }

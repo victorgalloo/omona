@@ -43,7 +43,7 @@ export function AntesDespues() {
   return (
     <div className={s.dos}>
       <div>
-        <div ref={caja} className={s.compara} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); desliza(e); }} onPointerMove={desliza} aria-busy={espera}>
+        <div ref={caja} data-tema="negro" className={s.compara} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); desliza(e); }} onPointerMove={desliza} aria-busy={espera}>
           {S.map((u, i) => u && (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={u} src={u} alt={`${ej?.n ?? l?.n ?? ''} visto desde satélite el ${fecha(T[i]?.fecha)}`} width={1200} height={1200} draggable={false} data-lista={lista || undefined} style={i ? { clipPath: `inset(0 0 0 ${corte}%)` } : undefined} onLoad={() => setYa((x) => [...x.slice(-20), u])} onError={() => setFalla(true)} />

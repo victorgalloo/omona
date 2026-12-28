@@ -1,8 +1,9 @@
-/* En vivo, sombra y antes/después: negro, D-DIN, contornos. El color solo está en los datos. */
+/* En vivo, sombra y antes/después: la página en blanco; el globo, el mapa y las fotos, en su bloque negro. D-DIN, contornos. El color solo está en los datos. */
+.noche { padding-block: 20px 1px; background: var(--negro); color: var(--estrella); }
 .modos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0 16px; border: 1px solid var(--control); border-radius: 4px; }
 .modos a { display: grid; place-content: center; min-height: 52px; padding: 6px 8px; font-size: clamp(15px, 4vw, 18px); font-weight: 700; line-height: 1.15; text-align: center; color: var(--estrella); text-decoration: none; }
 .modos a + a { border-left: 1px solid var(--control); }
-.modos a[aria-current] { background: var(--estrella); color: #000; }
+.modos a[aria-current] { background: var(--estrella); color: var(--negro); }
 .modos a:not([aria-current]):hover { background: var(--velo); }
 
 .capas.capas { display: flex; gap: 8px; margin: 0 calc(-1 * var(--margen-web)) 10px; padding: 0 var(--margen-web) 2px; overflow-x: auto; scrollbar-width: none; }
@@ -66,10 +67,10 @@
 .panel { display: grid; gap: 14px; align-content: start; }
 .panel label, .buscar label, .barra { display: block; font-size: 16px; font-weight: 700; }
 .panel label b { font-variant-numeric: tabular-nums; }
-.panel :is(input[type='date'], select), .buscar input { width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--control); border-radius: 4px; background: #000; color: var(--estrella); font-size: 17px; color-scheme: dark; }
-:is(.panel, .dos) input[type='range'] { display: block; width: 100%; height: 44px; accent-color: #f0f0fa; cursor: pointer; }
+.panel :is(input[type='date'], select), .buscar input { width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--control); border-radius: 4px; background: var(--negro); color: var(--estrella); font-size: 17px; }
+:is(.panel, .dos) input[type='range'] { display: block; width: 100%; height: 44px; accent-color: var(--estrella); cursor: pointer; }
 .casilla.casilla { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; }
-.casilla input { width: 22px; height: 22px; accent-color: #f0f0fa; }
+.casilla input { width: 22px; height: 22px; accent-color: var(--estrella); }
 .archivo.archivo { display: grid; place-content: center; position: relative; min-height: 48px; padding: 0 14px; border: 1px solid var(--control); border-radius: 4px; text-align: center; font-weight: 400; cursor: pointer; }
 .archivo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .archivo:focus-within { outline: 2px solid var(--estrella); outline-offset: 2px; }
@@ -77,7 +78,7 @@
 .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 :is(.dosbotones, .tres, .flechas) button { min-height: 48px; border: 1px solid var(--control); border-radius: 4px; font-size: 17px; }
 .tres small { display: block; font-size: 14px; color: inherit; }
-:is(.dosbotones, .tres, .ejemplos) button[aria-pressed='true'] { background: var(--estrella); color: #000; }
+:is(.dosbotones, .tres, .ejemplos) button[aria-pressed='true'] { background: var(--estrella); color: var(--negro); }
 .flechas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .resultado { display: grid; gap: 6px; padding: 14px 0; border-block: 1px solid var(--linea); }
 .grande { font-size: clamp(22px, 5.6vw, 28px); font-weight: 700; line-height: 1.15; }
@@ -85,9 +86,9 @@
 .buscar { position: relative; }
 .campo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .campo button { min-height: 48px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--control); border-radius: 4px; font-size: 16px; white-space: nowrap; }
-.buscar ul { position: absolute; z-index: 6; top: 78px; left: 0; right: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--control); border-radius: 4px; background: #000; }
+.buscar ul { position: absolute; z-index: 6; top: 78px; left: 0; right: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--control); border-radius: 4px; background: var(--negro); }
 .buscar li { display: flex; align-items: center; min-height: 46px; padding: 6px 14px; cursor: pointer; }
-.buscar li[aria-selected='true'], .buscar li:hover { background: #23232c; }
+.buscar li[aria-selected='true'], .buscar li:hover { background: var(--elegido); }
 .buscar li[aria-disabled] { color: var(--tenue); cursor: default; }
 .aviso:empty { display: none; }
 .aviso { margin-top: 6px; font-size: 15px; }

@@ -193,8 +193,11 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
       </ul>
   );
 
+  // El globo es un bloque negro de orilla a orilla, con sus capas; lo que se lee va sobre el blanco de la página.
+  const ancho = enPortada ? undefined : 'mx-auto w-full max-w-[1280px] px-6 lg:px-12';
   return (
     <div ref={raiz} className={enPortada ? s.enPortada : undefined}>
+      <div data-tema="negro" className={enPortada ? undefined : s.noche}><div className={ancho}>
       {!enPortada && capas}
       {modo !== 'sin' ? (
         <div className={enPortada ? s.lienzo : `${s.lienzo} ${s.entero}`} data-modo={modo}>
@@ -217,6 +220,8 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
         </div>
       ) : <p className={s.sin}>{falla ? 'El globo no cargó. Vuelve a intentarlo en un rato.' : 'Tu navegador no puede dibujar el globo. Aquí está lo mismo en lista.'}</p>}
       {enPortada && capas}
+      </div></div>
+      <div className={ancho}>
       {enPortada && modo !== 'sin' && <p className={s.modo}><span>Arrastra para girarlo y acércate con los botones + y −.</span><span>Muévelo con dos dedos.</span> <span>Los barcos son del mar Báltico.</span></p>}
       <p className={s.credito}>{(!enPortada || hayAviones) && <>Aviones: <a href="https://www.adsb.lol/" target="_blank" rel="noopener noreferrer nofollow">adsb.lol</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer nofollow">ODbL</a> · </>}Barcos: <a href="https://www.digitraffic.fi/" target="_blank" rel="noopener noreferrer nofollow">Fintraffic / digitraffic.fi</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer nofollow">CC BY 4.0</a> · Sismos: USGS · Cámaras: NOAA, Caltrans y USGS · Calor y luces: NASA · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer nofollow">OpenFreeMap</a> © OpenMapTiles, datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer nofollow">OpenStreetMap</a></p>
       {(!enPortada || notas.length > 0) && <div className={s.pie}>{notas.map((n) => <p key={n} role="status">{n}</p>)}{!enPortada && <><p>Toca un punto para ver qué es. Barcos en vivo hay por ahora en Finlandia y el Báltico: para México no encontramos una fuente que permita publicarlos.</p><Compartir /></>}</div>}
@@ -227,6 +232,7 @@ export function Globo({ enPortada = false, alFallar }: { enPortada?: boolean; al
           return <section key={c.id}><h3>{c.n}: {num(P.length)}</h3><ul>{muestra.slice(0, tope).map((p, i) => { const f = ficha(c.id, p); return <li key={i}><b>{f.titulo}</b>. {f.filas[0]}. <span className={s.tenue}>{f.t ? hora(f.t) : ''}</span></li>; })}</ul>{P.length > tope && <p className={s.tenue}>Y {num(P.length - tope)} más en el globo.</p>}</section>;
         })}
       </details>}
+      </div>
     </div>
   );
 }

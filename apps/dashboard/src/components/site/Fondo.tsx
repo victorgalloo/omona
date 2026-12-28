@@ -45,7 +45,7 @@ export function textos(lienzo: HTMLElement, raiz: Element, salvo?: string): Caja
  * El shader baja después del texto y se detiene fuera de la pantalla, al bajar, con el menú abierto y mientras un globo se mueve
  * (`latir.ts`). Con movimiento reducido se dibuja una vez y queda quieto.
  */
-export function Fondo({ hasta = 'cabeza', n: suya, claro }: { hasta?: 'cabeza' | 'globo'; n?: number; claro?: boolean }) {
+export function Fondo({ n: suya, claro }: { n?: number; claro?: boolean }) {
   const ruta = usePathname() || '/';
   const n = suya ?? composicionDe(ruta);
   const lienzo = useRef<HTMLCanvasElement>(null);
@@ -78,7 +78,7 @@ export function Fondo({ hasta = 'cabeza', n: suya, claro }: { hasta?: 'cabeza' |
 
   const fija = (forma: string) => `url(/portada/fondos/${claro ? 'claro-' : ''}${n}-${forma}.webp)`;
   return (
-    <div aria-hidden="true" data-fondo={n} data-hasta={hasta} className={s.fondo} style={{ '--ancho': fija('ancho'), '--alto': fija('alto') } as CSSProperties}>
+    <div aria-hidden="true" data-fondo={n} className={s.fondo} style={{ '--ancho': fija('ancho'), '--alto': fija('alto') } as CSSProperties}>
       <canvas ref={lienzo} />
     </div>
   );

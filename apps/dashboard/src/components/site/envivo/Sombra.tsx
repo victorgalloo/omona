@@ -79,7 +79,7 @@ export function Sombra() {
           <button type="button" aria-pressed={modo === 'sombra'} onClick={() => setModo('sombra')}>Saber la hora</button>
         </div>
         <Buscador alElegir={elige} valor={l.n} />
-        <div className={s.lienzo} data-modo={plano === 'sin' ? 'listo' : plano} data-cuadro="">
+        <div data-tema="negro" className={s.lienzo} data-modo={plano === 'sin' ? 'listo' : plano} data-cuadro="">
           <div ref={caja} className={s.mapa} />
           {foto && (
             // eslint-disable-next-line @next/next/no-img-element
