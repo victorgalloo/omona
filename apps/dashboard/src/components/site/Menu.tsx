@@ -29,7 +29,8 @@ function abrirAncla(alLlegar?: boolean) {
 /**
  * El menú de todo el sitio público (las páginas interiores lo reciben de `Encabezado.tsx`): una barra de vidrio que acompaña al bajar y se estira hacia abajo con todas las páginas. El vidrio es una sola
  * pieza (`.vidrio`) que cambia de alto; las animaciones de la página se detienen mientras está abierto (`latir.ts`). Toma la tinta del
- * fondo que tiene detrás. El panel no se acomoda hasta que hay con qué abrirlo, para no retrasar el titular. Sin JavaScript, el botón es una liga al directorio de la portada. `secciones`: las anclas de la página, si las lleva;
+ * fondo que tiene detrás. El panel se arma en el navegador: en el HTML iba antes del titular y lo retrasaba. Sin JavaScript, el botón es
+ * una liga a esas mismas páginas (el directorio de la portada; en inglés, el pie). `secciones`: las anclas de la página, si las lleva;
  * entonces las páginas a la vista son menos, para que quepan. `lang`: en inglés cambian los rótulos y las ligas, no la interfaz.
  */
 const SIN: Pagina[] = [];
@@ -123,7 +124,7 @@ export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagi
     talla.observe(p);
     talla.observe(b);
     return () => talla.disconnect();
-  }, []);
+  }, [listo]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -176,22 +177,24 @@ export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagi
             <a href={t.sinJs} className={s.boton}>{rotulo}</a>
           )}
         </div>
-        <div ref={panel} id="menu-paginas" hidden={!listo} className={s.panel}>
-          <nav aria-label={t.vista} className={s.fichas}>{fichas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
-          <nav aria-label={t.todas} className={s.grupos}>
-            {t.grupos.map(({ titulo, paginas }) => (
-              <div key={titulo} className={s.grupo} data-abierto={grupo === titulo || undefined}>
-                {ancho ? (
-                  <h2 className={s.titulo}>{titulo}</h2>
-                ) : (
-                  <h2><button type="button" className={s.titulo} aria-expanded={grupo === titulo} onClick={() => setGrupo(grupo === titulo ? null : titulo)}>{titulo}</button></h2>
-                )}
-                <ul>{paginas.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
-              </div>
-            ))}
-            <div className={s.grupo}><h2><a href="/blog" className={s.titulo}>Blog →</a></h2></div>
-          </nav>
-        </div>
+        {listo && (
+          <div ref={panel} id="menu-paginas" className={s.panel}>
+            <nav aria-label={t.vista} className={s.fichas}>{fichas.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</nav>
+            <nav aria-label={t.todas} className={s.grupos}>
+              {t.grupos.map(({ titulo, paginas }) => (
+                <div key={titulo} className={s.grupo} data-abierto={grupo === titulo || undefined}>
+                  {ancho ? (
+                    <h2 className={s.titulo}>{titulo}</h2>
+                  ) : (
+                    <h2><button type="button" className={s.titulo} aria-expanded={grupo === titulo} onClick={() => setGrupo(grupo === titulo ? null : titulo)}>{titulo}</button></h2>
+                  )}
+                  <ul>{paginas.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+                </div>
+              ))}
+              <div className={s.grupo}><h2><a href="/blog" className={s.titulo}>Blog →</a></h2></div>
+            </nav>
+          </div>
+        )}
       </header>
     </>
   );

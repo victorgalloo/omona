@@ -18,7 +18,7 @@ const METADATOS = ['lavanda-meta', 'grafito', 'graphite', 'slate', 'stone', 'smo
 const FILETES = ['linea', 'hair', 'noche', 'electrico', 'lavanda', 'white', 'black', 'obsidian'];
 
 const config: Config = {
-  content: [
+  content: process.env.OMONA_EDGE_BUILD === '1' ? require('./edge/contenido.cjs')() : [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
