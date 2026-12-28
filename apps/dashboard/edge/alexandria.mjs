@@ -2,7 +2,7 @@
 // La lista se aplica aquí y en los paquetes (privado/alexandria no contiene lo demás). Una fuente nueva queda fuera hasta que se agregue a mano.
 import {consulta,esquema} from './privado/api.mjs';
 import {rest as filas} from './privado/filas.mjs';
-import {rest as directorio} from './privado/negocios.mjs';
+import {rest as directorio} from './privado/directorio.mjs'; // no negocios.mjs: aquí no se sirven los negocios sin razón social
 import {CANAL} from './privado/alexandria.mjs';
 import {especificacion,llms} from './alexandria-openapi.mjs';
 import {PERMITIDAS,DE_UNA} from './alexandria-fuentes.mjs';
@@ -21,6 +21,14 @@ async function fichas(env){
  const o=JSON.parse(new TextDecoder().decode(b));
  // Lo que no esté en la lista no sale aunque alguien lo empaquete.
  return memo=Object.fromEntries(PERMITIDAS.map(s=>[s,o[s]]));
+}
+// /establecimientos comparte bloques con la API pública: quita las claves que el canal no sirve, también de la cuenta y del cursor.
+let sin;
+async function sinClaves(env,v,q){
+ if(!sin){const r=await env.ASSETS.fetch(new Request('https://assets.internal/alxsinclave.bin',{redirect:'manual'}));if(r.status!==200)throw Error();
+  const o=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();if(o.v!==CANAL.version)throw Error();sin={por:o.por,clees:new Set(o.clees)}}
+ const filas=v.filas.filter(f=>!sin.clees.has(f.clee)),cursor=v.siguiente?.slice(-28);
+ return {...v,filas,siguiente:cursor&&sin.clees.has(cursor)&&filas.length?v.siguiente.slice(0,-28)+filas.at(-1).clee:v.siguiente,cobertura_parcial:v.cobertura_parcial-sin.por[q.get('seleccion')??q.get('corte')??'2026-11-25']};
 }
 const de=(ruta,q)=>new URL('https://omona.tech/datos/v1/'+ruta+(q?.toString()?'?'+q:''));
 const solo=(q,ok)=>[...q.keys()].filter(k=>!ok.includes(k));
@@ -62,7 +70,7 @@ export async function atender(req,entorno,u){
   return json({empresas:resultados,total,offset:desde,limite,siguiente,palabras,cobertura,avisos,nota});
  }
  if(Object.hasOwn(DE_UNA,ruta)&&PERMITIDAS.includes(DE_UNA[ruta])){
-  const v=await consulta(env,ruta,Object.fromEntries(q),true);
+  let v=await consulta(env,ruta,Object.fromEntries(q),true);if(v&&ruta==='establecimientos')v=await sinClaves(env,v,q);
   return v?json({fuente_slug:DE_UNA[ruta],...v}):no(400,'Parameters not accepted.',{parametros:Object.keys(esquema[ruta])});
  }
  return no(404,'Not found.');
