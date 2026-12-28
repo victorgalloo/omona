@@ -279,8 +279,8 @@ select:not([multiple]):not([size]) {
 }
 /* `.md` aísla sus capas: con el menú abierto sube entera, para que nada de fuera le quede encima. */
 .md:has(> header[data-abierto]) { z-index: 50; }
-/* El botón flotante va después en la página y taparía el menú abierto. */
-html[data-menu] a[data-evento='whatsapp'] { visibility: hidden; }
+/* Los botones flotantes van después en la página y taparían el menú abierto. */
+html[data-menu] :is(a[data-evento='whatsapp'], [data-flotante]) { visibility: hidden; }
 /* La barra es fija y flota: lo que llega por un ancla se detiene debajo de ella. Una utilidad `scroll-mt-*` le gana. */
 :where(.md [id]) { scroll-margin-top: 84px; }
 .md :is(main, footer) .mx-auto.max-w-\[1280px\].px-6 { max-width: var(--ancho-web); padding-inline: var(--margen-web); }

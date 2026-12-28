@@ -5,6 +5,8 @@ import { Logo } from '@/components/shared/Logo';
 import { DIRECTAS, GRUPOS, type Pagina } from '@/lib/secciones';
 import { DIRECTAS_EN, GRUPOS_EN } from '@/lib/seccionesEn';
 import { doblaLuz, mapaDeLente } from './lente';
+import { Lente, type MapaLente } from './Lente';
+import { clarosDe } from './claros';
 import s from './Menu.module.css';
 
 /** Pixeles del filo que doblan la luz. */
@@ -50,7 +52,7 @@ export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagi
   const [abierto, setAbierto] = useState(false);
   const [ancho, setAncho] = useState(false);
   const [grupo, setGrupo] = useState<string | null>(null);
-  const [lente, setLente] = useState<{ mapa: string; w: number; h: number } | null>(null);
+  const [lente, setLente] = useState<MapaLente | null>(null);
 
   // El fondo que toca y la sección en la que va. Las posiciones se miden cuando cambia el alto; al bajar solo se comparan números.
   useEffect(() => {
@@ -73,12 +75,7 @@ export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagi
       }
     };
     const medir = () => {
-      // El arco de luz entre negro y blanco: el cambio de tinta va a la mitad.
-      const mitad = (x: Element | null) => { const c = x?.getBoundingClientRect(); return c && c.top + scrollY + c.height * 0.46; };
-      claros = [...document.querySelectorAll('main [data-tema="blanco"]')].map((x) => [
-        mitad(x.querySelector('[data-arco="amanece"]')) ?? 0,
-        mitad(x.querySelector('[data-arco="anochece"]')) ?? Infinity,
-      ]);
+      claros = clarosDe();
       secciones = suyas.flatMap(({ href }) => {
         const c = href.startsWith('#') && document.getElementById(href.slice(1))?.getBoundingClientRect();
         return c ? [...b.querySelectorAll(`a[href="${href}"]`)].map((liga) => ({ liga, de: c.top + scrollY, a: c.bottom + scrollY })) : [];
@@ -157,15 +154,7 @@ export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagi
     <>
       <div aria-hidden="true" className={s.telon} data-abierto={abierto || undefined} onClick={() => setAbierto(false)} />
       <header ref={barra} data-tema="negro" data-abierto={abierto || undefined} className={s.barra} onClick={(e) => { if ((e.target as Element).closest('a')) setAbierto(false); }}>
-        {lente && (
-          <svg aria-hidden="true" width="0" height="0" className={s.filtro}>
-            <filter id="lente" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-              <feImage href={lente.mapa} x="0" y="0" width={lente.w} height={lente.h} result="mapa" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="suave" />
-              <feDisplacementMap in="suave" in2="mapa" scale="70" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-          </svg>
-        )}
+        {lente && <Lente id="lente" lente={lente} />}
         <div aria-hidden="true" className={s.vidrio} data-lente={(lente && !abierto) || undefined} />
         <div className={s.fila}>
           <a href="/" className={s.marca}><Logo />omona</a>
