@@ -42,7 +42,7 @@ const TEXTOS = {
   // La portada es en español: sin JavaScript, el botón baja a las ligas en inglés del pie.
   en: { menu: 'Menu', cerrar: 'Close', secciones: 'Sections', principal: 'Main', vista: 'At a glance', todas: 'All pages', sinJs: '#in-english', directas: DIRECTAS_EN, grupos: GRUPOS_EN },
 };
-export function Menu({ secciones: suyas = SIN, lang = 'es', tema = 'negro' }: { secciones?: Pagina[]; lang?: 'es' | 'en'; tema?: 'negro' | 'blanco' }) {
+export function Menu({ secciones: suyas = SIN, lang = 'es', tema = 'blanco' }: { secciones?: Pagina[]; lang?: 'es' | 'en'; tema?: 'negro' | 'blanco' }) {
   const t = TEXTOS[lang];
   const directas = suyas.length ? t.directas.slice(2) : t.directas;
   const fichas = suyas.length ? [...suyas, ...t.directas.slice(1)] : t.directas;

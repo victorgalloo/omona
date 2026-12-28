@@ -1,5 +1,5 @@
-/* Base negra (23-dic-2026). Reglas y porqués: DESIGN_SYSTEM.md, en la raíz del repo.
-   Negro en toda página, texto estrella, una sola letra (D-DIN en 400 y 700), contornos de 1 px, nada relleno. */
+/* Blanco principal, negro secundario (28-dic-2026). Reglas y porqués: DESIGN_SYSTEM.md, en la raíz del repo.
+   Blanco en toda página, tinta casi negra, una sola letra (D-DIN en 400 y 700), contornos de 1 px, nada relleno. */
 
 @tailwind base;
 @tailwind components;
@@ -7,21 +7,7 @@
 
 @layer base {
   :root,
-  [data-theme='light'],
-  [data-theme='dark'],
   [data-tema] {
-    color-scheme: dark;
-
-    /* ── El sistema ── */
-    --negro: #000000;
-    --estrella: #f0f0fa; /* texto, íconos, contorno principal: 18.5:1 */
-    --tenue: #b4b4c0; /* texto secundario: 10.2:1 */
-    --linea: #545457; /* filetes y contornos de panel; nunca texto */
-    --control: #8a8a94; /* contorno de campos y botones secundarios: 6.1:1 */
-    --tenue-rgb: 180 180 192; --linea-rgb: 84 84 87; --control-rgb: 138 138 148;
-    --panel: #05050a; --filo: inset 0 0 0 1px rgb(255 255 255 / 0.16); /* un panel sobre una foto */
-    --velo: rgb(240 240 250 / 0.1); /* el único relleno: al pasar el cursor o elegir */
-
     --font-sistema: var(--font-d-din), var(--font-signos), 'DIN Alternate', 'Arial Narrow', sans-serif;
     --margen-web: clamp(20px, 4.445vw, 72px);
     --ancho-web: calc(1392px + 2 * var(--margen-web));
@@ -43,21 +29,55 @@
     --hair: var(--linea); --hairline: var(--linea); --hover: var(--velo); --foco: var(--estrella);
     --anillo: 0 0 0 1px var(--linea); --anillo-fuerte: 0 0 0 1px var(--estrella);
     --ring-card: var(--anillo); --ring-ghost: var(--anillo);
-    --ink: var(--negro); --bone: var(--estrella); --ink-rgb: 0 0 0; --bone-rgb: 240 240 250;
-    --neon-lime-rgb: 240 240 250; --neon-yellow-rgb: 240 240 250; --neon-cyan-rgb: 240 240 250; --neon-magenta-rgb: 240 240 250;
-    --neon-orange-rgb: 240 240 250; --electric-blue-rgb: 240 240 250;
+    --ink: var(--negro); --bone: var(--estrella); --electric-blue-rgb: var(--bone-rgb);
+    --neon-lime-rgb: var(--bone-rgb); --neon-yellow-rgb: var(--bone-rgb); --neon-cyan-rgb: var(--bone-rgb); --neon-magenta-rgb: var(--bone-rgb); --neon-orange-rgb: var(--bone-rgb);
 
     /* ── Nombres del panel privado ── */
-    --background: #000000; --foreground: #f0f0fa; --background-rgb: 0 0 0; --foreground-rgb: 240 240 250;
-    --surface: #000000; --surface-2: #17171b; --surface-elevated: #0c0c0f;
-    --muted: #b4b4c0; --muted-foreground: #f0f0fa;
-    --border: #545457; --border-hover: #8a8a94; --border-strong: #f0f0fa; --md-syntax: #b4b4c0;
-    --accent-green: #f0f0fa; --accent-link: #f0f0fa;
-    --info: #f0f0fa; --info-muted: #17171b; --warning: #f0f0fa; --warning-muted: #17171b;
-    --success: #f0f0fa; --success-muted: #17171b; --error: #f0f0fa; --error-muted: #17171b;
-    --shadow-color: transparent; --focus-ring: #f0f0fa; --focus-ring-alpha: rgb(240 240 250 / 0.2);
+    --background: var(--negro); --foreground: var(--estrella); --background-rgb: var(--ink-rgb); --foreground-rgb: var(--bone-rgb);
+    --surface: var(--negro); --muted: var(--tenue); --muted-foreground: var(--estrella); --md-syntax: var(--tenue);
+    --border: var(--linea); --border-hover: var(--control); --border-strong: var(--estrella); --accent-green: var(--estrella); --accent-link: var(--estrella);
+    --info: var(--estrella); --info-muted: var(--surface-2); --warning: var(--estrella); --warning-muted: var(--surface-2);
+    --success: var(--estrella); --success-muted: var(--surface-2); --error: var(--estrella); --error-muted: var(--surface-2);
+    --shadow-color: transparent; --focus-ring: var(--estrella); --focus-ring-alpha: rgb(var(--bone-rgb) / 0.2);
+  }
 
-    /* ── Gráficas (recharts) ── */
+  /* ── Blanco: el principal ── Los nombres dicen el papel que cumplen: `--negro` es el fondo y `--estrella`, la tinta. */
+  :root,
+  [data-tema='blanco'] {
+    color-scheme: light;
+    --negro: #ffffff;
+    --estrella: #0a0a0f; /* texto, íconos, contorno principal: 19.7:1 */
+    --tenue: #3e4251; /* texto secundario: 9.9:1 */
+    --linea: #aeb7cc; /* filetes y contornos de panel; nunca texto */
+    --control: #636b80; /* contorno de campos y botones secundarios: 5.4:1 */
+    --velo: rgb(10 10 15 / 0.06); /* el único relleno: al pasar el cursor o elegir */
+    --panel: rgb(253 254 255 / 0.93); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3); /* un panel sobre una foto */
+    --elegido: #e6ebf8; /* el renglón elegido de una lista que tapa lo de atrás */
+    --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 62 66 81; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
+    --surface-2: #eef1f8; --surface-elevated: #ffffff;
+    --palomita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%230a0a0f' stroke-width='1.8'/%3E%3C/svg%3E");
+    --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230a0a0f' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+
+  /* ── Negro: el secundario ── El pie, los bloques de noche (globo, Tierra) y el panel privado (`data-pagina`). Una sección cambia con
+     `data-tema` y todo lo de adentro, botones y alias incluidos, toma la tinta que le toca. */
+  [data-tema='negro'],
+  :root:has([data-pagina='negro']) {
+    color-scheme: dark;
+    --negro: #000000;
+    --estrella: #f0f0fa; /* 18.5:1 */
+    --tenue: #b4b4c0; /* 10.2:1 */
+    --linea: #545457;
+    --control: #8a8a94; /* 6.1:1 */
+    --velo: rgb(240 240 250 / 0.1);
+    --panel: #05050a; --filo: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+    --elegido: #23232c;
+    --ink-rgb: 0 0 0; --bone-rgb: 240 240 250; --tenue-rgb: 180 180 192; --linea-rgb: 84 84 87; --control-rgb: 138 138 148;
+    --surface-2: #17171b; --surface-elevated: #0c0c0f;
+    --palomita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%23f0f0fa' stroke-width='1.8'/%3E%3C/svg%3E");
+    --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.4'/%3E%3C/svg%3E");
+
+    /* ── Gráficas (recharts): solo en el panel privado ── */
     --chart-1: #f0f0fa; --chart-2: #b4b4c0; --chart-3: #8a8a94; --chart-4: #6d6d76; --chart-5: #545457;
     --chart-background: #000; --chart-foreground: #b4b4c0; --chart-foreground-muted: #b4b4c0; --chart-line-primary: var(--chart-1);
     --chart-line-secondary: var(--chart-2); --chart-crosshair: #8a8a94; --chart-grid: #2c2c30; --chart-brush-border: var(--chart-grid);
@@ -67,25 +87,14 @@
     --chart-scale-pattern-color: #17171b;
   }
 
-  /* ── Tema blanco ── Los nombres dicen el papel que cumplen: `--negro` es el fondo y `--estrella`, la tinta. Una sección cambia de
-     tema con `data-tema` (`Ritmo.tsx`) y todo lo de adentro, botones y alias incluidos, toma la tinta que le toca. */
-  [data-tema='blanco'] {
-    color-scheme: light;
-    --negro: #ffffff; --estrella: #0a0a0f; --tenue: #3e4251; --linea: #aeb7cc; --control: #636b80; --velo: rgb(10 10 15 / 0.06);
-    --panel: rgb(253 254 255 / 0.93); --filo: inset 0 0 0 1px #fff, 0 0 0 1px rgb(120 140 200 / 0.34), 0 24px 60px -28px rgb(20 40 140 / 0.3);
-    --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 62 66 81; --linea-rgb: 174 183 204; --control-rgb: 99 107 128;
-    --neon-lime-rgb: 10 10 15; --neon-yellow-rgb: 10 10 15; --neon-cyan-rgb: 10 10 15; --neon-magenta-rgb: 10 10 15;
-    --neon-orange-rgb: 10 10 15; --electric-blue-rgb: 10 10 15;
-    --background: #ffffff; --foreground: #0a0a0f; --background-rgb: 255 255 255; --foreground-rgb: 10 10 15;
-    --surface: #ffffff; --surface-2: #eef1f8; --surface-elevated: #ffffff; --muted: #3e4251; --muted-foreground: #0a0a0f;
-    --border: #aeb7cc; --border-hover: #636b80; --border-strong: #0a0a0f; --md-syntax: #3e4251; --accent-green: #0a0a0f; --accent-link: #0a0a0f;
-    --info: #0a0a0f; --info-muted: #eef1f8; --warning: #0a0a0f; --warning-muted: #eef1f8; --success: #0a0a0f; --success-muted: #eef1f8;
-    --error: #0a0a0f; --error-muted: #eef1f8; --focus-ring: #0a0a0f; --focus-ring-alpha: rgb(10 10 15 / 0.2);
+  /* Impreso, todo va en tinta sobre papel: el navegador no imprime fondos y la letra clara desaparecería. */
+  @media print {
+    [data-tema='negro'] { color-scheme: light; --negro: #ffffff; --estrella: #0a0a0f; --tenue: #3e4251; --linea: #aeb7cc; --control: #636b80; --panel: #fff; --ink-rgb: 255 255 255; --bone-rgb: 10 10 15; --tenue-rgb: 62 66 81; --linea-rgb: 174 183 204; --control-rgb: 99 107 128; }
+    [data-arco] { display: none; }
   }
-
+  [data-tema] { color: var(--estrella); }
   * { border-color: var(--linea); scrollbar-width: thin; scrollbar-color: var(--linea) var(--negro); }
   html { background: var(--negro); scroll-behavior: smooth; }
-  html:has(.md[data-tema='blanco']), body:has(> .md[data-tema='blanco']) { color-scheme: light; background: #fff; scrollbar-color: #aeb7cc #fff; }
   body {
     background: var(--negro); color: var(--estrella);
     font: 400 16px/1.6 var(--font-sistema); letter-spacing: 0.02em; font-synthesis: none;
@@ -134,7 +143,7 @@ section[id], header[id], article[id] { scroll-margin-top: 5rem; }
 :where(.md) .mono-label:where(figcaption, p:first-child, span.block:first-child, li > span:first-child) { font-weight: 700; letter-spacing: 0.1em; color: var(--estrella); }
 .rotulo-blanco { color: var(--estrella); }
 
-/* ── Superficies: todas son la misma, negro ──
+/* ── Superficies: todas son la misma, la del tema ──
    `banda`, `panel-noche`, `tarjeta-negra`, `hoja`… fueron fondos distintos. Hoy no pintan nada: las secciones se
    separan con aire, y solo el vidrio del encabezado (`Fondo`) pasa por detrás. */
 .banda, .banda-tinta, .cierre-negro, .panel-noche, .tarjeta-negra, .panel-lavanda, .panel-arte, .hoja, .banda-bruma {
@@ -186,13 +195,12 @@ a:is(.ring-card, .tarjeta-blanca):hover { box-shadow: var(--anillo-fuerte); back
   background: transparent; box-shadow: inset 0 0 0 1px var(--estrella);
 }
 :where(input[type='checkbox']):checked {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%23f0f0fa' stroke-width='1.8'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+  background: var(--palomita) center / 13px 13px no-repeat;
 }
 :where(input[type='checkbox']):disabled { opacity: 0.5; cursor: not-allowed; }
-[data-tema='blanco'] :where(input[type='checkbox']):checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%230a0a0f' stroke-width='1.8'/%3E%3C/svg%3E"); }
 select:not([multiple]):not([size]) {
   -webkit-appearance: none; appearance: none; padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f0f0fa' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-image: var(--flecha);
   background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
 }
 ::file-selector-button {
@@ -247,7 +255,7 @@ select:not([multiple]):not([size]) {
 .geo-prose pre { margin: 24px 0; padding: 16px 20px; border: 1px solid var(--linea); border-radius: 4px; overflow-x: auto; font-size: 16px; line-height: 1.6; }
 .geo-prose pre code { padding: 0; border: 0; font-size: inherit; overflow-wrap: normal; }
 /* Los diagramas de las notas son negros con letra estrella y nada más: en una página blanca se voltean. Los códigos QR, no. */
-[data-tema='blanco'] .geo-prose img[src$='.svg']:not([src$='-qr-code.svg'], [src*='/qr-link']) { filter: invert(1) hue-rotate(180deg); }
+.geo-prose img[src$='.svg']:not([src$='-qr-code.svg'], [src*='/qr-link']) { filter: invert(1) hue-rotate(180deg); }
 .geo-prose .cite { color: var(--tenue); font-size: 14px; vertical-align: super; }
 .geo-prose .table-wrap { overflow-x: auto; margin: 24px 0; border-block: 1px solid var(--linea); }
 .geo-prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.45; }

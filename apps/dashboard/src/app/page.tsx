@@ -6,6 +6,7 @@ import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
 import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS } from '@/lib/portada';
+import { viewportNegro } from '@/lib/privado';
 import { agendaPentest, PENTEST } from '@/lib/pentest';
 import { MUDADAS } from '@/lib/secciones';
 import { Entrada } from '@/components/site/Entrada';
@@ -14,6 +15,8 @@ import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
 import { Foto } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
+
+export const viewport = viewportNegro;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -81,10 +84,10 @@ const RITMO: Paso[] = [
 
 export default function LandingPage() {
   return (
-    <div className={s.portada}>
+    <div data-pagina="negro" className={s.portada}>
       <script dangerouslySetInnerHTML={{ __html: LLEVA }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ ...ORG, description: DESC }, PERSON] }} />
-      <Menu />
+      <Menu tema="negro" />
       <main id="heroe">
         <Entrada>
           <div className={`${s.marco} ${s.titular} ${s.sola}`}>

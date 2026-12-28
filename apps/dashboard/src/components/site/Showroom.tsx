@@ -399,7 +399,7 @@ export function ShowroomPage({ lang }: { lang: Lang }) {
           </Wrap>
         </section>
       </main>
-      <HomeFooter trasBanda />
+      <HomeFooter />
     </div>
   );
 }

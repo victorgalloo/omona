@@ -32,7 +32,7 @@ async function asset(env,key,req){
 function baja(req,u,fuente){
  if(!readOnly(req))return err(405);
  const headers={'cache-control':'private, no-store','x-robots-tag':'noindex'};
- if(u.pathname.startsWith('/datos/fuentes/')&&req.headers.get('accept')?.includes('text/html'))return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuente retirada · Datos MX</title></head><body style="font:18px/1.6 sans-serif;max-width:42rem;margin:12vh auto;padding:0 6vw;color:#f0f0fa;background:#000"><h1>Fuente retirada</h1><p>${MOTIVO}</p><p><a style="color:inherit" href="/datos/fuentes">Ver las fuentes disponibles</a></p></body></html>`,{status:410,headers:{...headers,'content-type':'text/html; charset=utf-8'}});
+ if(u.pathname.startsWith('/datos/fuentes/')&&req.headers.get('accept')?.includes('text/html'))return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuente retirada · Datos MX</title></head><body style="font:18px/1.6 sans-serif;max-width:42rem;margin:12vh auto;padding:0 6vw;color:#0a0a0f;background:#fff"><h1>Fuente retirada</h1><p>${MOTIVO}</p><p><a style="color:inherit" href="/datos/fuentes">Ver las fuentes disponibles</a></p></body></html>`,{status:410,headers:{...headers,'content-type':'text/html; charset=utf-8'}});
  return Response.json(aviso(fuente),{status:410,headers});
 }
 async function route(req,env,u){

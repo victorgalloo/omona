@@ -6,10 +6,12 @@ import { Menu } from '@/components/site/Menu';
 import { Ritmo, type Paso } from '@/components/site/Ritmo';
 import { BASE } from '@/lib/entidad';
 import { agendaNormas, BOTON_NORMAS, EXPLICA_SEG, NORMAS_DESC as DESC, NORMAS_TITLE as TITLE, TITULAR_SEG } from '@/lib/portada';
+import { viewportNegro } from '@/lib/privado';
 import s from '@/components/site/Portada.module.css';
 
 export const dynamic = 'force-static';
 const URL = `${BASE}/soc-2-iso-27001`;
+export const viewport = viewportNegro;
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
@@ -23,8 +25,8 @@ const RITMO: Paso[] = [['negro', Ciberseguridad]];
 /** Las normas que un cliente grande puede pedir y cómo se prepara una empresa. Estaba en la portada hasta el 27-dic-2026. */
 export default function Page() {
   return (
-    <div className={s.portada}>
-      <Menu />
+    <div data-pagina="negro" className={s.portada}>
+      <Menu tema="negro" />
       <main>
         <Entrada>
           <div className={`${s.marco} ${s.titular} ${s.sola}`}>

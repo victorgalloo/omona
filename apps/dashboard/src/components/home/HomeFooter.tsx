@@ -152,22 +152,21 @@ const ORDEN = ['Seguridad', 'Más servicios', 'Herramientas', 'In English', 'Lab
 const GRUPOS = ORDEN.map((t) => COLUMNAS.find((c) => c.titulo === t)).filter((c): c is (typeof COLUMNAS)[number] => Boolean(c));
 
 /**
- * `trasBanda`: el pie va justo debajo de una banda a todo lo ancho (el cierre de la portada). Ahí no lleva el filo
- * superior ni el margen de sección (quedaba una raya bajo la banda y ~120 px de blanco vacío): arranca con su aire.
+ * `trasBanda`: la página cierra con un bloque negro y el pie sigue en él, sin filo superior ni margen de sección: arranca con su aire.
  */
 // Las páginas del curso (/cursos/*) no nombran empresas ni clientes: ahí el pie va sin las ligas al caso.
 const CASO = /\/(casos|case-studies)\//;
 
 /**
  * `sinCaso`: sin las ligas al caso de cliente (páginas del curso, que no nombran empresas ni clientes).
- * `luz`: en una página blanca, el blanco y sus líneas llegan hasta el lema; de ahí un arco de luz azul lo lleva a negro, donde van las ligas.
+ * El blanco de la página y sus líneas llegan hasta el lema; de ahí un arco de luz azul lo lleva a negro, donde van las ligas.
  */
-export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBanda?: boolean; sinCaso?: boolean; luz?: boolean } = {}) {
+export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?: boolean; sinCaso?: boolean } = {}) {
   const caja = 'mx-auto w-full max-w-[1280px] px-6 lg:px-12';
   const lema = (
     <>
         {/* El filo superior va dentro de la caja (no a sangre), como los demás filetes del pie. */}
-        <div data-lema={luz || undefined} className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
+        <div data-lema className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
           <a href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
             <Logo size={18} className="text-white" />
             <span className="text-body font-medium text-white">omona</span>
@@ -237,7 +236,7 @@ export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBa
         </div>
     </>
   );
-  if (luz) return (
+  if (!trasBanda) return (
     <footer className="mt-[var(--section-gap)] pt-4">
       <div className={caja}>{lema}</div>
       <div data-tema="negro" className={s.noche}>
@@ -248,9 +247,7 @@ export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBa
     </footer>
   );
   return (
-    // Corrida 6 (12-dic-2026): el pie es una banda NEGRA a sangre en todo el sitio (blanco, negro y azul «brillantes»):
-    // toda página cierra con contraste duro. Dentro, todo en blanco (`.panel-noche`).
-    <footer className={`panel-noche pb-24 ${trasBanda ? 'pt-10' : 'mt-[var(--section-gap)] pt-4'}`}>
+    <footer data-tema="negro" className="bg-paper pb-24 pt-10">
       <div className={caja}>
         {lema}
         {resto}

@@ -8,11 +8,13 @@ import { Ritmo, type Paso } from '@/components/site/Ritmo';
 import { GenioDatos, GenioVentas } from '@/components/site/TresGenios';
 import { BASE } from '@/lib/entidad';
 import { SERVICIOS_DESC as DESC, SERVICIOS_TITLE as TITLE, PRODUCTO, TITULAR_EQUIPO } from '@/lib/portada';
+import { viewportNegro } from '@/lib/privado';
 import { SECCIONES_SERVICIOS } from '@/lib/secciones';
 import s from '@/components/site/Portada.module.css';
 
 export const dynamic = 'force-static';
 const URL = `${BASE}/servicios`;
+export const viewport = viewportNegro;
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
@@ -45,8 +47,8 @@ const RITMO: Paso[] = [
 /** Ventas, datos y marketing: las secciones que estaban en la portada hasta el 27-dic-2026, con sus mismos textos, dibujos y anclas. */
 export default function Page() {
   return (
-    <div className={s.portada}>
-      <Menu secciones={SECCIONES_SERVICIOS} />
+    <div data-pagina="negro" className={s.portada}>
+      <Menu tema="negro" secciones={SECCIONES_SERVICIOS} />
       <main>
         <Entrada apoyos={<Apoyos />}>
           <div className={`${s.marco} ${s.titular} ${s.sola}`}>

@@ -38,7 +38,7 @@ export function BotonWhatsApp() {
       rel="noopener noreferrer"
       aria-label={rotulo}
       data-evento="whatsapp"
-      data-tema={/^\/blog(\/|$)/.test(pathname) ? 'blanco' : undefined} // el blog abre en blanco; luego lo dice `VidrioFlotante`
+      data-tema="blanco" // con el que abre la página; luego lo dice `VidrioFlotante`
       ref={boton}
       className={`fixed ${f.flotante}`}
     >

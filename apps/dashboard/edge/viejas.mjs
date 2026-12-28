@@ -20,7 +20,7 @@ function ir(u,status,destino,cuerpo){
 }
 const buscar=(u,status,q)=>ir(u,status,'/datos'+(q?'?q='+encodeURIComponent(q):''));
 function yaNo(req,titulo,frase,liga='/datos',rotulo='Buscar empresas en Datos MX',extra={}){
- if(req.headers.get('accept')?.includes('text/html'))return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo} · Datos MX</title></head><body style="font:18px/1.6 sans-serif;max-width:42rem;margin:12vh auto;padding:0 6vw;color:#f0f0fa;background:#000"><h1>${titulo}</h1><p>${frase}</p><p><a style="color:inherit" href="${liga}">${rotulo}</a></p></body></html>`,{status:410,headers:{...base,'content-type':'text/html; charset=utf-8'}});
+ if(req.headers.get('accept')?.includes('text/html'))return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo} · Datos MX</title></head><body style="font:18px/1.6 sans-serif;max-width:42rem;margin:12vh auto;padding:0 6vw;color:#0a0a0f;background:#fff"><h1>${titulo}</h1><p>${frase}</p><p><a style="color:inherit" href="${liga}">${rotulo}</a></p></body></html>`,{status:410,headers:{...base,'content-type':'text/html; charset=utf-8'}});
  return Response.json({error:titulo+'. '+frase,status:410,en_su_lugar:SITIO+liga,...extra},{status:410,headers:base});
 }
 const noHay=(error,extra={})=>Response.json({error,status:404,rutas:SITIO+'/datos/openapi.json',...extra},{status:404,headers:base});

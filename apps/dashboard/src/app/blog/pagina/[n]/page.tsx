@@ -1,9 +1,8 @@
-import { BLANCO, ListaBlog, metadatosLista } from '@/components/site/ListaBlog';
+import { ListaBlog, metadatosLista } from '@/components/site/ListaBlog';
 import { totalPaginas } from '@/lib/paginas';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
-export const viewport = BLANCO;
 
 /** De la 2 en adelante: la 1 es `/blog` y `/blog/pagina/1` manda para allá (next.config.js). */
 export function generateStaticParams() {

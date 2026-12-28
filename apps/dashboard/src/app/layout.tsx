@@ -13,11 +13,12 @@ import '@/components/site/Fondo.module.css';
 import '@/components/site/Flotante.module.css';
 import '@/components/site/Lista.module.css';
 
-// «Base negra» (DESIGN_SYSTEM.md): una sola letra, D-DIN en 400 y 700 (`lib/fuentes.ts`).
+// DESIGN_SYSTEM.md: una sola letra, D-DIN en 400 y 700 (`lib/fuentes.ts`).
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://omona.tech';
 
-export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' };
+// Blanco en todo lo público; el panel privado declara el suyo (`lib/privado.tsx`).
+export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -109,7 +110,8 @@ export default function RootLayout({
 }
 
 function ThemeScript() {
-  // Un solo tema, negro. Si algún navegador trae otro guardado de antes, se ignora.
+  // `data-theme` es del panel privado y siempre vale «dark»: si algún navegador trae otro guardado de antes, se ignora. Lo público va
+  // en blanco por `:root` y `data-tema` (globals.css), sin script: no hay destello.
   const script = `
     (function() {
       var root = document.documentElement;

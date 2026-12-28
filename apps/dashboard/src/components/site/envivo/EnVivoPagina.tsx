@@ -79,11 +79,11 @@ export function EnVivoPagina({ modo }: { modo: Modo }) {
     ],
   };
   return (
-    <div lang="es-MX" className={`md min-h-screen bg-paper text-obsidian ${s.pagina}`}>
+    <div lang="es-MX" data-pagina="negro" data-tema="negro" className={`md min-h-screen bg-paper text-obsidian ${s.pagina}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       {/* el botón flotante tapaba los controles del globo; solo se quita aquí, igual que en el mapa */}
       <style>{'a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
-      <Encabezado hasta="globo" />
+      <Encabezado hasta="globo" tema="negro" />
       <main>
         <section className="pb-[clamp(40px,5vw,72px)] pt-5">
           <Wrap>
@@ -105,7 +105,7 @@ export function EnVivoPagina({ modo }: { modo: Modo }) {
           </Wrap>
         </section>
       </main>
-      <HomeFooter />
+      <HomeFooter trasBanda />
     </div>
   );
 }
