@@ -1,0 +1,73 @@
+/* La lista del blog (Fer, 28-dic-2026): cinco placas de vidrio esmerilado, el paginador en el vidrio del menú y el pie con luz hasta el lema. */
+
+.notas { display: grid; gap: 28px; }
+
+/* ── Placa de vidrio esmerilado ── Casi transparente y neutra: el color es la luz que tiene detrás. `FondoLargo` le pone su pedazo ya
+   desenfocado (`data-lista`); mientras tanto, o sin WebGL, desenfoca el navegador. */
+.placa {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 232px; padding: 26px 24px; border-radius: 20px; overflow: hidden;
+  color: var(--estrella); background: rgb(255 255 255 / .035); backdrop-filter: blur(26px) saturate(1.3) brightness(.8); box-shadow: 0 24px 48px -28px rgb(0 0 0 / .9);
+}
+/* iPhone con iOS 17 o anterior: ver `Vidrio.module.css`. */
+@supports (not (backdrop-filter: blur(1px))) and (-webkit-backdrop-filter: blur(1px)) { .placa:not([data-lista]) { -webkit-backdrop-filter: blur(26px) saturate(1.3) brightness(.8); } }
+.placa[data-lista] { backdrop-filter: none; background: var(--negro); }
+.copia { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.placa[data-lista] .copia { opacity: 1; }
+/* El velo del vidrio: apenas más claro arriba, donde le pega la luz. */
+.placa::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(168deg, rgb(255 255 255 / .045), rgb(255 255 255 / .008) 46%, rgb(255 255 255 / .022)); transition: background-color .2s; }
+/* El filo: un pixel, y no parejo. */
+.placa::after {
+  content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; opacity: .8; transition: opacity .2s;
+  background: conic-gradient(from 205deg at 38% 60%, rgb(255 255 255 / .62), rgb(255 255 255 / .2) 14%, rgb(255 255 255 / .44) 27%, rgb(255 255 255 / .16) 43%, rgb(255 255 255 / .5) 58%, rgb(255 255 255 / .74) 66%, rgb(255 255 255 / .22) 80%, rgb(255 255 255 / .62));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+a.placa:active::before { background-color: rgb(255 255 255 / .06); }
+@media (hover: hover) { a.placa:hover::before { background-color: rgb(255 255 255 / .06); } a.placa:hover::after { opacity: 1; filter: brightness(1.8); } a.placa:hover .titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
+a.placa:focus-visible { outline: 2px solid var(--estrella); outline-offset: 4px; }
+
+.placa .fecha { font-size: 14px; font-weight: 700; line-height: 1.55; letter-spacing: .1em; text-transform: uppercase; }
+.placa .titulo { margin-top: 6px; font-size: clamp(25px, 2.7vw, 38px); font-weight: 400; line-height: 1.14; letter-spacing: .01em; text-transform: none; text-wrap: balance; }
+.abajo { display: grid; gap: 18px; margin-top: auto; padding-top: 30px; }
+.abajo p { font-size: 16px; line-height: 1.5; }
+.abajo .corto { justify-self: end; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+.autor { flex-direction: row; gap: 16px; min-height: 0; margin-top: 56px; }
+
+/* ── Paginador ── Los dos primeros números van anclados a la izquierda y los dos últimos a la derecha: al cambiar de página no brincan. */
+.paginas { display: grid; grid-template: 'numeros numeros' 'antes sigue' / 1fr 1fr; gap: 12px; margin-top: 48px; font-size: 16px; }
+.pieza { composes: tonos from './Vidrio.module.css'; position: relative; isolation: isolate; border-radius: 28px; }
+.vidrio { composes: vidrio from './Vidrio.module.css'; z-index: -1; }
+.numeros { grid-area: numeros; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 6px; }
+.numeros li { display: flex; }
+.numeros a { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 22px; font-variant-numeric: tabular-nums; transition: background-color .2s; }
+.numeros a[aria-current] { background: var(--estrella); color: var(--negro); font-weight: 700; }
+.puntos { flex: 1; justify-content: center; min-width: 12px; }
+.antes, .sigue { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background-color .2s; }
+.antes { grid-area: antes; }
+.sigue { grid-area: sigue; }
+:is(.antes, .sigue):active, .numeros a:not([aria-current]):active { background: var(--toque); }
+@media (hover: hover) { :is(.antes, .sigue):hover, .numeros a:not([aria-current]):hover { background: var(--toque); } }
+@media (max-width: 767px) { .compu { display: none !important; } }
+
+@media (min-width: 768px) {
+  .notas { gap: 40px; }
+  .placa { min-height: 272px; padding: 34px 38px; }
+  .placa .titulo { max-width: 24ch; }
+  .abajo { grid-template-columns: minmax(0, 62ch) auto; align-items: end; justify-content: space-between; gap: 40px; }
+  .autor { min-height: 0; margin-top: 72px; }
+  .cel { display: none !important; }
+  .paginas { grid-template: 'antes numeros sigue' / 1fr 400px 1fr; gap: 16px; margin-top: 64px; }
+  .antes { justify-self: start; }
+  .sigue { justify-self: end; }
+}
+/* De ahí en adelante sobra ancho: la placa no lo ocupa todo y las líneas se ven correr a un lado. */
+@media (min-width: 1100px) { .columna { max-width: 1040px; } }
+
+/* ── El pie con luz ── El vidrio de la página llega al lema; de ahí se funde y las ligas quedan sobre negro. */
+.pie { position: relative; isolation: isolate; overflow: clip; }
+.lema { position: relative; }
+.lema::after { content: ''; position: absolute; z-index: -1; top: 100%; left: 50%; width: 100vw; height: 4000px; translate: -50% 0; background: linear-gradient(transparent, rgb(0 0 0 / .5) 44px, var(--negro) 104px); pointer-events: none; }
+.lema + div { margin-top: 112px; }
+
+@media (prefers-reduced-transparency: reduce) { .placa, .placa[data-lista] { background: #0a0b12; backdrop-filter: none; } .copia { display: none; } }
+@media (prefers-contrast: more) { .placa, .placa[data-lista] { background: var(--negro); backdrop-filter: none; } .copia, .placa::before { display: none; } .placa::after { background: var(--estrella); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .placa::before, .placa::after, .paginas * { transition: none !important; } }

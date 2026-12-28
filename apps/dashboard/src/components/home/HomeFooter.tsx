@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 import { IMPLEMENTAR, LEMA } from '@/lib/portada';
 import { POSICIONAMIENTO } from '@/lib/servicioPosicionamiento';
+import s from '../site/Lista.module.css';
 
 /**
  * El pie (DESIGN_SYSTEM.md, sistema «Trama»). Componente de servidor: sin
@@ -159,15 +160,16 @@ const CASO = /\/(casos|case-studies)\//;
 
 /**
  * `sinCaso`: sin las ligas al caso de cliente (páginas del curso, que no nombran empresas ni clientes).
+ * `luz`: el vidrio de la página llega por detrás hasta el lema y ahí se funde a negro (`Lista.module.css`).
  */
-export function HomeFooter({ trasBanda = false, sinCaso = false }: { trasBanda?: boolean; sinCaso?: boolean } = {}) {
+export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBanda?: boolean; sinCaso?: boolean; luz?: boolean } = {}) {
   return (
     // Corrida 6 (12-dic-2026): el pie es una banda NEGRA a sangre en todo el sitio (blanco, negro y azul «brillantes»):
     // toda página cierra con contraste duro. Dentro, todo en blanco (`.panel-noche`).
-    <footer className={`panel-noche pb-24 ${trasBanda ? 'pt-10' : 'mt-[var(--section-gap)] pt-4'}`}>
+    <footer className={`${luz ? `${s.pie} ` : ''}panel-noche pb-24 ${trasBanda ? 'pt-10' : 'mt-[var(--section-gap)] pt-4'}`}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
         {/* El filo superior va dentro de la caja (no a sangre), como los demás filetes del pie. */}
-        <div className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
+        <div data-lema={luz || undefined} className={`${luz ? `${s.lema} ` : ''}flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
           <a href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
             <Logo size={18} className="text-white" />
             <span className="text-body font-medium text-white">omona</span>

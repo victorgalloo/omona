@@ -10,6 +10,7 @@ import { getVideo } from '@/lib/videos';
 import { VideoNota } from '@/components/site/VideoNota';
 import ossData from '../../../data/oss/oss.json';
 import { Logo } from '@/components/shared/Logo';
+import s from './Lista.module.css';
 
 type OssPr = { key: string; state: string; url: string; title: string };
 const prsOss = (ossData as { prs: OssPr[] }).prs;
@@ -31,9 +32,10 @@ export function StateBadge({ state }: { state: string }) {
   );
 }
 
-export function AuthorBox({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+export function AuthorBox({ lang = 'es', className = 'ring-card mt-16 flex gap-4 p-5', placa }: { lang?: 'es' | 'en'; className?: string; placa?: boolean }) {
   return (
-    <aside className="ring-card mt-16 flex gap-4 p-5" aria-label={lang === 'es' ? 'Autor' : 'Author'}>
+    <aside data-placa={placa ? '' : undefined} className={className} aria-label={lang === 'es' ? 'Autor' : 'Author'}>
+      {placa && <canvas aria-hidden="true" className={s.copia} />}
       <span aria-hidden className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-linea">
         <Logo size={18} className="text-white" />
       </span>

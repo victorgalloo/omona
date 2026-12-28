@@ -75,7 +75,7 @@ const nextConfig = {
         config.plugins = config.plugins.filter((x) => x.constructor.name !== 'CssChunkingPlugin');
         config.optimization.splitChunks.cacheGroups.marco = {
           name: 'marco', chunks: 'all', enforce: true, priority: 100,
-          test: (m) => m.type === 'css/mini-extract' && /globals\.css|(Menu|Fondo)\.module\.css|next\/font/.test(m.identifier()),
+          test: (m) => m.type === 'css/mini-extract' && /globals\.css|(Vidrio|Menu|Fondo|Flotante|Lista)\.module\.css|next\/font/.test(m.identifier()),
         };
       }
       config.module.rules.push({test: /\.json$/, include: path.join(__dirname,'data'), enforce: 'pre', loader: path.join(__dirname,'edge/public-json.cjs')});
@@ -171,6 +171,7 @@ const nextConfig = {
       { source: '/soluciones/:path*', destination: '/comercial-ia', statusCode: 301 },
       ...aInicio.filter((s) => !s.startsWith('/problemas') && !s.startsWith('/soluciones')).map((source) => ({ source, destination: '/', statusCode: 301 })),
       { source: '/articulos/:path*', destination: '/blog', statusCode: 301 },
+      { source: '/blog/pagina/1', destination: '/blog', statusCode: 301 },
       ...guiasGeo().map((slug) => ({ source: `/blog/${slug}`, destination: '/blog', statusCode: 301 })),
     ];
   },

@@ -12,14 +12,14 @@ const SEGUNDO_FIJO = 14;
 /** El shader atenúa hasta 18 cajas; las que sobran se juntan con la que menos crece. */
 const MAX_CAJAS = 18;
 
-/** Las cajas de todo el texto que cae sobre el lienzo, medidas desde su esquina. */
-function textos(lienzo: HTMLElement, raiz: Element): Caja[] {
+/** Las cajas de todo el texto que cae sobre el lienzo, medidas desde su esquina. `salvo`: lo que ya trae su propia placa detrás. */
+export function textos(lienzo: HTMLElement, raiz: Element, salvo?: string): Caja[] {
   const o = lienzo.getBoundingClientRect(), r = document.createRange(), cajas: Caja[] = [];
   const junta = (a: Caja, b: Caja): Caja => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
   const area = (c: Caja) => (c[2] - c[0]) * (c[3] - c[1]);
   const paso = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
   for (let n = paso.nextNode(), i = 0; n && i < 1500; n = paso.nextNode(), i++) {
-    if (!n.nodeValue?.trim()) continue;
+    if (!n.nodeValue?.trim() || (salvo && n.parentElement?.closest(salvo))) continue;
     r.selectNodeContents(n);
     const c = r.getBoundingClientRect();
     if (!c.width || c.bottom < o.top || c.top > o.bottom || c.right < o.left || c.left > o.right) continue;

@@ -1,4 +1,5 @@
 import { NotaView, notaJsonLd } from '@/components/site/Blog';
+import { VolverArriba } from '@/components/site/VolverArriba';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { getNota, getNotas, notaLanguages } from '@/lib/notas';
@@ -60,6 +61,7 @@ export default function Page({ params }: { params: { slug: string } }) {
         <NotaView n={n} />
       </main>
       <HomeFooter />
+      <VolverArriba lang={n.lang} />
     </div>
   );
 }

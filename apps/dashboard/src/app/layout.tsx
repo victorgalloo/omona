@@ -7,8 +7,11 @@ import { BotonWhatsApp } from '@/components/site/BotonWhatsApp';
 import { dDin, signos } from '@/lib/fuentes';
 import './globals.css';
 // Todas las páginas los llevan: así viajan en la hoja común y no en otra que retrase el titular.
+import '@/components/site/Vidrio.module.css';
 import '@/components/site/Menu.module.css';
 import '@/components/site/Fondo.module.css';
+import '@/components/site/Flotante.module.css';
+import '@/components/site/Lista.module.css';
 
 // «Base negra» (DESIGN_SYSTEM.md): una sola letra, D-DIN en 400 y 700 (`lib/fuentes.ts`).
 

@@ -28,7 +28,7 @@ letra. Contornos de 1 px. Ningún color de acento.
 La portada alterna bloques negros y blancos (`RITMO` en `app/page.tsx`; `Ritmo.tsx`). `data-tema='blanco'` cambia los mismos
 nombres: `--negro` es el fondo (`#ffffff`) y `--estrella`, la tinta (`#0a0a0f`). El fondo es esmalte (`esmalte-*.webp`)
 y el cambio de tema es luz: negro, azul, blanco, nunca gris. Ninguno de los dos lleva código: el arco es un degradado (`.arco`). **Ningún
-fondo se pinta según el scroll**, sin escenas fijas ni `backdrop-filter`: traban la página en celular. Los lienzos se detienen
+fondo se pinta según el scroll**, sin escenas fijas ni `backdrop-filter` grandes: traban la página en celular (solo lo llevan las piezas chicas de vidrio, ver «Vidrio»). Los lienzos se detienen
 mientras la página se mueve. Las fotos usan su versión clara (`CLARA` en `TresGenios.tsx`).
 
 ## 2. Letra
@@ -51,7 +51,7 @@ Nada de tracking negativo ni de pesos intermedios.
 
 - **Botón** (`.btn-fill`, `.btn-ghost`): contorno de 1 px, fondo transparente, radio 4. Ninguno va relleno.
 - **Panel**: contorno de 1 px, sin fondo. Un solo contorno: lo de adentro se separa con aire o con un filete.
-- Sin sombras, brillos ni degradados de interfaz. El único degradado es el que pierde una foto en el negro.
+- Sin sombras, brillos ni degradados de interfaz, salvo en las piezas de vidrio («Vidrio»). El único degradado es el que pierde una foto en el negro.
 - Ancho útil 1392 px con margen `--margen-web`; entre secciones, `--section-gap`.
 - Demostraciones de producto (tablas, llamada, mapa): líneas de 1 px sobre negro, sin caja de color.
 
@@ -82,10 +82,28 @@ las páginas). Una página nueva nace así:
    usa el de la portada. Uno nuevo se agrega a `COMPOSICIONES` y se revisa con `scripts/fondos.mjs hoja`.
 
 - El vidrio se funde a negro antes de media pantalla: notas, tablas y legales se leen sobre negro. Detrás de cada texto baja su brillo.
+  La lista del blog es la excepción (ver «Vidrio»).
+- Las líneas van inclinadas, nunca acostadas: ningún tramo por debajo de 45°. Con `inclina` el ángulo no depende de la pantalla.
 - Un solo lienzo por página. Baja después del texto, se detiene fuera de pantalla y tiene imagen fija para quien no trae WebGL, JavaScript o
   pidió menos movimiento.
 - La barra es fija y flota: ocupa 68 px. Lo que se pega arriba (`sticky`) va a 76 px o más; las anclas ya se detienen debajo.
 - El panel con contraseña tiene su propia barra y no lleva nada de esto.
+
+### Vidrio (Fer, 28-dic-2026)
+
+- **El vidrio de la interfaz es uno:** `Vidrio.module.css`. `tonos` va en la pieza (tinta, tono y luces según `data-tema`) y `vidrio` es la
+  placa vacía que va debajo de la letra. Lo usan el menú, los botones flotantes y el paginador. No se copian sus reglas: se componen.
+- **Botones flotantes** (`Flotante.tsx`): píldora de 48 px abajo a la derecha. WhatsApp al pie y «Volver arriba» encima, a 12 px. Uno nuevo
+  lleva `data-flotante`, para esconderse con el menú abierto. «Volver arriba» sale a las cinco pantallas; en la lista del blog, que no llega
+  a cinco, al pasar la tercera nota (`tras`).
+- **Placa de nota** (`placa` en `Lista.module.css`): vidrio esmerilado casi transparente, filo de 1 px que no es parejo, radio 20 y margen
+  interior amplio. Orden: fecha, título grande en 400 y sin mayúsculas, descripción, etiquetas en la esquina. Toda la placa es la liga. Entre
+  placas, 40 px en compu y 28 en celular. El color es solo la luz azul de atrás.
+- La placa no desenfoca al bajar: `esmerilado.ts` hace una copia chica del fondo ya desenfocada y cada placa toma su pedazo.
+- **Fondo hasta el lema** (`<LandingNav hasta="lema" />` con `<HomeFooter luz />`): `FondoLargo` pinta una vez, por tramos, un solo dibujo que
+  baja por toda la página y se funde a negro después del lema. Solo se mueve el encabezado.
+- **Paginador** (`Paginador.tsx`, `lib/paginas.ts`): cinco notas por página; las dos primeras, las dos últimas, la actual y, en compu, sus
+  vecinas. Los números de las orillas no cambian de lugar. Son ligas: sirve sin JavaScript.
 
 ## 5. Movimiento
 

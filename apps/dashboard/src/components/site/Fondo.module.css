@@ -11,3 +11,17 @@
 @media (prefers-contrast: more), print { .fondo { display: none; } }
 /* Lo que la barra fija ocupa arriba. */
 .aire { height: calc(68px + env(safe-area-inset-top)); }
+
+/* El de una lista larga (`FondoLargo`): baja por toda la página hasta el lema del pie. */
+.largo { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+/* La imagen fija se ancla arriba y se recorta abajo: estirada, las líneas se acostarían. */
+.largo::before { content: ''; position: absolute; inset: 0; background: url(/portada/fondos/lista-ancho.webp) top / 100% auto no-repeat; }
+.largo[data-listo]::before { opacity: 0; transition: opacity 0s 0.8s; }
+.tramos { position: absolute; inset: 0 0 auto; overflow: hidden; opacity: 0; transition: opacity 0.8s; }
+.largo[data-listo] .tramos { opacity: 1; }
+.largo canvas { position: absolute; left: 0; width: 100%; }
+.largo > canvas { top: 0; opacity: 0; }
+.largo > canvas[data-listo] { opacity: 1; }
+@media (max-aspect-ratio: 1/1) { .largo::before { background-image: url(/portada/fondos/lista-alto.webp); } }
+@media (prefers-reduced-motion: reduce) { .tramos, .largo[data-listo]::before { transition: none; } }
+@media (prefers-contrast: more), print { .largo { display: none; } }
