@@ -9,7 +9,7 @@ import s from './MapaMunicipal.module.css';
 
 export const SinDatoTrama = () => (
   <defs>
-    <pattern id="sin-dato" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#000" /><path d="M0 0V12" stroke="#a8a8b3" strokeWidth="4" /></pattern>
+    <pattern id="sin-dato" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="var(--negro)" /><path d="M0 0V12" stroke="var(--control)" strokeWidth="4" /></pattern>
   </defs>
 );
 export const Elige = ({ tema, ver }: { tema: TemaId; ver: (t: TemaId) => void }) => (

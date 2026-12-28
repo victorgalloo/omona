@@ -273,7 +273,7 @@ function Ninguna({ u, limpiar }: { u: (typeof UI)[Lang]; limpiar: () => void }) 
 
 function Renglon({ e, metas, marcada, marcar, abrir, activa }: { e: Empresa; metas: Record<string, FuenteMeta>; marcada: boolean; marcar: (id: string) => void; abrir: (id: string) => void; activa: boolean }) {
   // sin tintes de fondo (el sistema no tiene grises ni lavandas): la marca es una barra eléctrica a la izquierda
-  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_#f0f0fa]' : '';
+  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_var(--estrella)]' : '';
   return (
     <tr onClick={() => abrir(e.id)} className="group h-11 cursor-pointer border-b border-dotted border-electrico bg-paper" data-empresa={e.rfc || e.nombre}>
       <td className={`sticky left-0 z-10 w-10 bg-paper px-2 ${barra}`} onClick={(ev) => ev.stopPropagation()}>

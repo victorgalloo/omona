@@ -882,7 +882,7 @@ function Renglon({
   activa: boolean;
 }) {
   // sin tintes de fondo (el sistema no tiene grises ni lavandas): la marca es una barra eléctrica a la izquierda
-  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_#f0f0fa]' : '';
+  const barra = activa || marcada ? 'shadow-[inset_3px_0_0_var(--estrella)]' : '';
   return (
     <tr
       onClick={() => abrir(e.id)}
