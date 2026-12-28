@@ -1,0 +1,8 @@
+// Lista cerrada del canal de terceros (/datos/alexandria). Se puede reducir; para agregar una hace falta la licencia confirmada en la página de la institución.
+export const PERMITIDAS=Object.freeze(['sat-lista-69','sat-lista-69b','sat-lista-69b-bis','sat-donatarias','sat-estadistica','asf-auditorias','cnsf-aseguradoras','cnsf-seguros-fianzas','cnbv-sucursales-municipio','cne-estaciones-servicio','cne-permisos-gaslp','cne-precios-gaslp','imss-puestos-trabajo','hacienda-fideicomisos','hacienda-plazas-apf','hacienda-poblaciones-programas','hacienda-prestamos-internacionales','hacienda-proyectos-federalizados','presupuesto-federal','transferencias-municipios','profeco-quejas','profeco-registros-proveedores','inegi-denue']);
+/** Rutas de una sola fuente → la fuente permitida de la que salen. */
+export const DE_UNA=Object.freeze({logistica:'cne-permisos-gaslp',expendio:'cne-permisos-gaslp',plantas:'cne-precios-gaslp',precios:'cne-estaciones-servicio',buro:'profeco-quejas',srft:'hacienda-proyectos-federalizados',establecimientos:'inegi-denue'});
+/** Las que se leen fila por fila. */
+export const FILAS=Object.freeze(['sat-lista-69','sat-lista-69b','sat-lista-69b-bis','sat-donatarias','sat-estadistica','asf-auditorias','cnsf-aseguradoras','cnsf-seguros-fianzas','cnbv-sucursales-municipio','cne-precios-gaslp','imss-puestos-trabajo','hacienda-fideicomisos','hacienda-plazas-apf','hacienda-poblaciones-programas','hacienda-prestamos-internacionales','hacienda-proyectos-federalizados','presupuesto-federal','transferencias-municipios','profeco-registros-proveedores']);
+/** Las que dan empresas y establecimientos. */
+export const DIRECTORIO=Object.freeze(['sat-lista-69','sat-lista-69b','sat-lista-69b-bis','sat-donatarias','inegi-denue']);

@@ -182,4 +182,8 @@ for(const n of names){assert(/^neg[a-z0-9]{2,60}\.bin$/.test(n)&&!fs.existsSync(
 assert(fs.readdirSync(out).length<=19000);console.log('Negocios:',names.length,'archivos');
 JS
 fi
+# Canal de terceros (/datos/alexandria): solo la lista de alexandria-fuentes.mjs. Si falta la lista, el paquete o el filtro, no hay build.
+grep -q "esCanal(u.pathname)" edge/worker.mjs || { echo 'edge/worker.mjs perdió el canal de terceros.' >&2; exit 1; }
+[ -f edge/privado/alexandria.mjs ] || { echo 'Falta edge/privado/alexandria: actualiza edge/privado antes de compilar.' >&2; exit 1; }
+node edge/alexandria-check.mjs
 edge/node_modules/.bin/wrangler deploy --dry-run --config edge/wrangler.jsonc

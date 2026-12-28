@@ -1,6 +1,7 @@
 import {atender} from './privado/api.mjs';
 import {retirada,aviso,MOTIVO,sinRetiradas} from './retiradas.mjs';
 import {vieja} from './viejas.mjs';
+import {esCanal,atender as canal} from './alexandria.mjs';
 import manifest from './out/manifest.json';
 const {routes,headers,redirects}=manifest;
 // Consulta por programa: solo en omona.tech, con límite por IP.
@@ -35,6 +36,11 @@ function baja(req,u,fuente){
  return Response.json(aviso(fuente),{status:410,headers});
 }
 async function route(req,env,u){
+ if(u.host==='omona.tech'&&u.protocol==='https:'&&esCanal(u.pathname)){
+  const ip=req.headers.get('cf-connecting-ip');if(!ip||!env.CUPO_EMPRESAS)return err(503);
+  if(!(await env.CUPO_EMPRESAS.limit({key:ip})).success)return Response.json({error:'Temporary limit.',status:429},{status:429,headers:{'retry-after':'60','cache-control':'private, no-store'}});
+  return canal(req,{...env,ASSETS:sinRetiradas(env.ASSETS)},u);
+ }
  if(u.host!=='www.omona.tech'&&u.protocol==='https:'){const f=retirada(u.pathname);if(f)return baja(req,u,f)}
  if(u.host==='omona.tech'&&VIVAS.includes(u.pathname)){
   if(u.pathname==='/datos/mcp'&&req.method!=='POST')return err(405);
