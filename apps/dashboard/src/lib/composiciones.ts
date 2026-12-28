@@ -31,16 +31,16 @@ export const PORTADA: Composicion = {
 
 /** El número es el de la hoja que revisa diseño: no se reordenan, las nuevas van al final. */
 export const COMPOSICIONES: Composicion[] = [
-  // 1 · Abanico: salen casi juntas de arriba a la derecha y se abren al bajar.
-  { cintas: [{ pasa: [0.3, 0.07, 1.2, 0.11], forma: [-0.42, 0.8, 0.3, 0] }, { pasa: [0.62, 0.09, 3.6, 0.13], forma: [-0.16, 0.9, 0.3, 0] }, { pasa: [0.86, 0.08, 0.2, 0.17], forma: [0.12, 0.8, 0.3, 0] }, { pasa: [-0.92, 0.08, 4.8, 0.12], forma: [0.1, 1.2, 0.3, 0] }], focos: [0.9, -1.1, 0.7, 1.2], luz: -0.1, tope: 0.05 },
-  // 2 · Arco: un cauce que entra por arriba, rodea el centro por la derecha y sale abajo.
-  { cintas: [{ pasa: [0.5, 0.05, 0.6, 0.1], forma: [-0.8, 0.8, 0.3, -0.42] }, { pasa: [0.74, 0.05, 1.4, 0.15], forma: [-0.8, 0.8, 0.3, -0.36] }, { pasa: [0.98, 0.06, 2.6, 0.2], forma: [-0.8, 0.8, 0.3, -0.3] }, { pasa: [-1.02, 0.08, 1.8, 0.13], forma: [-0.5, 1, 0.3, 0] }], focos: [1.15, 0, -1.2, 0.9], luz: -0.7, tope: 0.05 },
+  // 1 · Varillas: salen juntas de la esquina de arriba a la izquierda y se abren hacia la derecha; una responde abajo a la izquierda.
+  { cintas: [{ pasa: [-0.04, 0.06, 1.2, 0.08], forma: [1.16, 0.9, 0.3, 0] }, { pasa: [-0.3, 0.07, 3.6, 0.12], forma: [0.98, 0.9, 0.3, 0] }, { pasa: [-0.6, 0.06, 0.2, 0.15], forma: [0.8, 0.8, 0.3, 0] }, { pasa: [0.94, 0.08, 4.8, 0.13], forma: [1.3, 1.1, 0.3, 0] }], focos: [1.1, -0.5, -0.9, 1.2], luz: 0.85, tope: 0.05 },
+  // 2 · Arco: un cauce que entra por arriba, rodea el centro por la derecha y sale abajo; otra corta la esquina de abajo a la izquierda.
+  { cintas: [{ pasa: [0.5, 0.05, 0.6, 0.1], forma: [-0.8, 0.8, 0.3, -0.42] }, { pasa: [0.74, 0.05, 1.4, 0.15], forma: [-0.8, 0.8, 0.3, -0.36] }, { pasa: [0.98, 0.06, 2.6, 0.2], forma: [-0.8, 0.8, 0.3, -0.3] }, { pasa: [-0.92, 0.08, 1.8, 0.13], forma: [-1.5, 1, 0.3, 0] }], focos: [1.15, 0, -1.2, 0.9], luz: -0.7, tope: 0.05 },
   // 3 · Contraria: bajan de izquierda a derecha; mandan las de arriba a la derecha y una responde abajo a la izquierda.
   { cintas: [{ pasa: [-0.44, 0.09, 2.7, 0.08], forma: [0.16, 1.1, 0.3, 0] }, { pasa: [-0.66, 0.1, 0.6, 0.15], forma: [0.1, 0.9, 0.4, 0] }, { pasa: [-0.98, 0.1, 4.2, 0.17], forma: [0.05, 0.8, 0.4, 0] }, { pasa: [0.9, 0.11, 5.1, 0.16], forma: [0.3, 1, 0.3, 0] }], focos: [-1.1, -1.1, 1.2, 0.9], espejo: true, luz: 0.1, tope: 0.05 },
-  // 4 · Cauce: tres pegadas que cruzan por abajo y una sola arriba.
-  { cintas: [{ pasa: [0.5, 0.1, 0.3, 0.07], forma: [0.34, 1.3, 0.2, 0] }, { pasa: [0.66, 0.1, 0.7, 0.1], forma: [0.34, 1.3, 0.2, 0] }, { pasa: [0.88, 0.1, 1.1, 0.16], forma: [0.34, 1.3, 0.2, 0] }, { pasa: [-0.94, 0.06, 5.2, 0.1], forma: [0.3, 0.7, 0.3, 0] }], focos: [-0.2, 1.25, 1.1, -1.2], luz: 0.2, tope: 0.05 },
+  // 4 · Cauce: tres pegadas que cruzan por abajo y una sola arriba a la derecha.
+  { cintas: [{ pasa: [0.5, 0.1, 0.3, 0.07], forma: [0.34, 1.3, 0.2, 0] }, { pasa: [0.66, 0.1, 0.7, 0.1], forma: [0.34, 1.3, 0.2, 0] }, { pasa: [0.88, 0.1, 1.1, 0.16], forma: [0.34, 1.3, 0.2, 0] }, { pasa: [-0.9, 0.06, 5.2, 0.12], forma: [1.15, 0.9, 0.3, 0] }], focos: [-0.2, 1.25, 1.1, -1.2], luz: 0.2, tope: 0.05 },
   // 5 · Cruce: dos familias que se atraviesan a la derecha.
-  { cintas: [{ pasa: [0.56, 0.08, 2.2, 0.1], forma: [-0.7, 0.9, 0.3, 0] }, { pasa: [0.7, 0.1, 4.4, 0.13], forma: [0.4, 0.9, 0.4, 0] }, { pasa: [0.92, 0.08, 0.9, 0.17], forma: [-0.55, 0.8, 0.3, 0] }, { pasa: [-0.98, 0.1, 3.1, 0.14], forma: [0.35, 1, 0.3, 0] }], focos: [1.1, 0.6, -0.8, -1.3], luz: -0.15, tope: 0.05 },
+  { cintas: [{ pasa: [0.56, 0.08, 2.2, 0.1], forma: [-0.7, 0.9, 0.3, 0] }, { pasa: [0.4, 0.1, 4.4, 0.13], forma: [0.62, 0.9, 0.4, 0] }, { pasa: [0.92, 0.08, 0.9, 0.17], forma: [-0.55, 0.8, 0.3, 0] }, { pasa: [-0.9, 0.08, 3.1, 0.12], forma: [1.2, 1, 0.3, 0] }], focos: [1.1, 0.6, -0.8, -1.3], luz: -0.15, tope: 0.05 },
   // 6 · Orilla: caen casi a plomo por la derecha.
   { cintas: [{ pasa: [0.56, 0.06, 3.4, 0.08], forma: [-0.78, 1.1, 0.3, 0] }, { pasa: [0.74, 0.07, 0.8, 0.12], forma: [-0.72, 1, 0.3, 0] }, { pasa: [0.95, 0.07, 5, 0.17], forma: [-0.66, 0.9, 0.3, 0] }, { pasa: [-0.98, 0.06, 2, 0.1], forma: [-0.7, 0.9, 0.3, 0] }], focos: [1.2, -0.8, 1, 1.1], luz: -0.6, tope: 0.05 },
   // 7 · Horizonte: acostadas, arriba una y abajo tres.
@@ -66,19 +66,19 @@ const FAMILIAS: [rutas: RegExp, n: number][] = [
 ];
 /**
  * El resto del sitio, página por página. Repartidas para que no repitan las que van juntas en el menú, una página y su versión en el otro
- * idioma, ni una página y la que cuelga de ella. Página nueva = su ruta en el renglón de una composición que sus vecinas no lleven.
+ * idioma, ni una página y la que cuelga de ella; la 3 y la 9 se parecen y tampoco van juntas. Página nueva = su ruta en el renglón de una composición que sus vecinas no lleven.
  */
 const PAGINAS: [n: number, rutas: string][] = [
-  [1, '/agente-contratos-de-limpieza /comercial-ia/seguros-e-impuestos /en/ai-implementation-services /en/how-to-remove-google-reviews /en/roofing-seo-kit /now /quitar-resena-yelp /verificador-registro-spf /verificador-visibilidad-ia'],
-  [2, '/casos /comercial-ia/contratistas /en/quote-follow-up-agent /en/showroom /en/wire-fraud-protection-kit /generador-saludo-buzon-de-voz /informe-de-anuncios /seguridad /terminos /verificacion-google-mi-negocio'],
-  [3, '/casos/superleads /en/ai-seo-agency /en/appointment-reminder-template /en/change-business-address-on-google /en/ecommerce-security /en/open-source /en/small-business-marketing-plan /implementar-inteligencia-artificial-en-tu-negocio /kit-visibilidad-ia /privacidad'],
-  [4, '/agente-recordatorio-de-pago /conocimiento /en/ai-visibility-checker /en/case-studies /en/commercial-ai/insurance-agencies /en/how-to-get-cleaning-contracts /en/spf-record-checker /perfil-google-suspendido /posicionamiento-en-ia /verificador-cabeceras-seguridad'],
-  [5, '/agente-ficha-google /cursos/prompts /en/bing-places-listing-kit /en/tax-organizer-agent /en/whatsapp-business-kit /kit-anti-desvio-pagos /kit-seo-contratistas /quitar-resena-falsa-google /verificador-embudo-bilingue'],
-  [6, '/agente-seguimiento-whatsapp /cursos /en/dmarc-spf-checker /en/how-to-remove-yelp-review /en/invoice-reminder-agent /en/monthly-bookkeeping-services /kit-whatsapp-business /mensaje-confirmacion-cita /seguridad/autorizacion'],
-  [7, '/agente-de-anuncios /cambiar-direccion-negocio-google /en/ai-visibility-fix-kit /en/data /en/google-my-business-verification /en/hvac-maintenance-agreement /en/knowledge /en/security/authorization /en/speed-to-lead-checker /plantas-volkswagen-silao-puebla'],
-  [8, '/agente-contratos-mantenimiento /blog /bookkeeping-en-espanol /cursos/nivel-0 /en/case-studies/superleads /en/commercial-ai/contractors /en/security /seguridad/autorizacion/confirmar /verificador-dmarc-spf'],
-  [9, '/agente-documentos-taxes /en/ai-marketing-agent /en/commercial-ai /en/security-headers-checker /en/security/authorization/confirm /en/voicemail-greeting-generator /en/volkswagen-plants-silao-puebla /kit-fichas-bing-apple-yelp /open-source'],
-  [10, '/about /comercial-ia /cursos/biblioteca /en/google-ads-audit /en/google-my-business-management /en/suspended-google-business-profile /plan-de-marketing /seguridad-tienda-en-linea /showroom'],
+  [1, '/agente-documentos-taxes /agente-recordatorio-de-pago /en/commercial-ai/insurance-agencies /en/google-my-business-verification /en/open-source /en/security-headers-checker /en/small-business-marketing-plan /kit-anti-desvio-pagos /privacidad'],
+  [2, '/agente-seguimiento-whatsapp /conocimiento /en/ai-seo-agency /en/security/authorization /en/speed-to-lead-checker /en/tax-organizer-agent /kit-seo-contratistas /verificacion-google-mi-negocio /verificador-cabeceras-seguridad'],
+  [3, '/blog /cambiar-direccion-negocio-google /casos/superleads /cursos/biblioteca /en/ai-visibility-checker /en/data /en/roofing-seo-kit /generador-saludo-buzon-de-voz /kit-whatsapp-business'],
+  [4, '/comercial-ia/seguros-e-impuestos /cursos/prompts /en/appointment-reminder-template /en/case-studies /en/change-business-address-on-google /en/dmarc-spf-checker /en/google-ads-audit /en/invoice-reminder-agent /kit-fichas-bing-apple-yelp /posicionamiento-en-ia'],
+  [5, '/agente-ficha-google /casos /en/commercial-ai /en/security/authorization/confirm /en/voicemail-greeting-generator /en/whatsapp-business-kit /mensaje-confirmacion-cita /seguridad/autorizacion/confirmar /terminos'],
+  [6, '/agente-contratos-mantenimiento /bookkeeping-en-espanol /en/ai-marketing-agent /en/bing-places-listing-kit /en/case-studies/superleads /en/volkswagen-plants-silao-puebla /en/wire-fraud-protection-kit /quitar-resena-yelp /seguridad'],
+  [7, '/about /agente-de-anuncios /cursos/nivel-0 /en/ai-visibility-fix-kit /en/ecommerce-security /en/how-to-remove-yelp-review /en/quote-follow-up-agent /implementar-inteligencia-artificial-en-tu-negocio /perfil-google-suspendido /verificador-registro-spf'],
+  [8, '/agente-contratos-de-limpieza /comercial-ia /cursos /en/google-my-business-management /en/monthly-bookkeeping-services /en/security /en/suspended-google-business-profile /informe-de-anuncios /verificador-dmarc-spf /verificador-embudo-bilingue'],
+  [9, '/comercial-ia/contratistas /en/ai-implementation-services /en/how-to-remove-google-reviews /en/hvac-maintenance-agreement /en/knowledge /en/spf-record-checker /open-source /seguridad-tienda-en-linea /showroom'],
+  [10, '/en/commercial-ai/contractors /en/how-to-get-cleaning-contracts /en/showroom /kit-visibilidad-ia /now /plan-de-marketing /plantas-volkswagen-silao-puebla /quitar-resena-falsa-google /seguridad/autorizacion /verificador-visibilidad-ia'],
 ];
 const TABLA = new Map(PAGINAS.flatMap(([n, rutas]) => rutas.split(' ').map((r) => [r, n] as const)));
 
