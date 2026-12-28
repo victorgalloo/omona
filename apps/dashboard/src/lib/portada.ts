@@ -551,9 +551,13 @@ export const PRODUCTO = 'El producto somos nosotros.';
  */
 export const TITULAR_SEG = 'Te preparamos para SOC 2, ISO 27001 e ISO 42001.';
 export const EXPLICA_SEG =
-  'Son las pruebas que una empresa grande puede pedirte antes de contratarte: cómo cuidas la información, tus sistemas y tus agentes de IA.';
+  'Prepárate para venderle a empresas grandes, aunque la tuya sea chica. Antes de contratarte, pueden pedirte una de estas revisiones de cómo cuidas la información. En una llamada gratis vemos cuál te toca.';
+/** El único llamado de la página, igual que en la portada. `lugar` dice en la agenda de cuál de los dos botones llegó. */
+export const BOTON_NORMAS = PENTEST.boton;
+export const agendaNormas = (lugar: 'entrada' | 'pasos') => agenda(`normas-${lugar}`);
 export const NORMAS_TITLE = 'Preparación para SOC 2, ISO 27001 e ISO 42001 | Omona';
-export const NORMAS_DESC = EXPLICA_SEG;
+export const NORMAS_DESC =
+  'Son las pruebas que una empresa grande puede pedirte antes de contratarte: cómo cuidas la información, tus sistemas y tus agentes de IA.';
 export const SERVICIOS_TITLE = 'Ventas, datos y marketing | Omona';
 export const SERVICIOS_DESC = `${TITULAR_EQUIPO} ${PRODUCTO}`;
 /** La portada habla de pentesting (`lib/pentest.ts`): sus metadatos y su imagen al compartir dicen lo mismo que su entrada. */
