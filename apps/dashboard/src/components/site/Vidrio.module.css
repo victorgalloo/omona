@@ -1,5 +1,5 @@
 /* El vidrio de la interfaz (Fer, 28-dic-2026): el del menú, y el mismo para los botones flotantes y el paginador. `.tonos` va en la pieza y dice
-   la tinta, el tono y las luces según lo que tenga detrás (`data-tema`); `.vidrio` es la placa, vacía y debajo de la letra. Con el tono más el
+   la tinta, el tono y las luces según lo que tenga detrás (`data-tema`, o `.claro` si siempre va sobre blanco); `.vidrio` es la placa, vacía y debajo de la letra. Con el tono más el
    oscurecido del filtro, la letra pasa AA aunque atrás haya blanco pleno. */
 .tonos {
   --tono: rgb(12 13 22 / .47); --filtro: saturate(1.8) brightness(.6); --tono-panel: rgb(8 9 16 / .62);
@@ -7,7 +7,7 @@
   --sombra: 0 12px 32px -12px rgb(0 0 0 / .7); --toque: rgb(255 255 255 / .1); --raya: rgb(255 255 255 / .18);
   color: var(--estrella);
 }
-.tonos[data-tema='blanco'] {
+.tonos[data-tema='blanco'], .claro {
   --tono: linear-gradient(rgb(240 245 255 / .56), rgb(222 231 255 / .6)); --filtro: saturate(2.1); --tono-panel: rgb(247 250 255 / .78);
   --luz: #fff; --luz-baja: rgb(255 255 255 / .85); --luz-nada: rgb(92 118 220 / .38); --adentro: #fff;
   --sombra: 0 14px 30px -12px rgb(20 36 140 / .4), 0 2px 6px -2px rgb(20 36 140 / .18), 0 0 0 1px rgb(60 84 190 / .16); --toque: rgb(20 40 160 / .09); --raya: rgb(20 30 90 / .16);
@@ -35,9 +35,9 @@
 @supports (not (backdrop-filter: blur(1px))) and (-webkit-backdrop-filter: blur(1px)) { .vidrio { -webkit-backdrop-filter: blur(9px) var(--filtro); } }
 
 /* Sin vidrio: quien pide menos transparencia o un navegador sin `backdrop-filter` ve una pieza sólida. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tonos, .tonos[data-tema] { --tono: var(--negro); --tono-panel: var(--negro); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tonos, .tonos[data-tema], .claro { --tono: var(--negro); --tono-panel: var(--negro); } }
 @media (prefers-reduced-transparency: reduce) {
-  .tonos, .tonos[data-tema] { --tono: var(--negro); --tono-panel: var(--negro); }
+  .tonos, .tonos[data-tema], .claro { --tono: var(--negro); --tono-panel: var(--negro); }
   .vidrio, .vidrio[data-lente] { backdrop-filter: none; }
 }
-@media (prefers-contrast: more) { .tonos, .tonos[data-tema] { --tono: var(--negro); --tono-panel: var(--negro); --luz: var(--estrella); --luz-baja: var(--estrella); --luz-nada: var(--estrella); } }
+@media (prefers-contrast: more) { .tonos, .tonos[data-tema], .claro { --tono: var(--negro); --tono-panel: var(--negro); --luz: var(--estrella); --luz-baja: var(--estrella); --luz-nada: var(--estrella); } }

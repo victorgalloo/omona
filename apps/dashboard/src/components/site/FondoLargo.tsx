@@ -14,13 +14,13 @@ const SEGUNDO_FIJO = 14;
 const TRAMO = 720;
 /** Pixeles de todos los tramos juntos: unos 20 MB de memoria, sin importar lo larga que sea la página. */
 const MAX_PIXELES = 5_000_000;
-/** Lo que tarda en fundirse a negro después del lema (`Lista.module.css`). */
-const FUNDIDO = 110;
+/** Lo que las líneas siguen después del lema, ya debajo del arco que las funde (`Lista.module.css`). */
+const FUNDIDO = 160;
 
 const espera = () => new Promise<void>((r) => { if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => r(), { timeout: 300 }); else window.setTimeout(r, 16); });
 
 /**
- * El fondo de una lista larga: un solo dibujo (`LISTA`) que baja desde el encabezado, pasa detrás de las notas y termina en el lema del pie.
+ * El fondo blanco de una lista larga: un solo dibujo (`LISTA`) que baja desde el encabezado, pasa detrás de las notas y termina en el lema del pie.
  * Se pinta una vez, por tramos, y queda quieto: al bajar no se dibuja nada. Solo el encabezado se mueve. Cada placa de vidrio
  * (`[data-placa]`) recibe su pedazo ya desenfocado, así que el celular tampoco desenfoca al bajar. Sin WebGL queda la imagen fija y el
  * desenfoque lo pone el navegador.
@@ -49,7 +49,7 @@ export function FondoLargo() {
       // Un número entero de pixeles por tramo: si no, se vería la costura.
       const escala = Math.max(1, Math.floor(TRAMO * Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * n * TRAMO))))) / TRAMO;
 
-      const taller = document.createElement('canvas'), pinta = montarVidrio(taller, dibujo);
+      const taller = document.createElement('canvas'), pinta = montarVidrio(taller, dibujo, true);
       if (!pinta || !sigue()) return;
       const nuevos: HTMLCanvasElement[] = [];
       const niebla = esmerila(w, fin);
@@ -82,7 +82,7 @@ export function FondoLargo() {
       soltar = () => {};
       if (quieto()) { l.removeAttribute('data-listo'); return; }
       l.style.height = `${cabeza}px`;
-      const vidrio = montarVidrio(l, dibujo);
+      const vidrio = montarVidrio(l, dibujo, true);
       if (!vidrio) return;
       let [calidad, t] = [1, 0];
       const medir = () => {

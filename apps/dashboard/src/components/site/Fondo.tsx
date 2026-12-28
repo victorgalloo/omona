@@ -45,7 +45,7 @@ export function textos(lienzo: HTMLElement, raiz: Element, salvo?: string): Caja
  * El shader baja después del texto y se detiene fuera de la pantalla, al bajar, con el menú abierto y mientras un globo se mueve
  * (`latir.ts`). Con movimiento reducido se dibuja una vez y queda quieto.
  */
-export function Fondo({ hasta = 'cabeza', n: suya }: { hasta?: 'cabeza' | 'globo'; n?: number }) {
+export function Fondo({ hasta = 'cabeza', n: suya, claro }: { hasta?: 'cabeza' | 'globo'; n?: number; claro?: boolean }) {
   const ruta = usePathname() || '/';
   const n = suya ?? composicionDe(ruta);
   const lienzo = useRef<HTMLCanvasElement>(null);
@@ -56,7 +56,7 @@ export function Fondo({ hasta = 'cabeza', n: suya }: { hasta?: 'cabeza' | 'globo
     let soltar = () => {}, fuera = false;
     const montar = async () => {
       const { montarVidrio } = await import('./vidrioLiquido');
-      const vidrio = !fuera && montarVidrio(l, conAjuste(n, ruta));
+      const vidrio = !fuera && montarVidrio(l, conAjuste(n, ruta), claro);
       if (!vidrio) return;
       let [calidad, t, cita] = [1, 0, 0];
       const medir = () => { cita = 0; vidrio.medir(calidad, l.clientHeight, textos(l, raiz)); vidrio.pintar(SEGUNDO_FIJO + t); l.setAttribute('data-listo', ''); };
@@ -74,10 +74,11 @@ export function Fondo({ hasta = 'cabeza', n: suya }: { hasta?: 'cabeza' | 'globo
     const conPausa = typeof window.requestIdleCallback === 'function';
     const luego = conPausa ? window.requestIdleCallback(montar, { timeout: 2500 }) : window.setTimeout(montar, 400);
     return () => { fuera = true; if (conPausa) window.cancelIdleCallback(luego); else window.clearTimeout(luego); soltar(); };
-  }, [n, ruta]);
+  }, [n, ruta, claro]);
 
+  const fija = (forma: string) => `url(/portada/fondos/${claro ? 'claro-' : ''}${n}-${forma}.webp)`;
   return (
-    <div aria-hidden="true" data-fondo={n} data-hasta={hasta} className={s.fondo} style={{ '--ancho': `url(/portada/fondos/${n}-ancho.webp)`, '--alto': `url(/portada/fondos/${n}-alto.webp)` } as CSSProperties}>
+    <div aria-hidden="true" data-fondo={n} data-hasta={hasta} className={s.fondo} style={{ '--ancho': fija('ancho'), '--alto': fija('alto') } as CSSProperties}>
       <canvas ref={lienzo} />
     </div>
   );

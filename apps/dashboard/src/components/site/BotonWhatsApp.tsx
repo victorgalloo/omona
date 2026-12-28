@@ -10,7 +10,8 @@ import f from './Flotante.module.css';
 // Abre el chat con su número y un saludo que dice desde qué página llegan, la
 // misma práctica que recomienda el verificador de embudo. El número y el
 // destino viven en `lib/whatsapp.ts` (la portada los usa desde el servidor).
-// Es de vidrio, como el menú (Fer, 28-dic-2026): `Flotante.module.css`.
+// Es de vidrio, como el menú (Fer, 28-dic-2026): `Flotante.module.css`. Conserva la clase `fixed`: con
+// `a.fixed[data-evento=whatsapp]` lo esconden las páginas con mapa, globo o tabla.
 
 // El panel (login, inbox, leads…) queda fuera: ahí el botón estorba a quien
 // opera y ya existe su propio contacto de soporte.
@@ -37,8 +38,9 @@ export function BotonWhatsApp() {
       rel="noopener noreferrer"
       aria-label={rotulo}
       data-evento="whatsapp"
+      data-tema={/^\/blog(\/|$)/.test(pathname) ? 'blanco' : undefined} // el blog abre en blanco; luego lo dice `VidrioFlotante`
       ref={boton}
-      className={f.flotante}
+      className={`fixed ${f.flotante}`}
     >
       <VidrioFlotante de={boton} />
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">

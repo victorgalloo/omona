@@ -160,16 +160,14 @@ const CASO = /\/(casos|case-studies)\//;
 
 /**
  * `sinCaso`: sin las ligas al caso de cliente (páginas del curso, que no nombran empresas ni clientes).
- * `luz`: el vidrio de la página llega por detrás hasta el lema y ahí se funde a negro (`Lista.module.css`).
+ * `luz`: en una página blanca, el blanco y sus líneas llegan hasta el lema; de ahí un arco de luz azul lo lleva a negro, donde van las ligas.
  */
 export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBanda?: boolean; sinCaso?: boolean; luz?: boolean } = {}) {
-  return (
-    // Corrida 6 (12-dic-2026): el pie es una banda NEGRA a sangre en todo el sitio (blanco, negro y azul «brillantes»):
-    // toda página cierra con contraste duro. Dentro, todo en blanco (`.panel-noche`).
-    <footer className={`${luz ? `${s.pie} ` : ''}panel-noche pb-24 ${trasBanda ? 'pt-10' : 'mt-[var(--section-gap)] pt-4'}`}>
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-12">
+  const caja = 'mx-auto w-full max-w-[1280px] px-6 lg:px-12';
+  const lema = (
+    <>
         {/* El filo superior va dentro de la caja (no a sangre), como los demás filetes del pie. */}
-        <div data-lema={luz || undefined} className={`${luz ? `${s.lema} ` : ''}flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
+        <div data-lema={luz || undefined} className={`flex flex-col gap-3 pt-8 sm:flex-row sm:items-baseline sm:justify-between ${trasBanda ? '' : 'border-t border-linea'}`}>
           <a href="/" className="flex w-fit items-center gap-2 rounded-[3px]" aria-label="Omona — inicio">
             <Logo size={18} className="text-white" />
             <span className="text-body font-medium text-white">omona</span>
@@ -184,7 +182,10 @@ export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBa
             ])}
           </p>
         </div>
-
+    </>
+  );
+  const resto = (
+    <>
         {/* Raya blanca arriba y abajo; entre renglones, filete punteado. */}
         <div className="mt-6 border-y border-linea py-2">
           {GRUPOS.map((c) => (
@@ -234,6 +235,25 @@ export function HomeFooter({ trasBanda = false, sinCaso = false, luz }: { trasBa
             .
           </p>
         </div>
+    </>
+  );
+  if (luz) return (
+    <footer className="mt-[var(--section-gap)] pt-4">
+      <div className={caja}>{lema}</div>
+      <div data-tema="negro" className={s.noche}>
+        <div aria-hidden="true" data-arco="anochece" className={s.anochece} />
+        <div aria-hidden="true" className={s.orilla} />
+        <div className={caja}>{resto}</div>
+      </div>
+    </footer>
+  );
+  return (
+    // Corrida 6 (12-dic-2026): el pie es una banda NEGRA a sangre en todo el sitio (blanco, negro y azul «brillantes»):
+    // toda página cierra con contraste duro. Dentro, todo en blanco (`.panel-noche`).
+    <footer className={`panel-noche pb-24 ${trasBanda ? 'pt-10' : 'mt-[var(--section-gap)] pt-4'}`}>
+      <div className={caja}>
+        {lema}
+        {resto}
       </div>
     </footer>
   );

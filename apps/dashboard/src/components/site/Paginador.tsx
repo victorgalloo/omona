@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { pasos, rutaPagina } from '@/lib/paginas';
 import s from './Lista.module.css';
 
-/** «Anterior», los números y «Siguiente», en el vidrio del menú. Son ligas: sirve sin JavaScript. Llegan al inicio de la lista. */
+/** «Anterior», los números y «Siguiente», en el vidrio claro del menú. Son ligas: sirve sin JavaScript. Llegan al inicio de la lista. */
 export function Paginador({ actual, total }: { actual: number; total: number }) {
   if (total < 2) return null;
   const a = (n: number) => `${rutaPagina(n)}#ingenieria`;

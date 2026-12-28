@@ -7,6 +7,9 @@
  *
  * El material es uno solo; el dibujo es una `Composicion` (`lib/composiciones.ts`): por dónde pasa cada cinta, cuánto se curva y dónde
  * están los focos. Sin ella sale la de la portada.
+ *
+ * Con `claro` el mismo dibujo va sobre blanco (la lista y las notas del blog): el vidrio ya no suma luz, la tiñe. Cada cinta deja pasar el blanco
+ * con un degradado azul, lo junta en su filo y echa una sombra azul. Es otra compilación (`#define CLARO`): el negro no cambia.
  */
 import { PORTADA, type Composicion } from '@/lib/composiciones';
 
@@ -93,6 +96,37 @@ void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, vec4 g, float 
   paso *= 1. - m * (.42 + .45 * fres);
 }
 
+#ifdef CLARO
+const vec3 HONDO = vec3(.02, .25, 1.); // el azul de Omona diluido en blanco
+const vec3 FILO = vec3(.02, .06, .84); // y pleno, solo en el filo
+vec3 pasa = vec3(1.); // lo que llega del blanco de atrás, por color
+
+// La misma cinta, sobre blanco. f y g, como en capa.
+void capaClara(inout vec2 p, inout vec3 luz, vec4 f, vec4 g, float px) {
+  float u = dot(p, corre);
+  float a = u * 2.3 * g.y + f.z + T * .14, b = u * 4.7 * g.y - f.z * 1.7 - T * .11;
+  float c = f.x + f.y * (sin(a) + g.z * sin(b)) + g.w * u * u;
+  float pend = f.y * g.y * (2.3 * cos(a) + g.z * 4.7 * cos(b)) + 2. * g.w * u;
+  float largo = sqrt(1. + pend * pend), medio = f.w * (1. + .42 * sin(u * 2. + f.z * 2.3 - T * .12));
+  float s = (dot(p, cruza) - c) / largo / medio, d = (abs(s) - 1.) * medio, m = smoothstep(px, -px, d);
+  float vida = .5 + .5 * sin(u * 2.7 + f.z * 3.1 + T * .17), otra = .5 + .5 * sin(u * 2.2 - f.z * 1.9 - T * .14);
+  if (m < 1. && s > 0.) pasa *= mix(vec3(1.), mix(vec3(1.), HONDO, .15 + .24 * otra), (1. - m) * exp(-max(d, 0.) / (.030 + .035 * otra))); // su sombra
+  if (m <= 0.) return;
+  float w = s * .5 + .5; // 0 en la orilla de la luz, 1 en la de la sombra
+  // El cuerpo casi no tiñe donde le pega la luz y se carga hacia la otra orilla.
+  vec3 tono = mix(vec3(1.), HONDO, (.01 + .08 * otra) * smoothstep(0., .7, w) + (.12 + .36 * vida) * pow(w, 5.));
+  tono *= mix(vec3(1.), HONDO, .22 * exp(-w * medio / .010)); // la otra orilla, apenas dibujada
+  tono *= mix(vec3(1.), FILO, (.40 + .45 * vida) * smoothstep(3.2 * px + .0035, 0., (1. - w) * 2. * medio)); // el filo
+  float brillo = smoothstep(px * 1.5, -px * 1.5, abs(w - .74) * medio - medio * (.055 + .06 * vida)) * (.55 + .45 * vida); // la luz corrida, blanco pleno
+  luz += pasa * m * brillo;
+  pasa *= mix(vec3(1.), tono * (1. - brillo), m);
+  vec2 lado = (cruza - corre * pend) / largo;
+  float k = clamp(s, -.965, .965), h = sqrt(1. - k * k);
+  vec3 r = refract(vec3(0., 0., -1.), vec3(lado * k, h), 1. / 1.46);
+  p += step(.999, m) * r.xy / max(-r.z, .2) * (h * medio * 1.3 + .03);
+}
+#endif
+
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 
 // Detrás del texto blanco los brillos se atenúan: con .13 el blanco queda en 5:1 o más en todo momento.
@@ -121,8 +155,19 @@ void main() {
     float co = cos(g.x), si = sin(g.x);
     cruza = vec2(eje.x * co - eje.y * si, eje.x * si + eje.y * co);
     corre = vec2(-cruza.y, cruza.x);
+#ifdef CLARO
+    capaClara(p, luz, vec4(f.x * dot(esquina, abs(cruza)), f.yzw), g, px);
+#else
     capa(p, luz, paso, vec4(f.x * dot(esquina, abs(cruza)), f.yzw), g, px);
+#endif
   }
+#ifdef CLARO
+  // El blanco de la casa con los mismos focos, ahora como charcos de azul muy claro.
+  vec3 cl = luz + pasa * mix(vec3(.99, .995, 1.), vec3(.66, .79, 1.), min(1., fondo(p).b * 5.));
+  float tinta = dot(cl, vec3(.2126, .7152, .0722));
+  cl = mix(cl, vec3(1.), calma(q) * clamp((uTope - tinta) / max(1. - tinta, 1e-4), 0., 1.)); // detrás de la letra se aclara hasta el tope
+  gl_FragColor = vec4(pow(clamp(cl, 0., 1.), vec3(1. / 2.2)) + (azar(gl_FragCoord.xy) - .5) * .008, 1.);
+#else
   float baja = q.y / uVista.y, fin = uRes.y / uVista.y;
   if (uSigue > 0. && baja > .7) { // las que acompañan al anillo; se reparten en lo que mida la entrada, que en celular es mucho más larga
     float reparto = max(1., (fin - 1.) / 1.2), k = dot(esquina, eje);
@@ -142,6 +187,7 @@ void main() {
   c = pow(clamp(c, 0., 1.), vec3(1. / 2.2)) * mix(1., mix(.27, .92, pie), lejos);
   c += (azar(gl_FragCoord.xy) - .5) * .024;
   gl_FragColor = vec4(c, 1.);
+#endif
 }`;
 
 /** Caja de texto en pixeles de CSS, medida desde la esquina superior izquierda del lienzo. */
@@ -152,15 +198,17 @@ export type Tramo = { w: number; h: number; desde: number; escala: number; calma
 
 /** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
 const MAX_PIXELES = 1_050_000;
+/** Sobre blanco, lo más oscuro que puede quedar detrás de la letra (luminancia): la letra tenue pasa de 6:1. */
+const TOPE_CLARO = 0.66;
 /** El tamaño de `uZonas` en el shader. */
 const MAX_ZONAS = 18;
 
-export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PORTADA): Vidrio | null {
+export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PORTADA, claro = false): Vidrio | null {
   const gl = lienzo.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
   if (!gl) return null;
   const programa = gl.createProgram();
   if (!programa) return null;
-  for (const [tipo, fuente] of [[gl.VERTEX_SHADER, VERTICES], [gl.FRAGMENT_SHADER, FRAGMENTO]] as const) {
+  for (const [tipo, fuente] of [[gl.VERTEX_SHADER, VERTICES], [gl.FRAGMENT_SHADER, claro ? '#define CLARO\n' + FRAGMENTO : FRAGMENTO]] as const) {
     const s = gl.createShader(tipo);
     if (!s) return null;
     gl.shaderSource(s, fuente);
@@ -189,7 +237,7 @@ export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PO
   gl.uniform2f(en('uLuz'), lx * Math.cos(giro) - ly * Math.sin(giro), lx * Math.sin(giro) + ly * Math.cos(giro));
   gl.uniform1f(en('uLado'), dibujo.espejo ? -1 : 1);
   gl.uniform1f(en('uSigue'), dibujo.sigue ? 1 : 0);
-  gl.uniform1f(en('uTope'), dibujo.tope);
+  gl.uniform1f(en('uTope'), claro ? TOPE_CLARO : dibujo.tope);
   gl.uniform1f(en('uLargo'), dibujo.largo ? 1 : 0);
   const recta = ((dibujo.inclina ?? 0) * Math.PI) / 180;
   gl.uniform2f(en('uEje'), Math.sin(recta), dibujo.inclina ? Math.cos(recta) : 0);

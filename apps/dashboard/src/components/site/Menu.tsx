@@ -33,7 +33,8 @@ function abrirAncla(alLlegar?: boolean) {
  * pieza (`.vidrio`) que cambia de alto; las animaciones de la página se detienen mientras está abierto (`latir.ts`). Toma la tinta del
  * fondo que tiene detrás. El panel se arma en el navegador: en el HTML iba antes del titular y lo retrasaba. Sin JavaScript, el botón es
  * una liga a esas mismas páginas (el directorio de la portada; en inglés, el pie). `secciones`: las anclas de la página, si las lleva;
- * entonces las páginas a la vista son menos, para que quepan. `lang`: en inglés cambian los rótulos y las ligas, no la interfaz.
+ * entonces las páginas a la vista son menos, para que quepan. `lang`: en inglés cambian los rótulos y las ligas, no la interfaz. `tema`: el del
+ * fondo con el que abre la página, para antes de medir.
  */
 const SIN: Pagina[] = [];
 const TEXTOS = {
@@ -41,7 +42,7 @@ const TEXTOS = {
   // La portada es en español: sin JavaScript, el botón baja a las ligas en inglés del pie.
   en: { menu: 'Menu', cerrar: 'Close', secciones: 'Sections', principal: 'Main', vista: 'At a glance', todas: 'All pages', sinJs: '#in-english', directas: DIRECTAS_EN, grupos: GRUPOS_EN },
 };
-export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagina[]; lang?: 'es' | 'en' }) {
+export function Menu({ secciones: suyas = SIN, lang = 'es', tema = 'negro' }: { secciones?: Pagina[]; lang?: 'es' | 'en'; tema?: 'negro' | 'blanco' }) {
   const t = TEXTOS[lang];
   const directas = suyas.length ? t.directas.slice(2) : t.directas;
   const fichas = suyas.length ? [...suyas, ...t.directas.slice(1)] : t.directas;
@@ -153,7 +154,7 @@ export function Menu({ secciones: suyas = SIN, lang = 'es' }: { secciones?: Pagi
   return (
     <>
       <div aria-hidden="true" className={s.telon} data-abierto={abierto || undefined} onClick={() => setAbierto(false)} />
-      <header ref={barra} data-tema="negro" data-abierto={abierto || undefined} className={s.barra} onClick={(e) => { if ((e.target as Element).closest('a')) setAbierto(false); }}>
+      <header ref={barra} data-tema={tema} data-abierto={abierto || undefined} className={s.barra} onClick={(e) => { if ((e.target as Element).closest('a')) setAbierto(false); }}>
         {lente && <Lente id="lente" lente={lente} />}
         <div aria-hidden="true" className={s.vidrio} data-lente={(lente && !abierto) || undefined} />
         <div className={s.fila}>

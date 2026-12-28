@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useId, useState, type RefObject } from 'react';
 import { clarosDe } from './claros';
 import { doblaLuz, mapaDeLente } from './lente';
@@ -15,6 +16,7 @@ const ORILLA = 20;
  */
 export function VidrioFlotante({ de }: { de: RefObject<HTMLElement> }) {
   const id = 'lente' + useId().replace(/\W/g, '');
+  const ruta = usePathname();
   const [lente, setLente] = useState<MapaLente | null>(null);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function VidrioFlotante({ de }: { de: RefObject<HTMLElement> }) {
     addEventListener('scroll', alBajar, { passive: true });
     addEventListener('resize', medir);
     return () => { cancelAnimationFrame(cuadro); talla.disconnect(); removeEventListener('scroll', alBajar); removeEventListener('resize', medir); };
-  }, [de]);
+  }, [de, ruta]);
 
   return (
     <>

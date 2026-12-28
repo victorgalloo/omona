@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
@@ -16,6 +16,9 @@ import s from './Lista.module.css';
 const TITLE = 'Notas: Ciberseguridad e IA en EE. UU.';
 const DESC =
   'Guías de ciberseguridad para negocios latinos en EE. UU., prevención de fraude ACH/BEC, regla FTC, procesos comerciales e IA en AWS Bedrock.';
+
+/** El blog va en blanco y el negro queda para el pie (Victor, 28-dic-2026). */
+export const BLANCO: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
 
 export function metadatosLista(pagina: number): Metadata {
   const url = BASE + rutaPagina(pagina);
@@ -70,9 +73,9 @@ export function ListaBlog({ pagina }: { pagina: number }) {
     })),
   };
   return (
-    <div className="md min-h-screen bg-paper text-obsidian">
+    <div data-tema="blanco" className="md min-h-screen bg-paper text-obsidian">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <LandingNav hasta="lema" />
+      <LandingNav hasta="lema" claro />
       <main>
         <header className="pb-10 pt-16 sm:pt-24">
           <Wrap>

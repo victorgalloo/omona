@@ -12,10 +12,17 @@
 /* Lo que la barra fija ocupa arriba. */
 .aire { height: calc(68px + env(safe-area-inset-top)); }
 
+/* En una página blanca: lo que sube se va deshaciendo antes de asomarse, cortado, por encima de la barra. Arriba del todo no hace falta. */
+.orilla { position: sticky; z-index: 40; top: 0; height: 0; pointer-events: none; }
+.orilla::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(34px + env(safe-area-inset-top)); background: linear-gradient(var(--negro) 42%, transparent); }
+@supports (animation-timeline: scroll()) { .orilla { animation: sale linear both; animation-timeline: scroll(); animation-range: 0 48px; } }
+@keyframes sale { from { opacity: 0; } }
+@media print { .orilla { display: none; } }
+
 /* El de una lista larga (`FondoLargo`): baja por toda la página hasta el lema del pie. */
 .largo { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 /* La imagen fija se ancla arriba y se recorta abajo: estirada, las líneas se acostarían. */
-.largo::before { content: ''; position: absolute; inset: 0; background: url(/portada/fondos/lista-ancho.webp) top / 100% auto no-repeat; }
+.largo::before { content: ''; position: absolute; inset: 0; background: url(/portada/fondos/lista-ancho.webp) top / 100% auto no-repeat; opacity: 0.8; }
 .largo[data-listo]::before { opacity: 0; transition: opacity 0s 0.8s; }
 .tramos { position: absolute; inset: 0 0 auto; overflow: hidden; opacity: 0; transition: opacity 0.8s; }
 .largo[data-listo] .tramos { opacity: 1; }

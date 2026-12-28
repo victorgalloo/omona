@@ -1,3 +1,4 @@
+import { BLANCO } from '@/components/site/ListaBlog';
 import { NotaView, notaJsonLd } from '@/components/site/Blog';
 import { VolverArriba } from '@/components/site/VolverArriba';
 import { LandingNav } from '@/components/landing/LandingNav';
@@ -10,6 +11,7 @@ import type { Metadata } from 'next';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
+export const viewport = BLANCO;
 
 /**
  * Solo notas de ingeniería (data/notas). Las guías GEO de ventas se retiraron
@@ -54,13 +56,13 @@ export default function Page({ params }: { params: { slug: string } }) {
   const n = getNota(params.slug);
   if (!n) notFound();
   return (
-    <div className="md min-h-screen bg-paper text-obsidian" lang={n.lang === 'en' ? 'en' : undefined}>
+    <div data-tema="blanco" className="md min-h-screen bg-paper text-obsidian" lang={n.lang === 'en' ? 'en' : undefined}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: notaJsonLd(n) }} />
-      <LandingNav lang={n.lang} fondo={fondoDeNota(getNotas().map((x) => x.slug).reverse().indexOf(n.slug))} />
+      <LandingNav lang={n.lang} fondo={fondoDeNota(getNotas().map((x) => x.slug).reverse().indexOf(n.slug))} claro />
       <main>
         <NotaView n={n} />
       </main>
-      <HomeFooter />
+      <HomeFooter luz />
       <VolverArriba lang={n.lang} />
     </div>
   );

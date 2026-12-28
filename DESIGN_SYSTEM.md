@@ -82,7 +82,7 @@ las páginas). Una página nueva nace así:
    usa el de la portada. Uno nuevo se agrega a `COMPOSICIONES` y se revisa con `scripts/fondos.mjs hoja`.
 
 - El vidrio se funde a negro antes de media pantalla: notas, tablas y legales se leen sobre negro. Detrás de cada texto baja su brillo.
-  La lista del blog es la excepción (ver «Vidrio»).
+  El blog es la excepción (ver «El blog, en blanco»).
 - Las líneas van inclinadas, nunca acostadas: ningún tramo por debajo de 45°. Con `inclina` el ángulo no depende de la pantalla.
 - Un solo lienzo por página. Baja después del texto, se detiene fuera de pantalla y tiene imagen fija para quien no trae WebGL, JavaScript o
   pidió menos movimiento.
@@ -96,14 +96,27 @@ las páginas). Una página nueva nace así:
 - **Botones flotantes** (`Flotante.tsx`): píldora de 48 px abajo a la derecha. WhatsApp al pie y «Volver arriba» encima, a 12 px. Uno nuevo
   lleva `data-flotante`, para esconderse con el menú abierto. «Volver arriba» sale a las cinco pantallas; en la lista del blog, que no llega
   a cinco, al pasar la tercera nota (`tras`).
-- **Placa de nota** (`placa` en `Lista.module.css`): vidrio esmerilado casi transparente, filo de 1 px que no es parejo, radio 20 y margen
-  interior amplio. Orden: fecha, título grande en 400 y sin mayúsculas, descripción, etiquetas en la esquina. Toda la placa es la liga. Entre
-  placas, 40 px en compu y 28 en celular. El color es solo la luz azul de atrás.
-- La placa no desenfoca al bajar: `esmerilado.ts` hace una copia chica del fondo ya desenfocada y cada placa toma su pedazo.
-- **Fondo hasta el lema** (`<LandingNav hasta="lema" />` con `<HomeFooter luz />`): `FondoLargo` pinta una vez, por tramos, un solo dibujo que
-  baja por toda la página y se funde a negro después del lema. Solo se mueve el encabezado.
 - **Paginador** (`Paginador.tsx`, `lib/paginas.ts`): cinco notas por página; las dos primeras, las dos últimas, la actual y, en compu, sus
-  vecinas. Los números de las orillas no cambian de lugar. Son ligas: sirve sin JavaScript.
+  vecinas. Los números de las orillas no cambian de lugar. Son ligas: sirve sin JavaScript. Siempre va sobre blanco, así que compone además `claro`.
+
+### El blog, en blanco (Victor, 28-dic-2026)
+
+En `/blog`, `/blog/pagina/N` y `/blog/<nota>` el blanco es el principal y el negro queda para el pie. Las demás páginas siguen en negro.
+
+- **Cómo se pide:** `data-tema="blanco"` en la raíz `.md`, `<LandingNav claro />`, `<HomeFooter luz />` y `viewport = BLANCO`. Los colores son los del
+  tema blanco que ya existía; no hay otra paleta.
+- **Líneas:** el mismo dibujo y el mismo shader con `claro`: el vidrio ya no suma luz, tiñe el blanco. Filo azul Omona, sombra azul y una banda de
+  blanco pleno; nada gris. Detrás de la letra se aclara solo (`TOPE_CLARO`). Sus imágenes fijas son `claro-N` (`scripts/fondos.mjs claras`).
+- **Fondo de la lista** (`hasta="lema"`): `FondoLargo` pinta una vez, por tramos, un dibujo que baja por toda la página hasta el lema. Solo se mueve el
+  encabezado; al bajar no se dibuja nada.
+- **Placa de nota** (`placa` en `Lista.module.css`): vidrio esmerilado. La línea se ve nítida afuera y hecha mancha adentro (`esmerilado.ts` le da su
+  pedazo ya desenfocado, así que el navegador no desenfoca al bajar). La separan del fondo un filo azul de 1 px que no es parejo, un grueso blanco por
+  dentro y una sombra azul muy leve. Radio 20. Orden: fecha, título grande en 400 y sin mayúsculas, descripción, etiquetas. Toda la placa es la liga.
+  Entre placas, 40 px en compu y 28 en celular.
+- **Lo que flota no tapa letra:** en celular la placa reserva su orilla derecha y las etiquetas van a la izquierda; en compu la columna termina antes.
+- **El pie:** el lema va con letra negra sobre blanco completo. Debajo, el arco de luz de la portada (blanco, azul, negro) y las ligas sobre negro.
+- **Arriba de la barra** no asoma texto cortado: `.orilla` lo deshace en blanco, y en el pie, en negro.
+- **Diagramas:** los SVG de las notas son negros con letra estrella y aquí se voltean con un filtro. Uno con color propio no debe usarlo. Los QR no se voltean.
 
 ## 5. Movimiento
 
