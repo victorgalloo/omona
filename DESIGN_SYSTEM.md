@@ -106,7 +106,11 @@ En `/blog`, `/blog/pagina/N` y `/blog/<nota>` el blanco es el principal y el neg
 - **Cómo se pide:** `data-tema="blanco"` en la raíz `.md`, `<LandingNav claro />`, `<HomeFooter luz />` y `viewport = BLANCO`. Los colores son los del
   tema blanco que ya existía; no hay otra paleta.
 - **Líneas:** el mismo dibujo y el mismo shader con `claro`: el vidrio ya no suma luz, tiñe el blanco. Filo azul Omona, sombra azul y una banda de
-  blanco pleno; nada gris. Detrás de la letra se aclara solo (`TOPE_CLARO`). Sus imágenes fijas son `claro-N` (`scripts/fondos.mjs claras`).
+  blanco pleno; nada gris. Detrás de la letra se aclara solo (`TOPE_CLARO`). Van
+  **muy sutiles** (Victor: «que sea mucho más sutil»): primero se lee la letra y las líneas se descubren después. Tope: 1.25:1 contra el blanco en
+  cualquier punto y 1.08:1 detrás de letra. Se gradúan con `LINEA`, `CUERPO`, `CHARCO`, `DETRAS` y `PISO` en `vidrioLiquido.ts`; la mancha de las
+  placas, con `VIVA` y `PISO` en `esmerilado.ts`. Si se suben unas, se miden otra vez.
+  Sus imágenes fijas son `claro-N` (`scripts/fondos.mjs claras`).
 - **Fondo de la lista** (`hasta="lema"`): `FondoLargo` pinta una vez, por tramos, un dibujo que baja por toda la página hasta el lema y queda quieto. Medido
   al bajar: ni un lienzo vivo en el encabezado ni un `backdrop-filter` en el paginador; los dos trababan la página.
 - **Placa de nota** (`placa` en `Lista.module.css`): vidrio esmerilado. La línea se ve nítida afuera y hecha mancha adentro (`esmerilado.ts` le da su

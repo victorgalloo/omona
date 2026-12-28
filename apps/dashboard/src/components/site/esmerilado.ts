@@ -7,11 +7,11 @@
 /** Una copia chica: cada pixel vale por estos de la página. */
 const CHICO = 8;
 /** Cuánto se aviva la mancha: desenfocado, un filo delgado casi desaparece. */
-const VIVA = 2.1;
+const VIVA = 1.9;
 /** Los filos azules juntos tiran a lila; el vidrio los deja en azul. */
 const TINTE = [1, 0.91, 0.5];
-/** Lo más oscura que puede quedar una mancha (luminancia): la letra tenue pasa de 5:1. */
-const PISO = 0.56;
+/** Lo más oscura que puede quedar una mancha (luminancia): una mancha azul muy tenue, nunca más que las líneas de afuera. */
+const PISO = 0.84;
 
 /** El grano del esmeril; de paso quita los escalones de un degradado tan oscuro. */
 let grano: HTMLCanvasElement | null = null;

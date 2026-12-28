@@ -98,6 +98,12 @@ void capa(inout vec2 p, inout vec3 luz, inout float paso, vec4 f, vec4 g, float 
 #ifdef CLARO
 const vec3 HONDO = vec3(.02, .25, 1.); // el azul de Omona diluido en blanco
 const vec3 FILO = vec3(.02, .06, .84); // y pleno, solo en el filo
+// Sobre blanco las líneas acompañan: primero se lee la letra (Victor, 28-dic-2026). Cuánto pesa cada cosa, de 0 a 1.
+const float LINEA = .17; // el filo
+const float CUERPO = .24; // el cuerpo de la cinta y su sombra
+const float CHARCO = .30; // los charcos de azul del fondo
+const float DETRAS = .30; // lo que queda de todo eso detrás de la letra
+const float PISO = .81; // lo más oscuro en cualquier punto (luminancia): 1.22:1 contra el blanco
 vec3 pasa = vec3(1.); // lo que llega del blanco de atrás, por color
 
 // La misma cinta, sobre blanco. f y g, como en capa.
@@ -109,13 +115,13 @@ void capaClara(inout vec2 p, inout vec3 luz, vec4 f, vec4 g, float px) {
   float largo = sqrt(1. + pend * pend), medio = f.w * (1. + .42 * sin(u * 2. + f.z * 2.3 - T * .12));
   float s = (dot(p, cruza) - c) / largo / medio, d = (abs(s) - 1.) * medio, m = smoothstep(px, -px, d);
   float vida = .5 + .5 * sin(u * 2.7 + f.z * 3.1 + T * .17), otra = .5 + .5 * sin(u * 2.2 - f.z * 1.9 - T * .14);
-  if (m < 1. && s > 0.) pasa *= mix(vec3(1.), mix(vec3(1.), HONDO, .15 + .24 * otra), (1. - m) * exp(-max(d, 0.) / (.030 + .035 * otra))); // su sombra
+  if (m < 1. && s > 0.) pasa *= mix(vec3(1.), mix(vec3(1.), HONDO, CUERPO * (.15 + .24 * otra)), (1. - m) * exp(-max(d, 0.) / (.030 + .035 * otra))); // su sombra
   if (m <= 0.) return;
   float w = clamp(s * .5 + .5, 0., 1.); // 0 en la orilla de la luz, 1 en la de la sombra
   // El cuerpo casi no tiñe donde le pega la luz y se carga hacia la otra orilla.
-  vec3 tono = mix(vec3(1.), HONDO, (.01 + .08 * otra) * smoothstep(0., .7, w) + (.12 + .36 * vida) * pow(w, 5.));
-  tono *= mix(vec3(1.), HONDO, .22 * exp(-w * medio / .010)); // la otra orilla, apenas dibujada
-  tono *= mix(vec3(1.), FILO, (.40 + .45 * vida) * smoothstep(3.2 * px + .0035, 0., (1. - w) * 2. * medio)); // el filo
+  vec3 tono = mix(vec3(1.), HONDO, CUERPO * ((.01 + .08 * otra) * smoothstep(0., .7, w) + (.12 + .36 * vida) * pow(w, 5.)));
+  tono *= mix(vec3(1.), HONDO, LINEA * .22 * exp(-w * medio / .010)); // la otra orilla, apenas dibujada
+  tono *= mix(vec3(1.), FILO, LINEA * (.40 + .45 * vida) * smoothstep(4.5 * px + .006, 0., (1. - w) * 2. * medio)); // el filo
   float brillo = smoothstep(px * 1.5, -px * 1.5, abs(w - .74) * medio - medio * (.055 + .06 * vida)) * (.55 + .45 * vida); // la luz corrida, blanco pleno
   luz += pasa * m * brillo;
   pasa *= mix(vec3(1.), tono * (1. - brillo), m);
@@ -162,9 +168,11 @@ void main() {
   }
 #ifdef CLARO
   // El blanco de la casa con los mismos focos, ahora como charcos de azul muy claro.
-  vec3 cl = luz + pasa * mix(vec3(.99, .995, 1.), vec3(.66, .79, 1.), min(1., fondo(p).b * 5.));
+  vec3 cl = luz + pasa * mix(vec3(.99, .995, 1.), vec3(.66, .79, 1.), CHARCO * min(1., fondo(p).b * 5.));
+  float letra = calma(q), tope = mix(PISO, uTope, letra);
+  cl = mix(vec3(1.), cl, mix(1., DETRAS, letra));
   float tinta = dot(cl, vec3(.2126, .7152, .0722));
-  cl = mix(cl, vec3(1.), calma(q) * clamp((uTope - tinta) / max(1. - tinta, 1e-4), 0., 1.)); // detrás de la letra se aclara hasta el tope
+  cl = mix(cl, vec3(1.), clamp((tope - tinta) / max(1. - tinta, 1e-4), 0., 1.));
   gl_FragColor = vec4(pow(clamp(cl, 0., 1.), vec3(1. / 2.2)) + (azar(gl_FragCoord.xy) - .5) * .008, 1.);
 #else
   float baja = q.y / uVista.y, fin = uRes.y / uVista.y;
@@ -197,8 +205,8 @@ export type Tramo = { w: number; h: number; desde: number; escala: number };
 
 /** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
 const MAX_PIXELES = 1_050_000;
-/** Sobre blanco, lo más oscuro que puede quedar detrás de la letra (luminancia): la letra tenue pasa de 6:1. */
-const TOPE_CLARO = 0.66;
+/** Sobre blanco, lo más oscuro que puede quedar detrás de la letra (luminancia): 1.07:1 contra el blanco, casi nada. */
+const TOPE_CLARO = 0.93;
 /** El tamaño de `uZonas` en el shader. */
 const MAX_ZONAS = 18;
 
