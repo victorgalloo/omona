@@ -1,35 +1,44 @@
-# Omona: sistema de diseño «Base negra»
+# Omona: sistema de diseño «Blanco principal, negro secundario»
 
-> Fuente de verdad del sitio público (omona.tech) desde el 23-dic-2026, por orden de Victor. Reemplaza a «Trama» y a
-> los estilos por sección. El panel privado hereda los tokens por alias. Los sistemas anteriores están en el historial.
+> Fuente de verdad del sitio público (omona.tech). Desde el 28-dic-2026, por orden de Victor, el blanco es el fondo principal y el negro,
+> el secundario. Es la «Base negra» del 23-dic traducida: mismos tamaños, letra, pesos, espacios, líneas, menú y botones; solo cambió el
+> color. El panel privado se quedó en negro. Los sistemas anteriores están en el historial.
 
-Negro en toda página, una imagen a sangre que manda en cada sección, y el texto directo encima, a la izquierda. Una sola
+Blanco en toda página, una imagen o un vidrio a sangre que manda en cada sección, y el texto directo encima, a la izquierda. Una sola
 letra. Contornos de 1 px. Ningún color de acento.
 
 ## 1. Color
 
-| Token | Valor | Uso | Contraste sobre negro |
-|---|---|---|---|
-| `--negro` | `#000000` | fondo de toda página y sección | — |
-| `--estrella` | `#f0f0fa` | texto, íconos, contorno principal | 18.5 |
-| `--tenue` | `#b4b4c0` | texto secundario, metadatos | 10.2 |
-| `--control` | `#8a8a94` | contorno de campos y botones secundarios | 6.1 |
-| `--linea` | `#545457` | filetes y contornos de panel; **nunca texto** | — |
-| `--velo` | estrella al 10 % | único relleno: al pasar el cursor o elegir | — |
+Los nombres dicen el papel que cumplen, no el color: `--negro` es el fondo y `--estrella`, la tinta. El tema cambia los valores.
+
+| Token | Blanco (`:root`) | Negro (`data-tema="negro"`) | Uso | Contraste, blanco / negro |
+|---|---|---|---|---|
+| `--negro` | `#ffffff` | `#000000` | fondo de toda página y sección | — |
+| `--estrella` | `#0a0a0f` | `#f0f0fa` | texto, íconos, contorno principal | 19.7 / 18.5 |
+| `--tenue` | `#3e4251` | `#b4b4c0` | texto secundario, metadatos | 9.9 / 10.2 |
+| `--control` | `#636b80` | `#8a8a94` | contorno de campos y botones secundarios | 5.4 / 6.1 |
+| `--linea` | `#aeb7cc` | `#545457` | filetes y contornos de panel; **nunca texto** | — |
+| `--velo` | tinta al 6 % | estrella al 10 % | único relleno: al pasar el cursor o elegir | — |
+| `--elegido` | `#e6ebf8` | `#23232c` | el renglón elegido de una lista que tapa lo de atrás | — |
 
 - El azul `#1414E6` vive solo como luz **dentro** de una imagen (el vidrio de la entrada). Nunca en letra, línea,
   botón ni fondo.
-- Los nombres viejos (`paper`, `obsidian`, `electrico`, `banda`…) son alias: como texto valen estrella y como fondo,
-  negro (`tailwind.config.ts`, `backgroundColor`). No los uses en código nuevo.
+- Los nombres viejos (`paper`, `obsidian`, `electrico`, `banda`…) son alias: como texto valen la tinta del tema y como
+  fondo, su fondo; también `text-white` y `bg-black` (`tailwind.config.ts`, `backgroundColor`). No los uses en código nuevo.
 - El estado lo dice el texto (`.pildora`), no un color.
 
-### Tema blanco
+### Cuándo va cada uno
 
-La portada alterna bloques negros y blancos (`RITMO` en `app/page.tsx`; `Ritmo.tsx`). `data-tema='blanco'` cambia los mismos
-nombres: `--negro` es el fondo (`#ffffff`) y `--estrella`, la tinta (`#0a0a0f`). El fondo es esmalte (`esmalte-*.webp`)
-y el cambio de tema es luz: negro, azul, blanco, nunca gris. Ninguno de los dos lleva código: el arco es un degradado (`.arco`). **Ningún
-fondo se pinta según el scroll**, sin escenas fijas ni `backdrop-filter` grandes: traban la página en celular (solo lo llevan las piezas chicas de vidrio, ver «Vidrio»). Los lienzos se detienen
-mientras la página se mueve. Las fotos usan su versión clara (`CLARA` en `TresGenios.tsx`).
+- **Blanco, siempre que no se diga otra cosa.** Una página nueva no pide nada: `:root` ya es blanco y `Encabezado`, `Menu`, `HomeFooter` y WhatsApp también.
+- **Negro, como bloque:** el pie de todas las páginas, las imágenes que son de noche (la Tierra, el globo, un mapa con luces) y uno o dos
+  acentos en una página larga. Se pide con `data-tema="negro"` en el bloque, de orilla a orilla, y todo lo de adentro (botones, campos, alias)
+  toma su tinta. El menú y los botones flotantes cambian solos al pasar por ahí (`claros.ts`).
+- **Una imagen de noche no se aclara ni se invierte:** o tiene su versión de día (`CLARA` en `TresGenios.tsx`) o va en un bloque negro.
+- **El paso de uno a otro es luz:** blanco, azul, negro; nunca gris. Es un degradado (`.arco`), sin código. **Ningún fondo se pinta según el
+  scroll**, sin escenas fijas ni `backdrop-filter` grandes: traban la página en celular (solo lo llevan las piezas chicas de vidrio, ver
+  «Vidrio»). Los lienzos se detienen mientras la página se mueve.
+- **Nada de color fijo en el código:** ni `#000`, ni `#f0f0fa`, ni `mix-blend-mode` para borrar un fondo. En un lienzo se lee la variable.
+- **Panel privado:** negro completo. `Privado` (`lib/privado.tsx`) pone `data-pagina="negro"`, que tiñe también la ventana y los avisos.
 
 ## 2. Letra
 
@@ -53,7 +62,8 @@ Nada de tracking negativo ni de pesos intermedios.
 - **Panel**: contorno de 1 px, sin fondo. Un solo contorno: lo de adentro se separa con aire o con un filete.
 - Sin sombras, brillos ni degradados de interfaz, salvo en las piezas de vidrio («Vidrio»). El único degradado es el que pierde una foto en el negro.
 - Ancho útil 1392 px con margen `--margen-web`; entre secciones, `--section-gap`.
-- Demostraciones de producto (tablas, llamada, mapa): líneas de 1 px sobre negro, sin caja de color.
+- Demostraciones de producto (tablas, llamada, mapa): líneas de 1 px sobre el fondo de la página, sin caja de color.
+- Mapa por municipio: cinco azules, y sobre blanco lo que más tiene es lo más oscuro.
 
 ## 4. Imagen
 
@@ -81,8 +91,9 @@ las páginas). Una página nueva nace así:
    notas del blog lo reciben solas (`fondoDeNota`). El dibujo cambia de líneas, inicios y finales, nunca de material ni de color, y no se
    usa el de la portada. Uno nuevo se agrega a `COMPOSICIONES` y se revisa con `scripts/fondos.mjs hoja`.
 
-- El vidrio se funde a negro antes de media pantalla: notas, tablas y legales se leen sobre negro. Detrás de cada texto baja su brillo.
-  El blog es la excepción (ver «El blog, en blanco»).
+- El vidrio se funde con el blanco antes de media pantalla: notas, tablas y legales se leen sobre blanco limpio. Detrás de cada texto se aclara
+  solo (`TOPE_CLARO`).
+- Las líneas van muy sutiles: primero se lee la letra (ver «Líneas» en «El blog»).
 - Las líneas van inclinadas, nunca acostadas: ningún tramo por debajo de 45°. Con `inclina` el ángulo no depende de la pantalla.
 - Un solo lienzo por página. Baja después del texto, se detiene fuera de pantalla y tiene imagen fija para quien no trae WebGL, JavaScript o
   pidió menos movimiento.
@@ -99,12 +110,10 @@ las páginas). Una página nueva nace así:
 - **Paginador** (`Paginador.tsx`, `lib/paginas.ts`): cinco notas por página; las dos primeras, las dos últimas, la actual y, en compu, sus
   vecinas. Los números de las orillas no cambian de lugar. Son ligas: sirve sin JavaScript. Siempre va sobre blanco, así que compone además `claro`.
 
-### El blog, en blanco (Victor, 28-dic-2026)
+### El blog (Victor, 28-dic-2026)
 
-En `/blog`, `/blog/pagina/N` y `/blog/<nota>` el blanco es el principal y el negro queda para el pie. Las demás páginas siguen en negro.
+Fue el primero en blanco; de aquí salieron el vidrio claro y el pie de todo el sitio.
 
-- **Cómo se pide:** `data-tema="blanco"` en la raíz `.md`, `<LandingNav claro />`, `<HomeFooter luz />` y `viewport = BLANCO`. Los colores son los del
-  tema blanco que ya existía; no hay otra paleta.
 - **Líneas:** el mismo dibujo y el mismo shader con `claro`: el vidrio ya no suma luz, tiñe el blanco. Filo azul Omona, sombra azul y una banda de
   blanco pleno; nada gris. Detrás de la letra se aclara solo (`TOPE_CLARO`). Van
   **muy sutiles** (Victor: «que sea mucho más sutil»): primero se lee la letra y las líneas se descubren después. Tope: 1.25:1 contra el blanco en
@@ -130,5 +139,5 @@ queda quieto y completo.
 
 ## 6. Antes de publicar
 
-Contraste AA medido contra el píxel real de la foto, a 1440 y 390; sin desborde horizontal; letra solo D-DIN; nada
+Contraste AA medido contra el píxel real que hay detrás, a 1440 y 390: con letra oscura, contra lo más oscuro. Ningún logo ni dibujo invisible; sin desborde horizontal; letra solo D-DIN; nada
 menor a 14 px; ningún azul en la interfaz.
