@@ -35,7 +35,7 @@ for (const [n, w, h] of [['ancho', 1440, 900], ['alto', 390, 844]]) {
 if (!claras && (!solo || solo.includes('lista'))) for (const [n, w, h, vista] of [['ancho', 1440, 3700, 900], ['alto', 390, 5200, 844]]) {
   const url = await p.evaluate(([w, h, vista, t, fijas]) => {
     const l = document.createElement('canvas'), v = V.montarVidrio(l, V.LISTA, true);
-    v.medir(1, vista, [], { w, h, desde: 0, escala: 1, calma: [0, 1] }); v.pintar(t);
+    v.medir(1, vista, [], { w, h, desde: 0, escala: 1 }); v.pintar(t);
     return l.toDataURL(fijas ? 'image/webp' : 'image/png', 0.5);
   }, [w, h, vista, Number(segundo), fijas]);
   fs.writeFileSync(`${a}/lista-${n}.${fijas ? 'webp' : 'png'}`, Buffer.from(url.split(',')[1], 'base64'));

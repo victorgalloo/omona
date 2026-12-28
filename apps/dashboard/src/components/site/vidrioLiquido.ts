@@ -31,7 +31,6 @@ uniform float uSigue; // 1: la entrada sigue más abajo de la primera pantalla, 
 uniform vec2 uEje; // a lo ancho de las cintas, si su inclinación no depende de la proporción de la pantalla; 0 = la diagonal
 uniform float uLargo; // 1: las cintas bajan por una página entera, serpenteando
 uniform float uDesde; // pixeles que hay arriba de este lienzo: una página larga se pinta por tramos
-uniform vec2 uCalma; // en una página larga: hasta dónde se mueve y desde dónde queda quieta, en pixeles del dibujo
 
 const vec3 AZUL = vec3(.0070, .0070, .791); // #1414E6 en luz lineal
 
@@ -146,7 +145,7 @@ void main() {
   esquina = .5 * uVista / lado;
   p.x *= uLado;
   vec2 eje = uEje.x > 0. ? uEje : normalize(esquina.yx + .3);
-  T = uLargo > 0. ? 14. + (uT - 14.) * smoothstep(uCalma.y, uCalma.x, q.y) : uT;
+  T = uT;
   float px = 1. / lado, paso = 1.;
   vec3 luz = vec3(0.);
   for (int i = 0; i < 5; i++) {
@@ -193,8 +192,8 @@ void main() {
 /** Caja de texto en pixeles de CSS, medida desde la esquina superior izquierda del lienzo. */
 export type Caja = [x0: number, y0: number, x1: number, y1: number];
 export type Vidrio = { pintar: (segundos: number) => void; /** `vista`: alto de la primera pantalla, en pixeles de CSS. */ medir: (calidad: number, vista: number, zonas: Caja[], tramo?: Tramo) => void };
-/** Un pedazo de una página larga, en pixeles de CSS: lo que mide, cuánto hay arriba, pixeles por pixel y la franja donde el dibujo se aquieta. */
-export type Tramo = { w: number; h: number; desde: number; escala: number; calma: [hasta: number, quieto: number] };
+/** Un pedazo de una página larga, en pixeles de CSS: lo que mide, cuánto hay arriba y pixeles por pixel. */
+export type Tramo = { w: number; h: number; desde: number; escala: number };
 
 /** Presupuesto de pixeles: el canto se ve nítido y un celular no dibuja más de lo que muestra. */
 const MAX_PIXELES = 1_050_000;
@@ -241,7 +240,7 @@ export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PO
   gl.uniform1f(en('uLargo'), dibujo.largo ? 1 : 0);
   const recta = ((dibujo.inclina ?? 0) * Math.PI) / 180;
   gl.uniform2f(en('uEje'), Math.sin(recta), dibujo.inclina ? Math.cos(recta) : 0);
-  const [uDesde, uCalma] = [en('uDesde'), en('uCalma')];
+  const uDesde = en('uDesde');
 
   return {
     medir: (calidad, vista, zonas, tramo) => {
@@ -253,7 +252,6 @@ export function montarVidrio(lienzo: HTMLCanvasElement, dibujo: Composicion = PO
       gl.viewport(0, 0, an, al);
       gl.uniform2f(uRes, an, al); gl.uniform2f(uVista, an, vista * escala);
       gl.uniform1f(uDesde, (tramo?.desde ?? 0) * escala);
-      if (tramo) gl.uniform2f(uCalma, tramo.calma[0] * escala, tramo.calma[1] * escala);
       const datos = new Float32Array(MAX_ZONAS * 4);
       zonas.slice(0, MAX_ZONAS).forEach((z, i) => datos.set(z.map((n) => n * escala), i * 4));
       gl.uniform4fv(uZonas, datos);

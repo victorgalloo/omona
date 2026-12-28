@@ -107,10 +107,10 @@ En `/blog`, `/blog/pagina/N` y `/blog/<nota>` el blanco es el principal y el neg
   tema blanco que ya existía; no hay otra paleta.
 - **Líneas:** el mismo dibujo y el mismo shader con `claro`: el vidrio ya no suma luz, tiñe el blanco. Filo azul Omona, sombra azul y una banda de
   blanco pleno; nada gris. Detrás de la letra se aclara solo (`TOPE_CLARO`). Sus imágenes fijas son `claro-N` (`scripts/fondos.mjs claras`).
-- **Fondo de la lista** (`hasta="lema"`): `FondoLargo` pinta una vez, por tramos, un dibujo que baja por toda la página hasta el lema. Solo se mueve el
-  encabezado; al bajar no se dibuja nada.
+- **Fondo de la lista** (`hasta="lema"`): `FondoLargo` pinta una vez, por tramos, un dibujo que baja por toda la página hasta el lema y queda quieto. Medido
+  al bajar: ni un lienzo vivo en el encabezado ni un `backdrop-filter` en el paginador; los dos trababan la página.
 - **Placa de nota** (`placa` en `Lista.module.css`): vidrio esmerilado. La línea se ve nítida afuera y hecha mancha adentro (`esmerilado.ts` le da su
-  pedazo ya desenfocado, así que el navegador no desenfoca al bajar). La separan del fondo un filo azul de 1 px que no es parejo, un grueso blanco por
+  pedazo ya desenfocado, igual que al paginador, así que el navegador no desenfoca al bajar). La separan del fondo un filo azul de 1 px que no es parejo, un grueso blanco por
   dentro y una sombra azul muy leve. Radio 20. Orden: fecha, título grande en 400 y sin mayúsculas, descripción, etiquetas. Toda la placa es la liga.
   Entre placas, 40 px en compu y 28 en celular.
 - **Lo que flota no tapa letra:** en celular la placa reserva su orilla derecha y las etiquetas van a la izquierda; en compu la columna termina antes.

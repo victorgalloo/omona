@@ -5,15 +5,14 @@ import { useEffect, useRef } from 'react';
 import { conAjuste, LISTA } from '@/lib/composiciones';
 import { esmerila } from './esmerilado';
 import { textos } from './Fondo';
-import { latir, quieto } from './latir';
 import s from './Fondo.module.css';
 
-/** El segundo de las imágenes fijas (`scripts/fondos.mjs`) y en el que el dibujo queda quieto debajo del encabezado. */
+/** El segundo de las imágenes fijas (`scripts/fondos.mjs`). */
 const SEGUNDO_FIJO = 14;
 /** Alto de cada tramo, en pixeles de CSS. */
 const TRAMO = 720;
-/** Pixeles de todos los tramos juntos: unos 20 MB de memoria, sin importar lo larga que sea la página. */
-const MAX_PIXELES = 5_000_000;
+/** Pixeles de todos los tramos juntos: unos 24 MB de memoria, sin importar lo larga que sea la página. */
+const MAX_PIXELES = 6_000_000;
 /** Lo que las líneas siguen después del lema, ya debajo del arco que las funde (`Lista.module.css`). */
 const FUNDIDO = 160;
 
@@ -21,21 +20,20 @@ const espera = () => new Promise<void>((r) => { if (typeof window.requestIdleCal
 
 /**
  * El fondo blanco de una lista larga: un solo dibujo (`LISTA`) que baja desde el encabezado, pasa detrás de las notas y termina en el lema del pie.
- * Se pinta una vez, por tramos, y queda quieto: al bajar no se dibuja nada. Solo el encabezado se mueve. Cada placa de vidrio
- * (`[data-placa]`) recibe su pedazo ya desenfocado, así que el celular tampoco desenfoca al bajar. Sin WebGL queda la imagen fija y el
+ * Se pinta una vez, por tramos, y queda quieto: al bajar no se dibuja nada. Cada placa de vidrio y cada pieza del paginador
+ * (`[data-placa]`, `[data-copia]`) recibe su pedazo ya desenfocado, así que el equipo tampoco desenfoca al bajar. Sin WebGL queda la imagen fija y el
  * desenfoque lo pone el navegador.
  */
 export function FondoLargo() {
   const ruta = usePathname() || '/';
   const caja = useRef<HTMLDivElement>(null);
   const tramos = useRef<HTMLDivElement>(null);
-  const vivo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const [c, hueco, l] = [caja.current, tramos.current, vivo.current], md = c?.closest('.md'), lema = md?.querySelector('[data-lema]'), main = md?.querySelector('main');
-    if (!c || !hueco || !l || !md || !main || !lema) return;
-    const placas = [...md.querySelectorAll<HTMLElement>('[data-placa]')];
-    let [vuelta, medida, cita] = [0, '', 0], soltar = () => {};
+    const [c, hueco] = [caja.current, tramos.current], md = c?.closest('.md'), lema = md?.querySelector('[data-lema]'), main = md?.querySelector('main');
+    if (!c || !hueco || !md || !main || !lema) return;
+    const placas = [...md.querySelectorAll<HTMLElement>('[data-placa],[data-copia]')];
+    let [vuelta, medida, cita] = [0, '', 0];
     const dibujo = conAjuste(LISTA, ruta);
 
     const armar = async () => {
@@ -45,7 +43,6 @@ export function FondoLargo() {
       const fin = Math.ceil(lema.getBoundingClientRect().bottom - o + FUNDIDO), n = Math.ceil(fin / TRAMO);
       const zonas = [...textos(c, main, '[data-placa],[data-vidrio]'), ...textos(c, lema)];
       const cajas = placas.map((p) => { const r = p.getBoundingClientRect(); return { p, x: r.left, y: r.top - o, w: r.width, h: r.height }; });
-      const cabeza = Math.round(cajas[0]?.y ?? vista), calma: [number, number] = [cabeza * 0.45, cabeza - 24];
       // Un número entero de pixeles por tramo: si no, se vería la costura.
       const escala = Math.max(1, Math.floor(TRAMO * Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELES / (w * n * TRAMO))))) / TRAMO;
 
@@ -57,7 +54,7 @@ export function FondoLargo() {
         await espera();
         if (!sigue()) return;
         const t = document.createElement('canvas');
-        pinta.medir(1, vista, zonas, { w, h: TRAMO, desde: i * TRAMO, escala, calma });
+        pinta.medir(1, vista, zonas, { w, h: TRAMO, desde: i * TRAMO, escala });
         pinta.pintar(SEGUNDO_FIJO);
         [t.width, t.height] = [taller.width, taller.height];
         t.getContext('2d', { alpha: false })?.drawImage(taller, 0, 0);
@@ -76,26 +73,6 @@ export function FondoLargo() {
         if (copia && niebla?.placa(copia, x.x, x.y, x.w, x.h)) x.p.setAttribute('data-lista', '');
       }
       c.setAttribute('data-listo', '');
-
-      // El encabezado, encima de su tramo quieto: arranca en el mismo cuadro y se calma antes de la primera nota.
-      soltar();
-      soltar = () => {};
-      if (quieto()) { l.removeAttribute('data-listo'); return; }
-      l.style.height = `${cabeza}px`;
-      const vidrio = montarVidrio(l, dibujo, true);
-      if (!vidrio) return;
-      let [calidad, t] = [1, 0];
-      const medir = () => {
-        const e = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1_000_000 / (w * cabeza))) * calidad;
-        vidrio.medir(1, vista, zonas, { w, h: cabeza, desde: 0, escala: e, calma });
-        vidrio.pintar(SEGUNDO_FIJO + t);
-      };
-      medir();
-      l.setAttribute('data-listo', '');
-      const parar = latir(l, (x) => { t = x; vidrio.pintar(SEGUNDO_FIJO + t); }, () => { if (calidad > 0.5) { calidad *= 0.8; medir(); } });
-      const perdido = () => { parar(); l.removeAttribute('data-listo'); }; // debajo queda el tramo quieto
-      l.addEventListener('webglcontextlost', perdido);
-      soltar = () => { parar(); l.removeEventListener('webglcontextlost', perdido); };
     };
 
     const pronto = () => {
@@ -113,13 +90,12 @@ export function FondoLargo() {
     const talla = new ResizeObserver(pronto);
     const empezar = () => { talla.observe(main); talla.observe(c); };
     const luego = conPausa ? window.requestIdleCallback(empezar, { timeout: 2500 }) : window.setTimeout(empezar, 400);
-    return () => { vuelta++; if (conPausa) window.cancelIdleCallback(luego); else window.clearTimeout(luego); window.clearTimeout(cita); talla.disconnect(); soltar(); };
+    return () => { vuelta++; if (conPausa) window.cancelIdleCallback(luego); else window.clearTimeout(luego); window.clearTimeout(cita); talla.disconnect(); };
   }, [ruta]);
 
   return (
     <div ref={caja} aria-hidden="true" data-fondo="lista" className={s.largo}>
       <div ref={tramos} className={s.tramos} />
-      <canvas ref={vivo} />
     </div>
   );
 }
