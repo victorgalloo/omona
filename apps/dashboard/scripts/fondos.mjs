@@ -1,7 +1,7 @@
 // Dibuja los fondos de vidrio (`src/lib/composiciones.ts`) sin levantar el sitio.
 //   node scripts/fondos.mjs hoja <carpeta> [segundo]   un PNG por composición, en compu y celular; la 0 es la portada
 //   node scripts/fondos.mjs fijas [2,9,lista]          las imágenes de respaldo de public/portada/fondos (sin WebGL o sin JavaScript); todas o esas
-//   node scripts/fondos.mjs claras [2,9]               las mismas sobre blanco, para las notas del blog (`claro-N`); la de la lista siempre es blanca
+//   node scripts/fondos.mjs claras [2,9]               las mismas sobre blanco (`claro-N`) y, con la 0, la de la portada (`base/claro-vidrio-*`); la de la lista siempre es blanca
 // Necesita esbuild (edge/node_modules) y playwright-core, que no es del proyecto: PLAYWRIGHT=<carpeta con node_modules>.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ await p.addScriptTag({ content: outputFiles[0].text });
 const total = await p.evaluate(() => V.COMPOSICIONES.length), claras = modo === 'claras', fijas = claras || modo === 'fijas', solo = fijas && carpeta?.split(','), a = fijas ? path.join(aqui, 'public/portada/fondos') : carpeta;
 fs.mkdirSync(a, { recursive: true });
 for (const [n, w, h] of [['ancho', 1440, 900], ['alto', 390, 844]]) {
-  for (let i = fijas ? 1 : 0; i <= total; i++) {
+  for (let i = fijas && !claras ? 1 : 0; i <= total; i++) {
     if (solo && !solo.includes(String(i))) continue;
     // Las de inclinación fija se dibujan con la proporción del encabezado: la imagen se estira a su caja y se acostarían.
     const recta = i && (await p.evaluate((i) => !!V.COMPOSICIONES[i - 1].inclina, i));
@@ -29,7 +29,7 @@ for (const [n, w, h] of [['ancho', 1440, 900], ['alto', 390, 844]]) {
       const v = V.montarVidrio(l, i ? V.COMPOSICIONES[i - 1] : V.PORTADA, claras); v.medir(1, innerHeight, fijas ? [[0, 0, innerWidth * (claras && innerWidth > innerHeight ? 0.55 : 1), innerHeight]] : []); v.pintar(t);
       return l.toDataURL(fijas ? 'image/webp' : 'image/png', 0.6);
     }, [i, Number(segundo), fijas, claras]);
-    fs.writeFileSync(`${a}/${claras ? 'claro-' : ''}${i}-${n}.${fijas ? 'webp' : 'png'}`, Buffer.from(url.split(',')[1], 'base64'));
+    fs.writeFileSync(`${a}/${claras && !i ? '../base/claro-vidrio' : (claras ? 'claro-' : '') + i}-${n}.${fijas ? 'webp' : 'png'}`, Buffer.from(url.split(',')[1], 'base64'));
   }
 }
 // La de la lista del blog, tan larga como la página más larga: se ancla arriba y se recorta abajo, no se estira.

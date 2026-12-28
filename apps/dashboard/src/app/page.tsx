@@ -6,7 +6,6 @@ import { Pasos } from '@/components/site/Pasos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE, ORG, PERSON } from '@/lib/entidad';
 import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS } from '@/lib/portada';
-import { viewportNegro } from '@/lib/privado';
 import { agendaPentest, PENTEST } from '@/lib/pentest';
 import { MUDADAS } from '@/lib/secciones';
 import { Entrada } from '@/components/site/Entrada';
@@ -15,8 +14,6 @@ import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
 import { Foto } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
-
-export const viewport = viewportNegro;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -74,20 +71,20 @@ function Ligas({ tema }: { tema: Tema }) {
   );
 }
 
-/** El ritmo de la portada después de la entrada. Mover una sección o cambiarle el fondo es un renglón. */
+/** El ritmo de la portada después de la entrada: blanco, y el negro solo donde la hoja del reporte se luce. Mover una sección o cambiarle el fondo es un renglón. */
 const RITMO: Paso[] = [
-  ['negro', Alcance],
+  ['blanco', Alcance],
   ['negro', Reporte],
-  ['negro', Normas],
+  ['blanco', Normas],
   ['blanco', Ligas],
 ];
 
 export default function LandingPage() {
   return (
-    <div data-pagina="negro" className={s.portada}>
+    <div className={s.portada}>
       <script dangerouslySetInnerHTML={{ __html: LLEVA }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ ...ORG, description: DESC }, PERSON] }} />
-      <Menu tema="negro" />
+      <Menu />
       <main id="heroe">
         <Entrada>
           <div className={`${s.marco} ${s.titular} ${s.sola}`}>

@@ -3,24 +3,26 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { montarAnillo } from './anilloApoyos';
 import { latir, quieto } from './latir';
+import type { Tema } from './Ritmo';
 import { montarVidrio, type Caja } from './vidrioLiquido';
 import s from './Portada.module.css';
 
-/** Segundo del que sale la imagen fija de respaldo (`public/portada/base/vidrio-*.webp`): el shader arranca ahí y no salta. */
+/** Segundo del que sale la imagen fija de respaldo (`public/portada/base/{,claro-}vidrio-*.webp`): el shader arranca ahí y no salta. */
 const SEGUNDO_FIJO = 14;
 
 /**
- * La entrada: el titular sobre vidrio líquido negro y, si la página los lleva, en la pantalla siguiente los apoyos con el anillo de Omona en ese
+ * La entrada: el titular sobre vidrio líquido y, si la página los lleva, en la pantalla siguiente los apoyos con el anillo de Omona en ese
  * mismo vidrio. Las líneas son un solo lienzo de principio a fin que sube con la página.
  */
-export function Entrada({ children, apoyos }: { children: ReactNode; apoyos?: ReactNode }) {
+export function Entrada({ children, apoyos, tema = 'blanco' }: { children: ReactNode; apoyos?: ReactNode; tema?: Tema }) {
+  const claro = tema === 'blanco';
   const entrada = useRef<HTMLDivElement>(null);
   const lineas = useRef<HTMLCanvasElement>(null);
   const anillo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const [e, l] = [entrada.current, lineas.current];
-    const vidrio = l && !quieto() && montarVidrio(l);
+    const vidrio = l && !quieto() && montarVidrio(l, undefined, claro);
     if (!e || !l || !vidrio) return;
     // Detrás de cada texto (hasta `MAX_ZONAS`) y de cada logo el brillo se atenúa: el shader recibe sus cajas.
     const zonas = (): Caja[] => {
@@ -43,7 +45,7 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos?: Re
     const soltar = () => { parar(); talla.disconnect(); l.removeAttribute('data-listo'); }; // queda la imagen fija
     l.addEventListener('webglcontextlost', soltar);
     return () => { soltar(); l.removeEventListener('webglcontextlost', soltar); };
-  }, []);
+  }, [claro]);
 
   useEffect(() => {
     const l = anillo.current;
@@ -55,14 +57,14 @@ export function Entrada({ children, apoyos }: { children: ReactNode; apoyos?: Re
       talla.observe(l);
       const pausa = latir(l, (x) => { t = x; aro?.pintar(t); });
       parar = () => { pausa(); talla.disconnect(); };
-    });
+    }, claro);
     const soltar = () => { parar(); aro?.soltar(); l.removeAttribute('data-listo'); };
     l.addEventListener('webglcontextlost', soltar);
     return () => { soltar(); l.removeEventListener('webglcontextlost', soltar); };
-  }, []);
+  }, [claro]);
 
   return (
-    <div ref={entrada} data-tema="negro" className={s.entrada}>
+    <div ref={entrada} data-tema={tema} className={s.entrada}>
       <div data-entrada className={s.primera}>{children}</div>
       {apoyos && (
         <div className={s.escena}>

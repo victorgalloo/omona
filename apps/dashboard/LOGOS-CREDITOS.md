@@ -89,21 +89,20 @@ Se quitó el fondo marino, se prolongó la escala y los rayos de la linterna son
 
 ## Entrada de la portada, «Con el apoyo de» (`APOYOS` en `src/components/site/Apoyos.tsx`; archivos en `public/logos/apoyos/`)
 
-Bajados el 23-dic-2026 del sitio de cada dueño. Son los archivos originales, **byte por byte**: sin recolorear, recortar ni
+Bajados el 23 y el 28-dic-2026 (versiones para fondo claro) del sitio de cada dueño. Son los archivos originales, **byte por byte**: sin recolorear, recortar ni
 deformar. Entran solo con opacidad, no se mueven y van sobre la parte desenfocada del anillo; el vidrio no los refracta.
 
 | Apoyo | Archivo | Fuente oficial | Licencia o guía | sha256 |
 |---|---|---|---|---|
-| AWS for Startups | `powered-by-aws-white.png` (200 × 72) | https://aws.amazon.com/co-marketing/, «For dark backgrounds» (`https://d0.awsstatic.com/logos/powered-by-aws-white.png`) | https://aws.amazon.com/trademark-guidelines/ | `764532442dcbaa3b49cf400314d8d82697802c2a4d7caefee845be91a2ec9c5c` |
-| NVIDIA Inception | `nvidia-logo-horiz-1cwht-16x9-prv.png` (1920 × 1080) | https://nvidianews.nvidia.com/multimedia/corporate/nvidia-logos, logotipo horizontal, blanco de un color (`https://iprsoftwaremedia.com/219/files/202512/692f56f63d6332f89cbbc593_nvidia-logo-horiz-1cwht-16x9/nvidia-logo-horiz-1cwht-16x9_cacd4eb7-f952-42d0-8150-80965386d0eb-prv.png`) | https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/ | `7587ac06f620ce6ea6ecff66c78cdb7ef72afb459247956afbb064c86ac23647` |
-| PostHog | `posthog-logo-white.svg` | https://brand.posthog.com/logo, «Light logo» (`https://brand.posthog.com/logo/posthog-logo-white.svg`) | Misma página, «Using the PostHog logo» | `1b1f0cf2569fca2d3dcd555ecb7b42624364bc2a1b7af76085e0dd7b89fcb456` |
+| AWS for Startups | `../programas/powered-by-aws.png` (200 × 72) | https://aws.amazon.com/co-marketing/, «For light backgrounds»: el mismo archivo de arriba | https://aws.amazon.com/trademark-guidelines/ | `e794fa14354931946566471329dc7cecee7d319c8d4a15d062902d5c918d8d93` |
+| NVIDIA Inception | `nvidia-logo-horiz-blk-16x9-prv.png` (1920 × 1080) | https://nvidianews.nvidia.com/multimedia/corporate/nvidia-logos, logotipo horizontal, dos colores para fondo claro | https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/ | `0d69bec0b2b2ce9e124e4c1959cbd74756e8f445c8f75644766ad1245b2013a1` |
+| PostHog | `posthog-logo-black.svg` | https://brand.posthog.com/logo (`https://brand.posthog.com/logo/posthog-logo-black.svg`) | Misma página, «Using the PostHog logo» | `2cb56a637872b3ec7e5c5d24f254d5d75b723e865d539fd79dc55f3bcc938fc8` |
 
-- **AWS.** La versión para fondo oscuro trae la sonrisa en naranja; AWS no publica una toda blanca ni una más grande en esa
-  página, por eso nunca pasa de unos 212 px de ancho. No hay arte público de «AWS for Startups»: lo dice el rótulo. La licencia es para
-  señalar contenido que usa AWS y prohíbe usar el logo para indicar afiliación. **Permiso escrito: pendiente.**
-- **NVIDIA.** El paquete «Download Badge» de Inception (zip «Inception Badges 8/8/2023») solo trae la insignia a color y en
-  negro, no en blanco. La guía prefiere dos colores y deja el blanco de un color para cuando no se puede reproducir. Exige
-  autorización escrita y contraste de 10:1. El archivo viene sobre negro opaco: se publica
-  `nvidia-logo-horiz-1cwht-16x9-transparente.png`, el mismo dibujo con ese negro hecho transparencia (sobre negro, idéntico pixel a pixel). **Permiso escrito: pendiente.**
-- **PostHog.** Permite el logo blanco sobre fondo oscuro, sin animarlo ni sugerir que patrocina o respalda. Victor pidió
+- **AWS.** La versión para fondo claro; AWS no publica una más grande en esa página, por eso nunca pasa de unos 212 px de ancho. No
+  hay arte público de «AWS for Startups»: lo dice el rótulo. La licencia es para señalar contenido que usa AWS y prohíbe usar el logo
+  para indicar afiliación. **Permiso escrito: pendiente.**
+- **NVIDIA.** La guía prefiere el de dos colores, que es este. Exige autorización escrita y contraste de 10:1. El archivo viene sobre
+  blanco opaco: se publica `nvidia-logo-horiz-blk-16x9-transparente.png`, el mismo dibujo con ese blanco hecho transparencia (sobre
+  blanco, idéntico pixel a pixel). **Permiso escrito: pendiente.**
+- **PostHog.** Permite el logo negro sobre fondo claro, sin animarlo ni sugerir que patrocina o respalda. Victor pidió
   publicarlo el 24-dic-2026; falta archivar la constancia del programa a nombre de Omona. Quitarlo es borrar su línea.

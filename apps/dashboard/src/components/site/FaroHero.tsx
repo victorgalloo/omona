@@ -52,7 +52,7 @@ export function FaroHero({ className = '', noche = false }: { className?: string
             // Desde el 8-dic-2026 la banda del faro es el header: el faro sale en la primera pantalla y no se difiere.
             loading="eager"
             decoding="async"
-            className="block h-auto w-full select-none"
+            className="block h-auto w-full select-none invert" // el dibujo son puntos blancos: sobre blanco van en tinta
             draggable={false}
           />
         </picture>
@@ -110,7 +110,7 @@ export function FaroHero({ className = '', noche = false }: { className?: string
           width={ANCHO}
           height={ALTO}
           sizes="(min-width: 1024px) 400px, 62vw"
-          className="relative h-full w-full select-none invert mix-blend-screen"
+          className="relative h-full w-full select-none mix-blend-multiply"
           draggable={false}
         />
       </div>

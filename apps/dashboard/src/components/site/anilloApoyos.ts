@@ -17,6 +17,7 @@ const giro = (t: number) => 1.095 + 0.18 * Math.sin((t * Math.PI) / 12 - Math.as
 // Cada cuadro trae dos pisos: arriba el anillo sobre negro y abajo, a la mitad, su silueta. Juntos son color con alfa premultiplicado,
 // y así se funden y así los compone la página.
 const ANILLO = `precision highp float;
+uniform float uClaro; // 1: el mismo tubo sobre blanco
 uniform vec2 uRes; uniform float uMezcla, uReflejo; uniform sampler2D uUno, uDos;
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec4 cuadro(sampler2D s, vec2 v) {
@@ -31,6 +32,12 @@ void main() {
   vec2 q = (v - vec2(.47, .48)) * uRes;
   float w = (uReflejo - fract(atan(q.y, q.x) / 6.2832 - .43)) / .25; // 0 en la punta, 1 en la cola
   c.rgb *= 1. + .6 * smoothstep(0., .3, w) * smoothstep(1., .3, w) * smoothstep(.1, .45, max(c.r, max(c.g, c.b)));
+  // Sobre blanco el vidrio no suma luz, la tiñe: el cuerpo deja pasar el papel con un velo azul y cada filo claro se vuelve azul de Omona.
+  if (uClaro > 0.) {
+    float b = clamp(max(c.r, max(c.g, c.b)), 0., 1.), filo = smoothstep(.10, .85, b);
+    float tinta = clamp(.10 * c.a + .34 * smoothstep(.0, .30, b) + .52 * filo, 0., .96);
+    c = vec4(mix(vec3(.36, .50, 1.), vec3(.078, .078, .902), filo) * tinta, tinta);
+  }
   // Tramado de un nivel: sin él, lo desenfocado hace escalones sobre el negro.
   c.rgb += (azar(gl_FragCoord.xy) + azar(gl_FragCoord.xy + 47.) - 1.) * 1.4 / 255. * c.a;
   gl_FragColor = vec4(clamp(c.rgb, 0., c.a), c.a);
@@ -50,7 +57,7 @@ function compilar(gl: WebGLRenderingContext): WebGLProgram | null {
 }
 
 /** `listo` avisa una vez, cuando ya están todas las posturas. Si falta alguna, queda la imagen quieta. */
-export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void): Anillo | null {
+export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void, claro = false): Anillo | null {
   const gl = lienzo.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
   const p = gl && compilar(gl);
   if (!gl || !p) return null;
@@ -61,6 +68,7 @@ export function montarAnillo(lienzo: HTMLCanvasElement, listo: () => void): Anil
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const [uRes, uMezcla, uReflejo, uUno, uDos] = ['uRes', 'uMezcla', 'uReflejo', 'uUno', 'uDos'].map((n) => gl.getUniformLocation(p, n));
   gl.uniform1i(uUno, 0); gl.uniform1i(uDos, 1);
+  gl.uniform1f(gl.getUniformLocation(p, 'uClaro'), claro ? 1 : 0);
 
   // Una textura por postura, subida una sola vez: al animar solo se elige cuáles dos se funden.
   const texturas: WebGLTexture[] = [];

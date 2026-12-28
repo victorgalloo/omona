@@ -1,5 +1,5 @@
 /**
- * Vidrio líquido negro de la entrada: un solo shader WebGL 1, sin dependencias.
+ * Vidrio líquido de la entrada: un solo shader WebGL 1, sin dependencias.
  *
  * Son cintas de vidrio con canto redondo (perfil de cuarto de círculo). Por cada pixel se recorren de la más cercana
  * a la más lejana: cada una desvía la mirada según su normal (refracción real, índice 1.46), suma su reflejo y deja
@@ -8,7 +8,7 @@
  * El material es uno solo; el dibujo es una `Composicion` (`lib/composiciones.ts`): por dónde pasa cada cinta, cuánto se curva y dónde
  * están los focos. Sin ella sale la de la portada.
  *
- * Con `claro` el mismo dibujo va sobre blanco (la lista y las notas del blog): el vidrio ya no suma luz, la tiñe. Cada cinta deja pasar el blanco
+ * Con `claro` el mismo dibujo va sobre blanco, el fondo principal del sitio: el vidrio ya no suma luz, la tiñe. Cada cinta deja pasar el blanco
  * con un degradado azul, lo junta en su filo y echa una sombra azul. Es otra compilación (`#define CLARO`): el negro no cambia.
  */
 import { PORTADA, type Composicion } from '@/lib/composiciones';
@@ -167,6 +167,16 @@ void main() {
 #endif
   }
 #ifdef CLARO
+  float baja = q.y / uVista.y, fin = uRes.y / uVista.y;
+  if (uSigue > 0. && baja > .7) { // las que acompañan al anillo, como abajo
+    float reparto = max(1., (fin - 1.) / 1.2), k = dot(esquina, eje);
+    vec4 g = vec4(0., 1., .38, 0.);
+    cruza = eje;
+    corre = vec2(-eje.y, eje.x);
+    capaClara(p, luz, vec4(1.30 * k, .12, 4.4, .130), g, px);
+    capaClara(p, luz, vec4((1. + .72 * reparto) * k, .13, 1.3, .170), g, px);
+    capaClara(p, luz, vec4((1. + 1.16 * reparto) * k, .10, 3.0, .110), g, px);
+  }
   // El blanco de la casa con los mismos focos, ahora como charcos de azul muy claro.
   vec3 cl = luz + pasa * mix(vec3(.99, .995, 1.), vec3(.66, .79, 1.), CHARCO * min(1., fondo(p).b * 5.));
   float letra = calma(q), tope = mix(PISO, uTope, letra);

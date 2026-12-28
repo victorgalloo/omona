@@ -73,12 +73,15 @@ Nada de tracking negativo ni de pesos intermedios.
 - Graduadas a una sola voz: casi monocromas y frías, negro a 0. Los archivos van en `public/portada/base/`.
 - Sin cohetes ni planetas de adorno, y sin insinuar el respaldo de nadie.
 - Páginas interiores: no llevan foto de cabeza. Llevan el vidrio de la portada detrás del encabezado (ver «Encabezado»).
-- Entrada de la portada: vidrio líquido negro (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo.
-- Apoyos (`Apoyos`): la segunda pantalla de la entrada, también sobre negro. Las líneas son un solo lienzo que baja desde la entrada y
-  se atenúa detrás del anillo de Omona, un tubo del mismo vidrio negro con filos casi blancos (`anilloApoyos.ts` funde las posturas
-  del render). Los logos oficiales van debajo, planos y quietos. `--aire` dice cuánto se separan de Ventas; ahí mismo crece la luz.
+- Entrada de la portada: vidrio líquido sobre blanco (`Entrada`, `vidrioLiquido.ts`), con imagen fija de respaldo. En la portada el único bloque
+  negro es el reporte, donde la hoja blanca se luce (`RITMO` en `app/page.tsx`); en `/servicios`, Marketing y lo que sigue.
+- Buscador (`/datos`): abre con la Tierra de noche en un bloque negro, con el título y el campo; los resultados van sobre blanco
+  (`Explorar.module.css`). Globo en vivo: bloque negro con sus capas; lo que se lee, sobre blanco.
+- Apoyos (`Apoyos`): la segunda pantalla de la entrada, sobre el mismo blanco. Las líneas son un solo lienzo que baja desde la entrada y
+  se atenúa detrás del anillo de Omona, un tubo del mismo vidrio con filos azul Omona (`anilloApoyos.ts` funde las posturas
+  del render y las tiñe). Los logos oficiales van debajo, planos y quietos. `--aire` dice cuánto se separan de Ventas.
   Quitar un apoyo es borrar su línea en `APOYOS`.
-- Logos de terceros: arte oficial, sin recolorear.
+- Logos de terceros: arte oficial, sin recolorear, en la versión que su dueño publica para fondo claro (`LOGOS-CREDITOS.md`).
 
 ### Encabezado: el mismo en todo el sitio (Fer, 27-dic-2026)
 

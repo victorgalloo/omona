@@ -7,8 +7,8 @@ import Image from 'next/image';
  * Merveilles de la science» (c. 1870); ver LOGOS-CREDITOS.md. Decorativo: no lleva texto alternativo.
  *
  * - Es un recorte del anuncio claro (950 × 1084) con las orillas ya desvanecidas en el archivo: no necesita máscara.
- * - Sistema «Contraste» (2-dic-2026): `/portada/buzo-blanco.webp` trae el papel en 255: `invert` lo pasa a negro
- *   y `mix-blend-screen` lo desaparece contra el lienzo, así que solo queda el trazo del grabado, en blanco.
+ * - Sistema «Contraste» (2-dic-2026): `/portada/buzo-blanco.webp` trae el papel en 255: `mix-blend-multiply` lo
+ *   desaparece contra el blanco de la página y solo queda el trazo del grabado, en tinta.
  * - No va con `priority`: queda debajo del pliegue.
  */
 export function BuzoSeccion({ className = '' }: { className?: string }) {
@@ -20,7 +20,7 @@ export function BuzoSeccion({ className = '' }: { className?: string }) {
         width={950}
         height={1084}
         sizes="(min-width: 1024px) 420px, 82vw"
-        className="h-full w-full select-none invert mix-blend-screen"
+        className="h-full w-full select-none mix-blend-multiply"
         draggable={false}
       />
     </div>

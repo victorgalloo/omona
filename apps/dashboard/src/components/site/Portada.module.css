@@ -6,20 +6,24 @@
 /* Nada de aquí depende del scroll: la página sube y ya. Las líneas y el anillo se mueven con el tiempo (`Entrada.tsx`).
    `--aire`: lo que separa los apoyos de Ventas; ahí mismo crece la luz del cambio a blanco. */
 .portada { --alto: max(100svh, 420px); --aire: calc(0.16 * var(--alto)); --franja: 34svh; }
-.entrada { position: relative; isolation: isolate; padding-bottom: var(--aire); overflow: clip; background: #000; }
+.entrada { position: relative; isolation: isolate; padding-bottom: var(--aire); overflow: clip; background: var(--fondo-bloque); }
+.portada, .portada [data-tema='blanco'] { --fondo-bloque: #fcfdff; } /* el blanco de los bloques: la entrada sigue en ellos sin costura */
+.portada [data-tema='negro'] { --fondo-bloque: #000; }
 .primera { position: relative; display: grid; align-content: space-between; min-height: max(100svh, 640px); padding-top: 96px; }
-/* Las líneas: un lienzo del alto de toda la entrada. Sin él queda la imagen fija en la primera pantalla y el anillo va sobre negro. */
+/* Las líneas: un lienzo del alto de toda la entrada. Sin él queda la imagen fija en la primera pantalla y el anillo va solo. */
+.entrada { --vidrio-ancho: url('/portada/base/claro-vidrio-ancho.webp'); --vidrio-alto: url('/portada/base/claro-vidrio-alto.webp'); --anillo: url('/portada/anillo-negro/quieto-claro.webp'); }
+.entrada[data-tema='negro'] { --vidrio-ancho: url('/portada/base/vidrio-ancho.webp'); --vidrio-alto: url('/portada/base/vidrio-alto.webp'); --anillo: url('/portada/anillo-negro/quieto.webp'); }
 .vidrio { position: absolute; z-index: -1; inset: 0; }
-.vidrio::before { content: ''; position: absolute; inset: 0 0 auto; height: max(100svh, 640px); background: url('/portada/base/vidrio-ancho.webp') center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); }
+.vidrio::before { content: ''; position: absolute; inset: 0 0 auto; height: max(100svh, 640px); background: var(--vidrio-ancho) center / 100% 100%; mask-image: linear-gradient(#000 78%, transparent); }
 .vidrio canvas { position: relative; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
 .vidrio canvas[data-listo] { opacity: 1; }
-@media (max-aspect-ratio: 1/1) { .vidrio::before { background-image: url('/portada/base/vidrio-alto.webp'); } }
+@media (max-aspect-ratio: 1/1) { .vidrio::before { background-image: var(--vidrio-alto); } }
 
 .escena { --letra: clamp(10px, 1.1112vw, 16px); position: relative; display: grid; align-items: end; height: var(--alto); }
 /* El anillo: la imagen quieta y, encima, el lienzo que lo mece. Siempre completo, sin deformar y arriba
    de los logos: sus filos son casi blancos y detrás de letra blanca no se leería ninguno de los dos. */
 .aro { --lado: min(0.75 * var(--alto), (0.895 * var(--alto) - 57px - 10.5 * var(--letra)) / 0.89); position: absolute; top: calc(-0.02 * var(--alto)); left: 50%; height: var(--lado); aspect-ratio: 1040 / 1080; translate: -46.8%; }
-.aro::before { content: ''; position: absolute; inset: 0; background: url('/portada/anillo-negro/quieto.webp') center / 100% 100%; mask-image: radial-gradient(closest-side, #000 92%, transparent); }
+.aro::before { content: ''; position: absolute; inset: 0; background: var(--anillo) center / 100% 100%; mask-image: radial-gradient(closest-side, #000 92%, transparent); }
 .aro canvas { position: relative; display: block; width: 100%; height: 100%; opacity: 0; }
 .aro canvas[data-listo] { opacity: 1; }
 .aro:has(canvas[data-listo])::before { display: none; }
@@ -39,9 +43,10 @@
 .titular .llamada { margin-top: 14px; }
 /* La pregunta que abre: se lee antes que el titular, con peso y sin mayúsculas. */
 .titular .abre { max-width: none; margin: 0 0 18px; font-size: clamp(20px, 2.5vw, 36px); font-weight: 700; line-height: 1.2; }
-/* Entrada sin apoyos y seguida de negro: el vidrio se apaga antes de la orilla. */
-.entrada:has(+ [data-tema='negro']) { padding-bottom: 0; }
-.entrada:has(+ [data-tema='negro']) .vidrio::after { content: ''; position: absolute; inset: auto 0 0; height: 36%; background: linear-gradient(transparent, #000 92%); }
+/* El vidrio se apaga antes de la orilla: lo que sigue es del mismo fondo. */
+.entrada:not(:has(> .escena)) { padding-bottom: 0; }
+.vidrio::after { content: ''; position: absolute; inset: auto 0 0; height: 36%; background: linear-gradient(transparent, var(--fondo-bloque) 92%); }
+.entrada:has(> .escena) .vidrio::after { height: 16%; }
 /* El vidrio es la imagen: el titular queda al centro de lo alto y crece. Con el renglón del equipo, ese va al pie. */
 .primera:has(> .sola:only-child) { align-content: center; padding-bottom: 48px; }
 .primera:has(> .sola + .equipo) { grid-template-rows: 1fr auto; }
@@ -86,22 +91,19 @@
 /* ── Ritmo: bloques de un mismo fondo (`Ritmo.tsx`) ──
    El bloque blanco lleva su esmalte y, en la orilla donde cambia el tema, un arco de luz: negro, azul y blanco, sin grises. Todo está
    ya dibujado (una imagen y un degradado), así que bajar no cuesta nada. Los pasos del arco salen de sobreexponer el azul Omona. */
-.bloque { display: flow-root; position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
+.bloque { --esmalte: url('/portada/base/esmalte-ancho.webp'); display: flow-root; position: relative; isolation: isolate; background: var(--negro); color: var(--estrella); }
 .bloque[data-tema='blanco'] { background: #fcfdff; }
-.bloque[data-tema='blanco']::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url('/portada/base/esmalte-ancho.webp') center / 100% 100%; }
+.bloque[data-tema='blanco']::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--esmalte) center / 100% 100%; }
+/* Después de la entrada el esmalte aparece poco a poco: es el mismo blanco y no lleva costura. Un degradado encima, no una máscara. */
+.entrada + .bloque[data-tema='blanco']::before { background-image: linear-gradient(var(--fondo-bloque), transparent), var(--esmalte); background-size: 100% min(46svh, 60%), 100% 100%; background-position: top, center; background-repeat: no-repeat; }
 .bloque:last-child::before { bottom: auto; height: min(100%, 100svh + var(--franja)); background-size: 100% auto; background-position: top; mask-image: linear-gradient(#000 70%, transparent); } /* con lo plegado abierto crece mucho: el esmalte no se estira */
-@media (max-aspect-ratio: 1/1) { .bloque[data-tema='blanco']::before { background-image: url('/portada/base/esmalte-alto.webp'); } }
+@media (max-aspect-ratio: 1/1) { .bloque { --esmalte: url('/portada/base/esmalte-alto.webp'); } }
 .arco { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(1.8 * var(--franja)); pointer-events: none; }
 .bloque[data-amanece] { padding-top: var(--franja); }
 .bloque[data-anochece] { padding-bottom: var(--franja); }
 .amanece { background: radial-gradient(90vw calc(1.3 * var(--franja)) at 50% calc(1.8 * var(--franja)), rgb(255 255 255 / 0) 58.0%, #ffffff 83.8%, #a2b8ff 88.7%, #6c81ff 93.5%, #4958fc 97.6%, #2f3aee 101.6%, #1e25ce 105.7%, #1217a1 109.7%, #0b0e74 113.7%, #07094e 117.8%, #040533 121.8%, #030320 125.9%, #010212 130.7%, #000 137.2%); }
 .anochece { inset: auto 0 0; background: radial-gradient(90vw calc(1.3 * var(--franja)) at 50% calc(100% + 0.82 * var(--franja)), #000 77.4%, #010212 83.8%, #030320 88.7%, #040533 92.7%, #07094e 96.8%, #0b0e74 100.8%, #1217a1 104.8%, #1e25ce 108.9%, #2f3aee 112.9%, #4958fc 117.0%, #6c81ff 121.0%, #a2b8ff 125.9%, #ffffff 130.7%, rgb(255 255 255 / 0) 156.6%); }
 @media (min-width: 900px) { .bloque[data-amanece] { --franja: 26svh; } .bloque[data-amanece] > .recursos { margin-top: -8svh; } }
-/* Después de la entrada no hay espacio aparte: la luz crece en el aire de los apoyos, encima de sus líneas, con la curva del anillo. */
-.entrada + .bloque[data-amanece] { --franja: 34svh; margin-top: calc(-1 * var(--aire)); padding-top: var(--aire); background: none; }
-/* El esmalte empieza donde la luz ya es opaca de orilla a orilla: así no necesita máscara, que en celular costaría memoria. */
-.entrada + .bloque[data-tema='blanco']::before { top: calc(0.76 * var(--aire)); }
-.entrada + .bloque > .amanece { height: calc(2 * var(--aire)); background: radial-gradient(90vw calc(1.3 * var(--aire)) at 50% calc(-0.6 * var(--aire)), rgb(0 0 0 / 0) 62.8%, rgb(20 25 255 / 0.070) 69.3%, rgb(20 26 255 / 0.125) 74.1%, rgb(21 27 255 / 0.199) 78.2%, rgb(23 28 255 / 0.307) 82.2%, rgb(25 31 255 / 0.454) 86.3%, rgb(29 37 255 / 0.632) 90.3%, rgb(37 46 255 / 0.807) 94.3%, rgb(50 62 255 / 0.934) 98.4%, rgb(74 89 255 / 0.989) 102.4%, rgb(109 129 255 / 0.999) 106.5%, rgb(162 184 255 / 1.000) 111.3%, rgb(255 255 255 / 1.000) 116.2%, #fff 122%, rgb(255 255 255 / 0) 148%); mask-image: linear-gradient(transparent, #000 24%); }
 
 /* ── Sección con foto ── */
 .seccion { position: relative; isolation: isolate; overflow: clip; }
