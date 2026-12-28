@@ -120,13 +120,14 @@ export function MapaMexico({
       tx = 0,
       tilt = 0,
       step = 0,
-      dots: ReturnType<typeof cloud> = [];
+      dots: ReturnType<typeof cloud> = [],
+      [tinta, tenue, papel] = ['', '', ''];
     function draw(now: number) {
       if (!ctx || !k) return;
       const still = motion.matches,
         t = still ? 0 : now * 0.001;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#b4b4c0';
+      ctx.fillStyle = tenue;
       tilt += (tx - tilt) * 0.12;
       force *= 0.94;
       const swing = still ? 0 : sin(t * 0.77) * 10 + tilt * 23;
@@ -164,11 +165,11 @@ export function MapaMexico({
           ctx.closePath();
         }
         ctx.globalAlpha = 0.72;
-        ctx.fillStyle = '#f0f0fa';
+        ctx.fillStyle = tinta;
         ctx.fill();
         ctx.globalAlpha = 1;
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#f0f0fa';
+        ctx.strokeStyle = tinta;
         ctx.stroke();
       }
       ids.forEach((n, i) => {
@@ -185,18 +186,18 @@ export function MapaMexico({
           cy = stack ? y + 230 * k : y + f;
         ctx.globalAlpha = active ? 1 : selected.length ? 0.14 : 0.49;
         ctx.lineWidth = active ? 2.3 : 0.8;
-        ctx.strokeStyle = '#f0f0fa';
+        ctx.strokeStyle = tinta;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.bezierCurveTo(bx, by, cx, cy, x, y);
         ctx.stroke();
         function light(X: number, Y: number, r: number) {
           ctx!.globalAlpha = 1;
-          ctx!.fillStyle = '#f0f0fa';
+          ctx!.fillStyle = tinta;
           ctx!.beginPath();
           ctx!.arc(X, Y, r, 0, 6.284);
           ctx!.fill();
-          ctx!.fillStyle = 'white';
+          ctx!.fillStyle = papel;
           ctx!.beginPath();
           ctx!.arc(X, Y, r * 0.46, 0, 6.284);
           ctx!.fill();
@@ -236,6 +237,8 @@ export function MapaMexico({
       const b = box.getBoundingClientRect(),
         c = el.getBoundingClientRect(),
         a = form.getBoundingClientRect();
+      const tono = getComputedStyle(el);
+      [tinta, tenue, papel] = ['--estrella', '--tenue', '--negro'].map((v) => tono.getPropertyValue(v).trim());
       w = c.width;
       h = c.height;
       const scale = min(2, devicePixelRatio);

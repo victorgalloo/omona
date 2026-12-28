@@ -17,30 +17,33 @@ import { Contratos } from './Contratos';
 import { Establecimientos } from './Establecimientos';
 import { Buscador } from './Buscador';
 import { ConsultaMexico } from './ConsultaMexico';
+import s from './Explorar.module.css';
 
 export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
   return (
     <>
-      <section
-        id="empresas"
-        aria-labelledby="titulo-datos"
-        className="mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)] pb-6 pt-10"
-      >
-        <div className="flex items-center justify-between gap-4 font-mono text-sm">
-          <a className="liga" href="/datos/fuentes">
-            // DATOS MX
-          </a>
-          <a className="liga" href="/en/data">
-            English →
-          </a>
-        </div>
-        <h1 id="titulo-datos" className="mt-2 text-balance !text-[length:clamp(30px,3.4vw,46px)] !leading-[1.1]">
-          {portada ? '¿Y si pudieras hacerle una query a México?' : 'Empresas de México'}
-        </h1>
-        <p className="mb-4 mt-3 text-base">
-          Busca por nombre o RFC. Primero salen las empresas y después los establecimientos y negocios que coinciden.
-        </p>
-        <Buscador />
+      <section id="empresas" aria-labelledby="titulo-datos" className="pb-6">
+        <Buscador
+          cabeza={
+            <>
+              <div className="flex items-center justify-between gap-4 font-mono text-sm">
+                <a className="liga" href="/datos/fuentes">
+                  // DATOS MX
+                </a>
+                <a className="liga" href="/en/data">
+                  English →
+                </a>
+              </div>
+              <h1 id="titulo-datos" className="mt-2 text-balance !text-[length:clamp(30px,3.4vw,46px)] !leading-[1.1]">
+                {portada ? '¿Y si pudieras hacerle una query a México?' : 'Empresas de México'}
+              </h1>
+              <p className="mb-4 mt-3 text-base">
+                Busca por nombre o RFC. Primero salen las empresas y después los establecimientos y negocios que coinciden.
+              </p>
+            </>
+          }
+        />
+        <div className={s.caja}>
         {!portada && (
           <p className="mt-6 text-base">
             ¿Buscas datos de un lugar? <a className="liga" href="/datos/mapa">Mira cómo está tu municipio</a> o <a className="liga" href="/datos/en-vivo">abre el globo en vivo</a>.
@@ -63,6 +66,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <Buro />
         <Expendio />
         <Logistica />
+        </div>
       </section>
       <div id="mapa-mx" className="scroll-mt-20">
         <ConsultaMexico />

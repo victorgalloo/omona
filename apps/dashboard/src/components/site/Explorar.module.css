@@ -1,0 +1,17 @@
+/* El buscador abre con la Tierra de noche: un bloque negro de orilla a orilla con el título y el campo. Los resultados van sobre blanco. */
+.caja { width: 100%; max-width: var(--ancho-web); margin-inline: auto; padding-inline: var(--margen-web); }
+/* Sube hasta detrás de la barra, que ocupa 68 px (`Fondo.module.css`). */
+.noche { --barra: calc(68px + env(safe-area-inset-top)); --arco: clamp(88px, 13svh, 128px); position: relative; isolation: isolate; margin-top: calc(-1 * var(--barra)); padding: calc(var(--barra) + 40px) 0 calc(1.6 * var(--arco)); background: var(--negro); color: var(--estrella); }
+.noche::before { content: ''; position: absolute; z-index: -2; inset: 0; background: url('/portada/base/mexico.webp') no-repeat right 32% / cover; }
+/* El texto a la izquierda va sobre negro: la foto entra después. Es un degradado encima, no una máscara. */
+.noche::after { content: ''; position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, #000 44%, rgb(0 0 0 / 0.2) 76%, transparent), linear-gradient(#000, transparent 30%); }
+/* El arco de luz de la portada (`.amanece`), más bajo: aquí abajo esperan los resultados. */
+.amanece { position: absolute; z-index: -1; inset: auto 0 0; height: calc(1.6 * var(--arco)); pointer-events: none; background: radial-gradient(90vw calc(1.3 * var(--arco)) at 50% calc(1.72 * var(--arco)), #fff 77.4%, #fff 83.8%, #a2b8ff 88.7%, #6c81ff 93.5%, #4958fc 97.6%, #2f3aee 101.6%, #1e25ce 105.7%, #1217a1 109.7%, #0b0e74 113.7%, #07094e 117.8%, #040533 121.8%, rgb(3 3 32 / 0.8) 125.9%, rgb(1 2 18 / 0.4) 130.7%, rgb(0 0 0 / 0) 137.2%); }
+@media (max-width: 899px) {
+  .noche::before { background-image: url('/portada/base/mexico-alto.webp'); background-position: right top; background-size: 100% auto; }
+  .noche::after { background: linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.68) 60%, #000 min(100%, 108vw)); }
+}
+/* Las luces de las ciudades no se cruzan con lo que se escribe. */
+.noche form :is(input, button) { background-color: rgb(var(--ink-rgb) / 0.72); }
+@media (prefers-contrast: more) { .noche::before { display: none; } }
+@media print { .noche::before, .noche::after { display: none; } .noche { padding-bottom: 0; } }

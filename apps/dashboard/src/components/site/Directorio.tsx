@@ -15,6 +15,7 @@ import {
   type PaginaNombre,
 } from '@/lib/datosMxPorNombre';
 import { buscarRfc, rfcEn, type EmpresaRfc, type PorRfc } from '@/lib/datosMxPorRfc';
+import s from './Explorar.module.css';
 import { Etiqueta, FichaFuente, Inicial, PanelFiltros, Raya, TX } from './DatosBuscadorPartes';
 
 const numero = (n: number) => n.toLocaleString('es-MX');
@@ -238,7 +239,7 @@ function Direccion({ alCambiar }: { alCambiar: (q: string) => void }) {
   return null;
 }
 
-export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void; otros: number | null }) {
+export function Directorio({ alBuscar, otros, cabeza }: { alBuscar: (q: string) => void; otros: number | null; cabeza: ReactNode }) {
   const [est, setEst] = useState<EstadoNombre>(SIN_BUSCAR);
   const [texto, setTexto] = useState('');
   const [datos, setDatos] = useState<PaginaNombre | null>(null);
@@ -445,7 +446,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
   function avanzar(pagina: number) {
     alConteo.current = true;
     setEst({ ...est, pagina });
-    inicio.current?.scrollIntoView();
+    inicio.current?.querySelector('form')?.scrollIntoView();
   }
   const marcar = (id: string) =>
     setMarcadas((m) => {
@@ -466,6 +467,8 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
       <Suspense fallback={null}>
         <Direccion alCambiar={deLaDireccion} />
       </Suspense>
+      <div data-tema="negro" className={s.noche}><div className={s.caja}>
+      {cabeza}
       <form
         role="search"
         onSubmit={(ev) => {
@@ -473,7 +476,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           quitarQ();
           buscar(texto);
         }}
-        className="flex max-w-[860px] gap-2"
+        className="flex max-w-[860px] scroll-mt-[84px] gap-2"
       >
         <label htmlFor="q" className="sr-only">
           {u.campo}
@@ -548,6 +551,8 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
           las empresas de México. {dir?.nota || NOTA}
         </details>
       )}
+      </div><div aria-hidden="true" data-arco="amanece" className={s.amanece} /></div>
+      <div className={s.caja}>
       {!sinBuscar && !aviso && (!fallo || nFiltros > 0) && (
         <div className="mt-5" data-resultados={vista.length}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-electrico pb-2 text-[14px]">
@@ -863,6 +868,7 @@ export function Directorio({ alBuscar, otros }: { alBuscar: (q: string) => void;
         ) : (
           <FichaDeLista key={abierta} rfc={abierta} cerrar={cerrarLista} />
         ))}
+      </div>
     </div>
   );
 }

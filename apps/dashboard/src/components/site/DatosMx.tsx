@@ -178,9 +178,9 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
     ],
   };
   return (
-    <div lang={lang === 'es' ? 'es-MX' : 'en-US'} data-pagina="negro" data-tema="negro" className="md min-h-screen bg-paper text-obsidian">
+    <div lang={lang === 'es' ? 'es-MX' : 'en-US'} className="md min-h-screen bg-paper text-obsidian">
       {!q && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
-      <Encabezado lang={lang} tema="negro" />
+      <Encabezado lang={lang} {...(!q && lang === 'es' && { hasta: 'nada', tema: 'negro' })} />
       <main>
         {!q && lang === 'es' ? <ExplorarMexico /> : <section className={q ? 'pb-[clamp(32px,4vw,56px)] pt-6' : 'pb-[clamp(32px,4vw,56px)] pt-6'} aria-labelledby="titulo-datos">
           <div className={q ? 'mx-auto w-full max-w-[var(--ancho-web)] px-[var(--margen-web)]' : ''}>
@@ -293,7 +293,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
           </Wrap>
         </section>
       </main>
-      <HomeFooter trasBanda />
+      <HomeFooter />
     </div>
   );
 }

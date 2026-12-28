@@ -418,7 +418,7 @@
 }
 .more a:first-child { border-color: var(--estrella); }
 .more a:hover { background: var(--velo); border-color: var(--estrella); }
-.more a:first-child:hover { background: black; border-color: inherit; }
+.more a:first-child:hover { background: var(--negro); border-color: inherit; }
 @media (max-width:850px) {
   .center [role="heading"][id="consulta-titulo"] { font-size: clamp(28px,8vw,44px); }
   .center h2[id="alcance-mx"] { font-size: 17px; margin-block: 5px; }
