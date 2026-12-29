@@ -1,4 +1,5 @@
 import { agenda } from '@/lib/oferta';
+import { PENTEST } from '@/lib/pentest';
 import { Defs, Estado, Gota, Logotipo, Menu, Nodos, PERSONALIDADES, Planta, Regadera, type Personalidad } from './BloqueMarketingDibujos';
 import { MarketingVivo } from './BloqueMarketingVivo';
 import base from './Portada.module.css';
@@ -11,9 +12,9 @@ const COLORES: Record<Personalidad, [string, string][]> = {
   atrevida: [['#FFDC00', 'tinta'], ['#6F22F5', 'luz'], ['#FFFFFF', 'tinta'], ['#111111', 'luz']],
 };
 const RELATO: Record<Personalidad, string> = {
-  calida: 'Ñilo, cálida: letras redondas, rosa y rojo tomate. «Tus plantas, en buenas manos.»',
-  precisa: 'Ñilo, precisa: línea fina y verdes sobrios. «La dosis exacta para cada hoja.»',
-  atrevida: 'Ñilo, atrevida: letras macizas, amarillo y violeta. «Haz selva tu sala.»',
+  calida: 'Ñilo es una tienda de plantas inventada. En versión cálida: letras redondas, rosa y rojo tomate. «Tus plantas, en buenas manos.»',
+  precisa: 'Ñilo, en versión precisa: línea fina y verdes sobrios. «La dosis exacta para cada hoja.»',
+  atrevida: 'Ñilo, en versión atrevida: letras macizas, amarillo y violeta. «Haz selva tu sala.»',
 };
 
 /** La misma pieza en sus tres personalidades, una encima de otra. El CSS descubre la elegida. */
@@ -53,12 +54,12 @@ export function BloqueMarketing() {
       <Defs />
       <div className={s.lienzo}>
         <div className={`${base.texto} ${s.relato}`}>
-          <p className={base.autor}>Iván Juárez · <a href="https://www.astranexgen.com/">Astra NexGen</a> · Marketing</p>
+          <p className={base.autor}>Iván Juárez · <a href="https://www.astranexgen.com/">Astra NexGen</a> · Branding, personalidad, presencia, diseño e imagen</p>
           <h3>Haz que te reconozcan a la primera.</h3>
         </div>
         <MarketingVivo className={s.escena}>
           <fieldset className={s.control}>
-            <legend>Elige su personalidad</legend>
+            <legend>Ñilo es un ejemplo: elige su personalidad</legend>
             <div className={s.opciones}>
               {PERSONALIDADES.map((p) => (
                 <label key={p}><input type="radio" name="personalidad" value={p} defaultChecked={p === 'calida'} /><span>{NOMBRE[p]}</span></label>
@@ -76,8 +77,9 @@ export function BloqueMarketing() {
           </div>
         </MarketingVivo>
         <div className={`${base.texto} ${s.oferta}`}>
-          <p>Iván encuentra la personalidad de tu startup y la lleva a tu logotipo, tu página, tus redes y tus videos. Cámbiasela a esta marca de ejemplo y mira cómo se transforma.</p>
-          <a className={`btn-fill ${base.boton}`} href={agenda('equipo')}>Hablemos de tu startup</a>
+          <p>Iván y su agencia encuentran la personalidad de tu startup y la llevan a tu logotipo, página, redes y videos. Cámbiasela a Ñilo, una tienda de plantas inventada.</p>
+          <a className={`btn-fill ${base.boton}`} href={agenda('equipo')}>{PENTEST.boton}</a>
+          <p>30 minutos: nos cuentas qué necesitas y te cotizamos.</p>
         </div>
       </div>
     </section>

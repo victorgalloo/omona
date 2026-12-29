@@ -545,6 +545,9 @@ export const CIERRE_SEG = {
 /** El título de /servicios (antes, el segundo renglón de la portada). */
 export const TITULAR_EQUIPO = 'Dedícate a tu producto. Nosotros vemos tus ventas, tus datos y tu marca.';
 export const PRODUCTO = 'El producto somos nosotros.';
+/** Va junto a `PRODUCTO` (frase de Victor) para que se entienda qué se contrata y qué es gratis. */
+export const EXPLICA_EQUIPO =
+  'Contratas nuestro trabajo: Victor arma tu proceso de ventas, Pepe junta tus datos e Iván le da personalidad a tu marca. La primera llamada es gratis.';
 /**
  * El título de /soc-2-iso-27001. Fue el de la portada hasta el 27-dic-2026; `EXPLICA_SEG` lo dice para quien no conoce las siglas. Omona
  * prepara: no certifica ni tiene estos informes o certificados (reglas en `Seguridad.tsx`).
