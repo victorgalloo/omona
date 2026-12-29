@@ -21,6 +21,9 @@ const COLUMNAS: { titulo: string; links: { href: string; label: string; ext?: bo
     // Las ligas de seguridad que vivían en «Herramientas» e «In English», con sus mismas etiquetas, más el kit.
     titulo: 'Seguridad',
     links: [
+      { href: '/pentesting', label: 'Pentesting' },
+      { href: '/cuanto-cuesta-un-pentest', label: 'Cuánto cuesta un pentest' },
+      { href: '/ejemplo-reporte-pentest', label: 'Ejemplo de reporte de pentest' },
       { href: '/seguridad', label: 'Ciberseguridad e IA' },
       { href: '/kit-anti-desvio-pagos', label: 'Kit anti-desvío de pagos' },
       { href: '/verificador-dmarc-spf', label: 'Verificador SPF/DMARC' },

@@ -37,6 +37,9 @@ export const GRUPOS: Grupo[] = [
   {
     titulo: 'Seguridad',
     paginas: [
+      { href: '/pentesting', label: 'Pentesting', linea: 'Qué es, cómo se hace y qué recibes.' },
+      { href: '/cuanto-cuesta-un-pentest', label: 'Cuánto cuesta un pentest', linea: 'Rangos en México y qué mueve el precio.' },
+      { href: '/ejemplo-reporte-pentest', label: 'Ejemplo de reporte de pentest', linea: 'Con plantilla para descargar.', precio: 'Gratis' },
       { href: '/seguridad', label: 'Ciberseguridad', linea: 'Qué cubrimos, en cuatro pasos.' },
       { href: '/#pasos', label: 'Qué hacemos', soloMenu: true },
       { href: '/seguridad/autorizacion', label: 'Autoriza una revisión', linea: 'De tu dominio, en línea y con tu firma.' },

@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
-    ...['/servicios', '/soc-2-iso-27001'].map((p) => ({
+    ...['/servicios', '/soc-2-iso-27001', '/pentesting', '/cuanto-cuesta-un-pentest', '/ejemplo-reporte-pentest'].map((p) => ({
       url: `${baseUrl}${p}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,

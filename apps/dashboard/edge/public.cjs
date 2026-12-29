@@ -15,6 +15,10 @@ ${require('./privado/api.mjs').documentar({info:{},paths:{}})}
   text('/datos/llms.txt', docs);
   for (const path of ['/llms.txt','/llms-full.txt']) text(path, docs + `
 - [Omona · Pentesting](${root}/): un simulacro de hackeo para tu empresa. Con permiso firmado, intentamos entrar a tu página, tu app o tu nube como lo haría un hacker. Te decimos por dónde se puede y cómo cerrarlo, con un reporte por cada falla comprobada. Se empieza con una llamada gratis de 30 minutos. Es un servicio aparte de la revisión defensiva de /seguridad.
+- [Pentesting: qué es y qué recibes](${root}/pentesting)
+- [Cuánto cuesta un pentest en México](${root}/cuanto-cuesta-un-pentest): rangos que publican otros proveedores, con fecha. No son precios de Omona.
+- [Ejemplo de reporte de pentesting](${root}/ejemplo-reporte-pentest): empresa inventada, con plantilla de Word.
+- [Qué es IDOR y cómo cerrarlo](${root}/blog/idor-que-es)
 - [Preparación para SOC 2, ISO 27001 e ISO 42001](${root}/soc-2-iso-27001)
 - [Más servicios](${root}/servicios): ventas, datos y marketing.
 - [Mapa por municipio](${root}/datos/mapa): ${mapa}. Negocios, empleo formal, personas ocupadas, remesas, pobreza, sequía, dos fondos federales y vivienda, cada dato con periodo, institución y liga oficial. Una página por municipio, por ejemplo ${root}/datos/mapa/guanajuato/leon. Lo que la fuente no trae dice «sin dato».
