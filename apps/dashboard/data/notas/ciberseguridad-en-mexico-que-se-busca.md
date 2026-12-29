@@ -40,6 +40,8 @@ La versión de negocio casi no se busca: «recuperar pagina de facebook» trae 1
 
 Pocas, y cada vez menos. «empresas de ciberseguridad» sumó 900 búsquedas de agosto a octubre de 2026, contra 1,240 en los mismos meses de 2025: 27 % menos. «servicios de ciberseguridad» bajó de 520 a 160, un 69 % menos. Quien sí busca vale: ese clic cuesta 5.18 y 38.63 dólares.
 
+Si lo que te pide tu cliente es una prueba de seguridad de tu app, aquí explicamos [qué es el pentesting y qué recibes](/pentesting).
+
 Por giro, casi nada: de 52 frases del tipo «ciberseguridad para restaurantes», «…para contadores» o «…para constructoras», en 39 Google no reporta búsquedas. Por ciudad: Monterrey 50 al mes, CDMX 50, Querétaro 40, Guadalajara 20, León 10.
 
 ## ¿Cuánto se busca el fraude por transferencia?

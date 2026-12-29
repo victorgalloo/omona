@@ -42,6 +42,8 @@ Para comprobar **cómo saber si una página web es segura** en una auditoría in
 
 En nuestra [medición de 304 sitios .mx](/blog/cabeceras-seguridad-web-pymes-mexico) (25-nov-2026), el 60 % no tiene HSTS y el 71 % no tiene `Content-Security-Policy`; ahí viene cómo configurarlas en Apache, Nginx, Cloudflare o Vercel.
 
+Si vendes software o guardas datos de clientes y te piden probar tu app a fondo, el siguiente paso es un [pentest: qué es, cómo se hace y qué recibes](/pentesting).
+
 ## Etapa 3: Control de acceso en ciberseguridad y nube (Mes 1)
 
 Conforme la empresa crece de 5 a 50 o 200 personas, el riesgo pasa de la página web a las cuentas internas (CRM, facturación, bancos, Google Drive, AWS o servidores):

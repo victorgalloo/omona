@@ -9,6 +9,7 @@ import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS } from '@
 import { agendaPentest, PENTEST } from '@/lib/pentest';
 import { MUDADAS } from '@/lib/secciones';
 import { Entrada } from '@/components/site/Entrada';
+import { Empezamos, Firmar } from '@/components/site/Guia';
 import { Alcance, Normas, Reporte } from '@/components/site/Pentest';
 import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
@@ -73,8 +74,10 @@ function Ligas({ tema }: { tema: Tema }) {
 
 /** El ritmo de la portada después de la entrada: blanco, y el negro solo donde la hoja del reporte se luce. Mover una sección o cambiarle el fondo es un renglón. */
 const RITMO: Paso[] = [
+  ['blanco', Firmar],
   ['blanco', Alcance],
   ['negro', Reporte],
+  ['blanco', Empezamos],
   ['blanco', Normas],
   ['blanco', Ligas],
 ];
