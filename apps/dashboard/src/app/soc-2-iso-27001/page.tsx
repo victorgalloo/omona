@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Ciberseguridad } from '@/components/site/Ciberseguridad';
 import { Entrada } from '@/components/site/Entrada';
+import { faqLd, Preguntas, Seccion } from '@/components/site/Guia';
 import { Menu } from '@/components/site/Menu';
 import { Ritmo, type Paso } from '@/components/site/Ritmo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { BASE } from '@/lib/entidad';
+import { PREGUNTAS_NORMAS } from '@/lib/guiasPentest';
 import { agendaNormas, BOTON_NORMAS, EXPLICA_SEG, NORMAS_DESC as DESC, NORMAS_TITLE as TITLE, TITULAR_SEG } from '@/lib/portada';
 import s from '@/components/site/Portada.module.css';
 
@@ -18,12 +21,14 @@ export const metadata: Metadata = {
   alternates: { canonical: URL, languages: { 'es-US': URL, 'es-MX': URL, 'x-default': URL } },
 };
 
-const RITMO: Paso[] = [['blanco', Ciberseguridad]];
+const Dudas = () => <Seccion id="preguntas" titulo="Preguntas frecuentes"><Preguntas preguntas={PREGUNTAS_NORMAS} /></Seccion>;
+const RITMO: Paso[] = [['blanco', Ciberseguridad], ['blanco', Dudas]];
 
 /** Las normas que un cliente grande puede pedir y cómo se prepara una empresa. Estaba en la portada hasta el 27-dic-2026. */
 export default function Page() {
   return (
     <div className={s.portada}>
+      <JsonLd data={{ '@context': 'https://schema.org', ...faqLd('/soc-2-iso-27001', PREGUNTAS_NORMAS) }} />
       <Menu />
       <main>
         <Entrada>

@@ -558,7 +558,7 @@ export const EXPLICA_SEG =
 /** El único llamado de la página, igual que en la portada. `lugar` dice en la agenda de cuál de los dos botones llegó. */
 export const BOTON_NORMAS = PENTEST.boton;
 export const agendaNormas = (lugar: 'entrada' | 'pasos') => agenda(`normas-${lugar}`);
-export const NORMAS_TITLE = 'Preparación para SOC 2, ISO 27001 e ISO 42001 | Omona';
+export const NORMAS_TITLE = 'SOC 2 e ISO 27001: qué son y cuál te toca | Omona';
 export const NORMAS_DESC =
   'Son las pruebas que una empresa grande puede pedirte antes de contratarte: cómo cuidas la información, tus sistemas y tus agentes de IA.';
 export const SERVICIOS_TITLE = 'Ventas, datos y marketing | Omona';
