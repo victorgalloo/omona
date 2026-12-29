@@ -11,12 +11,12 @@ import s from './Ciberseguridad.module.css';
  */
 const NORMAS = [
   ['SOC 2', 'La piden sobre todo empresas de Estados Unidos. Un auditor revisa cómo cuidas lo que tus clientes te confían, como datos, planos o facturas, y escribe un informe.'],
-  ['ISO 27001', 'Norma internacional para cuidar la información. Si la cumples, un auditor te da un certificado. Si también te piden SOC 2, parte del trabajo sirve para las dos.'],
-  ['ISO 42001', 'Para empresas que venden o usan inteligencia artificial: programas que hacen solos una tarea. Si cumples, también hay certificado. ¿No es tu caso? Sáltatela.'],
+  ['ISO 27001', 'Norma internacional para cuidar la información. Si la cumples, un auditor te da un certificado. Si también te piden SOC 2, parte del trabajo sirve para las dos, como ordenar quién entra a cada sistema.'],
+  ['ISO 42001', 'Para empresas que venden o usan inteligencia artificial: programas que redactan, contestan o deciden por ti, como un asistente de chat. Si cumples, también hay certificado. ¿No es tu caso? Sáltatela.'],
 ];
 const PASOS = [
   ['Llamada gratis de 30 minutos', 'Cuéntanos qué te pidió tu cliente. Después te damos precio, según lo que haya que preparar.'],
-  ['Vemos qué ya tienes', 'Para SOC 2 usamos una lista de 56 puntos, como que quien ya salió de tu empresa no pueda entrar al correo ni a los archivos. Te decimos cuáles ya tienes, qué va primero y quién de tu empresa puede encargarse.'],
+  ['Vemos qué ya tienes', 'Para SOC 2 usamos una lista nuestra de 56 puntos; no es la oficial. Uno de ellos: que quien ya salió de tu empresa no pueda entrar al correo ni a los archivos. Te decimos cuáles ya tienes, qué va primero y quién de tu empresa puede encargarse.'],
   ['Reglas y pruebas', 'Adaptamos a tu empresa 12 documentos de reglas, como el de contraseñas. Juntamos pruebas de que se siguen: capturas de pantalla, listas de quién tiene acceso y documentos firmados.'],
   ['Llegas con todo ordenado', 'Así puedes contestarle a tu cliente. El informe o el certificado lo da un auditor independiente, no nosotros.'],
 ];
