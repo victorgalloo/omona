@@ -6,7 +6,7 @@ import s from './Ciberseguridad.module.css';
  * Las tres que piden (Victor, 27-dic-2026). Omona NO tiene ninguna: aquí se dice que prepara a otros, nunca que cumple, certifica o garantiza,
  * y sin sellos ni logos. Mandan las reglas de `Seguridad.tsx`. «El 4200» que pidió Victor es ISO/IEC 42001: https://www.iso.org/standard/42001
  * La lista de Omona para SOC 2 tiene 56 controles y 12 políticas en borrador; 50 de los 56 se relacionan con ISO/IEC 27001 (relacionado,
- * no cumplido). El ejemplo que se da es el primero de esa lista. Solo la llamada es gratis: del diagnóstico, del plazo y de quién paga al
+ * no cumplido). Cubre los 33 criterios de seguridad de la AICPA y 5 opcionales. Los ejemplos salen de esa lista (CC6.1-01 y CC8.1-01). Solo la llamada es gratis: del diagnóstico, del plazo y de quién paga al
  * auditor no se dice nada, porque no está definido. De ISO 42001 no hay lista propia: solo se explica la norma.
  */
 const NORMAS = [
@@ -16,9 +16,9 @@ const NORMAS = [
 ];
 const PASOS = [
   ['Llamada gratis de 30 minutos', 'Cuéntanos qué te pidió tu cliente: una de estas revisiones, un pentest o las dos cosas. Después te damos precio, según lo que haya que preparar.'],
-  ['Vemos qué ya tienes', 'El auditor de SOC 2 revisa con los criterios de la AICPA, la asociación de contadores de Estados Unidos. Para ordenar el trabajo antes de esa revisión, usamos una lista nuestra de 56 puntos. Uno de ellos: que quien ya salió de tu empresa no pueda entrar al correo ni a los archivos. Te decimos cuáles ya tienes, qué va primero y quién de tu empresa puede encargarse.'],
+  ['Vemos qué ya tienes', 'El auditor de SOC 2 revisa con los criterios de la AICPA, la asociación de contadores de Estados Unidos. Antes de que llegue, revisamos contigo una lista nuestra de 56 puntos, hecha a partir de esos criterios; cubre todos los de seguridad. Dos ejemplos: que quien ya salió de tu empresa no pueda entrar a ningún sistema, y que otra persona apruebe cada cambio a tu programa antes de publicarlo. Te decimos cuáles ya tienes, qué va primero y quién de tu empresa puede encargarse.'],
   ['Reglas y pruebas', 'Adaptamos a tu empresa 12 documentos de reglas, como el de contraseñas. Juntamos pruebas de que se siguen: capturas de pantalla, listas de quién tiene acceso y documentos firmados.'],
-  ['Llegas con todo ordenado', 'Así puedes contestarle a tu cliente. El informe o el certificado lo da un auditor independiente, no nosotros.'],
+  ['Llegas con todo ordenado', 'Puedes decirle a tu cliente qué tienes listo y qué falta, y enseñarle las pruebas. Pregúntale si con eso puede avanzar mientras sale el informe o el certificado, que da un auditor independiente, no nosotros.'],
 ];
 
 /** Lo que hay detrás del título de la entrada: las tres normas y cómo se prepara una empresa. */
