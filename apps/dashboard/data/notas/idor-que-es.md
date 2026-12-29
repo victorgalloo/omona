@@ -11,9 +11,12 @@ faq: si
 
 # Qué es IDOR y cómo cerrarlo en tu app
 
-**IDOR es cuando alguien cambia un número en la dirección y ve lo de otra persona.** Las siglas vienen de *insecure direct object reference*: la app recibe el número de un pedido, una factura o un archivo y lo entrega sin revisar de quién es.
+**IDOR es cuando alguien cambia un número en la dirección y ve lo de otra persona.** Pasa cuando la app recibe el número de un pedido, una factura o un archivo y lo entrega sin revisar de quién es. Las siglas vienen del inglés *insecure direct object reference*: usar un dato con solo dar su número, sin que nadie revise.
 
-Se cierra en el servidor: antes de contestar, revisa que ese dato sea de quien lo pide. Aquí está el código que falla y el corregido, en Node y en Supabase. Lo corrimos con dos cuentas inventadas y cada resultado de esta nota salió de esa prueba.
+Si deja ver datos de tus clientes, va entre las primeras fallas por cerrar. El arreglo: antes de contestar, la app revisa que ese dato sea de quien lo pide.
+
+- **Si no programas:** tú puedes hacer la prueba con dos cuentas. Viene primero, sin código, con qué hacer si encuentras la falla.
+- **Si programas:** después está el código que falla y el corregido, en Node y en Postgres, con Supabase y sin él. Lo corrimos con dos cuentas inventadas y cada resultado de esta nota salió de esa prueba.
 
 ![Ana pide el pedido 1002, que es de Bety. Sin revisar de quién es, la app se lo muestra; al revisarlo, contesta 404, no encontrado.](/blog/idor-que-es/pedido-de-otra-persona.svg)
 
@@ -35,11 +38,20 @@ Hazlo solo en un sistema tuyo o con permiso por escrito de su dueño. De prefere
 2. Entra como Bety y copia la dirección de su pedido.
 3. Entra como Ana en otro navegador y abre esa dirección.
 4. Lo correcto es no ver nada de Bety: un «No encontrado» o una lista vacía. Si ves su pedido, hay IDOR.
-5. Repite con editar, borrar y descargar, no solo con ver. Y con todo lo que lleve un identificador: facturas, archivos, direcciones, usuarios.
+5. Repite con editar, borrar y descargar, no solo con ver. Y con todo lo que tenga su propio número: facturas, archivos, domicilios, usuarios.
 
-Si tu app usa una API, repite la solicitud con la sesión o el token de Ana y el número de Bety: puede que la pantalla esconda el dato y la API lo entregue. En las API, OWASP llama a esta falla [BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/).
+## Qué hacer si encuentras la falla
+
+1. Guarda la dirección que abriste, con qué cuenta entraste y a qué hora.
+2. Mándale esta nota a quien programa tu app. El código de abajo es para esa persona.
+3. Pídele dos cosas: que la cierre y que busque en los registros del servidor si alguien ya la usó.
+4. Cuando te diga que quedó, repite la prueba con las dos cuentas.
+
+En nuestro ejemplo, el arreglo es una sola condición. Lo que toma tiempo es revisar cada pantalla que muestre datos de alguien. Si una persona ajena ya vio datos de tus clientes, pregúntale a un abogado a quién hay que avisar y cuándo.
 
 ## Node: el código que falla y el corregido
+
+Desde aquí la nota es para quien programa. Si no eres tú, sáltate hasta «¿Basta con usar números difíciles de adivinar?».
 
 El que falla busca el pedido por número y nada más:
 
@@ -63,7 +75,7 @@ app.get('/pedidos/:id', (req, res) => {
 });
 ```
 
-`req.usuario` sale de la sesión que tu servidor ya comprobó, nunca de un dato que mande el navegador. Con una base de datos es la misma idea: `where id = $1 and cliente_id = $2`.
+`req.usuario` sale de la sesión que tu servidor ya comprobó, nunca de un dato que mande el navegador. Con una base de datos es la misma idea: `where id = $1 and cliente_id = $2`. Pon ese filtro también al editar y al borrar; si no cambió ningún renglón, contesta 404. Y si varias personas de una empresa comparten los pedidos, compara la empresa de quien entró en vez de la persona.
 
 Esto contestó cada versión cuando Ana pidió los dos pedidos (Node 26, Express 5):
 
@@ -72,7 +84,9 @@ Esto contestó cada versión cuando Ana pidió los dos pedidos (Node 26, Express
 | Su pedido, 1001 | 200, lo ve | 200, lo ve |
 | El de Bety, 1002 | 200, lo ve | 404, no encontrado |
 
-Contestamos 404 y no 403 para no confirmar que ese pedido existe.
+Contestamos 404, «no existe», y no 403, «no tienes permiso», para no confirmar que ese pedido existe.
+
+Haz la misma prueba contra tu API, con la sesión o el token de Ana y el número de Bety. Puede que la pantalla esconda el dato y la API lo entregue. En las API, esta falla se llama [BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), *broken object level authorization*.
 
 ## Supabase y Postgres: una regla por renglón
 
@@ -122,9 +136,26 @@ Con ellas, Ana no pudo crear un pedido a nombre de Bety ni pasarle el suyo: Post
 
 Tres cosas que conviene saber:
 
-- **Las reglas se suman.** Si queda una vieja con `using (true)`, Ana vuelve a ver todo; lo comprobamos. Lista las que tienes con `select policyname, cmd, qual from pg_policies where tablename = 'pedidos';`.
+- **Las reglas se suman.** Si queda una vieja con `using (true)`, Ana vuelve a ver todo; lo comprobamos. Lista las que tienes con `select policyname, cmd, qual, with_check from pg_policies where tablename = 'pedidos';`. Un `true` en cualquiera de las dos últimas columnas deja pasar a cualquiera que entre en esa regla.
 - **La llave `service_role` se salta estas reglas**, según la [documentación de Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security). Si tu servidor en Node la usa, filtra por dueño en el código, como en el ejemplo de arriba. Nunca la pongas en el navegador.
 - **Una tabla nueva sin RLS** queda abierta a quien tenga permiso sobre ella.
+
+### Postgres sin Supabase
+
+Ahí no existe `auth.uid()`: tu servidor le dice a la base quién entró, dentro de cada transacción.
+
+```sql
+create policy "cada quien ve lo suyo" on pedidos
+  for select to app
+  using ( cliente_id = nullif(current_setting('app.usuario', true), '')::uuid );
+
+begin;
+select set_config('app.usuario', $1, true);  -- $1: el id que sale de la sesión
+select id, articulo from pedidos;
+commit;
+```
+
+`app` es el usuario de Postgres con que se conecta tu servidor, y no debe ser el dueño de la tabla. En nuestra prueba, `app` vio solo el pedido de Ana y, sin decirle quién entró, ninguno. El dueño de la tabla vio los dos: a él las reglas no le aplican, salvo que actives `force row level security`.
 
 ## Una prueba automática para que no regrese
 
@@ -154,7 +185,7 @@ No. Cambiar 1002 por un identificador largo, como un UUID, hace más difícil ad
 
 ## Qué dice OWASP en 2025
 
-OWASP publica una lista con los diez riesgos principales de las aplicaciones web. En la de 2025, el [control de acceso roto](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/) sigue en primer lugar. Ahí entra IDOR: ver o editar la cuenta de otra persona con solo dar su identificador. Recomienda negar por defecto, revisar al dueño de cada registro y ponerlo en tus pruebas.
+OWASP es una organización que publica guías gratuitas de seguridad para programas, entre ellas una lista con los diez riesgos principales de las aplicaciones web. En la de 2025, el [control de acceso roto](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/) sigue en primer lugar. Ahí entra IDOR: ver o editar la cuenta de otra persona con solo dar su identificador. Recomienda negar por defecto, revisar al dueño de cada registro y ponerlo en tus pruebas.
 
 ## Preguntas frecuentes
 
@@ -166,4 +197,4 @@ OWASP publica una lista con los diez riesgos principales de las aplicaciones web
 
 ## Qué sigue
 
-Empieza hoy con dos cuentas y la ruta donde viven los datos de tus clientes. Si quieres ver cómo se reporta esta falla, con su gravedad y su arreglo, mira el [ejemplo de reporte de pentesting](/ejemplo-reporte-pentest). Y si un cliente te pide que alguien más pruebe toda tu app, aquí está [qué es un pentest y cómo se hace](/pentesting).
+Empieza hoy: dos cuentas y la pantalla donde se ven los datos de tus clientes. Si quieres ver cómo se reporta esta falla, con su gravedad y su arreglo, mira el [ejemplo de reporte de pentesting](/ejemplo-reporte-pentest). Y si un cliente te pide que alguien más pruebe toda tu app, aquí está [qué es un pentest y cómo se hace](/pentesting).
