@@ -542,6 +542,13 @@ export const CIERRE_SEG = {
   boton: { label: 'Agenda tu videollamada', href: agenda('cierre') },
 } as const;
 
+/** Una frase por servicio. Abren su sección en `/servicios` y acompañan su nombre en la lista grande de la portada: se cambian aquí, para las dos. */
+export const FRASES_SERVICIOS = {
+  ventas: 'Logra que cada «me interesa» tenga fecha para el siguiente paso.',
+  datos: ['Ten tus datos juntos', 'y pregúntales con tus palabras.'],
+  marketing: 'Haz que te reconozcan a la primera.',
+} as const;
+
 /** El título de /servicios (antes, el segundo renglón de la portada). */
 export const TITULAR_EQUIPO = 'Dedícate a tu producto. Nosotros vemos tus ventas, tus datos y tu marca.';
 export const PRODUCTO = 'El producto somos nosotros.';

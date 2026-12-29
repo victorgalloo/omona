@@ -1,3 +1,4 @@
+import { FRASES_SERVICIOS } from '@/lib/portada';
 import { AlEntrar } from './AlEntrar';
 import { Luces } from './Luces';
 import type { Tema } from './Ritmo';
@@ -42,7 +43,7 @@ export function GenioVentas({ tema }: { tema: Tema }) {
         <div className={s.texto}>
           <p className={s.autor}>Victor Jiménez Gallo · Ventas</p>
           <h3>Escala<br />tu startup.</h3>
-          <p>Logra que cada «me interesa» tenga fecha para el siguiente paso. Victor arma tu proceso de ventas y pone agentes de IA, programas que hacen solos una tarea. Un chatbot te contesta y ya. Un agente tiene manos. Los tuyos buscan empresas, escriben correos, preparan tus reuniones, dan seguimiento y dejan propuestas en borrador.</p>
+          <p>{`${FRASES_SERVICIOS.ventas} Victor arma tu proceso de ventas y pone agentes de IA, programas que hacen solos una tarea. Un chatbot te contesta y ya. Un agente tiene manos. Los tuyos buscan empresas, escriben correos, preparan tus reuniones, dan seguimiento y dejan propuestas en borrador.`}</p>
         </div>
         <AlEntrar className={s.prueba}>
           <figcaption><b>Así trabajan tus agentes de ventas</b> <span>Ejemplo</span></figcaption>
@@ -87,7 +88,7 @@ export function GenioDatos({ tema }: { tema: Tema }) {
       <div className={s.marco}>
         <div className={s.texto}>
           <p className={s.autor}>Juan José «Pepe» Cardona · Arquitectura e Ingeniería{'\u00a0'}de{'\u00a0'}Datos</p>
-          <h3>Ten tus datos juntos<br /><span>y pregúntales con tus palabras.</span></h3>
+          <h3>{FRASES_SERVICIOS.datos[0]}<br /><span>{FRASES_SERVICIOS.datos[1]}</span></h3>
           <p>Pepe es especialista en Databricks, un programa para juntar y consultar datos. Reúne lo que hoy tienes en varios lugares y tu equipo pregunta en español. Cada respuesta dice de dónde salió.</p>
         </div>
         <AlEntrar className={s.plataforma}>

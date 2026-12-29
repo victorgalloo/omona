@@ -8,13 +8,14 @@ import { BASE, ORG, PERSON } from '@/lib/entidad';
 import { PORTADA_DESC as DESC, PORTADA_TITLE as TITLE, OPERAMOS, PASOS } from '@/lib/portada';
 import { agendaPentest, PENTEST } from '@/lib/pentest';
 import { MUDADAS } from '@/lib/secciones';
-import { Entrada } from '@/components/site/Entrada';
+import { Cierre, Destacadas, EntradaNoche, Servicios } from '@/components/site/escala/Secciones';
 import { Empezamos, Firmar } from '@/components/site/Guia';
 import { Alcance, Normas, Reporte } from '@/components/site/Pentest';
 import { RedViva } from '@/components/site/RedViva';
 import { Ritmo, type Paso, type Tema } from '@/components/site/Ritmo';
 import { Foto } from '@/components/site/TresGenios';
 import s from '@/components/site/Portada.module.css';
+import e from '@/components/site/escala/Escala.module.css';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -72,13 +73,19 @@ function Ligas({ tema }: { tema: Tema }) {
   );
 }
 
-/** El ritmo de la portada después de la entrada: blanco, y el negro solo donde la hoja del reporte se luce. Mover una sección o cambiarle el fondo es un renglón. */
+/**
+ * El ritmo de la portada: la entrada de noche, lo que explica el pentest, y luego lo demás que hace Omona. Negro solo donde la hoja del reporte
+ * se luce. Mover una sección o cambiarle el fondo es un renglón.
+ */
 const RITMO: Paso[] = [
   ['blanco', Firmar],
   ['blanco', Alcance],
   ['negro', Reporte],
   ['blanco', Empezamos],
   ['blanco', Normas],
+  ['blanco', Destacadas],
+  ['blanco', Servicios],
+  ['blanco', Cierre],
   ['blanco', Ligas],
 ];
 
@@ -87,18 +94,16 @@ export default function LandingPage() {
     <div className={s.portada}>
       <script dangerouslySetInnerHTML={{ __html: LLEVA }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ ...ORG, description: DESC }, PERSON] }} />
-      <Menu />
+      <Menu tema="negro" />
       <main id="heroe">
-        <Entrada>
-          <div className={`${s.marco} ${s.titular} ${s.sola}`}>
-            <p className={s.abre}>{PENTEST.pregunta}</p>
-            <h1><span>{PENTEST.titular[0]}</span> <span>{PENTEST.titular[1]}</span></h1>
-            <p>{PENTEST.explica}</p>
-            <a className={`btn-fill ${s.boton}`} href={agendaPentest('entrada')}>{PENTEST.boton}</a>
-            <p className={s.llamada}>{PENTEST.llamada}</p>
-          </div>
-        </Entrada>
-        <Ritmo pasos={RITMO} />
+        <EntradaNoche>
+          <p className={e.abre}>{PENTEST.pregunta}</p>
+          <h1><span>{PENTEST.titular[0]}</span> <span>{PENTEST.titular[1]}</span></h1>
+          <p>{PENTEST.explica}</p>
+          <a className={`btn-fill ${e.boton}`} href={agendaPentest('entrada')}>{PENTEST.boton}</a>
+          <p className={e.llamada}>{PENTEST.llamada}</p>
+        </EntradaNoche>
+        <Ritmo pasos={RITMO} tras="negro" />
       </main>
     </div>
   );

@@ -1,5 +1,6 @@
 import { agenda } from '@/lib/oferta';
 import { PENTEST } from '@/lib/pentest';
+import { FRASES_SERVICIOS } from '@/lib/portada';
 import { Defs, Estado, Gota, Logotipo, Menu, Nodos, PERSONALIDADES, Planta, Regadera, type Personalidad } from './BloqueMarketingDibujos';
 import { MarketingVivo } from './BloqueMarketingVivo';
 import base from './Portada.module.css';
@@ -55,7 +56,7 @@ export function BloqueMarketing() {
       <div className={s.lienzo}>
         <div className={`${base.texto} ${s.relato}`}>
           <p className={base.autor}>Iván Juárez · <a href="https://www.astranexgen.com/">Astra NexGen</a> · Branding, personalidad, presencia, diseño e imagen</p>
-          <h3>Haz que te reconozcan a la primera.</h3>
+          <h3>{FRASES_SERVICIOS.marketing}</h3>
         </div>
         <MarketingVivo className={s.escena}>
           <fieldset className={s.control}>

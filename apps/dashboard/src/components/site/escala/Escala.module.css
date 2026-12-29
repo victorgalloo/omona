@@ -1,0 +1,102 @@
+/* La portada a gran escala. Letra, pesos, botones y colores son los del sitio; cambian el tamaño, el aire y el ritmo.
+   Entradas de 0.5 s y respuestas al cursor de 0.2 s. Nada depende del scroll. */
+
+/* ── Entrada: la red de noche a pantalla completa; el texto abajo, en lo negro ── */
+.entrada { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(100svh, 640px); overflow: clip; background: var(--negro); color: var(--estrella); }
+.entrada > :is(picture, canvas) { top: 44px; height: min(104vw, 100svh - 420px); }
+.titular { padding-top: min(calc(104vw - 40px), calc(100svh - 500px)); padding-bottom: 28px; }
+.titular h1 { font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.titular h1 > span { display: block; max-width: 24ch; font-size: clamp(21px, 6.2vw, 44px); line-height: 1.16; text-wrap: balance; }
+.titular h1 > span:first-child { max-width: none; margin-bottom: 0.12em; font-size: clamp(40px, 14vw, 104px); line-height: 1; }
+.titular p { max-width: 54ch; margin-top: 16px; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.titular .abre { margin: 0 0 14px; font-size: clamp(19px, 5.2vw, 28px); font-weight: 700; line-height: 1.2; }
+.boton { margin-top: 24px; padding-inline: 24px; font-size: 16px; }
+.titular .llamada { margin-top: 12px; font-size: 16px; }
+@media (min-width: 900px) {
+  /* El globo se corre a la derecha: el titular queda sobre negro limpio. */
+  .entrada > :is(picture, canvas) { top: 0; height: min(100svh, 68vw); translate: 17vw; }
+  .titular { padding-block: 120px clamp(40px, 7svh, 72px); }
+  .titular h1 > span { font-size: clamp(30px, 3vw, 52px); }
+  .titular h1 > span:first-child { font-size: clamp(72px, 7.8vw, 136px); }
+  .titular p { max-width: 50ch; margin-top: 22px; font-size: clamp(17px, 1.35vw, 20px); }
+  .titular .abre { margin-bottom: 20px; font-size: clamp(22px, 2vw, 32px); }
+  .titular .llamada { max-width: 50ch; margin-top: 14px; font-size: 16px; }
+}
+
+/* ── Carrusel ── */
+.carrusel { --hueco: 12px; padding-top: 28px; padding-bottom: clamp(88px, 11vw, 168px); }
+.fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; max-width: var(--ancho-web); margin-inline: auto; }
+.nombres { position: relative; display: flex; gap: clamp(20px, 2.2vw, 32px); min-width: 0; max-width: 100%; padding-inline: var(--margen-web); overflow-x: auto; scrollbar-width: none; }
+.nombres button { position: relative; flex: none; min-height: 48px; padding: 0; color: var(--control); font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; transition: color 0.2s ease-in-out; }
+.nombres button:is(:hover, [aria-current]) { color: var(--estrella); }
+.nombres button:focus-visible { outline-offset: -2px; }
+.barra { position: absolute; inset: auto 0 4px; height: 2px; background: var(--linea); overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--control); transform-origin: 0 0; }
+.controles { display: flex; gap: 8px; margin-left: auto; padding-inline: var(--margen-web); }
+.controles button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--control); border-radius: 4px; transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out; }
+.controles button:hover { background: var(--velo); border-color: var(--estrella); }
+.controles svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pista {
+  --orilla: max(var(--margen-web), calc((100vw - 1392px) / 2)); position: relative; display: flex; gap: var(--hueco); margin-top: 20px; padding-inline: var(--orilla); scroll-padding-inline: var(--orilla);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+:is(.pista, .nombres)::-webkit-scrollbar { display: none; }
+.tarjeta { position: relative; isolation: isolate; flex: none; width: 100%; height: clamp(500px, 74svh, 720px); padding: clamp(24px, 3.4vw, 48px); overflow: clip; border-radius: 4px; background: var(--surface-2); color: var(--estrella); scroll-snap-align: start; }
+/* Con cursor, la vecina que asoma se atenúa para no leerse como una barra. Con el dedo no: se tiene que ver mientras llega. */
+@media (min-width: 900px) { .tarjeta { opacity: 0.32; transition: opacity 0.4s ease-in-out; } .tarjeta[data-elegida] { opacity: 1; } }
+.tarjeta[data-tema='negro'] { background: #000; }
+.tarjeta:focus-visible { outline-offset: -6px; }
+.rotulo { display: block; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; }
+.tarjeta h3 { max-width: 19ch; margin-top: 14px; font-size: clamp(26px, 2.5vw, 38px); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; text-wrap: balance; text-decoration: underline transparent 2px; text-underline-offset: 6px; transition: text-decoration-color 0.2s ease-in-out; }
+.tarjeta:hover h3 { text-decoration-color: currentColor; }
+.tarjeta img { position: absolute; z-index: -1; max-width: none; }
+.tarjeta[data-forma='objeto'] img { right: 4%; top: 6%; width: 58%; height: 88%; object-fit: contain; object-position: 100% 50%; }
+.tarjeta[data-forma='pantalla'] img { left: 40%; bottom: 0; width: 72%; height: 78%; object-fit: cover; object-position: 0 0; border-radius: 4px 0 0; box-shadow: 0 0 0 1px var(--linea); }
+.tarjeta[data-forma='fondo'] img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.tarjeta[data-forma='fondo'] picture::after { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 46%; background: linear-gradient(#000 30%, transparent); }
+@media (max-width: 1199px) { .tarjeta[data-forma='objeto'] img { width: 53%; } }
+@media (max-width: 899px) {
+  /* Los botones van al pie, a la izquierda: a la derecha flota el de volver arriba. */
+  .carrusel { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .fila { display: contents; }
+  .controles { order: 3; margin: 16px 0 0; }
+  .tarjeta { height: clamp(440px, 57svh, 600px); }
+  .tarjeta h3 { max-width: 22ch; }
+  .tarjeta[data-forma='objeto'] img { inset: auto 6% 5%; width: 88%; height: 62%; object-position: 50% 100%; }
+  .tarjeta[data-forma='pantalla'] img { left: 24px; width: 150%; height: 52%; }
+  .tarjeta[data-forma='fondo'] img { object-position: 50% 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .barra i { animation: llena 8s linear both paused; }
+  .carrusel[data-frena=''] .barra i { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) { .pausa { display: none !important; } }
+@keyframes llena { from { transform: scaleX(0); } }
+
+/* ── Lista grande ── */
+.lista { position: relative; max-width: var(--ancho-web); margin-inline: auto; padding-inline: var(--margen-web); padding-bottom: clamp(88px, 11vw, 168px); }
+.lista h2 { font-size: clamp(16px, 1.4vw, 20px); font-weight: 700; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; }
+.lista a { display: block; padding-block: 28px; }
+.lista h3 { width: fit-content; font-size: clamp(48px, 15.4vw, 132px); font-weight: 700; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; transition: color 0.2s ease-in-out; }
+.lista p { max-width: 40ch; margin-top: 12px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; text-wrap: pretty; transition: color 0.2s ease-in-out; }
+.imagen { position: relative; display: block; width: min(100%, 560px); margin-top: 24px; }
+.imagen :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* La foto de Datos llega de orilla a orilla en celular; donde no, se pierde a los lados. */
+@media (max-width: 699px) { .imagen[data-luz='mexico'] { width: 100vw; margin-inline: calc(-1 * var(--margen-web)); } }
+@media (min-width: 700px) { .imagen[data-luz='mexico'] { mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); } }
+@media (min-width: 1000px) and (hover: hover) {
+  .lista { min-height: 700px; }
+  .lista ul { width: 58%; margin-top: 12px; }
+  .lista a { padding-block: 34px; }
+  .lista h3 { font-size: clamp(88px, 9.2vw, 148px); }
+  .lista:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) :is(h3, p) { color: var(--control); }
+  .imagen { position: absolute; z-index: -1; right: var(--margen-web); top: 0; width: auto; height: min(700px, 50vw); margin: 0; opacity: 0; transition: opacity 0.25s ease-in-out; pointer-events: none; }
+  .imagen:not([data-luz]) { top: 24px; height: min(600px, 41vw); }
+  [data-activa] .imagen { opacity: 1; }
+}
+
+/* ── Cierre ── */
+.cierre { padding-bottom: clamp(88px, 11vw, 168px); }
+.cierre p { max-width: 24ch; font-size: clamp(30px, 3.3vw, 52px); font-weight: 700; line-height: 1.12; letter-spacing: 0.02em; text-wrap: balance; }
+.cierre .boton { margin-top: 36px; }
+@media (prefers-reduced-motion: reduce) { .nombres button, .controles button, .tarjeta, .tarjeta h3, .lista :is(h3, p, .imagen) { transition: none; } }
