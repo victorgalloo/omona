@@ -17,7 +17,7 @@ Si deja ver datos de tus clientes, va entre las primeras fallas por cerrar. El a
 
 **¿Un cliente te pidió un pentest o SOC 2?** Esta prueba no los sustituye: revisa una sola falla, y te ayuda a llegar con ella cerrada. Para lo que te pidieron, mira [qué es un pentest](/pentesting) o [qué es SOC 2](/soc-2-iso-27001).
 
-- **Si no programas:** tú puedes hacer una primera prueba con dos cuentas. Viene primero, sin código, con qué pedirle después a quien programa.
+- **Si no programas:** tú puedes hacer una primera prueba con dos cuentas. Viene primero, sin código, y dice qué pedirle después a quien programa.
 - **Si programas:** después está el código que falla y el corregido, en Node y en Postgres. Lo corrimos con dos cuentas inventadas y cada resultado de esta nota salió de esa prueba. La regla para Supabase la probamos en Postgres, no en un proyecto de Supabase.
 
 ![Ana pide el pedido 1002, que es de Bety. Sin revisar de quién es, la app se lo muestra; al revisarlo, contesta 404, no encontrado.](/blog/idor-que-es/pedido-de-otra-persona.svg)
