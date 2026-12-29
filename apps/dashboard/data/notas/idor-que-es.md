@@ -11,12 +11,14 @@ faq: si
 
 # Qué es IDOR y cómo cerrarlo en tu app
 
-**IDOR es cuando alguien cambia un número en la dirección y ve lo de otra persona.** Pasa cuando la app recibe el número de un pedido, una factura o un archivo y lo entrega sin revisar de quién es. Las siglas vienen del inglés *insecure direct object reference*: usar un dato con solo dar su número, sin que nadie revise.
+**IDOR es cuando alguien cambia un número en la dirección y ve lo de otra persona.** Pasa cuando la app recibe el número de un pedido, una factura o un archivo y lo entrega sin revisar de quién es. Las siglas vienen del inglés *insecure direct object reference*.
 
 Si deja ver datos de tus clientes, va entre las primeras fallas por cerrar. El arreglo: antes de contestar, la app revisa que ese dato sea de quien lo pide.
 
-- **Si no programas:** tú puedes hacer la prueba con dos cuentas. Viene primero, sin código, con qué hacer si encuentras la falla.
-- **Si programas:** después está el código que falla y el corregido, en Node y en Postgres, con Supabase y sin él. Lo corrimos con dos cuentas inventadas y cada resultado de esta nota salió de esa prueba.
+**¿Un cliente te pidió un pentest o SOC 2?** Esta prueba no los sustituye: revisa una sola falla, y te ayuda a llegar con ella cerrada. Para lo que te pidieron, mira [qué es un pentest](/pentesting) o [qué es SOC 2](/soc-2-iso-27001).
+
+- **Si no programas:** tú puedes hacer una primera prueba con dos cuentas. Viene primero, sin código, con qué pedirle después a quien programa.
+- **Si programas:** después está el código que falla y el corregido, en Node y en Postgres. Lo corrimos con dos cuentas inventadas y cada resultado de esta nota salió de esa prueba. La regla para Supabase la probamos en Postgres, no en un proyecto de Supabase.
 
 ![Ana pide el pedido 1002, que es de Bety. Sin revisar de quién es, la app se lo muestra; al revisarlo, contesta 404, no encontrado.](/blog/idor-que-es/pedido-de-otra-persona.svg)
 
@@ -34,16 +36,18 @@ Cambia el 1001 por 1002 y aparece el pedido de Bety, con lo que compró y cuánt
 
 Hazlo solo en un sistema tuyo o con permiso por escrito de su dueño. De preferencia, en tu copia de pruebas y con datos inventados.
 
-1. Crea dos cuentas normales, Ana y Bety, y un pedido en cada una.
-2. Entra como Bety y copia la dirección de su pedido.
+1. Crea dos cuentas normales que no deban ver lo de la otra, Ana y Bety, y un pedido en cada una. Si tus clientes son empresas con varios usuarios, que cada cuenta sea de una empresa distinta.
+2. Entra como Bety, abre su pedido y copia la dirección de la barra del navegador.
 3. Entra como Ana en otro navegador y abre esa dirección.
 4. Lo correcto es no ver nada de Bety: un «No encontrado» o una lista vacía. Si ves su pedido, hay IDOR.
-5. Repite con editar, borrar y descargar, no solo con ver. Y con todo lo que tenga su propio número: facturas, archivos, domicilios, usuarios.
+5. Repite con las pantallas de editar y de descargar: ábrelas como Bety, copia la dirección y ábrela como Ana. Haz lo mismo con facturas, archivos y domicilios.
+
+**Si no viste nada de Bety, vas bien, pero falta la otra mitad.** La pantalla puede esconder un dato que el servidor sí entrega, y eso no se ve desde el navegador. Mándale esta nota a quien programa tu app y pídele que haga la misma prueba por dentro, también con borrar. Pídesela igual si la dirección no cambia al abrir un pedido.
 
 ## Qué hacer si encuentras la falla
 
 1. Guarda la dirección que abriste, con qué cuenta entraste y a qué hora.
-2. Mándale esta nota a quien programa tu app. El código de abajo es para esa persona.
+2. Mándaselo con esta nota a quien programa tu app. El código de abajo es para esa persona.
 3. Pídele dos cosas: que la cierre y que busque en los registros del servidor si alguien ya la usó.
 4. Cuando te diga que quedó, repite la prueba con las dos cuentas.
 
@@ -181,11 +185,11 @@ test('Ana no ve el pedido de Bety', async () => {
 
 ## ¿Basta con usar números difíciles de adivinar?
 
-No. Cambiar 1002 por un identificador largo, como un UUID, hace más difícil adivinarlo, pero la app sigue sin revisar de quién es. Basta con que la dirección se comparta o quede en un historial. Úsalo si quieres, además de la revisión, no en su lugar.
+No. Cambiar 1002 por un identificador largo y al azar, de los que se llaman UUID, hace más difícil adivinarlo, pero la app sigue sin revisar de quién es. Basta con que la dirección se comparta o quede en un historial. Úsalo si quieres, además de la revisión, no en su lugar.
 
 ## Qué dice OWASP en 2025
 
-OWASP es una organización que publica guías gratuitas de seguridad para programas, entre ellas una lista con los diez riesgos principales de las aplicaciones web. En la de 2025, el [control de acceso roto](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/) sigue en primer lugar. Ahí entra IDOR: ver o editar la cuenta de otra persona con solo dar su identificador. Recomienda negar por defecto, revisar al dueño de cada registro y ponerlo en tus pruebas.
+OWASP es una organización que publica guías gratuitas de seguridad para programas, entre ellas una lista con los diez riesgos principales de las aplicaciones web. En la de 2025, el [control de acceso roto](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/) sigue en primer lugar. Ahí entra IDOR: ver o editar la cuenta de otra persona con solo dar su identificador. Recomienda que la app niegue el acceso mientras una regla no lo permita, que revise al dueño de cada registro y que lo pongas en tus pruebas.
 
 ## Preguntas frecuentes
 
