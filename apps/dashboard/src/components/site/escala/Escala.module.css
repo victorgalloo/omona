@@ -62,7 +62,7 @@
   .controles { order: 3; margin: 16px 0 0; }
   .tarjeta { height: clamp(440px, 57svh, 600px); }
   .tarjeta h3 { max-width: 22ch; }
-  .tarjeta[data-forma='objeto'] img { inset: auto 6% 5%; width: 88%; height: 62%; object-position: 50% 100%; }
+  .tarjeta[data-forma='objeto'] img { inset: auto 6% 5%; width: 88%; height: min(62%, 95% - 192px); object-position: 50% 100%; } /* 192 px: el rótulo y un título de tres renglones */
   .tarjeta[data-forma='pantalla'] img { left: 24px; width: 150%; height: 52%; }
   .tarjeta[data-forma='fondo'] img { object-position: 50% 100%; }
 }
