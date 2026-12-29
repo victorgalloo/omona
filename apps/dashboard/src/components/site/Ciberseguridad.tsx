@@ -15,8 +15,8 @@ const NORMAS = [
   ['ISO 42001', 'Para empresas que venden o usan inteligencia artificial: programas que redactan, contestan o deciden por ti, como un asistente de chat. Si cumples, también hay certificado. ¿No es tu caso? Sáltatela.'],
 ];
 const PASOS = [
-  ['Llamada gratis de 30 minutos', 'Cuéntanos qué te pidió tu cliente. Después te damos precio, según lo que haya que preparar.'],
-  ['Vemos qué ya tienes', 'Para SOC 2 usamos una lista nuestra de 56 puntos; no es la oficial. Uno de ellos: que quien ya salió de tu empresa no pueda entrar al correo ni a los archivos. Te decimos cuáles ya tienes, qué va primero y quién de tu empresa puede encargarse.'],
+  ['Llamada gratis de 30 minutos', 'Cuéntanos qué te pidió tu cliente: una de estas revisiones, un pentest o las dos cosas. Después te damos precio, según lo que haya que preparar.'],
+  ['Vemos qué ya tienes', 'El auditor de SOC 2 revisa con los criterios de la AICPA, la asociación de contadores de Estados Unidos. Para ordenar el trabajo antes de esa revisión, usamos una lista nuestra de 56 puntos. Uno de ellos: que quien ya salió de tu empresa no pueda entrar al correo ni a los archivos. Te decimos cuáles ya tienes, qué va primero y quién de tu empresa puede encargarse.'],
   ['Reglas y pruebas', 'Adaptamos a tu empresa 12 documentos de reglas, como el de contraseñas. Juntamos pruebas de que se siguen: capturas de pantalla, listas de quién tiene acceso y documentos firmados.'],
   ['Llegas con todo ordenado', 'Así puedes contestarle a tu cliente. El informe o el certificado lo da un auditor independiente, no nosotros.'],
 ];
