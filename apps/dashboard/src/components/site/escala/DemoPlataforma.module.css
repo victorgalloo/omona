@@ -1,6 +1,7 @@
 /* El ejemplo animado de la plataforma. Contornos de 1 px, sin sombras; el azul solo marca lo que acaba de pasar.
    Las cuatro pantallas ocupan la misma celda: la más alta da el alto y nada brinca. */
-.demo { --luz: #1414e6; position: relative; min-width: 0; border: 1px solid var(--linea); border-radius: 4px; background: var(--negro); color: var(--estrella); font-size: 16px; line-height: 1.4; overflow: clip; }
+/* En su propia capa: ni sus cambios repintan la entrada ni la entrada espera a que se pinte. */
+.demo { contain: layout paint style; will-change: transform; --luz: #1414e6; position: relative; min-width: 0; border: 1px solid var(--linea); border-radius: 4px; background: var(--negro); color: var(--estrella); font-size: 16px; line-height: 1.4; overflow: clip; }
 .demo[data-tema='negro'] { --luz: #6f8cff; }
 .demo p { max-width: none; margin: 0; font-size: inherit; line-height: inherit; }
 .demo svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

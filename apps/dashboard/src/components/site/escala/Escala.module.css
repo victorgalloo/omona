@@ -27,7 +27,9 @@
 .entrada { grid-template-rows: minmax(max(100svh, 640px), auto) auto; } /* el titular va siempre en la primera pantalla; lo que el panel pase de alto crece hacia abajo */
 .demo { min-width: 0; padding: 20px var(--margen-web) 48px; }
 @media (min-width: 900px) {
-  .entrada > :is(picture, canvas) { opacity: 0.5; }
+  /* La foto baja de luz con un velo encima, no con `opacity`: así no retrasa el primer pintado. */
+  .entrada > picture::after { background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)), linear-gradient(#000, transparent 10%, transparent 62%, #000 92%); }
+  .entrada > canvas { opacity: 0.5; }
   .titular { grid-area: 1 / 1; }
   .demo { grid-area: 1 / 1 / span 2; align-self: end; justify-self: end; width: min(600px, 44vw); margin-right: max(var(--margen-web), calc((100% - var(--ancho-web)) / 2 + 8px)); padding: 88px 0 clamp(40px, 7svh, 72px); }
 }
