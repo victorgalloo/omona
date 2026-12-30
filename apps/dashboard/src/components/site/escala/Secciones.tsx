@@ -8,10 +8,11 @@ import { T as CASO } from '../casoSuperLeadsTextos';
 import base from '../Portada.module.css';
 import { RedViva } from '../RedViva';
 import { Carrusel, type Pieza } from './Carrusel';
+import { DemoPlataforma } from './DemoPlataforma';
 import { ListaGrande, type Servicio } from './ListaGrande';
 import s from './Escala.module.css';
 
-/** La entrada de la portada: la red de fibra de noche a pantalla completa y el titular abajo, en lo negro. Su foto es lo primero que se pide. */
+/** La entrada de la portada: la red de fibra de noche a pantalla completa y el titular abajo, en lo negro. Su foto es lo primero que se pide. A un lado (en celular, debajo), la plataforma trabajando. */
 export function EntradaNoche({ children }: { children: ReactNode }) {
   return (
     <div data-tema="negro" className={s.entrada}>
@@ -21,6 +22,7 @@ export function EntradaNoche({ children }: { children: ReactNode }) {
       </picture>
       <RedViva />
       <div data-entrada className={`${base.marco} ${s.titular}`}>{children}</div>
+      <div className={s.demo}><DemoPlataforma /></div>
     </div>
   );
 }
