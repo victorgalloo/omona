@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Tema } from '../Ritmo';
-import { ARCHIVO, AVANCE, CONTROL, EN_PALABRAS, ISO, MOMENTOS, PUNTOS, ROTULOS, SOC2, type Momento } from './demoPlataforma';
+import { ARCHIVO, AVANCE, CONTROL, EN_PALABRAS, ISO, MOMENTOS, PUENTE, PUNTOS, ROTULOS, SOC2, type Momento } from './demoPlataforma';
 import s from './DemoPlataforma.module.css';
 
 const N = (m: Momento) => MOMENTOS.findIndex(([x]) => x === m);
@@ -66,6 +66,7 @@ export function DemoPlataforma({ tema = 'blanco' }: { tema?: Tema }) {
     <figure ref={raiz} data-tema={tema} data-demo={MOMENTOS[m][0]} className={s.demo}>
       <p className="sr-only">{EN_PALABRAS}</p>
       <div aria-hidden="true" className={s.app}>
+        <p className={s.puente}>{PUENTE}</p>
         <div className={s.cabeza}>
           <b>Omona</b><span>Controles</span><span>Empresa ficticia</span>
         </div>
@@ -104,7 +105,7 @@ export function DemoPlataforma({ tema = 'blanco' }: { tema?: Tema }) {
         </div>
         <div className={s.avance}>
           <p><b>Tu preparación para SOC 2</b></p>
-          <p data-lado="" className={s.menor}>{SOC2[0]} <span data-ancho="">{SOC2[1]}</span></p>
+          <p className={s.menor}>{SOC2.join(' ')}</p>
           <p data-sube={va('suma') || undefined}><b>{soc2} de {AVANCE.de}</b> controles listos</p>
           <i style={{ '--va': `${(100 * AVANCE.soc2) / AVANCE.de}%`, '--mas': `${100 / AVANCE.de}%` } as React.CSSProperties} data-sube={va('suma') || undefined} />
           <p><b>{AVANCE.iso} de {AVANCE.de}</b> puntos que agrega ISO 27001</p>

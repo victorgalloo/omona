@@ -74,15 +74,15 @@ function Ligas({ tema }: { tema: Tema }) {
 }
 
 /**
- * El ritmo de la portada: la entrada de noche, lo que explica el pentest, y luego lo demás que hace Omona. Negro solo donde la hoja del reporte
- * se luce. Mover una sección o cambiarle el fondo es un renglón.
+ * El ritmo de la portada: la entrada de noche, el ejemplo de la plataforma junto a la pregunta de las normas, lo que explica el pentest, y
+ * luego lo demás que hace Omona. Negro solo donde la hoja del reporte se luce. Mover una sección o cambiarle el fondo es un renglón.
  */
 const RITMO: Paso[] = [
+  ['blanco', Normas],
   ['blanco', Firmar],
   ['blanco', Alcance],
   ['negro', Reporte],
   ['blanco', Empezamos],
-  ['blanco', Normas],
   ['blanco', Destacadas],
   ['blanco', Servicios],
   ['blanco', Cierre],
