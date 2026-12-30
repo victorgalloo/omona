@@ -24,12 +24,12 @@
 }
 
 /* El ejemplo de la plataforma: en compu, a la derecha y sobre el globo, que baja de luz; en celular, debajo del botón y a lo ancho. */
-@media (max-width: 899px) { .entrada { grid-template-rows: minmax(max(100svh, 640px), auto) auto; } } /* el titular sigue llenando la primera pantalla */
+.entrada { grid-template-rows: minmax(max(100svh, 640px), auto) auto; } /* el titular va siempre en la primera pantalla; lo que el panel pase de alto crece hacia abajo */
 .demo { min-width: 0; padding: 20px var(--margen-web) 48px; }
 @media (min-width: 900px) {
   .entrada > :is(picture, canvas) { opacity: 0.5; }
-  .entrada > :is(.titular, .demo) { grid-area: 1 / 1; }
-  .demo { align-self: end; justify-self: end; width: min(600px, 44vw); margin-right: max(var(--margen-web), calc((100% - var(--ancho-web)) / 2 + 8px)); padding: 88px 0 clamp(40px, 7svh, 72px); }
+  .titular { grid-area: 1 / 1; }
+  .demo { grid-area: 1 / 1 / span 2; align-self: end; justify-self: end; width: min(600px, 44vw); margin-right: max(var(--margen-web), calc((100% - var(--ancho-web)) / 2 + 8px)); padding: 88px 0 clamp(40px, 7svh, 72px); }
 }
 
 /* ── Carrusel ── */
