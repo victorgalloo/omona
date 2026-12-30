@@ -50,7 +50,7 @@ export function AuthorBox({ lang = 'es', className = 'ring-card mt-16 flex gap-4
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-base">
           <a href={AUTOR.github} className="liga">GitHub</a>
           <a href={AUTOR.linkedin} className="liga">LinkedIn</a>
-          <Link href={lang === 'es' ? '/open-source' : '/en/open-source'} className="liga">Open source</Link>
+          <Link href={lang === 'es' ? '/open-source' : '/en/open-source'} className="liga">{lang === 'es' ? 'Código gratis para programadores' : 'Free code for developers'}</Link>
         </p>
       </div>
     </aside>
@@ -78,7 +78,7 @@ export function notaJsonLd(n: Nota): string {
         image: `${url}/opengraph-image`,
         author: { '@id': PERSON['@id'] },
         publisher: { '@id': ORG_ID },
-        isPartOf: { '@type': 'Blog', '@id': `${BASE}/blog#blog`, name: 'Notas de ingeniería · Omona', url: `${BASE}/blog` },
+        isPartOf: { '@type': 'Blog', '@id': `${BASE}/blog#blog`, name: 'Guías de Omona', url: `${BASE}/blog` },
         citation: n.prs.map((p) => p.url),
         ...(video ? { video: { '@id': `${url}#video` } } : {}),
       },
@@ -172,7 +172,7 @@ export function NotaView({ n }: { n: Nota }) {
         <span aria-hidden className="mx-2 text-grafito">/</span>
         <Link href="/blog" className="hover:text-azul">Blog</Link>
         <span aria-hidden className="mx-2 text-grafito">/</span>
-        <Link href="/blog#ingenieria" className="hover:text-azul">{en ? 'Engineering' : 'Ingeniería'}</Link>
+        <Link href="/blog#ingenieria" className="hover:text-azul">{en ? 'Notes' : 'Notas'}</Link>
         {n.alternate && (
           <>
             <span aria-hidden className="mx-2 text-grafito">·</span>
@@ -184,7 +184,7 @@ export function NotaView({ n }: { n: Nota }) {
       </nav>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0">
-          <p className="eyebrow eyebrow-muted mb-3">{en ? `Engineering note · ${n.date}` : `Nota de ingeniería · ${fechaCorta(n.date)}`}</p>
+          <p className="eyebrow eyebrow-muted mb-3">{en ? `Note · ${n.date}` : `Nota · ${fechaCorta(n.date)}`}</p>
           <h1 className="max-w-[24ch] text-heading-lg text-obsidian">{n.h1}</h1>
           <p className="mt-6 text-base text-stone">
             {AUTOR.nombre} · {min} min · {n.tags.slice(0, 3).join(' · ')}

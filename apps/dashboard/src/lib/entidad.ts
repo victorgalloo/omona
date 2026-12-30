@@ -94,6 +94,6 @@ export const AUTOR = {
   url: 'https://victorgallo.com',
   github: 'https://github.com/victorgalloo',
   linkedin: 'https://www.linkedin.com/in/victorgalloo/',
-  bio: 'Construye agentes de IA sobre Amazon Bedrock y aporta a Hermes Agent (Nous Research) y a Strands Agents (AWS). Omona es su laboratorio open source. León, Gto.',
-  bioEn: 'Builds AI agents on Amazon Bedrock and contributes to Hermes Agent (Nous Research) and Strands Agents (AWS). Omona is his open-source lab. León, Mexico.',
+  bio: 'Cofundador de Omona, empresa que ofrece simulacros de hackeo con permiso del dueño. Vive en León, Guanajuato. Arma programas con inteligencia artificial que hacen solos una tarea y publica gratis parte de su código.',
+  bioEn: 'Co-founder of Omona. When a business owner asks, Omona tries to break into their website or app and shows how to fix what it finds. Victor also builds AI tools that do one job on their own. Lives in León, Mexico.',
 };

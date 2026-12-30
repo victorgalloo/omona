@@ -47,7 +47,7 @@ export function metadatosLista(pagina: number): Metadata {
 /**
  * La lista del blog, de cinco en cinco (Fer, 28-dic-2026): `/blog` y `/blog/pagina/N`.
  *
- * 22-nov-2026: el blog son solo las notas de ingeniería (data/notas). Las guías GEO de ventas por WhatsApp se retiraron con el producto:
+ * 22-nov-2026: el blog son solo las notas de data/notas (desde el 30-dic-2026 la entrada las presenta como guías para dueños: 50 de 59 lo son). Las guías GEO de ventas por WhatsApp se retiraron con el producto:
  * sus URLs responden 301 a /blog (next.config.js).
  */
 export function ListaBlog({ pagina }: { pagina: number }) {
@@ -56,7 +56,7 @@ export function ListaBlog({ pagina }: { pagina: number }) {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': `${BASE}/blog#blog`,
-    name: 'Notas de ingeniería · Omona',
+    name: 'Guías de Omona',
     url: `${BASE}/blog`,
     inLanguage: 'es-MX',
     author: { '@id': PERSON['@id'] },
@@ -76,14 +76,24 @@ export function ListaBlog({ pagina }: { pagina: number }) {
       <main>
         <header className="pb-10 pt-16 sm:pt-24">
           <Wrap>
-            <Eyebrow>Blog · notas de ingeniería{pagina > 1 && ` · página ${pagina}`}</Eyebrow>
-            <h1 className="text-heading-lg max-w-[22ch] text-balance text-obsidian">Lo que aprendí arreglando agentes en producción.</h1>
+            <Eyebrow>Blog · guías de Omona{pagina > 1 && ` · página ${pagina}`}</Eyebrow>
+            <h1 className="text-heading-lg max-w-[22ch] text-balance text-obsidian">Aprende a cuidar tu negocio y a salir en Google.</h1>
             <p className="mt-6 max-w-[60ch] text-sub leading-[1.38] text-charcoal">
-              Cada nota sale de un PR o un reporte real: qué falló, cómo se midió y qué se mandó upstream.
+              Guías para dueños de negocio en México y Estados Unidos. Empieza por la que te sirva hoy:{' '}
+              <Link href="/blog/whatsapp-bloqueado-por-spam" className="liga">qué hacer si te bloquean WhatsApp</Link>,{' '}
+              <Link href="/blog/como-responder-resenas-de-google" className="liga">cómo contestar reseñas de Google</Link>,{' '}
+              <Link href="/blog/recordatorio-de-pago-mensajes-de-cobranza" className="liga">cómo recordar un pago</Link> o{' '}
+              <Link href="/blog/facturas-falsas-como-saber-si-una-es-falsa" className="liga">cómo reconocer una factura falsa</Link>. Leerlas es
+              gratis y no dejas correo. Unas pocas son para programadores; si te toca una, pasa a la siguiente.
+            </p>
+            <p className="mt-4 max-w-[60ch] text-sub leading-[1.38] text-charcoal">
+              Omona también intenta entrar a tu página o a tu app, con tu permiso, y te dice cómo cerrar lo que encuentre.{' '}
+              <Link href="/pentesting" className="liga">Así es el simulacro de hackeo</Link>.
             </p>
             <p className="mono-label mt-5 flex flex-wrap gap-x-4 text-stone">
+              <span>Para programadores:</span>
+              <Link href="/open-source" className="liga">código gratis →</Link>
               <a href="/blog/rss.xml" className="liga">RSS</a>
-              <Link href="/open-source" className="liga">Open source →</Link>
             </p>
           </Wrap>
         </header>

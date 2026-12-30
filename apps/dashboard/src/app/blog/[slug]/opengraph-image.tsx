@@ -17,7 +17,7 @@ export default function Image({ params }: { params: { slug: string } }) {
     return new Response(new Uint8Array(readFileSync(join(process.cwd(), 'public', n.imageCompartir))), { headers: { 'content-type': contentType } });
   }
   return ogCard({
-    eyebrow: n ? `nota de ingeniería · ${fechaCorta(n.date)}` : 'notas de ingeniería',
+    eyebrow: n ? `nota · ${fechaCorta(n.date)}` : 'blog',
     title: n ? n.title.split(':')[0] : 'Notas de ingeniería',
     footer: 'Victor Gallo',
   });

@@ -27,10 +27,10 @@ ${n.tags.map((t) => `      <category>${esc(t)}</category>`).join('\n')}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Omona · Notas de ingeniería</title>
+    <title>Guías de Omona</title>
     <link>${BASE}/blog</link>
     <atom:link href="${BASE}/blog/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Notas de ingeniería de Victor Gallo: lo que aprendió arreglando agentes en producción (Hermes Agent, Amazon Bedrock y más).</description>
+    <description>Guías para dueños de negocio en México y Estados Unidos: cuidar el negocio, salir en Google y atender a sus clientes. Unas pocas son para programadores.</description>
     <language>es-MX</language>
     <lastBuildDate>${new Date(`${notas[0]?.updated ?? '2026-11-22'}T12:00:00-06:00`).toUTCString()}</lastBuildDate>
 ${items}
