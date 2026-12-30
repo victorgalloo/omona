@@ -116,7 +116,7 @@ export function ListaBlog({ pagina }: { pagina: number }) {
                 ))}
               </ol>
               <Paginador actual={pagina} total={total} />
-              <AuthorBox className={`${s.placa} ${s.autor}`} placa />
+              <AuthorBox className={`${s.placa} ${s.autor}`} placa guias />
             </div>
           </Wrap>
         </section>

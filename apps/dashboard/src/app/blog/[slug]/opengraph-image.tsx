@@ -5,7 +5,7 @@ import { getNota, getNotas, fechaCorta } from '@/lib/notas';
 
 export const size = OG_SIZE;
 export const contentType = 'image/png';
-export const alt = 'Nota de ingeniería · Omona';
+export const alt = 'Nota del blog de Omona';
 
 export function generateStaticParams() {
   return getNotas().map((n) => ({ slug: n.slug }));

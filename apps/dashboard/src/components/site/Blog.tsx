@@ -32,7 +32,7 @@ export function StateBadge({ state }: { state: string }) {
   );
 }
 
-export function AuthorBox({ lang = 'es', className = 'ring-card mt-16 flex gap-4 p-5', placa }: { lang?: 'es' | 'en'; className?: string; placa?: boolean }) {
+export function AuthorBox({ lang = 'es', className = 'ring-card mt-16 flex gap-4 p-5', placa, guias }: { lang?: 'es' | 'en'; className?: string; placa?: boolean; guias?: boolean }) {
   return (
     <aside data-placa={placa ? '' : undefined} className={className} aria-label={lang === 'es' ? 'Autor' : 'Author'}>
       {placa && <canvas aria-hidden="true" className={s.copia} />}
@@ -46,11 +46,11 @@ export function AuthorBox({ lang = 'es', className = 'ring-card mt-16 flex gap-4
             {AUTOR.nombre}
           </a>
         </p>
-        <p className="mt-1 max-w-[60ch] text-base text-stone">{lang === 'es' ? AUTOR.bio : AUTOR.bioEn}</p>
+        <p className="mt-1 max-w-[60ch] text-base text-stone">{lang === 'es' ? (guias ? AUTOR.bioGuias : AUTOR.bio) : guias ? AUTOR.bioGuiasEn : AUTOR.bioEn}</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-base">
           <a href={AUTOR.github} className="liga">GitHub</a>
           <a href={AUTOR.linkedin} className="liga">LinkedIn</a>
-          <Link href={lang === 'es' ? '/open-source' : '/en/open-source'} className="liga">{lang === 'es' ? 'Código gratis para programadores' : 'Free code for developers'}</Link>
+          <Link href={lang === 'es' ? '/open-source' : '/en/open-source'} className="liga">{!guias ? 'Open source' : lang === 'es' ? 'Código gratis para programadores' : 'Free code for developers'}</Link>
         </p>
       </div>
     </aside>
@@ -200,7 +200,7 @@ export function NotaView({ n }: { n: Nota }) {
             />
           )}
           <div className="geo-prose nota-prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />
-          <AuthorBox lang={n.lang} />
+          <AuthorBox lang={n.lang} guias />
         </div>
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-3">
