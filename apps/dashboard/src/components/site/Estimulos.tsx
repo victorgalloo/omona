@@ -24,7 +24,7 @@ export function Estimulos() {
     } catch { avisar('Fuente no disponible. Vuelve a intentarlo.'); }
   }
   return <details id="estimulos" className="my-4 border-b py-3 break-words">
-    <summary className="cursor-pointer font-bold">Consultar estímulos económicos de Puebla en 2020 →</summary>
+    <summary className="cursor-pointer font-bold">Apoyos económicos que dio Puebla en 2020 →</summary>
     <form onSubmit={consultar} className="my-4 flex flex-wrap items-end gap-3">
       <label>RFC empresarial exacto (opcional)
         <input className="block w-full border p-2" name="rfc" autoComplete="off" disabled={ocupado} onChange={() => { mostrar(undefined); avisar(''); }} />

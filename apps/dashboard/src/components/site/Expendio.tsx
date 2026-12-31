@@ -11,7 +11,7 @@ export function Expendio(){
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
  return <details id="expendio" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar permisos de expendio de gas LP →</summary>
+  <summary className="cursor-pointer font-bold">Permisos para vender gas LP al público y su fecha →</summary>
   <p className="my-3">Consulta la fecha en que se otorgó cada permiso de expendio de gas LP (ES, AUT y BOD). No demuestra que siga vigente.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>

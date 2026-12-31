@@ -11,7 +11,7 @@ export function Actos(){
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
  return <details id="actos" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar permisos y autorizaciones de telecomunicaciones →</summary>
+  <summary className="cursor-pointer font-bold">Otros permisos de telefonía, internet y similares: tipo y fecha →</summary>
   <p className="my-3">Consulta el tipo y la fecha de otorgamiento en el registro de marzo de 2026. El registro no especifica el uso. El folio identifica el acto, no a la empresa.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>

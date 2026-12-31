@@ -22,7 +22,7 @@ export function Plantas(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="plantas" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar precios históricos de gas LP por planta →</summary>
+  <summary className="cursor-pointer font-bold">Precios del gas LP por planta, de años pasados →</summary>
   <p className="my-3">Busca un permiso exacto o recorre los bloques. La fecha indica cuándo aparece por primera vez cada precio en la selección, no una tarifa máxima ni un precio vigente.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-4">

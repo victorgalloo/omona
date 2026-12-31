@@ -19,7 +19,7 @@ export function Zapopan(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="zapopan" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar licencias de giro otorgadas en Zapopan →</summary>
+  <summary className="cursor-pointer font-bold">Licencias de negocio que dio Zapopan, por año →</summary>
   <p className="my-3">Revisa el número de licencia y el mes de otorgamiento. Para ubicar la fila, abre el archivo del año en la fuente municipal.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-2">

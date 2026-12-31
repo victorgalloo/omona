@@ -11,7 +11,7 @@ export function Concesiones(){
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
  return <details id="crt" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar concesiones comerciales de telecomunicaciones →</summary>
+  <summary className="cursor-pointer font-bold">Concesiones para vender telefonía, internet y similares: tipo y fecha →</summary>
   <p className="my-3">Consulta el tipo y la fecha de otorgamiento en el registro de marzo de 2026. El folio identifica el título, no a la empresa.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>

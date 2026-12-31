@@ -18,7 +18,7 @@ export function Contratos(){
   }catch{msg('No se pudo consultar. Intenta de nuevo.')}finally{wait(false)}
  }
  return <details id="contratos" className="my-4 border-y py-3">
-  <summary className="cursor-pointer font-bold">Consultar contratos históricos por proveedor o proceso →</summary>
+  <summary className="cursor-pointer font-bold">Contratos de gobierno de años pasados: Guadalajara, Nuevo León, Puebla y CDMX →</summary>
   <p className="my-3">Elige una fuente. Puedes dejar los filtros vacíos o buscar por claves exactas. No ingreses datos personales.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void consultar(e.currentTarget)}}>
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">

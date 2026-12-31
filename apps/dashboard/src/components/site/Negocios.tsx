@@ -198,9 +198,9 @@ export function Negocios({ pedido, alContar }: { pedido: { q: string; n: number 
   return (
     <div ref={raiz} id="negocios" className="ph-no-capture mt-10 scroll-mt-20 border-t border-electrico pt-6 text-obsidian" data-ph-no-capture="" data-private="">
       <style>{'html[data-datos-negocios] a.fixed[data-evento=whatsapp]{display:none!important}'}</style>
-      <h2 className="text-balance !text-[length:clamp(24px,2.4vw,32px)] !leading-[1.15]">Establecimientos y negocios</h2>
-      <p className="mt-2 max-w-[90ch] text-base">Busca por nombre, giro, estado o municipio en el directorio del INEGI.</p>
-      <form role="search" aria-label="Establecimientos y negocios" onSubmit={enviar} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_auto] lg:items-end">
+      <h2 className="text-balance !text-[length:clamp(24px,2.4vw,32px)] !leading-[1.15]">Busca negocios por giro y municipio</h2>
+      <p className="mt-2 max-w-[90ch] text-base">Prueba con giro «restaurante» y municipio «León». Ves el nombre, el giro, el municipio y cuántas personas trabajan ahí. No trae teléfono ni domicilio: con el nombre los buscas en Google Maps.</p>
+      <form role="search" aria-label="Busca negocios por giro y municipio" onSubmit={enviar} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_auto] lg:items-end">
         <label className="min-w-0 text-[14px]">Nombre<input className={CAMPO} type="search" value={form.q} onChange={cambia('q')} maxLength={80} autoComplete="off" spellCheck={false} placeholder="Ej. papelería" /></label>
         <label className="min-w-0 text-[14px]">Giro<input className={CAMPO} value={form.giro} onChange={cambia('giro')} maxLength={80} autoComplete="off" placeholder="Ej. abarrotes" /></label>
         <label className="min-w-0 text-[14px]">Estado
@@ -221,8 +221,8 @@ export function Negocios({ pedido, alContar }: { pedido: { q: string; n: number 
         </>
       )}
       <p className="mt-6 max-w-[90ch] text-[14px]">
-        Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), corte del 25 de noviembre de 2026. Omona clasificó los giros y protegió los nombres, sin aval del INEGI. Que un nombre mencione una marca no prueba que sea sucursal ni distribuidor.{' '}
-        <a className="liga" href="/datos/fuentes/inegi-denue">Qué incluye</a> · <a className="liga" href="/datos/avisos">Pedir que se quite un negocio, con su ref.</a>
+        Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), corte del 25 de noviembre de 2026. Es la lista de negocios del país que publica el INEGI. Omona los agrupó por giro y tapó los nombres que podrían ser de una persona, sin aval del INEGI. Que un nombre mencione una marca no prueba que sea sucursal ni distribuidor.{' '}
+        <a className="liga" href="/datos/fuentes/inegi-denue">Qué incluye</a> · <a className="liga" href="/datos/avisos">Pide que se quite un negocio, con su número de referencia</a>
       </p>
     </div>
   );

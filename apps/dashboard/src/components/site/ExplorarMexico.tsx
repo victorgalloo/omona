@@ -38,7 +38,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
                 {portada ? '¿Y si pudieras hacerle una query a México?' : 'Empresas de México'}
               </h1>
               <p className="mb-4 mt-3 text-base">
-                Busca por nombre o RFC. Primero salen las empresas y después los establecimientos y negocios que coinciden.
+                Encuentra negocios para ofrecerles lo tuyo, o mira qué hay publicado de un cliente o proveedor. Es gratis y sin registro. Aquí buscas por nombre o RFC; más abajo, por giro y municipio.
               </p>
             </>
           }
@@ -46,7 +46,7 @@ export function ExplorarMexico({ portada = false }: { portada?: boolean }) {
         <div className={s.caja}>
         {!portada && (
           <p className="mt-6 text-base">
-            ¿Buscas datos de un lugar? <a className="liga" href="/datos/mapa">Mira cómo está tu municipio</a> o <a className="liga" href="/datos/en-vivo">abre el globo en vivo</a>.
+            ¿Te interesa una zona? <a className="liga" href="/datos/mapa">Mira cómo está tu municipio</a>. Lo que sigue son consultas para otros ramos, como gasolina, transporte o permisos: si no es lo tuyo, sáltatelas. Y si tienes curiosidad, <a className="liga" href="/datos/en-vivo">abre el globo en vivo</a>, con aviones y sismos.
           </p>
         )}
         <Establecimientos />

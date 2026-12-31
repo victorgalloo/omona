@@ -19,7 +19,7 @@ export function Usdot(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="usdot" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar registros USDOT de transportistas en México →</summary>
+  <summary className="cursor-pointer font-bold">Transportistas de México con USDOT, su número en Estados Unidos →</summary>
   <p className="my-3">Busca por número USDOT, por código estatal de la FMCSA o deja ambos campos vacíos para recorrer el censo histórico seleccionado.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-3">

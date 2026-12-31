@@ -19,7 +19,7 @@ export function Srft(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="srft" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar contratos de proyectos con recursos federales →</summary>
+  <summary className="cursor-pointer font-bold">Contratos de proyectos con dinero del gobierno federal →</summary>
   <p className="my-3">Elige dónde se reportó la obra. El informe indica el primer corte incluido, no el año de firma. Selección de 28 entidades. El archivo de 2023 cubre 11 y se consulta por separado.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-2">

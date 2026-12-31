@@ -11,7 +11,7 @@ export function Logistica(){
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
  return <details id="logistica" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar permisos de transporte, comercialización y distribución de gas LP →</summary>
+  <summary className="cursor-pointer font-bold">Permisos para transportar, vender y repartir gas LP, y su fecha →</summary>
   <p className="my-3">Consulta la fecha en que se otorgó cada permiso de transporte, comercialización y distribución de gas LP (TRA, COM, DIST/AUT y DIST/PLA). La fecha de otorgamiento es la que reporta la CNE. Puede ser anterior al año del permiso, que en esos casos coincide con el inicio de vigencia. No demuestra que siga vigente.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>

@@ -19,7 +19,7 @@ export function Cgtma(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="cgtma" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar licencias históricas de Puebla capital →</summary>
+  <summary className="cursor-pointer font-bold">Licencias que dio la ciudad de Puebla, por año →</summary>
   <p className="my-3">Busca por año de inicio de vigencia. El trimestre identifica el archivo municipal, no la fecha de apertura.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-2">

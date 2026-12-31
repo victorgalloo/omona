@@ -22,7 +22,7 @@ export function Tarifas(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="tarifas" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar tarifas máximas de gas LP →</summary>
+  <summary className="cursor-pointer font-bold">Tarifas máximas del gas LP, el de tanque o cilindro →</summary>
   <p className="my-3">Elige una serie de la Comisión Nacional de Energía. Puedes filtrar por permiso exacto y año. Las tarifas máximas no indican cuánto pagó cada empresa.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-4">

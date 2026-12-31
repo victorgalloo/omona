@@ -11,7 +11,7 @@ export function Matrices(){
   }catch{msg('Fuente no disponible. Intenta de nuevo.')}finally{wait(false)}
  }
  return <details id="matrices" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar matrices contables por LEI →</summary>
+  <summary className="cursor-pointer font-bold">Grupos de empresas: cuál suma las cuentas de cuál →</summary>
   <p className="my-3">¿Qué empresa consolida directamente las cuentas de otra? Compara sus identificadores LEI. No es una lista de accionistas.</p>
   <button type="button" disabled={busy} onClick={()=>void buscar(1)}>Ver desde la primera página</button>
   <p role="status">{status}</p>

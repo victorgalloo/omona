@@ -20,7 +20,7 @@ export function Establecimientos(){
   }catch{informar('Consulta no disponible. Revisa los códigos y vuelve a intentar.')}finally{cargando(false)}
  }
  return <details className="my-4 border-y py-3" id="establecimientos">
-  <summary className="cursor-pointer font-bold">Consultar establecimientos por CLEE o actividad →</summary>
+  <summary className="cursor-pointer font-bold">Locales por claves del INEGI, para quien ya las usa →</summary>
   <p className="my-3">Usa la clave de entidad del INEGI y, si quieres, los primeros dígitos de la actividad. Una CLEE exacta sustituye ambos filtros. Los cortes históricos solo incluyen claves e identificadores no repetidos en cortes posteriores. En la selección adicional de noviembre, el municipio o la actividad que reporta el INEGI difieren de los dígitos de la CLEE. La ausencia no prueba un cierre.</p>
   <form onChange={()=>{set(undefined);informar('')}} onSubmit={e=>{e.preventDefault();void consulta(e.currentTarget)}}>
    <fieldset disabled={busy} className="flex min-w-0 flex-wrap items-end gap-3">

@@ -201,10 +201,10 @@ export function ConsultaMexico() {
     >
       <div className={s.center}>
         <div role="heading" aria-level={2} id="consulta-titulo">
-          <span aria-hidden="true" className={s.kicker}>Omona / Datos MX</span>
-          Consulta <em>el mapa de México</em>
+          <span aria-hidden="true" className={s.kicker}>Datos MX</span>
+          Mira cuántos negocios hay <em>en cada estado</em>
         </div>
-        <h2 id="alcance-mx">Compara cuántos establecimientos hay por estado, giro y tamaño.</h2>
+        <h2 id="alcance-mx">Compara los estados por giro y por tamaño de negocio, para decidir en cuál ofrecer lo tuyo.</h2>
         <MapaMexico
           names={states}
           request={request}
@@ -260,7 +260,7 @@ export function ConsultaMexico() {
           </div>
           {!local && !data && (
             <>
-              <div>Elige un ejemplo · Solo estados, no municipios.</div>
+              <div>Pica un ejemplo para empezar · Aquí solo hay estados; los municipios están en otro mapa.</div>
               <div className={s.examples} role="group" aria-label="Preguntas de ejemplo">
                 {questions.map((q, k) => (
                   <button
@@ -344,9 +344,9 @@ export function ConsultaMexico() {
         </div>
       </div>
       <div className={s.more}>
-        {process.env.NEXT_PUBLIC_READ_ONLY === '1' && <a href="#empresas">Volver al directorio</a>}
-        <a href="/datos">Explorar Datos MX</a>
-        <a href="/#heroe">Conoce Omona ↓</a>
+        {process.env.NEXT_PUBLIC_READ_ONLY === '1' && <a href="#empresas">Volver al buscador</a>}
+        <a href="/datos/mapa">Abrir el mapa por municipio</a>
+        <a href="/#heroe">Conoce Omona</a>
       </div>
     </section>
   );

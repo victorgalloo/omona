@@ -503,9 +503,9 @@ export function Directorio({ alBuscar, otros, cabeza }: { alBuscar: (q: string) 
         </button>
       </form>
       <p id="consulta-limite" className="mt-2 max-w-[90ch] text-[14px]">
-        No escribas datos personales.{' '}
-        <a href="#mapa-mx" className="liga">
-          Consultar el mapa por estado y giro ↓
+        No escribas datos personales, como tu CURP o tu teléfono.{' '}
+        <a href="#negocios" className="liga">
+          Buscar por giro y municipio ↓
         </a>
       </p>
       {aviso && <p role="alert">{aviso}</p>}
@@ -541,12 +541,12 @@ export function Directorio({ alBuscar, otros, cabeza }: { alBuscar: (q: string) 
       )}
       {!fallo && !dir && !cob && (sinBuscar || cargando) && (
         <p className="mt-2 text-sm" data-cobertura-rfc="">
-          Cobertura parcial: cerca de 200 mil empresas por RFC · Cada resultado trae su fecha de corte
+          De cada empresa ves qué institución la menciona, en qué situación y hasta qué día llega el dato. Es una lista parcial: cerca de 200 mil empresas, no todas las de México.
         </p>
       )}
       {!fallo && (dir?.nota || sinBuscar || cargando) && (
         <details className="text-sm">
-          <summary className="cursor-pointer text-electrico">Qué prueba y qué no prueba esta búsqueda</summary>
+          <summary className="cursor-pointer text-electrico">Qué te dice esta búsqueda y qué no</summary>
           Busca en los RFC de 12 que publican el SAT, GLEIF y padrones y contrataciones de algunos gobiernos. No son todas
           las empresas de México. {dir?.nota || NOTA}
         </details>

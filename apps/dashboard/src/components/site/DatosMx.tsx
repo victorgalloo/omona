@@ -5,7 +5,7 @@ import { Encabezado } from '@/components/site/Encabezado';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
 import { BASE, ORG, ORG_ID } from '@/lib/entidad';
-import { HERO_SEG, HERO_SEG_EN } from '@/lib/portada';
+import { agenda } from '@/lib/oferta';
 import {
   CORREO_CORRECCIONES, DATOS, descripcionFuente, buscarEmpresas, enlaceBusqueda, fechaCorte, leer, ligaLicencia, metasDe,
   nombreLicencia, numero, totales, type ListaFuentes,
@@ -38,16 +38,21 @@ export const T = {
     claude: 'Claude Code',
     chat: 'Claude o ChatGPT: Conectores → agregar conector personalizado → pega la liga del conector.',
     cursor: 'Cursor (~/.cursor/mcp.json)',
-    openapi: 'Descripción OpenAPI',
-    llms: 'Guía para modelos (llms.txt)',
-    fuentesH: 'Fuentes',
-    fuentesSub: 'Cada fuente con su institución, qué trae, su fecha de corte, su licencia y la liga oficial.',
-    fuentesLiga: 'Ver el directorio de fuentes',
-    metodoH: 'Método',
+    openapi: 'Instrucciones para conectarte',
+    llms: 'Guía para asistentes de IA',
+    listaFuentes: 'Lista de fuentes para tu sistema',
+    catH: 'Para programadores: conecta estos datos a tu sistema',
+    catSub: '¿No programas? Sáltate esta parte. Si programas, hay una conexión gratis para consultar los datos desde otro sistema o con un asistente como ChatGPT o Claude.',
+    ejemplo: 'Un ejemplo de lo que se averigua con estas fuentes:',
+    algunas: 'Algunas de las instituciones:',
+    fuentesH: 'De dónde salen los datos',
+    fuentesSub: 'De cada fuente te decimos qué institución la publica, qué trae, hasta qué día llega y qué permiso da para usarla. También te damos la liga oficial.',
+    fuentesLiga: 'Ver todas las fuentes',
+    metodoH: 'Cómo cuidamos los datos',
     metodo: [
-      'Solo empresas e instituciones (personas morales). Nunca personas físicas: un RFC de 13 caracteres no se guarda.',
-      'Cada dato lleva su institución, su fecha de corte y la liga oficial de donde salió.',
-      'No sustituye a la fuente oficial: confirma ahí antes de decidir. No estar en una fuente no prueba nada, y estar puede haber cambiado después del corte.',
+      'En la búsqueda por RFC solo hay empresas e instituciones. No guardamos RFC de personas: son los de 13 caracteres.',
+      'Cada dato dice qué institución lo publicó y hasta qué día llega. También trae la liga oficial, para que lo revises tú.',
+      'Esto no sustituye a la fuente oficial: confirma ahí antes de decidir. Si una empresa no aparece, eso no prueba nada. Si aparece, su situación pudo cambiar después de la fecha que ves.',
     ],
     correccion: '¿Es tu empresa y hay un error? Escríbenos a',
     avisos: 'avisos y correcciones',
@@ -65,7 +70,7 @@ export const T = {
     fisica: 'Solo empresas: un RFC de 13 caracteres es de persona física y aquí no se guarda ni se busca.',
     caida: 'El servicio no contestó a tiempo. Vuelve a intentar en un minuto.',
     cierreCeja: 'Seguridad',
-    seg: { titular: HERO_SEG.titular, frase: HERO_SEG.frase, boton: HERO_SEG.boton, href: '/seguridad' },
+    seg: { titular: '¿Tienes página o app? También la ponemos a prueba', frase: 'Esto es aparte del buscador. Con tu permiso, en Omona intentamos entrar a tu página como lo haría un hacker. Te decimos por dónde se puede y cómo cerrarlo. En una llamada gratis de 30 minutos vemos qué probar y te cotizamos.', boton: 'Agenda tu llamada gratis', href: agenda('datos') },
   },
   en: {
     path: '/en/data',
@@ -74,27 +79,32 @@ export const T = {
     desc: 'Search a Mexican company by name or RFC and see what SAT, INEGI, Profeco and other official sources publish, with date and link. Free.',
     ceja: 'Datos MX',
     h1: 'Companies and markets in Mexico.',
-    sub: 'Search by legal name or RFC (tax ID). Compare export opportunities by state and industry. Free.',
+    sub: 'Look up a Mexican company before you buy from it or sell to it. It’s free, with no sign-up. All you need is its name or its RFC, Mexico’s tax ID.',
     campo: 'Company or 12-character RFC',
     boton: 'Search',
     prueba: 'Try',
-    cifras: (f: string, r: string, c: string) => `${f} official sources · ${r} records · latest cut-off: ${c}`,
+    cifras: (f: string, r: string, c: string) => `${f} official sources · ${r} records · data through ${c}`,
     agentesH: 'For agents',
     agentesSub: 'The same data, for your AI assistant to query on its own. No key, no sign-up; 60 queries per minute.',
     conector: 'Connector URL (MCP)',
     claude: 'Claude Code',
     chat: 'Claude or ChatGPT: Connectors → add custom connector → paste the connector URL.',
     cursor: 'Cursor (~/.cursor/mcp.json)',
-    openapi: 'OpenAPI description',
-    llms: 'Guide for models (llms.txt)',
-    fuentesH: 'Sources',
-    fuentesSub: 'Each source with its institution, what it holds, its cut-off date, its license and the official link (in Spanish).',
-    fuentesLiga: 'See the source directory',
-    metodoH: 'Method',
+    openapi: 'How to connect',
+    llms: 'Guide for AI assistants',
+    listaFuentes: 'Source list for your software',
+    catH: 'For developers: connect this data to your software',
+    catSub: 'Not a developer? Skip this part. If you are, there’s a free connection for looking up the data from your own software or an AI assistant.',
+    ejemplo: 'An example of what these sources can tell you:',
+    algunas: 'Some of the institutions, by their Spanish names:',
+    fuentesH: 'Where the data comes from',
+    fuentesSub: 'For each source, you see who publishes it, what’s in it, how recent it is and the license it comes with. You also get the official link, in Spanish.',
+    fuentesLiga: 'See all the sources',
+    metodoH: 'How we handle the data',
     metodo: [
-      'Companies and institutions only (legal entities). Never individuals: a 13-character RFC is not stored.',
-      'Every fact carries its institution, its cut-off date and the official link it came from.',
-      'It does not replace the official source: confirm there before deciding. Not being in a source proves nothing, and being in one may have changed after the cut-off.',
+      'The tax ID search only has companies and institutions. A 13-character RFC belongs to a person, so we don’t keep it.',
+      'Every fact tells you who published it and how recent it is. It also links to the official page, so you can check it yourself.',
+      'This doesn’t replace the official source, so check there before you decide. A company that isn’t listed here may still be real. And if it is listed, its status may have changed since the date shown.',
     ],
     correccion: 'Is it your company and something is wrong? Write to',
     avisos: 'notices and corrections',
@@ -112,7 +122,7 @@ export const T = {
     fisica: 'Companies only: a 13-character RFC belongs to an individual and is neither stored nor searched here.',
     caida: 'The service did not answer in time. Try again in a minute.',
     cierreCeja: 'Security',
-    seg: { titular: 'Cybersecurity for your business.', frase: HERO_SEG_EN.frase, boton: HERO_SEG_EN.boton, href: '/en/security' },
+    seg: { titular: 'Have a website or app? We can test its security too', frase: 'This is separate from the free search. With your permission, our team at Omona tries to break into your website the way a hacker would. We show you how someone could get in and how to fix it. On a free 30-minute video call, we pick what to test and give you a quote.', boton: 'Book your free call', href: agenda('data-en') },
   },
 } as const;
 
@@ -202,10 +212,10 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
                 </div>
                 <h1 id="titulo-datos" className="mt-2 text-balance text-[length:clamp(36px,5vw,68px)] !leading-[1.1]">{t.h1}</h1>
                 <p className="mt-3 max-w-[78ch] text-pretty text-base leading-[1.45]">{t.sub}</p>
-                <p className="mt-3 text-base"><a className="liga" href={lang === 'es' ? '/showroom' : '/en/showroom'}>{lang === 'es' ? 'Demo: ¿a qué hoteles vender primero?' : 'Demo: which hotels should you pitch first?'} →</a></p>
+                <p className="mt-3 text-base"><a className="liga" href={lang === 'es' ? '/showroom' : '/en/showroom'}>{lang === 'es' ? 'Demo: ¿a qué hoteles vender primero?' : 'See an example: which hotels would you pitch first?'} →</a></p>
                 {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? (
                   <p className="mt-4 text-base">
-                    {lang === 'es' ? 'Consulta el directorio en español. ' : 'Company search is available in Spanish. '}
+                    {lang === 'es' ? 'Consulta el directorio en español. ' : <>{'For each company, you see which official sources list it, its status there and the date of the record. It covers about 200,000 companies, not every one in Mexico. The search page is in Spanish: type a name or RFC and tap «Buscar», which means Search. '}<Link className="liga" href="/datos">Open the search (in Spanish)</Link> · </>}
                     <Link className="liga" href="/datos/fuentes">{lang === 'es' ? 'Explora las fuentes' : 'Browse sources'}</Link>
                   </p>
                 ) : (
@@ -244,8 +254,8 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
         <section className="panel-noche py-[clamp(40px,5vw,72px)]" aria-labelledby="agentes">
           <Wrap>
             {process.env.NEXT_PUBLIC_READ_ONLY === '1' ? <>
-              <h2 id="agentes" className="text-heading">{lang === 'es' ? 'Catálogo de fuentes' : 'Source catalog'}</h2>
-              <p className="mt-3">{lang === 'es' ? 'La cobertura del directorio se indica junto a los resultados. Consulta el alcance de la API en OpenAPI.' : 'See OpenAPI for current coverage.'}</p>
+              <h2 id="agentes" className="text-heading">{t.catH}</h2>
+              <p className="mt-3">{t.catSub}</p>
             </> : <><h2 id="agentes" className="text-heading">{t.agentesH}</h2>
             <p className="mt-3 max-w-[64ch] text-base text-white">{t.agentesSub}</p></>}
             <div className="mt-6 grid min-w-0 max-w-[900px] gap-5 text-white">
@@ -253,7 +263,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
               <div className="min-w-0"><p className="sello">{t.claude}</p><Codigo>{`claude mcp add --transport http datos-mx ${mcp}`}</Codigo></div>
               <div className="min-w-0"><p className="sello">{t.cursor}</p><Codigo>{`{ "mcpServers": { "datos-mx": { "url": "${mcp}" } } }`}</Codigo></div></>}
               <p className="text-base">
-                <a href="/datos/openapi.json" className="liga">{t.openapi}</a> · <a href="/datos/llms.txt" className="liga">{t.llms}</a> · <a href="/datos/v1/fuentes" className="liga">/datos/v1/fuentes</a>
+                <a href="/datos/openapi.json" className="liga">{t.openapi}</a> · <a href="/datos/llms.txt" className="liga">{t.llms}</a> · <a href="/datos/v1/fuentes" className="liga">{t.listaFuentes}</a>
               </p>
             </div>
           </Wrap>
@@ -265,10 +275,10 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
               <div>
                 <h2 id="fuentes" className="text-heading">{t.fuentesH}</h2>
                 <p className="mt-3 max-w-[56ch] text-base">{t.fuentesSub}</p>
-                {!q && <p className="mt-3 text-base"><Link className="liga" href={lang === 'es' ? '/plantas-volkswagen-silao-puebla' : '/en/volkswagen-plants-silao-puebla'}>
+                {!q && <p className="mt-3 text-base">{t.ejemplo} <Link className="liga" href={lang === 'es' ? '/plantas-volkswagen-silao-puebla' : '/en/volkswagen-plants-silao-puebla'}>
                   {lang === 'es' ? '¿Qué abrió Volkswagen en Silao y en Puebla?' : 'What did Volkswagen open in Silao and Puebla?'}
                 </Link></p>}
-                {INSTITUCIONES.length > 0 && <p className="mt-3 max-w-[60ch] text-base">{INSTITUCIONES.join(' · ')}…</p>}
+                {INSTITUCIONES.length > 0 && <p className="mt-3 max-w-[60ch] text-base">{t.algunas} {INSTITUCIONES.join(' · ')}…</p>}
                 <p className="mt-4 text-base"><Link href="/datos/fuentes" className="liga">{t.fuentesLiga} →</Link></p>
               </div>
               <div>
@@ -289,7 +299,7 @@ export async function DatosPage({ lang, q }: { lang: Lang; q?: string }) {
             <Eyebrow>{t.cierreCeja}</Eyebrow>
             <h2 id="seguridad" className="text-titular text-white">{t.seg.titular}</h2>
             <p className="mt-4 max-w-[60ch] text-sub text-white">{t.seg.frase}</p>
-            <p className="mt-8"><Link href={t.seg.href} className="btn-fill inline-flex h-12 items-center px-8">{t.seg.boton}</Link></p>
+            <p className="mt-8"><a href={t.seg.href} className="btn-fill inline-flex h-12 items-center px-8">{t.seg.boton}</a></p>
           </Wrap>
         </section>
       </main>

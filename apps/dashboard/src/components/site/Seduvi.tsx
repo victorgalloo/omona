@@ -19,7 +19,7 @@ export function Seduvi(){
  }
  const cls='campo w-full min-w-0 p-2';
  return <details id="seduvi" className="my-4 border-b py-3 break-words">
-  <summary className="cursor-pointer font-bold">Consultar anuncios publicitarios de la Ciudad de México →</summary>
+  <summary className="cursor-pointer font-bold">Anuncios publicitarios registrados en la Ciudad de México en julio de 2018 →</summary>
   <p className="my-3">Consulta por alcaldía los anuncios registrados en julio de 2018. No muestra la situación actual.</p>
   <form onChange={()=>{set(undefined);msg('')}} onSubmit={e=>{e.preventDefault();void buscar(e.currentTarget)}}>
    <fieldset disabled={busy} className="grid min-w-0 gap-3 md:grid-cols-2">
