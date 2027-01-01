@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:00:29.650Z",
+  "generatedAt": "2027-01-01T14:00:38.460Z",
   "author": "victorgalloo",
   "stats": {
     "prs": 11,
@@ -165,7 +165,7 @@
       "additions": 89,
       "deletions": 4,
       "changedFiles": 6,
-      "comments": 0,
+      "comments": 1,
       "fixes": "#157761",
       "area": "build",
       "es": "Los scripts de build de Node ya corren desde un checkout con symlink (antes salían en 0 sin hacer nada).",
@@ -185,7 +185,7 @@
       "additions": 34,
       "deletions": 1,
       "changedFiles": 3,
-      "comments": 0,
+      "comments": 2,
       "fixes": "#157834",
       "area": "gateway",
       "es": "/bg enviado como respuesta a un mensaje ahora le pasa ese mensaje al agente en segundo plano como contexto.",
