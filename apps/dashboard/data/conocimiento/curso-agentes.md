@@ -1,10 +1,10 @@
 ---
-title: Curso · Pon a los agentes a hacer el trabajo
+title: Curso · Pon a la IA a trabajar
 orden: 55
-linea: Mi curso en español para encargarle el trabajo a un agente de IA.
+linea: Aprende en español a encargarle trabajo a la IA. El primer nivel es gratis.
 lang: es
 fondo: /cursos
-fondo_texto: El curso y la lista de espera
+fondo_texto: Conoce el curso
 ---
 - Un agente de IA es un programa que hace la tarea completa: tú encargas y apruebas.
 - El Nivel 0 y la biblioteca de instrucciones ya escritas son gratis.

@@ -1,20 +1,22 @@
 ---
-title: What I do · Commercial processes + AI
+title: What I do · Organize your sales
 orden: 20
-linea: The sales process comes first. Then the AI that runs it.
+linea: I organize your sales first. Then software finds customers and drafts emails. You approve.
 lang: en
 par: que-hago-comercial-ia
 fondo: /en/commercial-ai
-fondo_texto: Commercial processes + AI, in full
+fondo_texto: See everything about sales
 ---
-- Four stages, in this order
-  - Capture and first response in under 60 seconds.
-  - Qualification: one question per turn, never a questionnaire.
-  - Guardrails in code: zero invented prices.
-  - Handoff to the salesperson with an executive summary.
-- Bilingual: Spanish and English, on WhatsApp, SMS, web and CRM.
-- For Hispanic-owned businesses in the US and B2B companies in Mexico, outside education.
+- A chatbot answers, and that's it. An agent has hands.
+  - An agent is an AI program that does the whole job: it finds companies, drafts emails, gets you ready for meetings and follows up.
+  - Emails that go out in your name, you approve first.
+- Four steps, in this order
+  - Answer: whoever writes to you gets a reply fast.
+  - Ask: one question per message, never a questionnaire.
+  - No made-up prices: that rule is built into the program, not left to the AI.
+  - Hand off: your salesperson gets the customer with a summary.
+- In Spanish and English, on WhatsApp, text messages and your website.
+- For Hispanic-owned businesses in the US and companies in Mexico that sell to other companies.
 - What you can check
-  - [Free speed-to-lead checker](/en/speed-to-lead-checker): 7 checks, 0 tokens.
-  - [Original measurement of 593 US Hispanic business websites](/blog/bilingual-answering-service-ai-small-business)
-  - [WhatsApp architecture, with a measurement of 255 .mx sites (Spanish)](/blog/procesos-comerciales-ia-whatsapp-arquitectura)
+  - [What we measured on 593 websites of Hispanic chamber members in the US](/blog/bilingual-answering-service-ai-small-business)
+  - [How it is built on WhatsApp, with 255 Mexican sites measured (in Spanish)](/blog/procesos-comerciales-ia-whatsapp-arquitectura)

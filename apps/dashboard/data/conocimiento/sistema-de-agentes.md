@@ -1,21 +1,21 @@
 ---
-title: Mi sistema de agentes
+title: Cómo trabajo · Mi equipo de programas
 orden: 60
-linea: Un organigrama de agentes: gerente, agente y subagente, cada quien con su área.
+linea: Un programa reparte el trabajo, otros lo hacen y yo decido lo importante.
 lang: es
 par: agent-system
 fondo: /blog/agentes-en-jerarquia-gerentes-subagentes
 fondo_texto: Nota completa: agentes en jerarquía
 ---
-- Una regla sostiene todo: cada quien escala un nivel a la vez.
-  - Orquestador: decide y filtra lo que de verdad necesita a una persona.
-  - Gerente: manda en su área, mide y corrige a sus agentes.
-  - Agente: hace el trabajo de su rutina. Subagente: una sola cosa.
-- Rutinas programadas que despiertan solo si algo cambió.
-  - Un monitor barato revisa primero. Sin novedad, no gasta modelo.
-- Candados deterministas
-  - Todo cambio es reversible antes de hacerse: respaldo y nota de reversa.
-  - Se mide tras tres corridas. Si no funcionó, se revierte.
-  - A una persona solo sube dinero, legal, accesos y lo público a nombre de alguien.
+- Una regla sostiene todo: cada quien le avisa a su jefe, un nivel a la vez.
+  - El de arriba decide y filtra lo que de verdad necesita a una persona.
+  - El gerente manda en su área, mide y corrige a sus agentes.
+  - El agente hace su trabajo de siempre. El subagente, una sola cosa.
+- Tienen horario y solo trabajan si algo cambió.
+  - Primero revisa un programa barato. Si no hay novedad, no se gasta en IA.
+- Reglas que no se saltan
+  - Antes de cambiar algo se guarda cómo estaba, para poder regresarlo.
+  - Se mide tras tres corridas. Si no funcionó, se regresa.
+  - A una persona solo le llega dinero, legal, accesos y lo público a nombre de alguien.
 - Corre sobre Hermes Agent y Claude en Amazon Bedrock.
   - Plantilla abierta: [bedrock-agent-hierarchy](https://github.com/victorgalloo/bedrock-agent-hierarchy).

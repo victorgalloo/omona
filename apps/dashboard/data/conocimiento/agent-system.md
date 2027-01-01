@@ -1,21 +1,21 @@
 ---
-title: My agent system
+title: How I work · My team of programs
 orden: 60
-linea: An org chart of agents: manager, agent and subagent, each with its own area.
+linea: One program hands out work, others do it, and I make the big calls.
 lang: en
 par: sistema-de-agentes
 fondo: /blog/agentes-en-jerarquia-gerentes-subagentes
 fondo_texto: Full note: agents in a hierarchy (Spanish)
 ---
-- One rule holds it together: everyone escalates one level at a time.
-  - Orchestrator: decides, and filters what truly needs a person.
-  - Manager: owns its area, measures and corrects its agents.
-  - Agent: does the work of its routine. Subagent: one single thing.
-- Scheduled routines that wake up only when something changed.
-  - A cheap monitor checks first. No news, no model spend.
-- Deterministic guardrails
-  - Every change is reversible before it happens: backup and a rollback note.
-  - Measured after three runs. If it did not work, it is rolled back.
+- One rule holds it together: everyone reports to their boss, one level at a time.
+  - The one on top decides, and filters what truly needs a person.
+  - The manager runs its area, and measures and corrects its agents.
+  - The agent does its regular job. The subagent, one single thing.
+- They run on a schedule and only work if something changed.
+  - A cheap program checks first. No news, no money spent on AI.
+- Rules nobody skips
+  - Before anything changes, we save how it was, so it can be put back.
+  - Measured after three runs. If it did not work, it goes back.
   - Only money, legal, access and public posts in someone's name go up to a person.
 - Runs on Hermes Agent and Claude on Amazon Bedrock.
   - Open template: [bedrock-agent-hierarchy](https://github.com/victorgalloo/bedrock-agent-hierarchy).

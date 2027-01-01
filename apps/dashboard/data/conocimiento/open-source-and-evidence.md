@@ -1,16 +1,17 @@
 ---
-title: Open source and evidence
+title: For programmers · My fixes
 orden: 80
-linea: When something breaks, I send the fix to the original project.
+linea: If you write code, see the fixes I sent to free software projects.
 lang: en
 par: open-source-y-evidencia
 fondo: /en/open-source
-fondo_texto: Every PR with its live status
+fondo_texto: All the fixes, with their status
 ---
-- {{prs}} pull requests to third-party projects: {{open}} under review, {{merged}} merged.
+- Open source: free software anyone can check and improve. When something breaks, I send the fix to the original project.
+- {{prs}} fixes (pull requests) sent to other people's projects: {{open}} under review, {{merged}} accepted.
   - {{lista_prs}}
 - {{issues}} issue reports, with their status on GitHub.
-- Own repositories
+- My own projects
   - {{lista_proyectos}}
-- An open PR is my proof of work: code, tests and review in public.
-  - Status comes from GitHub every day. As of {{fecha_oss}}.
+- It's my proof of work: the code, the tests and the review are public.
+  - Status comes from GitHub. As of {{fecha_oss}}.

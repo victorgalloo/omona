@@ -14,6 +14,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { agenda } from '@/lib/oferta';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { HomeFooter } from '@/components/home/HomeFooter';
 import { Wrap, Eyebrow } from './Home';
@@ -25,13 +26,13 @@ const T = {
   es: {
     path: '/conocimiento',
     other: { href: '/en/knowledge', label: 'English (US)' },
-    eyebrow: 'Base de conocimiento · Victor Gallo',
+    eyebrow: 'Victor Gallo · Para dueños de negocio',
     h1: 'Lo que sé y cómo trabajo, en corto.',
-    sub: 'Una línea por tema. «Ver más» abre el detalle, hasta el fondo.',
+    sub: `Te ayudo a dar seguimiento a tus clientes, a salir en Google y a proteger tu página. Soy Victor, cofundador de Omona, la empresa que lo hace. Empieza por los temas que dicen «Qué hago»: son para tu negocio. Los demás cuentan cómo trabajo. Leer es gratis y la primera llamada también: 30 minutos por video, y ahí te cotizo. [Agenda tu llamada gratis](${agenda('conocimiento')})`,
     mas: 'Ver más',
     menos: 'Ver menos',
-    bovedaH: 'Desde mi bóveda',
-    bovedaSub: (n: number) => `${n} ${n === 1 ? 'nota pública' : 'notas públicas'} de mi segundo cerebro, tal cual`,
+    bovedaH: 'Notas de mi libreta',
+    bovedaSub: (n: number) => `Lee gratis ${n} ${n === 1 ? 'nota mía, publicada' : 'notas mías, publicadas'} tal como ${n === 1 ? 'la' : 'las'} escribí.`,
     bovedaLang: '',
     title: 'Base de conocimiento de Victor Gallo',
     desc: 'Victor Gallo en corto: procesos comerciales con IA, ciberseguridad defensiva, posicionamiento en buscadores e IA, agentes, segundo cerebro y open source.',
@@ -41,14 +42,14 @@ const T = {
   en: {
     path: '/en/knowledge',
     other: { href: '/conocimiento', label: 'Español (EE. UU.)' },
-    eyebrow: 'Knowledge base · Victor Gallo',
+    eyebrow: 'Victor Gallo · For business owners',
     h1: 'What I know and how I work, in short.',
-    sub: 'One line per topic. “See more” opens the detail, all the way down.',
+    sub: `I help you follow up with customers, show up on Google and protect your website. I’m Victor, co-founder of Omona, the company that does this work. Start with the topics that say “What I do”: those are for your business. The rest is about how I work. Reading is free, and so is the first call: 30 minutes on video, and that’s where you get a price. [Book your free call](${agenda('knowledge')})`,
     mas: 'See more',
     menos: 'See less',
-    bovedaH: 'From my vault',
-    bovedaSub: (n: number) => `${n} public ${n === 1 ? 'note' : 'notes'} from my second brain, as written`,
-    bovedaLang: ' (in Spanish)',
+    bovedaH: 'My notes (in Spanish)',
+    bovedaSub: (n: number) => `${n} of my notes, free to read, just as I wrote ${n === 1 ? 'it' : 'them'}.`,
+    bovedaLang: '',
     title: "Victor Gallo's knowledge base",
     desc: 'Victor Gallo in short: commercial processes with AI, defensive cybersecurity, visibility on search and AI assistants, agents, second brain, open source.',
     locale: 'en_US',
@@ -214,7 +215,7 @@ export function ConocimientoPage({ lang }: { lang: LangK }) {
               </Link>
             </div>
             <h1 className="text-heading max-w-[30ch] text-balance text-obsidian">{t.h1}</h1>
-            <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">{t.sub}</p>
+            <p className="mt-2 max-w-[60ch] text-base leading-[1.5] text-stone">{enLinea(t.sub)}</p>
           </Wrap>
         </header>
 

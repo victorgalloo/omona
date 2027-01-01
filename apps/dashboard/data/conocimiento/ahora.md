@@ -1,7 +1,7 @@
 ---
-title: Ahora
+title: En qué ando ahora
 orden: 100
-linea: Lo que estoy haciendo hoy, actualizado solo cada día.
+linea: Lo que traigo entre manos y lo que ya hice, con fechas.
 lang: es
 par: now
 fondo: /now

@@ -1,7 +1,7 @@
 ---
-title: Now
+title: What I’m working on now
 orden: 100
-linea: What I am doing today, updated on its own every day.
+linea: What’s on my plate and what I’ve already done, with dates.
 lang: en
 par: ahora
 fondo: /now
